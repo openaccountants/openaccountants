@@ -1,10 +1,10 @@
 ---
 name: pt-social-contributions
 description: "Portuguese social security contributions for 2026: self-employed coverage, 21.4% and 25.2% rates, quarterly relevant income, employment exemptions, organised accounts and contracting entities; employee and MOE headline rates, filing, penalties and interest. Trigger on Segurança Social independente, declaração trimestral, recibos verdes, entidade contratante, MOE gerente and TSU. Establish start/restart dates, income type, accounting regime, other cover and customer concentration first. Minimum-charge conflicts and specialist cases carry explicit non-usable partner referrals."
-version: 2.4
+version: 2.5
 jurisdiction: PT
 tax_year: 2026
-last_updated: 2026-11-27
+last_updated: 2026-11-28
 category: international
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
@@ -49,24 +49,24 @@ All amounts below are 2026 unless expressly marked historical.
 | Item and operative condition | Rate or amount | Tax year | Official source |
 | --- | --- | --- | --- |
 | IAS | EUR 537.13 | 2026 | Portaria 480-A/2025/1, art. 2: https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Portaria_480_A_2025_1.pdf |
-| Self-employed rate | 21.4% | 2026 | Code art. 168(1): https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34514575 |
-| Empresário em nome individual, EIRL holder and their spouses | 25.2% | 2026 | Code art. 168(4) https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34514575 |
-| Relevant income: services | 70% of the quarter's service income | 2026 | Code art. 162(1)(a) https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34514575 |
-| Relevant income, goods; hotel/similar, restaurant and drinks services declared as such for tax | 20% | 2026 | https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34514575, art. 162(1)(b), (2) |
+| Self-employed rate | 21.4% | 2026 | Code art. 168(1): https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34514575 ; ISS guide p. 15: https://www.seg-social.pt/ptss/pssd/documento/cmc1xyfxz00dekl2ynxz676sw |
+| Empresário em nome individual, EIRL holder and their spouses | 25.2% | 2026 | Code art. 168(4) https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34514575 ; ISS guide p. 15: https://www.seg-social.pt/ptss/pssd/documento/cmc1xyfxz00dekl2ynxz676sw |
+| Relevant income: services | 70% of the quarter's service income | 2026 | Code art. 162(1)(a) https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34514575 ; ISS guide p. 14: https://www.seg-social.pt/ptss/pssd/documento/cmc1xyfxz00dekl2ynxz676sw |
+| Relevant income, goods; hotel/similar, restaurant and drinks services declared as such for tax | 20% | 2026 | https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34514575, art. 162(1)(b), (2) ; ISS guide p. 14: https://www.seg-social.pt/ptss/pssd/documento/cmc1xyfxz00dekl2ynxz676sw |
 | Monthly base | 1/3 of the quarter's relevant income, for the declaration month and the next two | 2026 | Code art. 163(1) https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34514575 |
-| Base option at the quarterly declaration | Up/down to 25%, in 5% steps, subject to limits; unavailable for employment excess base | 2026 | https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34514575, arts. 163(4), 164(1)–(2) |
+| Base option at the quarterly declaration | Up/down to 25%, in 5% steps, subject to limits; unavailable for employment excess base | 2026 | https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34514575, arts. 163(4), 164(1)–(2) ; DL 2/2018, Code art. 164: https://files.diariodarepublica.pt/1s/2018/01/00600/0023800242.pdf; ISS guide p. 15: https://www.seg-social.pt/ptss/pssd/documento/cmc1xyfxz00dekl2ynxz676sw |
 | Ceiling on the monthly base | 12 x IAS = EUR 6,445.56 | 2026 | Code art. 163(5) https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34514575; computed: 12 × EUR 537.13 under Portaria 480-A/2025/1, art. 2: https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Portaria_480_A_2025_1.pdf |
 | Organised accounts, once taxable-profit assessment applies | One twelfth of prior-year taxable profit; floor 1.5 IAS = EUR 805.695 before cent rounding (EUR 805.70); ceiling as above | 2026 | https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34514575, arts. 162(3), 163(3), (5); https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Portaria_480_A_2025_1.pdf |
-| Contracting entity: dependency over 80% | 10% of annual services supplied to it | 2026 | https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34514575, arts. 167, 168(7)(a) |
-| Contracting entity: dependency over 50% through 80% | 7% of those services | 2026 | https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34514575, arts. 140, 167, 168(7)(b) |
-| General employee regime, subject to special classification | Total 34.75%: employer 23.75%, employee 11% | 2026 | https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34514575, art. 53 |
-| Covered MOE with management/administration duties | Total 34.75%: entity 23.75%, member 11% | 2026 | https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34514575, art. 69(2) |
-| Other covered MOE | Total 29.6%: entity 20.3%, member 9.3% | 2026 | https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34514575, art. 69(1) |
+| Contracting entity: dependency over 80% | 10% of annual services supplied to it | 2026 | https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34514575, arts. 167, 168(7)(a) ; DL 2/2018, Code arts. 140, 168(7): https://files.diariodarepublica.pt/1s/2018/01/00600/0023800242.pdf |
+| Contracting entity: dependency over 50% through 80% | 7% of those services | 2026 | https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34514575, arts. 140, 167, 168(7)(b) ; DL 2/2018, Code arts. 140, 168(7): https://files.diariodarepublica.pt/1s/2018/01/00600/0023800242.pdf |
+| General employee regime, subject to special classification | Total 34.75%: employer 23.75%, employee 11% | 2026 | https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34514575, art. 53 ; ISS guide 1001, p. 15: https://www.seg-social.pt/ptss/pssd/documento/cmc1xlxpq00d9kl2y0p3inyft |
+| Covered MOE with management/administration duties | Total 34.75%: entity 23.75%, member 11% | 2026 | https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34514575, art. 69(2) ; ISS guide 1001, p. 16: https://www.seg-social.pt/ptss/pssd/documento/cmc1xlxpq00d9kl2y0p3inyft |
+| Other covered MOE | Total 29.6%: entity 20.3%, member 9.3% | 2026 | https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34514575, art. 69(1) ; ISS guide 1001, p. 16: https://www.seg-social.pt/ptss/pssd/documento/cmc1xlxpq00d9kl2y0p3inyft |
 | MOE base, each entity | Actual remuneration, at least one IAS; minimum waived for other covered remunerated activity or pension with other base/pension at least IAS | 2026 | https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34514575, art. 66 |
-| Qualifying nonprofit employer, full contingency cover; public entities/services excluded | Total 33.3%: employer 22.3%, employee 11% | 2026 | https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34514575, arts. 110–112 |
-| Disability incentive: indefinite contract and work capacity below 80% of normal for that job; employer application with statutory certificate required | Total 22.9%: employer 11.9%, employee 11% | 2026 | https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34514575, arts. 108–109; https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-regulamentar/2011-56720826, art. 48 |
+| Qualifying nonprofit employer, full contingency cover; public entities/services excluded | Total 33.3%: employer 22.3%, employee 11% | 2026 | https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34514575, arts. 110–112 ; ISS guide 1001, p. 17: https://www.seg-social.pt/ptss/pssd/documento/cmc1xlxpq00d9kl2y0p3inyft |
+| Disability incentive: indefinite contract and work capacity below 80% of normal for that job; employer application with statutory certificate required | Total 22.9%: employer 11.9%, employee 11% | 2026 | https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34514575, arts. 108–109; https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-regulamentar/2011-56720826, art. 48 ; ISS guide 1001, p. 21: https://www.seg-social.pt/ptss/pssd/documento/cmc1xlxpq00d9kl2y0p3inyft; unchanged Code arts. 108–109 in the original official text: https://files.diariodarepublica.pt/1s/2009/09/18000/0649006528.pdf |
 | Employment-excess de minimis | Ignore an excess-income amount yielding contribution below EUR 5; do not apply the ordinary minimum to it | 2026 | https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-regulamentar/2011-56720826, art. 59(5); https://files.diariodarepublica.pt/2s/2019/01/008000000/0152401524.pdf, Despacho 599/2019(1); https://www.seg-social.pt/ptss/pssd/documento/cmc1xyfxz00dekl2ynxz676sw, p. 16 |
-| Late interest | Annual general rate 7.221% from 1 January; Code charges by calendar month or part | 2026 | https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34514575, arts. 211–212; https://diariodarepublica.pt/dr/detalhe/aviso/18-2026-993315668 |
+| Late interest | Annual general rate 7.221% from 1 January; Code charges by calendar month or part | 2026 | https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34514575, arts. 211–212; https://diariodarepublica.pt/dr/detalhe/aviso/18-2026-993315668 ; Aviso 18/2026/2, points 1–2, official PDF: https://files.diariodarepublica.pt/2s/2026/01/001000000/0010800108.pdf |
 
 ENI/EIRL rates do not require employees. Ordinary self-employed coverage includes qualifying agricultural workers. Four IAS is EUR 2,148.52 and six IAS EUR 3,222.78 in 2026, as used in the conditions above.
 
@@ -119,8 +119,8 @@ Late self-employed/contracting-entity payment is a light offence if cured within
 | Offence class | Negligent fine (EUR) | Intentional fine (EUR) | Official source |
 |---|---|---|---|
 | Light | 50–250 | 100–500 | https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34514575, art. 233(1) |
-| Serious | 300–1,200 | 600–2,400 | https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34514575, art. 233(2) |
-| Very serious | 1,250–6,250 | 2,500–12,500 | https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34514575, art. 233(3) |
+| Serious | 300–1,200 | 600–2,400 | https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34514575, art. 233(2) ; unchanged Code art. 233(2), original official text p. 6520: https://files.diariodarepublica.pt/1s/2009/09/18000/0649006528.pdf |
+| Very serious | 1,250–6,250 | 2,500–12,500 | https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34514575, art. 233(3) ; unchanged Code art. 233(3), original official text p. 6520: https://files.diariodarepublica.pt/1s/2009/09/18000/0649006528.pdf |
 
 Both limits rise by 50% for legal persons/equivalent entities with fewer than fifty workers, and by 100% with fifty or more. These are statutory bands, not an assessed fine; recurrence, concurrent offences and criminal treatment are outside the calculation here. Check this point with one of our partner accountants. Source: https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34514575, arts. 233–237.
 
@@ -283,6 +283,11 @@ Use existing records to establish the required inputs at the top. Ask only for m
 | Despacho 599/2019, points 1–3: employment-excess and annual-review thresholds, read with current Regulation and ISS guidance | https://files.diariodarepublica.pt/2s/2019/01/008000000/0152401524.pdf | 2026-11-27 |
 | Late interest 2026, Aviso 18/2026/2, points 1–2 | https://diariodarepublica.pt/dr/detalhe/aviso/18-2026-993315668 | 2026-11-27 |
 | ISS Guide 1009 v1.09 (12 January 2026), pp. 6–22; conflicts resolved in favour of the Code or held | https://www.seg-social.pt/ptss/pssd/documento/cmc1xyfxz00dekl2ynxz676sw | 2026-11-27 |
+| Readable corroboration of unchanged self-employed rates, relevant income and option: ISS guide 1009 v1.09, pp. 14–15; minimum-charge hold remains | https://www.seg-social.pt/ptss/pssd/documento/cmc1xyfxz00dekl2ynxz676sw | 2026-11-28 |
+| Readable corroboration of unchanged employee, MOE, nonprofit and disability headline rates: ISS guide 1001 v5.40 (19 May 2026), pp. 15–17, 21; statutory coverage conditions above remain | https://www.seg-social.pt/ptss/pssd/documento/cmc1xlxpq00d9kl2y0p3inyft | 2026-11-28 |
+| DL 2/2018, art. 2: Code arts. 140, 164, 168; contracting-entity cutoffs/rates, not the ISS glossary; art. 8 effective dates | https://files.diariodarepublica.pt/1s/2018/01/00600/0023800242.pdf | 2026-11-28 |
+| Original official Code arts. 108–109 and 233, unchanged conditions/fine bands only; not authority for obsolete self-employed rules | https://files.diariodarepublica.pt/1s/2009/09/18000/0649006528.pdf | 2026-11-28 |
+| Aviso 18/2026/2, points 1–2, readable official PDF of the already-proved 2026 interest rule | https://files.diariodarepublica.pt/2s/2026/01/001000000/0010800108.pdf | 2026-11-28 |
 | CIRS art. 31(2), (13)(a), with coefficient scope in (1)(b)/(c) | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs31.aspx | 2026-11-27 |
 
 Not yet confirmed for usable guidance: the updated minimum charge and dependent interim charges; old-model employer filing timing/acceptance; working-spouse assessment; specialist rates/bases/incentives and applicable-country/A1 outcomes. Each is a non-usable hold above. Check this point with one of our partner accountants.
