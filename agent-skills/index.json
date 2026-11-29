@@ -1,6 +1,6 @@
 {
  "generated_by": "scripts/build-agent-skills.py",
- "count": 2461,
+ "count": 2467,
  "publication_holds": [
   {
    "name": "za-vat-return",
@@ -757,7 +757,7 @@
    "trust_label": null,
    "authored_by": null,
    "reviewed_by": "Ryan Duguid",
-   "tax_year": null
+   "tax_year": 2026
   },
   {
    "name": "americas-corridors",
@@ -1162,7 +1162,7 @@
    "trust_label": null,
    "authored_by": null,
    "reviewed_by": "Ryan Duguid",
-   "tax_year": null
+   "tax_year": 2026
   },
   {
    "name": "au-coal-lsl-levy",
@@ -1198,7 +1198,7 @@
    "trust_label": null,
    "authored_by": null,
    "reviewed_by": "Ryan Duguid",
-   "tax_year": null
+   "tax_year": 2026
   },
   {
    "name": "au-deceased-estates",
@@ -1309,6 +1309,15 @@
    "tax_year": 2026
   },
   {
+   "name": "au-forex-realisation-gains-losses-division-775",
+   "jurisdiction": "AU",
+   "path": "skills/australia/foreign-currency-forex-realisation-gains-and-losses-under-division-775.md",
+   "trust_label": null,
+   "authored_by": null,
+   "reviewed_by": "Ryan Duguid",
+   "tax_year": null
+  },
+  {
    "name": "au-freelance-intake",
    "jurisdiction": "AU",
    "path": "skills/australia/au-freelance-intake.md",
@@ -1363,6 +1372,15 @@
    "tax_year": 2026
   },
   {
+   "name": "au-leaving-australia-cgt-departure-choice",
+   "jurisdiction": "AU",
+   "path": "skills/australia/leaving-australia-residency-the-cgt-departure-choice-and-what-follows-you.md",
+   "trust_label": null,
+   "authored_by": null,
+   "reviewed_by": "Ryan Duguid",
+   "tax_year": null
+  },
+  {
    "name": "au-lodgment-deadlines-penalties",
    "jurisdiction": "AU",
    "path": "skills/australia/au-lodgment-deadlines-penalties.md",
@@ -1396,7 +1414,7 @@
    "trust_label": null,
    "authored_by": null,
    "reviewed_by": null,
-   "tax_year": 2025
+   "tax_year": 2026
   },
   {
    "name": "au-nonresident-cgt-2",
@@ -1531,7 +1549,7 @@
    "trust_label": null,
    "authored_by": null,
    "reviewed_by": "Ryan Duguid",
-   "tax_year": null
+   "tax_year": 2026
   },
   {
    "name": "au-restructure-rollovers",
@@ -3712,6 +3730,15 @@
    "tax_year": 2026
   },
   {
+   "name": "ca-cpp-qpp-not-withheld",
+   "jurisdiction": "CA",
+   "path": "skills/canada/ca-cpp-qpp-not-withheld.md",
+   "trust_label": null,
+   "authored_by": null,
+   "reviewed_by": null,
+   "tax_year": 2026
+  },
+  {
    "name": "ca-crypto-tax",
    "jurisdiction": "CA",
    "path": "skills/canada/ca-crypto-tax.md",
@@ -3838,6 +3865,15 @@
    "tax_year": 2026
   },
   {
+   "name": "ca-pension-adjustment",
+   "jurisdiction": "CA",
+   "path": "skills/canada/ca-pension-adjustment.md",
+   "trust_label": null,
+   "authored_by": null,
+   "reviewed_by": null,
+   "tax_year": 2026
+  },
+  {
    "name": "ca-prompt-library-and-tax-updates",
    "jurisdiction": "IN",
    "path": "skills/india/ca-prompt-library-and-tax-updates.md",
@@ -3877,6 +3913,15 @@
    "name": "ca-smllc-form-568",
    "jurisdiction": "US-CA",
    "path": "skills/us/states/ca/ca-smllc-form-568.md",
+   "trust_label": null,
+   "authored_by": null,
+   "reviewed_by": null,
+   "tax_year": 2026
+  },
+  {
+   "name": "ca-t4-rl1-amended-cancelled",
+   "jurisdiction": "CA",
+   "path": "skills/canada/ca-t4-rl1-amended-cancelled.md",
    "trust_label": null,
    "authored_by": null,
    "reviewed_by": null,
@@ -3988,7 +4033,7 @@
    "trust_label": null,
    "authored_by": null,
    "reviewed_by": "Khushboo Talreja",
-   "tax_year": 2025
+   "tax_year": 2026
   },
   {
    "name": "canada-financial-statements",
@@ -4015,7 +4060,7 @@
    "trust_label": null,
    "authored_by": null,
    "reviewed_by": "Nathan Wiebe",
-   "tax_year": 2025
+   "tax_year": 2026
   },
   {
    "name": "canada-payroll",
@@ -4024,7 +4069,7 @@
    "trust_label": null,
    "authored_by": null,
    "reviewed_by": "Nathan Wiebe",
-   "tax_year": 2025
+   "tax_year": 2026
   },
   {
    "name": "canada-tax-optimization",
@@ -9922,6 +9967,15 @@
    "tax_year": null
   },
   {
+   "name": "india-corporate-income-tax",
+   "jurisdiction": "IN",
+   "path": "skills/india/india-corporate-income-tax.md",
+   "trust_label": null,
+   "authored_by": null,
+   "reviewed_by": null,
+   "tax_year": 2026
+  },
+  {
    "name": "india-crypto-tax",
    "jurisdiction": "IN",
    "path": "skills/india/india-crypto-tax.md",
@@ -13792,15 +13846,6 @@
    "tax_year": 2026
   },
   {
-   "name": "mt-vat3-quarterly-return-malta",
-   "jurisdiction": "MT",
-   "path": "skills/malta/mt-vat3-quarterly-return-malta.md",
-   "trust_label": null,
-   "authored_by": null,
-   "reviewed_by": null,
-   "tax_year": 2026
-  },
-  {
    "name": "mu-company-formation",
    "jurisdiction": "MU",
    "path": "skills/mauritius/mu-company-formation.md",
@@ -14588,7 +14633,7 @@
    "jurisdiction": "NL",
    "path": "skills/netherlands/netherlands-tax-optimization.md",
    "trust_label": null,
-   "authored_by": null,
+   "authored_by": "Michael Cutajar and the OpenAccountants team",
    "reviewed_by": null,
    "tax_year": 2026
   },
@@ -14923,7 +14968,7 @@
    "trust_label": null,
    "authored_by": null,
    "reviewed_by": null,
-   "tax_year": 2025
+   "tax_year": 2026
   },
   {
    "name": "ng-wht",
@@ -15182,7 +15227,7 @@
    "jurisdiction": "NL",
    "path": "skills/netherlands/nl-payroll-tax.md",
    "trust_label": null,
-   "authored_by": null,
+   "authored_by": "Michael Cutajar and the OpenAccountants team",
    "reviewed_by": null,
    "tax_year": 2026
   },
@@ -17578,7 +17623,7 @@
    "trust_label": null,
    "authored_by": null,
    "reviewed_by": "Mehran Habib",
-   "tax_year": 2025
+   "tax_year": 2026
   },
   {
    "name": "saudi-einvoice",
@@ -17908,6 +17953,15 @@
    "name": "set-up-your-company-in-kenya-we-handle-it-from-abroad",
    "jurisdiction": "KE",
    "path": "skills/kenya/set-up-your-company-in-kenya-we-handle-it-from-abroad.md",
+   "trust_label": null,
+   "authored_by": null,
+   "reviewed_by": null,
+   "tax_year": 2026
+  },
+  {
+   "name": "sg-corporate-income-tax",
+   "jurisdiction": "SG",
+   "path": "skills/singapore/sg-corporate-income-tax.md",
    "trust_label": null,
    "authored_by": null,
    "reviewed_by": null,
@@ -20746,7 +20800,7 @@
    "trust_label": null,
    "authored_by": null,
    "reviewed_by": "James Wallach",
-   "tax_year": 2025
+   "tax_year": 2026
   },
   {
    "name": "us-fbar-fatca-reporting",
@@ -20845,7 +20899,7 @@
    "trust_label": null,
    "authored_by": null,
    "reviewed_by": "Christopher Aryee",
-   "tax_year": 2025
+   "tax_year": 2026
   },
   {
    "name": "us-form-1040-nr-nonresident-return",
