@@ -5,8 +5,8 @@
 - This repo is a library of **AI skills** (tax rules your AI follows): plain-markdown tax rules for 190+ jurisdictions that any AI agent can read. Every skill shows **Built from the law** and either **Approved by [name]** (`tier: 1`) or **Not yet approved** (`tier: 2`). An approved accountant publishing their own professional work is its approver and records that approval in the original PR. A second accountant or separate approval PR is not required. An AI commit under a person's identity, a maintenance assignment or an old credit line does not establish professional approval. See `docs/QUALITY-TIERS.md`.
 - The goal and the milestone are in `docs/GOAL.md`; who owns each jurisdiction is in `docs/OWNERS.md`. If you are here to work, start with the open `[XX] Complete the pack` issues described there.
 - The full machine-readable skill inventory is `index.json` at the repo root — read it first to find what exists.
-- Load Skills from `packages/<jurisdiction>/` (e.g. `packages/malta/`, `packages/us-ca/`) — each file is self-contained markdown.
-- Hosted MCP server for live, accountant-reviewed data: https://www.openaccountants.com/api/mcp
+- For answering tax and accounting questions, use the hosted MCP server first: https://www.openaccountants.com/api/mcp . Call `start`, choose relevant entries from `menu` when present or from `skills_to_load`, then load them with `get_skill`. An empty `skills_to_load` alone is not missing coverage. Use `search_skills` and `search_rules` for further coverage and fetch deferred sections as needed through the advertised schema. Preserve the approval status and named accountant each skill actually returns.
+- If MCP is unavailable, load skills from `packages/<jurisdiction>/` (e.g. `packages/malta/`, `packages/us-ca/`) or the Bundle API. Repository editing still follows the source-file conventions below.
 - The website with the skill library and the reviewing accountants: https://www.openaccountants.com
 - More detail for agents: `llms.txt` (short) and `llms-full.txt` (every skill listed).
 
