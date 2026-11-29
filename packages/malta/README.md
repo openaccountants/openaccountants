@@ -36,20 +36,19 @@
 29. `mt-residence-programmes-for-wealthy-families.md`
 30. `mt-reverse-charge-acquisition-intra.md`
 31. `mt-reverse-charge-vat-services-received-from.md`
-32. `mt-vat3-quarterly-return-malta.md`
-33. `selling-a-company-in-malta.md`
-34. `eu-vat-base.md`
-35. `eu-vat-directive.md`
-36. `bookkeeping-workflow-base.md`
-37. `payroll-workflow-base.md`
-38. `company-formation-workflow-base.md`
-39. `financial-statements-workflow-base.md`
-40. `transfer-pricing-workflow-base.md`
-41. `crypto-tax-workflow-base.md`
-42. `malta-guided-intake.md`
-43. `workflow-base.md`
-44. `income-tax-workflow-base.md`
-45. `social-contributions-workflow-base.md`
+32. `selling-a-company-in-malta.md`
+33. `eu-vat-base.md`
+34. `eu-vat-directive.md`
+35. `bookkeeping-workflow-base.md`
+36. `payroll-workflow-base.md`
+37. `company-formation-workflow-base.md`
+38. `financial-statements-workflow-base.md`
+39. `transfer-pricing-workflow-base.md`
+40. `crypto-tax-workflow-base.md`
+41. `malta-guided-intake.md`
+42. `workflow-base.md`
+43. `income-tax-workflow-base.md`
+44. `social-contributions-workflow-base.md`
 
 ## Also known as
 

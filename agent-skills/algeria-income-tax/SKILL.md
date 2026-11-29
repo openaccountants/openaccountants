@@ -7,10 +7,10 @@ metadata:
   openaccountants_url: "https://www.openaccountants.com/skills/algeria-income-tax"
   jurisdiction: "DZ"
   tax_year: "2026"
-  last_updated: "2026-11-14"
+  last_updated: "2026-11-26"
 ---
 
-# Algeria Income Tax (IRG): Employee and Self-Employed v0.3
+# Algeria Income Tax (IRG): Employee and Self-Employed v0.4
 
 > **General reference only.** This skill is general tax/accounting reference material for AI-assisted workflows. It has not been reviewed for any specific person's facts, documents, elections, deadlines, residency, filing status, or local procedures. Do not rely on it to file, pay, amend, or take a tax position without review by a qualified professional in the relevant jurisdiction.
 
@@ -41,7 +41,7 @@ Residents and non-residents earning salary, business, professional, rental or in
 | Occasional teaching, research, invigilation | 10% final | Vacataire work on top of a main job | 2026 | same |
 | Other occasional intellectual work | 15% final | CIDTA art. 104 | 2026 | same |
 | Isolation and residence allowance | Exempt up to 70% of basic salary | Special residence and isolation conditions | 2026 | same |
-| Meals as benefit in kind | Not below 400 DA a meal | Food and lodging in promoted zones stay out of the base | 2026 | same |
+| Meals as benefit in kind | 400 DA a meal in the absence of justification | CIDTA art. 71 as amended by LF 2022 art. 21; food and lodging in promoted zones stay out of the base | 2026 | https://www.joradp.dz/FTP/jo-francais/2021/F2021100.pdf |
 | SNMG minimum wage | 24,000 DA a month, 138.46 DA an hour | 40 hours a week, 173.33 hours a month; Decree 26-01 | 2026 | https://www.joradp.dz/FTP/JO-FRANCAIS/2026/F2026001.pdf |
 
 **Other income and regimes**
@@ -422,4 +422,4 @@ Not yet confirmed: interest withholding rate (10% in the old skill); property ca
 
 ## Today's figures and who stands behind this skill
 
-This file is an AI skill (tax rules your AI follows) from OpenAccountants, copied on 2026-11-14. Rates, thresholds and deadlines change. For the current version of this skill, its official sources and the named accountant (if any) who stands behind it, call `get_skill` with slug `algeria-income-tax` on the OpenAccountants connector (https://www.openaccountants.com/connect), or read https://www.openaccountants.com/skills/algeria-income-tax. If neither is available, confirm every figure against the official source pages cited above before relying on it.
+This file is an AI skill (tax rules your AI follows) from OpenAccountants, copied on 2026-11-26. Rates, thresholds and deadlines change. For the current version of this skill, its official sources and the named accountant (if any) who stands behind it, call `get_skill` with slug `algeria-income-tax` on the OpenAccountants connector (https://www.openaccountants.com/connect), or read https://www.openaccountants.com/skills/algeria-income-tax. If neither is available, confirm every figure against the official source pages cited above before relying on it.

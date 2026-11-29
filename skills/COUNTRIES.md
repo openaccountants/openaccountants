@@ -42,7 +42,7 @@
 | [Liechtenstein](liechtenstein/) | Needs writing | 8 | 8 |
 | [Lithuania](lithuania/) | Ready for an accountant | 9 | 9 |
 | [Luxembourg](luxembourg/) | Ready for an accountant | 8 | 8 |
-| [Malta](malta/) | Needs writing | 31 | 31 |
+| [Malta](malta/) | Needs writing | 30 | 30 |
 | [Moldova](moldova/) | Needs writing | 13 | 13 |
 | [Monaco](monaco/) | Ready for an accountant | 8 | 8 |
 | [Montenegro](montenegro/) | Needs writing | 10 | 10 |
@@ -81,7 +81,7 @@
 | [Bolivia](bolivia/) | Needs writing | 8 | 8 |
 | [Brazil](brazil/) | Needs writing | 21 | 21 |
 | [British Virgin Islands](british-virgin-islands/) | Needs writing | 3 | 3 |
-| [Canada](canada/) | Needs writing | 21 | 9 |
+| [Canada](canada/) | Needs writing | 24 | 15 |
 | [Caribbean Netherlands](caribbean-netherlands/) | Needs writing | 23 | 23 |
 | [Cayman Islands](cayman-islands/) | Needs writing | 5 | 5 |
 | [Chile](chile/) | Ready for an accountant | 10 | 10 |
@@ -127,7 +127,7 @@
 | Country | State | Skills | On 2026 |
 |---|---|---:|---:|
 | [American Samoa](american-samoa/) | Needs writing | 1 | 1 |
-| [Australia](australia/) | Needs updating | 72 | 44 |
+| [Australia](australia/) | Needs updating | 72 | 49 |
 | [Bangladesh](bangladesh/) | Needs writing | 18 | 18 |
 | [Bhutan](bhutan/) | Needs writing | 6 | 6 |
 | [British Indian Ocean Territory](british-indian-ocean-territory/) | Needs writing | 1 | 1 |
@@ -141,7 +141,7 @@
 | [French Polynesia](french-polynesia/) | Needs writing | 1 | 1 |
 | [Heard Island and McDonald Islands](heard-island-and-mcdonald-islands/) | Needs writing | 1 | 1 |
 | [Hong Kong](hong-kong/) | Needs writing | 7 | 7 |
-| [India](india/) | Needs writing | 20 | 19 |
+| [India](india/) | Needs writing | 21 | 20 |
 | [Indonesia](indonesia/) | Needs writing | 12 | 10 |
 | [Japan](japan/) | Needs writing | 18 | 18 |
 | [Kazakhstan](kazakhstan/) | Needs writing | 17 | 17 |
@@ -168,7 +168,7 @@
 | [Philippines](philippines/) | Needs writing | 7 | 5 |
 | [Pitcairn](pitcairn/) | Needs writing | 1 | 1 |
 | [Samoa](samoa/) | Needs writing | 6 | 6 |
-| [Singapore](singapore/) | Needs writing | 10 | 10 |
+| [Singapore](singapore/) | Needs writing | 11 | 11 |
 | [Solomon Islands](solomon-islands/) | Needs writing | 1 | 1 |
 | [South Korea](south-korea/) | Needs writing | 6 | 4 |
 | [Sri Lanka](sri-lanka/) | Needs writing | 10 | 9 |
@@ -196,7 +196,7 @@
 | [Kuwait](kuwait/) | Needs writing | 6 | 6 |
 | [Oman](oman/) | Needs writing | 6 | 6 |
 | [Qatar](qatar/) | Ready for an accountant | 8 | 8 |
-| [Saudi Arabia](saudi-arabia/) | Needs writing | 12 | 11 |
+| [Saudi Arabia](saudi-arabia/) | Needs writing | 12 | 12 |
 | [United Arab Emirates](uae/) | Needs writing | 8 | 7 |
 
 ## Africa
@@ -236,7 +236,7 @@
 | [Mozambique](mozambique/) | Needs writing | 4 | 4 |
 | [Namibia](namibia/) | Ready for an accountant | 8 | 8 |
 | [Niger](niger/) | Needs writing | 7 | 7 |
-| [Nigeria](nigeria/) | Needs writing | 16 | 14 |
+| [Nigeria](nigeria/) | Needs writing | 16 | 15 |
 | [Republic of the Congo](republic-of-congo/) | Needs writing | 8 | 8 |
 | [Reunion](reunion/) | Needs writing | 1 | 1 |
 | [Rwanda](rwanda/) | Ready for an accountant | 9 | 9 |

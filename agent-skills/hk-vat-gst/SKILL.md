@@ -7,7 +7,7 @@ metadata:
   openaccountants_url: "https://www.openaccountants.com/skills/hk-vat-gst"
   jurisdiction: "HK"
   tax_year: "2026"
-  last_updated: "2026-11-14"
+  last_updated: "2026-11-27"
 ---
 
 # Hong Kong: no VAT, no GST, no sales tax (2026)
@@ -28,7 +28,7 @@ Mainland China VAT is a separate system: use `cn-vat`. Profits tax: `hk-corporat
 | Hotel accommodation tax (HAT) | 3% of accommodation charges | Hotels and guesthouses; resumed from 1 January 2025 (0% from 1 July 2008 to 31 December 2024) | same |
 | Stamp duty on Hong Kong stock | 0.1% of the consideration, paid by each of buyer and seller | Contract notes, from 17 November 2023 | same |
 | Stamp duty on immovable property, up to HKD 4,000,000 | HKD 100 | From 26 February 2025; on the higher of price and market value | same |
-| Stamp duty on immovable property, top band | 4.25% | Price above HKD 20,000,000; intermediate bands 1.5% to 3.75% with marginal relief | same |
+| Stamp duty on immovable property, top bands | HKD 100 up to HKD 4,000,000. For residential instruments from 26 February 2026, 6.5% above HKD 109,574,470. Over HKD 100,000,000 through HKD 109,574,470, HKD 4,250,000 plus 30% of the excess over HKD 100,000,000. The residential 4.25% band runs from above HKD 21,739,120 through HKD 100,000,000. Non-residential Scale 3 tops out at 4.25% above HKD 21,739,120. | The relevant band uses the higher of consideration and property value | https://www.ird.gov.hk/eng/faq/avd.htm |
 
 ## The base
 
@@ -107,4 +107,4 @@ Not yet confirmed: stamp duty late-stamping penalty rates (Cap. 117 not opened a
 
 ## Today's figures and who stands behind this skill
 
-This file is an AI skill (tax rules your AI follows) from OpenAccountants, copied on 2026-11-14. Rates, thresholds and deadlines change. For the current version of this skill, its official sources and the named accountant (if any) who stands behind it, call `get_skill` with slug `hk-vat-gst` on the OpenAccountants connector (https://www.openaccountants.com/connect), or read https://www.openaccountants.com/skills/hk-vat-gst. If neither is available, confirm every figure against the official source pages cited above before relying on it.
+This file is an AI skill (tax rules your AI follows) from OpenAccountants, copied on 2026-11-27. Rates, thresholds and deadlines change. For the current version of this skill, its official sources and the named accountant (if any) who stands behind it, call `get_skill` with slug `hk-vat-gst` on the OpenAccountants connector (https://www.openaccountants.com/connect), or read https://www.openaccountants.com/skills/hk-vat-gst. If neither is available, confirm every figure against the official source pages cited above before relying on it.
