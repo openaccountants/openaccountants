@@ -387,11 +387,11 @@ If eligibility failed, flag ordinary-scale reclassification and reconcile tax al
 
 ## Positions Taken
 [List with legislation citations]
-- e.g., "Franchise en base maintained under art. 293 B CGI: prior-year turnover at or below the services threshold in the franchise table"
+- Original 2025 reviewer illustration: services turnover EUR 34,200. Its old EUR 36,800 comparator is historical draft wording, not a certified threshold for this return. EUR 34,200 is arithmetically below the published 2026 ordinary-service benchmarks EUR 37,500 and EUR 41,250, but that does not determine the original 2025 position. Establish the transaction date, reference-year/current-year national turnover, other activities and VAT option. Until then this illustration’s actual franchise outcome is nonusable. Check this point with one of our partner accountants.
 - e.g., "Micro-BNC flat allowance applied under art. 102 ter CGI at the rate in the micro table"
-- e.g., "Home office deduction on a surface pro rata, under the BOFiP chapter the reviewer names"
+- Original 2025 reviewer illustration: home-office surface allocation 20%. Preserve 20% as the stipulated input, not a universal deduction. Apply an evidenced actual professional/private allocation only to qualifying premises expenses; owned/notional rent and excluded private or capital costs need their own rules. No euro deduction follows without the actual expense and use facts (`fr-income-tax`).
 - e.g., "Acre reduced rate applied for the period URSSAF granted, chosen by the activity start date"
-- e.g., "Madelin pension contributions deducted within the art. 154 bis CGI ceiling stated in the 2035 notice"
+- Original 2025 reviewer illustration: Madelin retirement payment EUR 4,200. The payment is an input, not proof of a EUR 4,200 deduction. Compare the eligible payment with the actual 2025 article154bis retirement ceiling using the correct profit base, year PASS, period and statutory offsets; establish contract eligibility. Without those facts the actual deduction remains nonusable under the Madelin hold above. Check this point with one of our partner accountants.
 
 ## Planning Notes for 2026
 - PAS rate update and the instalment schedule
@@ -589,7 +589,7 @@ Selected primary reads are reused only for matching operative years/populations.
 | Electronic receiving/issue conditions and phased dates; reused proved VAT companion | https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053576899 | 2026-10-29 |
 | CSSR613-8 recurring dates/nil return and R613-12 first-period coverage, actually selected legal paragraphs | https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006073189/LEGISCTA000006173706 | 2026-11-30 |
 
-Not yet confirmed: actual-case EURL manager allocations, nonstandard/negative-profit Madelin limits or contract eligibility, missing opening depreciation, final household rounding, special record-destruction outcomes and the final2027 assessment scale. These dependent outcomes are explicitly nonusable above. Check this point with one of our partner accountants.
+Not yet confirmed: the restored original2025 franchise illustration’s actual position, actual-case EURL manager allocations, nonstandard/negative-profit Madelin limits or contract eligibility, missing opening depreciation, final household rounding, special record-destruction outcomes and the final2027 assessment scale. These dependent outcomes are explicitly nonusable above. Check this point with one of our partner accountants.
 
 ### Change log
 
