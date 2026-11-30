@@ -1,10 +1,10 @@
 ---
 name: fr-return-assembly
-description: Final orchestrator skill that assembles the complete French filing package for France-resident self-employed individuals, micro-entrepreneurs, and sole proprietors. Consumes outputs from all French content skills (france-tva for TVA CA3/CA12, france-income-tax for 2042/2042-C-PRO/2035/2031, france-cotisations for URSSAF/SSI, fr-estimated-tax for prélèvement à la source) to produce a single unified reviewer package containing every worksheet, every form, every brief section, all cross-skill reconciliations, and the final action list with payment instructions, filing instructions, and next-year planning. This is the capstone skill that runs last and produces the final deliverable. MUST be loaded alongside all French content skills listed above. France full-year residents only. Self-employed individuals, micro-entrepreneurs, and sole proprietors only.
-version: 2.0
+description: Final orchestrator skill that assembles the complete French filing package for France-resident self-employed individuals, micro-entrepreneurs, and sole proprietors. Consumes outputs from all French content skills (france-vat-return for TVA CA3/CA12, fr-income-tax for 2042/2042-C-PRO/2035/2031 and prélèvement à la source, fr-social-contributions for URSSAF/SSI) to produce a single unified reviewer package containing every worksheet, every form, every brief section, all cross-skill reconciliations, and the final action list with payment instructions, filing instructions, and next-year planning. This is the capstone skill that runs last and produces the final deliverable. MUST be loaded alongside all French content skills listed above. France full-year residents only. Self-employed individuals, micro-entrepreneurs, and sole proprietors only.
+version: 2.1
 jurisdiction: FR
 tax_year: 2026
-last_updated: 2026-11-14
+last_updated: 2026-11-30
 category: orchestrator
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
@@ -14,16 +14,16 @@ type: router
 
 # France: assembling the self-employed filing package (return assembly)
 
-This skill runs last in the French self-employed stack. It takes the outputs of the content skills, checks them against each other, and assembles one reviewer package and one client action list for a France-resident micro-entrepreneur, entrepreneur individuel or profession libérale. Figures are for tax year 2026. The income tax return filed in spring 2026 (form 2042 with the 2042-C-PRO) covers income of 2025, so the income tax scale, the family-quotient cap, the décote, the micro limits tested on 2023 and 2024 turnover and the 2023 reference-income test for the flat income tax payment govern that return, while the VAT franchise thresholds, the micro-entrepreneur contribution rates, the micro limits for receipts of 2026, the CFE payment dates and the withholding rate applied from September 2026 are those in force during 2026. VAT and social contribution rules are stated as in force on 19 October 2026, read on official pages saved between 19 September and 19 October 2026. By that date the 2026 filing window for 2025 income has closed: a package built now serves a late return, a correction through the online correction service, or the planning of 2026 income that will be declared in 2027.
+This skill runs last in the French self-employed stack. It takes the outputs of the content skills, checks them against each other, and assembles one reviewer package and one client action list for a France-resident micro-entrepreneur, entrepreneur individuel or profession libérale. Figures are for tax year 2026. The income tax return filed in spring 2026 (form 2042 with the 2042-C-PRO) covers income of 2025, so the income tax scale, the family-quotient cap, the décote, the micro limits tested on 2023 and 2024 turnover and the 2023 reference-income test for the flat income tax payment govern that return, while the VAT franchise thresholds, the micro-entrepreneur contribution rates, the micro limits for receipts of 2026, the CFE payment dates and the withholding rate applied from September 2026 are those in force during 2026. The dated source conditions distinguish 2025 income from 2026 payments and planning. Completed primary reads are reused only where their year and population match. As at 30 November 2026 the 2026 filing window for 2025 income has closed: a package built now serves a late return, a correction through the online correction service, or the planning of 2026 income that will be declared in 2027. The final enacted 2027 assessment scale for 2026 income and its final liability are nonusable here; do not substitute the 2025-income scale. Check this point with one of our partner accountants.
 
 ## How this workflow runs
 
 - **Execute all steps without pausing for permission.** Intake and the content skills have already collected the facts for this working paper. Use what they captured, and ask the user again only where something is missing or contradicts itself. Do NOT ask the user "how deep do you want me to go" or "do you want the full package" or any variant. The user asked for their tax returns. Produce them. Do NOT announce how many tokens or tool calls this will take. Do NOT ask which deliverables to prioritise. Produce all deliverables listed in Section 4. If you run out of context mid-execution, finish the computation work first (numbers, positions, flags), then produce whatever formatted outputs you can, and at the very end state clearly which deliverables were not produced and why.
 - **Do NOT re-validate scope that intake already validated.** If `fr-freelance-intake` produced an intake package, trust it. You can cross-check specific numbers during reconciliation, but do not re-interrogate the user about residency, business structure or anything else intake already captured.
 - **Do NOT pause between content skills to check in.** Run them in dependency order (Section 2) without status updates between each one. A single status message at the end is fine.
-- **Self-checks are targets, not blockers.** If a self-check fails, note it in the reviewer brief's open flags section and continue. Do NOT halt the whole workflow because one self-check had an ambiguous answer.
+- **Continue the supported work when a check fails.** Record the failed check and its dependent outputs as pending and nonusable; continue the independent worksheets. Never mark an unreconciled amount as final, instruct its filing/payment or present an incomplete package as complete. Check this point with one of our partner accountants.
 - **Citations go in the final reviewer brief**, not in intermediate computation steps. The user has already been told by the intake skill that the final package needs sign-off by an expert-comptable before filing. State it once in the final output and move on.
-- **Failure mode to avoid:** the skill halts mid-execution and asks the user a meta-question about workflow pacing. If you feel the urge to ask "how should I proceed", pick the most defensible path, proceed, and flag the decision in the reviewer brief so the reviewer can challenge it.
+- **Failure mode to avoid:** the skill halts mid-execution and asks the user a meta-question about workflow pacing. If you feel the urge to ask "how should I proceed", continue the supported independent work, identify the precise missing fact and leave its dependent outcome nonusable. Do not infer unknown tax facts, relief or rates.
 
 ## What this file is
 
@@ -41,42 +41,43 @@ This skill coordinates the content skills, checks that their outputs agree, and 
 
 The skill runs the content skills in this order.
 
-1. **VAT step (`france-vat-return`).** VAT return or franchise en base check. It runs first because the turnover it confirms feeds the income tax declaration. Under the réel normal regime, check or prepare the CA3 returns. Under the réel simplifié regime, check or prepare the annual CA12 and the two instalments. Under the franchise en base, test turnover against the thresholds in the franchise table below and flag any business that crossed one, because VAT then applies (from 1 January of the next year for the basic threshold, from the first day of the overrun for the higher one). `france-vat-return` refuses franchise businesses for the return itself: it still holds the thresholds. Output: VAT collected, VAT deductible, balance, turnover excluding VAT confirmed, any VAT credit.
-2. **Income tax step (`fr-income-tax`, with `fr-personal-income-tax` for the household computation).** The 2042 and 2042-C-PRO, and the professional return (2035 or 2031) if the business is au réel. The turnover excluding VAT must agree with the VAT step. Micro path: the box map in the 2042-C-PRO table below, with the flat allowance of the activity applied automatically. Réel path: the 2035 for BNC or the 2031 for BIC, carried to the 2042-C-PRO. Then the family quotient, the scale, the family-quotient cap and the décote. Output: revenu net imposable, impôt brut, impôt net, balance to pay or refund.
-3. **Social contributions step (`fr-social-contributions`).** Micro-entrepreneur: a single rate on turnover collected, from the micro-entrepreneur table below. Self-employed au réel: provisional contributions based on earlier income, then a regularisation. From the regularisation of the 2025 contributions, after the 2025 income declaration filed in 2026, URSSAF computes contributions and the CSG-CRDS on one reformed base (see the reform table below). Output: contributions due, payments made, shortfall or overpayment, the deductible CSG from the URSSAF attestation.
+1. **VAT step (`france-vat-return`).** VAT return or franchise en base check. It runs first because the turnover it confirms feeds the income tax declaration. Under the réel normal regime, check or prepare the CA3 returns. Under the réel simplifié regime, check or prepare the annual CA12 and the two instalments. Under the franchise en base, test turnover against the thresholds in the franchise table below and flag any business that crossed one, because VAT then applies (from 1 January of the next year for the basic threshold, from the first day of the overrun for the higher one). A franchised business can still owe buyer-paid VAT on relevant purchases; test the actual foreign-purchase/recipient-liability conditions in `france-vat-return` rather than refusing all VAT work. Apply both the total-turnover and relevant services sublimit where activities are mixed, and any valid taxation option. Output: VAT collected, VAT deductible, balance, turnover excluding VAT confirmed, any VAT credit.
+2. **Income tax step (`fr-income-tax`, with `fr-personal-income-tax` for the household computation).** The 2042 and 2042-C-PRO, and the professional return (2035 or 2031) if the business is au réel. Reconcile turnover excluding VAT with the VAT step through an explained bridge for receipts/accrual, exigibility, scope and timing; do not force legally different period bases to equal each other. Micro path: the box map in the 2042-C-PRO table below, with the flat allowance of the activity applied automatically. Réel path: the 2035 for BNC or the 2031 for BIC, carried to the 2042-C-PRO. Then the family quotient, the scale, the family-quotient cap and the décote. Output: revenu net imposable, impôt brut, impôt net, balance to pay or refund.
+3. **Social contributions step (`fr-social-contributions`).** Micro-entrepreneur: the applicable activity/period rate on turnover collected, from the micro table below, with CFP and any valid flat income tax payment separately identified; mixed activities are not one blended rate. Self-employed au réel: provisional contributions based on earlier income, then a regularisation. From the regularisation of the 2025 contributions, after the 2025 income declaration filed in 2026, URSSAF computes contributions and the CSG-CRDS on one reformed base (see the reform table below). Output: contributions due, payments made, shortfall or overpayment, the deductible CSG from the URSSAF attestation.
 4. **Withholding step (`fr-income-tax`, prélèvement à la source).** A self-employed person pays the tax on business income through instalments (acomptes) that the tax administration debits from the bank account, monthly or, under conditions, quarterly. The 2025 return updates the rate applied from September 2026. Output: updated PAS rate, the instalments for the rest of 2026 and for 2027, and whether a modulation request makes sense.
 
 - **CFE (`fr-cfe`).** Run alongside the income tax step: amount, payment dates, first-year exemption.
-- **Upstream failure handling.** If a content skill fails to produce validated output, note the failure in the reviewer brief and continue with the data available rather than halting.
+- **Upstream holds follow the result.** Carry every nonusable condition from a content output into the dependent assembly total, including an unresolved social maximum or startup VAT position. Loading the result in this router never resets its evidence/hold status.
+- **Upstream failure handling.** If a content skill fails to produce validated output, note the failure and dependent figures as pending/nonusable in the reviewer brief; continue only the supported independent work. Check this point with one of our partner accountants.
 
 **Micro regime: limits, allowances and the flat income tax payment**
 
 | Item | Value | Note | Source |
 | --- | --- | --- | --- |
 | Source | all figures below | https://entreprendre.service-public.gouv.fr/vosdroits/F23267 |  |
-| Income received in 2025: overall turnover limit (tested on 2024 or 2023) | EUR 188,700 | "ne doit pas avoir dépassé 188 700 €" | https://entreprendre.service-public.gouv.fr/vosdroits/F23267 |
+| Income received in 2025: ordinary goods/qualifying non-furnished accommodation overall turnover limit (tested on 2024 or 2023) | EUR 188,700 | "ne doit pas avoir dépassé 188 700 €" | https://entreprendre.service-public.gouv.fr/vosdroits/F23267 |
 | Income received in 2025: services and BNC turnover limit (tested on 2024 or 2023) | EUR 77,700 | "ne doit pas avoir dépassé 77 700 €" | same |
-| Income received in 2026: sales of goods and accommodation limit (tested on 2025 or 2024) | EUR 203,100 | "n’a pas dépassé 203 100 €" | same |
+| Income received in 2026: goods/qualifying non-furnished accommodation limit (tested on 2025 or 2024) | EUR 203,100 | "n’a pas dépassé 203 100 €" | same |
 | Income received in 2026: services and BNC limit (tested on 2025 or 2024) | EUR 83,600 | "n’a pas dépassé 83 600 €" | same |
-| Flat allowance, sales of goods and accommodation (BIC) | 71% | "Le taux d'abattement est de 71 %" | same (2026) |
+| Flat allowance, ordinary goods/qualifying non-furnished accommodation (BIC) | 71% | "Le taux d'abattement est de 71 %" | same (2026) |
 | Flat allowance, services (BIC) | 50% | "Le taux d'abattement est de 50 %" | same (2026) |
 | Flat allowance, liberal activity (BNC) | 34% | "Le taux d'abattement est de 34 %" | same (2026) |
 | Minimum allowance | EUR 305 | "Le montant de l’abattement ne peut pas être inférieur à 305 €" | same (2026) |
-| Flat income tax payment rate, trade, catering and accommodation | 1% | "1 % pour les activités de commerce, restauration et logement" | same (2026) |
+| Flat income tax payment rate, trade, catering and qualifying non-furnished accommodation | 1% | "1 % pour les activités de commerce, restauration et logement" | same (2026) |
 | Flat income tax payment rate, other BIC activities | 1.7% | "1,7 % pour les autres activités relevant des BIC" | same (2026) |
 | Flat income tax payment rate, BNC | 2.2% | "ce taux est de 2,2 %" | same (2026) |
-| Flat income tax payment: household reference income of year N-2 must be below (page says 'inférieur à'), single person | EUR 29,579 | "29 579 € pour une personne seule" | same (2026) |
-| Flat income tax payment: household reference income of year N-2 must be below, couple in one tax household | EUR 59,158 | "59 158 € pour une personne en couple" | same (2026) |
+| 2027 flat payment: 2025 household reference income must not exceed, one share | EUR 29,579 | "n’excède pas 29 579 € pour une part de quotient familial" | https://www.impots.gouv.fr/professionnel/questions/en-tant-que-micro-entrepreneur-sous-quelles-conditions-puis-je-opter-pour-l |
+| 2027 flat payment: 2025 household reference income must not exceed, two shares | EUR 59,158 | "59 158€ pour un couple, soit 2 parts" | https://www.impots.gouv.fr/professionnel/questions/en-tant-que-micro-entrepreneur-sous-quelles-conditions-puis-je-opter-pour-l |
 
-The micro regime is lost only where a limit was crossed in BOTH of the two earlier years: the page says the receipts of year N leave the micro regime "uniquement si l’un des seuils a été dépassé pendant 2 années consécutives, en N-1 et en N-2". The allowance replaces actual costs: "ce ne sont donc pas les charges réelles qui sont déduites".
+The micro regime is lost only where a limit was crossed in BOTH of the two earlier years: the page says the receipts of year N leave the micro regime "uniquement si l’un des seuils a été dépassé pendant 2 années consécutives, en N-1 et en N-2". The allowance replaces actual costs: "ce ne sont donc pas les charges réelles qui sont déduites". Apply the EUR 305 minimum by actual qualifying category, limited to receipts so it cannot create a micro deficit. Furnished accommodation is not covered by the ordinary goods ceiling/71% allowance: 2025 classified-tourism/chambres-d’hôtes reference ceiling is EUR 77,700, 2026 EUR 83,600, with 50% allowance; unclassified tourism is EUR 15,000 with 30%. Apply the mixed global and category tests; detailed rental returns remain with the named rental companion.
 
-The flat-payment limit is tied to the scale. The brochure defines it as the top of the second band of the scale of year N-2 ('la limite supérieure de la deuxième tranche du barème de l'impôt sur les revenus de l'année 2023, soit 28 797 €' for 2025 income). F23267 prints 29 579 € against 'l'année N-2' without naming the year of the option; impots.gouv.fr prints a different amount for the option taken in 2026, in the table below. Test each year against the brochure rule and the two pages, and flag the disagreement; `fr-freelance-intake` carries both figures.
+The flat-payment reference ceiling is year-specific: for 2025 income use 2023 RFR and EUR 28,797 per share; for 2026 use 2024 RFR and EUR 29,315; for 2027 use 2025 RFR and EUR 29,579. The last figure is not a conflicting 2026 ceiling. The test is not-exceeding, increased 50% per half share or 25% per quarter share, with cumulative micro-fiscal/micro-social eligibility and an effective option (DGFiP professional conditions page in Sources).
 
 | Item | Value | Note | Source |
 | --- | --- | --- | --- |
-| Source | all figures below | https://www.impots.gouv.fr/particulier/questions/comment-declarer-les-revenus-provenant-de-mon-activite-dauto-entrepreneur |  |
-| Option taken in 2026: 2024 reference income must be below, single person (1 share) | EUR 29,315 | "opter pour le « versement libératoire » auprès de l’Urssaf en 2026 ... Votre revenu fiscal de référence (RFR) de 2024 est inférieur au plafond suivant : 29 315 € pour une personne seule (1 part)" | https://www.impots.gouv.fr/particulier/questions/comment-declarer-les-revenus-provenant-de-mon-activite-dauto-entrepreneur |
-| Option taken in 2026: same test, couple (2 shares) | EUR 58,630 | "58 630 € pour un couple (2 parts)" | same |
+| Source | all figures below | https://www.impots.gouv.fr/professionnel/questions/en-tant-que-micro-entrepreneur-sous-quelles-conditions-puis-je-opter-pour-l |  |
+| 2026 flat payment: 2024 reference income must not exceed, single person (1 share) | EUR 29,315 | "n’excède pas 29 315 € pour une part de quotient familial" | https://www.impots.gouv.fr/professionnel/questions/en-tant-que-micro-entrepreneur-sous-quelles-conditions-puis-je-opter-pour-l |
+| 2026 flat payment: same test, couple (2 shares) | EUR 58,630 | "58 630 € pour un couple, soit 2 parts" | https://www.impots.gouv.fr/professionnel/questions/en-tant-que-micro-entrepreneur-sous-quelles-conditions-puis-je-opter-pour-l |
 
 **The 2042-C-PRO for income of 2025: boxes and the flat-payment test**
 
@@ -86,9 +87,9 @@ The flat-payment limit is tied to the scale. The brochure defines it as the top 
 | Flat income tax payment on 2025 income: 2023 reference income per family-quotient share must not exceed | EUR 28,797 | "28 797 €. Cette limite est majorée de 50 % par demi-part" | https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2026/pdf_som/11-revenus_non_salaries_161a182.pdf |
 | Increase of that limit per extra half share | 50% | "28 797 €. Cette limite est majorée de 50 % par demi-part" | same (income of 2025) |
 
-Box map from the same brochure chapter (declarant 1 shown; declarant 2 and dependants use the next letters):
+Box map checked against the official 2026 2042-C-PRO (income 2025; declarant 1 shown). Use the actual form’s labelled declarant/dependant columns, not a guessed letter sequence. Nonprofessional furnished rentals have separate boxes and remain with `fr-rental-income`:
 
-- Micro-BIC without the flat payment: sales at 5KO, services and furnished lettings at 5KP (the brochure refers to the "chiffre d’affaires déclaré lignes 5KO à 5MO ou 5KP à 5MP").
+- Professional micro-BIC without the flat payment: sales at 5KO, services and professional furnished lettings at 5KP (the brochure refers to the "chiffre d’affaires déclaré lignes 5KO à 5MO ou 5KP à 5MP").
 - Micro-BNC without the flat payment: receipts collected in 2025 at 5HQ ("lignes 5HQ, 5IQ, 5JQ le montant des recettes encaissées en 2025").
 - Micro-entrepreneur with the flat payment: BIC sales at 5TA, BIC services at 5TB, BNC at 5TE. For the BIC boxes the brochure says the turnover is the one already shown to URSSAF "dans les déclarations mensuelles ou trimestrielles souscrites".
 - Réel BNC (déclaration contrôlée): revenus imposables at 5QC. Réel BIC: revenus imposables at 5KC.
@@ -130,8 +131,8 @@ The other family-quotient caps (single parent, shared custody, the extra reducti
 | VAT output | Income tax input | Rule |
 | --- | --- | --- |
 | CA3 or CA12 total turnover excluding VAT | 2042-C-PRO declared turnover, or 2035 or 2031 receipts | Must match to the euro, or the difference is explained |
-| Franchise en base: turnover declared | 2042-C-PRO micro boxes (5KO, 5KP, 5HQ, or 5TA, 5TB, 5TE with the flat payment) | Turnover declared to URSSAF equals turnover on the 2042-C-PRO |
-| Réel: turnover excluding VAT from the VAT returns | 2035 receipts or 2031 turnover | VAT-declared and income-declared turnover must reconcile |
+| Franchise en base: turnover declared | 2042-C-PRO micro boxes (5KO, 5KP, 5HQ, or 5TA, 5TB, 5TE with the flat payment) | Reconcile actual same-period receipts; identify any tax-declared receipts excluded/exempt from the social declaration rather than forcing equal totals |
+| Réel: turnover excluding VAT from the VAT returns | 2035 receipts or 2031 turnover | VAT-declared and income-declared turnover must reconcile through the documented timing/scope bridge |
 
 If they do not match, flag it for the reviewer. Common causes: receipts basis against invoice basis (cash against accrual timing), credit notes (avoirs), and foreign income outside French VAT.
 
@@ -151,10 +152,10 @@ The page says these thresholds are unchanged for 2026 and that the single lower 
 
 | URSSAF input | Income tax input | Rule |
 | --- | --- | --- |
-| Micro-entrepreneur: total turnover declared monthly or quarterly | 2042-C-PRO micro boxes | Must match exactly |
-| Self-employed au réel: the income used for the contribution base | 2035 or 2031 result | From the 2025 regularisation the base is the reformed single base in the table below, not the old base that added the contributions back |
+| Micro-entrepreneur: turnover declared monthly or quarterly | 2042-C-PRO micro boxes | Reconcile same-period gross receipts, including explained tax/social scope differences |
+| Self-employed au réel: the income used for the contribution base | 2035 or 2031 result | From the 2025 regularisation the base is the reformed single base in the table below, under the statutory gross-base/add-back rules and capped/floored 26% allowance; do not multiply a net tax result by 74% without reconciliation |
 
-If they do not match, check timing first. The micro-entrepreneur declares turnover collected (encaissé) to URSSAF, monthly or quarterly, even when it is nil. If the 2042-C-PRO equals the URSSAF total, the check passes. If not, reconcile and explain the difference.
+If they do not match, check timing first. The micro-entrepreneur declares turnover collected (encaissé) to URSSAF, monthly or quarterly, even when it is nil. The 2042-C-PRO can require turnover/receipts exempted or deducted for social-contribution purposes: include those in the tax field where the brochure requires it. Equality alone does not prove correct scope. Reconcile the actual gross receipts and document every permitted timing/scope difference.
 
 **Micro-entrepreneur contribution rates in force in 2026**
 
@@ -177,7 +178,7 @@ If they do not match, check timing first. The micro-entrepreneur declares turnov
 | Training contribution, traders | 0.1% | "Artisans 0,3 % Commerçants 0,1 %" | same (2026) |
 | Training contribution, liberal professions | 0.2% | "Professions libérales réglementées et professions libérales non réglementées 0,2 %" | same (2026) |
 
-The page heads the full rates "A compter du 1/01/2026": they are the rates in force during 2026, for mainland France (the page prints separate overseas rates). For turnover collected in 2025, take the rate from the client's URSSAF statements and `fr-social-contributions`, not from this table. The Acre column is chosen by the date the activity STARTED, and the reduced rate runs "Jusqu'à la fin du 3ème trimestre civil suivant celui de la date d'inscription". It is a reduced rate for that period, not a flat half reduction for four quarters.
+The page heads the full rates "A compter du 1/01/2026": they are the rates in force during 2026, for mainland France (the page prints separate overseas rates). For turnover collected in 2025, take the rate from the client's URSSAF statements and `fr-social-contributions`, not from this table. The Acre column is chosen by the date the activity STARTED, and the reduced rate runs "Jusqu'à la fin du 3ème trimestre civil suivant celui de la date d'inscription". Apply actual Acre eligibility/grant, the applicable affiliation-period receipts cap after micro allowance corresponding to PASS and the statutory nonexempt floor. An endpoint alone does not grant unlimited reduced-rate turnover. The rate is not a universal half reduction for four quarters.
 
 **Self-employed au réel: the reformed base**
 
@@ -186,7 +187,7 @@ The page heads the full rates "A compter du 1/01/2026": they are the rates in fo
 | Source | all figures below | https://www.urssaf.fr/accueil/independant/comprendre-payer-cotisations/reforme-cotisations-independants.html |  |
 | Flat allowance on the single base | 26% | "le revenu brut abattu de 26 %" | https://www.urssaf.fr/accueil/independant/comprendre-payer-cotisations/reforme-cotisations-independants.html (2026) |
 
-The page says the new base and scales apply "à compter de la régularisation des cotisations de l’année 2025 (après la déclaration des revenus 2025, en 2026)". The rate scales are in `fr-social-contributions`.
+The page says the new base and scales apply "à compter de la régularisation des cotisations de l’année 2025 (après la déclaration des revenus 2025, en 2026)". The rate scales, gross-base reconciliation, 1.76%-PASS allowance floor and 130%-PASS cap are in `fr-social-contributions`; confirm their actual income period. This table is not authority for an unconditional 74% shortcut.
 
 ### Cross-check 3: social contributions and income tax deductibility
 
@@ -206,7 +207,9 @@ The page says the new base and scales apply "à compter de la régularisation de
 
 URSSAF prints no deductible and non-deductible split for earned income on that page. It says it sends an attestation de versement de la CSG-CRDS that "détaille les versements effectués et notamment le montant déductible de la CSG". Use that document. The 2042 brochure describes box 6DE as "CSG déductible connue, calculée sur les revenus du patrimoine" (https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2026/pdf_som/12-charges_ded_rev_225a236.pdf).
 
-If an expense is deducted on the 2035 or 2031 and is also covered by a micro allowance, it is counted twice. Flag it for the reviewer.
+For Madelin/article154bis, establish the actual qualifying contract/risk, statutory profit base, year PASS and period before applying its specific ceiling. Nonstandard/negative-profit limits and unverified contract eligibility remain nonusable; do not infer a ceiling or deduction from the debit. Check this point with one of our partner accountants.
+
+If an expense is deducted on the 2035 or 2031 and is also covered by a micro allowance, it is counted twice. Flag it for the reviewer. Apply the actual recognition-year rules from the social/income companions; a URSSAF debit or bank narration alone does not establish a deductible amount.
 
 ### Cross-check 4: VAT input tax and income tax deductions agree
 
@@ -214,10 +217,10 @@ If an expense is deducted on the 2035 or 2031 and is also covered by a micro all
 | --- | --- | --- |
 | Recoverable VAT (réel simplifié or réel normal) | Claimed on the CA3 or CA12 as deductible VAT | NOT an income tax deduction: the expense is recorded excluding VAT |
 | VAT under the franchise en base | No VAT recovery | Part of the cost: the expense is recorded including VAT |
-| Blocked VAT (passenger cars, gifts above the low-value limit) | Not claimed | Added to the cost: the amount including VAT is deducted |
-| VAT on fixed assets (réel regime) | Deductible on the CA3 or CA12 | The asset is recorded excluding VAT and depreciated |
+| Blocked VAT (ordinary passenger/mixed-design cars or gifts failing the low-value exception) | Not claimed, subject to actual statutory exceptions | Included in evidenced cost; deduct or capitalise only under the applicable professional-income rules and limitations |
+| VAT on fixed assets (réel regime) | Deductible on the CA3 or CA12 | The qualifying asset cost excludes recovered VAT; capitalisation, depreciation and any applicable immediate-expense tolerance follow the income-tax rules |
 
-The low-value gift limit is set by art. 28-00 A of annex IV to the CGI and is measured "toutes taxes comprises", per object and per year for one beneficiary (https://bofip.impots.gouv.fr/bofip/1196-PGP.html). That page does not print the amount: take it from `france-vat-return`. If an expense is claimed excluding VAT on the income side while the VAT was not recovered, the VAT is lost. Flag it for the reviewer.
+The low-value gift limit is set by art. 28-00 A of annex IV to the CGI and is measured "toutes taxes comprises", per object and per year for one beneficiary (https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006069569/LEGISCTA000006179225/2026-10-29). Take the actual applicable amount and full eligibility conditions from the proved `france-vat-return` output; this assembly does not certify a gift solely from its payment label. If legally unrecoverable VAT is omitted from an otherwise eligible expense or asset cost, the income-tax cost may be understated. Actual deductibility, capitalisation, depreciation and private-use restrictions still apply.
 
 ### Cross-check 5: CFE and other local taxes
 
@@ -231,11 +234,11 @@ The low-value gift limit is set by art. 28-00 A of annex IV to the CGI and is me
 | Item | Value | Note | Source |
 | --- | --- | --- | --- |
 | Source | all figures below | https://entreprendre.service-public.gouv.fr/vosdroits/F23547 |  |
-| Exempt where turnover excluding VAT of year N-2 did not exceed | EUR 5,000 | "n'a pas dépassé 5 000 €" | https://entreprendre.service-public.gouv.fr/vosdroits/F23547 (2026) |
-| Prior-year CFE above which an instalment is due | EUR 3,000 | "CFE supérieure à 3 000 € L'entreprise doit verser un acompte égal à 50 %" | same (2026) |
-| Instalment, as a share of the prior-year CFE | 50% | "L'entreprise doit verser un acompte égal à 50 % de la CFE versée l'année précédente" | same (2026) |
+| Minimum-base CFE exemption only: reference turnover at or below (normally N-2; startup reference/prorating rules apply) | EUR 5,000 | "n'a pas dépassé 5 000 €" | https://entreprendre.service-public.gouv.fr/vosdroits/F23547 (2026) |
+| Prior-year CFE/IFER assessment at or above which an instalment is due, per establishment, unless monthly payment chosen | EUR 3,000 | "égal ou supérieur à 3 000 €" | https://bofip.impots.gouv.fr/bofip/291-PGP.html/identifiant=BOI-IF-CFE-40-10-20240925 |
+| Instalment, as a share of the applicable prior CFE/IFER/additional-tax reference assessment | 50% | "L’acompte est égal à 50 % du montant de la CFE, de l’IFER et des taxes additionnelles mises en recouvrement au titre de l’année précédente." | https://bofip.impots.gouv.fr/bofip/291-PGP.html/identifiant=BOI-IF-CFE-40-10-20240925 |
 
-A business is exempt from CFE in the year it is created, and its base is halved the following year. Where the prior-year CFE was above the instalment threshold, the instalment is due "en général entre le 26 mai et le 16 juin (inclus)" and the balance by 15 December; otherwise the whole CFE is due by 15 December. A micro-entrepreneur pays the CCI part of the CFE through the URSSAF auto-entrepreneur account. The minimum base is a range set by the commune: `fr-cfe` holds it.
+For a qualifying creation, CFE is exempt until 31 December of the creation year and the base is halved the following year. EUR 5,000 relief concerns minimum-base assessments, not every CFE assessment. A non-monthly payer whose prior CFE/IFER assessment is at least EUR 3,000 per establishment pays 50% of the applicable prior CFE/IFER/additional-tax assessment by 15 June, with the weekend/holiday bridge; the assessment must have been put into collection before 1 April. The balance is due by 15 December. Verify the actual notice/account. Micro businesses pay separate chamber taxes (TCCI/TCMA where applicable) through the social organism; these are not CFE and do not appear on its notice. The minimum base is a range set by the commune: `fr-cfe` holds it. Current BOI-IF-CFE-40-10 (25 September 2024) resolves the older summary’s strict-greater-than wording at exactly EUR 3,000; use its inclusive test and actual conditions.
 
 **CVAE thresholds**
 
@@ -243,7 +246,9 @@ A business is exempt from CFE in the year it is created, and its base is halved 
 | --- | --- | --- | --- |
 | Source | all figures below | https://bofip.impots.gouv.fr/bofip/839-PGP.html |  |
 | Turnover above which a business is within the CVAE (page: 'supérieur à') | EUR 152,500 | "seuil d’assujettissement à la CVAE (152 500 €)" | https://bofip.impots.gouv.fr/bofip/839-PGP.html (2026) |
-| Turnover below which the CVAE rate is nil | EUR 500,000 | "< 500 000 € 0 %" | same (2026) |
+| Turnover at or below which the CVAE rate is nil (liability/relief and reporting remain distinct) | EUR 500,000 | "< 500 000 € 0 %" | same (2026) |
+
+At exactly EUR 500,000 the first progressive-rate formula also gives zero; reporting and any minimum/relief conditions remain separate from that arithmetic. Route the actual CVAE assessment to `fr-cfe`.
 
 If a micro-entrepreneur claims the CFE as a deduction, it is an error: the micro regime uses the flat allowance only.
 
@@ -254,9 +259,9 @@ If a micro-entrepreneur claims the CFE as a deduction, it is an error: the micro
 | Option made | For 2025 income, the 2023 reference income per share is at or below the limit in the 2042-C-PRO table, raised per extra half share as that table states |
 | Payments made | Equal the rate for the activity in the micro table times the turnover declared to URSSAF |
 | 2042-C-PRO | Turnover still reported, at 5TA, 5TB or 5TE, but NOT taxed again on the scale |
-| Household computation | The turnover subject to the flat payment does not enter the scale but is used for the reference income |
+| Household computation | The validly flat-paid profit is not taxed again at ordinary scale rates, but the net profit after its micro allowance enters RFR, retirement-ceiling and effective-rate calculations for other household income |
 
-If the option was made but the reference-income test fails, flag it at once: the flat payment cannot apply and the income is taxed on the scale. Confirm the consequence in `fr-income-tax` before stating it to the client.
+If eligibility failed, flag ordinary-scale reclassification and reconcile tax already paid: the 2026 brochure directs 2025 nonliberatory payments to 8UY as a credit, refundable for any excess. Confirm the actual failed condition, period and return fields before filing; social contributions are not that income-tax credit.
 
 ## Section 4: Final reviewer package contents
 
@@ -390,12 +395,12 @@ If the option was made but the reference-income test fails, flag it at once: the
 
 ## Planning Notes for 2026
 - PAS rate update and the instalment schedule
-- URSSAF provisional contributions for 2026 (based on 2025 income)
+- URSSAF provisional contributions for 2026 (initially 2024, then adjusted to 2025 after declaration, with any evidenced estimate request); retain final 2025 regularisation separately
 - VAT franchise and micro limits for 2026 receipts (the 2026 rows of the tables)
 - Depreciation continuing into 2026
-- Flat income tax payment for 2027: option with URSSAF by 30 September 2026
+- Flat income tax payment for 2027: ordinary URSSAF option by 30 September 2026 (now passed); check any applicable creation-year last-day-third-following-month exception and actual option
 - CFE: any base change, relief or new commune
-- Electronic invoices: from 1 September 2026 every business must receive invoices in electronic form once its supplier is obliged to issue them that way (france-einvoice)
+- Electronic invoices: from 1 September 2026 established French VAT-taxable persons within the reform, including franchise businesses, must be able to receive electronic invoices; actual issue/reporting scope, exclusions and phased dates come from the VAT/e-invoice companion (france-einvoice)
 - Any 2026 finance law or social security financing law change
 
 ## Client Action List
@@ -404,29 +409,29 @@ If the option was made but the reference-income test fails, flag it at once: the
 
 ### Client action list
 
-**Income tax return for 2025 income.** The online deadlines in 2026 were Thursday 21 May (départements 01 to 19 and non-residents), Thursday 28 May (départements 20 to 54) and Thursday 4 June (départements 55 to 974 and 976); the paper deadline was Tuesday 19 May 2026 (https://www.impots.gouv.fr/les-modalites-de-la-declaration-de-revenus-en-2026). Those dates have passed. After the tax notice arrives, "Corriger ma déclaration en ligne" is open for 2025 income from mid-August 2026 until mid-December 2026. A return not yet filed is late: see the surcharge and interest tables in the method below.
+**Income tax return for 2025 income.** The online deadlines in 2026 were Thursday 21 May (départements 01 to 19 and non-residents), Thursday 28 May (départements 20 to 54) and Thursday 4 June (départements 55 to 974 and 976); the paper deadline was Tuesday 19 May 2026 (https://www.impots.gouv.fr/les-modalites-de-la-declaration-de-revenus-en-2026). Those dates have passed. After the tax notice arrives, "Corriger ma déclaration en ligne" is open for 2025 income from 29 July to 30 November 2026 inclusive for eligible online/automatic declarants (the specific Economy Ministry correction notice in Sources supersedes the older overview). Do not promise this online service after 30 November or to an ineligible filer; use the appropriate supported correction/claim route. A return not yet filed is late: see the surcharge and interest tables in the method below.
 
 **Balance of income tax.** The balance is debited as set out in the table below, and the same return sets the PAS rate applied from September 2026.
 
 | Item | Value | Note | Source |
 | --- | --- | --- | --- |
 | Source | all figures below | https://www.impots.gouv.fr/les-modalites-de-la-declaration-de-revenus-en-2026 |  |
-| Balance below this amount: one debit in September 2026 | EUR 300 | "en un seul prélèvement en septembre 2026 si le montant est inférieur à 300€" | https://www.impots.gouv.fr/les-modalites-de-la-declaration-de-revenus-en-2026 |
+| Balance at or below this amount: one debit in September 2026 | EUR 300 | "Jusqu’à 300 € : en 1 fois en septembre" | https://www.service-public.gouv.fr/particuliers/vosdroits/F34009 |
 | Balance above this amount: four monthly debits, September to December | EUR 300 | "en quatre prélèvements mensuels (de septembre à décembre) si le montant est supérieur à 300€" | same (2026) |
 
 **VAT.**
 - CA3 (réel normal): monthly, or every three months where the VAT due each year is below the amount in the table below, on the date in the DGFiP schedule (`france-vat-return` holds the schedule).
-- CA12 (réel simplifié): the annual return at the latest on the second working day after 1 May, or within three months of the year end where the accounting year does not end on 31 December. For a 31 December year end, instalments in July and December as shares of the prior year's VAT, with the balance paid with the return in May.
+- CA12 (réel simplifié): the annual return at the latest on the second working day after 1 May, or within three months of the year end where the accounting year does not end on 31 December. For a 31 December year end, instalments in July and December as shares of the prior year's VAT, with the balance paid with the return in May. These are 2026 simplified-regime rules. Enacted abolition from 1 January 2027 requires a transition check: a calendar-year business files its final 2026 CA12 by 4 May 2027 and does not project July/December simplified instalments into 2027. A non-calendar year spanning 31 December 2026 has its own statutory transition; use the proved VAT companion. Do not infer the new CA3 frequency without the actual facts.
 
 | Item | Value | Note | Source |
 | --- | --- | --- | --- |
 | Source | all figures below | https://entreprendre.service-public.gouv.fr/vosdroits/F23566 |  |
-| July instalment, share of prior-year VAT | 55% | "l'entreprise doit verser 55 % de la taxe due l'année précédente" | https://entreprendre.service-public.gouv.fr/vosdroits/F23566 (2026) |
-| December instalment, share of prior-year VAT | 40% | "l'entreprise doit verser 40 % de la taxe due l'année précédente" | same (2026) |
-| Prior-year VAT below which no instalments are due | EUR 1,000 | "un montant de TVA inférieur à 1 000 € l'année précédente est dispensée" | same (2026) |
+| 2026 July instalment, share of prior-year VAT before fixed-asset VAT deduction | 55% | "l'entreprise doit verser 55 % de la taxe due l'année précédente" | https://entreprendre.service-public.gouv.fr/vosdroits/F23566 (2026) |
+| 2026 December instalment, share of prior-year VAT before fixed-asset VAT deduction | 40% | "l'entreprise doit verser 40 % de la taxe due l'année précédente" | same (2026) |
+| Prior-year VAT before deduction of fixed-asset VAT below which no instalments are due | EUR 1,000 | "un montant de TVA inférieur à 1 000 € l'année précédente est dispensée" | same (2026) |
 | Annual VAT due below which a réel normal return is quarterly | EUR 4,000 | "le montant de la TVA exigible chaque année est inférieur à 4 000 €" | same (2026) |
 
-**URSSAF, micro-entrepreneur.** Declare turnover collected each month or each quarter on the URSSAF auto-entrepreneur portal, even when it is nil. URSSAF's own example: the declaration for March is due on 30 April, moved to the next working day when that falls on a weekend or public holiday. On the quarterly option the page's first-declaration table gives the due dates 31 July (January to March), 31 October (April to June), 31 January of the next year (July to September) and 30 April of the next year (October to December) (https://www.autoentrepreneur.urssaf.fr/portail/accueil/sinformer-sur-le-statut/lessentiel-du-statut.html).
+**URSSAF, micro-entrepreneur.** Declare collected turnover monthly or quarterly, including zero. For ordinary subsequent periods: March monthly turnover is due 30 April; quarterly January–March is due 30 April, April–June 31 July, July–September 31 October, October–December 31 January following. First declarations have a separate startup deferral: the first monthly return covers the start/restart month plus the next three calendar months, then is due by the end of the following month; quarterly it covers the start/restart quarter plus the next calendar quarter, then is due by the end of the following month (CSS R613-8/R613-12; ServicePublic F23257). Do not apply the old first-declaration table as recurring quarter deadlines. Normally use the applicable weekend/public-holiday extension, but September/Q3 2026 was exceptionally due Saturday 31 October 2026 at 23:59, not 2 November (dated notice A19087). Verify the actual portal period/account.
 
 **URSSAF, self-employed au réel.** Provisional 2026 contributions are debited monthly or quarterly; the 2025 regularisation follows the income declaration and appears in the updated schedule (`fr-social-contributions`).
 
@@ -437,7 +442,7 @@ If the option was made but the reference-income test fails, flag it at once: the
 **Ongoing.**
 1. Issue invoices with the mandatory mentions (`france-vat-return`, `france-einvoice`).
 2. Keep the books and supporting documents for the periods in the retention table below.
-3. Keep the accounting entries file (FEC) ready if au réel (`france-bookkeeping`).
+3. Route the actual FEC obligation/format and accounting-system facts to `france-bookkeeping`; do not infer the requirement from the income-tax regime alone.
 4. Watch the franchise en base threshold during the year.
 5. File the intra-EU statements if supplying services to EU businesses (`france-vat-return`).
 6. Watch the micro limits for a possible change of regime.
@@ -447,14 +452,16 @@ If the option was made but the reference-income test fails, flag it at once: the
 | Document | Period | Note |
 | --- | --- | --- |
 | Source | all periods below | https://entreprendre.service-public.gouv.fr/vosdroits/F10029 |
-| Books and registers, and supporting documents such as invoices | 10 years from the close of the financial year | "10 ans à partir de la clôture de l'exercice" |
-| Documents open to the tax administration's rights of inspection | 6 years | "doivent être conservés pendant un délai de 6 ans" |
+| Books/registers and supporting invoices within the commercial accounting duty | 10 years from the close of the financial year | "10 ans à partir de la clôture de l'exercice" |
+| Documents open to the tax administration's rights of inspection | 6 years | "doivent être conservés pendant un délai de six ans" |
+
+The six-year tax period starts with the last recorded operation or establishment of the document; retain electronic originals electronically under LPF L102 B. The commercial ten-year period is not a universal destruction date for every noncommercial/micro record. Longer applicable periods and special cases must be established before destruction; an unresolved retention/destruction outcome is nonusable. Check this point with one of our partner accountants.
 
 ## Section 5: Refusals
 
-- **R-FR-A1.** An upstream skill did not run. Name it. This is a warning, not a hard stop: continue with the data available and flag the gap.
-- **R-FR-A2.** An upstream self-check failed. Name the check and note it in the reviewer brief. Continue.
-- **R-FR-A3.** A cross-skill reconciliation failed. Name it and describe the difference. Flag it for the reviewer but continue.
+- **R-FR-A1.** An upstream skill did not run. Name it. Continue supported independent worksheets, but leave the missing upstream amount and dependent outputs nonusable; never certify a complete filing package from missing data.
+- **R-FR-A2.** An upstream self-check failed. Name the check and dependent pending outcomes in the reviewer brief; continue supported independent work. No final filing/payment instruction may rely on the failed outcome.
+- **R-FR-A3.** A cross-skill reconciliation failed. Name it and describe the difference. Flag it and dependent amounts as nonusable for the reviewer while continuing supported independent work.
 - **R-FR-A4.** Intake incomplete. Specific missing items prevent computation. List what is missing and ask the user for that data point.
 - **R-FR-A5.** Out-of-scope item found during assembly, for example SCI income, agricultural activity or a foreign pension. Flag it and leave it out of the computation.
 - **R-FR-A6.** Franchise en base threshold crossed. A critical flag, not a refusal. The computation continues, but the reviewer brief must warn prominently that VAT applies and that earlier invoices may need correcting.
@@ -463,7 +470,7 @@ If the option was made but the reference-income test fails, flag it at once: the
 
 - **Check FR-1.** All upstream skills ran: `france-vat-return`, `fr-income-tax`, `fr-social-contributions` produced output, and the PAS update was produced or computed from the income tax output.
 - **Check FR-2.** VAT turnover matches the income declaration, to the euro or with the difference explained, across the VAT return and the 2042-C-PRO, 2035 or 2031.
-- **Check FR-3.** URSSAF turnover matches the income declaration. Micro-entrepreneur: total turnover declared to URSSAF equals the 2042-C-PRO micro boxes. Self-employed au réel: the result flows into the reformed base.
+- **Check FR-3.** URSSAF turnover matches the income declaration. Micro-entrepreneur: reconcile gross same-period receipts and any evidenced social-exempt/tax-declared adjustments with the 2042-C-PRO micro boxes. Self-employed au réel: the result flows into the reformed base.
 - **Check FR-4.** The right micro allowance is applied, from the micro table, with the minimum allowance respected and no mixing between activities.
 - **Check FR-5.** The family quotient is right: shares match marital status, children and the single-parent half share.
 - **Check FR-6.** The scale is applied to the right income: revenu net imposable divided by shares, each band from the scale table, then multiplied back by the shares, then the cap and the décote.
@@ -478,7 +485,7 @@ If the option was made but the reference-income test fails, flag it at once: the
 ## Section 7: Output files
 
 - **Three output files.**
-  1. `[client_slug]_2025_france_master.xlsx`: one workbook holding every worksheet and form. Sheets: Cover, VAT (CA3 or CA12, or the franchise check), 2042-C-PRO (micro or réel), Scale and Family Quotient, 2035 or 2031 (if réel), Social Contributions, CFE, PAS Update, Cross-Check Summary. Use live formulas where possible: the 2042-C-PRO turnover references the VAT turnover cell, the micro allowance is computed automatically, and the bands are computed from the revenu net imposable. Check there are no #REF! errors. Check the computed values match the computation model to the euro before shipping.
+  1. `[client_slug]_2025_france_master.xlsx`: one workbook holding every worksheet and form. Sheets: Cover, VAT (CA3 or CA12, or the franchise check), 2042-C-PRO (micro or réel), Scale and Family Quotient, 2035 or 2031 (if réel), Social Contributions, CFE, PAS Update, Cross-Check Summary. Use live formulas where possible: the 2042-C-PRO turnover references the VAT turnover cell, the micro allowance is computed automatically, and the bands are computed from the revenu net imposable. Check there are no #REF! errors. Check supported computed values against the model; label provisional amounts and missing upstream rounding/eligibility outcomes. Do not certify a final rounded household liability until the applicable rounding method and all dependent inputs are established. Check this point with one of our partner accountants.
   2. `reviewer_brief.md`: one markdown file covering every part of Section 4: executive summary, VAT, income tax, contributions, CFE, PAS, reconciliation, flags, positions, planning notes.
   3. `client_action_list.md`: one markdown file with the step-by-step actions: filings and payments still open, the VAT calendar, the URSSAF calendar, CFE dates, the PAS update and the ongoing reminders.
 - If execution runs out of context mid-build, produce whatever is complete, then state at the end which of the three files were not produced or are partial. Place the files in the outputs folder of the environment and present them to the user at the end.
@@ -494,8 +501,8 @@ If the option was made but the reference-income test fails, flag it at once: the
 1. PDF form filling is not automated. The reviewer uses the worksheets to fill the official forms on impots.gouv.fr.
 2. E-filing is done by the reviewer or the client on impots.gouv.fr, not by this skill.
 3. Payment is the client's responsibility; the skill gives instructions and amounts only.
-4. An EURL taxed to income tax is supported but not deeply tested. Its professional return (2031 or 2035 depending on BIC or BNC) may need manual adjustment for the manager's pay and contributions.
-5. Depreciation over several years assumes the prior-year schedule is provided. If not, only the current year's acquisitions are depreciated.
+4. An IR-taxed EURL remains in scope, but its specific manager-remuneration/contribution allocation is not certified here. Leave that adjustment and its dependent liability nonusable rather than treating a payment label as deductible. Check this point with one of our partner accountants.
+5. Depreciation over several years assumes the prior-year schedule is provided. If absent, compute only supported current acquisitions and mark missing opening assets/carryforwards and dependent final profit nonusable; do not certify an incomplete depreciation schedule. Check this point with one of our partner accountants.
 6. Foreign-source income and tax treaty relief are out of scope.
 7. Rental income (2044) is noted in the household total, but the 2044 itself is out of scope (`fr-rental-income`).
 8. Gains on property are out of scope.
@@ -511,7 +518,7 @@ If the option was made but the reference-income test fails, flag it at once: the
 4. **Fill the 2042-C-PRO and the 2042.** Use the box map and the flat-payment test from the brochure (https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2026/pdf_som/11-revenus_non_salaries_161a182.pdf), then the scale (https://www.service-public.gouv.fr/particuliers/vosdroits/F1419), the family-quotient cap (https://bofip.impots.gouv.fr/bofip/2494-PGP.html/identifiant=BOI-IR-LIQ-20-20-20-20260407) and the décote (https://bofip.impots.gouv.fr/bofip/2495-PGP.html/identifiant=BOI-IR-LIQ-20-20-30-20260407).
 5. **Set the balance and the PAS.** Balance debits and the September 2026 rate update as on the 2026 declaration page (https://www.impots.gouv.fr/les-modalites-de-la-declaration-de-revenus-en-2026); instalments for the self-employed and modulation as on the PAS page (https://www.service-public.gouv.fr/particuliers/vosdroits/F34009).
 6. **Check the CFE.** Exemption, first-year rule and payment dates (https://entreprendre.service-public.gouv.fr/vosdroits/F23547).
-7. **If the return is late or wrong.** Use the online correction service while it is open (https://www.impots.gouv.fr/les-modalites-de-la-declaration-de-revenus-en-2026). A return filed late of the taxpayer's own accord, before any formal demand, carries the surcharge in the table below on the tax it shows, plus interest for each month of delay; after a mise en demeure the rate is higher, and `fr-tax-audit` holds it.
+7. **If the return is late or wrong.** Use the online correction service while it is open (https://www.impots.gouv.fr/les-modalites-de-la-declaration-de-revenus-en-2026). A late original return ordinarily falls under CGI1728 (10% base rate, with actual demand/30-day and hidden-activity conditions for higher rates). Interest under CGI1727 is separate, with its own accrual, tolerance and applicable good-faith correction rules. Do not charge every elapsed calendar month or assume every spontaneous correction is a late original return; use `fr-income-tax` and `fr-tax-audit` for the actual facts.
 
 | Item | Value | Note | Source |
 | --- | --- | --- | --- |
@@ -544,37 +551,49 @@ If the option was made but the reference-income test fails, flag it at once: the
 
 ## Sources
 
+Selected primary reads are reused only for matching operative years/populations. Original dates are preserved; a locator or later route note is not a new read. Earlier automatic figure summaries are replaced by actual scopes. Unavailable source routes do not constitute completed new reads.
 
 | Source and what was read | Official URL | Read on |
 |---|---|---|
-| (micro regime, checked 13 May 2026 by the site, read 2026-10-31): read for 2.2%, 1.7%, 30%, 71%, 34% and the conditions next to them | https://entreprendre.service-public.gouv.fr/vosdroits/F23267 | 2026-11-14 |
-| (2026 income tax brochure, self-employed income, read 2026-10-31): read for 12.8%, 10.6%, 2.2%, 0.5%, 1.7% and the conditions next to them | https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2026/pdf_som/11-revenus_non_salaries_161a182.pdf | 2026-11-14 |
-| (2026 income tax brochure, deductible charges, read 2026-10-31): read for 12.8%, 9.2%, 30%, 50%, 10% and the conditions next to them | https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2026/pdf_som/12-charges_ded_rev_225a236.pdf | 2026-11-14 |
-| (income tax scale, checked 15 April 2026 by the site, read 2026-10-31): read for 30%, 11%, 45%, 41%, 0% and the conditions next to them | https://www.service-public.gouv.fr/particuliers/vosdroits/F1419 | 2026-11-14 |
-| (family-quotient cap, read 2026-10-31): read for 40%, EUR 1,807 and the conditions next to them | https://bofip.impots.gouv.fr/bofip/2494-PGP.html/identifiant=BOI-IR-LIQ-20-20-20-20260407 | 2026-11-14 |
-| (décote, read 2026-10-31): read for 30%, 40%, EUR 1,982, EUR 3,277 and the conditions next to them | https://bofip.impots.gouv.fr/bofip/2495-PGP.html/identifiant=BOI-IR-LIQ-20-20-30-20260407 | 2026-11-14 |
-| (VAT franchise en base, checked 1 January 2026 by the site, read 2026-10-31): read for EUR 93,500, EUR 85,000, EUR 37,500, EUR 41,250, EUR 1,000 and the conditions next to them | https://entreprendre.service-public.gouv.fr/vosdroits/F21746 | 2026-11-14 |
-| (declaring and paying VAT, checked 21 February 2026 by the site, read 2026-10-31): read for 10%, 55%, 40%, EUR 37,500, EUR 85,000 and the conditions next to them | https://entreprendre.service-public.gouv.fr/vosdroits/F23566 | 2026-11-14 |
-| (VAT on gifts, read 2026-10-31): read for the procedure and conditions this skill cites from it | https://bofip.impots.gouv.fr/bofip/1196-PGP.html | 2026-11-14 |
-| (micro-entrepreneur rates, Acre, training contribution, declarations, read 2026-10-31): read for 21.2%, 17.4%, 19.2%, 23.2%, 12.8% and the conditions next to them | https://www.autoentrepreneur.urssaf.fr/portail/accueil/sinformer-sur-le-statut/lessentiel-du-statut.html | 2026-11-14 |
-| (reformed base, read 2026-10-31): read for 0.3%, 0.5%, 34%, 50%, 11% and the conditions next to them | https://www.urssaf.fr/accueil/independant/comprendre-payer-cotisations/reforme-cotisations-independants.html | 2026-11-14 |
-| (CSG-CRDS and the attestation, read 2026-10-31): read for 0.1%, 0.3%, 0.5%, 9.7%, 9.2% and the conditions next to them | https://www.urssaf.fr/accueil/independant/comprendre-payer-cotisations/vos-cotisations.html | 2026-11-14 |
-| (CFE, checked 2 April 2026 by the site, read 2026-10-31): read for 30%, 50%, 1%, EUR 500,000, EUR 3,000 and the conditions next to them | https://entreprendre.service-public.gouv.fr/vosdroits/F23547 | 2026-11-14 |
-| (CVAE, read 2026-10-31): read for 50%, 10%, 40%, 0%, EUR 500,000 and the conditions next to them | https://bofip.impots.gouv.fr/bofip/839-PGP.html | 2026-11-14 |
-| (2026 deadlines, balance, correction service, read 2026-10-31): read for 10%, EUR 976, EUR 974, EUR 300 and the conditions next to them | https://www.impots.gouv.fr/les-modalites-de-la-declaration-de-revenus-en-2026 | 2026-11-14 |
-| (prélèvement à la source, checked 15 April 2026 by the site, read 2026-10-31): read for 10%, 0%, EUR 1,000, EUR 300 and the conditions next to them | https://www.service-public.gouv.fr/particuliers/vosdroits/F34009 | 2026-11-14 |
-| (micro-entrepreneur declaring, flat-payment ceiling, read 2026-10-31): read for 21.2%, 12.3%, 2.2%, 1.7%, 30% and the conditions next to them | https://www.impots.gouv.fr/particulier/questions/comment-declarer-les-revenus-provenant-de-mon-activite-dauto-entrepreneur | 2026-11-14 |
-| (late filing surcharge, read 2026-10-31): read for 10%, 40% and the conditions next to them | https://bofip.impots.gouv.fr/bofip/4911-PGP.html | 2026-11-14 |
-| (late payment interest, read 2026-10-31): read for 0.2%, 30% and the conditions next to them | https://bofip.impots.gouv.fr/bofip/1458-PGP.html | 2026-11-14 |
-| (document retention, read 2026-10-31): read for EUR 1,000 and the conditions next to them | https://entreprendre.service-public.gouv.fr/vosdroits/F10029 | 2026-11-14 |
-| (electronic invoicing start dates, read 2026-10-31): read for the procedure and conditions this skill cites from it | https://www.impots.gouv.fr/professionnel/questions/partir-de-quand-suis-je-concerne-par-la-reforme-de-la-facturation | 2026-11-14 |
-
-Not yet confirmed: the flat-payment ceiling for the option taken in 2026. F23267 prints EUR 29,579 for a single person against year N-2, and impots.gouv.fr prints EUR 29,315 against the 2024 reference income.
+| Micro fiscal regimes, categories and allowances; completed income-tax proof | https://entreprendre.service-public.gouv.fr/vosdroits/F23267 | 2026-10-29 |
+| 2025 professional income/2025 VFL threshold and 8UY route; selected 2026 brochure paragraphs | https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2026/pdf_som/11-revenus_non_salaries_161a182.pdf | 2026-11-30 |
+| Actual 2026 2042-C-PRO for 2025 income, ordinary BIC/BNC/VFL fields and separate nonprofessional rental fields | https://www.impots.gouv.fr/sites/default/files/formulaires/2042/2026/2042_5474.pdf | 2026-11-30 |
+| 6DE label and professional versus patrimonial CSG; selected 2026 brochure paragraphs | https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2026/pdf_som/12-charges_ded_rev_225a236.pdf | 2026-11-30 |
+| Year-specific 2026 and 2027 VFL RFR ceilings; reused completed income proof | https://www.impots.gouv.fr/professionnel/questions/en-tant-que-micro-entrepreneur-sous-quelles-conditions-puis-je-opter-pour-l | 2026-10-29 |
+| VFL option, reporting and effective rate; reused completed income proof | https://www.impots.gouv.fr/professionnel/le-versement-liberatoire | 2026-10-29 |
+| 2026 assessment scale for 2025 income; reused completed income proof | https://www.service-public.gouv.fr/particuliers/vosdroits/F1419 | 2026-10-29 |
+| Family quotient cap; reused completed income proof | https://bofip.impots.gouv.fr/bofip/2494-PGP.html/identifiant=BOI-IR-LIQ-20-20-20-20260407 | 2026-10-29 |
+| Decote ordering/thresholds; reused completed income proof | https://bofip.impots.gouv.fr/bofip/2495-PGP.html/identifiant=BOI-IR-LIQ-20-20-30-20260407 | 2026-10-29 |
+| PAS, exact EUR300 balance inclusive boundary and ordinary instalments; reused income proof | https://www.service-public.gouv.fr/particuliers/vosdroits/F34009 | 2026-10-29 |
+| Ordinary franchise scope/limits; reused VAT proof | https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006069577/LEGISCTA000006162567/2026-10-29 | 2026-10-29 |
+| VAT filing and payment; reused VAT proof with actual annual-regime conditions | https://entreprendre.service-public.gouv.fr/vosdroits/F23566 | 2026-10-29 |
+| Enacted 2027 simplified VAT transition; reused completed VAT proof | https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000051168586 | 2026-11-27 |
+| Final CA12 and 2027 instalment transition; reused completed VAT proof | https://www.impots.gouv.fr/actualite/le-regime-simplifie-dimposition-la-tva-est-supprime-compter-du-1er-janvier-2027 | 2026-11-27 |
+| Low-value gift statutory exception and actual conditions; reused proved VAT companion | https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006069569/LEGISCTA000006179225/2026-10-29 | 2026-10-29 |
+| Micro-social rates/Acre/CFP and nil declarations; completed social/income proof; fresh route returned 502 and stopped | https://www.autoentrepreneur.urssaf.fr/portail/accueil/sinformer-sur-le-statut/lessentiel-du-statut.html | 2026-10-29 / 2026-10-31 |
+| Reform commencement; reused completed social proof | https://www.urssaf.fr/accueil/independant/comprendre-payer-cotisations/reforme-cotisations-independants.html | 2026-10-31 |
+| Activity CSG/CRDS and attestation; reused completed social proof | https://www.urssaf.fr/accueil/independant/comprendre-payer-cotisations/vos-cotisations.html | 2026-10-29 |
+| Reformed legal social base and allowance conditions; reused social proof | https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051284498/2026-07-13 | 2026-10-29 |
+| Actual initial versus recurring micro declarations; selected independent competent guidance | https://entreprendre.service-public.gouv.fr/vosdroits/F23257 | 2026-11-30 |
+| Specific October2026 deadline override; published10October2026 | https://entreprendre.service-public.gouv.fr/actualites/A19087 | 2026-11-30 |
+| CFE ordinary creation/reference-base conditions; reused CFE proof | https://entreprendre.service-public.gouv.fr/vosdroits/F23547 | 2026-10-29 |
+| Minimum-base-only5000 relief, separate chamber taxes, payment dates; reused CFE proof | https://www.impots.gouv.fr/sites/default/files/media/3_Documentation/depliants/pro_fiche_cet-ifer_2026.pdf | 2026-10-29 |
+| Inclusive3000 CFE/IFER per-establishment test and reference-assessment condition; completed CFE writer read | https://bofip.impots.gouv.fr/bofip/291-PGP.html/identifiant=BOI-IF-CFE-40-10-20240925 | 2026-11-30 |
+| CVAE declaration/rate distinction, including exact500000 zero-rate formula; reused CFE proof | https://bofip.impots.gouv.fr/bofip/839-PGP.html | 2026-10-31 |
+| Original2026 filing calendar and PAS update; completed income proof | https://www.impots.gouv.fr/les-modalites-de-la-declaration-de-revenus-en-2026 | 2026-10-29 |
+| Specific eligible online correction29July–30November2026; completed income proof | https://www.economie.gouv.fr/particuliers/impots-et-fiscalite/gerer-mon-impot-sur-le-revenu/impot-sur-le-revenu-corrigez-votre-declaration-en-ligne-jusquau-30-novembre-2026 | 2026-10-29 |
+| Late filing/specific surcharge conditions; completed income proof | https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053546784/2026-10-29 | 2026-10-29 |
+| Monthly interest1727; completed income proof | https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051213330/2026-10-29 | 2026-10-29 |
+| Commercial document periods and their limited scope; selected paragraphs | https://entreprendre.service-public.gouv.fr/vosdroits/F10029 | 2026-11-30 |
+| Six-year tax preservation clock/electronic form; LPFL102B | https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000041471233/ | 2026-11-30 |
+| Electronic receiving/issue conditions and phased dates; reused proved VAT companion | https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053576899 | 2026-10-29 |
+| CSSR613-8 recurring dates/nil return and R613-12 first-period coverage, actually selected legal paragraphs | https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006073189/LEGISCTA000006173706 | 2026-11-30 |
 
 ### Change log
 
 v1.0 (May 2026): initial draft, modelled on mt-return-assembly.
-v2.0 (October 2026): every figure re-read on official pages; sibling skill names corrected to live skills; 2042-C-PRO boxes, deadlines, CFE dates, VAT franchise thresholds and micro-entrepreneur rates corrected.
+v2.0 (October 2026): earlier source-linked assembly and sibling references retained in Git history.
+v2.1 (November 2026): reuse completed companion proof for unchanged rules; correct year-specific VFL, reconciliation, deadlines, CFE scope and usable-output conditions. No new accountant attestation.
 
 ## Disclaimer
 
