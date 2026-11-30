@@ -3,17 +3,17 @@ name: sg-gst-return
 description: Use this skill whenever asked to prepare, review, or classify transactions for a Singapore GST return (GST F5 form) for any client. Trigger on phrases like "prepare GST return", "do the GST", "fill in GST F5", "create the return", "Singapore GST", "IRAS filing", or any request involving Singapore GST filing. Also trigger when classifying transactions for GST purposes from bank statements, invoices, or other source data. This skill covers Singapore only and only standard GST-registered persons filing GST F5. Group registrations, partial exemption with non-de-minimis exempt supplies, Approved 3rd Party Logistics schemes, and Major Exporter Scheme applications are all in the refusal catalogue. MUST be loaded alongside vat-workflow-base v0.1 or later (for workflow architecture). ALWAYS read this skill before touching any Singapore GST work.
 jurisdiction: SG
 tax_year: 2026
-last_updated: 2026-11-22
+last_updated: 2026-12-01
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
 domain: vat-gst
-version: 1.1
+version: 1.2
 type: filing-howto
 ---
 
-# Singapore GST: registration, GST F5, input tax and reverse charge v1.1 (2026)
+# Singapore GST: registration, GST F5, input tax and reverse charge v1.2 (2026)
 
-Tax year 2026. The rules below are those published by the Inland Revenue Authority of Singapore (IRAS) and the applicable legislation as at 22 November 2026; historical periods and announced future phases remain explicitly dated. All amounts are Singapore dollars. Source: [IRAS GST pages](https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/filing-gst/completing-gst-returns).
+The rules apply to 2026 unless stated otherwise. IRAS guidance and the relevant provisions were checked as at 1 December 2026. All amounts are Singapore dollars. [IRAS GST returns](https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/filing-gst/completing-gst-returns)
 
 ## Scope and who this is for
 
@@ -48,7 +48,7 @@ Tax year 2026. The rules below are those published by the Inland Revenue Authori
 7. **If the client makes exempt supplies, run the de minimis test.** If it is not met, check the regulations 33 to 35 exceptions for specified exempt supplies and refer any residual input tax apportionment.
 8. **Fill Boxes 1 to 17** using the box table below. Track output tax and input tax from the invoices; do not recompute them from Box 1 or Box 5.
 9. **Check prior-period errors.** Decide whether each can be adjusted in this return under the IRAS concession or needs a GST F7.
-10. **File on myTax Portal and pay** by one month after the period end. File a nil return if there was no activity.
+10. **File on myTax Portal and pay** by the applicable deadline below. File a nil return if there was no activity.
 11. **For InvoiceNow-covered businesses**, make sure invoice data for the period has been transmitted by the earlier of the filing date and the filing due date.
 
 ## Rates, bands and thresholds
@@ -75,6 +75,7 @@ Tax year 2026. The rules below are those published by the Inland Revenue Authori
 - **Taxable turnover** is standard-rated plus zero-rated supplies made in Singapore in the course of business, including low-value goods sold to non-registered customers in Singapore from 1 Jan 2023. It excludes exempt supplies, including financial services which are international services and thus zero-rated, out-of-scope supplies and sales of capital assets such as machinery, equipment, office buildings and furniture.
 - **Exactly $1 million is not over the line.** Both views use "more than".
 - **Prospective view needs evidence.** IRAS lists signed contracts, accepted quotations or confirmed purchase orders, fixed monthly fee invoices, or income statements showing the past 12 months already close to $1 million and rising.
+- Use the effective date IRAS confirms. Under paragraph 5 of the First Schedule, the Comptroller may agree to an earlier date. For a forecast on or after 1 Jul 2025, the Comptroller may also register the business from the forecast date if there are reasonable grounds to expect qualifying turnover to exceed $1 million before the ordinary effective date. [GST Act, First Schedule](https://sso.agc.gov.sg/Act/GSTA1993?ProvIds=Sc1-)
 - **Retrospective exception.** A business caught only by the retrospective view need not register if it is certain that taxable turnover for the next 12 months will not exceed $1 million because of specific circumstances (for example large-scale downsizing), and it keeps documentary evidence and a detailed computation. It must keep monitoring.
 - **Mid-year crossing.** If turnover passes $1 million during the year but the prospective view does not apply, the business may wait for the year end and apply under the retrospective view in January, or register voluntarily.
 - **Exemption from registration** may be applied for where taxable supplies are wholly or mainly zero-rated.
@@ -88,7 +89,7 @@ Tax year 2026. The rules below are those published by the Inland Revenue Authori
 
 ### Filing and payment deadlines ([IRAS: Due dates and requests for extension](https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/filing-gst/due-dates-and-requests-for-extension))
 
-Both the return and the payment are due one month after the end of the accounting period. Returns are filed electronically on myTax Portal.
+File electronically on myTax Portal. Payment is due by the return deadline unless the Comptroller allows or directs otherwise. [GST (General) Regulations, regulation 59](https://sso.agc.gov.sg/SL/GSTA1993-RG1?ProvIds=pr59-)
 
 | Accounting period (2026) | Filing and payment due | Nominal GIRO date, subject to next-working-day rule |
 | --- | --- | --- |
@@ -98,7 +99,7 @@ Both the return and the payment are due one month after the end of the accountin
 | Oct to Dec 2026 | 31 Jan 2027 | 15 Feb 2027  [Official source](https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/filing-gst/due-dates-and-requests-for-extension) |
 
 - GIRO is deducted on the 15th of the month after the payment due date, shifted to the next working day if a weekend/public holiday. Confirm the actual arrangement on the filing acknowledgement; the filing deadline itself does not become the GIRO date.
-- Special accounting periods: due one month from the end date of the period.
+- Confirm the accounting period approved by IRAS. Regulation 52(5) sets the filing deadline at the end of the following month for a full standard or special period and for a first return ending on the last day of such a period. For other periods under regulation 52(6), use the corresponding day of the following month or its last day if there is no corresponding day. Use any later deadline the Comptroller allows. [GST (General) Regulations, regulation 52](https://sso.agc.gov.sg/SL/GSTA1993-RG1?ProvIds=pr52-)
 - No extension is granted as a rule. IRAS may extend for a newly registered business's first return (up to one month) or for listed reasons such as a computer breakdown (up to two weeks); the request must reach IRAS at least 5 working days before the due date.
 - A nil return is required when there was no activity.
 - Refunds are normally processed within a period equal to the accounting period (quarterly: three months after receipt), subject to exceptions such as outstanding returns or audit review. GIRO/PayNow is the refund route; it is not an unconditional payment guarantee.
@@ -176,7 +177,7 @@ Also not claimable: purely private purchases, and household costs of staff worki
 ### Reverse charge: imported services and low-value goods ([IRAS: Local businesses importing services and low-value goods](https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/gst-and-digital-economy/local-businesses))
 
 - **Who:** only a GST-registered business belonging in Singapore that is not entitled to full input tax credit because it makes exempt supplies or receives non-business receipts (an "RC business"). IRAS's examples: banks and financial institutions, investment-holding companies with dividend income, companies with substantial inter-company loan interest, residential or mixed-use developers, and charities providing free or subsidised services.
-- **A business that makes only taxable supplies does not reverse charge** and leaves Box 14 blank. A business with restricted recovery must still self-account for covered imports where the supplier correctly charges no Singapore GST. Check the invoice and the business's recovery entitlement.
+- **If the business is entitled to full input tax credit**, leave Box 14 blank. Check whether any exempt supplies or non-business receipts restrict recovery. A business with restricted recovery must still self-account for covered imports where the supplier correctly charges no Singapore GST.
 - **What:** from 1 Jan 2020, all services procured from overseas suppliers except those specifically excluded; from 1 Jan 2023, low-value goods bought from local or overseas suppliers, marketplaces or redeliverers, registered or not.
 - **How:** account for GST as if you were the supplier: value in Box 1 and Box 14, GST in Box 6; the value in Box 5 and the claimable part of the GST in Box 7 under the normal recovery rules.
 - **Unregistered businesses:** a business that would not get full input tax credit if registered must register when its taxable turnover and/or the total value of its imported services and low-value goods is more than $1 million over 12 months.
@@ -212,7 +213,7 @@ Businesses in scope must submit invoice data to IRAS through InvoiceNow using an
 
 ### Deemed supplies and other output tax items ([IRAS: Completing GST return](https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/filing-gst/completing-gst-returns))
 
-- Gifts of goods: output tax is due on a gift that costs more than $200 excluding GST where input tax on it was claimed (including gifts to staff). Use the gift's open market value to calculate output tax.
+- Gifts of goods: account for output tax in the period of the gift if the total cost per occasion per recipient exceeds $200 excluding GST and input tax was claimed. Use open market value. Check the separate rules for genuine samples. [IRAS gifts and samples](https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/charging-gst-%28output-tax%29/common-scenarios---do-i-charge-gst/gifts-and-samples)
 - Private use of business assets or free use of business premises by a third party can create a deemed supply in Box 1. Check whether input tax was allowed on the asset and whether the use is for a business purpose.
 - Sales of business assets (office furniture, equipment, machinery, commercial property) are standard-rated even though they are not trading stock.
 - On cancellation (GST F8), check whether the total open market value of qualifying business assets held on the last day exceeds $10,000. Include assets on which input tax was claimed or is deemed claimed and qualifying assets acquired through a transfer of a business as a going concern.
@@ -246,7 +247,7 @@ Amounts in cases 1 to 5 are hypothetical. Cases 6 and 7 are IRAS's own published
 A trading company made standard-rated and zero-rated sales of $1,050,000 in calendar year 2025 and also sold a used delivery machine for $150,000. It does not expect more than $1 million of taxable supplies in the next 12 months, but has no specified circumstance to show a drop.
 
 - Taxable turnover is $1,050,000: the machine is a capital asset and is excluded.
-- $1,050,000 is more than $1 million, so the company is liable under the retrospective view. It must apply between 1 Jan and 30 Jan 2026 and is registered from 1 Mar 2026. Its first GST F5 is due one month after the end of the first accounting period IRAS assigns, and may carry pre-registration input tax claims (Box 12).
+- $1,050,000 is more than $1 million, so the company is liable under the retrospective view. It must apply between 1 Jan and 30 Jan 2026 and is registered from 1 Mar 2026. Calculate the first GST F5 deadline from the accounting period IRAS assigns, using regulation 52. The first return may carry eligible pre-registration input tax claims (Box 12).
 - Had taxable turnover been exactly $1,000,000, there would be no liability under the retrospective view.
 
 ### Case 2: prospective registration after 1 Jul 2025 ([IRAS registration](https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/gst-registration-deregistration/do-i-need-to-register-for-gst))
@@ -397,7 +398,7 @@ The penalty month count reproduces the published 2025 case only: the source spec
 
 ### Filing the GST F5 ([IRAS: Due dates](https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/filing-gst/due-dates-and-requests-for-extension); [IRAS: Late filing](https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/filing-gst/late-filing-or-non-filing-of-GST-returns-f5-f8))
 
-- In authorised myTax Portal access choose GST → File GST Return/Edit Past Return, select the actual period and F5, reconcile boxes and declarations, then submit and retain the acknowledgement. Check payment/GIRO status and retain settlement evidence. Preparation is not submission. File by one month after the period end and pay by the same date unless an actual approved GIRO/extension arrangement applies. See the 2026 due-date table above.
+- In authorised myTax Portal access choose GST → File GST Return/Edit Past Return, select the actual period and F5, reconcile the boxes and declarations, then submit and retain the acknowledgement. Check payment/GIRO status and retain settlement evidence. Use the 2026 due-date table for standard quarters and regulation 52 for the applicable filing deadline. Check any approved extension or GIRO arrangement.
 - A nil return is needed for a period with no activity. A business that has ceased should apply to cancel its registration.
 - Failing to file on time is an offence. IRAS may issue an estimated Notice of Assessment and charge a 5% late payment penalty on unpaid estimated GST, impose a late submission penalty, and summon the business or the people running it. The estimate is revised when the actual return is filed; it can only be revised if the return is filed within 5 years of the period end.
 
@@ -444,7 +445,7 @@ The penalty month count reproduces the published 2025 case only: the source spec
 - [ ] De minimis test run if there are any exempt supplies, including exchange differences and interest in Box 3.
 - [ ] Boxes 1 to 17 completed; Box 6 and Box 7 taken from invoices, not recomputed.
 - [ ] Prior-period errors tested against both concession criteria; GST F7 prepared where needed.
-- [ ] Return filed and GST paid by one month after the period end; nil return filed if no activity.
+- [ ] Return filed and GST paid by the applicable deadlines. Nil return filed if no activity.
 - [ ] InvoiceNow data transmitted where the business is in scope [IRAS InvoiceNow](https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/gst-invoicenow-requirement).
 - [ ] Records kept for at least 5 years.
 
