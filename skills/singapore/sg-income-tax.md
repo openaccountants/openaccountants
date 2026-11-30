@@ -15,7 +15,7 @@ type: computation
 tax_year_notes: "2026 income, ordinarily YA 2027; historical YA 2026 filing expressly separated"
 ---
 
-# Singapore self-employed income tax, 2026 income / YA 2027 v3.1
+# Singapore self-employed income tax, 2026 income / YA 2027 v3.2
 
 2026 income, ordinarily YA 2027, for resident sole proprietors and freelancers. Confirm the accounting basis period. The [IRAS calendar](https://www.iras.gov.sg/due-dates?dueYear=2027) gives 18 April 2027 as the filing deadline. The resident rate table applies from YA 2024. Section 5 covers the YA 2027 changes to deemed expenses and CPF cash top-up relief.
 
