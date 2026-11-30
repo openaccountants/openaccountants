@@ -7,7 +7,7 @@ description: >
   actual return/account reconciliation, no current vendor commission, assigned
   filing periods, refunds, records and sector-specific referrals. Keep federal
   GST/HST and any actual municipal accommodation tax separate.
-version: 2.1
+version: 2.2
 jurisdiction: CA-MB
 tax_year: 2026
 last_updated: 2026-11-30
@@ -17,7 +17,7 @@ domain: vat-gst
 type: computation
 ---
 
-# Manitoba retail sales tax v2.1
+# Manitoba retail sales tax v2.2
 
 ## Scope
 
@@ -68,7 +68,7 @@ Prepare the separate Manitoba Retail Sales Tax workpaper under The Retail Sales 
 4. Under that route, pay applicable tax on own-use and resale/production inputs, keep sales records and use the required tax-included invoice presentation rather than itemising an output tax not collected under the route. Test the government notice's exclusions for untaxed out-of-province inputs, liquor/tobacco and out-of-province resale inputs. If cancelling an existing account, reconcile tax-free inventory and actual cancellation; do not simply stop filing. A business customer buying goods from an unregistered Manitoba seller need not self-assess when the invoice states RST is included. That goods instruction does not cover taxable services: the notice requires business customers to self-assess taxable services from any unregistered seller, because RST is not included in their selling price. [Actual notice](https://www.gov.mb.ca/finance/taxation/pubs/bulletins/noticerst2401.pdf), [vendor guide](https://www.gov.mb.ca/finance/taxation/pubs/bulletins/004.pdf).
 5. Monitor the real threshold and expected sales. The government's one-month implementation instruction on crossing the boundary must be applied to the actual timeline and statutory obligations, not turned into unlimited retroactive grace. A platform operator and platform sales are excluded from the statutory small-business provision. [Act s.9(2.3.1)](https://web2.gov.mb.ca/laws/statutes/ccsm/r130.php?lang=en), [notice](https://www.gov.mb.ca/finance/taxation/pubs/bulletins/noticerst2401.pdf).
 6. An online platform and seller can have different duties. Establish the actual statutory platform/payment role, taxable sale and collector/remittance evidence. The law allows a seller selling only through a platform to avoid its registration/remittance for those transactions where the operator remits the tax, and prevents duplicating tax already remitted on another's behalf. Direct-channel and own-use obligations remain separate. Do not assume a familiar brand or marketplace statement proves all tax was remitted. [Act ss.9(2.2),21.1-21.2](https://web2.gov.mb.ca/laws/statutes/ccsm/r130.php?lang=en).
-7. Prepare the actual TAXcess/application evidence and keep approval, account and assigned period. The current vendor guide says application is free and numbers are not transferable. Notify the director within 15 days of the changes listed in Reg.5(3), including name/address, cessation of a substantial business part and location/registration particulars; the bulletin asks for immediate notification and written legal-name changes. Closure also has its separate 15-day return/payment duty. The old invented universal application identifier is not a substitute for the current actual document. [Vendor instructions](https://www.gov.mb.ca/finance/taxation/pubs/bulletins/004.pdf), [Reg.s.5](https://web2.gov.mb.ca/laws/regs/current/075-88r.php?lang=en).
+7. Prepare the actual TAXcess/application evidence and keep approval, account and assigned period. The current vendor guide says application is free and numbers are not transferable. Notify the director within 15 days of the changes listed in Retail Sales Tax Regulation subsection 5(2), including name/address, cessation of a substantial business part and location/registration particulars; the bulletin asks for immediate notification and written legal-name changes. Closure also has its separate 15-day return/payment duty. The old invented universal application identifier is not a substitute for the current actual document. [Vendor instructions](https://www.gov.mb.ca/finance/taxation/pubs/bulletins/004.pdf), [Reg.s.5](https://web2.gov.mb.ca/laws/regs/current/075-88r.php?lang=en).
 
 ### Supply, base, source and exemptions
 
