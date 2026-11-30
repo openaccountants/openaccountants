@@ -382,8 +382,8 @@ High fiscal risk zone, especially for a SASU or an EURL.
 
 | What | Value | Note |
 | --- | --- | --- |
-| Source | all figures below | https://bofip.impots.gouv.fr/bofip/5505-PGP.html |
-| Highest deductible rate for a 12-month financial year closed between 30 June 2026 and 29 September 2026 | 4.33% | "Entre le 30 juin 2026 et le 30 juillet 2026 4,33 %" https://bofip.impots.gouv.fr/bofip/5505-PGP.html |
+| Source | all figures below | https://bofip.impots.gouv.fr/bofip/5505-PGP.html/identifiant=BOI-BIC-CHG-50-50-30-20260805 |
+| Highest deductible rate for a 12-month financial year closed between 30 June 2026 and 29 September 2026 | 4.33% | "Entre le 30 juin 2026 et le 30 juillet 2026 4,33 %" https://bofip.impots.gouv.fr/bofip/5505-PGP.html/identifiant=BOI-BIC-CHG-50-50-30-20260805 |
 
 The reference is the annual average bank rate for variable-rate business loans with an initial term exceeding two years, not the ECB policy rate. The retained5August2026 BOFiP table prints4.33% for the three stated twelve-month closing-date bands30June–29September2026. It does not establish a31December2026 ceiling. The fully paid capital condition and its specified capital-increase/cooperative exceptions are in BOI-BIC-CHG-50-50-20 (https://bofip.impots.gouv.fr/bofip/2114-PGP.html); the scope overview remains https://bofip.impots.gouv.fr/bofip/2113-PGP.html. Other statutory interest-limitation provisions are separate tests in `fr-corporate-tax`; this dated table is not a complete interest-deduction method for every loan.
 
@@ -518,7 +518,7 @@ expected:
 | Charges déductibles du résultat fiscal | https://entreprendre.service-public.gouv.fr/vosdroits/F31973 | 2026-10-29 |
 | Conditions générales de déduction (BOI-BIC-CHG-10) | https://bofip.impots.gouv.fr/bofip/3848-PGP.html | 2026-10-29 |
 | Petits matériels et outillages (BOI-BIC-CHG-20-30-10) | https://bofip.impots.gouv.fr/bofip/2109-PGP.html | 2026-10-29 |
-| Intérêts des comptes courants, taux limite (BOI-BIC-CHG-50-50-30) | https://bofip.impots.gouv.fr/bofip/5505-PGP.html | 2026-10-29 |
+| Intérêts des comptes courants, taux limite (BOI-BIC-CHG-50-50-30) | https://bofip.impots.gouv.fr/bofip/5505-PGP.html/identifiant=BOI-BIC-CHG-50-50-30-20260805 | 2026-10-29 |
 | FEC, remise de la copie (BOI-CF-IOR-60-40-10) | https://bofip.impots.gouv.fr/bofip/9026-PGP.html | 2026-10-29 |
 | FEC, format (BOI-CF-IOR-60-40-20) | https://bofip.impots.gouv.fr/bofip/9028-PGP.html | 2026-10-29 |
 | Small-invoice exclusions, BOI-TVA-DECLA-30-20-20-20 paragraphs 20–50 | https://bofip.impots.gouv.fr/bofip/142-PGP.html/identifiant=BOI-TVA-DECLA-30-20-20-20-20220119 | 2026-11-28 |
