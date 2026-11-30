@@ -174,7 +174,7 @@ Source: https://www.impots.gouv.fr/sites/default/files/formulaires/2257-sd/2017/
 | Master file and local file (L. 13 AA LPF) | Entities in 2.1 | Held, not filed; available from the start of an audit | https://bofip.impots.gouv.fr/bofip/11463-PGP.html |
 | Form 2257-SD (223 quinquies B CGI) | Entities in 2.4, unless an exemption in 2.4 applies | Yearly, electronically, within six months after the results return deadline | https://bofip.impots.gouv.fr/bofip/11462-PGP.html |
 | Form 2258-SD (223 quinquies C CGI) | Groups and French entities in 2.5 | Yearly, electronically, within twelve months after the group's year end | https://www.impots.gouv.fr/sites/default/files/formulaires/2258-sd/2025/2258-sd_4927.pdf |
-| Results return 2065-SD and 2065-INT-SD annex | Company liable to the country-by-country reporting/identification duty | Complete the matching country-by-country identification where 2.5 applies | https://www.impots.gouv.fr/la-declaration-pays-par-pays |
+| Results return 2065-SD and 2065-INT-SD annex | Company liable to the country-by-country reporting/identification duty | Complete the matching country-by-country identification where 2.5 applies | 2025 2258-SD instructions, page 1: https://www.impots.gouv.fr/sites/default/files/formulaires/2258-sd/2025/2258-sd_4927.pdf; older return-page explanation: https://www.impots.gouv.fr/la-declaration-pays-par-pays |
 | Answer to an L. 13 B request | Any audited company liable to income tax or corporation tax, including those outside 2.1 | At least two months from receipt (Section 6.3) | https://bofip.impots.gouv.fr/bofip/4332-PGP.html |
 
 The corporation tax return itself and its date are in `fr-business-accounting` and `france-financial-statements`.
