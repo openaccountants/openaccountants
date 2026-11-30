@@ -175,7 +175,7 @@ The student loan balance remaining after verified payroll deductions is normally
 | Plan 5 | 40 years after the April first due to repay | same |
 | Postgraduate Loan (England or Wales) | 30 years after the April first due to repay | same |
 
-The table gives the ordinary published periods, not a settlement certificate. Regulation 19 makes cancellation for Plans 1, 2, 3 and 5 conditional on not being in breach of repayment obligations, defines the post-2006 Plan 1 cohort more precisely than first-payment date alone, and preserves liabilities for earlier tax years/pay periods. Confirm the cohort, due-start date, compliance, arrears and cancellation with SLC; special course cancellation is outside the simple age/time table. Do not stop a return charge solely because the borrower has reached the age or anniversary. Historical death/disability queries remain with SLC and a partner accountant; do not infer cancellation from a bank description. [Regulation 19](https://www.legislation.gov.uk/uksi/2009/470/regulation/19).
+The table gives the ordinary published periods, not a settlement certificate. Regulation 19 makes cancellation for Plans 1, 2, 3 and 5 conditional on not being in breach of repayment obligations, defines the post-2006 Plan 1 cohort more precisely than first-payment date alone, and preserves liabilities for earlier tax years/pay periods. Confirm the cohort, due-start date, compliance, arrears and cancellation with SLC; special course cancellation is outside the simple age/time table. Do not stop a return charge solely because the borrower has reached the age or anniversary. Historical death/disability queries and individual cancellation/interest advice are non-usable without SLC evidence and professional review. Refer to a partner accountant before acting. Do not infer cancellation from a bank description. [Regulation 19](https://www.legislation.gov.uk/uksi/2009/470/regulation/19).
 
 ### Rule 8: Plan 5 timing
 
@@ -322,7 +322,7 @@ Six bank statement classifications for a hypothetical UK self-employed graphic d
 
 **Example 3: employment salary candidate.** Input line: `28.02.2026 ; DESIGN AGENCY LTD ; CREDIT ; FEB SALARY ; +2,400.00 ; GBP`. Preserve the GBP 2,400.00 net receipt. It is not an identifiable student loan payment and does not prove that any PAYE loan deduction occurred. Obtain the payslip and gross earnings/deduction details.
 
-**Example 4: SLC refund candidate.** Input line: `20.06.2026 ; SLC REFUND ; CREDIT ; OVERPAYMENT REFUND ; +320.00 ; GBP`. Reconcile GBP 320.00 to SLC’s refund notice. Principal and any interest must be distinguished; the original blanket “not taxable” result is non-usable without that breakdown. Refer to a partner accountant before acting on an unresolved tax character.
+**Example 4: SLC refund candidate.** Input line: `20.06.2026 ; SLC REFUND ; CREDIT ; OVERPAYMENT REFUND ; +320.00 ; GBP`. Reconcile GBP 320.00 to SLC’s refund notice. Principal and any interest must be distinguished; the original blanket “not taxable” result is non-usable without that breakdown. Refer to a partner accountant before acting.
 
 **Example 5: stated payment on account.** Input line: `31.07.2026 ; HMRC ; DEBIT ; 2ND PAYMENT ON ACCOUNT ; -2,900.00 ; GBP`. If HMRC confirms allocation as the second payment on account, it contains no student loan charge: that charge belongs to the balancing calculation. The bank label alone does not prove allocation. Retain and reconcile GBP 2,900.00; exclude the confirmed personal tax payment from trading expenses.
 
