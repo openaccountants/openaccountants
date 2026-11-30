@@ -12,6 +12,7 @@ tier: 1
 reviewed_by: "Ryan Duguid"
 reviewed_on: 2026-11-03
 domain: payroll
+type: computation
 ---
 
 # Australia Superannuation Guarantee and personal contributions
@@ -47,7 +48,7 @@ Unknown QE, YTD earnings, TSB or notice status is **unknown**, not a deemed fact
 |---|---:|---:|---|
 | General SG rate | 12% | 12% | [ATO rates](https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee); 2024–25 was 11.5%; Norfolk Island excluded |
 | Employer maximum contributions base | $62,500 per quarter | $270,830 per year | [ATO bases](https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee); each employer separately; crossing payment capped |
-| Maximum general SG | $7,500 per quarter | $32,499.60 per year | Computed: base × 12%; separate contractual obligations may exceed SG |
+| Maximum general SG | $7,500 per quarter | $32,499.60 per year | Computed: base × 12%; [underlying rate/base](https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee); separate contractual obligations may exceed SG |
 | General concessional cap | $30,000 | $32,500 | [ATO contribution caps](https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/contributions-caps); all funds combined |
 | General non-concessional cap | $120,000 | $130,000 | [ATO contribution caps](https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/contributions-caps); nil if prior-30-June TSB ≥ that year's general transfer balance cap |
 | General transfer balance cap | $2,000,000 | $2,100,000 | [ATO transfer balance cap](https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/transfer-balance-cap); individual retirement-phase cap space may differ |
@@ -254,6 +255,8 @@ Do not give a usable answer on the following point until reviewed. Each is a nar
 Never reuse quarterly deadlines or the quarterly base for earnings paid from July 2026. Never treat clearing-house receipt as fund receipt, salary sacrifice as employer SG, cap space as a deduction, or bank patterns as verified tax classification. Preserve unresolved evidence as a hold.
 
 ## Sources
+
+Not yet confirmed: the point-specific holds in the refusal section are not usable tax answers. Check this point with one of our partner accountants.
 
 The law controls over summaries. Read dates below describe the stated sections; they do not claim every page or future change was checked. Prior cap/rate proof was reused only for unchanged years and conditions.
 
