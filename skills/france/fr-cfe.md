@@ -44,7 +44,7 @@ This skill works out whether a business owes the cotisation foncière des entrep
 | Furnished letting: within the CFE from receipts of more than | EUR 5,000 | 2026 | https://entreprendre.service-public.gouv.fr/vosdroits/F23547 |
 | VDI exemption: gross pay below | EUR 7,930 | 2026 | https://entreprendre.service-public.gouv.fr/vosdroits/F23547 |
 | Reduction, year after creation | 50% of the base | 2026 | https://entreprendre.service-public.gouv.fr/vosdroits/F23547 |
-| Reduction, artisan with 1 / 2 / 3 employees (apprentices not counted), if pay for labour is more than 50% of turnover including VAT | 75% / 50% / 25% | 2026 | https://entreprendre.service-public.gouv.fr/vosdroits/F23547 |
+| Reduction, artisan with 1 / 2 / 3 employees (apprentices not counted), if labour remuneration (profit, wages paid and social contributions) exceeds 50% of turnover including VAT | 75% / 50% / 25% | 2026 | https://entreprendre.service-public.gouv.fr/vosdroits/F23547 |
 | Reduction, establishment in Corsica | 25% | 2026 | https://entreprendre.service-public.gouv.fr/vosdroits/F23547 |
 | Reduction of rental value, industrial establishments | 30% | 2026 | https://entreprendre.service-public.gouv.fr/vosdroits/F23547 |
 | Taxe additionnelle (CCI), on the CFE base | 1.12% | 2026 | https://entreprendre.service-public.gouv.fr/vosdroits/F23547 |
