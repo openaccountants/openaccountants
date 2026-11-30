@@ -34,6 +34,7 @@ This skill computes the student loan repayment a self-employed borrower makes th
 - **Payment method:** Via Self Assessment, with the balancing payment normally due 31 January after the tax year (Rule 6 exceptions). Not part of payments on account
 - **Not tax-deductible:** Student loan repayments are NOT business expenses
 - **Contributor:** Open Accountants
+- **Review status:** Source-cited draft: not reviewed by an accountant.
 
 ### Student loan repayment, tax year 2026/27, at a glance
 
