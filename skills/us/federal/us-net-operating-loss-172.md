@@ -31,7 +31,9 @@ Out of scope, and where it goes:
 | A section 382 ownership change, which can limit how much of a corporate NOL is used each year | refer; this skill does not compute the section 382 limit |
 | State NOL rules, which often do not follow section 172 | the state's income tax skill |
 
-## Collect from the records; ask only for missing facts
+## Ask the client first
+
+Use the available client records and prior returns first; ask only for the specific missing facts below.
 
 1. **Who had the loss.** Individual (and filing status), estate, trust, or C corporation. A partnership or an S corporation does not carry its own NOL. The partner or shareholder uses their share.
 2. **The loss year's beginning and ending dates,** and whether any of it is a farming loss. An ordinary nonfarm loss from a tax year beginning after 2020 has no carryback; non-life insurers have the separate rule below.
