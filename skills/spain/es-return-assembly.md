@@ -422,7 +422,7 @@ expected:
 | [AEAT Modelo 390 filing period](https://sede.agenciatributaria.gob.es/Sede/todas-gestiones/impuestos-tasas/iva/modelo-390-iva-declaracion-resumen-anual_/plazos-presentacion.html) | Read for the Modelo 390 period, first 30 days of January | 2026-11-14 |
 | [AEAT simplified depreciation table](https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/folleto-actividades-economicas/3-impuesto-sobre-renta-personas-fisicas/3_5-estimacion-directa-simplificada/3_5_4-tabla-amortizacion-simplificada.html) | Read for Group 5 (26%, 10 years), page updated 30 April 2026 | 2026-11-14 |
 
-The table above preserves the 14 November read record. The 2027 IRPF campaign/second instalment, actual nonworking-day/direct-debit cutoffs and TGSS notice date are not certified here. Their final instructions remain nonusable pending the actual campaign/calendar/notice. Check this point with one of our partner accountants.
+Not yet confirmed: the 2027 IRPF campaign/second instalment, actual nonworking-day/direct-debit cutoffs and TGSS notice date are not certified here. Their final instructions remain nonusable pending the actual campaign/calendar/notice. Check this point with one of our partner accountants.
 
 
 Completed applicable proof reused on 30 November: the content Guides' actual 28 October RIRPF/LIRPF/VAT quotations and RETA settlement guidance; DA67 amendment [2026 DA67 amendment](https://www.boe.es/buscar/doc.php?id=BOE-A-2026-24701), actually read 27 November in the income-tax proof, for the 2026 annual/Q4 distinction and EUR 3,000 cap. No new independent verdict is inherited.
