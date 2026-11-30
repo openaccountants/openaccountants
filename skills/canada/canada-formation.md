@@ -59,7 +59,6 @@ That historical attribution does not approve this correction. Unresolved statuto
 | Key legislation | Canada Business Corporations Act (CBCA) -- federal; provincial equivalents (OBCA, BCBCA, etc.) |
 | Typical formation time | Federal online one-business-day service standard only; provincial/bank/planning durations are held below. [registrar standard](https://ised-isde.canada.ca/site/corporations-canada/en/services-fees-and-processing-times) |
 | Corporate tax rate | Federal general net rate 15%; HOLD actual provincial/year/eligibility calculation and business limit. The old combined examples are retained as non-universal holds under Sources. [CRA corporation rates](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/corporations/corporation-tax-rates.html) |
-| Guide version | See frontmatter |
 
 ## Section 2 -- Entity Types Comparison
 
