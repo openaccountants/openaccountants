@@ -161,10 +161,10 @@ Not yet confirmed: acceptance, required value, priority and instrument terms for
 - https://www.canada.ca/en/revenue-agency/services/tax/international-non-residents/information-been-moved/disposing-acquiring-certain-canadian-property.html (third table). Read for: deemed-disposition exclusions, T1244 security/election or collections instructions as named, 2026-11-14.
 - https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t1244.html (Form T1244). Read for: deemed-disposition exclusions, T1244 security/election or collections instructions as named, 2026-11-14.
 
-- https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-128.1.html — reused actual 27 November read for deemed-disposition/reportable-property definitions and ordinary non-TCP unwind; 28 November for ordinary TCP unwind and limited reassessment effects.
-- https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-248.html — reused actual 28 November read of balance-due day, including specified death exception.
-- https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-150.html — reused actual 27 November read for ordinary and business return-filing distinction.
-- https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t1244.html — actual 30 November form-purpose and linked E22-version inspection.
-- https://www.canada.ca/en/revenue-agency/services/tax/international-non-residents/information-been-moved/disposing-acquiring-certain-canadian-property.html — actual 30 November read of the acceptable-security/Revenue Collections paragraphs only; this section 116 route is distinct from T1244.
+- https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-128.1.html : Read for deemed-disposition/reportable-property definitions and ordinary non-TCP unwind, reused 2026-11-27; ordinary TCP unwind and limited reassessment effects, reused 2026-11-28.
+- https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-248.html : Read for balance-due day, including specified death exception, reused 2026-11-28.
+- https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-150.html : Read for ordinary and business return-filing distinction, reused 2026-11-27.
+- https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t1244.html : Read for form purpose and linked E22 versions, 2026-11-30.
+- https://www.canada.ca/en/revenue-agency/services/tax/international-non-residents/information-been-moved/disposing-acquiring-certain-canadian-property.html : Read for the acceptable-security/Revenue Collections paragraphs only, 2026-11-30; this section 116 route is distinct from T1244.
 
 Drafted by OpenAccountants. Not yet reviewed or approved by a named accountant.
