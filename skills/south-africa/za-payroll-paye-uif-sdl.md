@@ -67,7 +67,7 @@ Not covered here, refer to a specialist: the Employment Tax Incentive; retiremen
 | Medical scheme fees tax credit, taxpayer | R376 a month | 2027 | [G21 (ITA s6A; Fourth Schedule para 9(6))](https://www.sars.gov.za/wp-content/uploads/Ops/Guides/PAYE-GEN-01-G21-Guide-for-Employers-iro-Employees-Tax-for-2027-External-Guide.pdf) |
 | Medical scheme fees tax credit, first dependant | R376 a month | 2027 | [G21](https://www.sars.gov.za/wp-content/uploads/Ops/Guides/PAYE-GEN-01-G21-Guide-for-Employers-iro-Employees-Tax-for-2027-External-Guide.pdf) |
 | Medical scheme fees tax credit, each additional dependant | R254 a month | 2027 | [G21](https://www.sars.gov.za/wp-content/uploads/Ops/Guides/PAYE-GEN-01-G21-Guide-for-Employers-iro-Employees-Tax-for-2027-External-Guide.pdf) |
-| Retirement fund deduction limit | The enacted s11F(2)(a) ceiling is R350 000. For short years of assessment it also caps the aggregate across the 12 months from 1 March to the end of February. Hold calculations that depend on the proposed R430 000 ceiling | 2027 | [Act 17 of 2023, s13](https://www.sars.gov.za/wp-content/uploads/Legal/AmendActs/Legal-LPrim-AA-2023-03-Taxation-Laws-Amendment-Act-17-of-2023-GG-49894-Notice-4226-22-December-2023.pdf) and [B34–2026, clause 7](https://www.parliament.gov.za/bill/2335584) |
+| Retirement fund deduction limit | Lowest of the 3 s11F(2) limits below, including the enacted R350 000 ceiling. Hold calculations that depend on the proposed R430 000 ceiling | 2027 | [SARS s11F guidance](https://www.sars.gov.za/faq/faq-what-are-s11f-annual-allowable-deductions/) and [B34–2026, clause 7](https://www.parliament.gov.za/bill/2335584) |
 | UIF, employee | 1% of remuneration | current | [UIC Act s6(1)(a)(i)](https://sars.mylexisnexis.co.za/) |
 | UIF, employer | 1% of remuneration for each employee | current | [UIC Act s6(1)(a)(ii)](https://sars.mylexisnexis.co.za/) |
 | UIF remuneration ceiling | R17 712 a month (R212 544 a year), from 1 June 2021 | current | [UIC Act s6(2) (set by GN 475, GG 44641 of 28 May 2021, per the consolidation's note); amount from SARS UIF page and G21](https://www.sars.gov.za/types-of-tax/unemployment-insurance-fund/) |
@@ -83,13 +83,23 @@ Not covered here, refer to a specialist: the Employment Tax Incentive; retiremen
 **PAYE: the annual-equivalent method.** Use the SARS deduction tables. To check regular monthly pay against those tables:
 
 1. Start from the month's remuneration as defined in Fourth Schedule para 1, including taxable fringe benefits and the taxable part of allowances.
-2. Deduct the qualifying retirement fund contributions the employer takes into account. Employer contributions count as a fringe benefit and as deemed employee contributions. Apply the s11F limits for the period (Fourth Schedule para 2(4) and SARS G21), including the aggregate rule for short years. If the amount depends on the proposed ceiling change, check this point with one of our partner accountants.
+2. Deduct the qualifying retirement fund contributions the employer takes into account. Employer contributions count as a fringe benefit and as deemed employee contributions. Apply the s11F limits below. Fourth Schedule para 2(4) apportions the payroll ceiling to the part of the year for which the employer has paid remuneration (SARS G21). If the amount depends on the proposed ceiling change, check this point with one of our partner accountants.
 3. Annualise: multiply by 12 for monthly pay. If the employee works only part of the year, use total remuneration x total pay periods in the year / pay periods worked (Fourth Schedule paras 9(1)–(2); G21 "Annual equivalent calculation").
 4. Apply the annual table, then subtract the rebates for the employee's age: primary; plus secondary from 65; plus tertiary from 75. Do not go below zero.
 5. Divide by 12 to get the month's tax.
 6. Subtract the monthly medical scheme fees tax credit where the employer pays the medical scheme fees, or, at the employer's option, where the employee gives proof of paying them. For an eligible employee aged 65 or older, apply the same payment and proof conditions to the payroll portion of the additional medical credit. It is 33.3% of qualifying scheme fees above 3 times the ordinary medical credit. The employee claims any other qualifying medical expenses on assessment. Keep PAYE at or above zero. [SARS medical tax credits guide, section 4](https://www.sars.gov.za/wp-content/uploads/Ops/Guides/Legal-Pub-Guide-IT07-Guide-on-the-Determination-of-Medical-Tax-Credits.pdf)
 
 The result can differ from the printed tables by a few cents of rounding.
+
+**Retirement fund limits.** Section 11F(2) limits the annual deduction to the lowest of 3 amounts.
+
+- R350 000 under the enacted text.
+- 27.5% of the higher of Fourth Schedule remuneration and taxable income.
+- Taxable income before including any taxable capital gain.
+
+Exclude retirement fund lump sum benefits, retirement fund lump sum withdrawal benefits and severance benefits from the remuneration and taxable income amounts in these tests. Calculate taxable income for both tests before deductions under sections 11F, 6quat(1C) and 18A. [Act 17 of 2017, s21](https://www.sars.gov.za/wp-content/uploads/Legal/AmendActs/LAPD-LPrim-AA-2017-07-Taxation-Laws-Amendment-Act-17-of-2017-GG-41341-18-December-2017.pdf#page=32) and [Act 23 of 2018, s26](https://www.sars.gov.za/wp-content/uploads/Legal/AmendActs/LAPD-LPrim-AA-2018-03-Taxation-Laws-Amend-Act-23-of-2018-GG-42172.pdf#page=40).
+
+From 1 March 2024, if a year of assessment is shorter than 12 months, the R350 000 ceiling also applies to total deductions under s11F(2)(a) across all years of assessment within the 12 months from 1 March to the end of the following February. [Act 17 of 2023, s13](https://www.sars.gov.za/wp-content/uploads/Legal/AmendActs/Legal-LPrim-AA-2023-03-Taxation-Laws-Amendment-Act-17-of-2023-GG-49894-Notice-4226-22-December-2023.pdf).
 
 **UIF base.** Start with Fourth Schedule para 1 remuneration. Exclude pensions, superannuation and retiring allowances, amounts under paras (a), (cA), (d), (e), (eA) and (eD) of "gross income", and commission. [Unemployment Insurance Contributions Act, section 1](https://www.saflii.org/za/legis/consol_act/uica2002443.pdf) Employee pension contributions are not deducted first. The base is capped at R17 712. Remuneration above the ceiling is ignored, so the maximum contribution is R177.12 from the employee plus R177.12 from the employer (UIC Act s6(2); SARS UIF page). The employer deducts the employee's share each month, or at each pay interval if it pays other than monthly (s7(1)–(2)). It may not recover arrear employee contributions after the end of the financial year (s7(3)(c)), and it is liable for any share it failed to deduct (s7(4)).
 
@@ -176,9 +186,9 @@ expected:
 
 ### Example 2: employee aged 66 at a small employer, with a retirement fund
 
-Pieter is 66 and earns R15 000 a month. He contributes R1 500 a month to his employer's pension fund through the payroll. His employer, a small business, expects to pay total remuneration of R420 000 over the next 12 months. Pieter has no medical scheme.
+Pieter is 66 and his only income is his R15 000 monthly salary. He contributes R1 500 a month to his employer's pension fund through the payroll. His employer, a small business, expects to pay total remuneration of R420 000 over the next 12 months. Pieter has no medical scheme.
 
-- **Retirement fund deduction:** R1 500 x 12 = R18 000. That is within the s11F cap: 27.5% x R180 000 = R49 500, below R350 000 (and below R430 000, so the unconfirmed increase does not matter here). So the full R1 500 is deductible each month.
+- **Retirement fund deduction:** R1 500 x 12 = R18 000. The lowest s11F limit is R49 500 (27.5% x R180 000), so the full R1 500 is deductible each month.
 - **Annualised balance of remuneration:** (R15 000 - R1 500) x 12 = R162 000. That is above the 65-and-older threshold of R153 250, so some tax is due.
 - **Annual tax before rebates:** 18% x R162 000 = R29 160.
 - **Less rebates** (primary R17 820 + secondary R9 765 = R27 585): R1 575 a year, so **PAYE R131.25 a month**.
@@ -245,6 +255,8 @@ expected:
 | SARS Table 1 for arrears interest periods | https://www.sars.gov.za/wp-content/uploads/Legal/Rates/Legal-Pub-IRT-01-Interest-Rates-Table-1.pdf | 2026-11-30 |
 | National Treasury, Notice 3987 of 2026 and PFMA rate from 1 July 2026. TAA s189(4) sets the effective date for the changed prescribed tax rate. | https://archive.treasury.gov.za/legislation/pfma/interest%20rates/Standard%20interest%20rates%20on%20debts%20owing%20to%20the%20State%20-%20effective%201%20July%202026.pdf and https://www.sars.gov.za/wp-content/uploads/Legal/AABC/LAPD-LPrim-Act-2012-01-Tax-Administration-Act-2011.pdf | 2026-12-01 |
 | Taxation Laws Second Amendment Act 18 of 2009, ss43 and 48, for the two SDL and UIF cessation triggers. | https://www.sars.gov.za/wp-content/uploads/Legal/AmendActs/LAPD-LPrim-AA-2009-02-Taxation-Laws-Second-Amendment-Act-2009.pdf | 2026-12-01 |
+| Taxation Laws Amendment Act 17 of 2017, s21, and Act 23 of 2018, s26, for the annual s11F(2) test as amended from 1 March 2019. | https://www.sars.gov.za/wp-content/uploads/Legal/AmendActs/LAPD-LPrim-AA-2017-07-Taxation-Laws-Amendment-Act-17-of-2017-GG-41341-18-December-2017.pdf#page=32 and https://www.sars.gov.za/wp-content/uploads/Legal/AmendActs/LAPD-LPrim-AA-2018-03-Taxation-Laws-Amend-Act-23-of-2018-GG-42172.pdf#page=40 | 2026-12-01 |
+| SARS explanation of the three annual s11F tests. | https://www.sars.gov.za/faq/faq-what-are-s11f-annual-allowable-deductions/ | 2026-12-01 |
 | Taxation Laws Amendment Act 17 of 2023, s13, for the enacted short-year retirement cap from 1 March 2024. | https://www.sars.gov.za/wp-content/uploads/Legal/AmendActs/Legal-LPrim-AA-2023-03-Taxation-Laws-Amendment-Act-17-of-2023-GG-49894-Notice-4226-22-December-2023.pdf | 2026-12-01 |
 | Tax Administration Laws Amendment Act 18 of 2023, s13, for the PAYE withholding and payment provisions. | https://www.sars.gov.za/wp-content/uploads/Legal/AmendActs/Legal-LPrim-AA-2023-02-Tax-Administration-Laws-Amendment-Act-18-of-2023-GG-49947-Notice-4227-22-December-2023.pdf | 2026-12-01 |
 | Parliament, B34–2026, and clause 7 of the proposed retirement deduction change | https://www.parliament.gov.za/bill/2335584 and https://www.sars.gov.za/legal-lprep-bills-2026-03-rates-and-monetary-amounts-and-amendment-of-revenue-laws-bill-b34-2026-21-october-2026/ | 2026-11-30 |
