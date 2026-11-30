@@ -13,11 +13,11 @@ description: >
   late fees, exports and SEZ, e-way bills, registration thresholds, QRMP, a supplier
   pattern library and bank statement reading guide. Tier 2, not reviewed by an
   accountant.
-version: "3.1"
+version: "3.2"
 jurisdiction: IN
 tax_year: 2026
 tax_year_notes: "FY 2026-27 (1 April 2026 to 31 March 2027); law in force on 22 November 2026"
-last_updated: 2026-11-22
+last_updated: 2026-11-30
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
 domain: vat-gst
@@ -53,13 +53,11 @@ Read this whole section before classifying anything.
 
 #### GST rates from 22 September 2025
 
-The 56th GST Council meeting (3 September 2025) replaced the old four-slab structure with two main rates and a special de-merit rate ("Rationalisation of the current 4-tiered tax rate structure"). The old middle and top general slabs no longer exist; items moved to the rates in the table below. The legal rate schedule is Notification 9/2025-Central Tax (Rate), which the official repository serves only in a form this skill could not read; the Council's release and FAQ below are the sources used. All rates in this table are the total GST on the supply (CGST plus SGST, or IGST), not the central share.
-
-Further items the same press release names. The earlier Guide `in-gst-return` listed them as slab examples without quotes; they were re-read on the press release on 31 October 2026. Pan masala moves on 1 February 2026 (start-date rows above); the rest on 22 September 2025.
+For goods from 22 September 2025, use [Notification 9/2025-Central Tax (Rate)](https://egazette.gov.in/WriteReadData/2025/266209.pdf#page=76) for the central share on intra-State supplies, with the corresponding State or UT schedule. For inter-State goods, use [Notification 9/2025-Integrated Tax (Rate)](https://egazette.gov.in/WriteReadData/2025/266211.pdf). Apply the amendments in force on the relevant date. The rates below are combined GST rates unless the row specifies a central share.
 
 Electrical energy is exempt under Notification 10/2025-Central Tax (Rate), serial 111.
 
-Rates for items not in these tables (telecom, software, professional services, rail travel, restaurants, hotels above the hotel value in the table above) are not printed on any page this skill could read. For a purchase, take the tax the supplier charged on its tax invoice. For a sale, find the item's rate in the rate notification before invoicing; do not guess (Section 10, PROHIBITIONS).
+Confirm the entry and effective rate for the particular supply. Check the tax charged and eligibility for any credit against the invoice and the applicable rules.
 
 **Key GSTR-3B tables**
 
@@ -134,21 +132,21 @@ Every figure with its official source on the row. Subsection numbers (5.2, 5.5 a
 
 | Individual life insurance, health insurance and their reinsurance | Exempt from 22 September 2025 | Includes family floater and senior citizen policies given the insured meets the definition of individual. Group policies follow their own treatment | https://egazette.gov.in/WriteReadData/2025/266220.pdf#page=53 |
 
-| Hotel accommodation at or below INR 7,500 per unit per day or equivalent | 5% | From 1 November 2026 the hotel may take credit on same-line hotel accommodation inputs, capped at 2.5% CGST on their value and subject to the other ITC conditions | https://egazette.gov.in/WriteReadData/2026/277456.pdf#page=6 |
+| Hotel accommodation at or below INR 7,500 per unit per day or equivalent | 5% | From 1 November 2026 the hotel may take credit on same-line hotel accommodation inputs, capped at 2.5% CGST or 5% IGST on their value as applicable, subject to the other ITC conditions | https://egazette.gov.in/WriteReadData/2026/277456.pdf |
 | Hotel accommodation above seven thousand five hundred rupees per unit per day or equivalent | 18% | Heading 9963, item 7(vi). Ordinary ITC conditions apply | https://cbic-gst.gov.in/hindi/gst-goods-services-rates.html |
 | Gyms, salons, barbers, yoga centres and similar physical well-being services | 5% | Supplier ITC condition applies under the rate entry | https://egazette.gov.in/WriteReadData/2025/266220.pdf#page=9 |
 | Cement | 18% | Heading 2523, check the current tariff description | https://egazette.gov.in/WriteReadData/2025/266209.pdf#page=76 |
 | Air transport of passengers in other than economy class | 18% | See heading 9964 and its specific entries | https://egazette.gov.in/WriteReadData/2025/266220.pdf#page=9 |
 | Passenger transport by motor vehicle with fuel included | 5% or 18% | The 5% entry restricts supplier credit to qualifying same-line input services. Check the current conditions in heading 9964 | https://egazette.gov.in/WriteReadData/2026/277456.pdf#page=6 |
 | Goods transport agency (GTA) | 5% or 18% | Check the GTA's forward-charge election. The 5% rate restricts supplier credit | https://egazette.gov.in/WriteReadData/2025/266220.pdf#page=9 |
-| Delivery services other than postal and courier | 5% from 1 November 2026 | The rate entry disallows ITC on the inputs used to supply delivery. For supply through an e-commerce operator, the operator pays under section 9(5) unless the supplier is liable to register under section 22(1) | https://egazette.gov.in/WriteReadData/2026/277456.pdf#page=8 |
+| Delivery services other than postal and courier | 5% from 1 November 2026 | The rate entry disallows ITC on the inputs used to supply delivery. For supply through an e-commerce operator, check CGST Act section 9(5) for intra-State supplies or IGST Act section 5(5) for inter-State supplies. The exception is for a supplier liable to register under CGST Act section 22(1), read with IGST Act section 20(v) for inter-State supplies | https://egazette.gov.in/WriteReadData/2026/277456.pdf |
 | Restaurant services outside specified premises | 5% | From 1 November 2026, the supplier may take qualifying credit for restaurant services procured from another supplier outside specified premises. A stand-alone restaurant cannot declare itself as specified premises | https://egazette.gov.in/WriteReadData/2026/277456.pdf#page=6 |
-| Optional simplified registration (rule 14A): output tax on supplies to registered persons per month not above | INR 2.5 lakh | "will not exceed Rs. 2.5 lakh per month (inclusive of CGST, SGST/UTGST and IGST)"; operational "from 1st November, 2025" | same |
+| Optional registration (rule 14A): monthly output tax on supplies to registered persons at or below | INR 2.5 lakh | From 1 November 2025. Include central, State or UT and integrated tax and any compensation cess. Check the application, Aadhaar and same-PAN conditions before choosing this route | https://egazette.gov.in/WriteReadData/2025/267302.pdf |
 
 | Item | Value | Note | Source |
 | --- | --- | --- | --- |
 | Specified aerated, sweetened, flavoured, caffeinated and carbonated fruit beverages under heading 2202 | 40% | Check the current tariff line and Schedule I exclusions before assigning the rate | https://egazette.gov.in/WriteReadData/2025/266209.pdf#page=124 |
-| Other non-alcoholic beverages under heading 2202 | 40% where included in Schedule III | Check Schedule I exclusions and the amended tariff codes | https://taxinformation.cbic.gov.in/view-pdf/1010641/ENG/Notifications |
+| Other non-alcoholic beverages under heading 2202 | 40% where included in Schedule III | From 1 May 2026, serial 2 lists 2202 91 00, 2202 99 91 and 2202 99 99 after the corrigenda. Check the description and Schedule I exclusions | https://egazette.gov.in/WriteReadData/2026/272190.pdf and https://egazette.gov.in/WriteReadData/2026/272279.pdf |
 | Specified admission and race-club services | 40% | Check the classification and exemption schedule for the particular event | https://egazette.gov.in/WriteReadData/2025/266220.pdf#page=9 |
 | Specified actionable claims, including betting, gambling, horse racing, lottery and online money gaming | 40% | Apply the valuation and reporting rules for the specific activity | https://egazette.gov.in/WriteReadData/2025/266209.pdf#page=124 |
 | Leasing or renting goods without an operator where the rate follows the goods | 40% if the corresponding goods rate is 40% | Check the service entry for the contract | https://egazette.gov.in/WriteReadData/2025/266220.pdf#page=9 |
@@ -363,7 +361,7 @@ Every figure with its official source on the row. Subsection numbers (5.2, 5.5 a
 
 ### Supplier pattern library (the lookup table)
 
-Use the patterns to identify likely transactions. Match invoice, contract and relevant place-of-supply facts before assigning tax treatment.
+Use the patterns to identify likely transactions. Match the invoice, contract and place-of-supply facts before assigning tax treatment. A bank narration or vendor label alone cannot establish the invoicing entity, tax head or eligibility for input tax credit. Check the prescribed document and the other conditions in [CGST Act section 16](https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/acts/2017_CGST_act/active/chapter5/section16_v1.00.html).
 
 Match the most specific bank description. 'ITC per invoice' means credit subject to the documentation, reconciliation and eligibility rules in Sections 5.6 and 5.7.
 
@@ -394,7 +392,7 @@ Match the most specific bank description. 'ITC per invoice' means credit subject
 | --- | --- | --- | --- |
 | JIO, RELIANCE JIO, AIRTEL, BHARTI AIRTEL, VI, VODAFONE IDEA, BSNL, MTNL | ITC per invoice | 4(A)(5) | Telecom service. Mixed personal use: apportion under section 17(1) |
 | TATA POWER, ADANI ELECTRICITY, BSES, BESCOM, MSEDCL | Check the invoice | | Electrical energy is exempt. Classify ancillary supplies from their own entries and any applicable exemption |
-| MAHANAGAR GAS, IGL, ADANI GAS | ITC per invoice | 4(A)(5) | Rate not proven on a readable page; use the invoice |
+| MAHANAGAR GAS, IGL, ADANI GAS | Check the invoice | | Identify each supply and verify that GST applies and credit is available before claiming it |
 | WATER SUPPLY, JAL BOARD | EXCLUDE | | Municipal water |
 
 #### 3.4 Insurance
@@ -410,11 +408,7 @@ Match the most specific bank description. 'ITC per invoice' means credit subject
 | Pattern | Billing entity | Treatment | Notes |
 | --- | --- | --- | --- |
 | AWS INDIA, AMAZON INTERNET SERVICES | Check the invoicing entity | ITC per invoice | Determine the supplier's location and the statutory place of supply before choosing the tax head |
-| GOOGLE INDIA, GOOGLE CLOUD INDIA | Google India Pvt Ltd / Google Cloud India Pvt Ltd (IN) | ITC per invoice | Check the invoice carries an Indian GSTIN |
-| ZOHO, ZOHO CORP | Zoho Corporation Pvt Ltd (IN) | ITC per invoice | Check State |
-| FRESHWORKS | Freshworks Technologies Pvt Ltd (IN) | ITC per invoice | |
-| MICROSOFT INDIA | Microsoft Corporation India Pvt Ltd (IN) | ITC per invoice | Check the invoice carries an Indian GSTIN |
-| CLEARTAX, CLEAR | Clear (IN) | ITC per invoice | Accounting or compliance software |
+| GOOGLE INDIA, GOOGLE CLOUD INDIA, ZOHO, ZOHO CORP, FRESHWORKS, MICROSOFT INDIA, CLEARTAX, CLEAR | See invoice | Check whether the supplier billed from India and whether credit is available | Check the invoice GSTIN against the registered supplier and verify the place of supply |
 
 #### 3.6 Foreign SaaS (reverse charge on import of services)
 
@@ -428,8 +422,7 @@ Use Section 5.3 to confirm a taxable import and the service rate. Pay reverse-ch
 | ANTHROPIC, CLAUDE | See invoice | Test for taxable import |
 | FIGMA | See invoice | Test for taxable import |
 | CANVA | See invoice | Test for taxable import |
-| SLACK | Slack Technologies (US) or a Salesforce entity | Check the billing entity |
-| HUBSPOT | HubSpot Inc (US) | Check the billing entity |
+| SLACK, HUBSPOT | See invoice | Test for taxable import |
 | TWILIO | See invoice | Test for taxable import |
 
 #### 3.7 Payment processors
@@ -446,7 +439,7 @@ Use Section 5.3 to confirm a taxable import and the service rate. Pay reverse-ch
 | --- | --- | --- |
 | INDIGO, INTERGLOBE AVIATION, AIR INDIA, SPICEJET, AKASA AIR, AIR INDIA EXPRESS | Economy 5%; any other class 18% | Rates from the GST Council FAQ in Section 1. ITC per invoice if business travel; travel benefits to employees on vacation are blocked (section 17(5)(b)(iii)) |
 | Ride-hailing and vehicle hire | Check the invoice and eligibility | Passenger transport and vehicle hire have distinct entries. For hire, apply section 17(5)(b)(i) and its exceptions |
-| IRCTC, INDIAN RAILWAYS | ITC per invoice | Rate not printed on a readable page |
+| IRCTC, INDIAN RAILWAYS | Check the invoice | Identify the service or fare class and its applicable GST treatment before claiming credit |
 | MAKEMYTRIP, GOIBIBO, YATRA | ITC per invoice | The platform fee and the underlying ticket or room are separate lines |
 | HOTELS, OYO, TAJ, ITC HOTELS, LEMON TREE | ITC per invoice | Room value up to INR 7,500 per unit per day or equivalent is taxed at 5%, with restricted same-line supplier ITC from 1 November 2026. The higher band is 18% |
 
@@ -799,7 +792,7 @@ Under Notification 84/2020-Central Tax, entry requires aggregate turnover up to 
 
 ### 5.16 Changes following the 57th GST Council recommendations (8 October 2026)
 
-The October Gazette notifications gave certain changes effect from 1 November 2026, including revised delivery and hotel rules. Specified recipient e-invoicing for purchases from unregistered suppliers and imports of services starts on 1 January 2027. See `india-einvoice` for the scope. Check a gazetted commencement before applying any other recommendation, including the proposed late-fee relief for small filers.
+The October Gazette notifications gave certain changes effect from 1 November 2026, including revised delivery and hotel rules. Specified recipient e-invoicing for purchases from unregistered suppliers and imports of services starts on 1 January 2027. See `india-einvoice` for the scope. Check the gazetted provision and commencement before applying any other recommendation.
 
 ## Penalties and interest
 
@@ -1123,8 +1116,7 @@ The version history (October 2026 team rewrite, v2.1 and v2.2 merges of the reti
 | Read for ctr07-2025.pdf (Domestic reverse charge) | https://gstcouncil.gov.in/sites/default/files/2025-01/ctr07-2025.pdf | 2026-11-14 |
 | Read for CGST Act section 17 (Blocked credits: section 17(5)) | https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/acts/2017_CGST_act/active/chapter5/section17_v1.00.html | 2026-11-14 |
 | Read for CGST Rules rule 88a (Paying the liability: cash and credit or) | https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter9/rule88a_v1.00.html | 2026-11-14 |
-| Read for press_release_0.pdf (Pending: 57th GST Council recommendation) | https://gstcouncil.gov.in/sites/default/files/2026-10/press_release_0.pdf | 2026-11-14 |
-| Read for CGST Act section 125 (Pending: 57th GST Council recommendation) | https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/acts/2017_CGST_act/active/chapter19/section125_v1.00.html | 2026-11-14 |
+| CGST Act section 125 (general penalty) | https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/acts/2017_CGST_act/active/chapter19/section125_v1.00.html | 2026-11-14 |
 | Read for CGST Act section 39 (The method, step by step) | https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/acts/2017_CGST_act/active/chapter9/section39_v1.00.html | 2026-11-14 |
 | Read for CGST Rules rule 36 (The method, step by step) | https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter5/rule36_v1.00.html | 2026-11-14 |
 | Read for CGST Rules rule 37a (The method, step by step) | https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter5/rule37a_v1.00.html | 2026-11-14 |
@@ -1144,14 +1136,19 @@ The version history (October 2026 team rewrite, v2.1 and v2.2 merges of the reti
 | Read for CGST Rules rule 88d (the source list of the earlier version) | https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter9/rule88d_v1.00.html | 2026-11-14 |
 | Read for CGST Rules rule 96a (the source list of the earlier version) | https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter10/rule96a_v1.00.html | 2026-11-14 |
 | Read for CGST Rules rule 89 (the source list of the earlier version) | https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter10/rule89_v1.00.html | 2026-11-14 |
-| Read for the portal address only (GST common portal home), named in the source list of the earlier version | https://www.gst.gov.in | 2026-11-14 |
-| einvoice1.gst.gov.in, portal named in the source list of the earlier version | https://einvoice1.gst.gov.in | Timed out on 2026-11-14, not read |
-| ewaybillgst.gov.in, portal named in the source list of the earlier version | https://ewaybillgst.gov.in | Timed out on 2026-11-14, not read |
+| GST common portal public home | https://www.gst.gov.in | 2026-11-30 |
+| E-invoice portal public home | https://einvoice1.gst.gov.in | 2026-11-30 |
+| National Informatics Centre e-way bill FAQ, historical portal background | https://docs.ewaybillgst.gov.in/html/ewb_qna.html | 2026-11-30 |
+| CGST Rules rule 138(10), e-way bill validity | https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter16/rule138_v1.00.html | 2026-11-30 |
 | Current central rate schedules and amendments | https://egazette.gov.in/WriteReadData/2025/266209.pdf#page=76 and https://egazette.gov.in/WriteReadData/2026/277454.pdf#page=2 | 2026-11-24 |
+| Integrated tax goods rate schedule and November 2026 amendment | https://egazette.gov.in/WriteReadData/2025/266211.pdf and https://egazette.gov.in/WriteReadData/2026/277454.pdf | 2026-11-30 |
+| May 2026 central, integrated and Union territory goods tariff amendments and corrigenda | https://egazette.gov.in/WriteReadData/2026/272190.pdf and https://egazette.gov.in/WriteReadData/2026/272279.pdf | 2026-11-30 |
+| Notification 18/2025-Central Tax (rule 14A registration) | https://egazette.gov.in/WriteReadData/2025/267302.pdf | 2026-11-30 |
 | Current goods exemption schedule | https://egazette.gov.in/WriteReadData/2025/266210.pdf#page=20 | 2026-11-24 |
 | September 2025 services rate and exemption changes | https://egazette.gov.in/WriteReadData/2025/266220.pdf#page=9 | 2026-11-24 |
 | February 2026 pan masala and tobacco rate changes | https://egazette.gov.in/WriteReadData/2025/268978.pdf#page=3 | 2026-11-24 |
-| November 2026 services rates, reverse charge and operator liability | https://egazette.gov.in/WriteReadData/2026/277456.pdf#page=6 | 2026-11-24 |
+| November 2026 services rates and reverse charge, including Notifications 06/2026 and 08/2026 | https://egazette.gov.in/WriteReadData/2026/277456.pdf | 2026-11-30 |
+| November 2026 central and integrated operator liability, Notifications 09/2026 | https://egazette.gov.in/WriteReadData/2026/277456.pdf | 2026-11-30 |
 | November 2026 Rules and January 2027 recipient e-invoicing commencement | https://egazette.gov.in/WriteReadData/2026/277451.pdf#page=113 | 2026-11-24 |
 | Maharashtra goods rate schedules | https://mahagst.gov.in/public/uploads/mvatservices/1760688140Notification%20No.%209_2025-State%20Tax%20%28Rate%29.pdf | 2026-11-24 |
 | Maharashtra legal and professional services rates, heading 9982 and heading 9983 | https://mahagst.gov.in/public/uploads/mvatservices/1760596631State%20Tax%20%28Rate%29_Notification_11%20of%202017%20updated%20upto_31032025_compressed_0.pdf | 2026-11-24 |
@@ -1166,4 +1163,4 @@ The version history (October 2026 team rewrite, v2.1 and v2.2 merges of the reti
 | Health Security se National Security Cess | https://dor.gov.in/files/acts_files/Act.pdf and https://www.dor.gov.in/files/rules_files/Rule.pdf | 2026-11-24 |
 
 
-Not yet confirmed: transaction-specific portal behaviour at the inaccessible live endpoints and any local late fees or rate variation without the relevant State or Union Territory instruments. Use the cited GSTN guidance for the supported workflows.
+Not yet confirmed: behaviour inside signed-in portal sessions, access to the live e-way bill home and any local late fees or rate variation without the relevant State or Union Territory instruments. Apply rule 138(10) to e-way bill validity. Verify current portal procedures before use.
