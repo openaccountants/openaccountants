@@ -158,7 +158,7 @@ The BC statutory Schedule, read 30 November 2026, states a $350 ordinary incorpo
 | --- | --- | --- |
 | Ontario | $300 | Read provincial incorporation category; distinct from initial-return $0. [official table](https://www.ontario.ca/page/cost-time-required-to-register-change-search-for-business-name-corporation-not-for-profit) |
 | British Columbia | $350 | Ordinary base incorporation fee; unlimited-liability incorporation has a separate Schedule item. Operator/name/service costs may be additional. [official table](https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/02057_16) |
-| Alberta | HOLD actual government/provider total | The old $283.25 was not source-bound; actual government plus provider charges required. [official instructions](https://www.alberta.ca/incorporate-alberta-corporation) |
+| Alberta | HOLD actual government/provider total | No operative fee row was established; the original unverified amount remains explicitly held in the Formation summary. [official instructions](https://www.alberta.ca/incorporate-alberta-corporation) |
 | Quebec | 2025 $389; prior 21 November 2026 table read 397, actual current result HOLD | Different fee periods; not a false finding that the current fee is wrong. [2025 page 5](https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/emploi-solidarite-sociale/registraire_entreprises/RE-101-T_REQ_Fees_Terms_Payment_2025.pdf); [current table](https://www.quebec.ca/entreprises-et-travailleurs-autonomes/tarifs-registraire-entreprises/societe-par-actions) |
 
 ### Annual Maintenance
