@@ -60,13 +60,17 @@ Apply the youngtimer branch and the specific valuation hold before using an ordi
 
 ## The method, step by step
 
-**Step 1. Is there a benefit at all?** No benefit if any of these holds:
-- The employee has a closing trip log (rittenregistratie) showing not more than 500 private km in the year (art. 13bis(3); Handboek par. 23.3.18). A trip log records the car (make, type, plate, period available) and each trip (date, number, odometer start and end, departure address, any different route, the business address visited, and whether the trip was private).
+**Step 1. Select the branch.** No percentage-based addition if any of these holds; the goods-only van branch below can still produce taxable wage:
+- The employee has a closing trip log (rittenregistratie) showing not more than 500 private km in the year (art. 13bis(3); Handboek par. 23.3.18). A trip log records the car (make, type, plate, period available) and each trip (date, number, odometer start and end, departure address, any different route, the business address visited, and whether the trip was private). For multiple users, identify who made each trip.
 - Other evidence under the free-proof rule shows not more than 500 private km (par. 23.3.19).
 - The employee gives the employer a copy of a **Verklaring geen privégebruik auto** (art. 13bis(7)). The employer stops the addition from the next period for which it must calculate pay. The statement alone does not permit correction of periods already paid (par. 23.3.16). Ignore a statement known to be wrong.
 - A van falls outside the rule (goods-only, no use possible outside working hours, or a valid written private-use ban), or a valid **Verklaring uitsluitend zakelijk gebruik bestelauto** takes effect. The latter requires exclusively business use: **zero private kilometres**, not a 500 km allowance. The employer files on the employee's behalf; it has no retroactive effect and does not excuse a statement known to be wrong (art. 13bis(13); par. 23.4.7).
 
+The exclusive-business van statement is unavailable after the employee has already exceeded 500 private company-car kilometres in the calendar year. Neither statement substitutes for an existing collective arrangement, an excluded van regime or the rotating-van final levy; check the applicable statement's eligibility first (par. 23.3.16, 23.4.6–7).
+
 A car made available for part of the year: scale private km to a full year before testing the 500 km limit (par. 23.3.10). 200 km in three months is 800 km a year, so the addition applies.
+
+**Goods-only van.** For a van almost exclusively suitable for carrying goods, private use is wage at the market value of the private kilometres: private kilometres multiplied by the van's cost per kilometre, including fuel, maintenance, repairs, depreciation, vehicle tax and insurance. Deduct the employee's private-use contribution, with a floor of zero. This branch does not require the prescribed trip log, but do not treat it as a blanket private-use exemption (par. 23.4.3).
 
 **Step 2. The value (grondslag).** Use the Dutch catalogue price at first admission, including VAT and BPM and factory/dealer accessories fitted before registration (art. 13bis(5)(b); par. 23.3.2). The RDW licence-plate check contains catalogue prices for cars registered from 2005. For an import, use the equivalent Dutch catalogue price at first admission anywhere; if there is no Dutch price, use a comparable Dutch car. A car more than 16 years since first use uses market value. **Do not calculate the disputed 15-to-16-year valuation boundary from this Guide**, except where the transition below expressly applies: the operative art. 13bis(5)(b) still says market value after 15 years, whereas guidance uses 16. An announced retroactive repair is not an enacted correction. Check this point with one of our partner accountants.
 
@@ -95,6 +99,7 @@ A car made available for part of the year: scale private km to a full year befor
 - The addition runs through the ordinary payroll tax return (aangifte loonheffingen) for each period. File and pay by the date in the employer's Aangiftebrief loonheffingen (Handboek par. 13.2.2, 13.4.2). The period calendar is in `nl-payroll-tax`.
 - In the return, report per employee the **value of private use before the contribution** and the **employee contribution** separately. On the payroll record (loonstaat) both go in column 4, the contribution as a negative amount (par. 23.3.23).
 - Where a car is made available but nothing is added, enter the reason code: 1 (agreement with the Belastingdienst, also a van private-use ban), 2 (Verklaring geen privégebruik auto), 3 (other evidence, goods-only van, van not usable after hours), 5 (van final levy), 7 (Verklaring uitsluitend zakelijk gebruik bestelauto) (par. 23.3.23).
+- For a goods-only van, code 3 concerns absence of the percentage addition; report any separate private-kilometre wage from Step 1.
 - Keep a copy of the Verklaring geen privégebruik auto, the van statement signed by the employee, and the written private-use ban with records of supervision, in the payroll records. Keep supporting trip-log evidence too.
 - The employee applies for the Verklaring geen privégebruik auto online with DigiD (par. 23.3.16). The employer submits the van statement digitally on the Belastingdienst site, prints it for the employee to sign and keeps it in payroll records. Each employee/van combination needs its own statement. Notify changes and withdraw before private use; it is not retrospective (par. 23.4.7).
 
