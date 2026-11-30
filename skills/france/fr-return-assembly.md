@@ -589,6 +589,8 @@ Selected primary reads are reused only for matching operative years/populations.
 | Electronic receiving/issue conditions and phased dates; reused proved VAT companion | https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053576899 | 2026-10-29 |
 | CSSR613-8 recurring dates/nil return and R613-12 first-period coverage, actually selected legal paragraphs | https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006073189/LEGISCTA000006173706 | 2026-11-30 |
 
+Not yet confirmed: actual-case EURL manager allocations, nonstandard/negative-profit Madelin limits or contract eligibility, missing opening depreciation, final household rounding, special record-destruction outcomes and the final2027 assessment scale. These dependent outcomes are explicitly nonusable above. Check this point with one of our partner accountants.
+
 ### Change log
 
 v1.0 (May 2026): initial draft, modelled on mt-return-assembly.
