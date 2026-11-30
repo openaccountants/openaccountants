@@ -152,7 +152,7 @@ Every figure with its official source on the row. Subsection numbers (5.2, 5.5 a
 | Leasing or renting goods without an operator where the rate follows the goods | 40% if the corresponding goods rate is 40% | Check the service entry for the contract | https://gstcouncil.gov.in/sites/default/files/2024-02/11-rate_notification-cgst-01.04.2019.pdf |
 | Listed lifesaving drugs and medicines | Exempt | Check the named drugs and conditions in the exemption schedule | https://egazette.gov.in/WriteReadData/2025/266210.pdf#page=20 |
 | Other drugs and medicines covered by the 5% schedule | 5% | Check the tariff entry and available exemptions | https://egazette.gov.in/WriteReadData/2025/266209.pdf#page=76 |
-| Listed handicrafts, marble and travertine blocks, granite blocks and intermediate leather goods | 5% | Check the individual tariff entry | same |
+| Listed handicrafts, marble and travertine blocks, granite blocks and intermediate leather goods | 5% | Check the individual tariff entry | https://egazette.gov.in/WriteReadData/2025/266219.pdf and https://egazette.gov.in/WriteReadData/2025/266209.pdf#page=76 |
 
 | Item | Value | Note | Source |
 | --- | --- | --- | --- |
