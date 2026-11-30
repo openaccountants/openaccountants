@@ -197,7 +197,7 @@ The IR-PME/ESUS/FCPI/SFS figures and dates above are retained as earlier reader 
 | Meal limit above which excessive, 2026 | EUR 21.40 | same |
 | Maximum deductible per meal, 2026 | EUR 15.90 | same |
 | Mileage, 6 CV thermal, hydrogen or hybrid, 5,001 to 20,000 km | (d × 0.374) + 1,457 | Brochure 2026, part 6, table 5: https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2026/pdf_som/06-traitements_salaires_85a114.pdf |
-| Mileage, 6 CV fully electric, same2025income band: printed-table worksheet only | (d × 0.449) + 1,748; exact 20% method compared below, final deduction held | DGFiP2026brochure part6/table5, selected read30November2026 |
+| Mileage, 6 CV fully electric, same2025income band: printed-table worksheet only | (d × 0.449) + 1,748; exact 20% method compared below, final deduction held | DGFiP 2026 brochure, printed p109/table5, selected read30November2026: https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2026/pdf_som/06-traitements_salaires_85a114.pdf |
 
 **TVA**
 
@@ -374,7 +374,9 @@ BOFiP says neither L. 64 nor L. 64 A bars choosing the most favourable legal fra
 - Dividends get the art. 158 3 2° abatement only from companies in the EU or in a state with a qualifying treaty, on the terms of that text.
 - Leaving France is in leaving-france-exit-tax. TVA place of supply is in france-vat-return.
 
-## Worked examples that recompute
+## Two worked examples that recompute
+
+The inherited section heading is retained. This section contains seven current worksheets plus the two restored earlier executable cases, with their respective years and inputs.
 
 All tax uses art. 197 as it stands at 5 November 2026, which a loi de finances for 2027 can amend for income of 2026, with the whole household income as stated and no décote at these levels. Each shows the facts and the arithmetic. None is a recommendation.
 
