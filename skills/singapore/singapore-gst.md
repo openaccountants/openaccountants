@@ -23,7 +23,9 @@ Load `sg-gst-return` for the GST work listed here. Refer final GST F8 preparatio
 
 Establish Singapore jurisdiction, the client's GST registration effective date, the return period and the job. For a final GST F8 return, obtain the cancellation effective date from the IRAS cancellation approval notice. Keep income tax residence separate from GST registration and customer belonging.
 
-## Registration and F5 workflow
+## The method, step by step
+
+Use these steps for registration and F5 work. For F8 preparation and filing, follow the referral below.
 
 1. Load `sg-gst-return` and read its scope, required facts, rates and source/read-date boundaries.
 2. For registration use its retrospective/prospective tests and evidence; do not infer registration from a bank narration or headline turnover alone.
