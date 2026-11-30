@@ -444,7 +444,7 @@ If eligibility failed, flag ordinary-scale reclassification and reconcile tax al
 2. Keep the books and supporting documents for the periods in the retention table below.
 3. Route the actual FEC obligation/format and accounting-system facts to `france-bookkeeping`; do not infer the requirement from the income-tax regime alone.
 4. Watch the franchise en base threshold during the year.
-5. File the intra-EU statements if supplying services to EU businesses (`france-vat-return`).
+5. Route the actual intra-EU statement requirement to `france-vat-return`: establish the eligible nonexempt B2B service/place/recipient-liability conditions; an EU business label alone does not decide it.
 6. Watch the micro limits for a possible change of regime.
 
 **Retention of documents**
