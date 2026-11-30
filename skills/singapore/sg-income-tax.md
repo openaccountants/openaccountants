@@ -1,10 +1,10 @@
 ---
 name: sg-income-tax
 description: Use this skill whenever asked about Singapore income tax for self-employed individuals. Trigger on phrases like "how much tax do I pay in Singapore", "Form B", "Form B1", "IRAS income tax", "trade income", "capital allowances Singapore", "personal reliefs", "tax residence 183 days", "Section 10(1)(a)", "CPF self-employed", "self-employed tax Singapore", "myTax Portal", "DBS Bank statement", "OCBC income", "PayNow transfer", "Stripe Singapore", or any question about filing or computing income tax for a Singapore sole proprietor or freelancer. This skill covers progressive rates (0--24%), trade income computation, capital allowances (Section 19/19A), approved deductions, personal reliefs, CPF MediSave, tax residence rules, filing deadlines, and penalties. ALWAYS read this skill before touching any Singapore income tax work.
-version: 3.1
+version: 3.2
 jurisdiction: SG
 tax_year: 2026
-last_updated: 2026-11-22
+last_updated: 2026-11-30
 depends_on:
   - income-tax-workflow-base
 category: international
@@ -51,7 +51,7 @@ A foreign employee with a work pass valid for at least 1 year can be treated as 
 | --- | --- |
 | Tax residence unknown | STOP. Do not compute. |
 | GST status unknown | Hold GST/revenue split pending registration date and invoices; ask |
-| Vehicle type unknown | Private car (S-plate): no capital allowances and no running costs |
+| Vehicle type unknown | Hold capital allowances and running-cost deductions until the vehicle type and use are confirmed |
 | Business vs capital expenditure unclear | Capital: no deduction until confirmed as revenue |
 | Home office apportionment unknown | No deduction until a basis is confirmed |
 | Personal relief facts unknown | Apply only reliefs whose 2026 conditions are confirmed |
@@ -130,7 +130,7 @@ No Personal Income Tax Rebate is printed for YA 2027. The IRAS rebate page cover
 3. Confirm the accounting period. Most businesses end on 31 Dec, so the 2026 accounts feed YA 2027; a different year end feeds the YA after the year in which it ends ([IRAS basic guide for self-employed persons](https://www.iras.gov.sg/taxes/individual-income-tax/self-employed-and-partnerships/tax-obligations-of-self-employed-persons/basic-guide-for-self-employed-persons)).
 4. Reconcile invoices, settlement reports and receipts (Sections 3 and 8). Exclude output GST shown on the supply records. Check the effective registration date and the GST treatment of each supply. [IRAS GST rates](https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/basics-of-gst/current-gst-rates)
 5. Deduct the actual allowable expenses or the applicable deemed expenses. Check the industry-specific and YA 2027 broad-based FEDR conditions in Section 5.3. [IRAS business expenses and deductions](https://www.iras.gov.sg/taxes/individual-income-tax/self-employed-and-partnerships/business-expenses-and-deductions) · [IRAS FEDR](https://www.iras.gov.sg/taxes/individual-income-tax/self-employed-and-partnerships/business-expenses-and-deductions/fixed-expense-deduction-ratio-for-self-employed-persons-and-platform-workers)
-6. Claim capital allowances on qualifying plant and machinery under Section 19 or 19A of the Income Tax Act 1947 (Section 5.2; [IRAS capital allowances page](https://www.iras.gov.sg/taxes/corporate-income-tax/income-deductions-for-companies/claiming-allowances/capital-allowances)). Never on an S-plated private car.
+6. Claim capital allowances on qualifying plant and machinery under Section 19 or 19A of the Income Tax Act 1947. For motor vehicles, check the exclusions and exceptions in Section 5.2. [IRAS capital allowances](https://www.iras.gov.sg/taxes/corporate-income-tax/income-deductions-for-companies/claiming-allowances/capital-allowances)
 7. Report revenue and adjusted profit on Form B/B1 using the 2-line or 4-line statement for the revenue level (Section 5.5). [IRAS basic guide for self-employed persons](https://www.iras.gov.sg/taxes/individual-income-tax/self-employed-and-partnerships/tax-obligations-of-self-employed-persons/basic-guide-for-self-employed-persons)
 8. Deduct qualifying donations made in 2026 from statutory income to reach assessable income ([IRAS donations page](https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-reliefs-rebates-and-deductions/donations)).
 9. Deduct personal reliefs, each tested on 2026 facts, within the overall relief cap (Section 5.4; [IRAS tax reliefs page](https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-reliefs-rebates-and-deductions/tax-reliefs)). The result is chargeable income.
@@ -197,7 +197,7 @@ This is the deterministic pre-classifier. When a bank statement line matches a p
 | Office phone / tablet | 1-year write-off if a low-value asset, Section 19A(10A); otherwise 3 years or working life | Low-value limit and yearly cap in Section 5.2 |
 | Office furniture / desk [IKEA/Harvey Norman/Gain City] | Low-value 1-year write-off, or 3 years, or working life | Furniture and fixtures qualify as plant |
 | Camera / video equipment (business) | Low-value 1-year write-off, or 3 years, or working life | If used in the business |
-| Private car (S-plate) | NO capital allowances | Running costs are also disallowable |
+| Ordinary private car (S-plate) | NO capital allowances | Running costs are also disallowable. For eligible driving income, see Section 5.3 |
 | Commercial van / lorry / motorcycle | Section 19 or 19A | Capital allowances claimable; COE paid is part of cost |
 
 
@@ -247,7 +247,7 @@ Capital allowances replace depreciation, which is not deductible. They apply to 
 IRAS's general rules: the expense must be incurred (the legal liability to pay has arisen), related to the business, not personal or private, and not capital. Records must be kept for at least five years ([IRAS business expenses and deductions](https://www.iras.gov.sg/taxes/individual-income-tax/self-employed-and-partnerships/business-expenses-and-deductions)).
 
 - **Allowable (IRAS examples):** accountancy fees; hire purchase interest; interest on money borrowed for the business; legal fees to recover trade debts; advertising; business licence renewal; public transport in the course of business; rent, utility and telephone charges for the business; repairs and upkeep of business assets and premises; stationery and postage; bad trade debts; upkeep of motorcycles, pick-ups, vans, buses and lorries; car-related expenses of private hire car and taxi drivers earning driving income.
-- **Disallowable (IRAS examples):** your own salary, drawings, CPF and MediSave contributions, income tax, insurance and donations (donations are claimed separately); purchase of fixed assets and depreciation (claim capital allowances); start-up licence, registration and signboard fees; club fees for the proprietor; travel to and from home; food, household and entertainment for yourself, family and friends; the proprietor's own life insurance and medical expenses; personal trips; the proprietor's own training costs; fines and penalties; interest on private loans; loan repayments; any expense on private cars or private hire cars (E, Q or S-plate), "even if the private cars were used for business purposes".
+- **Disallowable (IRAS examples):** your own salary, drawings, CPF and MediSave contributions, income tax, insurance and donations (donations are claimed separately); purchase of fixed assets and depreciation (claim capital allowances); start-up licence, registration and signboard fees; club fees for the proprietor; travel to and from home; food, household and entertainment for yourself, family and friends; the proprietor's own life insurance and medical expenses; personal trips; the proprietor's own training costs; fines and penalties; interest on private loans; loan repayments; ordinary private-car costs, including business use. Apply the separate rule above to eligible costs incurred to earn private hire car or taxi driving income.
 - **Related-party pay.** Pay to the proprietor's parents, spouse, children or siblings who do not work in the business is disallowable, as is pay above an arm's length rate.
 - **FEDR.** Qualifying commission agents, private hire car and taxi drivers and delivery workers may claim a deemed expense equal to a prescribed share of gross income instead of actual expenses ([IRAS FEDR page](https://www.iras.gov.sg/taxes/individual-income-tax/self-employed-and-partnerships/business-expenses-and-deductions/fixed-expense-deduction-ratio-for-self-employed-persons-and-platform-workers)). Check the conditions on that page before using it.
 
@@ -609,7 +609,7 @@ REVIEWER FLAGS:
   [ ] Accounting year end confirmed?
   [ ] GST status confirmed?
   [ ] Capital vs revenue reviewed?
-  [ ] Private car: no capital allowances and no running costs?
+  [ ] Motor vehicles: check capital allowances under Section 5.2 and running costs under Section 5.3, including the private hire and taxi driving-income exception.
   [ ] Relief conditions tested on 2026 facts?
   [ ] Relief cap SGD 80,000 checked?
   [ ] Donations deducted before reliefs, outside the cap?
@@ -777,7 +777,7 @@ IRAS: "The NOR scheme has ceased. The last NOR status granted will run / be vali
 - [ ] YA 2027 = income earned in 2026, and every relief tested on 2026 facts?
 - [ ] Tax residence confirmed before applying resident rates?
 - [ ] GST excluded from revenue for a GST-registered person?
-- [ ] Private car: no capital allowances, no running costs (running costs only for a private hire car or taxi driver)?
+- [ ] Motor vehicles: checked capital allowance eligibility under Section 5.2 and any separate driving-cost deduction under Section 5.3?
 - [ ] 1-year write-off used only for computers, automation equipment and low-value assets?
 - [ ] Compulsory MediSave relief given in full; voluntary CPF relief capped?
 - [ ] Relief cap applied; donations deducted before reliefs?
