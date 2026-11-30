@@ -64,7 +64,7 @@ Rates apply on a cumulative basis to taxable income (T1 line 26000). The 2026 an
 | Item | Rate or amount | Year | Source URL |
 |---|---|---|---|
 | Basic personal amount (BC428 line 16) | $13,216 | 2026 | https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/basic |
-| Spouse or common-law partner amount | $11,317, reduced by the partner's net income above $1,132 (form base amount $12,449) | 2026 | https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/basic |
+| Spouse or common-law partner amount | $11,317, reduced by the partner's net income above $1,132 (TD1BC payroll income limit $12,449) | 2026 | https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/basic; https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/td1bc/td1bc-26e.pdf |
 | Eligible dependant amount | $11,317, reduced by the dependant's net income above $1,132 | 2026 | https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/basic |
 | BC caregiver amount | $5,784, reduced when the dependant's income exceeds $19,572 | 2026 | https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/basic |
 | Age amount (65 or older at year end) | $5,927, reduced by 15% of net income above $44,119 | 2026 | https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/basic |
@@ -77,7 +77,7 @@ Rates apply on a cumulative basis to taxable income (T1 line 26000). The 2026 an
 | CPP base contributions | up to $3,519.45 | 2026 | https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/basic |
 | EI premiums | up to $1,123.07 | 2026 | https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/basic |
 | Tuition, student loan interest | actual (BC education credit ended in 2019; old unused amounts carry forward) | 2026 | https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/basic |
-| Charitable gifts | 5.6% on first $200; 20.5% on the part above $200 that matches taxable income above $265,545; 16.8% on the rest | 2026 | https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/basic |
+| Charitable gifts | 5.6% on first $200; 20.5% on the part above $200 that matches taxable income above $265,545; 16.8% on the rest | 2026 | https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/basic; https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96215_01; https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/current-year.html |
 
 ### 2026 BC tax reduction and other credits
 
@@ -91,7 +91,7 @@ Rates apply on a cumulative basis to taxable income (T1 line 26000). The 2026 an
 | Dividend tax credit, other than eligible dividends | Published rounded taxable-amount rate 1.96%; section 4.69(a) uses 15% of the federal gross-up amount | 2026 | https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/basic |
 | BC minimum tax | 40% of the relevant federal additional/minimum-tax amount under section 120.2(3), not 40% of total federal tax | 2026 | https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/tax-rates |
 | BC minimum tax credit | 40% of the federal minimum tax credit | 2026 | https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/basic |
-| Political contribution credit | 75% of first $100; $75 + 50% of $100 to $550; $300 + 33 1/3% above $550; maximum $500 | 2026 | https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/political-contribution |
+| Political contribution credit | 75% of first $100; $75 + 50% of $100 to $550; $300 + 33 1/3% above $550; maximum $500 | 2026 | https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/political-contribution; https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96215_01 |
 | Renter's tax credit (refundable, BC479) | up to $400; reduced by 2% of adjusted income above $66,189; zero at $86,189 | 2026 | https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/renters-tax-credit |
 | Home renovation credit for seniors and persons with disabilities (refundable, BC479) | Ordinary 10% / $10,000 expense base / $1,000 maximum established in the dated 2025 instructions; final 2026 claim requires the year’s operative conditions and form, held below | 2026 planning | https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/seniors-renovation |
 
@@ -100,11 +100,11 @@ Rates apply on a cumulative basis to taxable income (T1 line 26000). The 2026 an
 | Item | Rate or amount | Year | Source URL |
 |---|---|---|---|
 | Taxable income $0 to $49,279 | 5.06% | 2025 | https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/last-year.html |
-| $49,279.01 to $98,560 (tax on first $49,279: $2,493.52) | 7.7% | 2025 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5010-c/5010-c-25e.pdf |
-| $98,560.01 to $113,158 (tax on first $98,560: $6,288.15) | 10.5% | 2025 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5010-c/5010-c-25e.pdf |
-| $113,158.01 to $137,407 (tax on first $113,158: $7,820.94) | 12.29% | 2025 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5010-c/5010-c-25e.pdf |
-| $137,407.01 to $186,306 (tax on first $137,407: $10,801.15) | 14.7% | 2025 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5010-c/5010-c-25e.pdf |
-| $186,306.01 to $259,829 (tax on first $186,306: $17,989.30) | 16.8% | 2025 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5010-c/5010-c-25e.pdf |
+| $49,279.01 to $98,560 (tax on first $49,279: $2,493.52) | 7.7% | 2025 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5010-c/5010-c-25e.pdf; https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/last-year.html |
+| $98,560.01 to $113,158 (tax on first $98,560: $6,288.15) | 10.5% | 2025 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5010-c/5010-c-25e.pdf; https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/last-year.html |
+| $113,158.01 to $137,407 (tax on first $113,158: $7,820.94) | 12.29% | 2025 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5010-c/5010-c-25e.pdf; https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/last-year.html |
+| $137,407.01 to $186,306 (tax on first $137,407: $10,801.15) | 14.7% | 2025 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5010-c/5010-c-25e.pdf; https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/last-year.html |
+| $186,306.01 to $259,829 (tax on first $186,306: $17,989.30) | 16.8% | 2025 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5010-c/5010-c-25e.pdf; https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/last-year.html |
 | Over $259,829 (tax on first $259,829: $30,341.16) | 20.5% | 2025 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5010-c/5010-c-25e.pdf |
 | Credit rate (line 55) | 5.06% | 2025 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5010-c/5010-c-25e.pdf |
 | Basic personal amount (line 16) | $12,932 | 2025 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5010-c/5010-c-25e.pdf |
@@ -118,7 +118,7 @@ Rates apply on a cumulative basis to taxable income (T1 line 26000). The 2026 an
 | Volunteer firefighters and search and rescue volunteers | $3,000 | 2025 | https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/basic |
 | Medical expenses threshold (line 50) | lesser of 3% of net income and $2,689 | 2025 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5010-c/5010-c-25e.pdf |
 | CPP base contributions / EI premiums | up to $3,356.10 / up to $1,077.48 | 2025 | https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/basic |
-| Charitable gifts | 5.06% on first $200; 20.5% on the part above $200 that matches taxable income above $259,829; 16.8% on the rest | 2025 | https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/basic |
+| Charitable gifts | 5.06% on first $200; 20.5% on the part above $200 that matches taxable income above $259,829; 16.8% on the rest | 2025 | https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/basic; https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96215_01; https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/last-year.html |
 | Farmers' food donation credit (line 59) | 25% of qualifying gifts also claimed on line 57 | 2025 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5010-c/5010-c-25e.pdf |
 | BC tax reduction: basic reduction (line 73) | $562 | 2025 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5010-c/5010-c-25e.pdf |
 | BC tax reduction: base amount (line 75), where it starts to fall | $25,020 | 2025 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5010-c/5010-c-25e.pdf |
