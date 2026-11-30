@@ -45,7 +45,7 @@ Authority for the worked UK path is [TTM01010](https://www.gov.uk/hmrc-internal-
 
 ## United Kingdom: tonnage profit
 
-HMRC describes companies within corporation tax operating or managing qualifying ships strategically **and** commercially managed in the UK; qualifying group members enter together. A qualifying ship must be seagoing, at least **100 gross tons**, and used for the specified sea carriage, towage/salvage/marine assistance or services necessarily provided at sea. Seagoing requires certification by a competent authority and some normal commercial operations at sea. These are eligibility tests; the profit bands below instead use **net** tonnage.
+HMRC describes companies within corporation tax operating or managing qualifying ships strategically **and** commercially managed in the UK; qualifying group members enter together. A qualifying ship must be seagoing, at least **100 gross tons**, and used for the specified sea carriage, towage/salvage/marine assistance or transport by sea connected with services necessarily provided at sea. Seagoing requires certification by a competent authority and some normal commercial operations at sea. These are eligibility tests; the profit bands below instead use **net** tonnage.
 
 The published exclusions include fishing/factory ships, pleasure craft (not cruise liners), harbour/river ferries, offshore installations, dedicated field tankers, certain tugs/dredgers and vessels principally providing goods/services normally provided on land. Do not classify every ferry, tug or dredger alike.
 
