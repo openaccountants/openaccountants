@@ -67,7 +67,7 @@ Not covered here, refer to a specialist: the Employment Tax Incentive; retiremen
 | Medical scheme fees tax credit, taxpayer | R376 a month | 2027 | [G21 (ITA s6A; Fourth Schedule para 9(6))](https://www.sars.gov.za/wp-content/uploads/Ops/Guides/PAYE-GEN-01-G21-Guide-for-Employers-iro-Employees-Tax-for-2027-External-Guide.pdf) |
 | Medical scheme fees tax credit, first dependant | R376 a month | 2027 | [G21](https://www.sars.gov.za/wp-content/uploads/Ops/Guides/PAYE-GEN-01-G21-Guide-for-Employers-iro-Employees-Tax-for-2027-External-Guide.pdf) |
 | Medical scheme fees tax credit, each additional dependant | R254 a month | 2027 | [G21](https://www.sars.gov.za/wp-content/uploads/Ops/Guides/PAYE-GEN-01-G21-Guide-for-Employers-iro-Employees-Tax-for-2027-External-Guide.pdf) |
-| Retirement fund deduction limit | Check the s11F(2) limits for the year and the payroll period. Hold cases that depend on the change from R350 000 to R430 000 or the combined limit across short years | 2027 | [SARS G21](https://www.sars.gov.za/wp-content/uploads/Ops/Guides/PAYE-GEN-01-G21-Guide-for-Employers-iro-Employees-Tax-for-2027-External-Guide.pdf) and [B34–2026, clause 7](https://www.parliament.gov.za/bill/2335584) |
+| Retirement fund deduction limit | The enacted s11F(2)(a) ceiling is R350 000. For short years of assessment it also caps the aggregate across the 12 months from 1 March to the end of February. Hold calculations that depend on the proposed R430 000 ceiling | 2027 | [Act 17 of 2023, s13](https://www.sars.gov.za/wp-content/uploads/Legal/AmendActs/Legal-LPrim-AA-2023-03-Taxation-Laws-Amendment-Act-17-of-2023-GG-49894-Notice-4226-22-December-2023.pdf) and [B34–2026, clause 7](https://www.parliament.gov.za/bill/2335584) |
 | UIF, employee | 1% of remuneration | current | [UIC Act s6(1)(a)(i)](https://sars.mylexisnexis.co.za/) |
 | UIF, employer | 1% of remuneration for each employee | current | [UIC Act s6(1)(a)(ii)](https://sars.mylexisnexis.co.za/) |
 | UIF remuneration ceiling | R17 712 a month (R212 544 a year), from 1 June 2021 | current | [UIC Act s6(2) (set by GN 475, GG 44641 of 28 May 2021, per the consolidation's note); amount from SARS UIF page and G21](https://www.sars.gov.za/types-of-tax/unemployment-insurance-fund/) |
@@ -76,14 +76,14 @@ Not covered here, refer to a specialist: the Employment Tax Incentive; retiremen
 | SDL exemption | expected remuneration over the next 12 months not above R500 000 | current | [SDL Act s4(b)](https://sars.mylexisnexis.co.za/) |
 | Company car fringe benefit | 3.5% a month of determined value (3.25% if a maintenance plan was included in the price) | 2027 | [G21](https://www.sars.gov.za/wp-content/uploads/Ops/Guides/PAYE-GEN-01-G21-Guide-for-Employers-iro-Employees-Tax-for-2027-External-Guide.pdf) |
 | Travel allowance subject to PAYE | 80% of the allowance (20% if the employer is satisfied business use is at least 80%) | 2027 | [G21](https://www.sars.gov.za/wp-content/uploads/Ops/Guides/PAYE-GEN-01-G21-Guide-for-Employers-iro-Employees-Tax-for-2027-External-Guide.pdf) |
-| Interest on late tax | 10.25% a year from 1 March to 31 August 2026. 10.50% a year from 1 September 2026 until the prescribed rate changes | 2027 | [SARS Table 1](https://www.sars.gov.za/wp-content/uploads/Legal/Rates/Legal-Pub-IRT-01-Interest-Rates-Table-1.pdf) |
+| Interest on late tax | 10.25% a year from 1 March to 31 August 2026. 10.50% a year from 1 September 2026 until the prescribed rate changes | 2027 | [SARS Table 1](https://www.sars.gov.za/wp-content/uploads/Legal/Rates/Legal-Pub-IRT-01-Interest-Rates-Table-1.pdf), [Notice 3987 of 2026](https://archive.treasury.gov.za/legislation/pfma/interest%20rates/Standard%20interest%20rates%20on%20debts%20owing%20to%20the%20State%20-%20effective%201%20July%202026.pdf) and [TAA s189(4)](https://www.sars.gov.za/wp-content/uploads/Legal/AABC/LAPD-LPrim-Act-2012-01-Tax-Administration-Act-2011.pdf) |
 
 ## The taxable base
 
 **PAYE: the annual-equivalent method.** Use the SARS deduction tables. To check regular monthly pay against those tables:
 
 1. Start from the month's remuneration as defined in Fourth Schedule para 1, including taxable fringe benefits and the taxable part of allowances.
-2. Deduct the qualifying retirement fund contributions the employer takes into account. Employer contributions count as a fringe benefit and as deemed employee contributions. Apply the s11F limits for the period (Fourth Schedule para 2(4); G21). If the amount depends on the proposed ceiling change or overlapping short years, hold the calculation. Check this point with one of our partner accountants.
+2. Deduct the qualifying retirement fund contributions the employer takes into account. Employer contributions count as a fringe benefit and as deemed employee contributions. Apply the s11F limits for the period (Fourth Schedule para 2(4) and SARS G21), including the aggregate rule for short years. If the amount depends on the proposed ceiling change, check this point with one of our partner accountants.
 3. Annualise: multiply by 12 for monthly pay. If the employee works only part of the year, use total remuneration x total pay periods in the year / pay periods worked (Fourth Schedule paras 9(1)–(2); G21 "Annual equivalent calculation").
 4. Apply the annual table, then subtract the rebates for the employee's age: primary; plus secondary from 65; plus tertiary from 75. Do not go below zero.
 5. Divide by 12 to get the month's tax.
@@ -106,12 +106,12 @@ The result can differ from the printed tables by a few cents of rounding.
 
 | Obligation | When | Source |
 |---|---|---|
-| Pay PAYE, UIF and SDL with the EMP201 | within 7 days after the end of the month in which the amount was deducted or became due. If the 7th is a Saturday, Sunday or public holiday, pay by the last business day before it. If the employer ceases before month-end, PAYE is due within 7 days of cessation unless a longer period is approved | Fourth Schedule para 2(1); SDL Act s6(1); UIC Act s8(1); G21 "Payments" (weekend rule) |
+| Pay PAYE, UIF and SDL with the EMP201 | within 7 days after the end of the month in which the amount was deducted or became due. If the 7th is a Saturday, Sunday or public holiday, pay by the last business day before it. If a person ceases to be an employer before month-end, PAYE is due within 7 days after that day unless the Commissioner approves a longer period | [Fourth Schedule para 2(1), as amended by Act 18 of 2023, s13](https://www.sars.gov.za/wp-content/uploads/Legal/AmendActs/Legal-LPrim-AA-2023-02-Tax-Administration-Laws-Amendment-Act-18-of-2023-GG-49947-Notice-4227-22-December-2023.pdf), SDL Act s6(1), UIC Act s8(1) and G21 "Payments" (weekend rule) |
 | EMP201 declaration | submit before paying, through eFiling or e@syFile, or electronically with SARS branch assistance | [SARS EMP201](https://www.sars.gov.za/types-of-tax/pay-as-you-earn/completing-the-monthly-employer-declaration-emp201/); SDL Act s6(2); UIC Act s8(2) |
 | Electronic filing and payment | compulsory for employers who pay or are likely to pay more than R10 million of PAYE in any 12 months | SARS PAYE page |
 | Employees' tax certificate when an employee leaves (death, resignation, retirement) while the employer keeps other employees | within 14 days after the employment ends; on death, even before the EMP501 is filed | Fourth Schedule para 13(2)(b); SARS PAYE page |
 | Annual and interim reconciliation (EMP501) and IRP5 certificates | see za-emp501-reconciliation-and-irp5-corrections-syfile | not covered here |
-| SDL and UIF return when the employer stops being an employer | within 14 days, or within a longer period the Commissioner approves | SDL Act s6(2A)(b); UIC Act s8(2A)(b) |
+| Final SDL and UIF returns | within 14 days after closing a business or undertaking for which the employer has paid or becomes liable for the relevant levy or contribution, or after otherwise ceasing to be an employer. Use any longer period the Commissioner approves | [SDL Act s6(2A)(b) and UIC Act s8(2A)(b), as inserted by Act 18 of 2009, ss43 and 48](https://www.sars.gov.za/wp-content/uploads/Legal/AmendActs/LAPD-LPrim-AA-2009-02-Taxation-Laws-Second-Amendment-Act-2009.pdf) |
 | Record keeping | five years from submission of the return (longer during an audit, objection or appeal) | TAA ss29(3)(a), 32; G21 |
 
 ## Penalties and interest
@@ -143,7 +143,7 @@ Thandi is 34 and earns R30 000 a month in the 2027 tax year. She has no retireme
 - **Less the medical credit** of R376 + R376 = R752 a month: **PAYE R3 929**.
 - **UIF:** her pay is above the ceiling, so 1% x R17 712 = **R177.12 from Thandi and R177.12 from the employer**.
 - **SDL:** 1% x R30 000 = **R300**, paid by the employer.
-- **Thandi's share of the employer's monthly EMP201 payment:** R3 929 + R354.24 + R300 = R4 583.24. Include it in the employer's payment by the applicable deadline above.
+- The employer's total EMP201 payment attributable to Thandi's payroll is R3 929 + R354.24 + R300 = R4 583.24. Include it in the employer's payment by the applicable deadline above.
 
 ```oa-check
 name: Monthly R30 000, under 65, medical scheme + 1 dependant (2027)
@@ -243,11 +243,15 @@ expected:
 | Skills Development Levies Act 9 of 1999, SARS-provided consolidation to GG 51828 of 24 December 2024 (ss3, 4, 6) | https://sars.mylexisnexis.co.za/ (linked from https://www.sars.gov.za/legal-counsel/primary-legislation/) | 2026-10-29 |
 | SARS Budget 2026 FAQs for SDL, UIF and the announced retirement ceiling | https://www.sars.gov.za/about/sars-tax-and-customs-system/budget/budget-2026-frequently-asked-questions/ | 2026-10-29 |
 | SARS Table 1 for arrears interest periods | https://www.sars.gov.za/wp-content/uploads/Legal/Rates/Legal-Pub-IRT-01-Interest-Rates-Table-1.pdf | 2026-11-30 |
+| National Treasury, Notice 3987 of 2026 and PFMA rate from 1 July 2026. TAA s189(4) sets the effective date for the changed prescribed tax rate. | https://archive.treasury.gov.za/legislation/pfma/interest%20rates/Standard%20interest%20rates%20on%20debts%20owing%20to%20the%20State%20-%20effective%201%20July%202026.pdf and https://www.sars.gov.za/wp-content/uploads/Legal/AABC/LAPD-LPrim-Act-2012-01-Tax-Administration-Act-2011.pdf | 2026-12-01 |
+| Taxation Laws Second Amendment Act 18 of 2009, ss43 and 48, for the two SDL and UIF cessation triggers. | https://www.sars.gov.za/wp-content/uploads/Legal/AmendActs/LAPD-LPrim-AA-2009-02-Taxation-Laws-Second-Amendment-Act-2009.pdf | 2026-12-01 |
+| Taxation Laws Amendment Act 17 of 2023, s13, for the enacted short-year retirement cap from 1 March 2024. | https://www.sars.gov.za/wp-content/uploads/Legal/AmendActs/Legal-LPrim-AA-2023-03-Taxation-Laws-Amendment-Act-17-of-2023-GG-49894-Notice-4226-22-December-2023.pdf | 2026-12-01 |
+| Tax Administration Laws Amendment Act 18 of 2023, s13, for the PAYE withholding and payment provisions. | https://www.sars.gov.za/wp-content/uploads/Legal/AmendActs/Legal-LPrim-AA-2023-02-Tax-Administration-Laws-Amendment-Act-18-of-2023-GG-49947-Notice-4227-22-December-2023.pdf | 2026-12-01 |
 | Parliament, B34–2026, and clause 7 of the proposed retirement deduction change | https://www.parliament.gov.za/bill/2335584 and https://www.sars.gov.za/legal-lprep-bills-2026-03-rates-and-monetary-amounts-and-amendment-of-revenue-laws-bill-b34-2026-21-october-2026/ | 2026-11-30 |
 
 Not yet confirmed:
 - The text of GN 475 (GG 44641 of 28 May 2021) setting the UIF ceiling under UIC Act s6(2). The consolidation names the notice, but its subordinate legislation is behind a login. The R17 712 figure is SARS's own (UIF page and guide G21).
-- The 2027 retirement ceiling and short-year changes. SARS G21 uses R430 000 and B34–2026 proposes that amount. Keep cap-dependent calculations on hold pending the enacted text and its commencement.
+- The proposed increase in the retirement deduction ceiling. SARS G21 uses R430 000 and B34–2026 proposes that amount for the annual and short-year aggregate limits. Hold calculations that depend on the increase pending the enacted text and its commencement.
 - Whether the SDL leviable amount is reduced by employee retirement contributions. SDL Act s3(3) refers to remuneration as determined under the Fourth Schedule; the reduction is SARS's reading in guide G21.
 - How an employer applies the s10(1)(o)(ii) foreign employment exemption in the payroll.
 - The 2026 Rates and Monetary Amounts Act Gazette text. The tables come from SARS's prescribed guide G21 and the rates page.
