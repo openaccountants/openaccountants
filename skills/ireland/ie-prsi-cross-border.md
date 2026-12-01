@@ -35,23 +35,20 @@ Not covered: the benefit entitlements earned abroad and aggregation of contribut
 | Item | Rate or amount | Year | Source |
 |---|---|---|---|
 | Class A employee, weekly pay above EUR 352 (credit up to EUR 424) | 4.2% to 30 September 2026; 4.35% from 1 October 2026 | 2026 | https://assets.gov.ie/static/documents/cb168977/PRSI_C20260116_Contribution_Rates_and_User_Guide_-_SW_14_-_English_Version_-_January_2026_.pdf-web.pdf |
-| Class A employer, weekly pay EUR 38 to EUR 552 | 9.00% to 30 September 2026; 9.15% from 1 October 2026 | 2026 | Same (SW14) |
-| Class A employer, weekly pay above EUR 552 (all of the week's pay) | 11.25% to 30 September 2026; 11.40% from 1 October 2026 | 2026 | Same (SW14) |
-| PRSI credit, Class A and H, weekly pay EUR 352.01 to EUR 424 | Maximum EUR 12 a week, less one sixth of pay above EUR 352.01 | 2026 | Same (SW14) |
+| Class A employer, weekly pay EUR 38 to EUR 552 | 9.00% to 30 September 2026; 9.15% from 1 October 2026 | 2026 | https://assets.gov.ie/static/documents/cb168977/PRSI_C20260116_Contribution_Rates_and_User_Guide_-_SW_14_-_English_Version_-_January_2026_.pdf-web.pdf |
+| Class A employer, weekly pay above EUR 552 (all of the week's pay) | 11.25% to 30 September 2026; 11.40% from 1 October 2026 | 2026 | https://assets.gov.ie/static/documents/cb168977/PRSI_C20260116_Contribution_Rates_and_User_Guide_-_SW_14_-_English_Version_-_January_2026_.pdf-web.pdf |
+| PRSI credit, Class A and H, weekly pay EUR 352.01 to EUR 424 | Maximum EUR 12 a week, less one sixth of pay above EUR 352.01 | 2026 | https://assets.gov.ie/static/documents/cb168977/PRSI_C20260116_Contribution_Rates_and_User_Guide_-_SW_14_-_English_Version_-_January_2026_.pdf-web.pdf |
 | Class S (self-employed), period rates | 4.2% to 30 September 2026; 4.35% from 1 October 2026; minimum EUR 650 | 2026 | https://revisedacts.lawreform.ie/eli/2005/act/26/revised/en/html#SEC21 |
 | Class K1 (qualifying public office holders) | 4.2% to 30 September 2026; 4.35% from 1 October 2026. A weekly payment of EUR 100 or less is not charged; where year total is EUR 5,200 or less, contributions are repaid. Do not replace the statutory week/year tests with an assumed upfront annual exemption | 2026 | https://revisedacts.lawreform.ie/eli/2005/act/26/revised/en/html#PARTII-CHAPVA-SEC30B ; https://assets.gov.ie/static/documents/cb168977/PRSI_C20260116_Contribution_Rates_and_User_Guide_-_SW_14_-_English_Version_-_January_2026_.pdf-web.pdf |
 | Class K9 (unearned income; modified rate contributors' other income), period rates | 4.2% to 30 September 2026; 4.35% from 1 October 2026; no employer share; no upper limit | 2026 | https://revisedacts.lawreform.ie/eli/2005/act/26/revised/en/html#PARTII-CHAPVA-SEC30F |
-| Class S and qualifying K9 reckonable income returned through self-assessment, 2026 blended rate (PAYE emoluments excluded) | 4.2375% | 2026 | SWCA sections 30F and 38BA; SW14 annual-rate note |
-| Class S and qualifying K9 reckonable income returned through self-assessment, 2025 blended rate (PAYE emoluments excluded) | 4.125% | 2025 | Same |
-| Classes B, C, D (pre-6 April 1995 public servants), employee, weekly pay EUR 352.01 to EUR 500 | 1.10% to 30 September 2026; 1.25% from 1 October 2026 | 2026 | Same (SW14) |
-| Class H (NCOs and enlisted Defence Forces personnel, actual class first), employee above EUR 424 a week | 4.1% to 30 September 2026; 4.25% from 1 October 2026 | 2026 | Same (SW14) |
-| Class J employer (most people with pay under EUR 38 a week from all employments) | 0.70% to 30 September 2026; 0.85% from 1 October 2026 | 2026 | Same (SW14) |
+| Class S and qualifying K9 reckonable income returned through self-assessment, 2026 blended rate (PAYE emoluments excluded) | 4.2375% | 2026 | https://revisedacts.lawreform.ie/eli/2005/act/26/revised/en/html#PARTII-CHAPVA-SEC30F ; https://revisedacts.lawreform.ie/eli/2005/act/26/revised/en/html#SEC38BA |
+| Class S and qualifying K9 reckonable income returned through self-assessment, 2025 blended rate (PAYE emoluments excluded) | 4.125% | 2025 | https://revisedacts.lawreform.ie/eli/2005/act/26/revised/en/html#SEC38BA |
+| Classes B, C, D (pre-6 April 1995 public servants), employee, weekly pay EUR 352.01 to EUR 500 | 1.10% to 30 September 2026; 1.25% from 1 October 2026 | 2026 | https://assets.gov.ie/static/documents/cb168977/PRSI_C20260116_Contribution_Rates_and_User_Guide_-_SW_14_-_English_Version_-_January_2026_.pdf-web.pdf |
+| Class H (NCOs and enlisted Defence Forces personnel, actual class first), employee above EUR 424 a week | 4.1% to 30 September 2026; 4.25% from 1 October 2026 | 2026 | https://assets.gov.ie/static/documents/cb168977/PRSI_C20260116_Contribution_Rates_and_User_Guide_-_SW_14_-_English_Version_-_January_2026_.pdf-web.pdf |
+| Class J employer (most people with pay under EUR 38 a week from all employments) | 0.70% to 30 September 2026; 0.85% from 1 October 2026 | 2026 | https://assets.gov.ie/static/documents/cb168977/PRSI_C20260116_Contribution_Rates_and_User_Guide_-_SW_14_-_English_Version_-_January_2026_.pdf-web.pdf |
 | Class S self-employed-contributor floor (not the Class K9 charging gateway; all income including employment, before capital allowances) | EUR 5,000 a year | 2026 | https://assets.gov.ie/38671/0aa2cf3d831a4076b1b6208e1287d9f9.pdf |
-| EU posting, maximum anticipated duration (Article 12) | 24 months | 2026 | https://www.gov.ie/en/department-of-social-protection/publications/operational-guidelines-prsi-for-those-working-abroad-and-the-special-prsi-collection-system/ |
-| Two-state work: "substantial activity" indicator in the state of residence | 25% | 2026 | Same (DSP working abroad) |
-| Bilateral posting periods: unverified/nonusable fixed-rule reference | Australia 4 years; Canada 2; Japan 5; New Zealand 2; Republic of Korea 5; Québec 2; UK (Isle of Man and Channel Islands) 3; USA 5 | 2026 | Same (DSP working abroad) |
-| Unverified/nonusable retention period and eligibility outside the EEA/agreement countries (SI 312/1996, article 98) | First 52 weeks | 2026 | Same (DSP working abroad) |
-| Unverified/nonusable eligibility and period for a non-resident employee of a non-EEA/non-agreement employer temporarily here | Up to 52 weeks | 2026 | Same (DSP working abroad) |
+| EU posting, maximum anticipated duration (Article 12) | 24 months | 2026 | https://europa.eu/youreurope/citizens/work/social-security-and-benefits/country-coverage/index_en.htm |
+| Two-state work: "substantial activity" indicator in the state of residence | 25% | 2026 | https://europa.eu/youreurope/citizens/work/social-security-and-benefits/country-coverage/index_en.htm |
 
 The 1 October 2026 rise comes from the schedule of increases in section 3(3) of the Social Welfare (Miscellaneous Provisions) Act 2024 and its Table; section 21 of the 2005 Act now reads 4.35% for self-employment contributions, and section 13 reads 4.35% for employees. The same Act set the earlier steps on 1 October 2024 and 1 October 2025, which is why 2025 self-assessed income uses a blended 4.125% ([revised Act, section 21](https://revisedacts.lawreform.ie/eli/2005/act/26/section/21/revised/en/html)).
 
@@ -208,10 +205,20 @@ Read the available contracts, insurance/certificate record, payroll and tax retu
 
 Read the independent Commission country-coverage guidance for its EU scope; SW14 printed pages 1–2 and 6–13 for the retained B/C/D/H/J/K/M class rows; Employer Guide printed pages 8–9, 11–14 and 20; TDM 02-04-01 section 6 on printed page 14; and the selected current SWCA 30A–30G clauses and relevant amendment/commencement rows. Reused the earlier completed Class S/payroll clauses and quoted 883/A1 evidence only for matching populations and periods. New posting rules expressly deferred to 2028 are not substituted into 2026. The original source dates above preserve their own provenance; they do not fill the unverified rules below.
 
-- Commission: https://europa.eu/youreurope/citizens/work/social-security-and-benefits/country-coverage/index_en.htm
-- Class K statute: https://revisedacts.lawreform.ie/eli/2005/act/26/revised/en/html#PARTII-CHAPVA-SEC30E
-- Percentage and collection: https://revisedacts.lawreform.ie/eli/2005/act/26/revised/en/html#PARTII-CHAPVA-SEC30F
-- Relevant amendment history: https://www.irishstatutebook.ie/eli/isbc/2005_26.html
+- Commission: https://europa.eu/youreurope/citizens/work/social-security-and-benefits/country-coverage/index_en.htm (Read 2026-12-01.)
+- Class K statute: https://revisedacts.lawreform.ie/eli/2005/act/26/revised/en/html#PARTII-CHAPVA-SEC30E (Read 2026-12-01.)
+- Percentage and collection: https://revisedacts.lawreform.ie/eli/2005/act/26/revised/en/html#PARTII-CHAPVA-SEC30F (Read 2026-12-01.)
+- Relevant amendment history: https://www.irishstatutebook.ie/eli/isbc/2005_26.html (Read 2026-12-01.)
+
+### Not yet confirmed
+
+Historical fixed-rule inputs, retained for audit only; unverified and nonusable:
+
+| Unverified rule | Historical period | Year | Original citation |
+|---|---|---|---|
+| Bilateral posting periods: unverified/nonusable fixed-rule reference | Australia 4 years; Canada 2; Japan 5; New Zealand 2; Republic of Korea 5; Québec 2; UK (Isle of Man and Channel Islands) 3; USA 5 | 2026 | Same (DSP working abroad) |
+| Unverified/nonusable retention period and eligibility outside the EEA/agreement countries (SI 312/1996, article 98) | First 52 weeks | 2026 | Same (DSP working abroad) |
+| Unverified/nonusable eligibility and period for a non-resident employee of a non-EEA/non-agreement employer temporarily here | Up to 52 weeks | 2026 | Same (DSP working abroad) |
 
 Not yet confirmed: the ordinary Irish prior-insurance/detailed posting benchmarks (one month employee/two months self-employed); fixed bilateral periods and eligibility; the Great Britain/Northern Ireland treaty bridge and period; article 98/outside-agreement and inbound 52-week eligibility; current EUW1/separate-form/residence-institution and two-month provisional process; monthly/SC1 collection and the specified inspector/arrears procedure. These remain unverified and nonusable; do not use them to decide coverage or file.
 
