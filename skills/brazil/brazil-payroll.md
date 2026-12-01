@@ -9,10 +9,10 @@ description: >
   Includes the enacted EC 141/2026 working-time/rest transition and future paternity
   commencement. Specialist entitlement, hazard classifications, collective agreements,
   complex termination and legacy court-process calculations remain explicitly partial.
-version: 1.1
+version: 1.2
 jurisdiction: BR
 tax_year: 2026
-last_updated: 2026-11-12
+last_updated: 2026-12-01
 depends_on:
   - payroll-workflow-base
 category: payroll
@@ -22,7 +22,7 @@ type: computation
 domain: payroll
 ---
 
-# Brazil payroll: ordinary salary, benefits and employer obligations, 2026 v1.1
+# Brazil payroll: ordinary salary, benefits and employer obligations, 2026 v1.2
 
 > **General reference only.** This Guide is general tax/accounting reference material for AI-assisted workflows. It has not been reviewed for any specific person's facts, documents, elections, deadlines, residency, filing status, or local procedures. Do not rely on it to file, pay, amend, or take a tax position without review by a qualified professional in the relevant jurisdiction.
 
