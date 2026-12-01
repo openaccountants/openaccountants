@@ -215,6 +215,6 @@ Read the independent Commission country-coverage guidance for its EU scope; SW14
 
 Not yet confirmed: the ordinary Irish prior-insurance/detailed posting benchmarks (one month employee/two months self-employed); fixed bilateral periods and eligibility; the Great Britain/Northern Ireland treaty bridge and period; article 98/outside-agreement and inbound 52-week eligibility; current EUW1/separate-form/residence-institution and two-month provisional process; monthly/SC1 collection and the specified inspector/arrears procedure. These remain unverified and nonusable; do not use them to decide coverage or file.
 
-The earlier Class K questions are now separated from those gaps. Section 30E states the under-66 condition; a mid-year birthday allocation remains specifically nonusable. Section 30F sets the percentage/chargeable-person method; section 21's EUR 650 minimum is not imported. The original source conflict recorded 4.0125%/4.235% as DSP K-page figures: those historical numbers are not used; the statutory 9/3-month formula gives 4.125%/4.2375%. 
+The earlier Class K questions are now separated from those gaps. Section 30E states the under-66 condition; a mid-year birthday allocation remains specifically nonusable. Section 30F sets the percentage/chargeable-person method; section 21's EUR 650 minimum is not imported. The original source conflict recorded 4.0125%/4.235% as DSP K-page figures: those historical numbers are not used; the statutory 9/3-month formula gives 4.125%/4.2375%.
 
 > Contributed by OpenAccountants.
