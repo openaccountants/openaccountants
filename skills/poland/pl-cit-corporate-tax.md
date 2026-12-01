@@ -1,10 +1,11 @@
 ---
 name: pl-cit-corporate-tax
 description: "Polish corporate income tax (CIT, podatek dochodowy od osób prawnych) for tax year 2026: resident companies (sp. z o.o., S.A., P.S.A., limited partnerships taxed as companies) and Polish permanent establishments of foreign companies. Covers the 19% rate, the 9% rate for small taxpayers and start-ups (revenue limit PLN 8,431,000 for a 2026 calendar year), the 2026 bank rates, Estonian CIT (ryczałt od dochodów spółek, 10% or 20%), the 10% minimum tax, tax on shifted income, losses (five years, 50% a year or PLN 5m once), tax capital groups (PGK), the PLN 3m or 30% interest limit, CIT-8 filing, monthly, quarterly and simplified advances, late payment interest, outbound withholding (19%, 20%, pay-and-refund above PLN 2m), CFC and exit tax. Trigger on: CIT Poland, Polish corporate tax, CIT-8, mały podatnik, 9% CIT, estoński CIT, CIT-8E, podatek minimalny, PGK. Out of scope: individuals (pl-income-tax, pl-capital-gains), VAT (pl-vat-return), ZUS (pl-zus-contributions), e-invoicing (poland-einvoice)."
-version: 0.4
+version: 0.5
+review_status: needs_sources
 jurisdiction: PL
 tax_year: 2026
-last_updated: 2026-11-14
+last_updated: 2026-12-01
 category: international
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
@@ -16,13 +17,17 @@ type: computation
 
 > **General reference only.** This skill is general tax reference material for AI-assisted work. It has not been reviewed for any specific company's facts. Do not rely on it to file, pay or take a position without review by a qualified professional in Poland.
 
+**Source hold (1 December 2026).** The original 22 October independent review covered 34 figures and both examples; it remains historical evidence for that scope. No exact quotation ledger was recovered, and the later six extra-relief rows have an unresolved source review. The initial tax-portal responses were explicitly labelled rewritten summaries and were not counted as primary evidence. Separate authorised first literal reads now establish the rates/limits and Estonian rate guidance; the forms read exposed only the CIT/M label, not a complete filing procedure. Two dated NBP JSON mid-rates were also read directly. These bounded facts do not prove the full tax-base, relief, regime-entry or filing conditions. The original CIT methods and figures are retained as nonusable research context where unproven; do not use those components or either example to file, pay, elect a regime or claim relief. Check this point with one of our partner accountants.
+
 **Tax year (art. 8).** The tax year is the calendar year unless the company's articles choose another period of 12 consecutive calendar months. "2026" here means the calendar year 2026, with the return filed in 2027.
 
-**Which text of the law.** Article numbers are those of the CIT Act (ustawa z dnia 15 lutego 1992 r. o podatku dochodowym od osób prawnych), consolidated text Dz.U. 2026 poz. 554, as amended by Dz.U. 2026 poz. 779, 846, 912 and 1123. The Sejm's unified text read on 2026-10-22 includes all of these. A further amendment, Dz.U. 2026 poz. 1371 (in force from November 2026, parts from 1 January 2027), changes transfer pricing information returns and cash-payment cost rules; it does not change any rate below.
+**Historical law record (not a fresh operative read).** Article numbers are those of the CIT Act (ustawa z dnia 15 lutego 1992 r. o podatku dochodowym od osób prawnych), consolidated text Dz.U. 2026 poz. 554, as amended by Dz.U. 2026 poz. 779, 846, 912 and 1123. The Sejm's unified text read on 2026-10-22 includes all of these. A further amendment, Dz.U. 2026 poz. 1371 (in force from November 2026, parts from 1 January 2027), changes transfer pricing information returns and cash-payment cost rules; it does not change any rate below.
 
 **Sibling skills.** Individuals and sole traders: [pl-income-tax](pl-income-tax.md). Investment income of individuals: [pl-capital-gains](pl-capital-gains.md). VAT: [pl-vat-return](pl-vat-return.md). Social contributions: [pl-zus-contributions](pl-zus-contributions.md). KSeF e-invoicing: [poland-einvoice](poland-einvoice.md).
 
 ## Who this applies to
+
+**Population hold.** The following taxpayer, residence, source and establishment rules retain the original topics, but exact current operative conditions remain unquoted here. Corporate form or a Polish payment alone is not a completed eligibility determination.
 
 **Taxpayers (art. 1).** CIT is charged on legal persons and capital companies in organisation. It also applies to:
 - limited partnerships (spółka komandytowa) and limited joint-stock partnerships (S.K.A.) with their seat or management in Poland (art. 1(3)(1));
@@ -41,15 +46,17 @@ type: computation
 
 ## Rates, bands and thresholds
 
+**Rate and eligibility hold.** Current competent guidance supports the ordinary 19% rate, the conditional 9%/capital-gains distinction, the quoted 2026 limits and proration, normal bank transitions, car caps and Estonian 10%/20% rates. Complete statutory exclusions, actual tax bases, reliefs and client eligibility remain held. A correct amount or multiplication does not establish those missing conditions. Special bank recovery-plan rules require their own assessment.
+
 | Item | Rate or amount | Tax year | Source |
 |---|---|---|---|
 | Standard CIT rate | 19% of the tax base | 2026 | [CIT Act art. 19(1)(1)](https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000554 (text: https://api.sejm.gov.pl/eli/acts/DU/2026/554/text.pdf)) |
 | Reduced rate, small taxpayers and start-ups | 9% of the base, on income other than capital gains (capital gains stay at 19%) | 2026 | art. 19(1)(2), (1a)-(1e); https://www.podatki.gov.pl/podatki-firmowe/cit/cit-klasyczny/stawki-i-limity |
-| Revenue limit for the 9% rate, in the tax year | EUR 2,000,000 at the NBP rate on the first working day of the tax year: PLN 8,431,000 for a calendar year 2026 (EUR 1 = PLN 4.2156 on 2 January 2026). Prorated for a tax year longer or shorter than 12 months, from 2026 | 2026 | art. 19(1)(2)(a)-(b); [podatki.gov.pl, CIT rates and limits](https://www.podatki.gov.pl/podatki-firmowe/cit/cit-klasyczny/stawki-i-limity); [NBP table 001/A/NBP/2026](https://api.nbp.pl/api/exchangerates/rates/a/eur/2026-01-02/?format=json) |
+| Revenue limit for the 9% rate, in the tax year | EUR 2,000,000 at the NBP rate on the first working day of the tax year: PLN 8,431,000 for a calendar year 2026 (EUR 1 = PLN 4.2156 on 2 January 2026). For a longer or shorter year from 2026, EUR 2m is multiplied by full months/12; the guidance treats 30 days as a full month | 2026 | art. 19(1)(2)(a)-(b); [podatki.gov.pl, CIT rates and limits](https://www.podatki.gov.pl/podatki-firmowe/cit/cit-klasyczny/stawki-i-limity); [NBP table 001/A/NBP/2026](https://api.nbp.pl/api/exchangerates/rates/a/eur/2026-01-02/?format=json) |
 | Small taxpayer (mały podatnik) limit | Prior-year sales revenue including VAT not above EUR 2,000,000 at the NBP rate on the first working day of October of the prior year: PLN 8,517,000 for 2026 (EUR 1 = PLN 4.2586 on 1 October 2025) | 2026 | art. 4a pkt 10; [podatki.gov.pl, CIT rates and limits](https://www.podatki.gov.pl/podatki-firmowe/cit/cit-klasyczny/stawki-i-limity) |
-| Banks (excluding cooperative banks), and a PGK on the share of its income from a member bank | 30% for a tax year starting in 2026; 26% in the following year; 23% after that | 2026 | art. 19(1)(3) and art. 38aa, added by [Dz.U. 2025 poz. 1658](https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20250001658 (text: https://api.sejm.gov.pl/eli/acts/DU/2025/1658/text.pdf)) |
-| Cooperative banks and SKOKs | 27% for a tax year starting in 2026; 23% in the following year; 21% after that | 2026 | art. 19(1)(4) and art. 38ab (as corrected by Dz.U. 2026 poz. 779); https://www.podatki.gov.pl/podatki-firmowe/cit/cit-klasyczny/stawki-i-limity |
-| Banks and SKOKs that meet the 9% rate conditions | 17% for a tax year starting in 2026; 13% in the following year; 11% after that | 2026 | art. 19(1)(5) and art. 38ac; https://www.podatki.gov.pl/podatki-firmowe/cit/cit-klasyczny/stawki-i-limity |
+| Banks (excluding cooperative banks), and a PGK on the share of its income from a member bank | Normal base 23%; 30% for a year starting in 2026, with conditional extensions to starts in 2027/2028 for pre-2026 entities; 26% then applies under the creation-date and 12-month transition rules below | 2026 | art. 19(1)(3) and art. 38aa, added by [Dz.U. 2025 poz. 1658](https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20250001658 (text: https://api.sejm.gov.pl/eli/acts/DU/2025/1658/text.pdf)) |
+| Cooperative banks and SKOKs | Normal base 21%; 27% for a year starting in 2026, with conditional extensions to starts in 2027/2028; the 23% stage follows its creation-date and 12-month transition rules | 2026 | art. 19(1)(4) and art. 38ab (as corrected by Dz.U. 2026 poz. 779); https://www.podatki.gov.pl/podatki-firmowe/cit/cit-klasyczny/stawki-i-limity |
+| Banks and SKOKs that meet the 9% rate conditions | If the full 9% eligibility conditions are satisfied: normal base 11%; transitional 17% for a year starting in 2026, with conditional 2027/2028 extensions; the 13% stage follows the creation-date and 12-month rules | 2026 | art. 19(1)(5) and art. 38ac; https://www.podatki.gov.pl/podatki-firmowe/cit/cit-klasyczny/stawki-i-limity |
 | Estonian CIT (ryczałt od dochodów spółek) | 10% for a small taxpayer or a start-up; 20% otherwise | 2026 | art. 28o(1); [podatki.gov.pl, Estonian CIT rates](https://www.podatki.gov.pl/podatki-firmowe/cit/cit-estonski/stawki-i-limity-w-estonskim-cit) |
 | Minimum income tax (podatek minimalny) | 10% of a special base, for companies with a loss or a profitability ratio of 2% or less | applies to 2026 (it was suspended only for 2022 and 2023, art. 38ec) | art. 24ca; https://www.podatki.gov.pl/podatki-firmowe/cit/cit-klasyczny/stawki-i-limity |
 | Tax on shifted income (podatek od przerzuconych dochodów) | 19% | 2026 | art. 24aa(1); https://www.podatki.gov.pl/podatki-firmowe/cit/cit-klasyczny/stawki-i-limity |
@@ -68,7 +75,9 @@ type: computation
 | Sport, culture and higher-education relief (CSR) | 50 % of the qualifying costs, up to income other than capital gains | 2026 | CIT Act art. 18ee(1), https://api.sejm.gov.pl/eli/acts/DU/2025/278/text.pdf |
 | Robotisation relief | 50 % of qualifying robotisation costs, up to income other than capital gains | 2026 | CIT Act art. 38eb(1), https://api.sejm.gov.pl/eli/acts/DU/2025/278/text.pdf |
 
-**Who can use 9%.** All of these must hold (art. 19(1)(2), (1a)-(1e)):
+**Bank transition conditions.** For the normal bank population (and corresponding cooperative/SKOK and qualifying reduced-rate populations), the first 30% (27% / 17%) stage can extend to a tax year starting in 2027 for a pre-2026 entity if no year began in 2026, or the accumulated period at that rate was under 12 consecutive calendar months. A 2028 start is covered by the stated pre-2026/no-2026-start/2027-start/under-12-month conditions. The 26% (23% / 13%) stage applies to a 2027 start for entities formed after 2026, or immediately after the first stage for pre-2026 entities, and can continue into the following year if its accumulated duration was under 12 months. A recovery plan or recovery programme excludes these normal transitional rules; this Guide does not determine that special outcome. Do not assign rates simply by counting successive calendar years.
+
+**Who can use 9% (source-held).** All of these must hold (art. 19(1)(2), (1a)-(1e)):
 1. The company is a small taxpayer (prior-year gross sales up to PLN 8,517,000 for 2026), or it is in its first year of business.
 2. Its revenue in 2026 does not exceed PLN 8,431,000 (calendar year).
 3. It was not created by a restructuring: transformation, merger or division (except one company changing into another company form), conversion of a sole trader or partnership, or a contribution of a business or assets worth more than EUR 10,000 (art. 19(1a)). This bar lasts for the year business starts and the following year.
@@ -76,8 +85,8 @@ type: computation
 
 The 9% rate applies only to income from the "other sources" basket. Income in the capital gains basket (zyski kapitałowe, art. 7b) is taxed at 19%.
 
-**Estonian CIT (art. 28c to 28t).** A company that opts in pays no CIT while profit stays in the business. It pays ryczałt when profit is distributed, and on hidden profits, expenses unrelated to the business, undisclosed transactions, and on retained profit when it leaves the regime. Rates: 10% (small taxpayer or start-up) or 20% (art. 28o). Conditions (art. 28j and 28k):
-- legal form: sp. z o.o., S.A., P.S.A., spółka komandytowa or S.K.A., whose shareholders are only individuals (with limits on trusts and foundations, but family foundations are allowed);
+**Estonian CIT (art. 28c to 28t), source-held.** A company that opts in pays no CIT while profit stays in the business. It pays ryczałt when profit is distributed, and on hidden profits, expenses unrelated to the business, undisclosed transactions, and on retained profit when it leaves the regime. Rates: 10% (small taxpayer or start-up) or 20% (art. 28o). Conditions (art. 28j and 28k):
+- legal form: sp. z o.o., S.A., P.S.A., spółka komandytowa or S.K.A., whose shareholders are only individuals; the original phrase about family foundations is unverified and does not establish that a legal-person foundation can itself be a qualifying shareholder. Any founder/beneficiary exception needs its own operative conditions;
 - less than 50% of the prior year's revenue (with VAT) is passive: debts, interest, leasing interest, guarantees, IP rights, financial instruments, low-value-added related-party deals;
 - at least 3 full-time employees who are not shareholders for 300 days a year, or equivalent pay to 3 non-shareholders under other contracts (a small taxpayer needs only 1 in its first ryczałt year; a start-up builds up by one post a year);
 - the company holds no shares in other companies, units in funds, or partnership interests;
@@ -91,6 +100,8 @@ The company files notice ZAW-RD by the end of the first month of the first rycza
 **Tax on shifted income (art. 24aa), in one line.** 19% on deductible costs paid to a related foreign entity whose income from those payments is taxed below 14.25% (or exempt), which earns at least 50% of its revenue from such payments and passes on at least 10% of it, subject to the other conditions and exclusions in art. 24aa.
 
 ## The taxable base
+
+**Base and deduction hold.** The full original accounting bridge, baskets, add-backs, depreciation, interest, dividends, losses and PGK method remain below. Exact current conditions are still missing. Client hospitality alone does not establish representation, a nominal limit alone does not prove deductible expenditure, and the retained virtual-currency loss statement does not decide the separate treatment of unused acquisition costs. No actual deduction or loss-use result is certified.
 
 **Two baskets (art. 7).** Taxable income is revenue less tax-deductible costs, computed separately for capital gains (zyski kapitałowe: dividends received, share disposals, contributions in kind and similar items listed in art. 7b) and for all other sources. A loss in one basket cannot be set against income in the other (art. 7(3)(2a)). The tax base is the total income, less deductions under art. 18, rounded to whole złoty (Tax Ordinance art. 63).
 
@@ -113,11 +124,13 @@ The company files notice ZAW-RD by the end of the first month of the first rycza
 1. up to 50% of the loss in any one year; or
 2. once, up to PLN 5,000,000 in a single year of the five. Anything left is used in the remaining years, again at most 50% of the loss in any one year.
 
-There is no carry-back. Losses are lost on a transformation, merger or division (other than one company becoming another company form), and where the company takes over a business or receives a contribution and, as a result, its main activity changes or at least 25% of its shares pass to new holders (art. 7(3)(4) and (7)). Losses on virtual currencies cannot be carried forward (art. 7(6)).
+There is no carry-back. Losses are lost on a transformation, merger or division (other than one company becoming another company form), and where the company takes over a business or receives a contribution and, as a result, its main activity changes or at least 25% of its shares pass to new holders (art. 7(3)(4) and (7)). The original research records a restriction on virtual-currency losses under art. 7(6). Its exact scope and the separate treatment of unused acquisition costs remain held; do not infer that every unused cost is permanently lost.
 
 **Tax capital group, PGK (art. 1a, 7a).** Two or more Polish sp. z o.o., P.S.A. or S.A. companies can form a PGK. Conditions: average share capital of at least PLN 250,000 per company; the parent holds directly at least 75% of each subsidiary; no arrears in state-budget taxes; a written agreement for at least three tax years, registered by the head of the tax office. Filing deadline for the agreement: at least 45 days before the group's first tax year. The group's income, per basket, is the excess of the members' income over their losses (art. 7a(1)). A member's loss from before the group was formed can reduce group income only against that member's own income in the same basket, within the five-year window and at most 50% of the loss a year (art. 7a(3)-(5)). The parent computes and pays the tax and the advances (art. 1a(7)). If a condition is broken, the group loses taxpayer status and the members must recompute their own tax for the earlier years (art. 1a(10)-(10c)). The 9% rate is not available to a PGK.
 
 ## Deadlines and filing
+
+**Filing and payment hold.** The statutory deadlines, advance methods, JPK population/phase-in and actual 2027 due dates below are unquoted. A nominal end-of-month date is not a verified working-day deadline: 31 July 2027 is a Saturday. The forms page was returned as a rewritten summary and its displayed historical form versions are not certified for a future 2026 return. No current filing or payment instruction follows from this section.
 
 | Step | Deadline, calendar-year company | Rule |
 |---|---|---|
@@ -137,11 +150,15 @@ There is no carry-back. Losses are lost on a transformation, merger or division 
 
 ## Penalties and interest
 
-**Late payment interest (Tax Ordinance art. 56 and 56a).** Arrears of tax and of advances carry interest at 200% of the NBP lombard rate plus 2 percentage points, with a floor of 8%. With the lombard rate at 4.25% from 5 March 2026 the rate is 10.50% a year ([MF notice of 6 March 2026, M.P. 2026 poz. 269](https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WMP20260000269); [NBP base rates](https://static.nbp.pl/dane/stopy/stopy_procentowe.xml)). The rate is half (5.25%) if the company files a valid correction within six months of the filing deadline and pays the arrears within seven days of the correction (art. 56a § 1). The raised rate of 150% (15.75%) applies only to VAT and excise, not to CIT (art. 56b). Interest is rounded to whole złoty (art. 63).
+**Interest and sanction hold.** Completed statutory quotations now establish the general interest formula, conditional 50% reduction and its exclusions, change-day mechanism and general rounding. The 6 March notice prints 10.50%/5.25%/15.75%, but the exact 5 March start and continued December applicability remain unverified here. The enhanced-rate population under art. 56b and KKS consequences also remain held; the notice alone does not establish them.
+
+**Late payment interest (Tax Ordinance art. 56 and 56a).** Arrears of tax and of advances carry interest at 200% of the NBP lombard rate plus 2 percentage points, with a floor of 8%. With the lombard rate at 4.25% from 5 March 2026 the rate is 10.50% a year ([MF notice of 6 March 2026, M.P. 2026 poz. 269](https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WMP20260000269); [NBP base rates](https://static.nbp.pl/dane/stopy/stopy_procentowe.xml)). The rate is half (5.25%) if the company files a legally effective correction within six months of the filing deadline and pays within seven days. The alternative overpayment/refund credit, offset or asset-transfer route needs its request within seven days. The reduction is unavailable for corrections after the specified control notification/authorisation, after an unannounced control has ended, or resulting from checking activities (art. 56a §§ 1–3). The original research records a VAT/excise restriction for the enhanced 150% rate; its exact art. 56b population remains held, not established by the notice listing 15.75%. The general art. 63 rule rounds tax bases, tax and late interest to whole złoty: below 50 groszy is discarded, 50 groszy or more rounds up, subject to statutory exceptions. The original cases have integral results and do not test a half-unit boundary. Under art. 56c rate changes apply from the day the lombard rate changes; an old notice is not evidence that no later change occurred.
 
 **Fiscal Penal Code, in one line.** Not filing, or concealing the tax base, is an offence under KKS art. 54, a false return under art. 56, and persistent late payment a petty fiscal offence under art. 57, punished by fines in daily rates and, for the offences, possibly imprisonment ([KKS, Dz.U. 2025 poz. 633](https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20250000633)). Refer these cases to a Polish tax adviser.
 
 ## Cross-border points
+
+**Cross-border hold.** The original withholding, exemption, pay-and-refund, CFC and exit topics remain below, but their complete operative populations, beneficial-ownership/due-care conditions, procedures, dates and exceptions are unquoted. Do not apply a treaty, exemption, rate, refund or exit election from these retained summaries. Check this point with one of our partner accountants.
 
 **Withholding on payments to non-residents (art. 21, 22, 26).** The Polish payer withholds on the day of payment and pays the tax to the tax office by the 7th of the following month (art. 26(1), (3)). A treaty rate can be used only with the recipient's certificate of residence, and the payer must take due care to check the conditions (art. 26(1)).
 
@@ -165,6 +182,8 @@ There is no carry-back. Losses are lost on a transformation, merger or division 
 
 ## Worked examples
 
+**Outcome hold.** All original years, financial facts and oa-check blocks are preserved. These are conditional worksheets: the actual cost classification, car transition, reduced-rate eligibility, loss availability and minimum-tax conditions remain unverified. Correct arithmetic does not establish either final payable amount or filing date. Check this point with one of our partner accountants.
+
 ### Example 1: a trading sp. z o.o. at 19%
 
 Facts (invented): Alfa sp. z o.o. trades electronics. Its tax year is calendar 2026. Its 2025 sales were PLN 20 million, so it is not a small taxpayer and pays 19%. It has no losses brought forward, no capital-gains income and no interest above PLN 3,000,000. Profit before tax in the 2026 accounts is PLN 1,000,000. That figure already includes:
@@ -181,7 +200,7 @@ Walk-through:
 4. Tax base: 1,000,000 + 20,000 + 5,000 + 27,000 = 1,052,000.
 5. CIT at 19%: 199,880.
 6. Less advances of 185,000: balance of 14,880, payable with the CIT-8 by 31 March 2027.
-7. Minimum tax: profitability is far above 2%, so it does not apply.
+7. Minimum tax remains undetermined. The case does not give 2026 revenue or the full statutory ratio/exclusion inputs; PLN 20 million is the 2025 sales figure. Do not infer a 2026 ratio above 2% or a minimum-tax exemption from the accounting profit alone.
 
 ```oa-check
 name: Alfa sp. z o.o., 2026, CIT at 19% with add-backs
@@ -256,8 +275,14 @@ expected:
 
 ## Sources
 
+The table preserves original research dates and asserted scopes, not new source reads. The 14 November extra-relief review remained unresolved; no alternate consolidation was used to recover the failed source. The three current tax-portal responses were labelled rewritten summaries, so their wording is not treated as exact primary evidence. Authorised first literal reads on 1 December subsequently covered the rates/limits and Estonian rate paragraphs; the forms output exposed only the CIT/M label. The dated NBP JSON data below were read literally too. No unread statutory condition is supplied by these narrow guidance scopes. Completed sibling Tax Ordinance arts. 56, 56a, 56c–56d and 63 and the March interest notice were then reused once with their actual 1 December read date; current-rate timing and art. 56b population remain held.
+
 | Source | URL | Read on |
 |---|---|---|
+| Current literal competent guidance: ordinary rates, 2026 limits/proration, normal bank transitions and car caps; full statutory conditions remain held | https://www.podatki.gov.pl/podatki-firmowe/cit/cit-klasyczny/stawki-i-limity | 2026-12-01 |
+| Current literal Estonian 10%/20% rate and small-taxpayer guidance only; entry/exit conditions remain held | https://www.podatki.gov.pl/podatki-firmowe/cit/cit-estonski/stawki-i-limity-w-estonskim-cit | 2026-12-01 |
+| NBP literal JSON, EUR mid-rate only: 4.2156 on 2 January 2026 | https://api.nbp.pl/api/exchangerates/rates/a/eur/2026-01-02/?format=json | 2026-12-01 |
+| NBP literal JSON, EUR mid-rate only: 4.2586 on 1 October 2025 | https://api.nbp.pl/api/exchangerates/rates/a/eur/2025-10-01/?format=json | 2026-12-01 |
 | CIT Act, consolidated text Dz.U. 2026 poz. 554 (ISAP record) | https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000554 (text: https://api.sejm.gov.pl/eli/acts/DU/2026/554/text.pdf) | 2026-10-22 |
 | CIT Act, Sejm unified text including Dz.U. 2026 poz. 554, 779, 846, 912, 1123 (arts. 1, 1a, 3, 4a, 7, 7a, 8, 9, 15c, 16, 16f, 16k, 19, 20, 21, 22, 24a, 24aa, 24ca, 24f, 25, 26, 27, 28c-28t, 38aa-38ad, 38ec) | https://api.sejm.gov.pl/eli/acts/DU/2026/554/text/U/D20260554Lj.pdf | 2026-11-14 |
 | Read for the points the body cites to it: Amending act Dz.U. 2025 poz. 1658 (bank rates, 9% revenue test, from 1 January 2026) | https://api.sejm.gov.pl/eli/acts/DU/2025/1658/text.pdf | 2026-11-14 |
@@ -280,3 +305,5 @@ expected:
 The ISAP pages (isap.sejm.gov.pl) served a browser check to scripted requests on 2026-10-22, so the law texts were read from the Sejm's own ELI service (api.sejm.gov.pl), which serves the same documents.
 
 Not yet confirmed: Ministry of Finance explanations on whether the minimum tax ratio is measured before loss relief (none found; the skill follows the wording of art. 24ca(1) and art. 7(1)); how much of the Estonian CIT ryczałt a shareholder can credit against personal income tax on a dividend (PIT Act); treaty withholding rates; whether exit tax can be paid in instalments. The late payment interest rate of 10.50% was still current on 2026-10-22 (NBP lombard rate unchanged since 5 March 2026); it moves with any later NBP change.
+
+All remaining ordinary source gaps are nonusable and remain Open in the private ledger. Check this point with one of our partner accountants. No whole-Guide source PASS or fresh name/approval gate is claimed.
