@@ -49,13 +49,13 @@ Earlier background dates (2004/2011 CFD/CFDI, 1 April 2014 universal-mandate lab
 
 ### IVA (Value Added Tax)
 
-| Treatment | Actual conditions |
-| --- | --- |
-| 16% | Ordinary taxable transactions under LIVA 1; determine territory and actual transaction first. |
-| 0% | Listed LIVA 2-A supplies, including qualifying patent medicines/food with statutory exclusions. Prepared food remains ordinarily 16%, including takeaway/delivery; a generic food label is insufficient. Export zero rating requires the applicable LIVA 29 category and foreign-use conditions. |
-| Exempt | Qualifying authorised/recognised education under 15 IV; medical professional services requiring a medical qualification and the specified provider conditions under 15 XIV; exclusively residential rent under 20 II, excluding furnished/hotel use and allocating mixed use. Zero-rated is not exempt. |
+| Treatment | Actual conditions | Source |
+| --- | --- | --- |
+| 16% | Ordinary taxable transactions under LIVA 1; determine territory and actual transaction first. | https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf |
+| 0% | Listed LIVA 2-A supplies, including qualifying patent medicines/food with statutory exclusions. Prepared food remains ordinarily 16%, including takeaway/delivery; a generic food label is insufficient. Export zero rating requires the applicable LIVA 29 category and foreign-use conditions. | https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf |
+| Exempt | Qualifying authorised/recognised education under 15 IV; medical professional services requiring a medical qualification and the specified provider conditions under 15 XIV; exclusively residential rent under 20 II, excluding furnished/hotel use and allocating mixed use. Zero-rated is not exempt. | https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf |
 
-Use the completed [Mexican IVA Guide](mexico-iva.md) for the full transaction and credit conditions.
+Use the completed [Mexican IVA Guide](https://github.com/openaccountants/openaccountants/blob/main/skills/mexico/mexico-iva.md) for the full transaction and credit conditions.
 
 ### IEPS (Special Production and Services Tax)
 
@@ -138,7 +138,7 @@ Use the SAT portal or an authorised provider. CFF 29-A's ordinary outer limit is
 | Recipient response | Three business days from receipt of the request, not 72 hours from sending; ordinary silence acceptance does not override special fuel rules. |
 | Dependencies | Cancel related documents first where required; support the reason for income cancellation; verify final status. Rejection/request received is not a cancelled invoice. |
 
-Exceptions include specified payroll/egreso/traslado, public-in-general/foreign-recipient, next-business-day and other precisely defined categories. Apply the full matrix in [CFDI cancellation](mx-cfdi.md); fuel/Carta Porte and specialised routes need their own conditions. Check this point with one of our partner accountants.
+Exceptions include specified payroll/egreso/traslado, public-in-general/foreign-recipient, next-business-day and other precisely defined categories. Apply the full matrix in [CFDI cancellation](https://github.com/openaccountants/openaccountants/blob/main/skills/mexico/mx-cfdi.md); fuel/Carta Porte and specialised routes need their own conditions. Check this point with one of our partner accountants.
 
 ## Section 3 -- Technical Format
 
@@ -386,6 +386,8 @@ expected:
 | LIVA: actual payment,16%, qualifying zero/exempt supplies and credit conditions, completed IVA proof reused | https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf |2026-11-27 |
 | RLIVA 3: two-thirds and 4% retentions, completed exact proof reused | https://www.ordenjuridico.gob.mx/Documentos/Federal/pdf/wo88442.pdf |2026-11-27 |
 | LISR 106/113-J: matched professional/RESICO withholding clauses, completed income proof reused | https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf |2026-12-01 |
+
+Not yet confirmed: specialist complement/version and catalogue lookups, error-code mappings, current free-service endpoint, CSD restoration and individual penalty/remediation outcomes remain nonusable as stated above.
 
 The earlier 31 October/2 November/14 November 2026 source-read entries and PR 909/1250 review are retained as historical provenance in the private ledger; they are not new reads or a whole-current-Guide independent pass. Specialist complement/catalogue/error lookups, current free-service endpoint and individually held procedure outcomes above are nonusable pending confirmation. Check this point with one of our partner accountants.
 
