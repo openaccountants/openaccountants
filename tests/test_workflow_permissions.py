@@ -39,16 +39,18 @@ class WorkflowPermissionTests(unittest.TestCase):
         )
 
     def test_only_the_commenting_job_can_write(self) -> None:
-        doc = _load(VALIDATE)
-        for name, job in doc["jobs"].items():
-            perms = job.get("permissions")
-            if name == "guard-derived-trees":
-                self.assertEqual(perms, {"contents": "read", "issues": "write"})
-            else:
-                self.assertIsNone(
-                    perms,
-                    f"job {name!r} should inherit the read-only default, got {perms!r}",
-                )
+        for path in (VALIDATE, WORKFLOWS / "pr-merge-guard.yml"):
+            doc = _load(path)
+            self.assertEqual(doc.get("permissions"), {"contents": "read"})
+            for name, job in doc["jobs"].items():
+                perms = job.get("permissions")
+                if name == "guard-derived-trees":
+                    self.assertEqual(perms, {"contents": "read", "issues": "write", "pull-requests": "read"})
+                else:
+                    self.assertIsNone(
+                        perms,
+                        f"job {name!r} should inherit the read-only default, got {perms!r}",
+                    )
 
     def test_no_workflow_interpolates_untrusted_input_into_a_script_body(self) -> None:
         """`script:` blocks must read from env, never from ${{ ... }} directly."""
