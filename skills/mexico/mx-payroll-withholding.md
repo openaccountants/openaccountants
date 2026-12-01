@@ -33,12 +33,12 @@ Art. 98(III) separately requires an employee return for other cumulative income;
 
 | Item | Rate or amount | Tax year | Source |
 |---|---|---|---|
-| Monthly wage withholding — **unverified tariff; nonusable** | Retained 2026 figures: 1.92% from MXN 0.01 rising to 35% over MXN 425,642.00 a month; top cuota fija MXN 133,488.54. The full primary B.V quotation is missing. | 2026 | [RMF 2026 Anexo 8, B.V](https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/anexos/Anexo-8-RMF-2026_DOF-28122025.pdf), historical review only |
-| Aguinaldo and other general bonuses — **operative amount held** | Art. 93(XIV) literally refers to 30 days of the area's general minimum wage for general grants during the calendar year. No 2026 money exemption is computed: the operative indexed unit remains unverified. Excess is taxable under XV. | 2026 | [LISR 93(XIV–XV)](https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf) |
-| PTU — **operative amount held** | Literal 15-day reference for this concept under 93(XIV), separately from vacation premium; excess taxable. No monetary exemption or PTU entitlement calculation supplied. | 2026 | Same |
-| General vacation premium — **operative amount held** | Literal 15-day reference for this concept under 93(XIV); general-grant condition applies; excess taxable. No monetary exemption supplied. | 2026 | Same |
-| Employer annual-calculation monetary exception | Chapter I income **exceeding** MXN 400,000 a year, alongside the other Art. 97 exceptions above | 2026 | LISR 97 |
-| Nonresident **independent** services with Mexican source, subject to all conditions below | Art. 156 ordinary 25% of gross, no deductions; not the salary rule and not automatic for every foreign invoice | 2026 | LISR 153/156 |
+| Monthly wage withholding ; **unverified tariff; nonusable** | Retained 2026 figures: 1.92% from MXN 0.01 rising to 35% over MXN 425,642.00 a month; top cuota fija MXN 133,488.54. The full primary B.V quotation is missing. | 2026 | [RMF 2026 Anexo 8, B.V](https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/anexos/Anexo-8-RMF-2026_DOF-28122025.pdf), historical review only |
+| Aguinaldo and other general bonuses ; **operative amount held** | Art. 93(XIV) literally refers to 30 days of the area's general minimum wage for general grants during the calendar year. No 2026 money exemption is computed: the operative indexed unit remains unverified. Excess is taxable under XV. | 2026 | [LISR 93(XIV–XV)](https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf) |
+| PTU ; **operative amount held** | Literal 15-day reference for this concept under 93(XIV), separately from vacation premium; excess taxable. No monetary exemption or PTU entitlement calculation supplied. | 2026 | Same |
+| General vacation premium ; **operative amount held** | Literal 15-day reference for this concept under 93(XIV); general-grant condition applies; excess taxable. No monetary exemption supplied. | 2026 | Same |
+| Employer annual-calculation monetary exception | Chapter I income **exceeding** MXN 400,000 a year, alongside the other Art. 97 exceptions above | 2026 | [LISR 97](https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf) |
+| Nonresident **independent** services with Mexican source, subject to all conditions below | Art. 156 ordinary 25% of gross, no deductions; not the salary rule and not automatic for every foreign invoice | 2026 | [LISR 153/156](https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf) |
 
 ## The taxable base
 
