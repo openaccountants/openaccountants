@@ -3,8 +3,8 @@ name: ie-freelance-intake
 description: ALWAYS USE THIS SKILL when a user asks for help preparing an Irish tax return AND mentions freelancing, self-employment, sole trader, LTD, contractor, or PSC in Ireland. Trigger on phrases like "Ireland tax return", "Form 11 Ireland", "Form 12 Ireland", "Irish sole trader", "Irish LTD CT1", "ROS Revenue Online Service", "self-assessment Ireland", "preliminary tax Ireland", "PRSI Class S", "USC Ireland", "Irish VAT registration", "Pillar Two QDMTT Ireland", or any similar phrasing where the user is an Irish tax resident self-employed individual, sole trader, partner, or small LTD director-shareholder. This is the REQUIRED entry point for the Irish freelance / SME workflow , every downstream skill in the stack (ie-income-tax-form11, ie-preliminary-tax, ie-prsi-class-s, ie-usc, ie-vat-return, ie-corporation-tax, ie-paye, ie-payroll, ie-cgt, ie-cat, ie-formation, ie-return-assembly) depends on this skill running first. Uses ask_user_input_v0-style structured questions. Irish tax residents only (full-year residents under Section 819 TCA 1997, plus the 280-day combined test). ALWAYS read this skill first when starting an Irish freelance / SME tax workflow.
 jurisdiction: IE
 tax_year: 2026
-last_updated: 2026-11-14
-version: 1.1
+last_updated: 2026-12-01
+version: 1.2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
 domain: income-tax
@@ -13,25 +13,25 @@ type: router
 
 # Ireland freelance and small business tax intake
 
-This skill is the first step for an Irish-resident self-employed person, sole trader, partner, or director-shareholder of a small private company limited by shares (LTD), including a one-person service company. It asks the questions that decide which Irish return applies and which other skills to load, then hands a structured intake package to `ie-return-assembly`. Figures are for tax year 2026. The Irish tax year is the calendar year, 1 January to 31 December. In October and November 2026 most self-employed clients are doing two things at once: filing the 2025 Form 11 and paying 2026 preliminary tax. Ask which year the client means. This skill holds only the few figures that decide routing. Rates, bands and credits live in the sibling skills named below, so they are not repeated here.
+This skill is the first step for an Irish-resident self-employed person, sole trader, partner, or director-shareholder of a small private company limited by shares (LTD), including a one-person service company. It asks the questions that decide which Irish return applies and which other skills to load, then hands a structured intake package to `ie-return-assembly`. Figures are for tax year 2026. The Irish tax year is the calendar year, 1 January to 31 December. The historical autumn-2026 package concerned the 2025 Form 11/balance and 2026 preliminary tax; its 31 October and qualifying 18 November 2026 dates are past at this read. The ordinary 2026 return/balance and 2027 preliminary-tax date is 31 October 2027; no future ROS extension is assumed. Establish the return and payment years separately. This skill holds only the few figures that decide routing. Rates, bands and credits live in the sibling skills named below, so they are not repeated here.
 
 ## Scope
 
-The intake orchestrator for Irish-resident self-employed individuals, sole traders, partners, and small LTD director-shareholders, including personal service companies. Every downstream Irish Guide depends on this skill producing a structured intake package first.
+The intake orchestrator for Irish-resident self-employed individuals, sole traders, partners, and small LTD director-shareholders, including personal service companies. Produce the applicable structured intake package; reuse a complete existing intake rather than forcing every returning taxpayer through these questions again.
 
 Job: (1) confirm the taxpayer is Irish tax resident, (2) capture domicile, which decides whether the remittance basis is possible, and ordinary residence, which `ie-non-dom` needs for other rules, (3) classify the regime (sole trader or partnership: Form 11 income tax, PRSI Class S and USC; LTD: Corporation Tax for the company plus the director's own return), (4) list the downstream skills to run, (5) hand off to `ie-return-assembly`. Outputs are addressed to a qualified Irish tax professional (for example a Chartered Tax Adviser of the Irish Tax Institute, an ACA, ACCA or CPA, or an AITI-qualified agent registered on ROS). That professional signs off. This skill is not the preparer of record.
 
-Live sibling skills this skill routes to (all confirmed live in the catalog on 2 October 2026): `ie-income-tax-form11`, `ie-usc`, `ie-prsi-class-s`, `ie-preliminary-tax`, `ie-vat-return`, `ie-corporation-tax`, `ie-payroll`, `ie-cgt`, `ie-cat`, `ie-non-dom`, `ie-formation`, `ie-return-assembly`.
+Sibling destinations (the catalogue confirmation dated 2 October 2026 is historical, not a new live check): `ie-income-tax-form11`, `ie-usc`, `ie-prsi-class-s`, `ie-preliminary-tax`, `ie-vat-return`, `ie-corporation-tax`, `ie-payroll`, `ie-cgt`, `ie-cat`, `ie-non-dom`, `ie-formation`, `ie-return-assembly`.
 
 ## Ask the client first
 
-These answers change the outcome. Ask them before anything else.
+These answers change routing. Read the available record and documents first; ask only for missing or contradictory facts.
 
 - How many days were you in Ireland in the tax year, and in the year before? Did you arrive in or leave Ireland during the year?
 - Where were you born and where is your permanent home? Have you been tax resident in Ireland for each of the last three tax years?
 - Do you trade in your own name, in a partnership, or through a company? If a company, what share do you own or control, including through a holding company?
 - Which tax year are we working on: the 2025 return being filed now, the 2026 year, or both?
-- What was your turnover excluding VAT in the calendar year, and how much of it was goods and how much services?
+- What was your qualifying turnover excluding VAT in the current and previous calendar years, with the goods/services split? Capture linked suppliers, acquisitions and received foreign services separately.
 - Do you have employees, pay subcontractors in construction, forestry or meat processing, or work mainly for one client?
 
 ## Section 1: Quick reference, the routing figures
@@ -46,9 +46,9 @@ Only the figures that decide routing are here. Each table is one official page.
 | Must register for self-assessment if TAXABLE non-PAYE income is more than | EUR 5,000 | "You must register for self-assessment if: your taxable non-PAYE income exceeds €5,000 or your gross non-PAYE income exceeds €30,000." Source: https://www.revenue.ie/en/self-assessment-and-self-employment/guide-to-self-assessment/register-it-self-assessment.aspx |
 | OR must register if GROSS non-PAYE income is more than | EUR 30,000 | "your gross non-PAYE income exceeds €30,000. Note To declare non-PAYE income that does not exceed the above amounts, please submit a Form 12 online using myAccount" Source: https://www.revenue.ie/en/self-assessment-and-self-employment/guide-to-self-assessment/register-it-self-assessment.aspx |
 
-The two tests are joined by OR: crossing either one means the person must register for self-assessment. Both say "exceeds", so income exactly at a limit does not trigger that test. Below both limits, a PAYE worker declares the non-PAYE income on Form 12 instead. The same page also says a person "should" register if they are self-employed, or if their only or main income is rental, investment, foreign income (including foreign pensions), maintenance, PAYE-exempt fees, or profits from share options or share incentives ([Revenue, register for self-assessment](https://www.revenue.ie/en/self-assessment-and-self-employment/guide-to-self-assessment/register-it-self-assessment.aspx)). So the page says a self-employed person "should" register, and the "must" limits in the table catch anyone whose non-PAYE income passes either of them. A self-employed client below both limits: flag for the reviewer rather than assume Form 12. Route every self-assessed client to `ie-income-tax-form11`.
+The two tests are joined by OR: crossing either one means the person must register for self-assessment. Both say "exceeds", so income exactly at a limit does not trigger that test. Below both limits, PAYE side income must also be actually collected through adjusted credits/rate band or fully taxed at source under the DIRT rule. Check the director/jointly assessed spouse or civil-partner exception, including effectively dormant companies. Nil profits after allowances/reliefs do not automatically remove chargeability; the threshold definition excludes social welfare payments/pensions and legally enforceable maintenance. Limits alone do not prove Form 12 eligibility. The same page also says a person "should" register if they are self-employed, or if their only or main income is rental, investment, foreign income (including foreign pensions), maintenance, PAYE-exempt fees, or profits from share options or share incentives ([Revenue, register for self-assessment](https://www.revenue.ie/en/self-assessment-and-self-employment/guide-to-self-assessment/register-it-self-assessment.aspx)). So the page says a self-employed person "should" register, and the "must" limits in the table catch anyone whose non-PAYE income passes either of them. A self-employed client below both limits: flag for the reviewer rather than assume Form 12. Route every self-assessed client to `ie-income-tax-form11`.
 
-### Revenue, What are the VAT thresholds? (published 27 October 2026)
+### Revenue, domestic VAT threshold gateways
 
 | Item | Value | Note (verbatim from the page) | Official source |
 | --- | --- | --- | --- |
@@ -58,17 +58,17 @@ The two tests are joined by OR: crossing either one means the person must regist
 | Threshold, persons supplying goods | EUR 85,000 | "€85,000 for persons supplying goods." | same |
 | Threshold, goods and services together where goods are at least the share of turnover in the next row (other than the zero-rated-materials goods above) | EUR 85,000 | "€85,000 for persons supplying both goods and services where 90% or more of the turnover is from the supplies of goods" | same |
 | Share of turnover from goods needed for the goods threshold to apply to a mixed business | 90% | "90% or more of the turnover is from the supplies of goods other than goods referred to above." | same |
-| Threshold, mail-order or intra-Community distance sales of goods and cross-border TBE services into the State, counted across all EU Member States | EUR 10,000 | "€10,000 for taxable persons making mail-order or intra-Community distance sales of goods and cross-border Telecommunications, Broadcasting and Electronic (TBE) services into the State." | https://www.revenue.ie/en/vat/vat-registration/who-should-register-for-vat/elect-register-vat.aspx |
-| Threshold, acquisitions from other EU Member States | EUR 41,000 | "€41,000 for persons making acquisitions from other European Union (EU) Member States." | https://www.revenue.ie/en/vat/vat-registration/who-should-register-for-vat/elect-register-vat.aspx |
+| Distance-sales/TBE gateway: establishment, current/prior-year, place-of-supply and OSS conditions go to the VAT Guide; EUR 10,000 alone is insufficient | EUR 10,000 | "€10,000 for taxable persons making mail-order or intra-Community distance sales of goods and cross-border Telecommunications, Broadcasting and Electronic (TBE) services into the State." | https://www.revenue.ie/en/vat/vat-registration/who-should-register-for-vat/elect-register-vat.aspx |
+| Eligible otherwise non-accountable acquisitions: actual/likely continuous 12-month test; new transport/excise goods and statutory exceptions excluded | EUR 41,000 | "€41,000 for persons making acquisitions from other European Union (EU) Member States." | https://www.revenue.ie/en/vat/vat-registration/who-should-register-for-vat/elect-register-vat.aspx |
 
 How to read the VAT table:
 
-- Registration is obligatory when annual turnover "exceeds" the threshold. Below it, the person "may elect to register for VAT" ([Revenue, VAT thresholds](https://www.revenue.ie/en/vat/vat-registration/who-should-register-for-vat/persons-required-register-goods-services-abroad.aspx)).
-- Turnover is the total value, excluding VAT, of the listed supplies "in a calendar year". It is not a rolling 12 months. Occasional disposals of business assets such as buildings, vehicles or machines are excluded from the count ([Revenue, VAT thresholds](https://www.revenue.ie/en/vat/vat-registration/who-should-register-for-vat/persons-required-register-goods-services-abroad.aspx)).
+- Subject to supply, current/prior-year and separate-gateway conditions below, registration is obligatory when qualifying annual turnover "exceeds" the threshold. Below it, the person "may elect to register for VAT" ([Revenue, VAT thresholds](https://www.revenue.ie/en/vat/vat-registration/who-should-register-for-vat/persons-required-register-goods-services-abroad.aspx)).
+- Ordinary domestic small-supplier eligibility uses the current AND previous calendar years. Annual turnover excludes VAT and disposals of tangible/intangible capital assets; it includes the specified taxable/property/financial/insurance supplies, with the incidental-transaction exception. Controlled suppliers' same-class goods or same-nature services can require aggregation ([Revenue, VAT thresholds](https://www.revenue.ie/en/vat/vat-registration/who-should-register-for-vat/persons-required-register-goods-services-abroad.aspx)).
 - A mixed business uses the goods threshold only if goods are 90% or more of turnover (the share in the table above). Otherwise the services threshold applies.
-- A person not established in Ireland who supplies taxable goods or services to taxable customers in Ireland must register "irrespective of the level of turnover, unless they avail of the VAT SME Scheme" ([Revenue, non-established businesses](https://www.revenue.ie/en/vat/vat-registration/who-should-register-for-vat/option-to-tax-lettings.aspx)). This skill refuses non-residents anyway (Section 8).
-- A new business that has not yet made taxable supplies must register to reclaim VAT on its start-up costs ([Revenue, Who should register for VAT?](https://www.revenue.ie/en/vat/vat-registration/who-should-register-for-vat/index.aspx)).
-- A person carrying out only exempt or non-taxable activities may not register, except in certain situations such as acquiring goods from other Member States or receiving services from abroad ([Revenue, Who should register for VAT?](https://www.revenue.ie/en/vat/vat-registration/who-should-register-for-vat/index.aspx)).
+- VAT establishment is distinct from individual tax residence. Do not infer a non-established supplier's exemption or VAT SME eligibility from turnover alone; route actual establishment, domestic/Union thresholds and transaction conditions ([Revenue, non-established businesses](https://www.revenue.ie/en/vat/vat-registration/who-should-register-for-vat/option-to-tax-lettings.aspx)). This skill refuses non-residents anyway (Section 8).
+- For start-up costs or a potential voluntary election, establish registration and deduction eligibility with the VAT Guide; an election does not itself prove a recoverable amount ([Revenue, Who should register for VAT?](https://www.revenue.ie/en/vat/vat-registration/who-should-register-for-vat/index.aspx)).
+- An exempt/non-accountable business still needs acquisitions and received-services gateways checked. There is no registration threshold for received services taxable in Ireland; accountability does not itself give input-tax deduction entitlement ([Revenue, Who should register for VAT?](https://www.revenue.ie/en/vat/vat-registration/who-should-register-for-vat/index.aspx)).
 
 Route every VAT question, including rates, VAT3 returns and the reverse charge, to `ie-vat-return`.
 
@@ -79,7 +79,7 @@ Route every VAT question, including rates, VAT3 returns and the reverse charge, 
 | Source | all figures below | https://assets.gov.ie/static/documents/cb168977/PRSI_C20260116_Contribution_Rates_and_User_Guide_-_SW_14_-_English_Version_-_January_2026_.pdf-web.pdf | https://assets.gov.ie/static/documents/cb168977/PRSI_C20260116_Contribution_Rates_and_User_Guide_-_SW_14_-_English_Version_-_January_2026_.pdf-web.pdf |
 | Self-employed contributors pay Class S if annual income is this amount or more | EUR 5,000 | "Self-employed contributors with annual income of €5,000 or over pay Class S PRSI" | same |
 
-The Class S test says "or over": income of exactly the amount in the table is caught. That is a different direction from the self-assessment test above, which says "exceeds". The two tests share a number but are different rules. Route the Class S rate and minimum contribution to `ie-prsi-class-s`.
+The income floor says "or over", but age, reckonable base, class/excluded populations and applicable-country coverage must also be established; EUR 5,000 alone does not establish liability. That is a different direction from the self-assessment test above, which says "exceeds". The two tests share a number but are different rules. Route the Class S rate and minimum contribution to `ie-prsi-class-s`.
 
 ### Department of Social Protection, PRSI and Family Employment
 
@@ -88,7 +88,7 @@ The Class S test says "or over": income of exactly the amount in the table is ca
 | Source | all figures below | https://www.gov.ie/en/department-of-social-protection/publications/prsi-and-family-employment/ | https://www.gov.ie/en/department-of-social-protection/publications/prsi-and-family-employment/ |
 | Shareholding at or above which a proprietary director is classified as self-employed for PRSI (directly or indirectly) | 50% | "From 1 July 2013 proprietary directors who own or control 50% or more of the shareholding of a company, either directly or indirectly e.g., through a holding company, are classified as self-employed and liable to pay PRSI at Class S." | same |
 
-A director who owns or controls 50% or more (the share in the table above), counting shares held through a holding company, is classified as self-employed and pays Class S. A director below that share is not classified by this rule: refer the classification to `ie-prsi-class-s` and the reviewer.
+A director who owns or controls 50% or more (the share in the table above), counting shares held through a holding company, meets this director classification; confirm age, contribution base and coverage before determining liability. A director below that share is not classified by this rule: refer the classification to `ie-prsi-class-s` and the reviewer.
 
 ### Revenue, Tax and Duty Manual Part 42-04-13, PAYE Taxpayers and Self-Assessment
 
@@ -97,7 +97,7 @@ A director who owns or controls 50% or more (the share in the table above), coun
 | Source | all figures below | https://www.revenue.ie/en/tax-professionals/tdm/income-tax-capital-gains-tax-corporation-tax/part-42/42-04-13.pdf | https://www.revenue.ie/en/tax-professionals/tdm/income-tax-capital-gains-tax-corporation-tax/part-42/42-04-13.pdf |
 | Share of a company's share capital above which a director (controlling it directly or indirectly) is a proprietary director and a chargeable person who files Form 11 | 15% | "A proprietary director is a director who can control, either directly or indirectly, more than 15% of the share capital of a company. All proprietary directors are ‘chargeable persons’ and must be set up on Revenue’s record for the issue of a self-assessment return." | same |
 
-This is the income tax test for which directors must file Form 11. It is a different rule from the PRSI Class S shareholding test in the table above: see Section 4.5. A director above the share in this table is a proprietary director and a chargeable person; route the director's own return to `ie-income-tax-form11`. A director at or below it is a non-proprietary director, for whom Revenue lists Form 12.
+This is the income tax test for which directors must file Form 11. It is a different rule from the PRSI Class S shareholding test in the table above: see Section 4.5. A director above the share in this table is a proprietary director and a chargeable person; route the director's own return to `ie-income-tax-form11`. A director at or below it still needs the other chargeability and collection conditions checked; Form 12 is not automatic.
 
 ### Revenue, What is preliminary tax?
 
@@ -106,10 +106,10 @@ This is the income tax test for which directors must file Form 11. It is a diffe
 | Source | all figures below | https://www.revenue.ie/en/self-assessment-and-self-employment/guide-to-self-assessment/preliminary-tax.aspx | https://www.revenue.ie/en/self-assessment-and-self-employment/guide-to-self-assessment/preliminary-tax.aspx |
 | Option 1: share of the tax due for the CURRENT tax year | 90% | "90% of the tax due for that tax year" | same |
 | Option 2: share of the tax due for the immediately PREVIOUS tax year | 100% | "100% of the tax due for the immediately previous tax year" | same |
-| Option 3: share of the tax due for the PRE-PRECEDING year, only when paying by direct debit, and not if that year's tax was nil | 105% | "105% of the tax due for the tax year preceding the immediately previous tax year" | same |
+| Option 3: conditional qualifying-scheme comparator for the PRE-PRECEDING year, excluding a nil comparator | 105% | "105% of the tax due for the tax year preceding the immediately previous tax year" | same |
 | Due date | 31 October of the tax year in question | "You must pay this by 31 October of the tax year in question." | same |
 
-Preliminary tax covers Income Tax, PRSI and USC. It "must be equal to, or more than, the lowest amount" of the three options. The third option "only applies where you pay by direct debit" and "does not apply if the tax due for the pre-preceding year was nil". In the first year in self-assessment the client can choose either the previous-year option (usually nil, so generally nothing to pay) or the current-year option ([Revenue, preliminary tax](https://www.revenue.ie/en/self-assessment-and-self-employment/guide-to-self-assessment/preliminary-tax.aspx)). Route the calculation to `ie-preliminary-tax`.
+Preliminary tax covers Income Tax, USC and applicable PRSI. Use the lowest applicable statutory comparator, with joint-assessment and special-relief adjustments. The 105% option requires the qualifying statutory direct-debit scheme and a non-nil actual/deemed pre-preceding comparator, not just a bank debit. The scheme-condition conflict retained by the completed preliminary-tax Guide is not decided by intake. Check this point with one of our partner accountants. In the first year in self-assessment the client can choose either the previous-year option (usually nil, so generally nothing to pay) or the current-year option ([Revenue, preliminary tax](https://www.revenue.ie/en/self-assessment-and-self-employment/guide-to-self-assessment/preliminary-tax.aspx)). Route the calculation to `ie-preliminary-tax`.
 
 ### Revenue eBrief No. 034/26, Pay and File Extension Date 2026
 
@@ -161,15 +161,15 @@ Entity?
        +- LTD (trading or investment)
        |       -> company: ie-corporation-tax
        |          + director's own return: ie-income-tax-form11
-       |            (director controlling more than 15% of share capital: Form 11; at or below: non-proprietary director, Form 12; see the TDM table)
+       |            (more than 15% proprietary-control test plus the applicable director/joint-spouse, dormant-company and PAYE conditions; no automatic Form 12 below 15%)
        |
        +- Large group in scope of Pillar Two -> REFUSE, refer to specialist
 ~~~
 
 Parallel routing (independent of entity):
 
-- Turnover in the calendar year more than the VAT threshold that fits the business (Section 1 table) → registration obligatory → route `ie-vat-return`. Below it, registration is optional: route only if the client elects or the reviewer flags it.
-- Employees → route `ie-payroll`.
+- Apply current and previous calendar-year turnover, supply/aggregation and separate transaction gateways (Section 1) → route `ie-vat-return`. A below-current-year amount alone does not remove other gateways. Route potential elections and effective-date questions as well.
+- Employees or director remuneration → route `ie-payroll`.
 - Disposal of a chargeable asset → route `ie-cgt`.
 - Gift or inheritance received → route `ie-cat`.
 - Foreign domicile, or doubt about ordinary residence → route `ie-non-dom`.
@@ -180,16 +180,16 @@ Parallel routing (independent of entity):
 
 Strict order. Do not narrate steps.
 
-1. **Opening.** One-line greeting, flow summary and reviewer reminder, then launch the refusal sweep.
-2. **Refusal sweep.** A single `ask_user_input_v0` call with the 5 questions in Section 5.1.
+1. **Opening.** State the task and professional-review reminder, then reuse existing intake and documents before asking missing scope questions.
+2. **Refusal sweep.** Use the five Section 5.1 questions only for unresolved facts, in supported batches.
 3. **Document dump.** Ask the user to upload everything at once: bank statements, sales invoices, purchase invoices, prior Form 11 or CT1, ROS notices of assessment, payroll registers, VAT3 returns, RCT records if construction, forestry or meat processing. Do not insist on bank statements alone.
 4. **Inference pass.** Parse every document; extract turnover, expenses, PAYE withheld, prior preliminary tax, VAT collected and reclaimed.
 5. **Regime classification.** Apply the Section 4 decision tree using inferred turnover and the sweep answers.
 6. **Confirmation.** Show the inferred summary, the proposed regime and the downstream skill list; invite corrections.
-7. **Gap filling.** `ask_user_input_v0` only for items documents cannot answer (domicile, ordinary residence, PPSN or tax reference number, marital status and assessment basis, ROS access).
+7. **Gap filling.** Use the available structured-question tool only for items documents cannot answer (domicile, ordinary residence, PPSN or tax reference number, marital status and assessment basis, ROS access).
 8. **Handoff.** Produce the Section 6 summary and invoke `ie-return-assembly`.
 
-Operating principles: use `ask_user_input_v0` for multiple choice; free text only for names and reference numbers. Batch up to 3 related independent questions. Never re-ask facts the documents already show. Put Irish terms in parentheses on first mention (for example "Personal Public Service Number (PPSN)"). All amounts in EUR.
+Operating principles: use supported structured questions or concise fallback text; free text is also available for explanations that the suggested options cannot capture. Batch up to 3 related independent questions. Never re-ask facts the documents already show. Put Irish terms in parentheses on first mention (for example "Personal Public Service Number (PPSN)"). All amounts in EUR.
 
 ## Section 3: Required inputs
 
@@ -198,22 +198,22 @@ Some are inferred from documents; the rest are gap-filled. All are needed before
 - **Identity and registration:** legal name, PPSN (individuals; a sole trader uses their own PPSN for business correspondence with Revenue) or tax reference number (a partnership or company receives one from Revenue on registration), date of birth, marital or civil partnership status and assessment basis, ROS access (yes or no). Source for PPSN and tax reference number use: [Revenue, registering your business](https://www.revenue.ie/en/starting-a-business/starting-a-business/registering.aspx).
 - **Residence and domicile:** days present in Ireland in the tax year and in the preceding tax year, domicile of origin and any domicile of choice, whether the person has been tax resident for three consecutive tax years (ordinary residence), year of arrival or departure.
 - **Entity:** sole trader (own name or registered business name), partnership, LTD (CRO number, incorporation date, accounting year end), DAC or CLG. One-person service company indicators: single director-shareholder, services to one main client, and doubt about whether the relationship is really employment (Section 4.3).
-- **Turnover:** gross turnover excluding VAT for the calendar year, split between goods and services, and between domestic, other EU business customers, EU consumers and customers outside the EU.
+- **Turnover:** current/prior calendar-year qualifying amounts excluding VAT; goods/services mix, capital-asset/incidental items, controlled suppliers and domestic/EU-business/EU-consumer/non-EU supplies. Capture acquisitions over their actual/likely continuous 12 months and foreign services separately.
 - **Tax history:** prior Form 11, Form 12 or CT1; outstanding preliminary tax or balances; losses carried forward; capital allowances.
 - **Operational:** employee count, VAT registration status, RCT position (principal contractor or subcontractor in construction, forestry or meat processing), Local Property Tax position.
 - **Documents:** bank statements, sales and purchase invoices, prior returns, ROS notices of assessment, employment detail summary if also employed, payroll register if an employer, VAT3 returns, RCT deduction summaries.
 
 ## The method, step by step
 
-1. **Residence.** Count days present in Ireland in the tax year and the preceding tax year. A person is resident for the year with 183 days or more in it, or 280 days or more over the two years together; a person present for 30 days or less in a tax year is not resident in that year. Any part of a day counts as a day present ([Revenue, resident for tax purposes](https://www.revenue.ie/en/jobs-and-pensions/tax-residence/resident-for-tax-purposes.aspx)). Not resident: refuse.
+1. **Residence.** Count days present in Ireland in the tax year and the preceding tax year. A person can be resident with 183 days in the year or 280 across current/preceding years; a year with no more than 30 days is excluded from that combined test. An independently qualifying written residence election needs its actual intention/next-year circumstances. Any part-day generally counts, subject to airside and unforeseen/unavoidable exceptional circumstances ([Revenue, resident for tax purposes](https://www.revenue.ie/en/jobs-and-pensions/tax-residence/resident-for-tax-purposes.aspx)). Not resident: refuse.
 2. **Arrival or departure year.** If the client arrived in or left Ireland during the year, refer. Split-year treatment "applies to employment income only", so it does not help a self-employed client ([Revenue, split-year treatment in your year of arrival](https://www.revenue.ie/en/life-events-and-personal-circumstances/moving-to-or-from-ireland/moving-or-returning-to-ireland/split-year-treatment-in-your-year-of-arrival.aspx)).
-3. **Domicile and ordinary residence.** The remittance basis is for a person who is Irish tax resident and not domiciled in Ireland. Tax and Duty Manual Part 05-01-21 states that it applies to 'persons who are not domiciled in the State' and that the separate basis for Irish citizens not ordinarily resident ceased 'for the tax year 2010 and subsequent tax years' ([Revenue, TDM Part 05-01-21](https://www.revenue.ie/en/tax-professionals/tdm/income-tax-capital-gains-tax-corporation-tax/part-05/05-01-21.pdf)). Record ordinary residence as well: a person becomes ordinarily resident from the start of the fourth tax year after three consecutive tax years of residence ([Revenue, ordinarily resident](https://www.revenue.ie/en/jobs-and-pensions/tax-residence/ordinarily-resident-tax-purposes.aspx)). If domicile is foreign or unclear, flag `remittance_basis_review` and route `ie-non-dom`. Do not decide it here.
+3. **Domicile and ordinary residence.** Record general-law domicile and residence history. Ordinary residence does not itself bar independently qualifying non-dom remittance treatment; eligibility and income source remain essential. Irish duties/Irish-source receipts are not exempt merely because a person is non-dom. Route unresolved Case III/foreign-gain/remittance treatment to ie-non-dom, which also handles property/value/credit and deemed remittances ([Revenue TDM05-01-21A](https://www.revenue.ie/en/tax-professionals/tdm/income-tax-capital-gains-tax-corporation-tax/part-05/05-01-21a.pdf)).
 4. **Self-assessment and the return.** A self-employed person files Form 11 on ROS and makes the self-assessment in its panel, covering Income Tax, PRSI and USC ([Revenue, forms to complete](https://www.revenue.ie/en/self-assessment-and-self-employment/guide-to-self-assessment/forms-to-complete.aspx)). A PAYE worker with side income applies the two tests in the self-assessment table in Section 1 ([Revenue, register for self-assessment](https://www.revenue.ie/en/self-assessment-and-self-employment/guide-to-self-assessment/register-it-self-assessment.aspx)). Route `ie-income-tax-form11` and `ie-usc`.
 5. **PRSI Class S.** Apply the Class S income test in the SW14 table and the director shareholding test in the PRSI and Family Employment table ([DSP, SW14](https://assets.gov.ie/static/documents/cb168977/PRSI_C20260116_Contribution_Rates_and_User_Guide_-_SW_14_-_English_Version_-_January_2026_.pdf-web.pdf); [DSP, PRSI and Family Employment](https://www.gov.ie/en/department-of-social-protection/publications/prsi-and-family-employment/)). Route `ie-prsi-class-s`.
 6. **Preliminary tax and dates.** Record which of the three preliminary tax options in the Section 1 table the client can use, whether they pay by direct debit, and whether this is their first year in self-assessment ([Revenue, preliminary tax](https://www.revenue.ie/en/self-assessment-and-self-employment/guide-to-self-assessment/preliminary-tax.aspx)). Record whether they will both file and pay through ROS, which decides the date in the eBrief table ([Revenue eBrief No. 034/26](https://www.revenue.ie/en/tax-professionals/ebrief/2026/no-0342026.aspx)). Route `ie-preliminary-tax`.
-7. **VAT.** Pick the threshold row in the VAT table that fits the business, compare it with turnover for the calendar year, and set the registration flag ([Revenue, VAT thresholds](https://www.revenue.ie/en/vat/vat-registration/who-should-register-for-vat/persons-required-register-goods-services-abroad.aspx)). Route `ie-vat-return` if registered, obliged to register, or electing.
-8. **Company.** For an LTD, route the company to `ie-corporation-tax` and the director to `ie-income-tax-form11` where the director controls more than the share in the TDM table; a director at or below it is a non-proprietary director, for whom Revenue lists Form 12; flag for the reviewer. Revenue describes Form 12 as the return "for employees, pensioners and non-proprietary directors" ([Revenue, pay and file CGT, forms list](https://www.revenue.ie/en/gains-gifts-and-inheritance/transfering-an-asset/when-and-how-do-you-pay-and-file-cgt.aspx)).
-9. **RCT.** If the client pays subcontractors in construction, forestry or meat processing, they are a principal contractor and "must register with Revenue" for RCT, with all RCT transactions through ROS ([Revenue, RCT for principal contractors](https://www.revenue.ie/en/self-assessment-and-self-employment/rct/rct-principal-contractors.aspx)). Flag it for the reviewer.
+7. **VAT.** Apply the supply/materials threshold to current AND previous calendar years, aggregation and separate transaction gateways; set a conclusion only when supported ([Revenue, VAT thresholds](https://www.revenue.ie/en/vat/vat-registration/who-should-register-for-vat/persons-required-register-goods-services-abroad.aspx)). Route `ie-vat-return` if registered, obliged to register, or electing.
+8. **Company.** For an LTD, route the company to `ie-corporation-tax` and the director to `ie-income-tax-form11` where the director controls more than the share in the TDM table; a director at or below it still needs the other chargeability and PAYE collection conditions checked; Form 12 is not automatic. Revenue describes Form 12 as the return "for employees, pensioners and non-proprietary directors" ([Revenue, pay and file CGT, forms list](https://www.revenue.ie/en/gains-gifts-and-inheritance/transfering-an-asset/when-and-how-do-you-pay-and-file-cgt.aspx)).
+9. **RCT.** Determine the actual principal/relevant-contract gateway first: not every person buying sector work is a principal (the guidance excludes someone whose only construction work is on property for their own or employees' use), with all RCT transactions through ROS ([Revenue, RCT for principal contractors](https://www.revenue.ie/en/self-assessment-and-self-employment/rct/rct-principal-contractors.aspx)). Flag it for the reviewer.
 10. **Capital events and employees.** Disposal → `ie-cgt` (record the disposal date, which decides the payment date in the CGT table). Gift or inheritance → `ie-cat`. Employees → `ie-payroll`.
 11. **Hand off** the Section 6.2 package to `ie-return-assembly`.
 
@@ -229,26 +229,26 @@ Some are inferred from documents; the rest are gap-filled. All are needed before
 ### 4.2 Domicile and ordinary residence gate
 
 - **Domicile.** Domicile "broadly means living in a country with the intention of living there permanently". Everyone has a domicile of origin at birth and keeps it unless they gain a new one, which needs clear evidence of intending to live permanently in the new country and not to return ([Revenue, domicile and the domicile levy](https://www.revenue.ie/en/jobs-and-pensions/tax-residence/domicile-domicile-levy.aspx)).
-- **Remittance basis.** Revenue's page describes a person who is 'Irish tax resident, but non-ordinarily resident and not domiciled in Ireland for a tax year' and pays Irish tax on Irish source income and on foreign income 'to the extent that it is remitted into Ireland' ([Revenue, domicile](https://www.revenue.ie/en/jobs-and-pensions/tax-residence/domicile-domicile-levy.aspx)). The rule itself is in Tax and Duty Manual Part 05-01-21: the remittance basis applies to 'persons who are not domiciled in the State', and ordinary residence has not been a condition since tax year 2010 ([Revenue, TDM Part 05-01-21](https://www.revenue.ie/en/tax-professionals/tdm/income-tax-capital-gains-tax-corporation-tax/part-05/05-01-21.pdf)). This skill does not decide it: route `ie-non-dom`.
-- **Ordinary residence.** Three consecutive tax years of residence make a person ordinarily resident from the start of the fourth; it continues for three consecutive tax years after leaving ([Revenue, ordinarily resident](https://www.revenue.ie/en/jobs-and-pensions/tax-residence/ordinarily-resident-tax-purposes.aspx)).
+- **Remittance basis.** A qualifying non-dom may have remittance treatment within its legal scope even when ordinarily resident. Do not equate bank transfers with every remittance, treat all foreign receipts as Case III, or exempt Irish employment duties. Record facts and route ie-non-dom rather than impose arising-basis tax/no credit as an invented default ([Revenue TDM05-01-21A](https://www.revenue.ie/en/tax-professionals/tdm/income-tax-capital-gains-tax-corporation-tax/part-05/05-01-21a.pdf)).
+- **Ordinary residence.** Three consecutive tax years of residence make a person ordinarily resident from the start of the fourth; cessation requires the three preceding tax years actually to have been non-resident, not simply three anniversaries of departure ([Revenue, ordinarily resident](https://www.revenue.ie/en/jobs-and-pensions/tax-residence/ordinarily-resident-tax-purposes.aspx)).
 - If domicile is foreign or unclear: flag `remittance_basis_review`, route `ie-non-dom`. Do not assume.
 
 ### 4.3 Entity gate
 
-- **Sole trader.** Registers with Revenue and uses their own PPSN for all business correspondence. A trading name different from their own name may be registered with the CRO on Form RBN1 ([Revenue, registering your business](https://www.revenue.ie/en/starting-a-business/starting-a-business/registering.aspx)). Return: Form 11. Route `ie-income-tax-form11`, `ie-prsi-class-s`, `ie-usc`, `ie-preliminary-tax`.
+- **Sole trader.** Registers with Revenue and uses their own PPSN for all business correspondence. Trading-name and Revenue tax registrations are separate; use the actual CRO naming requirements and Form RBN1 route ([Revenue, registering your business](https://www.revenue.ie/en/starting-a-business/starting-a-business/registering.aspx)). Return: Form 11. Route `ie-income-tax-form11`, `ie-prsi-class-s`, `ie-usc`, `ie-preliminary-tax`.
 - **Partnership.** Revenue issues the partnership a Tax Reference Number. Each partner uses their own PPSN for personal returns; the partnership number is used for employer, VAT and RCT returns. A trading name different from the partners' names must be registered with the CRO on Form RBN1A ([Revenue, registering your business](https://www.revenue.ie/en/starting-a-business/starting-a-business/registering.aspx)). Route each partner as a sole trader for their own return, and flag the partnership return, Form 1 (Firms), for the reviewer ([Revenue, forms to complete](https://www.revenue.ie/en/self-assessment-and-self-employment/guide-to-self-assessment/forms-to-complete.aspx)).
-- **Company (LTD, DAC, CLG).** Revenue issues the company a Tax Reference Number. The company must give Revenue a Statement of Particulars within 30 days of trading, on Form 11F CRO ([Revenue, registering your business](https://www.revenue.ie/en/starting-a-business/starting-a-business/registering.aspx)). Route the company to `ie-corporation-tax`. Route the director's own return to `ie-income-tax-form11` where the director controls more than the share in the TDM table; a director at or below it is a non-proprietary director, for whom Revenue lists Form 12; flag for the reviewer; Form 12 is listed for "non-proprietary directors" ([Revenue, pay and file CGT, forms list](https://www.revenue.ie/en/gains-gifts-and-inheritance/transfering-an-asset/when-and-how-do-you-pay-and-file-cgt.aspx)).
+- **Company (LTD, DAC, CLG).** Revenue issues the company a Tax Reference Number. The company must give Revenue a Statement of Particulars within 30 days of trading, on Form 11F CRO ([Revenue, registering your business](https://www.revenue.ie/en/starting-a-business/starting-a-business/registering.aspx)). Route the company to `ie-corporation-tax`. Route the director's own return to `ie-income-tax-form11` where the director controls more than the share in the TDM table; a director at or below it still needs the other chargeability and PAYE collection conditions checked; Form 12 is not automatic; Form 12 is listed for "non-proprietary directors" ([Revenue, pay and file CGT, forms list](https://www.revenue.ie/en/gains-gifts-and-inheritance/transfering-an-asset/when-and-how-do-you-pay-and-file-cgt.aspx)).
 - **Employee or self-employed?** Where a one-person company or contractor works mainly for one client, the question is whether the relationship is really employment. Revenue applies the Supreme Court's Karshan judgment, which sets five questions: Is there an exchange of a wage or other remuneration for work? Has the worker agreed to provide their services personally, with very limited or no option to delegate? Does the business control what, how, when and where the work is done? What do the facts and circumstances say about the true nature of the relationship? Is there any legislation that would change the answers? ([Revenue, RCT for principal contractors](https://www.revenue.ie/en/self-assessment-and-self-employment/rct/rct-principal-contractors.aspx)). Flag `employment_status_review` for the reviewer; do not decide it here.
 - **Entity unclear or not yet formed:** route `ie-formation`.
 - **Out of scope at this gate:** LTDs with more than 50 employees; groups with an Irish parent and overseas subsidiaries; large multinational groups in scope of the Pillar Two minimum tax rules. Refuse and refer (Section 8). These are scope limits of this skill, not legal thresholds.
 
 ### 4.4 VAT registration gate
 
-Use the VAT table in Section 1. Registration is obligatory once calendar-year turnover exceeds the threshold for the business's supply type. Elective registration below the threshold is allowed and can make sense to recover input VAT; a business that has not yet started supplying must register to reclaim VAT on start-up costs ([Revenue, VAT thresholds](https://www.revenue.ie/en/vat/vat-registration/who-should-register-for-vat/persons-required-register-goods-services-abroad.aspx); [Revenue, Who should register for VAT?](https://www.revenue.ie/en/vat/vat-registration/who-should-register-for-vat/index.aspx)). Rates, returns and cross-border rules: `ie-vat-return`.
+Use the VAT table with current AND previous calendar years, qualifying supplies/materials, controlled-supplier aggregation and separate acquisitions/received-services gateways. Current turnover alone does not establish an election or absence of accountability. Route voluntary/effective-date and start-up deduction questions to the VAT Guide ([Revenue, VAT thresholds](https://www.revenue.ie/en/vat/vat-registration/who-should-register-for-vat/persons-required-register-goods-services-abroad.aspx); [Revenue, Who should register for VAT?](https://www.revenue.ie/en/vat/vat-registration/who-should-register-for-vat/index.aspx)). Rates, returns and cross-border rules: `ie-vat-return`.
 
 ### 4.5 PRSI Class S gate
 
-Use the SW14 table (income test) and the PRSI and Family Employment table (director shareholding) in Section 1. Self-employed sole traders and partners with income at or above the Class S amount pay Class S; proprietary directors at or above the shareholding pay Class S. The rate changed during 2026; take it from `ie-prsi-class-s`, never from this skill. The 50% PRSI test and the 15% income tax test are different rules with different directions ('50% or more' and 'more than 15%'); a director between them files Form 11 and is referred to `ie-prsi-class-s` for class.
+Use the SW14 table (income test) and the PRSI and Family Employment table (director shareholding) in Section 1. Check the Class S floor together with age, base and statutory class/coverage. The 50% director classification does not override those conditions; below 50% requires individual classification rather than automatic Class A. The rate changed during 2026; take it from `ie-prsi-class-s`, never from this skill. The 50% PRSI test and the 15% income tax test are different rules with different directions ('50% or more' and 'more than 15%'); a director between them files Form 11 and is referred to `ie-prsi-class-s` for class.
 
 ### 4.6 USC gate
 
@@ -260,7 +260,7 @@ Use the preliminary tax and eBrief tables in Section 1. Capture: prior-year tax 
 
 ### 4.8 Employer gate
 
-Employees → route `ie-payroll`, which covers real-time payroll reporting, employer PRSI, PAYE and USC deductions.
+Employees or director remuneration → route `ie-payroll`, including a company with no other employees. Capture employer registration before first pay and payroll reporting on or before payment.
 
 ### 4.9 CGT gate
 
@@ -268,7 +268,7 @@ Disposal of a chargeable asset (shares, a second property, crypto, a business) �
 
 ### 4.10 CAT gate
 
-Gift or inheritance received → route `ie-cat`. Capture the relationship to the person who gave it and the valuation date. The 2026 ROS extension also covers CAT for valuation dates in the year ended 31 August 2026 when the return and payment are both made through ROS ([Revenue eBrief No. 034/26](https://www.revenue.ie/en/tax-professionals/ebrief/2026/no-0342026.aspx)).
+Gift or inheritance received → route `ie-cat`; capture benefit/valuation dates, prior benefits and relationship. The eBrief's CAT extension for the year ended 31 August 2026 is historical and required both ROS filing and payment; do not make it the deadline for every benefit ([Revenue eBrief No. 034/26](https://www.revenue.ie/en/tax-professionals/ebrief/2026/no-0342026.aspx)).
 
 ### 4.11 ROS channel
 
@@ -276,14 +276,14 @@ The Form 11 return and self-assessment are made through ROS ([Revenue, forms to 
 
 ## Section 5: Questions to ask the user
 
-Use `ask_user_input_v0`. Batch where independent.
+Use available structured questions where supported; otherwise concise ordinary questions. Batch only independent missing facts.
 
-### 5.1 Refusal sweep (one batched `ask_user_input_v0` call, 5 single-select questions)
+### 5.1 Refusal sweep (five questions, batched to fit the available tool)
 
 - **Q1 Residence for the tax year:** 183 days or more in the year | Fewer than 183 days but 280 days or more over this year and last year together (and more than 30 days this year) | Arrived in or left Ireland during the year | Not resident | Not sure.
 - **Q2 Domicile and ordinary residence:** Irish-domiciled | Foreign domicile of origin, tax resident in Ireland for each of the last three years | Foreign domicile of origin, not resident for all of the last three years | Not sure.
 - **Q3 Entity:** Sole trader (own name) | Sole trader (registered business name) | Partnership | LTD, single director-shareholder | LTD, several directors or employees | DAC or CLG | Not sure.
-- **Q4 Turnover excluding VAT for the calendar year, compared with the VAT table in Section 1:** Below the threshold for my type of supply | Above the services threshold but below the goods threshold | Above the goods threshold | Not sure (infer from documents).
+- **Q4 Qualifying turnover excluding VAT in current and previous calendar years, compared with the VAT table; capture separate acquisition/service gateways:** Below the threshold for my type of supply | Above the services threshold but below the goods threshold | Above the goods threshold | Not sure (infer from documents).
 - **Q5 Activity mix:** Services only | Goods only | Goods and services, goods 90% or more of turnover (the share in the VAT table) | Goods and services, goods less than that share | Construction, forestry or meat processing (RCT) | Financial services or investment funds.
 
 **Routing table**
@@ -301,9 +301,9 @@ Use `ask_user_input_v0`. Batch where independent.
 | Q3 LTD single director-shareholder | route `ie-corporation-tax` + `ie-income-tax-form11` (director); flag `employment_status_review`; director's own return: Form 11 if more than 15% of share capital | Routing step, no figure |
 | Q3 LTD several directors, DAC or CLG | route `ie-corporation-tax`; if more than 50 employees **REFUSE** | Routing step, no figure |
 | Q3 not sure | route `ie-formation` first | Routing step, no figure |
-| Q4 below the threshold for the supply type | registration optional; flag below-threshold | Routing step, no figure |
+| Q4 below the threshold for the supply type | Current amount alone insufficient; check previous year and separate gateways; refer election/effective date | Routing step, no figure |
 | Q4 above services but below goods threshold, and services only or goods less than the share | registration obligatory; route `ie-vat-return` | Routing step, no figure |
-| Q4 above services but below goods threshold, and goods only or goods at or above the share | registration optional unless the goods are made from zero-rated materials; flag for review | Routing step, no figure |
+| Q4 above services but below goods threshold, and goods only or goods at or above the share | Check qualifying-goods/materials share, previous year and separate gateways before concluding registration is elective | Routing step, no figure |
 | Q4 above the goods threshold | registration obligatory; route `ie-vat-return` | Routing step, no figure |
 | Q5 RCT | flag RCT; ask whether principal contractor or subcontractor | Routing step, no figure |
 | Q5 financial services or funds | **REFUSE** | Routing step, no figure |
@@ -380,13 +380,14 @@ RESIDENCE AND DOMICILE
   - Remittance basis review: yes | no
 
 REGIME: [Form 11 | company plus director's Form 11]
-  - Turnover (calendar year, excluding VAT): [amount]
+  - Qualifying turnover, current/previous calendar years excluding VAT: [amounts; unknown if missing]
   - Activity: services | goods | mixed (goods share) | RCT
   - VAT: registered | registration overdue | below threshold | electing
   - PRSI Class S: applies | does not apply | director classification to confirm
   - USC: part of Form 11; surcharge check flagged [yes | no]
   - Preliminary tax: option used; direct debit [yes | no]; first year [yes | no]
-  - Pay and file date: 31 October 2026 | 18 November 2026 (ROS file AND pay)
+  - Return year and payment period: [separate]
+  - Applicable statutory deadline and proven extension conditions: [date; historical 2026 dates are past]
   - Employees: [count]
   - CGT: [disposal yes or no; disposal date]
   - CAT: [gift or inheritance yes or no; relationship; valuation date]
@@ -398,7 +399,7 @@ DOWNSTREAM GUIDES:
   ie-usc [self-assessed],
   ie-vat-return [registered, obliged or electing],
   ie-corporation-tax [LTD, DAC, CLG],
-  ie-payroll [employees],
+  ie-payroll [employees or director remuneration],
   ie-cgt [disposal],
   ie-cat [gift or inheritance],
   ie-non-dom [foreign domicile],
@@ -412,6 +413,8 @@ Confirm or correct anything above.
 
 ### 6.2 Structured intake package (internal JSON for ie-return-assembly)
 
+This is a template, not collected facts. Null means unknown; set false/zero only from evidence. Add current/prior turnover and period-specific due dates or open flags. Keep the 2025 return and 2026/2027 preliminary periods distinct.
+
 ~~~json
 {
   "jurisdiction": "IE",
@@ -424,10 +427,10 @@ Confirm or correct anything above.
   },
   "residence_domicile": {
     "residence_test": "183_day|280_day|not_resident|unclear",
-    "arrival_or_departure_year": false,
+    "arrival_or_departure_year": null,
     "domicile": "irish|foreign|unclear",
     "ordinarily_resident": "yes|no|unclear",
-    "remittance_basis_flag": false
+    "remittance_basis_flag": null
   },
   "entity": {
     "type": "sole_trader|partnership|ltd|dac|clg",
@@ -435,51 +438,54 @@ Confirm or correct anything above.
     "incorporation_date": "",
     "accounting_year_end": "",
     "director_shareholding_band": "at_or_above_class_s_share|below|na",
-    "employment_status_flag": false
+    "employment_status_flag": null
   },
   "turnover": {
-    "calendar_year_turnover_ex_vat_eur": 0,
+    "calendar_year_turnover_ex_vat_eur": null,
+    "previous_calendar_year_turnover_ex_vat_eur": null,
+    "controlled_supplier_aggregation_checked": null,
+    "received_foreign_services_flag": null,
     "activity_mix": "services|goods|mixed_goods_majority|mixed_services|rct",
-    "goods_share_of_turnover": 0,
+    "goods_share_of_turnover": null,
     "rct_role": "principal|subcontractor|none",
-    "intra_eu_b2b_supplies": 0,
-    "eu_consumer_sales": 0,
-    "exports_outside_eu": 0
+    "intra_eu_b2b_supplies": null,
+    "eu_consumer_sales": null,
+    "exports_outside_eu": null
   },
   "vat": {
-    "registered": false,
+    "registered": null,
     "threshold_row_used": "",
-    "registration_overdue_flag": false,
-    "elective_registration": false
+    "registration_overdue_flag": null,
+    "elective_registration": null
   },
   "prsi_usc": {
-    "prsi_class_s_applicable": false,
-    "usc_surcharge_check": false
+    "prsi_class_s_applicable": null,
+    "usc_surcharge_check": null
   },
   "self_assessment": {
-    "registered": false,
-    "non_paye_test_met": false,
-    "first_year": false
+    "registered": null,
+    "non_paye_test_met": null,
+    "first_year": null
   },
   "preliminary_tax": {
-    "prior_year_tax_due": 0,
-    "pre_preceding_year_tax_due": 0,
-    "direct_debit": false,
-    "due_date": "2026-10-31",
-    "ros_file_and_pay": false,
-    "extended_date_if_ros": "2026-11-18"
+    "prior_year_tax_due": null,
+    "pre_preceding_year_tax_due": null,
+    "direct_debit": null,
+    "due_date": null,
+    "ros_file_and_pay": null,
+    "extended_date_if_ros": null
   },
   "employment": {
-    "has_employees": false, "employee_count": 0
+    "has_employees": null, "employee_count": null
   },
   "capital_events": {
-    "cgt_disposal": false,
+    "cgt_disposal": null,
     "cgt_disposal_date": "",
-    "cat_received": false,
+    "cat_received": null,
     "cat_relationship": "",
     "cat_valuation_date": ""
   },
-  "foreign_income_flag": false,
+  "foreign_income_flag": null,
   "documents_received": [],
   "downstream_guides_to_load": [],
   "open_flags": [],
@@ -490,25 +496,25 @@ Confirm or correct anything above.
 
 ## Section 7: Conservative defaults
 
-When uncertain, prefer the stricter compliance outcome and flag it. All defaults are visible to the reviewer in `conservative_defaults_applied`.
+When facts are uncertain, record the affected provisional result. Do not turn a guessed stricter figure, class, legal entity or tax denial into a fact. All defaults are visible to the reviewer in `conservative_defaults_applied`.
 
 **Conservative defaults table**
 
 | Ambiguity | Conservative default | Official source |
 | --- | --- | --- |
 | Residence borderline, no day count for the preceding year | Do not assume residence; ask for day counts; refuse if still unproven | Routing step, no figure |
-| Domicile unclear | Assume foreign domicile is possible; flag `remittance_basis_review`; tax foreign income as arising until the reviewer decides | Routing step, no figure |
+| Domicile unclear | Assume foreign domicile is possible; flag `remittance_basis_review`; keep residence/source/remittance treatment and affected liability explicitly provisional until determined | Routing step, no figure |
 | Ordinary residence unclear | Record as unclear; it does not decide the remittance basis; `ie-non-dom` and the reviewer decide | Routing step, no figure |
-| Turnover close to the VAT threshold for the supply type | Treat as above; flag registration | Routing step, no figure |
-| Goods share of a mixed business close to the share in the VAT table | Treat as below the share; apply the services threshold | Routing step, no figure |
-| Director shareholding close to the Class S share, or held through a holding company | Count indirect holdings; treat as Class S; flag for review | Routing step, no figure |
+| Turnover close to the VAT threshold for the supply type | Obtain exact current/prior qualifying turnover and transaction facts; registration remains unresolved, not automatically overdue | Routing step, no figure |
+| Goods share of a mixed business close to the share in the VAT table | Obtain the actual qualifying-goods/materials share; do not invent a lower share | Routing step, no figure |
+| Director shareholding close to the Class S share, or held through a holding company | Capture actual direct/indirect ownership/control and age/class/coverage; keep class unresolved until determined | Routing step, no figure |
 | Contractor working mainly for one client | Flag `employment_status_review` with the five Karshan questions | Routing step, no figure |
-| Sole trader or partnership unclear (shared trade) | Assume partnership; flag the partnership return, Form 1 (Firms) | Routing step, no figure |
+| Sole trader or partnership unclear (shared trade) | Establish the entity; preserve possible Form 1 (Firms) and partners' returns as pending routes | Routing step, no figure |
 | Preliminary tax base unclear | Flag for `ie-preliminary-tax`; do not use the pre-preceding-year option unless direct debit is confirmed and that year's tax was not nil | Routing step, no figure |
 | CGT disposal date unclear | Ask; the payment date depends on whether it fell in December | Routing step, no figure |
-| Self-employed income close to the Class S amount | Treat as at or over (the test is "or over"); flag Class S | Routing step, no figure |
-| Foreign income, treaty position unclear | Tax as arising with no credit; reviewer claims any credit | Routing step, no figure |
-| ROS access unknown | Assume not active; use the 31 October 2026 date | Routing step, no figure |
+| Self-employed income close to the Class S amount | Obtain actual reckonable income and class conditions; keep liability pending without fabricating a threshold crossing | Routing step, no figure |
+| Foreign income, treaty position unclear | Keep source/residence/treaty treatment and any credit/net balance provisional; do not invent tax or deny relief permanently | Routing step, no figure |
+| ROS access unknown | Record access as unknown; use the correct year's statutory date until an applicable extension and its conditions are established | Routing step, no figure |
 
 ## Worked cases
 
@@ -532,7 +538,7 @@ expected:
 
 ### Case 2: Which VAT threshold applies to a mixed business
 
-Goods of EUR 80,000 with services of EUR 5,000 are 94.12% goods, so the EUR 85,000 threshold applies and turnover of EUR 85,000 does not exceed it: registration is optional. With services of EUR 12,000 the goods share is 86.96%, below 90%, so the goods threshold does not apply and turnover of EUR 92,000 is above every threshold in the table: registration is obligatory.
+Goods of EUR 80,000 with services of EUR 5,000 are 94.12% goods, so the EUR 85,000 threshold applies and turnover of EUR 85,000 does not exceed it. This establishes only the current-year amount test: an election requires the previous year and all other gateways also to permit it. The original case supplies no previous-year amount, so none is invented. With services of EUR 12,000 the goods share is 86.96%, below 90%, so the goods threshold does not apply and turnover of EUR 92,000 is above every threshold in the table: registration is obligatory.
 
 ```oa-check
 name: Goods share of turnover, two service levels
@@ -549,12 +555,18 @@ expected:
   headroom_low: 0.00
 ```
 
+### Historical 2025 handoff: Aoife Ní Bhriain
+
+The original illustration retains its year and inputs: Aoife Ní Bhriain, sole trader in IT consultancy; illustrative PPSN 1234567T, Revenue district Dublin City Centre, ROS active; full-year Irish resident and Irish-domiciled in 2025; service turnover EUR 92,000; already VAT-registered; 2024 Form 11 for the proposed 100% prior-year preliminary comparator. The ordinary 2025 preliminary date was 31 October 2025; its old “mid-November ROS” phrase does not establish a particular extension or compliance.
+
+Retain the individual, preliminary-tax, Class S, USC, VAT and assembly routes (old ireland-vat-return is now ie-vat-return). The original illustration did not run corporation tax, separate employment/payroll, CGT, CAT or formation: confirm the actual facts before omitting an applicable destination. It supplied turnover, not taxable profit, age or coverage; no final PRSI amount or USC surcharge outcome follows from turnover alone. The old 4.1% Class S shorthand was not the ordinary 2025 self-assessed annual blend; the completed rate source states 4.125% for that method, subject to its conditions. Preserve 2025's 20%/40% income-tax and 0.5%/2%/3%/8% ordinary USC rate references as historical upstream inputs, not a 2026 computation. Professional review is a workflow requirement here, not a statutory monopoly for one named institute.
+
 ## When to refuse or refer
 
-Protocol: stop the workflow, state the reason in one sentence, recommend a Chartered Tax Adviser (Irish Tax Institute) or an AITI-qualified ROS agent, and do not work around it.
+Protocol: mark the specific unsupported determination nonusable, state the scope reason and refer to a qualified Irish practitioner. Independent draft collection may continue; do not call the affected return final or substitute a guessed result. These are this Guide's workflow limits, not statutory prohibitions on every arrival-year return or a legal monopoly for a professional body.
 
 - **Not resident** for the tax year: refuse.
-- **Arrival or departure year** for a self-employed client: refer. Split-year treatment covers employment income only.
+- **Arrival or departure year** for a self-employed client: refer. Split-year treatment is limited to qualifying employment income, with office/director and Irish-duty conditions; it does not split self-employment income.
 - **Remittance basis** claimed or possible: refer to the reviewer after routing `ie-non-dom`.
 - **Employment status doubt** (one main client, personal service, client control): refer with the five Karshan questions.
 - **LTD with more than 50 employees**, groups with an Irish parent and overseas subsidiaries, and large multinational groups in scope of the Pillar Two minimum tax rules: refuse.
@@ -590,21 +602,21 @@ Action Required: Do not advise. Refer to qualified practitioner. Document gap.
 
 ## Section 9: Self-checks before handoff
 
-Run all 14 before invoking `ie-return-assembly`. Any failure → fix, do not hand off.
+Run all 14 before finalising the handoff; flag incomplete results in a draft before invoking `ie-return-assembly`. Any unresolved material failure prevents a final-ready label; a clearly incomplete draft can still be passed with its missing inputs.
 
-1. Refusal sweep used `ask_user_input_v0`, not prose.
+1. Missing scope questions used supported batches or concise fallback text; already recorded facts were not asked again.
 2. Residence confirmed on the 183-day or 280-day test; arrival or departure year referred.
 3. Domicile AND ordinary residence captured; remittance basis flag set wherever domicile is foreign or unclear.
 4. Entity type set; employment status flag set for a single director-shareholder or contractor with one main client.
-5. Calendar-year turnover recorded excluding VAT, with the goods and services split.
+5. Current/prior calendar-year qualifying turnover and goods/services split recorded, with separate acquisitions/received-services and aggregation checks.
 6. VAT threshold row from the Section 1 table chosen to fit the supply type; registration or overdue flag set.
-7. Class S applicability set using the "or over" income test and, for directors, the shareholding test.
+7. Class S applicability supported by actual income, age, class/coverage and director control; unknown is not false or automatically liable.
 8. USC routed to `ie-usc`; surcharge check flagged where non-PAYE income is large.
 9. Preliminary tax option recorded, with direct debit and first-year status.
-10. Employee count set; `ie-payroll` in the downstream list if more than none.
+10. Employee count set; `ie-payroll` in the downstream list for staff or director remuneration.
 11. CGT disposal date and CAT relationship and valuation date captured.
 12. Foreign income flagged where applicable.
-13. ROS status captured; the pay and file date chosen to match it; PPSN and tax reference gaps flagged.
+13. ROS access and actual pay-and-file conditions captured separately; correct return/payment year and statutory deadline used; PPSN/TRN gaps flagged.
 14. All conservative defaults recorded; reviewer reminder present in opening and handoff.
 
 ## Section 10: Final handoff to ie-return-assembly
@@ -613,7 +625,7 @@ Once gap-filling and self-checks pass, output a short handoff message naming (a)
 
 Example (hypothetical: sole trader, services only, single, no employees):
 
-> Intake complete. Sole trader, IT consultancy, ROS active. Resident on the 183-day test, Irish-domiciled. Calendar-year turnover is above the services-only VAT threshold, so VAT registration is obligatory and the client is registered. Regime: Form 11 with PRSI Class S and USC. Preliminary tax for 2026 on the previous-year option; filing and paying through ROS, so the extended date applies. Running: ie-income-tax-form11, ie-preliminary-tax, ie-prsi-class-s, ie-usc, ie-vat-return, ie-return-assembly. Not running: ie-corporation-tax, ie-payroll, ie-cgt, ie-cat, ie-non-dom, ie-formation. Needs sign-off by a qualified Irish tax professional before ROS submission. Handing off now.
+> Intake complete. Sole trader, IT consultancy, ROS active. Resident on the 183-day test, Irish-domiciled. Calendar-year turnover is above the services-only VAT threshold, so VAT registration is obligatory and the client is registered. Regime: Form 11 with PRSI Class S and USC. The previous-year comparator must be established from the actual return; access alone grants no extension and the historical 2026 ROS conditions must all have been met. Running: ie-income-tax-form11, ie-preliminary-tax, ie-prsi-class-s, ie-usc, ie-vat-return, ie-return-assembly. Not running: ie-corporation-tax, ie-payroll, ie-cgt, ie-cat, ie-non-dom, ie-formation. Needs sign-off by a qualified Irish tax professional before ROS submission. Handing off now.
 
 ## Section 11: Cross-Guide references
 
@@ -646,7 +658,7 @@ The legacy Guide cited sections of the 1997 Taxes Consolidation Act, the Value-A
 | Revenue, What forms do you need to complete?. Read for which return form a freelancer files. | https://www.revenue.ie/en/self-assessment-and-self-employment/guide-to-self-assessment/forms-to-complete.aspx | 2026-10-31 |
 | Revenue, Pay and file system. Read for the pay and file dates. | https://www.revenue.ie/en/self-assessment-and-self-employment/guide-to-self-assessment/pay-file-system.aspx | 2026-10-31 |
 | Revenue, What is preliminary tax?. Read for the preliminary tax rule. | https://www.revenue.ie/en/self-assessment-and-self-employment/guide-to-self-assessment/preliminary-tax.aspx | 2026-10-31 |
-| Revenue, eBrief No. 034/26. Read for the 2026 ROS extension date. | https://www.revenue.ie/en/tax-professionals/ebrief/2026/no-0342026.aspx | 2026-10-31 |
+| Revenue, eBrief No. 034/26. Read for the 2026 ROS extension date. | https://www.revenue.ie/en/tax-professionals/ebrief/2026/no-0342026.aspx | 2026-12-01 (CAT clause; income-tax clause reused) |
 | Revenue, What are the VAT thresholds?. Read for the VAT registration thresholds. | https://www.revenue.ie/en/vat/vat-registration/who-should-register-for-vat/persons-required-register-goods-services-abroad.aspx | 2026-10-31 |
 | Revenue, Who should register for VAT?. Read for when VAT registration is required. | https://www.revenue.ie/en/vat/vat-registration/who-should-register-for-vat/index.aspx | 2026-10-31 |
 | Revenue, How to know if you are resident for tax purposes. Read for the 183 and 280 day residence tests. | https://www.revenue.ie/en/jobs-and-pensions/tax-residence/resident-for-tax-purposes.aspx | 2026-10-31 |
@@ -656,16 +668,27 @@ The legacy Guide cited sections of the 1997 Taxes Consolidation Act, the Value-A
 | Revenue, Tax and Duty Manual Part 42-04-13 | https://www.revenue.ie/en/tax-professionals/tdm/income-tax-capital-gains-tax-corporation-tax/part-42/42-04-13.pdf | 2026-10-31 |
 | Revenue, Moving to or from Ireland during the tax year. Read for moving to or from Ireland mid-year. | https://www.revenue.ie/en/jobs-and-pensions/tax-residence/moving-to-from-ireland.aspx | 2026-10-31 |
 | Revenue, Split-year treatment in your year of arrival. Read for split-year treatment on arrival. | https://www.revenue.ie/en/life-events-and-personal-circumstances/moving-to-or-from-ireland/moving-or-returning-to-ireland/split-year-treatment-in-your-year-of-arrival.aspx | 2026-10-31 |
-| Revenue, Registering your business. Read for registering a business with Revenue. | https://www.revenue.ie/en/starting-a-business/starting-a-business/registering.aspx | 2026-10-31 |
+| Revenue, Registering your business. Read for registering a business with Revenue. | https://www.revenue.ie/en/starting-a-business/starting-a-business/registering.aspx | 2026-12-01 |
 | Revenue, Relevant Contracts Tax. Read for when RCT applies. | https://www.revenue.ie/en/self-assessment-and-self-employment/rct/index.aspx | 2026-10-31 |
-| Revenue, RCT for principal contractors. Read for principal contractor duties under RCT. | https://www.revenue.ie/en/self-assessment-and-self-employment/rct/rct-principal-contractors.aspx | 2026-10-31 |
+| Revenue, RCT for principal contractors. Read for principal contractor duties under RCT. | https://www.revenue.ie/en/self-assessment-and-self-employment/rct/rct-principal-contractors.aspx | 2026-12-01 |
 | Revenue, When and how do you pay and file CGT?. Read for the CGT pay and file dates. | https://www.revenue.ie/en/gains-gifts-and-inheritance/transfering-an-asset/when-and-how-do-you-pay-and-file-cgt.aspx | 2026-10-31 |
 | DSP, SW14 PRSI Contribution Rates and User Guide, January 2026. Read for the 2026 PRSI rates. | https://assets.gov.ie/static/documents/cb168977/PRSI_C20260116_Contribution_Rates_and_User_Guide_-_SW_14_-_English_Version_-_January_2026_.pdf-web.pdf | 2026-10-31 |
 | DSP, PRSI and Family Employment. Read for PRSI on family members working in the business. | https://www.gov.ie/en/department-of-social-protection/publications/prsi-and-family-employment/ | 2026-10-31 |
 | Revenue, Other VAT thresholds. Read for the other VAT thresholds. | https://www.revenue.ie/en/vat/vat-registration/who-should-register-for-vat/elect-register-vat.aspx | 2026-10-31 |
 | Revenue, Non-established businesses. Read for VAT for non-established businesses. | https://www.revenue.ie/en/vat/vat-registration/who-should-register-for-vat/option-to-tax-lettings.aspx | 2026-10-31 |
+| Revenue TCA Part41A chargeability and PAYE collection conditions | https://www.revenue.ie/en/tax-professionals/documents/notes-for-guidance/tca/part41a.pdf | 2026-11-27 |
+| FA2014s86 PAYE collection/chargeable-person conditions | https://www.irishstatutebook.ie/eli/2014/act/37/section/86/enacted/en/html | 2026-11-27 |
+| Revenue remittance/employment-source operative conditions | https://www.revenue.ie/en/tax-professionals/tdm/income-tax-capital-gains-tax-corporation-tax/part-05/05-01-21a.pdf | 2026-12-01 (completed non-dom clauses reused) |
+| TCA820 ordinary-residence cessation | https://www.irishstatutebook.ie/eli/1997/act/39/section/820/enacted/en/html | 2026-12-01 (completed non-dom clauses reused) |
+| Revised VAT Act6 current/prior-year thresholds and aggregation | https://revisedacts.lawreform.ie/eli/2010/act/31/section/6/revised/en/html | 2026-11-26 |
+| Revised VAT Act92B annual-turnover definition | https://revisedacts.lawreform.ie/eli/2010/act/31/section/92B/revised/en/html | 2026-11-26 |
+| Revised VAT Act9 acquisitions conditions | https://revisedacts.lawreform.ie/eli/2010/act/31/section/9/revised/en/html | 2026-11-26 |
+| Revenue received-services no-threshold gateway | https://www.revenue.ie/en/vat/vat-on-services/exceptions-general-place-supply-rules-services/received-services/index.aspx | 2026-11-26 |
+| SW74 director classification only, January2025publication | https://assets.gov.ie/38671/0aa2cf3d831a4076b1b6208e1287d9f9.pdf | 2026-12-01 (completed Class S clauses reused) |
+| FA2012Schedule4 preliminary-tax and specified-return conditions | https://www.irishstatutebook.ie/eli/2012/act/9/schedule/4/enacted/en/html | 2026-12-01 (completed preliminary-tax clauses reused) |
+| Revenue employer registration, director-payroll/reporting | https://www.revenue.ie/en/employing-people/becoming-an-employer-and-ongoing-obligations/registration-of-employers-for-paye-purposes/index.aspx | 2026-11-27 |
 
-Not yet confirmed: nothing in the routing tables; rates and computations belong to the sibling skills named above and are not restated here.
+Not yet confirmed: disputed director/class/coverage outcomes; uncertain domicile, treaty/remittance/foreign-credit treatment; voluntary/backdated VAT registration and non-established/SME or distance-sales eligibility; unresolved direct-debit scheme conditions; any future extension or unpublished year-specific process. Those specific outcomes are nonusable as settled advice. Check this point with one of our partner accountants. Supported ordinary routing methods above remain usable.
 
 ## Disclaimer
 
