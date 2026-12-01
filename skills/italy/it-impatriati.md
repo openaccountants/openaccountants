@@ -1,10 +1,10 @@
 ---
 name: it-impatriati
-description: "Italy's tax regimes for people who move to Italy, tax year 2026. Covers the impatriati regime for workers who moved from 2024 (D.Lgs. 209/2023 art. 5: 50% of qualifying income taxed, 40% with a minor child, EUR 600,000 yearly cap, three years abroad or six or seven with the same employer or group, high qualification, four-year stay and recapture with interest), the old regime for moves up to 31 December 2023 (D.Lgs. 147/2015 art. 16: 30% or 10% taxed, five-year extensions), how to claim it through the employer or the return, and pointers to the art. 24-bis flat tax (EUR 300,000 for moves from 2026) and the 7% pensioners' option (art. 24-ter). Trigger on: impatriati, regime impatriati, rientro cervelli, moving to Italy tax break, Italy inbound worker, Italy flat tax 300,000, Italy non-dom. Out of scope: residence tests and leaving Italy (it-cross-border), IRPEF computation (it-irpef-employees, it-income-tax), payroll (italy-payroll)."
-version: 1.3
+description: "Italy's tax regimes for people who move to Italy, tax year 2026. Covers the impatriati regime for workers who moved from 2024 (D.Lgs. 209/2023 art. 5: 50% of qualifying income taxed, 40% with a minor child, EUR 600,000 yearly cap, three years abroad or six or seven with the same employer or group, high qualification, four-year stay and recapture with interest), the old regime for moves up to 31 December 2023 (D.Lgs. 147/2015 art. 16: 30% or 10% taxed, five-year extensions), how to claim it through the employer or the return, and pointers to the art. 24-bis flat tax (current EUR 300,000 amount, with exact cohort dates held below) and the 7% pensioners' option (art. 24-ter). Trigger on: impatriati, regime impatriati, rientro cervelli, moving to Italy tax break, Italy inbound worker, Italy flat tax 300,000, Italy non-dom. Out of scope: residence tests and leaving Italy (it-cross-border), IRPEF computation (it-irpef-employees, it-income-tax), payroll (italy-payroll)."
+version: 1.4
 jurisdiction: IT
 tax_year: 2026
-last_updated: 2026-11-14
+last_updated: 2026-12-01
 category: international
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
@@ -16,7 +16,9 @@ type: situation-rules
 
 This skill covers the Italian income tax relief for workers who move their tax residence to Italy (the impatriati regime), with pointers to the flat tax on foreign income (TUIR art. 24-bis) and the substitute tax for foreign pensioners (TUIR art. 24-ter). Figures are for tax year 2026, the calendar year. The authority is the Agenzia delle Entrate.
 
-The statutes were read on Normattiva as in force on 30 June 2026. Normattiva's current view shows D.Lgs. 209/2023 art. 5 as repealed by D.Lgs. 117/2026, the new income tax code. That code applies only from 1 January 2027 (D.Lgs. 117/2026 art. 377), and its art. 225 carries the same impatriati rules forward. So for 2026 the rules below apply as written. L. 199/2025 (Budget Law 2026) did not change the impatriati rules; it raised the flat tax amounts and cut the middle IRPEF rate to 33%.
+The original source dates below are preserved. The applicable new/legacy worker provisions and current flat-tax/pensioner provisions were read directly on 1 December 2026. The enacted 2026 IRPEF bands were reused from completed primary proof.
+
+**Specific source holds.** The 2027 code/procedure bridge, RC/RE/CU form codes and columns, payroll cap mechanics, exact flat-tax commencement boundary dates and the paid-extension application procedure are not cleared as filing or payment instructions. The original D.Lgs. 117/2026 arts. 225/377 continuity claim and the claim that the whole Budget Law left impatriati unchanged remain unproved. Those topics and all original years/inputs remain for completion. Check this point with one of our partner accountants.
 
 ## Who this applies to
 
@@ -35,9 +37,9 @@ The flat tax cannot be combined with the old impatriati regime or with the resea
 - **Time abroad.** Not Italian tax resident in the three tax periods before the move. If the worker works in Italy for the employer they worked for abroad, or for a company in its group, the minimum is six tax periods, or seven if they had worked in Italy for that employer or group before leaving (comma 1(b)). Group means control under Civil Code art. 2359 comma 1 n. 1 (comma 2).
 - **Italian citizens, years before the reform.** For tax periods before the decree came into force (29 December 2023), Italian citizens count as resident abroad if they were registered with AIRE or were resident in another State under a tax treaty (comma 6).
 - **Work mainly in Italy.** The work is done in Italy "per la maggior parte del periodo d'imposta" (for most of the tax period) (comma 1(c)). The law gives no day count.
-- **High qualification.** The worker meets the "elevata qualificazione o specializzazione" requirements of D.Lgs. 108/2012 and D.Lgs. 206/2007, or has done research, including applied research, in artificial intelligence (comma 1(d)). The law does not say "university degree".
-- **No rule on previous use.** Art. 5 has no rule barring someone who used the regime before.
-- **EU state aid.** The regime applies within the EU de minimis regulations 1407/2013, 1408/2013 and 717/2014 (comma 7).
+- **High qualification.** The worker must meet the legally defined "elevata qualificazione o specializzazione" requirements referenced to D.Lgs. 108/2012 and D.Lgs. 206/2007, or have done research, including applied research, in artificial intelligence (comma 1(d)). This is not a promise that any university degree suffices. Individual recognition/equivalence is not established by this Guide. Check this point with one of our partner accountants.
+- **Previous use.** Do not infer a right to re-enter from the absence of an express previous-use prohibition in art. 5. A repeated move needs its own residence, employer/group and other eligibility analysis. Check this point with one of our partner accountants.
+- **EU state aid.** Comma 7 expressly requires compliance with the conditions and limits of the named de minimis regulations 1407/2013, 1408/2013 and 717/2014. It does not make the EUR 600,000 income cap an aid ceiling or authorise full relief regardless of other aid. The applicable current aid framework, cumulation and available allowance for a particular worker are not computed here. Check this point with one of our partner accountants.
 
 There is no southern-regions bonus in the new regime. The 10% share for the South belongs to the old regime only.
 
@@ -58,14 +60,14 @@ There is no southern-regions bonus in the new regime. The 10% share for the Sout
 | Old regime: taxed share for moves to Abruzzo, Molise, Campania, Puglia, Basilicata, Calabria, Sardegna, Sicilia | 10% | 2026 | D.Lgs. 147/2015 art. 16 comma 5-bis https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2015-09-14;147~art16!vig=2023-12-28 |
 | Old regime: five extra years with a minor or dependent child, or a home bought in Italy | 50% taxed | 2026 | D.Lgs. 147/2015 art. 16 comma 3-bis https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2015-09-14;147~art16!vig=2023-12-28 |
 | Old regime: five extra years with three or more minor or dependent children | 10% taxed | 2026 | D.Lgs. 147/2015 art. 16 comma 3-bis https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2015-09-14;147~art16!vig=2023-12-28 |
-| Old regime: price of the extension for pre-2020 movers (one child or a home / three children and a home) | 10% / 5% of the prior year's qualifying income | 2026 | D.L. 34/2019 art. 5 comma 2-bis, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2019-04-30;34~art5!vig=2023-12-28 |
-| Flat tax on foreign income, moves from 1 January 2026 | EUR 300,000 a year; EUR 50,000 per family member | 2026 | TUIR art. 24-bis comma 2, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art24bis!vig=2026-06-30; L. 199/2025 art. 1 commi 25-26, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-12-30;199 |
+| Old regime: eligible paid-option population under art. 5(2-bis), minor child or home / three minor children and home; application held | 10% / 5% of the prior year's qualifying income | 2026 | D.L. 34/2019 art. 5 comma 2-bis, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2019-04-30;34~art5!vig=2023-12-28 |
+| Flat tax current amounts; original “moves from 1 January 2026” cohort label is held pending exact commencement proof | EUR 300,000 a year; EUR 50,000 per qualifying family member | 2026 | TUIR art. 24-bis comma 2, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art24bis!vig=2026-06-30; actual attached amendment note 242 |
 | Flat tax, moves after D.L. 113/2024 came into force and before 2026 | EUR 200,000 a year; EUR 25,000 per family member | 2026 | TUIR art. 24-bis as in force on 30 June 2025, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art24bis!vig=2025-06-30 |
 | Flat tax, original text (earlier moves) | EUR 100,000 a year; EUR 25,000 per family member | 2026 | TUIR art. 24-bis as in force on 1 January 2024, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art24bis!vig=2024-01-01 |
 | Pensioners' option, substitute tax on all foreign income | 7% | 2026 | TUIR art. 24-ter comma 1, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art24ter!vig=2026-06-30 |
 | IRPEF bands for the taxed share | 23% to EUR 28,000; 33% to EUR 50,000; 43% above | 2026 | TUIR art. 11 comma 1, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art11!vig=2026-06-30; L. 199/2025 art. 1 comma 3 |
 
-**Return codes, for reading a Certificazione Unica or a return (Redditi PF 2026 instructions).** Employment income, quadro RC "Casi particolari": code 16 (new regime, 50% reduction), code 17 (new regime, 60% reduction, so 40% taxed), code 6 (old regime, 70% reduction), code 8 (old regime, southern regions, 90% reduction), codes 13 and 14 (old regime extension at 50% or 90% reduction). The CU annotations show the untaxed share as GA (code 16), GB (code 17), or BD, CQ, CR, CT or CU for the old regime. Self-employed income, quadro RE "Impatriati" box: code 8 (new regime, 50% taxed), code 9 (new regime, 40% taxed).
+**Form-code hold.** The following original references to Redditi PF 2026 concern the form for 2025 income, not a proved filing method for 2026 income in 2027. Their complete exact operative instructions have not been recovered in this proof. Employment quadro RC "Casi particolari": original codes 16/17 (50%/60% reduction), 6/8 (old 70%/90% reduction), 13/14 (old extension). Original CU annotations: GA/GB and BD, CQ, CR, CT, CU. Self-employed quadro RE "Impatriati": original codes 8/9 (50%/40% taxed). Preserve these for review, but do not file or decode an actual certificate using them until the relevant form/year instructions are established. Check this point with one of our partner accountants.
 
 ## The taxable base
 
@@ -75,21 +77,27 @@ There is no southern-regions bonus in the new regime. The 10% share for the Sout
 
 **How the share works.** Only the stated share of the qualifying income enters taxable income (reddito complessivo). The rest is not taxed. "50% taxed" and the return's "50 per cento reduction" describe the same rule. With a minor child the taxed share is 40%, which the return calls a 60 per cento reduction.
 
-**The EUR 600,000 cap.** The reduced share applies to qualifying income "entro il limite annuo di 600.000 euro" (art. 5 comma 1). The Redditi PF 2026 instructions (fascicolo 3, quadro RE) say the part above EUR 600,000 enters taxable income in full, and that the cap is net of any employment income that already got the relief. So one person has one EUR 600,000 cap across employment and professional income.
+**The EUR 600,000 cap.** Article 5(1) places the listed qualifying income within one annual EUR 600,000 limit; it does not grant a separate full cap for each income category or payer. Amounts outside the relief remain in the ordinary tax base. The original PF 2026/RE statement that the professional cap is reduced by employment income already relieved is retained as a form-mechanics topic, but the exact payer/column allocation and payroll implementation are not established here. Do not allocate a multi-payer cap or fill a return from that unproved instruction. Check this point with one of our partner accountants.
 
-**Work income from abroad.** Self-employed income produced abroad is reported in quadro RE column 2 and does not get the relief. A taxpayer can also choose to tax part of the income in full (column 3) to stay within the de minimis limits.
+**Work income from abroad.** Foreign-produced income is outside the Italian-produced income covered by art. 5. The original RE column 2 foreign-income and column 3 full-tax/de minimis allocation instructions remain non-usable form references until their actual operative instructions and year are established. Check this point with one of our partner accountants.
 
 **The child condition.** The minor child (or adopted minor) must be resident in Italy while the worker uses the regime (art. 5 comma 5). If the child is born or adopted during the regime, the 40% share applies from that tax period for the years left (comma 4(b)). Under the new regime a child lowers the taxed share; it does not extend the period.
 
-**Old regime extension.** Five extra periods if the worker has at least one minor or dependent child (including pre-adoptive foster care), or becomes owner of a home in Italy after the move or in the twelve months before. The home can be bought by the worker, spouse, partner or children, alone or jointly (art. 16 comma 3-bis). This text applies to people who moved from 30 April 2019 (D.L. 34/2019 art. 5 comma 2, in the notes to art. 16). People who moved before 2020 and were in the regime on 31 December 2019 could buy the extension by paying 10% or 5% of the prior year's qualifying income (D.L. 34/2019 art. 5 comma 2-bis); the Agenzia's page says this covers moves before 30 April 2019. Employees then give their employer a written request.
+**Old regime extension.** Five extra periods if the worker has at least one minor or dependent child (including pre-adoptive foster care), or becomes owner of a home in Italy after the move or in the twelve months before. The home can be bought by the worker, spouse, partner or children, alone or jointly (art. 16 comma 3-bis). This text applies to people who moved from 30 April 2019 (D.L. 34/2019 art. 5 comma 2, in the notes to art. 16).
+
+**Separate paid legacy option.** Article 5(2-bis) applies to the specified population outside paragraph 2: prior AIRE registration or EU citizenship, transfer before 2020 and benefit status on 31 December 2019. The 10% payment requires a minor child or qualifying home; the 5% payment requires three minor children and a qualifying home. These are shares of the preceding year's qualifying Italian work income, not tax rates. The home can also be acquired within 18 months after option, subject to statutory recovery if that condition fails. Do not substitute the automatic extension's broader "dependent child" wording for these minor-child tests. The original employer written-request/application route and 3 March 2021 implementation procedure remain unproved; do not exercise or pay for this option from this summary. Check this point with one of our partner accountants.
 
 **Who is still in the old regime in 2026.** Someone who moved residence anagrafica in 2022 or 2023 is still in the first five years (move year plus four). Someone who moved from 2019 to 2021 can be in the extension years. They use the old shares, not the new ones.
 
 **Flat tax (pointer).** The art. 24-bis tax is a fixed yearly amount on foreign income identified under TUIR art. 165 comma 2, "a prescindere dall'importo dei redditi percepiti" (whatever the income) (comma 2). It is not deductible from any other tax. Gains on qualifying shareholdings realised in the first five years stay under the ordinary rules (comma 1). The person can exclude one or more countries; that income is then taxed normally with the foreign tax credit (comma 5). Italian-source income stays in ordinary IRPEF. People under the option do not file the foreign-assets monitoring return (D.L. 167/1990 art. 4, quadro RW) and are exempt from the taxes of D.L. 201/2011 art. 19 commi 13 and 18 (L. 232/2016 art. 1 comma 153). Family members under Civil Code art. 433 who meet the same test can be added (comma 6). Each increase in the amount applies only to people who moved residence (Civil Code art. 43) after the change came into force (D.L. 113/2024 art. 2 comma 2; L. 199/2025 art. 1 comma 26).
 
+**Flat-tax cohort hold.** The current statutory EUR 300,000 / EUR 50,000 and historical EUR 200,000 / EUR 25,000 and EUR 100,000 / EUR 25,000 amounts are established. The exact entry-into-force boundary dates selecting the cohorts have not been completed here; the statutory trigger is Civil Code art. 43 residence, not simply the tax-return year. Do not select an amount from the original "from 1 January 2026" label alone. Excluded-country asset-monitoring/IVIE/IVAFE outcomes also need their own scope check before treating every asset as exempt. Check this point with one of our partner accountants.
+
 **Pensioners' option (pointer).** For people who receive foreign pensions (TUIR art. 49 comma 2(a)) and move to a town in Sicilia, Calabria, Sardegna, Campania, Basilicata, Abruzzo, Molise or Puglia, or to listed earthquake-area towns, with no more than 30,000 inhabitants. They must not have been Italian resident in the five prior tax periods and must come from a country with an administrative cooperation agreement. The 7% applies to foreign income of any kind, not only the pension, and countries can be excluded (art. 24-ter commi 1, 2 and 8).
 
 ## Deadlines and filing
+
+**Filing hold.** The original table is retained for review; 2026 form instructions do not prove 2027 forms or procedures for 2026 income. The payroll cap/application mechanics and return codes remain unproved. Do not file, exercise an option or pay from this table without the actual year-specific operative procedure. Check this point with one of our partner accountants.
 
 | Step | When | Law or source |
 |---|---|---|
@@ -102,15 +110,17 @@ There is no southern-regions bonus in the new regime. The 10% share for the Sout
 | Flat tax: ruling request (interpello), then the option | Ruling request by the return deadline for the year of the move; the option applies from that year | TUIR art. 24-bis comma 3 |
 | Flat tax and 7% pensioners' tax payment | One payment by the IRPEF balance due date | TUIR art. 24-bis comma 2; art. 24-ter comma 6 |
 | Pensioners' option | Made in the return for the year of the move; valid then and for the next nine years | TUIR art. 24-ter commi 4 and 5 |
-| Flat tax length | Revocable; ends 15 years after its first year | TUIR art. 24-bis comma 4 |
+| Flat tax length | Revocable; statutory maximum of 15 tax periods from the first period of validity | TUIR art. 24-bis comma 4 |
 
 ## Penalties and interest
 
+The ordinary penalty summaries below concern the supported current 2026 regime. They do not establish the regime for a 2027 breach, nor turn the new-regime interest-only recapture sentence into an automatic penalty for leaving early.
+
 - **New regime recapture.** If Italian tax residence is not kept for at least four years, the worker loses the benefit and what was already used is recovered with interest (D.Lgs. 209/2023 art. 5 comma 3).
 - **Old regime, comma 4 optants.** Workers who opted in under art. 16 comma 4 lose the benefit if they do not keep residence for two years, and it is recovered with penalties and interest (D.L. 50/2017 art. 4 comma 7-bis, in the notes to art. 16).
-- **Unfaithful return.** Claiming the relief without meeting the conditions understates tax. The penalty is 70% of the extra tax, at least EUR 150 (D.Lgs. 471/1997 art. 1 comma 2).
-- **No return.** 120% of the tax due, at least EUR 250 (D.Lgs. 471/1997 art. 1 comma 1).
-- **Late payment.** 25% of the unpaid amount (D.Lgs. 471/1997 art. 13 comma 1).
+- **Unfaithful return.** The ordinary 2026 base is 70% of additional tax or excess credit used, at least EUR 150. The statute also has fraud increases, a one-third reduction only below both the 3% and EUR 30,000 tests or qualifying timing errors, and a distinct qualifying corrective-return rule (D.Lgs. 471/1997 art. 1). Do not apply a base rate to every outcome.
+- **No return.** The ordinary 2026 base is 120% of tax due, minimum EUR 250; if no tax is due, EUR 250–1,000 with the statutory possible bookkeeping increase. Special late-correction rules have their own time/knowledge conditions (D.Lgs. 471/1997 art. 1).
+- **Late payment.** The 2026 base is 25%; it is halved for payment within 90 days and further divided by 15 per day for payment within 15 days, before any applicable ravvedimento reduction (D.Lgs. 471/1997 art. 13).
 - **Flat tax.** The option ends if the yearly amount is not paid in full and on time; earlier years stand, and revocation or loss bars a new option (TUIR art. 24-bis comma 4).
 - **Pensioners' option.** It ends if the tax is not paid, unless it is paid by the balance date of the next year, with the art. 13 penalty and interest (TUIR art. 24-ter comma 7).
 
@@ -120,11 +130,11 @@ There is no southern-regions bonus in the new regime. The 10% share for the Sout
 - **Work done abroad.** Only income produced in Italy gets the impatriati relief, and work must be done in Italy for most of the year.
 - **The country left behind.** Departure taxes, treaty tie-breakers and the previous country's tax on the same income are outside this skill.
 - **Information sharing.** Flat tax and pensioners' option users name the countries where they were last resident, and the Agenzia passes this to those countries (art. 24-bis comma 3; art. 24-ter comma 3).
-- **From 2027.** The impatriati rules move to D.Lgs. 117/2026 art. 225 with the same content; the new text cites EU de minimis regulation 2023/2831 in place of 1407/2013.
+- **From 2027: source hold.** The original statement that art. 225 of D.Lgs. 117/2026 carries the same rules forward and replaces the de minimis reference with regulation 2023/2831 has not been completed as operative future-law proof. Do not use this 2026 Guide to claim a 2027 code or aid-framework conclusion. Check this point with one of our partner accountants.
 
 ## Worked examples
 
-**Example 1. Employee, new regime, moved with a minor child.** Giulia moved her tax residence from Germany to Milan in 2025 to join a new employer. She had not been Italian resident since 2019, holds a qualification that meets D.Lgs. 108/2012, works in Italy all year, and her 8-year-old son lives with her in Milan. Her 2026 salary is EUR 150,000. With a minor child, 40% of her salary is taxed: EUR 60,000. IRPEF before credits and local surcharges is EUR 18,000. Without the regime it would be EUR 56,700, so the regime saves EUR 38,700 of IRPEF in 2026. If she leaves Italy before four years have passed, the savings already taken are recovered with interest.
+**Example 1. Employee, new regime, moved with a minor child.** Giulia moved her tax residence from Germany to Milan in 2025 to join a new employer. She had not been Italian resident since 2019, holds a qualification that meets D.Lgs. 108/2012, works in Italy all year, and her 8-year-old son lives with her in Milan. Her original 2026 salary input remains EUR 150,000. The worksheet assumes that amount is qualifying Italian employment income after any compulsory contributions already excluded from income; if it is gross contractual salary, those contribution data are needed before the actual IRPEF can be computed. It is also conditional on all employer/group, residence/stay and aid conditions. With the qualifying minor child, 40% of the assumed base is EUR 60,000; IRPEF before credits/local surcharges is EUR 18,000, versus EUR 56,700 on the same full base, a conditional saving of EUR 38,700. This does not invent an employer-group fact or a contribution amount. If she leaves before the required four years, benefits already used are recovered with interest; the actual recapture interest/penalty outcome is not computed here. Check this point with one of our partner accountants.
 
 ```oa-check
 name: Impatriato employee 2026, salary EUR 150,000, minor child (40% taxed)
@@ -145,7 +155,7 @@ expected:
   saving: 38700.00
 ```
 
-**Example 2. Professional above the EUR 600,000 cap.** Marc, a consultant, moved his tax residence to Italy in 2024 after ten years in France. He has no children. In 2026 his net self-employed income from work done in Italy is EUR 700,000, and he has no employment income. The first EUR 600,000 is taxed at 50%: EUR 300,000. The EUR 100,000 above the cap is taxed in full (Redditi PF 2026 instructions, quadro RE column 3). Taxable income is EUR 400,000 and IRPEF before credits and surcharges is EUR 164,200. In the return he enters code 8 in the "Impatriati" box and the EUR 100,000 in column 3.
+**Example 2. Professional above the EUR 600,000 cap.** Marc, a consultant, moved his tax residence to Italy in 2024 after ten years in France. He has no children. His original 2026 net Italian professional income is EUR 700,000, with no employment income. The arithmetic assumes that all qualification, residence/work/stay and aid conditions are established; those facts are not supplied merely by the word "consultant". On that assumption the first EUR 600,000 is taxed at 50%, or EUR 300,000, and the EUR 100,000 excess is taxed in full: total EUR 400,000, IRPEF before credits/surcharges EUR 164,200. The original code 8 / column 3 references remain under the form-year hold; they are not instructions for his unproved 2027 return. Check this point with one of our partner accountants.
 
 ```oa-check
 name: Impatriato professional 2026, income EUR 700,000, above the EUR 600,000 cap
@@ -175,7 +185,7 @@ expected:
 5. Is your income employment, professional or business income, how much of it comes from work done in Italy, and is it above EUR 600,000?
 6. For the flat tax or the pensioners' option: in how many of the last ten (or five) years were you Italian resident, where does your foreign income come from, and which town will you live in?
 
-**Refer to a commercialista:** arrivals before 30 April 2019 and their paid extension, professional athletes, returning lecturers and researchers (D.L. 78/2010 art. 44), someone who used the regime before and moved again, business income under the new regime, whether a qualification meets the two decrees, whether work was done in Italy for most of the year, leaving within four years, de minimis limits, the flat tax ruling request and country exclusions, qualifying shareholdings sold in the first five flat tax years, and treaty residence conflicts.
+**Refer to a commercialista:** arrivals before 30 April 2019 and their paid extension, professional athletes, returning lecturers and researchers (D.L. 78/2010 art. 44), someone who used the regime before and moved again, business income under the new regime, whether a qualification meets the two decrees, whether work was done in Italy for most of the year, leaving within four years, de minimis limits, the flat tax ruling request and country exclusions, qualifying shareholdings sold in the first five flat tax years, and treaty residence conflicts. Check this point with one of our partner accountants.
 
 ## Sources
 
