@@ -1,10 +1,10 @@
 ---
 name: mx-estimated-tax
 description: Use this skill whenever asked about Mexican provisional income tax payments (pagos provisionales de ISR) for self-employed individuals and sole proprietors. Trigger on phrases like "pagos provisionales", "ISR provisional", "estimated tax Mexico", "coeficiente de utilidad", "SAT monthly payment", "declaracion provisional", "Mexican advance tax", "RESICO", or any question about monthly provisional income tax obligations under the Ley del ISR. Covers the monthly payment schedule, cumulative computation method, RESICO simplified rates, penalties for late payment, and SAT filing procedures. ALWAYS read this skill before touching any estimated tax work for Mexico.
-version: 2.2
+version: 2.3
 jurisdiction: MX
 tax_year: 2026
-last_updated: 2026-11-14
+last_updated: 2026-12-01
 type: computation
 review_status: pending_review
 trust_label: Built by Michael Cutajar and the OpenAccountants team
@@ -19,6 +19,8 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 
 ## Who this applies to
 
+**Use boundary:** The ordinary cumulative method and the RESICO monthly table below have retained primary quotations. The exact 2026 cumulative tariff remains source-held: do not produce a filing amount for the general-regime case from this Guide. A lower-coefficient reduction requires authorisation; the statutory basis and authority's one-month application timing are set out below. Check this point with one of our partner accountants.
+
 **Quick reference fields**
 
 | Field | Value |
@@ -30,9 +32,9 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 | Authority | Servicio de Administracion Tributaria (SAT) |
 | Portal | sat.gob.mx |
 | Currency | MXN only |
-| Payment schedule | Monthly -- by the 17th of the following month |
-| Computation | Cumulative YTD for general regime; gross income x fixed rate for RESICO |
-| RESICO income limit | MXN 3,500,000 annual |
+| Payment schedule | Statutory monthly deadline: 17th of the following month, subject to the applicable date rules below |
+| Computation | Cumulative YTD for the covered general business/professional regime; actual monthly qualifying receipts excluding IVA x monthly rate for eligible RESICO individuals |
+| RESICO income limit | MXN 3,500,000; prior-year, commencement, additional-income and exit conditions below |
 | Contributor | Open Accountants Community |
 | Validated by | Pending -- requires sign-off by Mexican contador publico |
 | Validation date | Pending |
@@ -41,7 +43,7 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 
 **RESICO monthly rate table**
 
-The statute (LISR Art. 113-E, TABLA 1) states each band as "Hasta" (up to) the upper limit: Hasta 25,000.00 at 1.00%, Hasta 50,000.00 at 1.10%, Hasta 83,333.33 at 1.50%, Hasta 208,333.33 at 2.00%, Hasta 3,500,000.00 at 2.50%. The lower bounds below are the complement of the previous row.
+The statute ([LISR Art. 113-E, TABLA MENSUAL](https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf)) states each band as "Hasta" (up to) the upper limit: Hasta 25,000.00 at 1.00%, Hasta 50,000.00 at 1.10%, Hasta 83,333.33 at 1.50%, Hasta 208,333.33 at 2.00%, Hasta 3,500,000.00 at 2.50%. The lower bounds below are the complement of the previous row.
 
 | Monthly income (MXN) | Rate | Source |
 | --- | --- | --- |
@@ -59,41 +61,52 @@ The statute (LISR Art. 113-E, TABLA 1) states each band as "Hasta" (up to) the u
 | --- | --- |
 | Regime unclear | Confirm: general, RESICO, or persona moral before computing |
 | Cumulative vs monthly isolated | ALWAYS cumulative YTD for general regime |
-| Coefficient of utility uncertain | Verify against most recent annual return |
-| RESICO threshold exceeded | Switch to general regime immediately |
-| CFDI status of expenses | Only deduct with valid CFDI |
+| Coefficient of utility uncertain | Verify the last twelve-month return filed or required, the statutory fallback and special-period facts; do not assume the immediately preceding return is usable |
+| RESICO threshold exceeded | Apply the statutory next-month exit rule and establish the actual business/professional or rental destination; do not silently recompute all prior definitive months |
+| CFDI status of expenses | Verify payment, business purpose, once-only deduction, required CFDI and applicable evidence exceptions, including qualifying foreign no-PE documents |
 
 ### 5.1 General regime -- cumulative method
 
-- **Cumulative method formula** -- cumulative_income = total_income_YTD (with valid CFDI) cumulative_deductions = total_deductible_expenses_YTD cumulative_PTU = profit sharing paid cumulative_losses = loss carryforwards applied taxable_base = income - deductions - PTU - losses provisional_ISR = apply_progressive_table(taxable_base) payment = provisional_ISR - retenciones_YTD - prior_payments_YTD if payment < 0: payment = 0
+- **Cumulative method formula** -- For the covered business/professional individual under [LISR Arts. 102, 105 and 106](https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf), use effectively received income from January to the end of the month, eligible deductions for that same period, PTU actually paid in the exercise and eligible unused prior-exercise losses. Reconcile invoices to actual collection; an issued but unpaid invoice is not automatically a cash receipt.
+- `taxable_base = cumulative_income - cumulative_deductions - paid_PTU - eligible_losses`; apply the tariff accumulated for the actual number of months, then subtract actual qualifying retenciones and earlier provisional payments of the same exercise. A negative payment balance produces no amount payable, not an automatic refund or final annual tax loss.
+- Deduction evidence is necessary but does not by itself establish deductibility: actual payment, strict business necessity, investment rules, once-only deduction and the incorporated Art. 27 conditions apply. [RMF 2026 rule 2.7.1.14](https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/rmf/RMF_2026-DOF-28122025.pdf) permits qualifying documents from a foreign issuer without a Mexican PE, subject to its identity, date, recipient, description/value and applicable tax-detail conditions. Do not reject every such expense solely because the foreign supplier cannot issue a Mexican CFDI.
 
 ### 5.2 Progressive rate table (Art. 96 LISR, cumulative)
 
-- **Progressive rate table range** -- Ranges from 1.92% to 35% (annual tariff, RMF 2026 Anexo 8 C.II; the monthly Art. 96 provisional tariff for 2026 is in Anexo 8 B.V).  _(Art. 96 LISR; Anexo 8 RMF 2026, DOF 28-12-2025)_
+- **Progressive rate table range -- SOURCE-HELD.** The original 1.92%–35% range and references to annual Anexo 8 C.II and monthly B.V are preserved as unverified table assertions. The exact dated 2026 tariff quotation is missing after the cited Anexo 8 source timed out; neither an annual tariff nor an isolated salary-month table may be substituted for the actual January-to-month tariff.
+- [LISR Art. 106](https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf) requires summing the Art. 96 lower limits, upper limits and fixed quotas for each month of the period, matching rows by marginal percentage; the authority calculates and publishes that tariff in DOF. The legal method is supported; the actual current table and filing result are not supplied here. Check this point with one of our partner accountants.
 
 ### 5.3 RESICO -- simplified
 
-- **RESICO simplified rule** -- Applied to gross monthly income. No deductions. Fixed rates 1%-2.5%. Income limit MXN 3,500,000/year.
+- **RESICO simplified rule** -- Eligible individuals apply the monthly table to qualifying receipts actually collected and supported by CFDI, excluding IVA and without expense deductions. The 1%–2.5% rate applies to the whole monthly base in its band, not just the excess.
+- Under [Art. 113-E](https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf), prior-year qualifying income must not exceed MXN 3,500,000. A new activity uses its supported estimate; a period shorter than twelve months is annualised by receipts / days x 365. Permitted salary/interest income must also satisfy the combined prior-year ceiling. The ceiling alone is insufficient: shareholder/related-party, foreign-resident PE, preferential-regime and specified Art. 94 income exclusions apply, with only the actual [RMF 3.13.9](https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/rmf/RMF_2026-DOF-28122025.pdf) exceptions.
+- If the threshold is exceeded during the year, the statutory destination applies from the following month, not the month of the crossing. Establish the actual exit/compliance facts and applicable business/professional or rental regime. A person excluded for noncompliance does not share the threshold-only re-entry rule.
+- Under current RMF 3.13.7, qualifying RESICO monthly payments are definitive and the annual-return relief covers only those RESICO receipts; salary/interest annual tax is determined independently under 3.13.8. Special co-ownership/other optional annual-return rules require their own facts. Do not automatically treat RESICO payments as general-regime provisional credits.
 
 ### 5.4 Persona moral -- coefficient of utility
 
-- **Coefficient of utility formula** -- coefficient = prior_year_fiscal_profit / prior_year_nominal_income taxable_base = cumulative_income x coefficient provisional_ISR = taxable_base x 30% payment = provisional_ISR - retenciones - prior_payments
+- **Coefficient of utility formula** -- Under [LISR Arts. 9 and 14](https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf), use the fiscal profit / nominal income of the last twelve-month exercise whose return was filed or should have been filed, with the statutory member-distribution adjustment. If it yields no coefficient, use the last valid twelve-month coefficient no more than five years earlier.
+- Multiply the valid coefficient by cumulative nominal income; nominal income excludes the annual inflation adjustment. Subtract eligible prior losses and applicable member distributions; paid PTU is spread equally through May–December, accumulated, limited to provisional profit and does not change the coefficient. Apply 30%, then credit earlier provisional payments and qualifying Art. 54 retentions, not arbitrary bank debits.
+- Art. 14 separately excludes specified foreign-source income actually subject to foreign ISR withholding and income attributable to foreign establishments taxed there from this provisional base. This does not establish a general annual foreign-income exemption or treaty credit.
+- Special commencement, second-exercise, merger, division and liquidation facts must be checked before computing a payment; no missing coefficient is replaced by a guessed SAT estimate.
 - **Flag requirement** -- Flag for contador publico.
 
 ### 5.5 Filing deadline
 
-- **Filing deadline** -- The 17th of the month following the income month. Weekend/holiday: next business day.
+- **Filing deadline** -- [LISR Arts. 14, 106 and 113-E](https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf) ordinarily prescribe the 17th of the following month for the covered populations. Under [CFF Art. 12](https://www.diputados.gob.mx/LeyesBiblio/pdf/CFF.pdf), apply the actual nonbusiness-day/office-closure next-business-day rule and the separate Friday deadline extension for payments before authorised credit institutions. Authority general vacations are treated differently for return/payment deadlines. Verify any taxpayer-specific extension and calendar; no universal last-date calendar is inferred here.
 
 ## Deadlines and filing
 
-1. Log into SAT portal with e.firma or contrasena
-2. Select Declaraciones > Presenta tu declaracion provisional o definitiva
-3. Select tax period and ISR provisional obligation
-4. Enter income, deductions, prior payments
-5. System calculates -- review and confirm
-6. Generate linea de captura for payment
-7. Pay via bank portal using linea de captura
-8. Download and retain acuse de recibo
+The following preserves the original eight-stage working checklist. General-regime menu labels, authentication availability and current screen sequence are not verified; do not use these as authenticated current portal instructions. Check this point with one of our partner accountants.
+
+1. Establish the taxpayer's actual SAT access; the original e.firma/contrasena alternatives require confirmation for the selected service.
+2. Locate the correct declaration; the original “Declaraciones > Presenta tu declaracion provisional o definitiva” is a navigation clue, not a confirmed current menu.
+3. Confirm taxpayer, tax regime, period and ISR obligation against the actual declaration.
+4. Reconcile income, deductions where permitted, qualifying retentions and prior payments; do not put general-regime deductions into RESICO.
+5. Review the system calculation against the supported method and actual current tariff. RMF 3.13.7 specifically names “ISR simplificado de confianza. Personas físicas” and its income/expense/payment CFDI prefill; that does not prove general-regime prefill or make mismatched CFDI correct.
+6. If a payable balance is established, obtain the actual payment reference/linea de captura.
+7. Match the actual bank payment to that reference and amount; do not assume generating a reference pays the tax.
+8. Retain the declaration, acknowledgement and linked payment evidence as the workflow audit trail.
 
 ## Penalties and interest
 
@@ -103,12 +116,14 @@ The statute (LISR Art. 113-E, TABLA 1) states each band as "Hasta" (up to) the u
 
 | Element | Rule |
 | --- | --- |
-| Actualizacion | Tax adjusted by INPC ratio (due month to payment month), CFF Art. 17-A |
-| Recargos | CFF Art. 21: surcharge on unpaid contributions from the due date; Art. 22 sets the rate as an annual variable rate fixed with reference to ordinary interest rates, applied to the updated amount. No fixed monthly percentage appears in the archived CFF |
+| Actualizacion | CFF Arts. 17-A/21: use INPC for the month preceding the latest month of the period divided by INPC for the month preceding the earliest; latest published fallback if necessary, no fractions of a month, factor at least 1 |
+| Recargos | CFF Art. 21, not Art. 22: ordinary late-payment rate is the annual LIF base increased by 50%, applied per month or fraction to updated unpaid tax. Enacted LIF 2026 Art. 11(I): 1.38% x 1.5 = 2.07% monthly for 2026 ordinary mora; authorised instalment rates are separate |
 
 ### 6.2 Computation
 
-- **Penalty computation formula** -- updated_tax = unpaid_tax x (INPC_payment_month / INPC_due_month) recargos = updated_tax x recargo_rate x months_late total = updated_tax + recargos
+- **Late-payment computation formula** -- `factor = max(1, INPC_prior_latest_month / INPC_prior_earliest_month)`; use the legally applicable period and published-index fallback. `updated_tax = unpaid_tax x factor`; `recargos = updated_tax x sum(applicable_month_or_fraction_rates)`. The ordinary combined amount is updated tax plus recargos, with any independently applicable fine/enforcement charge assessed separately.
+- [CFF Arts. 17-A and 21](https://www.diputados.gob.mx/LeyesBiblio/pdf/CFF.pdf) exclude recargos themselves, execution expenses and fines from the recargo base. The ordinary five-year duration has Art. 67 exceptions. A partial payment changes the unpaid difference; different-year rates must not be replaced with a blanket 2026 rate.
+- [Enacted LIF 2026 Art. 11](https://gaceta.diputados.gob.mx/PDF/66/2025/oct/DOF07NOV2025-LeyIngresos2026.pdf) distinguishes the 1.38% prórroga base used in the ordinary CFF uplift from separately authorised instalment rates, which include updating. Do not compound the ordinary mora rate or combine the two regimes.
 
 ### 6.3 Multas (fines)
 
@@ -116,12 +131,14 @@ The statute (LISR Art. 113-E, TABLA 1) states each band as "Hasta" (up to) the u
 
 | Violation | Fine range |
 | --- | --- |
-| Failure to file a return (infraction: CFF Art. 81 fr. I; fine: CFF Art. 82 fr. I a), amounts updated by RMF and compiled in the consolidated CFF text, actualizada DOF 28-12-2025) | MXN 2,050.00 -- MXN 25,360.00 per obligation not declared (2026) |
-| Errors in a return (fine: CFF Art. 80 fr. III a, for the RFC infraction in CFF Art. 79 fr. IV; amounts compiled in the consolidated CFF text, actualizada DOF 28-12-2025) | between 2% of the contributions declared and MXN 10,790.00, never below MXN 4,310.00 nor above MXN 10,790.00 (2026) |
+| Failure to declare an obligation: CFF Art. 81(I)/82(I)(a), compiled amounts updated DOF 28-12-2025 | MXN 2,050.00 -- MXN 25,360.00 per obligation not declared; the specified additional-tax supplementary return within six months can also attract this fine. Different demand/electronic-filing infractions have different provisions |
+| Failure to quote the required RFC key or using one not assigned by the authority in a declaration: CFF Art. 79(IV)/80(III)(a), not a generic return-error fine | Statutory wording: between 2% of declared contributions and MXN 10,790.00; the percentage result is at least MXN 4,310.00 and at most MXN 10,790.00 (compiled 2026 amounts) |
+
+These are statutory ranges, not an automatic fine calculation for every late return. Establish the actual infraction, spontaneous-compliance/relief conditions, stage and any authority demand before quantifying a fine. A case-specific sanction determination is nonusable here. Check this point with one of our partner accountants. [Current compiled CFF Arts. 79–82](https://www.diputados.gob.mx/LeyesBiblio/pdf/CFF.pdf).
 
 ## Cross-border points
 
-- Payments received with ISR withheld by a persona moral (LISR Art. 106, 10% on professional fees; 1.25% under RESICO, LISR Art. 113-J) are credited against these provisional payments.
+- Under [LISR Art. 106](https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf), a persona moral paying the covered individual's professional fees withholds 10% without deductions; the actual qualifying retention is credited in the provisional computation. Art. 113-J instead requires the persona moral paying eligible RESICO business/professional/rental receipts to withhold 1.25% excluding IVA and remit by the following 17th; the recipient considers that retention in the monthly RESICO payment. Confirm payer, activity and actual retention evidence; neither rate follows from a bank narration alone.
 - Permanent establishment and treaty-credit questions are outside this skill (see the refusal catalogue and mx-cross-border).
 
 ## Worked examples
@@ -132,22 +149,22 @@ The statute (LISR Art. 113-E, TABLA 1) states each band as "Hasta" (up to) the u
 
 **Computation:**
 - Taxable base = MXN 250,000 - MXN 80,000 = MXN 170,000
-- Apply cumulative progressive table: find bracket, compute ISR
+- Apply the actual January–May cumulative tariff: find bracket and compute ISR. **SOURCE-HELD:** the exact 2026 table is not quoted; no usable May ISR or payment amount is supplied.
 - Subtract retenciones MXN 5,000
 - Subtract prior payments MXN 15,000
-- May payment = result
+- May payment = max(0, cumulative ISR - MXN 5,000 - MXN 15,000), conditional on actual credit evidence. No unprovided PTU or loss is invented. Check this point with one of our partner accountants.
 
 ### Example 2 -- RESICO monthly
 
 **Input:** Monthly income = MXN 40,000.
 
-**Computation:** Rate for MXN 25,000.01-50,000 = 1.10%. Payment = MXN 40,000 x 1.10% = MXN 440.
+**Computation:** If the unchanged MXN 40,000 is eligible monthly collected income excluding IVA, the rate over MXN 25,000.00 up to 50,000.00 is 1.10%; gross monthly ISR = MXN 440. The original amount is before any actual Art. 113-J retention. No payer type, retention or regime eligibility is invented.
 
 ### Example 3 -- Negative cumulative result
 
 **Input:** Cumulative deductions exceed income YTD.
 
-**Output:** No provisional payment due. Loss carries forward in cumulative computation.
+**Output:** A nonpositive cumulative tax calculation has no provisional payment balance. Later months recompute the same exercise cumulatively. This is not yet a final annual tax loss: Art. 109 governs eligible annual loss determination, updating, ten-year use, forfeiture of usable amounts and restriction to the same activities.
 
 ```oa-check
 name: RESICO monthly 40000
@@ -171,11 +188,13 @@ expected:
   payment: 1249.995
 ```
 
+The second oa-check preserves the original MXN 83,333 input and raw MXN 1,249.995 multiplication subtotal. It is not a ruling on fiscal currency rounding or the final amount to file; apply the actual required rounding only after the supported liability is established.
+
 ### Example 4 -- Bank statement classification
 
 **Input line:** `17.02.2025 ; SAT PAGO PROVISIONAL ISR ENE 2025 ; CARGO ; -3,500.00 ; MXN`
 
-**Classification:** ISR provisional payment for January 2025. Tax payment -- not a deductible business expense.
+**Classification:** Candidate January 2025 ISR provisional payment; retain the exact historical date, description and MXN -3,500.00. Confirm the taxpayer, declaration and payment reference before final classification. If it is the taxpayer's own ISR, Art. 103 incorporates Art. 28's nondeductible expenses/investments, so it is not a deductible business expense; reconcile it as the actual tax payment rather than deducting the bank debit.
 
 ## Ask the client first
 
@@ -188,13 +207,13 @@ expected:
 
 ### Refusal catalogue
 
-- **R-MX-ET-1 -- Corporate estimated tax (personas morales general)** -- Trigger: client is a persona moral using coefficient of utility. Message: "Persona moral provisional payments use the coefficient of utility method, which is a Tier 2 computation requiring the prior year annual return. Flag for contador publico."
-- **R-MX-ET-2 -- Cross-border PE issues** -- Trigger: client has establecimiento permanente questions. Message: "Permanent establishment issues are outside this skill."
-- **R-MX-ET-3 -- Treaty credit timing** -- Trigger: cross-border income with treaty interactions. Message: "Treaty credit allocation in provisional payments is outside this skill."
+- **R-MX-ET-1 -- Corporate estimated tax (personas morales general)** -- Trigger: client is a persona moral using coefficient of utility. Message: "This Guide flags corporate provisional payments for contador publico. Establish the statutory usable return/coefficient and special-period facts under Art. 14; Tier 2 is a workflow label, not a legal condition. Check this point with one of our partner accountants."
+- **R-MX-ET-2 -- Cross-border PE issues** -- Trigger: client has establecimiento permanente questions. Message: "Permanent establishment issues are outside this skill. Check this point with one of our partner accountants."
+- **R-MX-ET-3 -- Treaty credit timing** -- Trigger: cross-border income with treaty interactions. Message: "Treaty credit allocation in provisional payments is outside this skill. Check this point with one of our partner accountants."
 
 ## Section 3 -- Payment pattern library
 
-This is the deterministic pre-classifier for bank statement transactions. When a debit matches a pattern below, classify it as a provisional ISR payment.
+This is a candidate-matching library for review, not a deterministic tax classifier. A SAT/HACIENDA/SHCP name or linea de captura can concern other taxes. Match taxpayer, obligation, declaration period, actual payment reference and amount before recognising an ISR provisional payment.
 
 ### 3.1 SAT provisional payment debits
 
@@ -202,11 +221,11 @@ This is the deterministic pre-classifier for bank statement transactions. When a
 
 | Pattern | Treatment | Notes |
 | --- | --- | --- |
-| SAT, SERVICIO DE ADMINISTRACION TRIBUTARIA | ISR provisional payment | Match with monthly timing |
-| ISR PROVISIONAL, PAGO PROVISIONAL | ISR provisional payment | Explicit description |
-| LINEA DE CAPTURA followed by digits | ISR provisional payment | SAT payment reference |
-| DECLARACION PROVISIONAL | ISR provisional payment | Filing description |
-| HACIENDA, SHCP | ISR provisional payment | Government payee |
+| SAT, SERVICIO DE ADMINISTRACION TRIBUTARIA | Candidate government tax debit | Confirm obligation/reference; timing alone is insufficient |
+| ISR PROVISIONAL, PAGO PROVISIONAL | Candidate provisional payment | Confirm ISR, taxpayer and declaration, not just description |
+| LINEA DE CAPTURA followed by digits | Candidate referenced payment | Establish issuing authority, tax, period and settlement |
+| DECLARACION PROVISIONAL | Candidate provisional obligation | Filing description is not proof of actual payment |
+| HACIENDA, SHCP | Candidate government debit | Confirm actual tax and linked declaration |
 
 ### 3.2 Timing-based identification
 
@@ -214,8 +233,8 @@ This is the deterministic pre-classifier for bank statement transactions. When a
 
 | Debit date range | Income month covered | Confidence |
 | --- | --- | --- |
-| 1st -- 20th of month | Prior month income | High if SAT/ISR reference |
-| After 17th with surcharge | Late payment | Flag for reviewer |
+| 1st -- 20th of month | Possible prior month | Intake clue only; confirm actual declared period |
+| After 17th with surcharge | Possible late payment | Check actual extended due date, tax and charge; flag for reviewer |
 
 ### 3.3 Related but NOT ISR provisional payments
 
@@ -238,28 +257,28 @@ This is the deterministic pre-classifier for bank statement transactions. When a
 
 | Reference pattern | Treatment | Notes |
 | --- | --- | --- |
-| Linea de captura + period reference | ISR provisional for that period | Standard SAT format |
-| RFC + ISR + month/year | ISR provisional | Self-identified |
+| Linea de captura + period reference | Candidate ISR provisional for stated period | Confirm actual declaration/reference and payment; no universal format asserted |
+| RFC + ISR + month/year | Candidate ISR payment | Self-identified only; reconcile period, taxpayer and obligation |
 
 ## Section 8 -- Edge cases
 
-No prior year return for coefficient. SAT may estimate or zero provisionals in first year. Flag for contador publico.
+No prior-year return does not justify a guessed coefficient. [Art. 14](https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf) excludes provisional declarations in the commencement exercise and provides a second-exercise first payment covering months one, two and three using the first exercise's coefficient even if shorter than twelve months. Merger/division commencement has specific payment rules and cannot inherit an ordinary start-up exemption. Establish the actual formation/reorganisation facts; an exceptional computation is nonusable without them. Check this point with one of our partner accountants.
 
 ## Section 8 -- Edge cases
 
-Exceeded MXN 3.5M threshold. Switch to cumulative progressive method from the month threshold was exceeded.
+Exceeded MXN 3.5M threshold: Art. 113-E's exit is from the following month into the applicable business/professional or rental regime. Establish the crossing month and actual destination. Do not claim a same-month switch or automatically recast prior definitive RESICO monthly payments.
 
 ## Section 8 -- Edge cases
 
-No payment due. Loss carries forward in YTD computation.
+No positive payment balance: retain the cumulative figures for subsequent within-year recomputation. An annual loss carryforward is determined separately under Art. 109; it is not created by a negative month alone.
 
 ## Section 8 -- Edge cases
 
-No payment due. Excess carries forward.
+No positive payment balance where qualifying retentions exceed calculated cumulative tax. Preserve actual retentions for subsequent cumulative reconciliation; do not claim an automatic refund, a separate transferable credit or double credit for an amount already used. Annual credit/refund rules are separate.
 
 ## Section 8 -- Edge cases
 
-Personas morales may request lower coefficient for second half of year. Must file at least 1 month before first reduced payment.
+[Art. 14(b)](https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf) permits an application for a lower coefficient from the second half where the otherwise required coefficient exceeds the expected current-exercise coefficient; it requires authorisation, not a unilateral reduction. If authorised payments prove insufficient, the statutory differential recargos and supplementary return apply. The [SAT application guidance](https://www.sat.gob.mx/gobmx/Paginas/ficha_29_isr.html), citing Reglamento Art. 14, requires the application one month before the date the requested reduced provisional payment must be remitted; for several payments, one month before the first. Its acknowledgement is followed by an authorisation, information request or rejection; an acknowledgement alone is not permission. Verify the currently available submission channel and actual taxpayer documents before acting. Check this point with one of our partner accountants.
 
 ## Section 9 -- Self-checks
 
@@ -268,10 +287,10 @@ Before delivering output, verify:
 - [ ] Correct regime identified (general, RESICO, persona moral)
 - [ ] Cumulative method applied for general regime (not monthly isolated)
 - [ ] Prior payments and retenciones subtracted
-- [ ] Progressive rate table current for 2025
+- [ ] Actual cumulative tariff for the relevant period and year verified: current scope is 2026; the 2025 bank case stays historical. The missing 2026 table blocks a filing result
 - [ ] RESICO rates and MXN 3.5M threshold checked
 - [ ] Filing deadline is 17th (not end of month)
-- [ ] Only expenses with valid CFDI deducted
+- [ ] Deductibility/payment/required CFDI or qualifying foreign-document exception verified
 - [ ] Actualizacion included in late payment computation
 - [ ] Loss carryforwards and PTU accounted for
 - [ ] Output labelled as estimated until contador publico confirms
@@ -281,41 +300,41 @@ Before delivering output, verify:
 ### Test 1 -- RESICO monthly
 
 **Input:** Monthly income MXN 40,000.
-**Expected:** Rate 1.10%. Payment = MXN 440.
+**Expected:** Conditional eligible collected ex-IVA base: rate 1.10%, gross ISR MXN 440 before actual retentions; eligibility and payer facts must be supplied.
 
 ### Test 2 -- RESICO threshold exceeded
 
 **Input:** Cumulative income hits MXN 3.6M.
-**Expected:** Switch to general regime. Apply cumulative progressive method.
+**Expected:** Identify the actual crossing month. Exit from the following month into the statutory regime that applies; no invented same-month switch, retroactive general-method calculation or eligibility fact.
 
 ### Test 3 -- Negative cumulative result
 
 **Input:** Cumulative deductions > income.
-**Expected:** No payment due. Loss carries forward.
+**Expected:** No positive provisional balance; later months use cumulative recomputation. An annual carryforward requires the separate Art. 109 conditions.
 
 ### Test 4 -- Retenciones exceed ISR
 
 **Input:** Provisional ISR = MXN 5,000. Retenciones YTD = MXN 6,000.
-**Expected:** No payment. Excess MXN 1,000 carries forward.
+**Expected:** No positive payment balance; the arithmetic difference is MXN 1,000. Reconcile the full actual qualifying cumulative retentions in subsequent calculations without double use; this difference is not an automatic refund or newly created standalone credit.
 
 ### Test 5 -- Late payment
 
 **Input:** MXN 3,500 due 17 Feb. Paid 17 Apr. INPC ratio = 1.008. Recargo rate = 1.47%.
-**Expected:** Updated tax = MXN 3,528. Recargos = MXN 3,528 x 1.47% x 2 = MXN 103.72.
+**Expected:** Preserve the original undated, hypothetical 1.47% input: MXN 3,500 x 1.008 = MXN 3,528; with the original assumed two chargeable periods, MXN 3,528 x 1.47% x 2 = MXN 103.72 after currency rounding. This is arithmetic, not proof of that rate, actual INPC indices or chargeable-period count for a real due/payment calendar. If both chargeable periods were ordinary 2026 mora, the supported 2.07% rate would instead give MXN 146.06, and MXN 3,674.06 including updated principal, conditional on that same factor and period count. Establish the actual year, extended due date, prior-month INPC indices and months/fractions under CFF 21 before using a filing amount. No historical input is silently replaced.
 
 ### Test 6 -- First year persona moral
 
 **Input:** New company, no prior annual return.
-**Expected:** No coefficient available. Flag for contador publico.
+**Expected:** Check whether this is an ordinary commencement exercise or a merger/division/special regime; use the supported Art. 14 commencement/second-exercise rules, not a guessed SAT coefficient. Exceptional facts require the partner check stated above.
 
 ## Prohibitions
 
 - NEVER compute pagos provisionales using monthly isolated method for general regime -- ALWAYS cumulative YTD
 - NEVER forget to subtract prior payments from the cumulative result
-- NEVER apply RESICO rates to taxpayer exceeding MXN 3.5M annual income
-- NEVER use coefficient of utility without verifying against most recent annual return
+- NEVER ignore RESICO eligibility/combined-income/exit conditions; apply the statutory following-month consequence of a threshold breach
+- NEVER use a coefficient without verifying the statutory last usable twelve-month return, fallback and special-period facts
 - NEVER ignore actualizacion when computing late payment charges
-- NEVER deduct expenses without valid CFDI
+- NEVER deduct expenses without the applicable statutory evidence and payment conditions; apply the actual foreign no-PE document exception where eligible
 - NEVER present amounts as definitive -- advise confirmation with contador publico
 
 ## Sources
@@ -328,7 +347,19 @@ Before delivering output, verify:
 | SAT, Resolución Miscelánea Fiscal 2026, Anexo 8 (DOF 28-12-2025): annual tariffs 2025 (C.I) and 2026 (C.II), monthly Art. 96 provisional tariff 2026 (B.V) | https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/anexos/Anexo-8-RMF-2026_DOF-28122025.pdf | 2026-10-29 |
 | SAT, Resolución Miscelánea Fiscal 2025, Anexo 5 (updated fine amounts for CFF infractions) | http://omawww.sat.gob.mx/normatividad_RMF_RGCE/Paginas/documentos2025/rmf/anexos/Anexo5_RMF2025-30122024.pdf | 2026-11-02 |
 
-Not yet confirmed: the exact recargo rate currently published under CFF Art. 22 (the archived CFF sets an annual variable rate mechanism, not a fixed monthly percentage; the 1.47% figure in Test 5 is a hypothetical input); the SAT portal screens and pre-filled behaviour (procedure, not statute); whether a RESICO taxpayer may combine RESICO with Régimen General in the same year; the coefficient-of-utility reduction request mechanics for personas morales (LISR Art. 108 mechanics read, SAT procedure not read).
+Not yet confirmed: the exact dated 2026 general-regime cumulative tariff. The affected general-regime filing result remains source-held and nonusable. Check this point with one of our partner accountants. General portal screens/authentication remain specifically unverified; RESICO declaration name and CFDI prefill are supported only within RMF 3.13.7's scope. The 1.47% in Test 5 remains an undated hypothetical input, while ordinary 2026 mora is supported by CFF 21/LIF 11. No missing eligibility, prior payment or actual calendar fact is inferred.
+
+Actual 1 December 2026 source reuse/targeted reads:
+
+| Source / actual scope | URL | Read on |
+|---|---|---|
+| Current LISR: reused completed Arts. 9/14 coefficient, 102/105/106/109 individual method, 113-E/J eligibility/monthly/retentions; newly read only Art. 14 continuation (commencement, exclusions and lower-coefficient authorisation) | https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf | 2026-12-01 |
+| Current CFF: reused Arts. 12/17-A/21; newly read 79(IV)/80(III)(a)/81(I)/82(I)(a), including current compiled fine amounts and update notes | https://www.diputados.gob.mx/LeyesBiblio/pdf/CFF.pdf | 2026-12-01 |
+| Enacted LIF 2026 Art. 11: retained actual prórroga/instalment rate quotations; ordinary mora derived with CFF 21 | https://gaceta.diputados.gob.mx/PDF/66/2025/oct/DOF07NOV2025-LeyIngresos2026.pdf | 2026-12-01 |
+| SAT lower-payment application: one-month timing, first-of-several condition, acknowledgement versus authorisation and cited Art. 14 statutory basis; no authenticated channel operation tested | https://www.sat.gob.mx/gobmx/Paginas/ficha_29_isr.html | 2026-12-01 |
+| RMF 2026 rules 2.7.1.14, 3.13.7–9: retained actual foreign-document/definitive RESICO monthly/eligibility exceptions; applicable operative amendment lists checked in the income-tax proof | https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/rmf/RMF_2026-DOF-28122025.pdf | 2026-12-01 |
+
+The earlier source rows are historical provenance, not a new whole-source read or proof of the missing tariff. No retry, archive fallback or alternate access to the stopped Anexo 8 occurred.
 
 ## Disclaimer
 
