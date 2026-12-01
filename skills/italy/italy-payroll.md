@@ -1,10 +1,10 @@
 ---
 name: italy-payroll
 description: "Italian payroll for employees, tax year 2026: how the employer, as sostituto d'imposta, withholds IRPEF each month and settles it at the conguaglio. Covers the 2026 bands (23%, 33%, 43%), the employment detrazione, the cuneo fiscale (tax-free sum up to EUR 20,000, extra detrazione to EUR 40,000), the 2026 substitute taxes on pay rises, shift pay and productivity bonuses, regional and municipal surcharges, employee INPS (9.19% plus 1% above EUR 56,224, massimale EUR 122,295), TFR accrual and revaluation, tredicesima and quattordicesima, fringe benefits (EUR 1,000 or 2,000 with children; meal vouchers), F24 by the 16th, UniEmens, CU, 770, penalties and leave pay. Trigger on: busta paga, cedolino, ritenute IRPEF dipendenti, conguaglio, CU, 770, F24 1001, TFR, tredicesima, fringe benefit. Out of scope, see: it-employer-contributions, it-irpef-employees, it-income-tax, it-inps-contributions, it-impatriati, it-cross-border."
-version: 1.3
+version: 1.4
 jurisdiction: IT
 tax_year: 2026
-last_updated: 2026-11-14
+last_updated: 2026-12-01
 depends_on:
   - payroll-workflow-base
 category: international
@@ -18,7 +18,9 @@ type: computation
 
 > **General reference only.** This skill is general tax reference material for AI-assisted work. No accountant has reviewed it. Do not run a payroll, file or pay on it without review by a qualified Italian professional (consulente del lavoro or commercialista).
 
-How an Italian employer runs payroll for its employees in tax year 2026 (the calendar year). The employer is the sostituto d'imposta: it withholds IRPEF, the regional and municipal surcharges and the employee's INPS share from each pay, pays them by F24, and reports them on the CU and the 770 in 2027. The authority for tax is the Agenzia delle Entrate; for contributions, INPS. For 2026 pay the old TUIR (D.P.R. 917/1986) applies; the new TUIR (D.Lgs. 117/2026) applies from 1 January 2027. Every statute here was read as in force on 24 October 2026.
+How an Italian employer runs payroll for its employees in tax year 2026 (the calendar year). The employer is the sostituto d'imposta: it withholds IRPEF, the regional and municipal surcharges and the employee's INPS share from pay, pays them by F24 and reports them through the CU and 770. The authority for tax is the Agenzia delle Entrate; for contributions, INPS. The original source dates below are retained; targeted completed quotations were reused or read on 1 December 2026.
+
+**Source hold, 1 December 2026.** The ordinary 2026 IRPEF withholding method and the conditional arithmetic remain here. The original 9.19% INPS population, special 2026 substitute-tax entitlements, temporary fringe-benefit eligibility, car transition rules and F24 codes are not cleared as usable payroll instructions. The 2027 procedure/payment/penalty bridge, including the original D.Lgs. 117/2026 commencement assertion, also remains unproved. Do not run payroll, claim an exemption, file or pay using those unresolved outputs. Check this point with one of our partner accountants. All original case years and financial inputs are preserved; a passing example does not prove its assumed contribution rate or exemption conditions.
 
 This skill does not repeat its siblings:
 
@@ -60,7 +62,7 @@ This skill does not repeat its siblings:
 | Employee INPS pension share, Fondo pensioni lavoratori dipendenti (total IVS 33%, so 23.81% employer, computed) | 9.19% | 2026 | https://servizi2.inps.it/servizi/Bussola/visualizzadoc.aspx?svirtualurl=%2Fcircolari%2Fcircolare+numero+40+del+22-02-2011.htm |
 | Extra employee contribution on pay above the first pension band of EUR 56,224 a year (EUR 4,685 a month) | 1% | 2026 | INPS Circolare 6/2026 para. 5, https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2026/01/Circolare_15151/Allegati/16546_Circolare-numero-6-del-30-01-2026.pdf |
 | Massimale, workers first insured from 1 January 1996 | EUR 122,295 | 2026 | INPS Circolare 6/2026 para. 6: https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2026/01/Circolare_15151/Allegati/16546_Circolare-numero-6-del-30-01-2026.pdf |
-| Minimum daily pay for contributions (part-time on a 40-hour week: EUR 8.72 an hour) | EUR 58.13 | 2026 | INPS Circolare 6/2026 para. 2: https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2026/01/Circolare_15151/Allegati/16546_Circolare-numero-6-del-30-01-2026.pdf |
+| Minimum daily pay for contributions, subject to statutory exceptions (part-time on a 40-hour week: EUR 8.72 an hour) | EUR 58.13 | 2026 | INPS Circolare 6/2026 paras. 1 and 4: https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2026/01/Circolare_15151/Allegati/16546_Circolare-numero-6-del-30-01-2026.pdf |
 | TFR accrual: yearly pay divided by 13.5 | 7.41% (computed: 1 / 13.5) | 2026 | Civil Code art. 2120, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2120!vig=2026-10-24 |
 | Contribution deducted from the TFR accrual (computed: 0.30 + 0.20; net accrual about 6.91%) | 0.50% | 2026 | L. 297/1982 art. 3, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1982-05-29;297~art3!vig=2026-10-24 |
 | TFR revaluation each 31 December: fixed part, plus 75% of the ISTAT price rise since December | 1.5% | 2026 | Civil Code art. 2120: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2120!vig=2026-10-24 |
@@ -74,65 +76,72 @@ This skill does not repeat its siblings:
 
 ## The taxable base
 
+**Employment detrazione.** The article 13(1) amounts above are related to the working period in the year and use total income net of the main home and its appurtenances. Its positive ratios are truncated to four decimal places. Its population is article 49 employment other than pensions and the specific assimilated classes listed in article 13(1); do not apply it to every assimilated receipt.
+
 **Monthly withholding (D.P.R. 600/1973 art. 23(2)).**
 - Each pay period the employer applies the IRPEF bands scaled to the pay period, less the art. 12 and 13 detrazioni scaled to the same period. Family detrazioni (art. 12) apply only if the employee declares the right and gives the codici fiscali.
 - **Tredicesima and other extra months** are taxed on their own, with the yearly bands scaled to one month (art. 23(2)(b)). They then enter the conguaglio.
 - **Arrears from earlier years** are taxed separately, using as total income the employment pay from this employer in the two prior years (art. 23(2)(c)); F24 code 1002.
-- **TFR** is taxed separately at the employee's own average rate (TUIR art. 19; art. 23(2)(d)); F24 code 1012.
+- **TFR tax calculation hold.** Separate taxation and the original code 1012 topic remain, but the employee's final tax cannot be obtained by simply applying an unspecified average rate. Initial withholding and later tax-office re-liquidation are distinct. A full current TFR settlement calculation and the code's current applicability are not established here. Check this point with one of our partner accountants.
 
 **What is taxed.**
 - Taxable pay is gross pay less the employee's compulsory social contributions (TUIR art. 51(2)(a)) and less exempt items.
 - **Tredicesima.** One extra month's pay, usually in December, set by the CCNL, not by statute. **Quattordicesima.** Only where the CCNL gives it, usually June or July. Both carry IRPEF and INPS.
 - **Fringe benefits for 2026.** These are goods and services given to employees, plus sums paid or refunded for home water, electricity and gas, rent of the main home or interest on its mortgage. They are not income up to EUR 1,000. The limit is EUR 2,000 for an employee with dependent children who declares it and gives the children's codici fiscali (L. 207/2024 commi 390-391). The employer must first inform the unions.
 - The fringe limit replaces only the EUR 258.23 figure in TUIR art. 51(3). The rest of art. 51(3) still applies: if the total goes above the limit, the whole value is taxed, not only the excess.
-- **The same base for INPS.** The contribution base is pay as defined in TUIR art. 51 (L. 153/1969 art. 12(2), as replaced by D.Lgs. 314/1997 art. 6). Fringe benefits within the limit are out of the INPS base too; above the limit, the whole value carries employee and employer INPS.
+- **Contribution base.** L. 153/1969 art. 12 uses TUIR employment-income definitions with its own exclusions and timing rules; the bases are not identical in every case. The original fringe-benefit INPS treatment and both case assumptions remain conditional on establishing the applicable temporary exemption and the employee's contribution scheme. Exclusion of qualifying employer pension/welfare contributions from the ordinary base can still leave a separate 10% solidarity charge under art. 12(4)(f).
 - **Meal vouchers** are exempt up to EUR 4 a day on paper and EUR 10 electronic (art. 51(2)(c)).
-- **Company cars** for mixed use: the taxable value is 50% of the ACI cost for 15,000 km (10% battery electric, 20% plug-in hybrid), less what the employee pays. Values rise by 50% after 31 December of the fifth year after first registration (art. 51(4)(a)).
-- **Also outside pay:** contractual health fund contributions up to EUR 3,615.20 (art. 51(2)(a)), and welfare and education services for all staff or categories of staff (art. 51(2)(f), (f-bis)).
+- **Company-car hold.** The original 50% / 10% battery-electric / 20% plug-in shares of the ACI cost for 15,000 km, net of employee payments, and the 50% increase after the fifth year are retained for review. The current art. 51(4)(a) also provides a 5% increase for qualifying accessories or fittings absent from the ACI tables and not bought directly by the employee; its note 250 identifies a separate legacy-vehicle fork. Do not calculate a car benefit until the applicable assignment/vehicle dates, transition and accessory conditions are established. Check this point with one of our partner accountants.
+- **Also outside pay, subject to the statutory conditions:** qualifying health-fund contributions up to one combined EUR 3,615.20 ceiling, counting employer/employee amounts and art. 10(1)(e-ter) payments. The fund must meet the contractual/regulatory, registration, mutuality and solidarity conditions in art. 51(2)(a). Welfare and education exclusions require the actual services/beneficiaries and generality-or-category conditions in art. 51(2)(f) and (f-bis); they do not exempt any cash payment labelled welfare.
 
 **The cuneo fiscale (L. 207/2024 art. 1 commi 4 to 9).**
-- **Total income up to EUR 20,000:** a tax-free sum, a share of employment income (7.1%, 5.3% or 4.8%). It is not income. The band uses employment income scaled to a full year (comma 5). The employer pays it in the payslip and recovers it by F24 offset, code 1704 (comma 8).
+- **Total income up to EUR 20,000:** a tax-free sum, a share of employment income (7.1%, 5.3% or 4.8%). It is not income. Annualise employment income only to select the percentage, then apply that percentage to actual employment income (commi 4–5). The employer pays it in the payslip and recovers it by F24 offset (comma 8); original code 1704 remains under the code hold.
 - **Total income above EUR 20,000 and up to 40,000:** an extra detrazione from gross tax, pro rata to the period worked.
 - The employer grants both automatically and checks them at the conguaglio. If a sum turns out not due, it recovers it; above EUR 60, in ten equal instalments (comma 7).
 - Total income includes exempt impatriati income and excludes the main home (comma 9).
 
 **Other 2026 measures (L. 199/2025 art. 1).**
+
+**Entitlement hold.** The original figures and topics below remain, but the complete applicable official clauses are not established in this proof. These summaries cannot establish a usable substitute-tax entitlement. Check this point with one of our partner accountants.
 - The 5%, 15% and 1% substitute taxes replace IRPEF and both surcharges unless the employee waives them in writing (commi 7, 9, 10).
 - Supplements that replace ordinary pay are not covered (comma 11). Productivity bonuses do not count towards the EUR 1,500 limit (comma 11).
 - If another employer issued the 2025 CU, the employee states the 2025 employment income in writing (comma 11).
 - The 5% rate on productivity bonuses (L. 207/2024 comma 385) now covers 2025 only (L. 199/2025 comma 8).
 - The trattamento integrativo speciale (15%) is paid on request and recovered by F24 offset (commi 20-21).
 
-**Trattamento integrativo (D.L. 3/2020 art. 1).** EUR 1,200 a year, not income, when total income is up to EUR 15,000 and gross tax on employment income is above the employment detrazione less EUR 75 (scaled to the period worked). Between EUR 15,000 and 28,000 it is paid only if certain detrazioni exceed gross tax. Full rules: `it-irpef-employees`.
+**Trattamento integrativo (D.L. 3/2020 art. 1).** Up to EUR 1,200, proportionate to the working period, not income, for the article's specified employment/assimilated classes when total income is up to EUR 15,000 and gross tax on those qualifying receipts exceeds the article 13(1) detrazione less EUR 75, with that EUR 75 also proportionate to the working period. Between EUR 15,000 and 28,000 only the precisely listed family/employment and qualifying historic borrowing/medical/building instalment credits enter the test; any excess over gross tax is capped at EUR 1,200. The employer grants it automatically, checks it at conguaglio and recovers an excess above EUR 60 in eight equal instalments. This is separate from the cuneo's ten-instalment recovery. Full rules: `it-irpef-employees`.
 
 **Surcharges.**
+- The 1.23% regional base and ordinary-region power to increase it by up to 2.1 points are not a universal maximum: statutory health-deficit mechanisms and special-region rules remain. Municipal 0.8 points is the ordinary statutory variation limit. Both surcharges require the applicable local law/resolution and income/IRPEF conditions; do not insert a national default rate.
 - **Regional.** Fixed at the conguaglio. Withheld in up to eleven instalments from the next pay period, ending no later than the pay whose withholding is paid in December. On leaving, all at once (D.Lgs. 446/1997 art. 50(4)).
 - **Municipal.** The acconto (30% of the prior year's surcharge) is withheld in up to nine monthly instalments from March. The balance is fixed at the conguaglio and withheld like the regional one (D.Lgs. 360/1998 art. 1(5)).
-- Rates follow the employee's domicile. Each region and comune sets its own.
+- Use the employee's fiscal domicile on 1 January of the relevant year. Municipal advance uses 30% of the prior year's taxable-base calculation with the prior-year rate and exemption threshold. A local exemption threshold is not automatically an allowance deducted from every income. Actual local rates and the 2027 advance remain held pending the competent resolutions. Check this point with one of our partner accountants.
 
 **The conguaglio (art. 23(3)-(4)).** By 28 February of the next year, or when the job ends, the employer recomputes the year's tax on all pay and settles the difference. It also counts the detrazioni for oneri it withheld for. The employee can ask it to include pay from earlier jobs in the year by handing over that CU by 12 January.
 
 **Employee INPS.**
 - The employer withholds the employee share each pay period and pays both shares.
-- The general rate is 9.19% (FPLD). Employers in the FIS or CIGS add a small employee share (for example 0.27% or 0.30%; see `it-employer-contributions`).
-- One more point is due on pay above EUR 4,685 in the month (INPS Circolare 6/2026 para. 5).
-- Contributions are due on at least the CCNL pay and EUR 58.13 a day.
-- For workers first insured from 1996, no pension contributions are due above EUR 122,295.
+- The original 9.19% FPLD rate is a case assumption pending complete current population proof. The cited Circular 40/2011's 8.89% + 0.30% passage concerns fishing crews; matching industry/commerce values were found in historical 2010 tables, not a complete generic 2026 rate table. FIS rounding (original example 0.27%) and the applicable CIGS population must also be established; see `it-employer-contributions`.
+- One more point is due above the monthly EUR 4,685 band only where the employee's pension scheme charges the employee less than 10% (annual band EUR 56,224; INPS Circolare 6/2026 para. 5).
+- Respect the contractual and statutory minimum, EUR 58.13 daily in 2026, with the circular's exceptions, including qualifying employer supplements to mutual-insurance benefits below that floor (paras. 1 and 4).
+- The EUR 122,295 pension cap applies to first insurance after 1995 and contributory-pension optants. It also caps the extra 1%; minor contributions continue on excess pay (para. 6).
 
 **TFR (Civil Code art. 2120; L. 297/1982 art. 3).**
-- Each year the employer sets aside pay divided by 13.5. It deducts from that accrual the 0.50% contribution it pays to INPS, so the employee's TFR grows by about 6.91% of pay.
-- On 31 December the fund is revalued at 1.5% plus 75% of the ISTAT price rise. The employer pays a 17% substitute tax on the revaluation and charges it to the fund, with an acconto of 90% of the prior year's revaluation (D.Lgs. 47/2000 art. 11).
+- Each year the employer sets aside TFR-base pay divided by 13.5. It deducts the additional pension contribution of 0.50% where due, distinct from the guarantee-fund contribution. Net accrual is about 6.91% when the two bases coincide, as assumed in the examples.
+- On 31 December the prior accumulated fund, excluding the current year's accrual, is revalued at 1.5% plus 75% of the ISTAT price rise. The employer charges the 17% substitute tax to the fund. The advance uses 90% of prior-year revaluation, or the statute's current-year forecast alternative, at the applicable tax rate (D.Lgs. 47/2000 art. 11(3)–(4)).
 - Where the TFR goes (employer, pension fund, or the INPS Fondo di Tesoreria) and the 2026 headcount rule are in `it-employer-contributions`.
 
 **Leave pay and working time, as set by law.**
-- Annual leave is at least four weeks; at least two are taken in the year. The minimum cannot be paid out except on termination (D.Lgs. 66/2003 art. 10).
-- Maternity leave runs two months before and three after the birth (D.Lgs. 151/2001 art. 16), paid at 80% of pay (art. 22).
-- Paternity leave is ten working days (twenty for multiple births), from two months before to five months after the birth (art. 27-bis), paid at 100% (art. 29).
-- Parental leave is paid at 30% until the child is 14. Up to three months in total between the parents are paid at 80% until the child is 6 (art. 34).
-- The normal week is 40 hours (D.Lgs. 66/2003 art. 3). The average including overtime is at most 48 hours over four months, extendable by CCNL (art. 4). Without a CCNL rule, overtime needs the employee's agreement and is capped at 250 hours a year (art. 5).
-- There is no statutory national minimum wage: pay, overtime and night rates come from the CCNL.
+- Annual paid leave is at least four weeks: ordinarily two in the year (consecutive if requested) and the other two within the following 18 months, subject to the article's collective/category exceptions. The four-week minimum cannot be paid out except on termination (D.Lgs. 66/2003 art. 10).
+- Maternity leave ordinarily covers two months before and three after birth, with the late/premature-birth and flexibility rules in art. 16. The five-month all-after-birth option requires the specified medical certifications. The statutory allowance is 80%; maternity leave counts for service, tredicesima and leave (D.Lgs. 151/2001 arts. 16 and 22).
+- Compulsory paternity leave is ten working days (twenty for multiple births), not fractions of hours, within two months before and five months after birth, paid at 100%. Notify the employer in writing at least five days ahead where possible in relation to birth; the article also covers adoption/fostering and perinatal death. Apply art. 27-bis as interpreted by Constitutional Court judgment 115/2025 for the registered intended parent in a two-mother family (arts. 27-bis and 29).
+- Parental leave under art. 34 ordinarily provides three non-transferable months per working parent at 30%, plus three shared months; a sole parent can have nine months. The enhanced allowance of up to three shared months at 80% before age six is subject to the maternity/paternity end-date transitions in notes 48, 49 and 51; it is not automatic for every older child. The age-14 rule and further income-tested periods do not create an unlimited 30% entitlement. Verify the article 32 leave entitlement and the child's/parents' actual leave history before paying.
+- The statutory normal week is 40 hours, with collective agreements able to set a shorter contractual duration/averaging rule (D.Lgs. 66/2003 art. 3). Average working time including overtime is at most 48 hours over four months; collective agreements may extend the reference period to six months, or twelve for the specified objective, technical or organisational reasons (art. 4). Without collective regulation, overtime ordinarily requires agreement and a 250-hour annual limit, with the statutory exceptional situations in art. 5. Use the actual CCNL for supplements and compensatory rest.
+- **Minimum-pay/contract hold.** The original assertion that there is no statutory national minimum wage has not been independently established by a complete current authority here. Obtain the actual applicable legal/CCNL minimum, overtime and night-pay rules before calculating pay. Do not treat an unverified generic CCNL amount or one-twelfth accrual as a universal entitlement. Check this point with one of our partner accountants.
 
 ## Deadlines and filing
+
+**2027 filing hold.** The original 2027 dates below are retained for review. Current 2026 statutory nominal dates do not by themselves prove the replacement-code rules, approved forms or procedures for 2027. Do not use this table to file or pay in 2027. Check this point with one of our partner accountants.
 
 | Obligation | Deadline for 2026 pay | Law |
 |---|---|---|
@@ -147,6 +156,8 @@ This skill does not repeat its siblings:
 
 **F24 codici tributo** (Agenzia list for the 770/2026):
 
+**Code/rate hold.** The original codes below and the table's professional-fee 20% / 30% rates are retained for review; their complete current code/population conditions were not recovered. Do not pay withholding or decide final versus on-account treatment using these summaries alone. Check this point with one of our partner accountants.
+
 | Code | What |
 |---|---|
 | 1001 | IRPEF withheld on pay, extra months and the conguaglio |
@@ -159,24 +170,28 @@ This skill does not repeat its siblings:
 
 INPS contributions go in the INPS section of the same F24. INAIL's autoliquidazione (16 February) is in `it-employer-contributions`.
 
-**The payslip (busta paga).** It shows the employer and employee details, CCNL, grade and pay period. It also shows hours, overtime, each pay element and gross pay; INPS, IRPEF and surcharges withheld; detrazioni and the cuneo sum; TFR accrued; leave and permits accrued, used and left; and net pay. It can be on paper or electronic.
+**The payslip (busta paga).** Law 4/1953 art. 1 requires delivery with payment to employees other than dirigenti, identifying the employee and grade, pay period, family allowances and other remuneration elements, deductions separately, and the applicable CCNL's unique code; the employer or representative signs, initials or stamps it. In addition, reconcile hours/overtime, gross and net pay, INPS/IRPEF/surcharges, credits/cuneo, TFR and leave/permits against the payroll records. This reconciliation checklist does not assert that every item is separately mandated by that one article. Electronic-delivery requirements have not been established here. Check this point with one of our partner accountants.
 
-**How payroll shows on bank statements.** Credits: STIPENDIO, EMOLUMENTI, BUSTA PAGA (net pay); TREDICESIMA or 13A MENSILITA; QUATTORDICESIMA; TFR or LIQUIDAZIONE; INDENNITA MALATTIA or MATERNITA INPS; RIMBORSO 730. Employer debits: F24 IRPEF or RITENUTE; F24 INPS; INAIL PREMIO; FONDO TESORERIA INPS; FONDO PENSIONE.
+**Bank-statement reconciliation hints.** Credits may be labelled STIPENDIO, EMOLUMENTI, BUSTA PAGA (net pay); TREDICESIMA or 13A MENSILITA; QUATTORDICESIMA; TFR or LIQUIDAZIONE; INDENNITA MALATTIA or MATERNITA INPS; RIMBORSO 730. Employer debits may say F24 IRPEF or RITENUTE; F24 INPS; INAIL PREMIO; FONDO TESORERIA INPS; FONDO PENSIONE. Descriptions alone do not prove the amount's tax treatment or that a filing/payment was correct.
 
-**Bookkeeping.** Gross pay, employer INPS, INAIL and the TFR accrual are costs. Amounts withheld are debts to the Erario and to INPS until paid by F24. TFR sits in the TFR fund until paid or transferred. CU data feed the employee's 730 or Redditi PF; UniEmens totals reconcile with the F24 and the CU.
+**Bookkeeping template hold.** The original model treats gross pay, employer INPS, INAIL and TFR accrual as costs, withholding as debts to the Erario/INPS and retained TFR as a fund until paid or transferred. Its applicable accounting-framework classifications have not been independently established by exact primary clauses here; do not post definitive accounts from this template. Check this point with one of our partner accountants. Reconcile CU data with the employee's return and UniEmens with F24/CU records.
 
 ## Penalties and interest
+
+These are the supported 2026 statutory regime summaries; their application to a 2027 filing/payment breach remains under the procedure hold. Do not select a penalty solely from the pay year.
 
 - **Withholding not paid on time:** 25% of the amount. Paid within 90 days, half (12.5%). Paid within 15 days, 1/15 of the halved rate for each day late (D.Lgs. 471/1997 art. 13(1)).
 - **Withholding not made:** 20% of the amount not withheld (art. 14(1)).
 - **770 not filed:** 120% of the withholding not paid, at least EUR 250. If all withholding was paid, EUR 250 to 2,000. Plus EUR 50 for each payee left out (art. 2(1) and (4)).
-- **770 filed more than 90 days late,** before any audit: the art. 13 penalty tripled on the withholding not paid (art. 2(1-bis)).
-- **Pay understated in the 770:** 70% of the withholding not paid, at least EUR 250 (art. 2(2)).
-- **CU missing, late or wrong:** EUR 100 per certificate, up to EUR 50,000 per employer. No penalty if a wrong CU is corrected within five days. Cut to a third (up to EUR 20,000) if sent correctly within 60 days (D.P.R. 322/1998 art. 4(6-quinquies)).
-- **Ravvedimento** (before any audit): the penalty falls to 1/10 of the minimum if paid within 30 days, to 1/9 within 90 days, and to 1/8 by the return deadline for the year of the breach. Interest at the legal rate (1.60% for 2026) runs day by day (D.Lgs. 472/1997 art. 13(1)).
+- **770 filed more than 90 days late:** within the article 43 assessment period and before formal knowledge of access, inspections, checks or any administrative assessment activity, the art. 13(1) penalty is tripled on unpaid withholding; if none is due, the statutory fixed penalty applies (art. 2(1-bis)).
+- **Pay understated in the 770:** ordinarily 70% of unpaid withholding attributable to the difference, at least EUR 250. Article 2 also specifies fraud increases, a one-third reduction only below both the 3% and EUR 30,000 tests, and a distinct qualifying corrective-return rule; the base rate is not every outcome.
+- **CU missing, late or wrong:** EUR 100 per certificate, up to EUR 50,000 per employer. For an incorrect transmission, the five-day correction window runs from the statutory deadline, not from any later erroneous filing. Correct transmission within the applicable 60-day window reduces the penalty to a third, capped at EUR 20,000 (D.P.R. 322/1998 art. 4(6-quinquies)).
+- **Ravvedimento:** the ordinary penalty reductions are 1/10 within 30 days, 1/9 within 90 days and 1/8 by the relevant return deadline (or a year where no periodic return is required), followed by the statute's later bands. For Agenzia taxes, an inspection is not by itself a blanket bar; notified assessment/liquidation and the specified statutory communications do bar relief. Settle tax, reduced penalty and daily legal interest together; 1.60% is the verified 2026 rate (D.Lgs. 472/1997 art. 13).
 - **Employee INPS withheld and not paid:** see `it-employer-contributions`.
 
 ## Cross-border points
+
+**Individual-outcome hold.** The original non-resident/source/treaty and professional-fee summaries below are not cleared for deciding a person's withholding. The supported conventional-pay rule does not supply the actual annual decree amount or eligibility of every foreign job. Check this point with one of our partner accountants.
 
 - **Non-resident employees.** Employment income for work done in Italy is Italian-source (TUIR art. 23(1)(c)). An Italian employer withholds on it as for residents. Treaties can remove the Italian tax; see `it-cross-border`.
 - **Residents working abroad.** An employee may work abroad continuously and only there, staying more than 183 days in 12 months. The taxable base is then the yearly retribuzioni convenzionali set by ministerial decree, not actual pay (TUIR art. 51(8-bis)). The employer still withholds on it (D.P.R. 600/1973 art. 23(1-bis)).
@@ -185,6 +200,8 @@ INPS contributions go in the INPS section of the same F24. INAIL's autoliquidazi
 - **Fees to non-resident professionals** for work done in Italy: 30% final withholding, F24 code 1040, subject to treaty relief.
 
 ## Worked examples
+
+These are conditional 2026 worksheets using the original financial inputs. The 9.19% contribution population and temporary fringe-benefit eligibility remain subject to the source hold; neither worksheet is a completed payroll.
 
 ### Example 1: Office employee, gross EUR 32,000, small industrial firm (2026)
 
@@ -224,7 +241,7 @@ expected:
 
 Same kind of firm. An employee earns gross pay of EUR 17,000 for the whole year and has one dependent child. The employer refunds EUR 1,800 of home electricity and gas bills. The employee has declared the child's codice fiscale, so the limit is EUR 2,000 and the refund is not income.
 
-Employee INPS: 9.19% of 17,000 = EUR 1,562.30. Taxable pay and total income: EUR 15,437.70. Total income is up to EUR 20,000, so the cuneo is the tax-free sum. Employment income is above 15,000, so the share is 4.8%: EUR 741.01, paid in the payslip and not taxed. Gross tax: 23% = EUR 3,550.67. Employment detrazione: (28,000 - 15,437.70) / 13,000 = 0.966331, kept as 0.9663, times 1,190 = 1,149.90, plus 1,910 = EUR 3,059.90. Net IRPEF: EUR 490.77. Income is above 15,000 and the detrazione is below gross tax, so there is no trattamento integrativo. Net cash for the year: 17,000 - 1,562.30 - 490.77 + 741.01 = EUR 15,687.94, plus the EUR 1,800 refund.
+Employee INPS under the assumed 9.19%: EUR 1,562.30. Taxable pay and total income: EUR 15,437.70. Total income is up to EUR 20,000, so the conditional worksheet uses the cuneo tax-free sum. Employment income is above 15,000, so the share is 4.8%: EUR 741.01. Gross tax: 23% = EUR 3,550.67. Employment detrazione: (28,000 - 15,437.70) / 13,000 = 0.966331, kept as 0.9663, times 1,190 = 1,149.90, plus 1,910 = EUR 3,059.90. The resulting EUR 490.77 IRPEF and EUR 15,687.94 cash (17,000 - 1,562.30 - 490.77 + 741.01), plus the EUR 1,800 refund, are before any additional eligible credits or trattamento integrativo. Income above EUR 15,000 and employment detrazione below gross tax do not alone exclude that supplement: its EUR 15,000–28,000 test includes specified other credits. The original child facts do not establish age-dependent family-credit eligibility or allocation. Keep the final tax, supplement and cash outcome non-usable until those facts and the temporary fringe exemption are settled. Check this point with one of our partner accountants.
 
 The edge case: had the refunds been EUR 2,100, the limit is passed and all EUR 2,100 is taxed, not just the EUR 100 excess (TUIR art. 51(3)). It also enters the INPS base (L. 153/1969 art. 12(2)): employee INPS becomes 9.19% of 19,100 = EUR 1,755.29. Taxable income becomes 19,100 - 1,755.29 = EUR 17,344.71. The tax-free sum rises to 4.8% of it, EUR 832.55. Gross tax becomes EUR 3,989.28. The detrazione ratio is (28,000 - 17,344.71) / 13,000 = 0.819637, kept as 0.8196, so the detrazione falls to 1,910 + 975.32 = EUR 2,885.32, and net IRPEF rises to EUR 1,103.96.
 
@@ -317,7 +334,8 @@ Not yet confirmed:
 
 - **Consolidated codes from 2027.** The conguaglio, CU, 770 and F24 payments for 2026 pay fall in 2027, when D.Lgs. 33/2025 (payments) and D.Lgs. 173/2024 (penalties) apply with new article numbers. We did not read whether they change any date or figure above.
 - **Sick pay (malattia).** INPS pays from day 4 for up to 180 days a year at a share of pay set by law; the first three days are usually paid by the employer under the CCNL. Neither the percentages nor the statute were read.
-- **Payslip law.** The payslip contents above follow L. 4/1953, which was not re-read.
+- **Specific non-usable historical contract outcomes.** The earlier one-twelfth-per-month extra-pay accrual, paid public holidays and medical-certificate workflow remain topics to check against the actual contract and procedure, not universal entitlements established here. The original sick-pay day 4 / 180-day / first-three-day figures above are retained for review, not cleared for payment. Check this point with one of our partner accountants.
+- **Payslip delivery.** Law 4/1953 art. 1 was read on 1 December for the minimum contents and delivery with pay; the additional reconciliation fields are a work checklist. Electronic-delivery conditions remain unproved.
 - **Regional and municipal rates for 2026** and the 2027 acconto: each region and comune sets its own; none read.
-- **Criminal thresholds** for unpaid withholding (D.Lgs. 74/2000) were not read.
+- **Criminal thresholds** for unpaid withholding (D.Lgs. 74/2000) were not read; no criminal-liability outcome is usable from this Guide. Check this point with one of our partner accountants.
 - **Moved, not dropped:** employer INPS rates by sector, the Fondo di Tesoreria and its 2026 headcount rule, INAIL autoliquidazione and the 2026 hiring reliefs are in `it-employer-contributions`. Family detrazioni and the 19% detrazioni (including the EUR 440 cut above EUR 200,000) are in `it-irpef-employees` and `it-income-tax`. The Modello Redditi PF deadline is in `it-income-tax`.
