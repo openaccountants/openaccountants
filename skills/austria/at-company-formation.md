@@ -90,7 +90,7 @@ The legal form decides whether the business must keep double-entry books and pub
 
 - Who files: the legal representatives of corporations (GmbH, AG, SE) and of "hidden corporations" such as the GmbH & Co KG.
 - Deadline: after any shareholders' meeting, but at the latest nine months after the balance sheet date ("spätestens neun Monate nach dem Bilanzstichtag").
-- Since 1 January 2026, FinanzOnline is no longer an accepted channel to the register court. Accounts go as a structured XML data set via JustizOnline or the electronic legal system (ERV), or on the court's web form.
+- Since 1 January 2026, FinanzOnline is no longer an accepted channel to the register court. Accounts normally go as structured XML via JustizOnline or the electronic legal system (ERV), or the appropriate court web form. Special grounds permit PDF transmission (the authority particularly names banks, insurers and foreign companies); other accounting documents have their own PDF submission. The paper exception above remains separate.
 - Court filing fees (Eingabengebühren) apply. The page gives no amount.
 
 **Size classes of corporations (what must be filed depends on size)**
