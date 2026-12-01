@@ -90,7 +90,7 @@ Sources: [Law, Articles 20, 28 and 30–33](https://mof.gov.ae/wp-content/upload
 
 ## 8. Registration Deadlines
 
-**Historical resident-juridical-person deadlines:** the following table applies to a resident juridical person incorporated, established or recognised **before 1 March 2024**. Use the licence issuance month regardless of year; with multiple licences use the earliest issuance date. These 2024 deadlines have passed. Do not apply this table to every foreign company or natural person.
+**Historical resident-juridical-person deadlines:** the following table applies to a resident juridical person incorporated, established or recognised **before 1 March 2024**. Use the licence issuance month regardless of year; with multiple licences use the earliest issuance date. These 2024 deadlines have passed. The table prints the decision’s dates; the general next-Business-Day rule in section 9 must also be applied. Do not apply this table to every foreign company or natural person.
 
 | Licence issued | Application deadline | Source |
 | --- | --- | --- |
@@ -115,7 +115,7 @@ Source: [FTA Decision 3/2024, Articles 2–5 and 7](https://tax.gov.ae/Datafolde
 
 An ordinary taxable person files the return and settles Corporate Tax within **nine months after the period ends**, unless the FTA directs a different date. Thus an ordinary period ending **31 December** normally has both deadlines on **30 September of the next year**. A nil calculation or relief election does not itself remove filing. Confirm the FTA-assigned period and any applicable direction; do not assume the DMTT follows these deadlines.
 
-Source: [Law, Articles 48 and 53](https://mof.gov.ae/wp-content/uploads/2026/01/Federal-Decree-Law-No.-47-of-2022-and-its-amendments-en-v13.1.26.pdf).
+Source: [Law, Articles 48 and 53](https://mof.gov.ae/wp-content/uploads/2026/01/Federal-Decree-Law-No.-47-of-2022-and-its-amendments-en-v13.1.26.pdf). Under [Tax Procedures Article 49](https://tax.gov.ae/Datafolder/Files/Legislation/2025/Federal%20Decree-Law%20No.%2028%20of%202022%20-%20publishing%2003%2012%202025.pdf), exclude the event day when calculating the period; if the last day is not a Business Day, extend to the next Business Day. Use the Gregorian calendar and confirm the applicable Federal Government weekend and official holidays.
 
 ## 10. Penalties
 
@@ -181,6 +181,7 @@ expected:
 | [Decision229 QFZP](https://tax.gov.ae/Datafolder/Files/Pdf/2025/MD-No-229.pdf) and [Decision100 qualifying income](https://tax.gov.ae/Datafolder/Files/Legislation/Cabinet%20Decision%20No.%20100%20of%202023%20on%20Determining%20Qualifying%20Income%20for%20the%20Qualifying%20Free%20Zone%20Person%20-%20for%20publishing.pdf) | 2026-11-26; screen, de-minimis exclusions and loss of status |
 | [Decision126 interest](https://tax.gov.ae/Datafolder/Files/Pdf/2023/Ministerial%20Decision%20No.%20126%20of%202023%20on%20the%20General%20Interest%20Deduction%20Limitation%20Rule%20-%20for%20publishing.pdf) | 2026-11-26; higher-of threshold/proration |
 | [Decision3 registration](https://tax.gov.ae/Datafolder/Files/Legislation/RE%20FTA%20Decision%20No.%203%20of%202024%20on%20Registration%20Timeline%20for%20Corporate%20Tax%20%20-%20For%20publishing.pdf) | 2026-11-26 new UAE entity clause; 2026-12-01 historical table and category conditions |
+| [Tax Procedures Article 49](https://tax.gov.ae/Datafolder/Files/Legislation/2025/Federal%20Decree-Law%20No.%2028%20of%202022%20-%20publishing%2003%2012%202025.pdf) | 2026-12-01; general deadline calculation, reused from formation AEF25 |
 | [Decision142 DMTT](https://tax.gov.ae/Datafolder/Files/Legislation/Cabinet-Decision-No-142-of-2024-on-Top-up-Tax-on-MNEs.pdf) | 2026-12-01 scope, proration and minimum, reused from formation AEF37 |
 | [MOF DMTT overview](https://mof.gov.ae/en/public-finance/tax/top-up-tax/) and [FTA explanation](https://tax.gov.ae/en/media.centre/news/federal.tax.authority.issues.new.guide.on.scope.and.registration.for.topup.tax.on.multinational.enterprises.aspx) | 2026-12-01; scope/minimum and exclusively domestic groups |
 | [Penalty schedule](https://tax.gov.ae/Datafolder/Files/Legislation/Cabinet%20Decision%20No.%2075%20of%202023%20and%20amendments%20-%20For%20Publishing.pdf) and [CTP006](https://tax.gov.ae/Datafolder/Files/Pdf/2025/CTP006-Waiver-of-Late-Registration-Administrative-Penalty-02-07-2025.pdf) | 2026-11-26;AED 10,000 late registration and first-period seven-month waiver |
