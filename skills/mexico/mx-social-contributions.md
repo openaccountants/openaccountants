@@ -1,7 +1,7 @@
 ---
 name: mx-social-contributions
 description: >
-  Mexico social contributions (IMSS) reference for 2026. Covers employer and worker quotas under the Ley del Seguro Social (Arts. 28, 38, 39, 73, 147, 168, 211), the five occupational-risk classes, the SBC base, its ceiling and unresolved unit application, INFONAVIT 5%, the retirement branch, state payroll taxes, monthly cedula payment by the 17 th, and PTU. Trigger on Mexico IMSS, cuotas obrero patronales, salario base de cotizacion, INFONAVIT, PTU, prima de riesgo. Source-cited draft.
+  Mexico social contributions (IMSS) source worksheet for 2026, held for unresolved ordinary proof. Covers employer and worker quotas under the Ley del Seguro Social (Arts. 28, 38, 39, 73, 147, 168, 211), the five occupational-risk classes, the SBC base, its ceiling and unresolved unit application, INFONAVIT 5%, the retirement branch, state payroll taxes, monthly cedula payment by the 17th, and PTU. Trigger on Mexico IMSS, cuotas obrero patronales, salario base de cotizacion, INFONAVIT, PTU, prima de riesgo. Source-cited draft.
 jurisdiction: MX
 category: international
 tax_year: 2026
@@ -16,7 +16,7 @@ status: needs_sources
 
 > **Source-cited draft on hold for missing ordinary sources.** Do not run payroll, determine final contribution liability or file/pay from this Guide. The supported components and the two original partial worksheets below remain available for review; unresolved registration, applicable reference units, 2026 pension rates, payment timing and penalty rules are not usable. Check this point with one of our partner accountants.
 
-Scope: Mexico, calendar-year 2026, Mexican pesos (MXN). IMSS and INFONAVIT contributions, employee withholding, PTU and state payroll taxes are separate determinations. See `mx-payroll-withholding` for ISR on wages and `mx-corporate-income-tax` for the corporate PTU deduction. This Guide does not establish a professional approval.
+Scope: Mexico, calendar-year 2026, Mexican pesos (MXN). IMSS and INFONAVIT contributions, employee withholding, PTU and state payroll taxes are separate determinations. See `mx-payroll-withholding` for ISR on wages and `mx-corporate-income-tax` for the corporate PTU deduction.
 
 ## Who this applies to
 
@@ -43,7 +43,7 @@ All rows below are components, not a complete combined contribution rate. Establ
 
 **Risk classification.** The five average premiums are for first registration or a change of activity. They are not a substitute for the employer's actual applicable risk premium and assessment. Resolve the real classification/reassessment before using the rate. **Check this point with one of our partner accountants.**
 
-**Illness/maternity benefits in kind.** Article 106's printed historical starting percentages are changed by the original 1995 law's nineteenth transitory article. Ten annual steps,1998–2007, give a fixed employer rate of **13.9% +10×0.65 percentage points =20.4%** of the relevant daily reference, not 20.6% of the entire SBC. The additional rates on the amount above three references become **6%−10×0.49=1.1% employer** and **2%−10×0.16=0.4% worker**. The reference-unit application and relevant periods remain unresolved here: these percentages alone do not authorise a monetary assessment.
+**Illness/maternity benefits in kind.** Article 106's printed historical starting percentages are changed by the original 1995 law's nineteenth transitory article. Ten annual steps,1998–2007, give a fixed employer rate of **13.9% +10×0.65 percentage points =20.4%** of the relevant daily reference, calculated on that reference rather than the entire SBC. The additional rates on the amount above three references become **6%−10×0.49=1.1% employer** and **2%−10×0.16=0.4% worker**. The reference-unit application and relevant periods remain unresolved here: these percentages alone do not authorise a monetary assessment.
 
 **Ceiling and reference units.** The printed Article 28 says 25 times the DF general minimum wage and the geographic minimum-wage floor. It must not be used as if this proved the current 25-minimum-wage ceiling. Whether and how the 2016 deindexing rule substitutes UMA for each ceiling/threshold remains an ordinary source gap. INEGI's independently read 2026 release proves the daily UMA of **MXN 117.31 from 1 February 2026**, monthly 3566.22 and annual 42794.64; it does not by itself prove the contribution-law application, January value or wage floor. The current minimum-wage amounts/area/professional classification also remain held. **Check this point with one of our partner accountants.**
 
@@ -51,7 +51,7 @@ Sources: [LSS 25,28,73,106–107,147,168,211–212 and nineteenth transitory](ht
 
 ## The taxable base
 
-Article 27 includes remuneration for work: cash daily pay, gratuities, benefits, food/housing, premiums, commissions and in-kind amounts. Its exclusions have their own conditions and must be recorded in the employer's accounts; do not automatically include or exclude an allowance or plan by its name. The original seniority-premium topic is retained as a specific termination/payment-classification hold. **Check this point with one of our partner accountants.**
+Article 27 includes remuneration for work: cash daily pay, gratuities, benefits, food/housing, premiums, commissions and in-kind amounts. Its exclusions have their own conditions and must be recorded in the employer's accounts; do not automatically include or exclude an allowance or plan by its name. A seniority or termination payment needs a specific classification before its treatment can be used. **Check this point with one of our partner accountants.**
 
 Under Article 30, add known regular periodic remuneration to fixed pay. For variable remuneration, total the immediately preceding two months and divide by the days of salary earned in that period; use probable pay for a new entrant. For mixed remuneration, add the fixed elements to that variable average. Under Article 29, weekly/fortnightly/monthly remuneration is divided by 7/15/30 to obtain the daily figure. The natural month is the contribution period; the actual contribution days and absence/salary-change rules matter. A monthly salary of 30000 does not automatically mean an aggregate contribution base of 30000 in every month. Unresolved absences, benefit exclusions, termination payments or special categories prevent a final base.
 
@@ -63,9 +63,9 @@ Sources: [LSS 27–30](https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf); [L
 
 | Obligation | Verified rule or hold | Source |
 |---|---|---|
-| Ordinary IMSS monthly determination/cédula and payment | Article 39 says by the 17 th of the following month, even where determination is not accompanied by payment. **Held:** branch-specific bimonthly exceptions, current calendar and non-business-day adjustments must be resolved before assigning a final due date | [LSS 39](https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf) |
+| Ordinary IMSS monthly determination/cédula and payment | Article 39 says by the 17th of the following month, even where determination is not accompanied by payment. **Held:** branch-specific bimonthly exceptions, current calendar and non-business-day adjustments must be resolved before assigning a final due date | [LSS 39](https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf) |
 | Worker withholding | When wages are paid; missed withholding subject to four-week recovery limit and minimum-wage exception | [LSS 36/38](https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf) |
-| INFONAVIT | Article 35 prints monthly payment by the following 17 th, but 1997 transitory VI preserves bimonthly payment until its statutory condition is met. Do not ignore that proviso or copy the general IMSS row. The current operative bridge/calendar remains held | [LIFNVT 35/transitory VI](https://www.diputados.gob.mx/LeyesBiblio/pdf/LIFNVT.pdf) |
+| INFONAVIT | Article 35 prints monthly payment by the following 17th, but 1997 transitory VI preserves bimonthly payment until its statutory condition is met. Do not ignore that proviso or copy the general IMSS row. The current operative bridge/calendar remains held | [LIFNVT 35/transitory VI](https://www.diputados.gob.mx/LeyesBiblio/pdf/LIFNVT.pdf) |
 
 The precise current legal basis and branch-specific payment calendar are not established here. Do not infer the retirement/cesantía/vejez payment frequency from its accrual frequency. Resolve the specific branch and period. **Check this point with one of our partner accountants.**
 
@@ -77,17 +77,17 @@ Source for the limited notification statement: [LSS 39](https://www.diputados.go
 
 ## Cross-border points
 
-A foreign employer, local representative, Mexican establishment and seconded worker require a factual registration/coverage determination. The original blanket requirement to register through a PE or Mexican representative is not established by the sources actually read. No coverage exemption or Mexico–US totalisation result is asserted here. Obtain the actual agreement in force and any coverage certificate before concluding on a secondment. **Check this point with one of our partner accountants.**
+A foreign employer, local representative, Mexican establishment and seconded worker require a factual registration/coverage determination. A requirement to register through a PE or Mexican representative must be established for the actual legal route. No coverage exemption or Mexico–US totalisation result is asserted here. Obtain the actual agreement in force and any coverage certificate before concluding on a secondment. **Check this point with one of our partner accountants.**
 
 ## Worked examples
 
-These preserve the original 2026 monthly SBC input of **MXN 30000**, class I and both original component worksheets. Article 29 converts a monthly remuneration input to a daily reference of 1000. Their arithmetic corresponds to a stipulated **30 contribution-day period**, with the stated SBC/risk-class facts assumed and no absence, special-category or minimum-wage exception. They are **partial component costs**, not a validated complete payroll or a determination that 30000 is the correct contributable base. Different actual contribution days, caps and exceptions change the calculation.
+These illustrations use the 2026 monthly SBC input of **MXN 30000**, class I and the component worksheets. Article 29 converts a monthly remuneration input to a daily reference of 1000. Their arithmetic corresponds to a stipulated **30 contribution-day period**, with the stated SBC/risk-class facts assumed and no absence, special-category or minimum-wage exception. They are **partial component costs**, not a validated complete payroll or a determination that 30000 is the correct contributable base. Different actual contribution days, caps and exceptions change the calculation.
 
 Both omit the benefits-in-kind fixed/excess quotas, employer cesantía/vejez and **pensioner-health components of 1.05% employer and 0.375% worker**. The second worksheet therefore is not the worker's total statutory withholding.
 
 ### Example 1: employer quotas on a MXN 30,000 monthly SBC, class I (confirmed branches only)
 
-The original six components sum to 10.99355%: disability/life 1.75%, retirement 2%, daycare 1%, housing 5%, class I risk 0.54355% and cash benefits 0.70%. On the assumed 30000 period base, the partial amount is **MXN 3298.07** after rounding.
+These six components sum to 10.99355%: disability/life 1.75%, retirement 2%, daycare 1%, housing 5%, class I risk 0.54355% and cash benefits 0.70%. On the assumed 30000 period base, the partial amount is **MXN 3298.07** after rounding.
 
 ```oa-check
 name: employer quotas on 30000 SBC, confirmed branches, class I
@@ -107,7 +107,7 @@ expected:
 
 ### Example 2: worker quotas withheld on the same SBC (confirmed branches only)
 
-The original three components are 0.625% disability/life +1.125% cesantía/vejez +0.25% cash benefits =2.0%, or **MXN 600** on the assumed 30000 period base. The four-week recovery limit remains; minimum-wage workers are subject to Article 36 instead of an automatic deduction. Omitted quotas and outstanding core proof prevent a complete withholding instruction.
+These three components are 0.625% disability/life +1.125% cesantía/vejez +0.25% cash benefits =2.0%, or **MXN 600** on the assumed 30000 period base. The four-week recovery limit remains; minimum-wage workers are subject to Article 36 instead of an automatic deduction. Omitted quotas and outstanding core proof prevent a complete withholding instruction.
 
 ```oa-check
 name: worker quotas on 30000 SBC, confirmed branches
