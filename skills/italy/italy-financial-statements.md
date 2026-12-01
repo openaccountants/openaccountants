@@ -1,10 +1,10 @@
 ---
 name: italy-financial-statements
 description: Use this skill when preparing, reviewing, or advising on annual financial statements (bilancio d'esercizio) for an Italian company. Trigger on phrases like "bilancio", "deposito bilancio", "Camera di Commercio", "Registro delle Imprese", "XBRL Italy", "codice civile 2423", "bilancio abbreviato", "micro imprese", "OIC", "revisione legale", "collegio sindacale", "nota integrativa", or any question about preparing and filing statutory accounts under Italian civil code. Covers OIC standards, size thresholds, required statements, formats, notes, filing deadlines, and audit requirements.
-version: 2.0
+version: 2.1
 jurisdiction: IT
 tax_year: 2026
-last_updated: 2026-11-14
+last_updated: 2026-12-01
 drafted_by: OpenAccountants
 approved_by: pending
 depends_on:
@@ -18,7 +18,7 @@ type: situation-rules
 
 # Annual financial statements in Italy (bilancio d'esercizio)
 
-How an Italian company prepares, approves and files its annual financial statements under the Civil Code: which form it may use (ordinary, abbreviated or micro), what each form must contain, the approval and filing deadlines, and when an S.r.l. must appoint a control body or auditor. For S.r.l. and S.p.A. companies and their accountants. Figures are for tax year 2026, from the Civil Code text in force on Normattiva on 22 September 2026. D.Lgs. 125/2024 raised the size limits; the first year they apply from is not stated plainly on any page read (section "Size Thresholds").
+How an Italian company prepares, approves and files its annual financial statements under the Civil Code: which form it may use (ordinary, abbreviated or micro), what each form must contain, the approval and filing deadlines, and when an S.r.l. must appoint a control body or auditor. For S.r.l. and S.p.A. companies and their accountants. The statutory limits below were checked for 2026 against the Civil Code on 1 December 2026 and the business register's 2026 filing manual. Earlier financial years need their own applicable-year check.
 
 ## Scope
 
@@ -33,11 +33,11 @@ Who is in: companies that are not listed and report under the Civil Code and OIC
 | Filing authority | Registro delle Imprese (via Camera di Commercio) | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2435!vig= |
 | Primary legislation | Codice Civile, Articles 2423 to 2435-ter; for S.r.l. also Articles 2477 and 2478-bis | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2435ter!vig= |
 | Supporting legislation | D.Lgs. 127/1991 (consolidated); D.Lgs. 39/2010 (audit); D.Lgs. 139/2015 (EU transposition, years from 1 January 2016); D.Lgs. 38/2005 (IFRS); D.Lgs. 125/2024 (raised size limits) | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2024-09-06;125~art16!vig= and https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2015-08-18;139~art12 |
-| Accounting standards | OIC principles, issued by the Organismo Italiano di Contabilità (D.Lgs. 38/2005 art. 9-bis). The standards themselves are not published on an official host this Guide may cite | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-02-28;38~art9bis!vig=2026-06-30 |
+| Accounting standards | OIC national accounting principles, issued by the Organismo Italiano di Contabilità under D.Lgs. 38/2005 art. 9-bis, apply with the Civil Code. The statutory checklist below does not establish every OIC recognition or measurement condition | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-02-28;38~art9bis!vig= |
 | Approval deadline | By the date in the bylaws, not more than 120 days from year-end; up to 180 days if the bylaws allow it and the case qualifies (art. 2364). For an S.r.l., art. 2478-bis sets the same limits for presenting the accounts to the members | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2364!vig= |
 | Filing deadline | Within 30 days of approval (art. 2435; art. 2478-bis) | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2435!vig= |
-| Filing fee | Not stated on an allowed host. The legacy amounts were removed; ask the Camera di Commercio | same |
-| Digital filing | Electronic processable format (XBRL) required by D.L. 223/2006 art. 37(21-bis); taxonomy version set by the business register, not an allowed host | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2006-07-04;223~art37!vig= |
+| Filing fee | The 2026 filing manual lists ordinary electronic filing rights of EUR 62.50 and stamp duty of EUR 65, with population-specific reductions and exemptions. Check the actual filing year's rules before a 2027 deposit | https://www.unioncamere.gov.it/sites/default/files/articoli/2026-05/Manuale-Operativo-Bilanci-2026_0.pdf |
+| Digital filing | Electronic processable format under D.L. 223/2006 art. 37(21-bis). The 2026 filing manual specifies XBRL taxonomy 2018-11-04 for the applicable post-2016 accounts population, with stated exemptions and additional PDF/A requirements | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2006-07-04;223~art37!vig= |
 
 ## Ask the client first
 
@@ -50,12 +50,12 @@ Who is in: companies that are not listed and report under the Civil Code and OIC
 
 ## The method, step by step
 
-1. Test the size of the company against art. 2435-ter and art. 2435-bis for the current and previous year (two-of-three rule), and note the start-date question in section "Size Thresholds": https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2435bis!vig=
+1. Establish the eligible reporting framework, then test the company's form under art. 2435-ter and art. 2435-bis using the first-year or two-consecutive-year rule in section "Size Thresholds": https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2435bis!vig=
 2. Prepare the balance sheet and P&L in the art. 2424 and art. 2425 layouts (abbreviated where allowed), with the year-end adjustments in section "Year-End Adjustments Checklist": https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2425!vig=
 3. Write the nota integrativa (art. 2427, or the reduced art. 2435-bis list) and, unless exempt, the management report: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2427!vig=
 4. Give the draft to the collegio sindacale and auditor at least thirty days before the meeting, and deposit it at the seat for the fifteen days before (art. 2429): https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2429!vig=
 5. Hold the approval within 120 days of year-end, or 180 days where the bylaws allow and the case qualifies (art. 2364; art. 2478-bis): https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2478bis!vig=
-6. File the approved accounts in XBRL with the Registro delle Imprese within 30 days of approval, with the reports, the minutes and, for companies without listed shares, the shareholder list (art. 2435): https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2435!vig=
+6. File the approved accounts with the Registro delle Imprese within 30 days of approval, with the required reports, minutes and applicable electronic formats. Apply the annual shareholder-list requirement to the relevant share-company population; S.r.l. accounts do not require that annual list (section "Filing Requirements"): https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2435!vig=
 7. For an S.r.l., check the art. 2477 limits for the last two years; if exceeded, appoint a control body or auditor at the approving meeting or within thirty days: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2477!vig=
 
 ### Rates, bands and thresholds
@@ -64,26 +64,26 @@ Who is in: companies that are not listed and report under the Civil Code and OIC
 | --- | --- | --- | --- |
 | Micro company (art. 2435-ter), not above two of: total assets / revenue / average staff | EUR 220,000 / EUR 440,000 / 5 | 2026 | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2435ter!vig= |
 | Abbreviated accounts (art. 2435-bis), not above two of: total assets / revenue / average staff | EUR 5,500,000 / EUR 11,000,000 / 50 | 2026 | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2435bis!vig= |
-| Limits replaced by D.Lgs. 125/2024 art. 16: abbreviated total assets / revenue | EUR 4,400,000 / EUR 8,800,000 | 2026 | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2024-09-06;125~art16!vig= |
-| Limits replaced by D.Lgs. 125/2024 art. 16: micro total assets / revenue | EUR 175,000 / EUR 350,000 | 2026 | same |
+| Historical limits replaced by D.Lgs. 125/2024 art. 16: abbreviated total assets / revenue | EUR 4,400,000 / EUR 8,800,000 | Historical; not the ordinary 2026 limits | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2024-09-06;125~art16!vig= |
+| Historical limits replaced by D.Lgs. 125/2024 art. 16: micro total assets / revenue | EUR 175,000 / EUR 350,000 | Historical; not the ordinary 2026 limits | same |
 | S.r.l. control body or auditor (art. 2477), at least one exceeded for two years: total assets / revenue / average staff | EUR 4 million / EUR 4 million / 20 | 2026 | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2477!vig= |
 | Approval of the accounts, from year end | 120 days (180 where the bylaws allow and the case qualifies) | 2026 | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2364!vig= |
 | Filing with the Registro delle Imprese, from approval | 30 days | 2026 | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2435!vig= |
-| Late filing fine per person obliged (art. 2630), cut to one third if filed within 30 days of the deadline | EUR 103 to EUR 1,032 | 2026 | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2630!vig= |
+| Art. 2630 general statutory base, per person obliged | EUR 103 to EUR 1,032; accounts deposits increase this by one third, with the separate reduction to one third for filing within 30 days after the deadline | 2026 | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2630!vig= |
 | IRES rate (for deferred tax) | 24% | 2026 | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art77!vig= |
 
 ### Reporting Framework
 
 | Entity type | Applicable standard |
 | --- | --- |
-| All companies (individual accounts) | Civil Code rules, applied through the OIC standards |
+| Non-IFRS companies within this Guide's scope (individual accounts) | Civil Code rules, applied through the OIC standards |
 | Micro-imprese (Art. 2435-ter) | Abbreviated form with the micro exemptions |
 | Bilancio in forma abbreviata (Art. 2435-bis) | Abbreviated form with reduced notes |
 | Listed companies and groups | IFRS as adopted by the EU (mandatory; D.Lgs. 38/2005 arts. 3 and 4) |
 | Non-listed groups (consolidated) | Civil Code and OIC, or IFRS by option for companies D.Lgs. 38/2005 art. 2 lists (art. 3(2)); not normally revocable |
-| Banks and supervised financial institutions | IFRS (mandatory, individual and consolidated, D.Lgs. 38/2005 arts. 2 to 4) |
+| Banks and supervised financial institutions | Establish the exact art. 2 population and arts. 3/4 obligation or option. Art. 2-bis allows art. 2 entities whose securities are not admitted to a regulated market to choose whether to apply IFRS; a blanket mandatory-IFRS rule for every unlisted financial institution is unsafe |
 
-D.Lgs. 38/2005 art. 4: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-02-28;38~art4!vig=
+D.Lgs. 38/2005 arts. 2, 2-bis, 3 and 4 determine the entity and reporting population. An IFRS option is not a switch to make each year: arts. 3/4 restrict revocation to exceptional circumstances with the required explanation. [Art. 4](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-02-28;38~art4!vig=), [art. 2-bis](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-02-28;38~art2bis!vig=).
 
 ### Size Thresholds
 
@@ -107,7 +107,7 @@ The Civil Code in force prints the limits below. A company qualifies if, in its 
 | Revenue | EUR 11,000,000 | "11.000.000 euro" | same |
 | Average employees | 50 | "50 unità" | same |
 
-**Limits before D.Lgs. 125/2024 (use these if the raised limits do not yet apply to the company's year)**
+**Historical limits before D.Lgs. 125/2024**
 
 | What | Value | Note | Source |
 | --- | --- | --- |---|
@@ -125,12 +125,14 @@ The Civil Code in force prints the limits below. A company qualifies if, in its 
 | Ricavi delle vendite (Revenue) | Up to EUR 440,000 | Up to EUR 11,000,000 | Above EUR 11,000,000 |
 | Dipendenti medi (Employees) | Up to 5 | Up to 50 | Above 50 |
 
-This table uses the raised limits printed in the Civil Code in force. Until the first year of the raised limits is confirmed (bullet below), test total assets and revenue against both sets. The employee limits are the same in both sets.
+Use the raised limits in this table for the ordinary 2026 assessment. They are printed in the current Civil Code and used in the business register's 2026 filing manual. The replaced values are retained above for historical work, not as a second competing set of 2026 limits. The employee limits did not change.
 
 - **Threshold exceedance rule**: must not exceed 2 of the 3 limits in the first financial year, or for two consecutive financial years afterwards (art. 2435-bis, first paragraph).
-- **When the raised limits start**: Read literally, art. 17 is a closed list: it does not name small or micro companies whose securities are not listed, so it gives them no start year at all. Whether the raised limits already apply to such a company's 2026 accounts, and to the earlier year used in the two-year test, is therefore not settled by the Italian text. Confirm before relying on the raised limits; a company between the old and new limits should get advice. Art. 17: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2024-09-06;125~art17!vig=
+- **Earlier years and sustainability reporting**: do not infer that the size amendments are suspended for ordinary 2026 accounts from art. 17's sustainability-reporting timetable. Art. 16 amends the Civil Code thresholds; the current Code and 2026 filing manual use the raised values. This Guide does not resolve a disputed first application or reconstruction of an earlier transition year. [Art. 16](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2024-09-06;125~art16!vig=), [2026 business-register manual](https://www.unioncamere.gov.it/sites/default/files/articoli/2026-05/Manuale-Operativo-Bilanci-2026_0.pdf).
 
 ### Required Financial Statements
+
+Prepare the ordinary accounts on a going-concern basis with prudence, accrual accounting and the substance of the transaction taken into account. Assess heterogeneous items separately; do not change valuation methods without the exceptional justification and explanatory notes required by art. 2423-bis. Materiality does not remove the duty to keep proper records (art. 2423).
 
 | Document | Micro | Abbreviato | Ordinario |
 | --- | --- | --- | --- |
@@ -138,31 +140,31 @@ This table uses the raised limits printed in the Civil Code in force. Until the 
 | Conto Economico (P&L) | Required (abbreviated) | Required (abbreviated, some items grouped) | Required (full) |
 | Rendiconto Finanziario (Cash flow statement) | Not required | Not required | Required |
 | Nota Integrativa (Notes) | Not required if the information in art. 2427 numbers 9 and 16 is given at the foot of the balance sheet | Required (reduced list) | Required (full) |
-| Relazione sulla gestione (Management report) | Not required if the information in art. 2428 numbers 3 and 4 is given at the foot of the balance sheet | Not required if that information is given in the nota integrativa | Required |
+| Relazione sulla gestione (Management report) | Not required if the information in art. 2428 numbers 3 and 4 is given at the foot of the balance sheet | Not required if that information is given in the nota integrativa, except for investment entities and financial holding companies | Required |
 | Relazione del revisore (Audit report) | If an auditor is appointed or required | If an auditor is appointed or required | If an auditor is appointed or required (section "Audit Requirements") |
 
 Sources: art. 2435-bis and art. 2435-ter (section "Size Thresholds").
 
-A micro company is a company that could use the abbreviated form (no securities traded on a regulated market). It may not depart from a rule under art. 2423 fifth paragraph and may not apply art. 2426 number 11-bis (derivatives at fair value). The micro rules do not apply to investment entities and financial holding companies. The micro "Exempt" entries in section "Nota Integrativa" hold only when numbers 9 and 16 of art. 2427 are given at the foot of the balance sheet.
+A micro company is a company that could use the abbreviated form (no securities traded on a regulated market). It may not depart from a rule under art. 2423 fifth paragraph and may not apply art. 2426 number 11-bis (derivatives at fair value). The micro rules do not apply to investment entities and financial holding companies. Those entities also cannot use the abbreviated management-report exemption or the specified balance-sheet grouping of asset D into CII and liability E into D (art. 2435-ter, final paragraph). The micro "Exempt" entries in section "Nota Integrativa" hold only when numbers 9 and 16 of art. 2427 are given at the foot of the balance sheet.
 
 ### Year-End Adjustments Checklist
 
 | # | Adjustment | Italy-specific notes |
 | --- | --- | --- |
-| 1 | Ammortamenti (Depreciation) | OIC no. 16; systematic plan; fiscal rates (DM 1988 coefficients) commonly used |
+| 1 | Ammortamenti (Depreciation) | Systematically depreciate finite-life assets in relation to remaining useful use; explain changes in method or rates in the notes (art. 2426(2)). A tax coefficient alone does not establish that accounting estimate. OIC no. 16 remains the related national standard |
 | 2 | TFR (Trattamento di fine rapporto) | Mandatory employee severance provision. The balance sheet shows the amount calculated under art. 2120 (art. 2424-bis), not an actuarial value; actuarial measurement is an IFRS approach |
 | 3 | Fondi rischi e oneri (Provisions) | OIC no. 31; only for losses or debts of a definite nature, certain or probable, with amount or date uncertain (art. 2424-bis) |
 | 4 | Ratei e risconti (Accruals/prepayments) | OIC no. 18; only for costs and income common to two or more years that vary with time (art. 2424-bis) |
-| 5 | Svalutazione crediti (Bad debts) | OIC no. 15; specific and portfolio-based allowance |
-| 6 | Rimanenze (Inventory) | OIC no. 13; lower of cost (weighted average, FIFO or LIFO for fungible goods) and realisable value (art. 2426 numbers 9 and 10) |
+| 5 | Svalutazione crediti (Bad debts) | Apply amortised cost and the time factor, with expected realisable value for receivables (art. 2426(8)). Abbreviated reporters may elect expected realisable value for receivables and nominal value for debts under art. 2435-bis. OIC no. 15 remains the related national standard |
+| 6 | Rimanenze (Inventory) | Lower of eligible cost and market-derived realisable value; reverse the write-down when its grounds cease. Weighted average, FIFO or LIFO may determine fungible-goods cost; disclose an appreciable difference from current costs by category (art. 2426(9)–(10)). OIC no. 13 remains the related national standard |
 | 7 | Imposte differite (Deferred tax) | OIC no. 25; temporary differences; see the IRES and IRAP rate tables below (regional variations and sector surcharges apply) |
-| 8 | Operazioni in valuta estera (FX) | OIC no. 26; monetary items at the closing spot rate; a net FX gain goes to a reserve that cannot be distributed until realised (art. 2426 number 8-bis) |
+| 8 | Operazioni in valuta estera (FX) | Monetary items use the closing spot rate, with exchange differences in P&L and any net gain in a reserve unavailable for distribution until realised. Nonmonetary items use their acquisition-date rate (art. 2426(8-bis)). OIC no. 26 remains the related national standard |
 | 9 | Leasing (locazione finanziaria) | OIC: off-balance sheet (operating method), unlike IFRS 16; the effects of the financial method are disclosed in the notes (art. 2427 number 22) |
-| 10 | Rivalutazioni (Revaluations) | Only if permitted by specific law (legge di rivalutazione) |
+| 10 | Rivalutazioni (Revaluations) | Start from the statutory cost/impairment rules. A specific revaluation law needs its own conditions. Separately, an eligible exceptional true-and-fair override under art. 2423(5) requires reasons/effects in the notes and the prescribed unavailable reserve; micro companies cannot use that override |
 | 11 | Contributi pubblici (Government grants) | OIC no. 16 (assets) / OIC no. 12 (income); systematic recognition |
 | 12 | Lavori in corso su ordinazione (Construction) | OIC no. 23; percentage-of-completion or completed-contract (art. 2426 number 11) |
 
-The OIC numbers are legacy content. OIC standards are published by the Organismo Italiano di Contabilità, not on an allowed host, and were not checked.
+The OIC references identify the relevant national standards. The Civil Code clauses support the statutory rules stated here; a complete check of the OIC recognition and measurement conditions remains outstanding, particularly for deferred tax, leases and grants. Do not use this checklist alone to settle those measurements.
 
 **IRES rate**
 
@@ -276,17 +278,17 @@ E) Ratei e risconti passivi
 
 ### Nota Integrativa (Notes to Accounts)
 
-The ordinary notes follow art. 2427. The abbreviated notes give only the items listed in art. 2435-bis (art. 2427 numbers 1, 2, 6 for debts only, 8, 9, 13, 15, 16, 22-bis, 22-ter, 22-quater, 22-sexies, and art. 2427-bis number 1). A micro company needs no notes if numbers 9 and 16 appear at the foot of the balance sheet.
+The ordinary notes follow art. 2427. The abbreviated list is art. 2427 numbers 1, 2, 6 for debts only, 8, 9, 13, 15, 16, 22-bis, 22-ter, 22-quater, 22-sexies, and art. 2427-bis number 1, with the specific permitted omissions in art. 2435-bis. That article also preserves the supplementary disclosures in arts. 2423(3)–(5), 2423-ter(2)/(5)/(6), 2424(2) and 2426(1)(4)/(6); the reduced list does not erase those applicable requirements. A micro company needs no notes if numbers 9 and 16 appear at the foot of the balance sheet.
 
 | # | Disclosure | Micro | Abbreviato | Ordinario |
 | --- | --- | --- | --- | --- |
 | 1 | Accounting policies (criteri di valutazione) | Exempt | Required (n. 1) | Required |
 | 2 | Fixed asset movements | Exempt | Required (n. 2) | Required |
 | 3 | Receivables/payables by maturity | Exempt | Debts only, without geographic split (n. 6) | Required |
-| 4 | Related party transactions | Exempt | Required (n. 22-bis); may be limited to major shareholders, board members and investees | Required |
+| 4 | Material related party transactions not on normal market terms (n. 22-bis) | Exempt | Required when applicable; may be limited to the specified major shareholders, governing/control members and investees | Required when applicable |
 | 5 | Commitments and guarantees | At foot of balance sheet (n. 9) | Required (n. 9) | Required |
 | 6 | Employee numbers | Exempt | Average, category split may be omitted (n. 15) | By category |
-| 7 | Directors' and auditors' remuneration | At foot of balance sheet (n. 16) | Required (n. 16) | Required |
+| 7 | Directors/control-body remuneration, advances, credits and guarantees (n. 16); separate audit-fee disclosure where required (n. 16-bis) | N. 16 at foot of balance sheet | N. 16 required | Required under each applicable provision |
 | 8 | Financial instruments (fair value) | Exempt | Derivatives (art. 2427-bis n. 1) | Required |
 | 9 | Deferred tax breakdown | Exempt | Not in the abbreviated list (n. 14 not listed) | Required |
 | 10 | Revenue by activity/geography | Exempt | Not required | Required |
@@ -297,31 +299,33 @@ Source: art. 2435-bis (link in section "Size Thresholds"); art. 2427: https://ww
 
 ### Filing Requirements
 
-Before the meeting, the directors give the draft accounts and their report to the collegio sindacale and the auditor at least thirty days before the meeting date, and the accounts stay deposited at the company's seat for the fifteen days before the meeting (art. 2429). After approval, the directors file a copy with the Registro delle Imprese within thirty days, with the management report, the auditors' reports and the approval minutes (art. 2435).
+Before the meeting, the directors give the draft accounts and their report to the collegio sindacale and the auditor at least thirty days before the meeting date. The accounts and required reports stay deposited at the company's seat for the fifteen days before the meeting **and until approval**, available for members to inspect. Include the latest subsidiary accounts and the summary of essential associate-company data; the statute permits the specified summary replacement for subsidiaries included in consolidation (art. 2429). After approval, file the accounts with the required reports and approval record within thirty days (arts. 2435/2478-bis); a filing deadline on Saturday or a public holiday moves to the next working day (DPR558/1999 art.3(2)).
+
+Prepare the statements in whole euros without decimals; the notes may be in thousands of euros (art. 2423). Give prior-year comparatives, explain necessary adaptations/noncomparability, and retain the mandatory statutory subheadings and maturity splits when using the main-heading outline above (arts. 2423-ter/2424).
 
 **Late filing penalty (art. 2630)**
 
 | What | Value | Note | Source |
 | --- | --- | --- |---|
 | Source | all figures below | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2630!vig= |  |
-| Administrative fine, lower end | EUR 103 | "da 103 euro a 1.032 euro" | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2630!vig= |
-| Administrative fine, upper end | EUR 1,032 | "da 103 euro a 1.032 euro" | same |
+| General statutory base, lower end | EUR 103 | Apply the accounts-specific increase below | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2630!vig= |
+| General statutory base, upper end | EUR 1,032 | Apply the accounts-specific increase below | same |
 
-The fine is set for each person who was obliged to file because of their office. The whole range is reduced to one third if the filing is made within thirty days after the deadline, and increased by one third where the accounts (bilanci) are not filed.
+The fine applies to each person obliged to file because of their office. For **accounts (bilanci)**, increase the general range by one third; this is also the starting range for late accounts. If filed within thirty days after the deadline, reduce that increased range to one third. The registry publishes EUR137.33–1,376.00 for accounts outside that thirty-day relief and EUR45.78–458.67 within it. These are sanction ranges, not an automatic invoice for the maximum. Under L689/1981 art.16, qualifying reduced payment is the more favourable of one third of the maximum and twice the minimum, plus procedural costs, within sixty days of immediate contestation or notification. Establish the notice and applicable procedure before giving a payable amount. [Civil Code2630](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2630!vig=), [competent registry's accounts-specific table](https://www.to.camcom.it/sanzioni-ri-registro-imprese).
 
 | Item | Detail |
 | --- | --- |
-| Filing method | Online, digitally signed. Legacy Guide named the DIRE platform; a business-register tool, not checked here |
-| Format | Electronic processable format (XBRL) under D.L. 223/2006 art. 37(21-bis). Legacy PCI taxonomy date removed as unverified; use the taxonomy the business register currently requires |
+| Filing method | Online with a digital signature. The 2026 register manual describes DIRE or compatible market software; confirm the competent chamber accepts the signer and any delegation |
+| Format | XBRL for the required accounts population under D.L. 223/2006 art. 37(21-bis). The 2026 manual specifies taxonomy 2018-11-04 and identifies exemptions; minutes and required reports use PDF/A |
 | Approval deadline | Not more than 120 days from year-end; up to 180 days where the bylaws allow it for a company that prepares consolidated accounts or has particular needs linked to its structure and object. The directors must explain the delay in the management report (art. 2364) |
 | Filing deadline | 30 days after approval (art. 2435; art. 2478-bis for S.r.l.) |
-| List of shareholders | Companies without listed shares also file the list of shareholders within 30 days of approval (art. 2435) |
-| Effective latest filing | The approval deadline plus 30 days. Legacy calendar dates removed; no page read prints them |
+| List of shareholders | The art. 2435 annual list concerns the applicable unlisted S.p.A./share-company population. S.r.l. annual shareholder-list filing was removed by DL185/2008 art.16(12-octies), as converted by L2/2009; do not attach that list merely because an S.r.l. files accounts |
+| Effective latest filing | Count 30 days from actual approval, then apply the filing holiday rule. A late approval does not cure the separate approval breach. Calculate the dates from the actual year-end and bylaws |
 | Late filing penalty | The fine in the table above (art. 2630) |
 | Language | Italian |
-| Double format | XBRL, plus PDF/A if the taxonomy cannot represent the company's situation (legacy, unchecked) |
+| Double format | Where XBRL is required but its taxonomy cannot adequately represent the approved accounts, add the required PDF/A accounts; this does not ordinarily replace the XBRL filing. Use the actual filing-year instructions |
 
-Art. 2364: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2364!vig= · art. 2435: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2435!vig= · art. 2429: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2429!vig= · D.L. 223/2006 art. 37: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2006-07-04;223~art37!vig=
+Art. 2364: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2364!vig= · art. 2435: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2435!vig= · art. 2429: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2429!vig= · D.L. 223/2006 art. 37: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2006-07-04;223~art37!vig= · reduced-payment conditions: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1981-11-24;689~art16!vig=
 
 ### Audit Requirements
 
@@ -338,7 +342,7 @@ Art. 2364: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:19
 | Ricavi (Revenue) | EUR 4 million | "4 milioni di euro" | same |
 | Dipendenti medi (Average employees) | 20 | "20 unità" | same |
 
-- **Obligation cessation rule**: the obligation ends when none of the limits is exceeded for three consecutive years.
+- **Obligation cessation rule**: the size-triggered obligation under art.2477's letter(c) ends when none of the limits is exceeded for three consecutive years. The separate mandatory consolidation/control cases continue on their own conditions.
 - These are not the art. 2435-bis limits. An S.r.l. can use the abbreviated form and still have to appoint a control body or auditor.
 
 #### Other mandatory cases
@@ -350,7 +354,7 @@ Art. 2364: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:19
 
 #### Auditor qualification
 
-- **Auditor qualification**: revisore legale registered in the Registro dei Revisori Legali (kept by the Ministry of Economy and Finance) or a società di revisione registered in the same register (legacy, unchecked).
+- **Auditor qualification**: statutory audit is reserved to persons and audit firms entered in the statutory register under D.Lgs. 39/2010 art. 2. Registration, including the applicable qualification requirements, must be established for the appointed person or firm. [Art. 2](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2010-01-27;39~art2!vig=).
 
 ## Worked cases
 
@@ -360,7 +364,7 @@ Facts. Gamma S.r.l. had, in both 2025 and 2026, total assets of EUR 300,000, rev
 
 Rule. A company may use a smaller form if it did not exceed two of the three limits for two consecutive years (art. 2435-ter for micro, art. 2435-bis for abbreviated).
 
-Answer. Against the micro limits it exceeds two (assets above EUR 220,000, revenue above EUR 440,000), so it cannot use the micro form. Against the abbreviated limits it exceeds none, so it may prepare abbreviated accounts. Under the old limits (EUR 175,000 and EUR 350,000 for micro) the answer is the same, so the start-date question does not matter here.
+Answer. Against the micro limits it exceeds two (assets above EUR 220,000, revenue above EUR 440,000), so it cannot use the micro form. Against the abbreviated limits it exceeds none, so it may prepare abbreviated accounts. For historical comparison, the old micro limits (EUR 175,000 and EUR 350,000) also produce the same result; they are not an alternative 2026 test.
 
 ```oa-check
 name: Italy 2026, micro or abbreviated accounts by the two-of-three test
@@ -383,7 +387,7 @@ expected:
 
 Facts. Delta S.r.l. had, in 2025 and 2026, total assets of EUR 4,500,000, revenue of EUR 3,800,000 and 22 employees. Its three directors approve the 2026 accounts on time but file them 20 days after the 30-day filing deadline.
 
-Working. Against art. 2435-bis it exceeds none of the limits, so abbreviated accounts are allowed. Against art. 2477 it exceeds two (assets above EUR 4 million, staff above 20) for two years; one is enough, so the meeting approving the 2026 accounts must appoint a control body or auditor. The late filing fine is EUR 103 to EUR 1,032 for each director, cut to one third because the filing came within 30 days of the deadline: at most EUR 344 each, EUR 1,032 for the three.
+Working. Against art. 2435-bis it exceeds none of the limits, so abbreviated accounts are allowed. Against art. 2477 it exceeds two (assets above EUR 4 million, staff above 20) for two years; one is enough, so the meeting approving the 2026 accounts must appoint a control body or auditor. For the accounts filed20 days late, apply both the accounts-specific increase and the within30-days reduction: multiply the original EUR103–1,032 base by4/3 and then by1/3. The registry's displayed range is EUR45.78–458.67 per director. At the displayed upper endpoint, three directors give EUR1,376.01 after rounding each person's amount to cents; this is arithmetic on the displayed endpoints, not an assessment of what the notice requires. The exact unrounded upper-end sum is EUR1,376; the one-cent difference is the stated individual rounding. Preserve the actual notice and any applicable reduced-payment conditions separately.
 
 ```oa-check
 name: Italy 2026, art. 2477 test and reduced late filing fine for three directors
@@ -396,14 +400,14 @@ inputs:
   fine_min: 103
 steps:
   - srl_exceeded: min(max(assets - 4000000, 0), 1) + min(max(revenue - 4000000, 0), 1) + min(max(staff - 20, 0), 1)
-  - fine_max_each: fine_max / 3
-  - fine_min_each: round(fine_min / 3, 2)
+  - fine_max_each: round(fine_max * 4 / 3 / 3, 2)
+  - fine_min_each: round(fine_min * 4 / 3 / 3, 2)
   - fine_max_total: fine_max_each * directors
 expected:
   srl_exceeded: 2
-  fine_max_each: 344.00
-  fine_min_each: 34.33
-  fine_max_total: 1032.00
+  fine_max_each: 458.67
+  fine_min_each: 45.78
+  fine_max_total: 1376.01
 ```
 
 ## When to refuse or refer
@@ -411,13 +415,13 @@ expected:
 - Consolidated accounts (D.Lgs. 127/1991) and IFRS financial statements.
 - Banks, insurers, investment firms and other public interest entities.
 - Sustainability reporting under D.Lgs. 125/2024.
-- A company between the old and new size limits whose form depends on the start-date question in section "Size Thresholds".
+- A disputed reconstruction of a pre-2026 threshold transition year; apply the current limits to the ordinary 2026 assessment described above.
 - S.p.A. governance and control questions after the April 2026 reform (D.Lgs. 47/2026).
 - Revaluations under a special law, extraordinary transactions, going-concern doubts, or accounts not approved or filed on time.
 
 ## Sources
 
-Every page below was opened on 2026-11-14 and the figures this skill takes from it were found in the text.
+The source list records the earlier 14 November review. The statutory articles used for this correction were re-read on 1 December 2026. The IRAP instruction entry is retained as historical provenance; that document was not re-read in this pass.
 
 | Source | URL | Read on |
 | --- | --- | --- |
@@ -443,7 +447,7 @@ Every page below was opened on 2026-11-14 and the figures this skill takes from 
 | Civil Code art. 2477. Read for the S.r.l. control body limits | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2477!vig= | 2026-11-14 |
 | D.Lgs. 38/2005 art. 9-bis. Read for the OIC as the body that issues the national accounting principles | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-02-28;38~art9bis!vig=2026-06-30 | 2026-11-14 |
 
-Not yet confirmed: the OIC standards themselves (not on an official host this skill may cite); that most companies use the calendar year (no official page says so).
+Not yet confirmed: full OIC recognition and measurement conditions beyond the quoted statutory rules, especially deferred tax, leases and grants; any changed operational requirements or fees for filings made in 2027; and disputed reconstruction of earlier threshold transition years. The standards' issuer is a primary source; its reproduction restrictions do not mean it is an unofficial host. No assumption that most companies use a calendar year is needed for the statutory day-count method.
 
 ## Disclaimer
 
