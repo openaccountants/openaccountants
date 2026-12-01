@@ -1,10 +1,10 @@
 ---
 name: portugal-bookkeeping
 description: "Utilize esta skill sempre que lhe forem colocadas questões sobre contabilidade portuguesa no ano de 2026, plano de contas SNC (Portaria 218/2015), normas NCRF, NCRF-PE e NC-ME, categorias de dimensão com os novos limites de 2026 (DL 126-B/2025), demonstrações financeiras (Portaria 220/2015), regras fiscais de depreciação (DR 25/2009, CIRC 29.º a 34.º), tributação autónoma, regime simplificado da Categoria B (CIRS 28.º e 31.º), faturação com programa certificado, comunicação de faturas (dia 5), SAF-T (PT), IES até 15 de julho e conservação por 10 anos. Active perante \"contabilidade Portugal\", \"SNC\", \"código de contas\", \"microentidade\", \"NC-ME\", \"IES\", \"SAF-T(PT)\", \"contabilista certificado\", \"regime simplificado\", \"contabilidade organizada\". Trigger also on, \"Portuguese bookkeeping\", \"Portugal accounting\", \"SNC chart of accounts\", \"Portuguese GAAP\", \"SAF-T Portugal\". Fora de âmbito, cálculo do IRC (pt-corporate-tax), IRS (pt-income-tax), IVA (portugal-vat-return), Segurança Social (pt-social-contributions), demonstrações financeiras em detalhe (portugal-financial-statements), faturação eletrónica (portugal-einvoice)."
-version: 2.0
+version: 2.1
 jurisdiction: PT
 tax_year: 2026
-last_updated: 2026-11-14
+last_updated: 2026-12-01
 depends_on:
   - bookkeeping-workflow-base
 category: bookkeeping
@@ -18,9 +18,11 @@ type: situation-rules
 
 ## Scope
 
+**Unresolved filing conditions.** Do not use this Guide to decide the accounting SAF-T implementation year, PDF-invoice acceptance expiry, 2026 inventory-valuation dispensation, 2027 Budget changes, the full IES/beneficial-owner integration or the certified-software outage procedure. Those specific operative clauses remain unverified; preserve the records and check the applicable rule with a partner accountant. The ordinary accounting/tax methods and conditional worked cases below do not settle those filing questions.
+
 This skill covers bookkeeping in Portugal for 2026: the SNC chart of accounts (Código de Contas, Portaria 218/2015), revenue recognition, expense classification and the IRC adjustments that follow from it (non-deductible costs, autonomous taxes, depreciation), the profit and loss and balance sheet models, bank reconciliation, the micro and small entity simplifications, SAF-T(PT), retention, and the link to the tax skills.
 
-Who is in: companies and other entities subject to the SNC, and self-employed people with organised accounts. Who is out: IFRS reporters, banks and insurers, public sector entities, and the self-employed in the simplified regime beyond its records (`pt-income-tax`). Annual accounts are in `portugal-financial-statements`; invoicing is in `portugal-einvoice`.
+Who is in: entities within the SNC and self-employed people whose applicable accounting obligations require it. Determine SNC scope separately from the IRS simplified-regime test: the individual commercial/industrial/agricultural SNC exemption uses a three-year average of net turnover, not merely the prior-year category B figure. IFRS reporters, banks and insurers and public-sector entities require their own framework. For simplified-regime category B tax records, use (`pt-income-tax`). Annual accounts are in `portugal-financial-statements`; invoicing is in `portugal-einvoice`.
 
 ### Quick reference
 
@@ -28,20 +30,20 @@ Who is in: companies and other entities subject to the SNC, and self-employed pe
 
 | Campo | Valor |
 | --- | --- |
-| Período de tributação | Ano civil (CIRC art. 8.º, n.º 1). As pessoas coletivas podem adotar outro período anual, que coincida com o período de prestação de contas e se mantenha pelo menos 5 períodos (art. 8.º, n.º 2) |
+| Período de tributação | Ano civil (CIRC art. 8.º, n.º 1). As pessoas coletivas podem adotar outro período anual, que coincida com o período de prestação de contas e se mantenha pelo menos 5 períodos imediatos; a limitação tem a exceção de entrada em grupo consolidado cuja mãe adota período diferente (art. 8.º, n.os 2 e 3) |
 | Normas contabilísticas | SNC (Sistema de Normalização Contabilística, DL 158/2009): NCRF (28 normas), NCRF-PE (pequenas entidades), NC-ME (microentidades) |
 | Plano de contas padrão | Código de Contas (Portaria n.º 218/2015), de aplicação obrigatória para as entidades sujeitas ao SNC, para períodos iniciados em ou após 1 de janeiro de 2016 |
 | Modelos de demonstrações financeiras | Portaria n.º 220/2015 |
 | Organismo normalizador | CNC (Comissão de Normalização Contabilística) |
 | Principal legislação | DL 158/2009 (republicado pelo DL 98/2015; limites de dimensão alterados pelo DL 126-B/2025 a partir de 2026); Portarias 218/2015 e 220/2015; DL 28/2019 (faturas e conservação); DL 198/2012 (comunicação de faturas e de inventários) |
 | Classificação de atividade | CAE (Classificação Portuguesa das Atividades Económicas) |
-| Ficheiro normalizado | SAF-T (PT) (Portaria 321-A/2007). A comunicação mensal de faturas pode fazer-se por ficheiro SAF-T (PT) de faturação. O SAF-T (PT) da contabilidade só é exigido para os períodos de 2027 e seguintes, a entregar a partir de 2028 (Lei 73-A/2025, art. 95.º, n.º 2) |
-| Obrigação de relato anual | IES (Informação Empresarial Simplificada), por via eletrónica até 15 de julho (CIRC art. 121.º, n.º 2) |
+| Ficheiro normalizado | SAF-T (PT) (Portaria 321-A/2007). A comunicação mensal de faturas pode fazer-se por ficheiro SAF-T (PT) de faturação. O calendário do SAF-T (PT) da contabilidade fica por confirmar na legislação aplicável; não usar as datas históricas 2027/2028 como instrução de entrega (Lei 73-A/2025, art. 95.º, n.º 2) |
+| Obrigação de relato anual | IES eletrónica: regra ordinária até 15 de julho do ano seguinte (período de 2026: 15 de julho de 2027), mesmo não útil; período não civil: dia 15 do 7.º mês; confirmar prazos de cessação e extensões válidas (CIRC art. 121.º) |
 | Autoridade tributária | AT (Autoridade Tributária e Aduaneira) |
 | Ordem profissional | OCC (Ordem dos Contabilistas Certificados) |
 | Contabilista certificado | As entidades que possuam ou devam possuir contabilidade organizada precisam de um contabilista certificado: só ele pode assumir a responsabilidade técnica e assinar as demonstrações financeiras e as declarações fiscais (Estatuto da OCC, art. 10.º, n.º 1, al. b)) |
 | Atraso máximo na contabilidade | 90 dias, contados do último dia do mês a que as operações respeitam (CIRC art. 123.º, n.º 3) |
-| Período de conservação de documentos | 10 anos (DL 28/2019, art. 19.º, n.º 1; CIVA art. 52.º, n.º 1) |
+| Período de conservação de documentos | IVA: 10 anos civis subsequentes; para registos/documentos de regularizações de bens de investimento do art. 51.º, contar da última regularização dos arts. 24.º/25.º; verificar ainda o DL 28/2019 e prazos especiais |
 
 ## Ask the client first
 
@@ -60,7 +62,7 @@ Figures below were found on 2026-11-14 on the Portal das Finanças, the CNC, the
 | Category B simplified regime: yearly gross income not above | EUR 200,000 | 2026 | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs28.aspx |
 | Maximum delay in organised accounts | 90 days from the end of the month | 2026 | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/Pages/irc123.aspx |
 | Retention of books and supporting documents | 10 years | 2026 | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/iva52.aspx |
-| IES deadline | 15 July | 2026 | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/Pages/irc121.aspx |
+| IES ordinary deadline for calendar2026 period | 15 July 2027, even if not a working day; valid extensions prevail | 2026 | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/Pages/irc121.aspx |
 | IRC general rate, periods starting in 2026 / SME rate on the first EUR 50,000 | 19% / 15% | 2026 | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/Pages/irc87.aspx |
 | Autonomous tax: representation expenses | 10% | 2026 | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/Pages/irc88.aspx |
 | Autonomous tax: car costs, purchase cost below EUR 37,500 / EUR 37,500 to below EUR 45,000 / EUR 45,000 or more | 8% / 25% / 32% | 2026 | same |
@@ -73,16 +75,18 @@ Figures below were found on 2026-11-14 on the Portal das Finanças, the CNC, the
 ## The method, step by step
 
 
-1. **Set the regime.** Companies always keep organised accounts with a contabilista certificado; a self-employed person may stay in the simplified regime while gross income stays within EUR 200,000 (CIRS art. 28).
+1. **Set the regime.** Confirm the entity is within SNC/CIRC123 or the applicable individual rules and identify the contabilista certificado responsible. For category B, check the prior-period EUR 200,000 test, current option and exit history under CIRS28; separately establish any SNC exemption. A current income estimate alone does not determine the regime.
 2. **Use the Código de Contas** (Portaria 218/2015) and the size-category standard; keep entries no more than 90 days behind (CIRC art. 123(3)).
 3. **Book revenue and expenses** under the rules below, flagging non-deductible items and autonomous-tax items (CIRC arts 23-A and 88) for the Modelo 22.
-4. **Depreciate** fixed assets at the Decreto Regulamentar 25/2009 rates, straight line.
+4. **Depreciate** fixed assets using the applicable accounting method and tax limits; distinguish NC-ME straight-line accounting from any permitted tax declining-balance method below.
 5. **Reconcile** bank accounts monthly and send the monthly invoice data (SAF-T(PT) or real time) by the 5th (`portugal-einvoice`).
-6. **Close the year**: prepare the statements in the Portaria 220/2015 models, file the IES by 15 July, and keep everything for 10 years.
+6. **Close the year**: prepare the statements in the Portaria 220/2015 models, file the IES by the applicable following-year deadline, and keep everything for 10 years.
 
 ### Plano de Contas Padrão (Código de Contas SNC)
 
-O Código de Contas da Portaria n.º 218/2015 é obrigatório para as entidades sujeitas ao SNC e está estruturado em 8 classes. As contas abaixo seguem a numeração e as designações da Portaria. Algumas contas não existem para as microentidades (ex.: 37 Ativos biológicos) e a Portaria assinala-o no Quadro Síntese.
+O Código de Contas da Portaria n.º 218/2015 é obrigatório para as entidades sujeitas ao SNC e está estruturado em 8 classes. As contas abaixo seguem a numeração e as designações da Portaria. Algumas contas não existem para as microentidades (ex.: 37 Ativos biológicos) e a Portaria assinala-o no Quadro Síntese. Na tabela oficial, a linha 6811 está impressa sem designação. Não atribuir a essa linha uma designação oficial de «IMI» ou «impostos diretos»; distinguir as subcontas internas da entidade do Código publicado.
+
+A tabela seguinte mostra contas de base, não uma lista automaticamente utilizável por toda microentidade. Aplicar os ajustamentos específicos da Portaria: entre outros, as contas 37, 42, 46, 57, 66, 77, 274 e 8122 não são contas de base aplicáveis às ME; a conta 14 tem a designação simplificada «Outros». A existência de um código não decide a norma de reconhecimento nem a dedução fiscal.
 
 #### Classe 1: Meios Financeiros Líquidos
 
@@ -159,7 +163,7 @@ O Código de Contas da Portaria n.º 218/2015 é obrigatório para as entidades 
 | 35 | Subprodutos, desperdícios, resíduos e refugos | Subprodutos e desperdícios |
 | 36 | Produtos e trabalhos em curso | Produção em curso |
 | 37 | Ativos biológicos | Ativos biológicos (conta inexistente para as microentidades) |
-| 38 | Reclassificação e regularização de inventários | Reclassificação e regularização |
+| 38 | Reclassificação e regularização de inventários e ativos biológicos | Nas ME: reclassificação e regularização de inventários |
 | 39 | Adiantamentos por conta de compras | Adiantamentos por conta de compras |
 
 #### Classe 4: Investimentos (Ativos Fixos)
@@ -215,7 +219,7 @@ O Código de Contas da Portaria n.º 218/2015 é obrigatório para as entidades 
 
 | Código | Conta | Descrição |
 | --- | --- | --- |
-| 61 | Custo das mercadorias vendidas e das matérias consumidas (CMVMC) | Custo dos inventários vendidos e consumidos |
+| 61 | Custo dos inventários vendidos e das matérias consumidas | No Quadro Síntese: custo das mercadorias vendidas e das matérias consumidas (CMVMC) |
 | 62 | Fornecimentos e serviços externos (FSE) | Fornecimentos e serviços externos |
 | 621 | Subcontratos | Subcontratos |
 | 622 | Serviços especializados | Serviços especializados |
@@ -331,10 +335,10 @@ O Código de Contas da Portaria n.º 218/2015 é obrigatório para as entidades 
 
 #### Regras-Chave
 
-- **Rédito da venda de bens**: Reconhecido quando, entre outras condições, a entidade transferiu para o comprador os riscos e vantagens significativos da propriedade dos bens (NCRF 20, § 14; NC-ME 12.4). Para efeitos fiscais, considera-se em geral realizado na data da entrega ou expedição ou, se anterior, na da transferência de propriedade (CIRC art. 18.º, n.º 3, al. a)).
-- **Rédito de prestação de serviços**: Pela fase de acabamento quando o desfecho pode ser estimado com fiabilidade; caso contrário, só até ao limite dos gastos recuperáveis (NC-ME 12.6). Fiscalmente, na data de conclusão do serviço, exceto serviços continuados ou com mais de um ato, que são imputados proporcionalmente à execução (CIRC art. 18.º, n.º 3, al. b)).
+- **Rédito da venda de bens**: Reconhecido apenas quando cumulativamente passam os riscos e vantagens significativos ao comprador, não se mantém envolvimento de gestão/controlo efetivo, o rédito e os custos são mensuráveis com fiabilidade e são prováveis os benefícios económicos (NCRF 20, § 14; NC-ME 12.4). Para efeitos fiscais, considera-se em geral realizado na data da entrega ou expedição ou, se anterior, na da transferência de propriedade (CIRC art. 18.º, n.º 3, al. a)).
+- **Rédito de prestação de serviços**: Na NC-ME, pela fase de acabamento apenas se forem fiavelmente mensuráveis o rédito, a fase de acabamento e os custos incorridos/para concluir, e se forem prováveis os benefícios económicos (12.5); se o desfecho não puder ser estimado com fiabilidade, só até aos gastos reconhecidos que sejam recuperáveis (12.6). Fiscalmente, na data de conclusão do serviço, exceto serviços continuados ou com mais de um ato, que são imputados proporcionalmente à execução (CIRC art. 18.º, n.º 3, al. b)).
 - **NC-ME (microentidades)**: Aplica as mesmas condições de reconhecimento: bens quando os riscos e vantagens passam ao comprador; serviços pela fase de acabamento (NC-ME 12.4 a 12.6).
-- **IVA e prazo da fatura**: O imposto torna-se exigível nos termos do art. 7.º do CIVA. A fatura deve ser emitida o mais tardar no 5.º dia útil seguinte ao momento em que o imposto é devido (CIVA art. 36.º, n.º 1, al. a)), ou na data do recebimento, em caso de pagamento antecipado (al. c)).
+- **IVA e prazo da fatura**: Distinguir o facto gerador do art. 7.º da exigibilidade do art. 8.º do CIVA: havendo obrigação de faturar, em regra a exigibilidade ocorre na emissão tempestiva, no fim do prazo se a fatura for tardia, ou no recebimento antecipado, pelo montante recebido. O art. 36.º prevê o 5.º dia útil seguinte ao facto gerador; nas prestações intracomunitárias de serviços abrangidas pela alínea b), o dia 15 do mês seguinte; no pagamento antecipado ou coincidente com o facto gerador, a data do recebimento. IVA de caixa e operações especiais seguem os seus próprios testes; usar portugal-vat-return e portugal-einvoice, sem decidir pela data do extrato bancário.
 
 #### Regime Simplificado para Trabalhadores Independentes (Categoria B do IRS)
 
@@ -343,19 +347,20 @@ O Código de Contas da Portaria n.º 218/2015 é obrigatório para as entidades 
 - **Coeficiente 0,15**: Vendas de mercadorias e produtos, operações com criptoativos (exceto mineração), e serviços de restauração, bebidas e hotelaria (com exceções para o alojamento local)  _(artigo 31.º, n.º 1, al. a), do CIRS)_
 - **Coeficiente 0,35**: Prestações de serviços não previstas nas alíneas anteriores  _(artigo 31.º, n.º 1, al. c), do CIRS)_
 - **Coeficiente 0,10**: Subsídios destinados à exploração e restantes rendimentos da categoria B não previstos nas outras alíneas (não se aplica às prestações de serviços)  _(artigo 31.º, n.º 1, al. f), do CIRS)_
+- **Serviços a sociedades relacionadas**: Coeficiente 1 para serviços do sócio a sociedade transparente e para as sociedades abrangidas pelo art. 31.º, n.º 1, al. g): participação individual direta/indireta de pelo menos 5%, ou familiar prevista na lei de pelo menos 25%, durante mais de 183 dias do período. Não aplicar automaticamente 0,75/0,35 nesses casos.
 - **Outros coeficientes**: 0,95 (mineração de criptoativos, propriedade intelectual, rendimentos de capitais e prediais imputáveis), 0,30 (subsídios não destinados à exploração), 0,50 (alojamento local em moradia ou apartamento em área de contenção)  _(artigo 31.º, n.º 1, als. d), e) e h), do CIRS)_
 - **Registos no regime simplificado**: Sem contabilidade organizada. O titular regista as faturas emitidas e recebidas (registos do art. 50.º, n.º 1, als. a) a c), do CIVA) e, em separado, os reembolsos de despesas feitas por conta do cliente; os lançamentos são feitos no prazo máximo de 60 dias  _(artigo 116.º, n.os 1 e 4, do CIRS)_. Ficam dispensados os titulares isentos ao abrigo do art. 53.º do CIVA que emitam faturas só pelas aplicações da AT (art. 116.º, n.º 5, al. b))
 - **Saída do regime simplificado**: Só cessa quando o limite de 200.000 EUR é ultrapassado em dois períodos consecutivos, ou num só período em mais de 25 %; nesse caso, a contabilidade organizada aplica-se a partir do período seguinte  _(artigo 28.º, n.º 6, do CIRS)_
 - **Opção pela contabilidade organizada**: Na declaração de início de atividade ou até ao fim de março do ano em que se pretende mudar; a opção mantém-se até nova declaração de alterações (já não existe o prazo mínimo de 3 anos)  _(artigo 28.º, n.os 3 a 5, do CIRS)_
 - **Contabilidade organizada**: Quem não está no regime simplificado tem de dispor de contabilidade organizada, aplicando-se o art. 123.º do CIRC  _(artigo 117.º do CIRS)_
 
-Para titulares do regime de Residente Não Habitual (RNH) ou do Incentivo Fiscal à Investigação Científica e Inovação (IFICI), consulte a skill pt-nhr-ifici para o tratamento específico desses regimes. Para o cálculo do IRS da categoria B, consulte a skill pt-income-tax.
+Para titulares do regime de Residente Não Habitual (RNH) ou do Incentivo Fiscal à Investigação Científica e Inovação (IFICI), consulte a skill pt-nhr-ifici para o tratamento específico desses regimes. Para o cálculo do IRS da categoria B, consulte a skill pt-income-tax. Os coeficientes não são, por si sós, o apuramento final: confirmar os ajustamentos aplicáveis de contribuições, despesas e início de atividade em pt-income-tax.
 
 ### Classificação de Gastos
 
 #### Gastos Dedutíveis (IRC)
 
-Um gasto é dedutível quando é suportado para obter ou garantir os rendimentos sujeitos a IRC e está documentado; as exceções estão no art. 23.º-A do CIRC.
+Um gasto deve ser incorrido ou suportado para obter ou garantir rendimentos sujeitos a IRC e estar documentalmente comprovado; aplicar ainda as exclusões do art. 23.º-A e os limites específicos, não apenas a rubrica da tabela. Nas aquisições de bens/serviços, o documento identifica fornecedor e adquirente, NIF quando exigidos, quantidade/designação, contraprestação e data; se o fornecedor estiver obrigado a faturar, o comprovativo tem de assumir a forma de fatura (art. 23.º, n.os 3, 4 e 6).
 
 **Gastos Dedutíveis (IRC)**
 
@@ -383,9 +388,9 @@ Um gasto é dedutível quando é suportado para obter ou garantir os rendimentos
 | IRC, incluindo as tributações autónomas | Não dedutível (al. a)) |
 | Despesas não documentadas | Não dedutíveis (al. b)) + tributação autónoma de 50 % (art. 88.º, n.º 1) |
 | Multas, coimas e juros compensatórios e moratórios por infrações não contratuais | Não dedutíveis (al. e)) |
-| Ajudas de custo e km em viatura própria não faturados a clientes, sem mapa de controlo por pagamento | Não dedutíveis (al. h)) |
+| Ajudas de custo e km em viatura própria não faturados a clientes, sem mapa de controlo por pagamento | Não dedutíveis, exceto na parte tributada em IRS do beneficiário; mapa com locais, tempo, objetivo e, para viatura própria, veículo/proprietário e quilómetros (al. h)) |
 | Depreciações e rendas de viaturas ligeiras de passageiros acima do limite da Portaria 467/2010 | Não dedutíveis na parte excedente (art. 34.º, n.º 1, al. e); art. 23.º-A, n.º 1, al. i)) |
-| Pagamentos a entidades em regime fiscal claramente mais favorável | Não dedutíveis, salvo prova de que as operações foram efetivamente realizadas e não têm caráter anormal nem montante exagerado (al. r)) |
+| Pagamentos a residentes em regime fiscal claramente mais favorável ou para contas em instituições aí residentes/domiciliadas | Não dedutíveis, salvo prova de operações efetivas, sem caráter anormal nem montante exagerado; pagamentos indiretos conhecidos ou que devessem ser conhecidos também abrangidos; relações especiais podem fazer presumir conhecimento (al. r), n.º 7) |
 | Despesas de representação e encargos com viaturas | Dedutíveis, mas sujeitos a tributação autónoma (art. 88.º) |
 
 #### Tributação Autónoma
@@ -401,13 +406,15 @@ Tributação adicional incidente sobre determinados gastos, devida ainda que a e
 | Encargos com viaturas, custo de 37.500 EUR a menos de 45.000 EUR (al. b)) | 25 % |
 | Encargos com viaturas, custo igual ou superior a 45.000 EUR (al. c)) | 32 % |
 | Híbridos plug-in elegíveis e viaturas a GNV, mesmos escalões (art. 88.º, n.º 18) | 2,5 % / 7,5 % / 15 % |
-| Viaturas exclusivamente elétricas (art. 88.º, n.º 20) | 0 % até ao custo fixado na Portaria 467/2010 (62.500 EUR); 10 % se o custo de aquisição exceder esse valor |
+| Viaturas exclusivamente elétricas (art. 88.º, n.º 20) | Só ficam sujeitas por este número se o custo exceder 62.500 EUR e não houver exclusão do n.º 6; taxa-base 10 %, com o teste de agravamento aplicável em separado |
 | Despesas não documentadas (art. 88.º, n.os 1 e 2) | 50 % (70 % se a entidade for isenta ou não exercer a título principal atividade comercial, industrial ou agrícola) |
-| Ajudas de custo e km em viatura própria não faturados a clientes (art. 88.º, n.º 9) | 5 % |
-| Pagamentos a entidades em regime fiscal claramente mais favorável (art. 88.º, n.º 8) | 35 % (55 % para as entidades do n.º 2) |
+| Ajudas de custo e km em viatura própria ao serviço do empregador, não faturados a clientes (art. 88.º, n.º 9) | 5 %, exceto na parte tributada em IRS do beneficiário |
+| Pagamentos a residentes em regime fiscal claramente mais favorável ou para contas em instituições aí residentes/domiciliadas (art. 88.º, n.º 8) | 35 % (55 % para entidades do n.º 2), salvo prova de operações efetivas sem caráter anormal ou montante exagerado |
 | Agravamento em período com prejuízo fiscal (art. 88.º, n.º 14) | +10 pontos percentuais, exceto no período de início de atividade e no seguinte e, em 2026, nas situações do art. 95.º, n.º 5, da Lei 73-A/2025 (ver pt-corporate-tax) |
 
-Os encargos com viaturas incluem depreciações, rendas ou alugueres, seguros, manutenção e conservação, combustíveis e impostos sobre a posse ou utilização (art. 88.º, n.º 5). As taxas dos n.os 7, 9, 11 e 13 e o agravamento não se aplicam a sujeitos passivos no regime simplificado do IRC (art. 88.º, n.º 16).
+Os encargos com viaturas incluem depreciações, rendas ou alugueres, seguros, manutenção e conservação, combustíveis e impostos sobre a posse ou utilização (art. 88.º, n.º 5). Confirmar a exclusão para exploração de serviço público de transportes, aluguer na atividade normal ou acordo de tributação do uso pessoal nos termos do art. 88.º, n.º 6; não tributar automaticamente todo o custo de compra. As taxas dos n.os 7, 9, 11 e 13 e o agravamento não se aplicam a sujeitos passivos no regime simplificado do IRC (art. 88.º, n.º 16).
+
+Em 2026, a exceção transitória ao agravamento de 10 pontos aplica-se se houve lucro tributável em um dos três períodos anteriores e as declarações dos artigos 120.º e 121.º dos dois períodos anteriores foram cumpridas nos termos legais, ou se 2026 corresponde ao início de atividade ou a um dos dois períodos seguintes. No RETGS, o teste usa o prejuízo do grupo (art. 88.º e regra transitória de 2026). Não presumir que toda empresa com prejuízo beneficia da exceção.
 
 ### Limiares Ativo vs Gasto
 
@@ -417,15 +424,15 @@ Os encargos com viaturas incluem depreciações, rendas ou alugueres, seguros, m
 
 | Regra | Detalhe |
 | --- | --- |
-| Capitalização | Um ativo fixo tangível é reconhecido quando é detido para uso na produção, fornecimento, arrendamento ou fins administrativos e se espera que seja usado durante mais de um período (NC-ME 7.1) |
+| Capitalização | Na NC-ME, reconhecer um ativo fixo tangível apenas se forem prováveis benefícios económicos futuros e o custo/valor puder ser mensurado com fiabilidade (3.3), além de ser detido para produção, fornecimento, arrendamento ou fins administrativos e uso esperado durante mais de um período (7.1) |
 | Elementos de reduzido valor | Ativos com custo unitário até 1.000 EUR podem ser totalmente depreciados num só período de tributação, salvo se fizerem parte de um conjunto que deva ser depreciado como um todo; constam do mapa de depreciações numa linha própria (DR 25/2009, art. 19.º) |
 | Dispêndio subsequente | Componentes, grandes reparações e beneficiações reconhecidos como ativo são depreciáveis (CIRC art. 29.º, n.º 5); a sua taxa calcula-se pela vida útil esperada (art. 31.º, n.º 6) |
 
 #### Taxas de Depreciação (Decreto Regulamentar n.º 25/2009: Tabela II, taxas genéricas)
 
-**Taxas de Depreciação (Decreto Regulamentar n.º 25/2009: Tabela II)**  _(DR 25/2009, Tabela II, texto original no Diário da República; única alteração às tabelas: código 2250, Lei 82-D/2014)_
+**Taxas de Depreciação (Decreto Regulamentar n.º 25/2009: Tabela II)**  _(Trechos originais da Tabela II, com o enquadramento fiscal atual; não constitui um histórico exaustivo de alterações de todos os códigos.)_
 
-As taxas da Tabela I (por setor de atividade) prevalecem para o equipamento específico do setor; a Tabela II aplica-se aos bens comuns. A vida útil máxima resulta da quota mínima (metade da taxa).
+As taxas da Tabela I (por setor de atividade) prevalecem para o equipamento específico do setor; a Tabela II aplica-se aos bens comuns. A vida útil máxima resulta da quota mínima (metade da taxa). Os prazos em anos abaixo são indicações arredondadas obtidas das taxas; não são uma regra autónoma de arredondamento fiscal nem substituem a vida útil e os limites aplicáveis ao bem concreto.
 
 | Tipo de ativo (código Tabela II) | Método | Taxa máxima anual | Vida útil mínima / máxima |
 | --- | --- | --- | --- |
@@ -442,9 +449,11 @@ As taxas da Tabela I (por setor de atividade) prevalecem para o equipamento espe
 | Mobiliário (2430) | Linha reta | 12,5 % | 8 / 16 anos |
 | Máquinas de escrever, de calcular, de contabilidade e de fotocopiar (2275) | Linha reta | 20 % | 5 / 10 anos |
 | Ferramentas e utensílios (2265) | Linha reta | 25 % | 4 / 8 anos |
-| Goodwill adquirido numa concentração de atividades empresariais | Partes iguais | 1/15 por período (gasto fiscal nos primeiros 15 períodos, para goodwill reconhecido em períodos iniciados em ou após 1 de janeiro de 2024) | 15 anos |
+| Goodwill adquirido numa concentração de atividades empresariais | Partes iguais | 1/15 por período (gasto fiscal nos primeiros 15 períodos, para goodwill reconhecido em períodos iniciados em ou após 1 de janeiro de 2024) | 15 anos, sujeito às condições e exclusões do art. 45.º-A |
 
-Limites ao custo de viaturas ligeiras de passageiros para efeitos de depreciação (Portaria 467/2010, art. 1.º, n.º 4): 62.500 EUR (elétricas), 50.000 EUR (híbridas plug-in), 37.500 EUR (GPL ou GNV), 25.000 EUR (restantes). A parte do custo acima do limite não é depreciável fiscalmente (CIRC art. 34.º, n.º 1, al. e)).
+O goodwill exige aquisição em concentração, reconhecimento autónomo nas contas individuais e as condições do art. 45.º-A: excluem-se as operações no regime especial do art. 74.º, goodwill de participações sociais, aquisições a entidades em jurisdição fiscalmente favorecida ou com relações especiais. Não aplicar automaticamente a regra de 15 períodos ao goodwill anterior a 2024.
+
+Limites ao custo de viaturas ligeiras de passageiros adquiridas em períodos iniciados em ou após 1 de janeiro de 2015 para efeitos de depreciação (Portaria 467/2010, art. 1.º, n.º 4): 62.500 EUR (elétricas), 50.000 EUR (híbridas plug-in), 37.500 EUR (GPL ou GNV), 25.000 EUR (restantes). A parte do custo acima do limite não é depreciável fiscalmente (CIRC art. 34.º, n.º 1, al. e)).
 
 #### Regras-Chave
 
@@ -458,11 +467,13 @@ Limites ao custo de viaturas ligeiras de passageiros para efeitos de depreciaç�
 
 ### Modelo da Demonstração de Resultados (por Naturezas)
 
-As entidades sujeitas ao SNC apresentam a demonstração dos resultados por naturezas; a demonstração por funções é facultativa (DL 158/2009, art. 11.º, n.os 1 e 2). Linhas do modelo reduzido da Portaria 220/2015 (as subtotais "EBITDA" e "EBIT" correspondem às linhas oficiais indicadas):
+As entidades sujeitas ao SNC apresentam a demonstração dos resultados por naturezas; a demonstração por funções é adicional facultativa (DL 158/2009, art. 11.º, n.os 1 e 2). O esquema abaixo serve para organização do trabalho, não como lista obrigatória de linhas para toda entidade. Escolher os modelos da Portaria 220/2015: anexos1–6 para o normativo geral,7–10 para pequenas entidades e18–19 para microentidades. Adicionar linhas relevantes e retirar linhas só quando não exista quantia em simultâneo em todas as datas de relato; não transpor linhas de justo valor/impostos diferidos para uma ME automaticamente.
 
-#### Por Naturezas (modelo padrão para todas as entidades sujeitas ao SNC)
+#### Por Naturezas (esquema de trabalho; selecionar o modelo aplicável)
 
 **Modelo Demonstração de Resultados por Naturezas**
+
+Excerto ilustrativo, não exaustivo. O modelo completo inclui também resultado de atividades descontinuadas, atribuição do resultado em contas consolidadas e resultado por ação básico, quando aplicáveis. Selecionar o anexo adequado à categoria e ao tipo de contas.
 
 ```
 Vendas e serviços prestados                                      xxx
@@ -500,7 +511,7 @@ Resultado líquido do período                                     xxx
 
 ### Modelo do Balanço
 
-Portugal utiliza o formato vertical com classificação corrente/não corrente (Portaria 220/2015). Linhas principais do modelo:
+A Portaria 220/2015 apresenta modelos verticais com classificação corrente/não corrente. O esquema seguinte é um excerto não exaustivo: selecionar o anexo adequado e incluir as demais linhas aplicáveis, nomeadamente interesses que não controlam e passivos não correntes detidos para venda, se relevantes. Não constitui formulário de entrega.
 
 #### Modelo
 
@@ -585,11 +596,13 @@ TOTAL DO CAPITAL PRÓPRIO E PASSIVO                            xxx
 
 #### Extratos bancários
 
-Os bancos portugueses (Millennium BCP, Caixa Geral de Depósitos, Novo Banco, Santander, BPI, ActivoBank e outros) disponibilizam extratos exportáveis. O formato e os campos variam por banco e por canal: confirme com o cliente o ficheiro que o seu banco entrega (CSV, OFX ou PDF) antes de importar.
+Para Millennium BCP, Caixa Geral de Depósitos, Novo Banco, Santander, BPI, ActivoBank ou outro banco, pedir ao cliente o extrato e confirmar o formato/campos efetivamente fornecidos no seu canal (CSV, OFX ou PDF) antes de importar. Não presumir que todos os canais disponibilizam os mesmos formatos.
 
 #### Descrições Habituais de Movimentos
 
 **Descrições Habituais de Movimentos** (padrões práticos, não normas)
+
+São hipóteses para procurar o documento e reconciliar o movimento; não lançar automaticamente por texto do banco nem inferir dedução em IRC ou IVA. Confirmar montante, entidade, período, natureza e divisão de pagamentos mistos.
 
 | Padrão | Classificação |
 | --- | --- |
@@ -619,8 +632,9 @@ O DL 126-B/2025 alterou o art. 9.º do DL 158/2009 e aplica-se às demonstraçõ
 | Média entidade | ≤ 25.000.000 EUR (antes: 20.000.000 EUR) | ≤ 50.000.000 EUR (antes: 40.000.000 EUR) | ≤ 250 |
 | Grande entidade | Ultrapassa dois dos três limites da média entidade; as entidades de interesse público são sempre grandes | | |
 
+- **Volume de negócios líquido**: Deduzir descontos/abatimentos, IVA e impostos diretamente ligados. Se este valor não representar a atividade, presumindo-se tal quando é inferior a 75% dos rendimentos totais, adicionar outros rendimentos de transações operacionais com terceiros nos termos do art. 2.º, n.º 2.
 - **Regra dos 2 de 3 critérios**: Cada categoria abrange as entidades que, à data do balanço, não ultrapassem dois dos três limites (DL 158/2009, art. 9.º). Os limites reportam-se ao período imediatamente anterior; a entidade só sai da categoria quando ultrapassa dois dos três limites em dois períodos consecutivos, a partir do terceiro período, e regressa quando deixa de os ultrapassar em dois períodos consecutivos (art. 9.º-A).
-- **Grupos**: Pequenos grupos: balanço 7.500.000 EUR, volume de negócios 15.000.000 EUR, 50 empregados; grupos médios: 25.000.000 EUR, 50.000.000 EUR, 250 empregados (art. 9.º-B, na redação do DL 126-B/2025).
+- **Grupos**: Pequenos grupos: balanço 7.500.000 EUR, volume de negócios 15.000.000 EUR, 50 empregados; grupos médios: 25.000.000 EUR, 50.000.000 EUR, 250 empregados (art. 9.º-B, na redação do DL 126-B/2025). Excluir as categorias menores antes de testar a seguinte; testar empresa-mãe e subsidiárias em base consolidada na data do balanço da mãe, com as regras temporais do art. 9.º-A. Os limites financeiros aumentam 20% somente quando se verificam cumulativamente as condições legais de não compensação de participações e não eliminação das operações/saldos/resultados intragrupo (atuais n.os 4 e 5); não aplicar o aumento por defeito.
 
 #### Normas Aplicáveis
 
@@ -635,14 +649,14 @@ O DL 126-B/2025 alterou o art. 9.º do DL 158/2009 e aplica-se às demonstraçõ
 #### Simplificações NC-ME (Microentidades)
 
 - **Demonstrações financeiras**: Balanço e demonstração dos resultados (modelos reduzidos); sem demonstração dos fluxos de caixa nem das alterações no capital próprio (DL 158/2009, art. 11.º, n.º 3)
-- **Anexo**: A microentidade fica dispensada do anexo se divulgar, no fim do balanço, os compromissos e garantias fora do balanço, os adiantamentos e créditos a membros dos órgãos sociais e as demais informações do art. 11.º, n.º 4
+- **Anexo**: A dispensa da microentidade exige, quando aplicável, divulgar no fim do balanço os compromissos financeiros, garantias e contingências fora do balanço, natureza/forma das garantias reais e, separadamente, pensões e compromissos com coligadas/associadas; adiantamentos/créditos aos órgãos sociais com juros, condições, reembolsos, amortizações/renúncias e garantias assumidas por categoria; e as informações de ações/quotas próprias do art. 66.º, n.º 5, al. d), do CSC. Não aplicar um alegado limite genérico de 15 rubricas (art. 11.º, n.º 4).
 - **Mensuração de ativos**: Ativos fixos tangíveis ao custo, deduzido da depreciação acumulada (NC-ME 7.6); sem revalorizações; depreciação sempre em linha reta (NC-ME 7.14)
 - **Impostos sobre o rendimento**: Método do imposto a pagar, sem impostos diferidos; inclui as tributações autónomas (NC-ME 16.1 e 16.2)
 - **Locações**: A NC-ME distingue locações financeiras e operacionais. O locatário reconhece a locação financeira como ativo e passivo (NC-ME 9.5); as rendas de locações operacionais são gasto em linha reta durante o prazo (NC-ME 9.8)
 
 #### Empresário em Nome Individual (Trabalhador Independente)
 
-- **Dispensa do SNC**: Pessoas singulares com atividade comercial, industrial ou agrícola cujo volume de negócios médio dos últimos três anos não exceda 200.000 EUR (DL 158/2009, art. 10.º, n.º 1)
+- **Dispensa do SNC**: Pessoas singulares com atividade comercial, industrial ou agrícola cujo volume de negócios médio dos últimos três anos não exceda 200.000 EUR (DL 158/2009, art. 10.º, n.º 1); no início de atividade, valor anualizado estimado (n.º 3); ultrapassado o limite, SNC a partir do período seguinte (n.º 5). Este teste não se confunde com o limite de rendimentos da categoria B do CIRS.
 - **Regime simplificado**: Até 200.000 EUR de rendimentos da categoria B no ano anterior (CIRS art. 28.º, n.º 2); tributação pela aplicação dos coeficientes do art. 31.º; sem contabilidade organizada, apenas os registos do art. 116.º do CIRS
 - **Contabilidade organizada facultativa/obrigatória**: Por opção (art. 28.º, n.º 3) ou quando o regime simplificado cessa (art. 28.º, n.º 6)
 - **Contabilista certificado**: Obrigatório quando há contabilidade organizada, porque só ele pode assumir a regularidade técnica e assinar as declarações fiscais baseadas na contabilidade (Estatuto da OCC, art. 10.º, n.º 1, al. b))
@@ -653,7 +667,7 @@ Para o tratamento do regime de Residente Não Habitual (RNH) e do Incentivo Fisc
 
 #### Imposto sobre o Rendimento das Pessoas Coletivas (IRC)
 
-- **IES integra dados contabilísticos e fiscais**: A IES cumpre num só envio a declaração anual de informação contabilística e fiscal, o registo da prestação de contas, a informação estatística ao INE, ao Banco de Portugal e à DGAE e a confirmação do beneficiário efetivo (Portaria 191/2025/1, preâmbulo; DL 8/2007, art. 2.º). Entrega até 15 de julho (CIRC art. 121.º, n.º 2); se o período não for o ano civil, até ao dia 15 do 7.º mês após o fim do período (n.º 3)
+- **IES e obrigações integradas**: A declaração anual tem o prazo ordinário do art. 121.º do CIRC: 15 de julho do ano seguinte, ou dia 15 do 7.º mês para período não civil, sem prejuízo de cessação/extensões. Confirmar o âmbito atual de cada obrigação integrada de contas, estatística e beneficiário efetivo antes de considerar que um envio as cumpriu a todas; a lista histórica não constitui essa confirmação (DL 8/2007, art. 2.º).
 - **Modelo 22**: Até ao último dia de maio (CIRC art. 120.º, n.º 1); período diferente do ano civil: até ao último dia do 5.º mês após o fim do período (n.º 2)
 - **Resultado fiscal e Quadro 07**: O resultado fiscal parte do resultado contabilístico (conta 811/818) com as correções fiscais no Quadro 07 da Modelo 22
 - **Principais correções fiscais**: Tributação autónoma, gastos não dedutíveis do art. 23.º-A, depreciações acima das quotas máximas, benefícios fiscais (SIFIDE II, RFAI, DLRR). Ver pt-corporate-tax
@@ -669,17 +683,17 @@ Utilize a skill pt-corporate-tax para o apuramento do IRC e a skill pt-income-ta
 - **Taxas no continente**: 6 % (Lista I), 13 % (Lista II), 23 % (restantes) (CIVA art. 18.º, n.º 1)
 - **Taxas nos Açores**: 4 % / 9 % / 16 %, fixadas pela Região ao abrigo do CIVA art. 18.º, n.º 3 (AT, Ofício Circulado 25045/2024; ver portugal-vat-return)
 - **Taxas na Madeira**: 4 % / 12 % / 22 % (AT, Ofício Circulado 25045/2024; ver portugal-vat-return)
-- **Conservação dos registos de IVA**: 10 anos civis subsequentes (CIVA art. 52.º, n.º 1)
+- **Conservação dos registos de IVA**: 10 anos civis subsequentes (CIVA art. 52.º, n.º 1); os registos do art. 51.º e documentos anexos contam o prazo desde a última regularização dos arts. 24.º e 25.º (n.º 2)
 
 Utilize a skill portugal-vat-return para detalhes da submissão.
 
 #### Faturação, comunicação de faturas e SAF-T (PT)
 
-- **Programa de faturação certificado**: Os sujeitos passivos com sede, estabelecimento estável ou domicílio em Portugal são obrigados a usar exclusivamente programas certificados pela AT quando se verifique qualquer uma destas três condições: a) volume de negócios superior a 50.000 EUR no ano civil anterior (no ano de início de atividade com período inferior ao ano civil, o volume de negócios anualizado); b) utilizem programas informáticos de faturação; c) estejam obrigados a ter contabilidade organizada ou tenham optado por ela (DL 28/2019, art. 4.º, n.º 1). Se o programa estiver inoperacional, emitem documentos pré-impressos em tipografia autorizada e recuperam-nos depois para o programa (art. 4.º, n.º 4). Desde 1 de julho de 2025 qualquer sujeito passivo pode, em alternativa, usar as aplicações de faturação da AT, e quem pratique uma só operação tributável tem de as usar (art. 4.º-A, n.os 1 e 2, aditado pelo DL 49/2025). Fora destes casos, a fatura pode ser processada em documentos pré-impressos em tipografia autorizada (art. 3.º); outros meios eletrónicos, como máquinas registadoras, só servem para faturas simplificadas do art. 40.º do CIVA (art. 4.º, n.º 5)
-- **Comunicação dos elementos das faturas (e-fatura)**: Até ao dia 5 do mês seguinte ao da emissão, em tempo real, por ficheiro SAF-T (PT) ou por inserção no Portal das Finanças (DL 198/2012, art. 3.º, n.os 1 e 2). Quem está obrigado a produzir o SAF-T (PT) usa o envio em tempo real ou o ficheiro (art. 3.º, n.º 3)
-- **Comunicação de inventários**: Entidades com contabilidade organizada obrigadas a inventário comunicam o inventário até 31 de janeiro (DL 198/2012, art. 3.º-A, n.º 1); dispensadas as que estão no regime simplificado (n.º 3). Para os períodos iniciados em ou após 1 de janeiro de 2026, quem não está obrigado a inventário permanente fica dispensado de valorizar o inventário nessa comunicação (Lei 73-A/2025, art. 95.º, n.º 1, al. b))
-- **SAF-T (PT) da contabilidade**: A submissão do ficheiro, nos termos da Portaria 31/2019, só se aplica aos períodos de 2027 e seguintes, a entregar em 2028 ou em anos seguintes. Não há ficheiro a entregar para o período de 2026 (Lei 73-A/2025, art. 95.º, n.º 2). A IES de 2026 não depende do ficheiro (Portaria 191/2025/1, art. 3.º, n.º 2)
-- **Faturas em PDF**: Até 31 de dezembro de 2026 as faturas em PDF são aceites como faturas eletrónicas para todos os efeitos fiscais (Lei 73-A/2025, art. 95.º, n.º 3). Ver portugal-einvoice
+- **Programa de faturação certificado**: Sem prejuízo da alternativa das aplicações da AT prevista no art. 4.º-A, os sujeitos passivos abrangidos são obrigados a usar programas certificados quando se verifique qualquer uma destas três condições: a) volume de negócios superior a 50.000 EUR no ano civil anterior (no ano de início de atividade com período inferior ao ano civil, o volume de negócios anualizado); b) utilizem programas informáticos de faturação; c) estejam obrigados a ter contabilidade organizada ou tenham optado por ela (DL 28/2019, art. 4.º, n.º 1). Se o programa estiver inoperacional, confirmar o procedimento legal de contingência e recuperação antes de usar documentos pré-impressos; a instrução completa do art. 4.º, n.º 4, permanece por verificar aqui. Desde 1 de julho de 2025 os sujeitos passivos com sede, estabelecimento estável ou domicílio nacional e os demais abrangidos pelas regras internas de faturação do art. 35.º-A do CIVA podem, em alternativa, usar as aplicações da AT; quem pratique uma só operação tributável nos termos legais tem de as usar (art. 4.º-A, n.os 1 e 2, aditado pelo DL 49/2025). Fora destes casos, a fatura pode ser processada em documentos pré-impressos em tipografia autorizada (art. 3.º); outros meios eletrónicos, como máquinas registadoras, só servem para faturas simplificadas do art. 40.º do CIVA (art. 4.º, n.º 5)
+- **Comunicação dos elementos das faturas (e-fatura)**: Até ao dia 5 do mês seguinte ao da emissão, em tempo real, por ficheiro SAF-T (PT) ou por inserção no Portal das Finanças (DL 198/2012, art. 3.º, n.os 1 e 2). Quem está obrigado a produzir o SAF-T (PT) usa o envio em tempo real ou o ficheiro (art. 3.º, n.º 3). Os sujeitos abrangidos que não emitiram documentos no mês comunicam essa ausência pelo Portal no mesmo prazo do dia 5 (n.º 9)
+- **Comunicação de inventários**: Entidades com contabilidade organizada obrigadas a inventário comunicam o inventário até 31 de janeiro seguinte para período civil; período não civil: fim do 1.º mês seguinte ao termo do período (DL 198/2012, art. 3.º-A, n.os 1 e 2). A dispensa de comunicação abrange regime simplificado IRS ou IRC (n.º 3). A dispensa de valorização para 2026 depende do art. 95.º da Lei 73-A/2025 e do enquadramento efetivo no inventário permanente; a sua redação completa não foi confirmada aqui. Não enviar um inventário sem valorização por presumir a dispensa.
+- **SAF-T (PT) da contabilidade**: O calendário de submissão do art. 95.º, n.º 2, da Lei 73-A/2025 permanece por verificar; não usar o histórico período2027/entrega2028 ou a afirmação de inexistência de ficheiro2026 como decisão final. O art. 3.º, n.º 2, da Portaria 191/2025/1 estabelece que o cumprimento das obrigações IES aí identificadas não fica dependente da submissão prévia do SAF-T de contabilidade. São questões distintas.
+- **Faturas em PDF**: A aceitação e a data de termo dependem da redação operativa do art. 95.º, n.º 3, da Lei 73-A/2025 e de eventuais alterações. A referência histórica a 31 de dezembro de 2026 não está confirmada aqui; não aceitar ou rejeitar uma fatura só com base nela. Ver portugal-einvoice e confirmar com um parceiro.
 - **Capacidade de exportação**: As entidades com contabilidade organizada devem conseguir exportar ficheiros no formato definido por portaria (CIRC art. 123.º, n.º 8)
 
 #### Segurança Social
@@ -704,7 +718,7 @@ Utilize a skill pt-social-contributions para detalhes.
 
 Facts. Joana, a self-employed consultant, had gross category B income of EUR 180,000 in 2025 and expects about the same in 2026.
 
-Working. She is EUR 20,000 below the EUR 200,000 limit, so she may stay in the simplified regime (keeping only the category B records of CIRS arts 116 and 117) or opt for organised accounts. If income passes EUR 200,000 in two consecutive years, or by more than 25% in one year (above EUR 250,000), organised accounts become compulsory.
+Working. Her stated 2025 category B income is EUR 20,000 below the EUR 200,000 prior-period limit. That figure alone does not establish her actual 2026 regime: confirm her current registration, any continuing organised-accounts option and prior exit history. A valid option persists until a timely change; the ordinary change deadline is the end of March. Exceeding EUR 200,000 in two consecutive periods, or exceeding it by more than 25% in one period (strictly above EUR 250,000), triggers organised accounts in the following period. Keep the 2025 facts and anticipated 2026 income; do not invent an earlier election or turnover year.
 
 ```oa-check
 name: Portugal 2026, simplified regime limit for a self-employed consultant
@@ -723,7 +737,7 @@ expected:
 
 Facts. Alfa, Lda owns a petrol passenger car bought for EUR 40,000. In 2026 it books EUR 6,000 of costs for the car (depreciation, fuel, insurance) and EUR 2,000 of representation expenses.
 
-Working. A car costing EUR 37,500 to below EUR 45,000 carries 25% autonomous tax on its costs: EUR 1,500. Representation expenses carry 10%: EUR 200. Total autonomous tax EUR 1,700, booked as tax expense and declared in the Modelo 22.
+Working. For an entity and car within article 88(3), with no applicable exclusion or loss-year uplift, EUR 40,000 falls in the EUR 37,500 to below EUR 45,000 band: 25% of EUR 6,000 is EUR 1,500; 10% of EUR 2,000 representation expenses is EUR 200. The original EUR 1,700 block below is that conditional benchmark, not a finding of the final liability. If the 10-point loss-year uplift applies to both categories, the same costs give EUR 2,100 plus EUR 400 = EUR 2,500. Establish the fiscal result, activity/start history, applicable 2026 exception and vehicle use/exclusion before choosing the branch; none of those missing facts is supplied here. Book the applicable autonomous tax separately from deductible expenses; IRC including autonomous tax is not deductible under article 23-A(1)(a).
 
 ```oa-check
 name: Portugal 2026, autonomous tax on car costs and representation
@@ -749,48 +763,54 @@ expected:
 
 ## Sources
 
-Rows dated 2026-11-14 were opened that day and the figures this skill takes from them were found in the text. The Diário da República detail page for Lei 73-A/2025 serves only a script shell, so it keeps its earlier date; the same article was read in the AT copy.
+Historical read dates are retained below. Selected operative clauses were read again or reused from completed same-scope work on 1 December2026; those dates describe the stated scope, not every page of a compilation. The Budget clauses identified in the hold were not recovered in this pass: the AT PDF exceeded the reader size limit, and the earlier DRE detail page supplied a script shell. Neither is counted as a new completed source read.
 
 | Source | URL | Read on |
 |---|---|---|
 | DL 158/2009 (SNC), republicado pelo DL 98/2015: arts. 9.º a 11.º (categorias, NC-ME, NCRF-PE, dispensa, demonstrações financeiras) | https://www.cnc.min-financas.pt/pdf/SNC/2016/DL_98_2015_2_jun.pdf | 2026-11-14 |
 | DL 126-B/2025: novos limites de dimensão a partir de 2026 (arts. 9.º e 9.º-B do DL 158/2009) | https://www.cnc.min-financas.pt/pdf/SNC/DL126_B_2025_05Dez.pdf | 2026-11-14 |
-| Portaria 218/2015, Código de Contas SNC | https://www.cnc.min-financas.pt/pdf/SNC/2016/Portaria_218_2015_23Jul_CContas.pdf | 2026-11-14 |
+| Portaria 218/2015, Código de Contas SNC | https://www.cnc.min-financas.pt/pdf/SNC/2016/Portaria_218_2015_23Jul_CContas.pdf | 2026-11-14; 176 linhas de contas e contexto da linha 6811 confirmados em 2026-12-01 |
 | Portaria 220/2015, modelos de demonstrações financeiras | https://www.cnc.min-financas.pt/pdf/SNC/2016/Portaria_220_2015_24Jul_DF.pdf | 2026-11-14 |
 | Aviso 8255/2015, NC-ME | https://www.cnc.min-financas.pt/pdf/SNC/2016/Aviso_8255_2015_29Jul_NC_ME.pdf | 2026-11-14 |
 | Aviso 8256/2015, NCRF (NCRF 20 Rédito) | https://www.cnc.min-financas.pt/pdf/SNC/2016/Aviso_8256_2015_29Jul_NCRF_RG.pdf | 2026-11-14 |
-| CIRC art. 8.º, período de tributação | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/Pages/irc8.aspx | 2026-11-14 |
-| CIRC art. 18.º, periodização | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/Pages/irc18.aspx | 2026-11-14 |
-| CIRC art. 23.º-A, encargos não dedutíveis | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/Pages/irc23a.aspx | 2026-11-14 |
-| CIRC arts. 29.º, 30.º, 31.º, 31.º-A, depreciações | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/Pages/irc31a.aspx | 2026-11-14 |
-| CIRC art. 34.º, depreciações não dedutíveis | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/Pages/irc34.aspx | 2026-11-14 |
-| CIRC art. 45.º-A, goodwill em 15 períodos (Lei 82/2023) | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/Pages/irc45a.aspx | 2026-11-14 |
+| CIRC art. 8.º, período de tributação | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/Pages/irc8.aspx | 2026-11-14; trechos aplicáveis lidos em 2026-12-01 |
+| CIRC art. 18.º, periodização | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/Pages/irc18.aspx | 2026-11-14; trechos aplicáveis lidos em 2026-12-01 |
+| CIRC art. 23.º-A, encargos não dedutíveis | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/Pages/irc23a.aspx | 2026-11-14; trechos aplicáveis lidos em 2026-12-01 |
+| CIRC arts. 29.º, 30.º, 31.º, 31.º-A, depreciações | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/Pages/irc31a.aspx | 2026-11-14; trechos aplicáveis lidos em 2026-12-01 |
+| CIRC art. 34.º, depreciações não dedutíveis | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/Pages/irc34.aspx | 2026-11-14; trechos aplicáveis lidos em 2026-12-01 |
+| CIRC art. 45.º-A, goodwill em 15 períodos (Lei 82/2023) | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/Pages/irc45a.aspx | 2026-11-14; trechos aplicáveis lidos em 2026-12-01 |
 | CIRC art. 87.º, taxas de IRC 2026 (Lei 64/2025) | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/Pages/irc87.aspx | 2026-11-14 |
 | CIRC art. 87.º-A, derrama estadual acima de 1.500.000 EUR | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/Pages/irc87a.aspx | 2026-11-14 |
-| CIRC art. 88.º, tributação autónoma | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/Pages/irc88.aspx | 2026-11-14 |
+| CIRC art. 88.º, tributação autónoma | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/Pages/irc88.aspx | 2026-11-14; trechos aplicáveis lidos em 2026-12-01 |
 | CIRC arts. 120.º e 121.º, Modelo 22 e IES | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/Pages/irc121.aspx | 2026-11-14 |
-| CIRC art. 123.º, obrigações contabilísticas | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/Pages/irc123.aspx | 2026-11-14 |
+| CIRC art. 123.º, obrigações contabilísticas | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/Pages/irc123.aspx | 2026-11-14; trechos aplicáveis lidos em 2026-12-01 |
 | CIRS art. 28.º, regime simplificado e opção | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs28.aspx | 2026-11-14 |
 | CIRS art. 31.º, coeficientes | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs31.aspx | 2026-11-14 |
-| CIRS arts. 116.º e 117.º, registos da categoria B | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs116.aspx | 2026-11-14 |
+| CIRS arts. 116.º e 117.º, registos da categoria B | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs116.aspx | 2026-11-14; trechos aplicáveis lidos em 2026-12-01 |
 | CIVA art. 18.º, taxas | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/iva18.aspx | 2026-11-14 |
-| CIVA art. 36.º, prazo de emissão das faturas | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/iva36.aspx | 2026-11-14 |
+| CIVA art. 36.º, prazo de emissão das faturas | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/iva36.aspx | 2026-11-14; trechos aplicáveis lidos em 2026-12-01 |
 | CIVA art. 41.º, periodicidade (650.000 EUR) | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/iva41.aspx | 2026-11-14 |
-| CIVA art. 52.º, conservação por 10 anos (DL 49/2025) | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/iva52.aspx | 2026-11-14 |
+| CIVA art. 52.º, conservação por 10 anos (DL 49/2025) | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/iva52.aspx | 2026-11-14; trechos aplicáveis lidos em 2026-12-01 |
 | DL 28/2019 (versão consolidada AT): arts. 3.º, 4.º, 19.º e 20.º | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Decreto_Lei_28_2019.pdf | 2026-11-14 |
 | DL 198/2012 (versão consolidada AT): arts. 3.º e 3.º-A | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Decreto-Lei%20n%20_198_2012_24_08.pdf | 2026-11-14 |
 | Lei 73-A/2025 (OE 2026), art. 95.º (SAF-T contabilidade, inventários, faturas PDF) | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Lei-73-A-2025.pdf | 2026-11-14 |
 | Lei 73-A/2025, Diário da República, art. 95.º, n.º 2 (SAF-T da contabilidade: períodos de 2027, entrega em 2028) | https://diariodarepublica.pt/dr/detalhe/lei/73-a-2025-993270096 | 2026-10-30 |
 | Portaria 191/2025/1, IES/DA | https://files.diariodarepublica.pt/1s/2025/04/07500/0005800061.pdf | 2026-11-14 |
-| Decreto Regulamentar 25/2009, texto original (Tabela II) | https://files.diariodarepublica.pt/1s/2009/09/17800/0627006285.pdf | 2026-11-14 |
+| Decreto Regulamentar 25/2009, texto original (Tabela II) | https://files.diariodarepublica.pt/1s/2009/09/17800/0627006285.pdf | 2026-11-14; trechos aplicáveis lidos em 2026-12-01 |
 | Decreto Regulamentar 25/2009, versão AT (art. 19.º, elementos de reduzido valor) | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/outros_diplomas/Documents/Dec_Regulamentar25_2009.pdf | 2026-11-14 |
-| Portaria 467/2010, limites de custo das viaturas | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Portaria_467-2010.pdf | 2026-11-14 |
+| Portaria 467/2010, limites de custo das viaturas | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Portaria_467-2010.pdf | 2026-11-14; trechos aplicáveis lidos em 2026-12-01 |
 | Estatuto da Ordem dos Contabilistas Certificados (texto da OCC, 2024), art. 10.º | https://www.occ.pt/sites/default/files/public/2024-09/Estatuto_2024.pdf | 2026-11-14 |
 | Segurança Social, Guia Prático, Trabalhadores Independentes (21,4 %, 25,2 %, 70 %/20 %) | https://www.seg-social.pt/ptss/pssd/documento/cmc1xyfxz00dekl2ynxz676sw | 2026-11-14 |
 | Segurança Social, Guia Prático, Inscrição, Vinculação e Cessação de Atividade de Trabalhador por Conta de Outrem (19 May 2026: 23,75 % / 11 %) | https://www.seg-social.pt/ptss/pssd/documento/cmc1xlxpq00d9kl2y0p3inyft | 2026-11-14 |
 | AT, Ofício Circulado 25045/2024 (taxas do IVA nos Açores e na Madeira) | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/instrucoes_administrativas/Documents/Oficio_circulado_25045_2024.pdf | 2026-11-14 |
 
-Not yet confirmed: the 2027 State Budget proposal (Proposta de Lei 110/XVII/2.ª, not yet law) would move the accounting SAF-T to 2028 periods, delivered in 2029, and accept PDF invoices until 31 December 2027, so check the enacted 2027 budget before 1 January 2027; whether the Azores 2026 regional budget changed the Azores VAT rates (the AT circular is dated 6 December 2024; the Azores budget was not read); the CAE revision now in force (the old version said Rev. 3; DL 28/2019 still cites Rev. 3); the old "anexo NC-ME com máximo de 15 rubricas" claim (no such limit found in the NC-ME or DL 158/2009, art. 11.º); account 6811 label (blank in the Portaria text extracted); the tax treatment of goodwill recognised before 2024 (the old version said 20 years / 5%; the earlier wording of CIRC art. 45.º-A was not read); the bank-by-bank statement export formats (CSV/OFX per bank) from the old version, which have no official source.
+| CIRC art. 23.º, finalidade e prova documental dos gastos | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/Pages/irc23.aspx | 2026-12-01 |
+| CIRC art. 29.º, elementos sujeitos a deperecimento | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/Pages/irc29.aspx | 2026-12-01 |
+| CIRC art. 30.º, métodos e autorização de métodos alternativos | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/Pages/irc30.aspx | 2026-12-01 |
+| CIRC art. 31.º, taxas, fatores e meses de utilização | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/Pages/irc31.aspx | 2026-12-01 |
+| CIVA arts. 7.º e 8.º, facto gerador e exigibilidade | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/iva7.aspx ; https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/iva8.aspx | 2026-12-01 |
+
+Not yet confirmed: the complete operative Budget clauses for accounting SAF-T, PDF acceptance and inventory valuation, and the actual enacted2027Budget status (the earlier proposal's2028/2029/PDF2027 dates are not treated as law); full IES/beneficial-owner integrated-obligation scope; certified-software outage/recovery instructions. These specific results are nonusable pending a partner accountant's confirmation. The CAE revision, pre2024goodwill treatment and unsupported generic15-item micro-annex limit are explicitly referred; no unsupported default is supplied. Bank export formats are actual-document workflow inputs. Account6811 is visibly printed without a label, not a missing-text guess.
 
 ## Disclaimer
 
