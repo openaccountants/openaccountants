@@ -43,20 +43,20 @@ The table is a **domestic-law screen**, subject to proven category, PE attributi
 
 **Representative.** Article 174 requires a Mexican resident or foreign resident with a Mexican PE, retention of supporting tax documents for five years from the day after the return, voluntary joint liability and sufficient assets under the SAT rules. Where the purchaser or work customer assumes joint liability, the representative ceases to be jointly liable under the stated rule. A named contact or a power of attorney alone is not proof every condition is met.
 
-**Other original categories.** Article 165 covers foreign income received through Mexican Title IIIentities: its remanente-distribuible base uses the Article 152 maximum and its own payment mechanism. Article 155 covers pensions/retirement income, not the pension-fund property exemption. Specific conduit, pension, PE remittance/reimbursement and special security outcomes are non-usable here: **Check this point with one of our partner accountants.**
+**Other categories.** Article 165 covers foreign income received through Mexican Title III entities: its remanente-distribuible base uses the Article 152 maximum and its own payment mechanism. Article 155 covers pensions/retirement income, not the pension-fund property exemption. Specific conduit, pension, PE remittance/reimbursement and special security outcomes are non-usable here: **Check this point with one of our partner accountants.**
 
 Sources: [LISR 160–165/174](https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf); [treaty conditions, Article 4](https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf).
 
 ### Interest, royalties, technical assistance and advertising
 
-Article 166 interest-source tests include capital invested in Mexico or payment by a Mexican resident/Mexican PE. The statutory baseline lists 10% for its specified subsection Icases;4.9% for its qualifying subsection IIcases, with 10% where the stated securities/information conditions fail;15% for interest paid to reinsurance companies;21% for its specified bank/equipment/financing categories; and the Article 152 maximum for residual interest. The low subsection I/IIrates are disapplied under the actual beneficial-owner/related-ownership conditions (more than 5% interest with the prescribed more-than 10% debtor-voting-interest or more-than 20% reverse-ownership tests). Exemptions, financial leasing, intermediary/timing and annual-law overrides are separate. **The 2026 annual interest override is unverified: do not apply a statutory baseline as a final bank-interest rate.**
+Article 166 interest-source tests include capital invested in Mexico or payment by a Mexican resident/Mexican PE. The statutory baseline lists 10% for its specified subsection I cases;4.9% for its qualifying subsection II cases, with 10% where the stated securities/information conditions fail;15% for interest paid to reinsurance companies;21% for its specified bank/equipment/financing categories; and the Article 152 maximum for residual interest. The low subsection I/II rates are disapplied under the actual beneficial-owner/related-ownership conditions (more than 5% interest with the prescribed more-than 10% debtor-voting-interest or more-than 20% reverse-ownership tests). Exemptions, financial leasing, intermediary/timing and annual-law overrides are separate. **The 2026 annual interest override is unverified: do not apply a statutory baseline as a final bank-interest rate.**
 
 Article 167's source depends on Mexican use of the rights/technical assistance or the specified Mexican-resident/PE payment. Its statutory categories include:
 
-- **5%**for the listed railway/container/trailer/vessel categories subject to their import/permit/use conditions.
-- **25%**for other subsection IIroyalties and technical assistance, subject to the separate special categories.
-- **1%**for qualifying commercially permitted aircraft used directly by the lessee to transport passengers or goods; it is not a general 1% rate for unspecified goods.
-- **The Article 152 maximum**for patents, invention/improvement certificates, trademarks/trade names and advertising. The former categorical statement that no maximum-rate royalty treatment exists is wrong. Mixed contracts have separate allocation rules.
+- **5%** for the listed railway/container/trailer/vessel categories subject to their import/permit/use conditions.
+- **25%** for other subsection IIroyalties and technical assistance, subject to the separate special categories.
+- **1%** for qualifying commercially permitted aircraft used directly by the lessee to transport passengers or goods; it is not a general 1% rate for unspecified goods.
+- **The Article 152 maximum** for patents, invention/improvement certificates, trademarks/trade names and advertising. The statutory maximum-rate category must therefore be considered for those payments. Mixed contracts have separate allocation rules.
 
 The applicable numeric Article 152 maximum has not been verified here; do not use the historical 35% label as a current result. Classification, beneficial ownership, annual overrides, mixed intellectual-property contracts and an actual interest/royalty bill remain non-usable pending their complete conditions. **Check this point with one of our partner accountants.**
 
@@ -99,7 +99,7 @@ Sources: [CFF 17-A/21/64–65/76](https://www.diputados.gob.mx/LeyesBiblio/pdf/C
 
 **PE screen.** Article 2 covers a place of business carrying on business or independent personal services, and certain non-independent agents habitually concluding contracts or playing the principal role leading to contracts in its name/on its account, for transfer or use of its property, or obliging it to provide a service. An agent is not protected merely by its label: activity outside its ordinary course and the exclusively/almost-exclusively-related-foreign-party presumption matter. Construction/demolition/installation/maintenance/assembly and related planning/inspection/supervision trigger the specified site rule when lasting **more than 183 calendar days**, consecutive or not, in 12 months; relevant subcontractor days are added. This is not a universal 183 day test for every kind of PE.
 
-Article 3's exclusions require preparatory/auxiliary character; cohesive complementary activities and fragmentation conditions can defeat them. Establish attributable income and the actual treaty separately. Specific trust, insurance, agency, site/subcontractor and anti-fragmentation determinations are non-usable without their facts: **Check this point with one of our partner accountants.** The old Articles 8–8 A reference is replaced by Articles 2–3.
+Article 3's exclusions require preparatory/auxiliary character; cohesive complementary activities and fragmentation conditions can defeat them. Establish attributable income and the actual treaty separately. Specific trust, insurance, agency, site/subcontractor and anti-fragmentation determinations are non-usable without their facts: **Check this point with one of our partner accountants.** Read the actual Articles 2–3 conditions before deciding PE status.
 
 **Treaty relief.** Article 4 requires proved treaty residence, the treaty's own conditions and applicable domestic procedures, including the specified information/audit/representative requirements. Related-party cases can require the stated sworn legal-double-taxation evidence. A valid foreign residence certificate needs no legalisation and an authorised translation only if requested. Treaty-reduced withholding may be applied directly where valid; over-withholding can support a difference refund. A certificate alone does not prove every benefit or a PE exemption. Treaty-by-treaty rate, beneficial-owner/anti-abuse and certificate-procedure outcomes remain held: **Check this point with one of our partner accountants.**
 
@@ -115,7 +115,7 @@ These preserve the original parties,2026 scope, net amounts and both original ar
 
 ### Worked example 1: non-resident rent, grossed up
 
-A **US company**, entitled to **MXN 50000 per month net of ISR**, leases Mexico City warehouse space to a Mexican tenant. Assume Article 158's 25% gross rule applies to this payment after the above conditions are established and the tenant bears the recipient's ISR. Gross rent=50000/(1−.25)=**66666.67**, with **16666.67**withheld. If the agreement already quotes gross rent or treaty/exemption treatment differs, do not use this gross-up result.
+A **US company**, entitled to **MXN 50,000 per month net of ISR**, leases Mexico City warehouse space to a Mexican tenant. Assume Article 158's 25% gross rule applies to this payment after the above conditions are established and the tenant bears the recipient's ISR. Gross rent=50000/(1−.25)=**66,666.67**, with **16,666.67** withheld. If the agreement already quotes gross rent or treaty/exemption treatment differs, do not use this gross-up result.
 
 ```oa-check
 name: gross-up of non-resident rent 25 percent rate
@@ -132,7 +132,7 @@ expected:
 
 ### Worked example 2: non-resident services, grossed up
 
-A **German consultant** invoices a **Mexican group company MXN 80000 net of ISR**for services delivered in Mexico City. Assume the services fall within 156, the whole amount is Mexican-source, no PE-attributable ordinary regime or applicable exemption changes it, the treaty position has been resolved in favour of this domestic 25% illustration, and related-party pricing is established. With the payer bearing ISR, gross fee=80000/(1−.25)=**106666.67**, withholding=**26666.67**. This conditional arithmetic does not establish the consultant's actual Germany–Mexico treaty liability.
+A **German consultant** invoices a **Mexican group company MXN 80,000 net of ISR** for services delivered in Mexico City. Assume the services fall within 156, the whole amount is Mexican-source, no PE-attributable ordinary regime or applicable exemption changes it, the treaty position has been resolved in favour of this domestic 25% illustration, and related-party pricing is established. With the payer bearing ISR, gross fee=80000/(1−.25)=**106,666.67**, withholding=**26,666.67**. This conditional arithmetic does not establish the consultant's actual Germany–Mexico treaty liability.
 
 ```oa-check
 name: gross-up of non-resident services 25 percent rate
@@ -165,7 +165,7 @@ expected:
 | CFF, consolidated reform 9 April 2026 | https://www.diputados.gob.mx/LeyesBiblio/pdf/CFF.pdf | 2026-12-01:6/12,26(I)+final,64–65,76 ordinaryfine/reduced-stage clauses; donor 17-A/21 quotes reused. Not a complete 377-page read |
 | Enacted 2026 LIF 11 | https://gaceta.diputados.gob.mx/PDF/66/2025/oct/DOF07NOV2025-LeyIngresos2026.pdf | 2026-12-01 completed corporate read reused, before the later failed LIF unit; only actual retained 11 scope, not an annual-interest-override read |
 
-Not yet confirmed: numeric Article 152 maximum in the image tariff and 2026 annual interest override; all specific treaty/certificate, special gain/market/security, pension/fund, agency/PE and individual penalty outcomes explicitly held above. **Check this point with one of our partner accountants.** Do not use affected results until the relevant point is resolved.
+Not yet confirmed: numeric Article 152 maximum and 2026 annual interest override; all specific treaty/certificate, special gain/market/security, pension/fund, agency/PE and individual penalty outcomes explicitly held above. **Check this point with one of our partner accountants.** Do not use affected results until the relevant point is resolved.
 
 <!-- openaccountants-cta-block -->
 
