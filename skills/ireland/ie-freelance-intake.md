@@ -538,7 +538,7 @@ expected:
 
 ### Case 2: Which VAT threshold applies to a mixed business
 
-Goods of EUR 80,000 with services of EUR 5,000 are 94.12% goods, so the EUR 85,000 threshold applies and turnover of EUR 85,000 does not exceed it. This establishes only the current-year amount test: an election requires the previous year and all other gateways also to permit it. The original case supplies no previous-year amount, so none is invented. With services of EUR 12,000 the goods share is 86.96%, below 90%, so the goods threshold does not apply and turnover of EUR 92,000 is above every threshold in the table: registration is obligatory.
+Goods of EUR 80,000 with services of EUR 5,000 are 94.12% goods. The EUR 85,000 threshold applies only if these are qualifying goods rather than the standard/reduced-rate goods manufactured wholly or mainly from zero-rated materials and turnover of EUR 85,000 does not exceed it. This establishes only the current-year amount test: an election requires the previous year and all other gateways also to permit it. The original case supplies no previous-year amount, so none is invented. With services of EUR 12,000 the goods share is 86.96%, below 90%, so the goods threshold does not apply and turnover of EUR 92,000 is above every threshold in the table: registration is obligatory.
 
 ```oa-check
 name: Goods share of turnover, two service levels
