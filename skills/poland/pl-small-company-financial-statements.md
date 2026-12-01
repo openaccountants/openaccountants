@@ -15,8 +15,8 @@ category: financial-statements
 tax_year: 2026
 tax_year_notes: "2026 accounts. Accounting Act consolidation at 26 March 2026, with selected later amendments checked on 1 November 2026; conditional 2027 approval and filing rules."
 tier: 2
-last_updated: 2026-11-14
-version: 0.3
+last_updated: 2026-12-01
+version: 0.4
 depends_on:
   - financial-statements-workflow-base
   - workflow-base
@@ -37,6 +37,10 @@ Article references are to the Accounting Act of 29 September 1994, [Dz.U. 2026 p
 This is a template migration of retained research, not a new law-reading exercise or whole-guide current-law verification. The dated events below identify historical source checks with their actual retained extents. Acquisition times, legal cutoffs and this migration date are not reading dates. Every retained table row is explicitly unverified in this migration; the source index does not independently qualify every statement on that row. Resolve all applicable holds before using a figure.
 
 It produces the retained accounting base workflow working papers and reviewer brief for the qualified 2026 Annex 5 case. It does not issue an audit opinion, establish a distribution entitlement or validate a filing.
+
+**Source hold: not usable for statutory accounts or filing.** The 1 December 2026 whole-Guide assessment did not recover exact completed quotations for the Accounting Act core. Its already stopped 522 PDF has not been retried or reconstructed. The size/election, Annex 5 captions/notes, measurement, audit and relief assertions retained below are therefore reference hypotheses, not rules to apply or a basis for posting, signing, approving, distributing or filing. Do not select a company status, policy or statutory output from them. The independent review of the upstream import checked zero legal figures; a source URL or historical review summary does not resolve these holds.
+
+The separately read current authority guidance supports only its own quoted preparation/signature overview, electronic format/schema and KRS route/package statements. Act640 supports its own audit amendment and transition only. Neither substitutes for the missing core law. Both original numerical cases remain useful arithmetic-only illustrations; their legal eligibility and supplied tax amounts are assumptions. The complete private ledger retains each ordinary gap as Open; this Guide is not ready for publication.
 
 ## Scope
 
@@ -323,7 +327,7 @@ State the going concern basis and threats in the introduction and supply all mat
 
 Books and statutory statements use Polish and **PLN**, Articles 9 and 45(5). Thousands of PLN are permitted only where they do not distort the picture. Label the unit consistently on statements, notes, mapping and movement schedules; reconcile exact ledger values before rounding and disclose any presentation rounding difference rather than altering a source balance. For human-readable working papers, document a consistent decimal-comma presentation; validate actual machine numbers against the chosen schema instead of inserting visual thousands separators into numeric fields. This working-paper convention is not an attestation of an XML schema's numeric rules. Foreign-currency transactions follow their separate measurement rules in section 6.
 
-Deliver the base's **P&L, balance sheet, notes, year-end adjustment schedule, filing checklist and reviewer brief**. The brief must identify eligibility/elections, policies, mapping, currentness and technical schema checks, material estimates, audit/report decisions, subsequent events, signatures and outstanding facts. Reconcile all statement totals, comparatives, notes and tax recognition locations; account for every adjusted trial-balance balance. Hold final statements, signatures and filing where a mandatory fact, source or computation is unresolved. This companion supplies the scoped statutory framework; it supplies no professional sign-off, actual company classification or filing confirmation.
+Deliver the base's **P&L, balance sheet, notes, year-end adjustment schedule, filing checklist and reviewer brief**. The brief must identify eligibility/elections, policies, mapping, currentness and technical schema checks, material estimates, audit/report decisions, subsequent events, signatures and outstanding facts. Reconcile all statement totals, comparatives, notes and tax recognition locations; account for every adjusted trial-balance balance. Hold final statements, signatures and filing where a mandatory fact, source or computation is unresolved. This companion retains the scoped statutory research for further qualification; its unquoted core is non-usable under the source hold above. It supplies no professional sign-off, actual company classification or filing confirmation.
 
 ### Hypothetical case 1: both P&L variants reconcile
 
@@ -415,6 +419,14 @@ This is a template migration of retained research, not a new law-reading exercis
 | KRS document guidance | https://www.gov.pl/web/finanse/jakie-dokumenty-i-w-jakim-formacie-zgodnie-z-ustawa-o-rachunkowosci-jednostka-majaca-siedzibe-na-terytorium-rp-powinna-zlozyc-do-krs | 2026-11-01: original guide records guidance checked | Selected document/format information; no live filing validation. |
 | Structured schema guidance | https://www.gov.pl/web/kas/struktury-e-sprawozdan | 2026-11-01: original guide records guidance checked | Selected published schema information; actual current XML/schema/submission unvalidated. |
 
+### Actual 1 December source reads
+
+Selected healthy official guidance was actually read on **2026-12-01**: [published schema list](https://www.gov.pl/web/kas/struktury-e-sprawozdan), [KRS package guidance](https://www.gov.pl/web/finanse/jakie-dokumenty-i-w-jakim-formacie-zgodnie-z-ustawa-o-rachunkowosci-jednostka-majaca-siedzibe-na-terytorium-rp-powinna-zlozyc-do-krs), and [financial-statements guidance](https://podatki.gov.pl/e-sprawozdania-finansowe). The list still identifies SFJMAZ(2)/13818 and SFJMAT(2)/13846 for statements prepared from 1 January 2026; no XSD file, signature or live RDF submission was validated. Guidance proves the quoted current routing and package statements within its own scope, not the unquoted Annex 5 or complete signature procedure.
+
+[Act640](https://api.sejm.gov.pl/eli/acts/DU/2026/640/text.pdf) was actually read in full on **2026-12-01**, including its amended art.66(6)(1) references, unfinished-audit transition and fourteen-day commencement from 13 May publication (28 May 2026). It does not prove all unchanged audit conditions.
+
+The exact [upstream review](https://github.com/openaccountants/openaccountants/pull/2028#issuecomment-6883339448) reports zero legal figures checked, with two cases recomputed. The positively identified fork408 learning note contains summaries, not the claimed complete 89-unit quotation map. No exact completed quotation ledger was recovered. Accounting522 and the stopped CIT units were not accessed again; no alternate transport, unread cached body or broad archive recovery was used. Historical source-read assertions below remain historical provenance, not newly certified reads or current-source PASS.
+
 ### Sources and temporal limits
 
 - Read 2026-11-14 (Articles 3, 52, 53, 64, 69) and 2026-11-01: [Accounting Act consolidation, Dz.U. 2026 poz. 522](https://api.sejm.gov.pl/eli/acts/DU/2026/522/text.pdf): selected complete provisions identified above and complete Annex 5, with its 26 March 2026 legal cutoff. The reproduced 2024 poz. 1863 Article 14 distinguishes first-year application from commencement: the listed revised classifications/simplifications and Annex 5 first apply for years beginning after 31 December 2023; the audit financial thresholds have their separate later transition.
@@ -430,4 +442,4 @@ Not yet confirmed: all retained fact, scope, measurement, amendment-chain, schem
 
 ## Disclaimer
 
-This skill and its outputs are provided for informational and computational purposes only and do not constitute tax, legal, or financial advice. Open Accountants and its contributors accept no liability for any errors, omissions, or outcomes arising from the use of this skill. All outputs must be reviewed and signed off by a qualified professional (such as a CPA, EA, tax attorney, or equivalent licensed practitioner in your jurisdiction) before filing or acting upon. The upstream project is maintained at [openaccountants.com](https://www.openaccountants.com). This fork's migrated version and recorded review status are maintained in [ryanduguid/openaccountants](https://github.com/ryanduguid/openaccountants); upstream services do not publish or verify this fork's changes.
+This skill and its outputs are provided for informational and computational purposes only and do not constitute tax, legal, or financial advice. Open Accountants and its contributors accept no liability for any errors, omissions, or outcomes arising from the use of this skill. All outputs must be reviewed and signed off by a qualified professional (such as a CPA, EA, tax attorney, or equivalent licensed practitioner in your jurisdiction) before filing or acting upon. The upstream project is maintained at [openaccountants.com](https://www.openaccountants.com). The retained migration history came from [ryanduguid/openaccountants](https://github.com/ryanduguid/openaccountants). Its historical fork review does not establish current upstream verification or filing readiness.
