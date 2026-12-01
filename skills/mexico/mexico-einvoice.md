@@ -1,10 +1,10 @@
 ---
 name: mexico-einvoice
 description: Use this skill whenever asked about Mexico e-invoicing, CFDI (Comprobante Fiscal Digital por Internet), SAT (Servicio de Administración Tributaria), PAC (Proveedor Autorizado de Certificación), timbrado (digital stamping), Anexo 20, CFDI version 4.0, XML schema for Mexican invoices, UUID/folio fiscal, RFC validation, complemento de pago, carta porte, nomina, cancelación de CFDI, or any question about generating, validating, certifying, or troubleshooting Mexican electronic invoices. Also trigger when advising on SAT compliance, PAC selection, XML structure, fiscal regime codes, product catalog codes (c_ClaveProdServ), or CFDI workflow. ALWAYS read this skill before touching any Mexico e-invoice work.
-version: 1.2
+version: 1.3
 jurisdiction: MX
 tax_year: 2026
-last_updated: 2026-11-14
+last_updated: 2026-12-01
 type: filing-howto
 review_status: pending_review
 trust_label: Built by Michael Cutajar and the OpenAccountants team
@@ -30,39 +30,36 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 | Key Legislation | Código Fiscal de la Federación (CFF) Art. 29, 29-A; Resolución Miscelánea Fiscal (RMF) |
 | Technical Standard | Anexo 20 Version 4.0 |
 | Schema Format | XML (W3C compliant) |
-| Current Version | CFDI 4.0 (mandatory since 1 January 2023) |
-| Certification Model | Three-party clearance: Taxpayer → PAC → SAT |
-| Implementation Status | Most mature e-invoicing system in the Americas; mandatory for all taxpayers since 2014 |
+| Current Version | CFDI 4.0; sole valid version from 1 April 2023 |
+| Certification Model | Generate and seal XML; obtain certification through SAT or an authorised provider; deliver the certified XML |
+| Implementation Status | Issue CFDI where the applicable tax law requires a receipt; determine the actual taxpayer and transaction duty |
 | Taxpayer ID | RFC (Registro Federal de Contribuyentes) |
 
 ### Key Dates
 
-**Key Dates**
-
-| Event | Date |
+| Event | Date / scope |
 | --- | --- |
-| CFDI inception | 2004 (CFD); 2011 (CFDI mandatory for large) |
-| Universal mandate | 1 April 2014 (all taxpayers) |
-| CFDI 3.3 | 1 July 2017 |
-| CFDI 4.0 published | 1 January 2022 |
-| CFDI 4.0 sole valid version | 1 January 2023 |
-| Platform real-time access mandate | 1 April 2026 (Art. 30-B CFF, added DOF 07-11-2025; transitorio: "entrará en vigor el 1 de abril de 2026") |
+| CFDI 4.0 introduction | 1 January 2022 |
+| CFDI 4.0 sole valid version | 1 April 2023 |
+| Digital-service information access | CFF 30-B takes effect 1 April 2026 for providers within LIVA 1-A BIS/18-B; permanent online real-time access concerns information needed to check tax compliance, under SAT rules. This is not a duty of every platform customer. |
+
+Earlier background dates (2004/2011 CFD/CFDI, 1 April 2014 universal-mandate label, and 1 July 2017 CFDI 3.3) are historical provenance, not current eligibility rules. The former 1 January 2023 sole-version statement was incorrect.
 
 ## Rates, bands and thresholds
 
 ### IVA (Value Added Tax)
 
-**IVA (Value Added Tax)**
+| Treatment | Actual conditions |
+| --- | --- |
+| 16% | Ordinary taxable transactions under LIVA 1; determine territory and actual transaction first. |
+| 0% | Listed LIVA 2-A supplies, including qualifying patent medicines/food with statutory exclusions. Prepared food remains ordinarily 16%, including takeaway/delivery; a generic food label is insufficient. Export zero rating requires the applicable LIVA 29 category and foreign-use conditions. |
+| Exempt | Qualifying authorised/recognised education under 15 IV; medical professional services requiring a medical qualification and the specified provider conditions under 15 XIV; exclusively residential rent under 20 II, excluding furnished/hotel use and allocating mixed use. Zero-rated is not exempt. |
 
-| Rate | Application | Source |
-| --- | --- | --- |
-| 16% | General rate (most goods and services) | [LIVA Art. 1 (SAT)](https://wwwmatnp.sat.gob.mx/articulo/19848/articulo-1) |
-| 0% | Basic foodstuffs, medicines, exports | [LIVA Art. 2-A (SAT)](https://wwwmatnp.sat.gob.mx/articulo/06071/articulo-2-a) |
-| Exempt | Education (Art. 15 Fr. IV), residential rent (Art. 20 Fr. II), medical services by individuals (Art. 15 Fr. XIV) | [LIVA Art. 15 (SAT)](https://wwwmatnp.sat.gob.mx/articulo/67548/articulo-15); [LIVA Art. 20 (SAT)](https://wwwmatnp.sat.gob.mx/articulo/39877/articulo-20) |
+Use the completed [Mexican IVA Guide](mexico-iva.md) for the full transaction and credit conditions.
 
 ### IEPS (Special Production and Services Tax)
 
-- **IEPS applicability** - Applied on specific goods: alcohol, tobacco, fuel, sugary drinks, pesticides. Rates vary by product category.
+Alcohol, tobacco, fuel, sugary drinks and pesticides remain sector-review topics. This Guide supplies no IEPS product classification, rate, quota or exemption. Do not select one from the product name alone. Check this point with one of our partner accountants.
 
 ### Tax Retention
 
@@ -72,22 +69,24 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 | --- | --- | --- | --- |
 | ISR retention | 10% (general regime payees; LISR Art. 106, penultimate paragraph, in force) | Professional services paid by personas morales to personas físicas | [LISR Art. 106, DOF 11-12-2013](https://dof.gob.mx/nota_detalle.php?codigo=5325373&fecha=11/12/2013) |
 | ISR retention - RESICO | 1.25% (LISR Art. 113-J) | Business/professional services or rent from RESICO personas físicas to personas morales | [LISR Art. 113-J, DOF 12-11-2021](https://dof.gob.mx/nota_detalle.php?codigo=5635286&fecha=12/11/2021) |
-| IVA retention | Two thirds of the IVA trasladado and effectively paid: 2/3 x 16% = 10.6667% of the invoice, computed (RLIVA Art. 3 fr. I: "las dos terceras partes del impuesto que se les traslade y que haya sido efectivamente pagado"; retention duty: LIVA Art. 1o.-A fr. II a) and c)) | Independent personal services, commission services, and temporary use of goods (leases) from personas físicas to personas morales | [RLIVA Art. 3 fr. I, DOF 04-12-2006](https://dof.gob.mx/nota_detalle.php?codigo=4939297&fecha=04/12/2006) |
+| IVA retention | Two thirds of the IVA trasladado and effectively paid: 2/3 x 16% = 10.6667% of the pre-IVA consideration when the applicable IVA is 16%, computed (RLIVA Art. 3 fr. I: "las dos terceras partes del impuesto que se les traslade y que haya sido efectivamente pagado"; retention duty: LIVA Art. 1o.-A fr. II a) and c)) | Independent personal services, commission services, and temporary use of goods (leases) from personas físicas to personas morales | [RLIVA Art. 3 fr. I, DOF 04-12-2006](https://dof.gob.mx/nota_detalle.php?codigo=4939297&fecha=04/12/2006) |
 | IVA retention - autotransporte | 4% of the consideration effectively paid (RLIVA Art. 3 fr. II) | Land freight autotransporte terrestre de bienes services received by personas morales | [RLIVA Art. 3 fr. II, DOF 04-12-2006](https://dof.gob.mx/nota_detalle.php?codigo=4939297&fecha=04/12/2006) |
 
 ### Calculation Rules
 
-- **Calculation Rules** - Tax base per line = Cantidad × ValorUnitario (before tax); Tax per line = Base × TasaOCuota; Round to 2 decimal places at line level (6 decimal places for TasaOCuota); Document SubTotal = sum of all line Importe values; Document Total = SubTotal + TotalImpuestosTrasladados - TotalImpuestosRetenidos; For PPD (deferred payment): taxes recorded in Complemento de Pago at time of actual payment
+For an ordinary income invoice, line Importe = Cantidad × ValorUnitario. The tax Base must reflect the actual taxable consideration and applicable discounts/rules; it is not automatically every line Importe. With TipoFactor=Tasa, compute the applicable tax from Base × TasaOCuota and apply the standard’s precision/tolerance rules. Exento omits TasaOCuota and Importe; Cuota is a quota, not an assumed percentage.
+
+Do not round every line mechanically to 2 decimals. Apply field precision, currency decimals and Anexo 20 validation limits; aggregate SubTotal/discounts and taxes as prescribed. Total = SubTotal − discounts + applicable transferred contributions − applicable retained contributions. An XML Total already accounts for the retentions; do not subtract them a second time from Total. P/T documents have zero SubTotal/Total under their own rules, not zero actual payment.
 
 ### Multi-Currency
 
-- **Multi-Currency rules** - If Moneda ≠ MXN, must include TipoCambio (exchange rate). All amounts in the CFDI are in the stated Moneda. SAT computes MXN equivalent using the stated TipoCambio.
+Moneda identifies the invoice currency. TipoCambio expresses MXN per unit: it is required when Moneda differs from MXN and XXX; omit it for XXX; for MXN omit it or use 1. Payment-specific and payroll rules also apply. Invoice TipoCambio, payment TipoCambioP and the statutory tax-conversion date are distinct. Do not infer a tax conversion simply from an invoice date.
 
 ## The taxable base
 
 ### Who Must Comply
 
-- **Mandate applicability** - ALL taxpayers in Mexico (personas físicas and personas morales) who carry out economic activities. No threshold - every transaction requiring a tax receipt must produce a CFDI. Applies to: sales of goods, services, leases, payroll, donations, exports, imports.
+CFF 29 requires digital receipts when the applicable tax law establishes an invoicing duty for the activity, income or withholding. Sales, services, leases, payroll, donations and exports require their actual statutory analysis; imports may use a pedimento or qualifying foreign documentation, rather than automatically a supplier-issued Mexican CFDI. There is no general low-turnover exception established here. An invoice does not itself prove a deduction, credit or actual supply.
 
 ### Document Types (TipoDeComprobante)
 
@@ -103,55 +102,43 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 
 ### Complementos (Supplements)
 
-**Complementos (Supplements)**
-
-| Complemento | Use Case |
-| --- | --- |
-| Pagos 2.0 | Payment receipts for deferred/partial payments |
-| Carta Porte 3.1 | Bill of lading for goods transport |
-| Nómina 1.2 | Payroll details |
-| Comercio Exterior 2.0 | Export invoices |
-| INE | Political party donations |
-| Hidrocarburos | Oil & gas sector |
+Payment receipts use the applicable Pagos complement; N documents require the Nómina complement. Determine each complement and its operative version from the actual transaction. The original Pagos 2.0, Carta Porte 3.1, Nómina 1.2, Comercio Exterior 2.0, INE political-party and Hidrocarburos labels remain specialist implementation topics, not certified version/eligibility instructions here. Check this point with one of our partner accountants.
 
 ### B2C Treatment
 
-- **B2C rules** - B2C sales use RFC genérico: XAXX010101000 (domestic) or XEXX010101000 (foreign). Still requires full CFDI generation and PAC certification. Simplified "factura global" available for aggregating small B2C transactions (daily/weekly/monthly).
+Under the generic-recipient rule use XAXX010101000 where no RFC is held; for a foreign tax resident not RFC-registered use XEXX010101000. These are recipient keys, not issuer substitutes. Generic-recipient postcode equals LugarExpedicion and regime 616; apply the relevant name/use/global-invoice conditions. Factura global aggregation is a separate rule; do not aggregate arbitrary named-customer invoices or choose a period merely for convenience. Check this point with one of our partner accountants.
 
 ## Deadlines and filing
 
 ### PAC Certification (Mandatory)
 
-**PAC Certification (Mandatory)**
+Obtain certification through SAT or an authorised provider; purchasing a PAC subscription is not universally compulsory. The ordinary flow is: generate and sign the XML, validate the applicable schema/catalogues and tax arithmetic, obtain the fiscal folio and timbre, receive the certified XML and deliver it to the recipient. The provider sends SAT a copy immediately after certification. A printed/PDF representation does not replace the XML.
 
-| Aspect | Detail |
-| --- | --- |
-| Role | PACs validate, stamp, and transmit CFDIs to SAT |
-| Number of Active PACs | ~70+ authorized by SAT |
-| Connection | SOAP or REST web services (varies by PAC) |
-| Validation Steps | Structure, catalogs, RFC validation, tax math, CSD validity |
-| Stamping Time | Usually < 3 seconds |
-| Fallback | SAT free portal (portal.sat.gob.mx) for manual low-volume issuance |
+Provider connections may differ; use the actual provider's documented interface. The old SOAP/REST examples, approximate 70+ provider count and under-3-second performance claim are not current compliance guarantees. RMF 2.7.2.9 measures the certification window from XML generation, using LugarExpedicion's timezone; its 72-hour validation is not a general extension for issuing invoices late.
 
 ### Communication Flow
 
-- **Communication Flow** - 1. Taxpayer system generates CFDI XML (signed with CSD) 2. Submit to PAC via web service 3. PAC validates structure + data against SAT catalogs 4. PAC validates receiver RFC/name/postal code against SAT database 5. PAC generates UUID (folio fiscal) 6. PAC applies TimbreFiscalDigital complement (SAT stamp) 7. PAC returns stamped CFDI to taxpayer 8. PAC transmits a copy to SAT 9. Taxpayer delivers stamped CFDI to receiver
+Generate → seal → certify → obtain UUID/TimbreFiscalDigital → deliver certified XML → reconcile SAT/provider records. Preserve rejection responses and final status; a request acknowledgment alone is not certification.
 
 ### SAT Free Issuance Portal
 
-- **SAT Free Issuance Portal** - Available at portalcfdi.facturaelectronica.sat.gob.mx. Limited to low-volume issuance. Requires e.firma (FIEL) login. Not suitable for automated/high-volume scenarios.
+RMF names the SAT tools “Genera tu factura” and “Portal de factura electrónica”; its limited individual e.firma substitution must not be extended to every taxpayer or tool. The current service endpoint, login/volume limits and availability have not been independently established here after an official service request failed. The old portal addresses and low-volume-only assertion are not operational instructions. Check this point with one of our partner accountants.
 
 ### Cancellation
 
-**Cancellation**
+Use the SAT portal or an authorised provider. CFF 29-A's ordinary outer limit is the month in which the ISR annual return for the invoice's issuance year must be submitted, not the month after issuance. Check the actual taxpayer's deadline and any special rule.
 
-| Rule | Detail |
+| Rule | Operative condition |
 | --- | --- |
-| Method | Submit cancellation request via PAC |
-| Receiver acceptance | Required for invoices > MXN 1,000; receiver must respond within 3 days of the request (RMF 2025 rule 2.7.1.34: "a más tardar dentro de los tres días siguientes") |
-| Motivo (reason) | 01=CFDI with errors (related doc exists), 02=CFDI with errors (no replacement), 03=Transaction did not occur, 04=Related to global invoice |
-| Time limit | Same fiscal year or month following issuance |
-| FolioSustitucion | UUID of replacement CFDI (if motivo=01) |
+| Reason 01 | Errors with related replacement; record the replacement UUID in FolioSustitucion. |
+| Reason 02 | Errors without related replacement. |
+| Reason 03 | Operation did not occur. |
+| Reason 04 | Named operation related to a global invoice. |
+| Acceptance | Generally required unless an actual RMF 2.7.1.35 exception applies. MXN 1,000 is inclusive, but payment-complement and fuel exclusions mean amount alone is insufficient. |
+| Recipient response | Three business days from receipt of the request, not 72 hours from sending; ordinary silence acceptance does not override special fuel rules. |
+| Dependencies | Cancel related documents first where required; support the reason for income cancellation; verify final status. Rejection/request received is not a cancelled invoice. |
+
+Exceptions include specified payroll/egreso/traslado, public-in-general/foreign-recipient, next-business-day and other precisely defined categories. Apply the full matrix in [CFDI cancellation](mx-cfdi.md); fuel/Carta Porte and specialised routes need their own conditions. Check this point with one of our partner accountants.
 
 ## Section 3 -- Technical Format
 
@@ -167,15 +154,15 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 | Primary Namespace | http://www.sat.gob.mx/cfd/4 |
 | XSD Schema | cfdv40.xsd |
 | Timbre Fiscal Schema | TimbreFiscalDigitalv11.xsd |
-| XSLT (cadena original) | cadenaoriginal_4_0.xslt |
+| Cadena original transformation | Apply the official formation sequence and applicable transformation; the old cadenaoriginal_4_0.xslt filename alone is not a validated implementation |
 | Catalogs XSD | catCFDI.xsd |
 | Encoding | UTF-8 |
 
 ### CFDI Lifecycle
 
-Taxpayer ERP/System → Generate XML → Sign with CSD (e.firma) →
+Taxpayer ERP/System → Generate XML → Sign using the applicable CSD or permitted substitute →
 Submit to PAC → PAC validates → PAC stamps (timbrado) →
-PAC returns UUID + TimbreFiscalDigital → Invoice valid →
+PAC returns UUID + TimbreFiscalDigital → Verify final certification and retain XML →
 PAC transmits copy to SAT
 
 ### Digital Certificates
@@ -184,38 +171,40 @@ PAC transmits copy to SAT
 
 | Certificate | Purpose |
 | --- | --- |
-| e.firma (FIEL) | General identity certificate (not for signing CFDI directly) |
+| e.firma (FIEL) | General identity; limited individual substitution for CSD through the specified SAT tools under RMF 2.2.8, subject to restrictions |
 | CSD (Certificado de Sello Digital) | Specifically for signing CFDI; obtained from SAT portal |
-| PAC Certificate | PAC's own certificate for the timbrado (fiscal stamp) |
+| Certification certificate | SAT certificate identified by NoCertificadoSAT for the TimbreFiscalDigital seal; distinguish it from the issuer CSD |
 
 ### Cadena Original
 
-- **Cadena Original** - The "cadena original" is a pipe-delimited string of all significant invoice fields, generated via XSLT transformation. The taxpayer's digital seal (sello) is a SHA-256 + RSA signature of this cadena original.
+- **Cadena Original** - The cadena original follows Anexo 20’s defined order, separator and whitespace rules, including the applicable complements. The TimbreFiscalDigital has its own chain and is not included in the invoice chain. Generate the SHA-2 256 digest, apply the signer’s private-key RSA operation and Base 64 encode the result; use the official applicable transformation, not ad-hoc concatenation.
 
 ## Section 4 -- Mandatory Fields
 
 ### Comprobante (Root) Attributes
+
+This is a checklist, not a complete XSD or permission to omit other required nodes. Required/conditional attributes depend on document type and the current standard, complements and RMF. Original nonusable catalogue lookups below need confirmation before actual issuance. Check this point with one of our partner accountants.
 
 **Comprobante (Root) Attributes**
 
 | Attribute | Description | Format/Values |
 | --- | --- | --- |
 | Version | Schema version | "4.0" |
-| Serie | Series identifier | 1-25 alphanumeric |
-| Folio | Sequential number | 1-40 alphanumeric |
+| Serie | Optional internal series | 1–25 characters, subject to the XSD pattern; not limited to alphanumerics |
+| Folio | Optional internal folio | 1–40 characters, subject to the XSD pattern; not limited to alphanumerics |
 | Fecha | Issue date/time | AAAA-MM-DDThh:mm:ss |
-| FormaPago | Payment form code | c_FormaPago catalog (01=Cash, 03=Transfer, 99=Por definir) |
+| FormaPago | Conditional payment-form key | Actual compatible c_FormaPago entry; 03 transfer; PPD uses 99. Original 01 cash lookup is not certified here. |
 | SubTotal | Subtotal before tax | Decimal |
 | Moneda | Currency code | c_Moneda catalog (MXN, USD, EUR, etc.) |
-| TipoCambio | Exchange rate (if not MXN) | Decimal |
+| TipoCambio | Conditional currency conversion | MXN per unit; apply the MXN/XXX/other-currency conditions above |
 | Total | Total amount | Decimal |
 | TipoDeComprobante | Document type | I, E, T, N, P |
-| Exportacion | Export indicator | 01=No export, 02=Definitive, 03=Temporary |
+| Exportacion | Required export indicator | 01 No aplica;02 requires foreign-trade complement;04 may or may not require it. Original 02/03 translations and actual selection remain nonusable pending transaction/catalogue confirmation. |
 | MetodoPago | Payment method | PUE (single payment) or PPD (deferred/partial) |
 | LugarExpedicion | Issuing postal code | 5-digit Mexican postal code |
-| Sello | Digital seal (signature) | Base64-encoded RSA signature |
+| Sello | Digital seal (signature) | Base 64-encoded RSA signature |
 | NoCertificado | CSD certificate number | 20-digit string |
-| Certificado | CSD public certificate | Base64-encoded X.509 |
+| Certificado | CSD public certificate | Base 64-encoded X.509 |
 
 ### Emisor (Issuer)
 
@@ -237,7 +226,7 @@ PAC transmits copy to SAT
 | Nombre | Receiver legal name (must match SAT records) |
 | DomicilioFiscalReceptor | Receiver's fiscal postal code (must match SAT records) |
 | RegimenFiscalReceptor | Receiver's fiscal regime code |
-| UsoCFDI | Purpose of CFDI (c_UsoCFDI: G01=Acquisition, G03=Expenses, etc.) |
+| UsoCFDI | Compatible use and recipient regime/person type; G03 Gastos en general; original G01 acquisition description is not certified here; payment use CP01 where required |
 
 ### Conceptos (Line Items)
 
@@ -253,7 +242,7 @@ PAC transmits copy to SAT
 | Descripcion | Item description |
 | ValorUnitario | Unit price |
 | Importe | Line amount (Cantidad × ValorUnitario) |
-| ObjetoImp | Tax object (01=No tax object, 02=Yes taxed, 03=Yes not taxed, 04=Yes partially) |
+| ObjetoImp | Required actual tax-object catalogue key; Use current c_ObjetoImp and applicable validation. Original 01/02/03/04 English shortcuts are not reliable classification instructions. |
 
 ### Impuestos (Taxes)
 
@@ -263,7 +252,7 @@ PAC transmits copy to SAT
 | --- | --- |
 | Concepto/Impuestos/Traslados/Traslado | Tax transfer per line |
 | @Base | Taxable base |
-| @Impuesto | Tax code (002=IVA, 003=IEPS) |
+| @Impuesto | Actual c_Impuesto catalogue key; the original 002/003 labels require catalogue confirmation before use |
 | @TipoFactor | Tasa (rate), Cuota (fixed), Exento (exempt) |
 | @TasaOCuota | Rate value (0.160000 for 16% IVA) |
 | @Importe | Tax amount |
@@ -288,131 +277,117 @@ PAC transmits copy to SAT
 
 ### PAC Validation Sequence
 
-- **PAC Validation Sequence** - 1. Structural - XML well-formed, conforms to cfdv40.xsd 2. Catalog codes - All coded fields must exist in SAT catalogs (c_FormaPago, c_Moneda, c_ClaveProdServ, c_ClaveUnidad, c_UsoCFDI, c_RegimenFiscal, etc.) 3. RFC validation - Receiver RFC must exist in SAT's valid RFC list (LRFC) 4. Name matching - Receiver Nombre must match SAT records exactly (including accents/capitalization) 5. Postal code - DomicilioFiscalReceptor must match SAT's registered address for that RFC 6. Fiscal regime - RegimenFiscalReceptor must match SAT's records 7. Mathematical - SubTotal = sum of Concepto.Importe; Total = SubTotal + taxes - retentions 8. CSD validity - Certificate not expired, not revoked, belongs to issuer RFC 9. Seal verification - Sello matches cadena original using CSD public key
+Check the applicable base/complement XSD, active catalogue entries, RFC/name/postcode/regime data, arithmetic and rounding, certificate status/identity and seal. Apply current RMF/Anexo 29 refinements; a field checklist alone does not certify XML. Match registered names under SAT’s published uppercase/numbers/spaces/punctuation instructions; do not impose an invented accent/case rule or make exhibition of a Constancia a prerequisite for issuing an invoice.
 
 ### Common Rejection Reasons
 
-**Common Rejection Reasons**
-
-| Error | Description | Fix |
-| --- | --- | --- |
-| 301 | XML structure invalid | Validate against cfdv40.xsd |
-| 302 | CSD expired or revoked | Renew CSD at SAT portal |
-| 303 | Invalid seal | Recompute cadena original and resign |
-| 305 | Receiver RFC not in LRFC | Verify RFC exists in SAT database |
-| 306 | Receiver name mismatch | Use exact name from SAT's constancia |
-| 307 | Receiver postal code mismatch | Use fiscal domicile postal code |
-| 402 | Invalid ClaveProdServ | Look up correct 8-digit code in SAT catalog |
+The original 301/302/303/305/306/307/402-to-error mappings are not a validated universal PAC/SAT error table. Do not repair a certificate, RFC or product code solely from those old numbers. Obtain the actual provider/endpoint/version response and authoritative specification. Retained troubleshooting topics are XML syntax, certificate expiry/revocation, seal, RFC, registered name/postcode and product key. Check this point with one of our partner accountants.
 
 ## Section 8 -- Archiving Requirements
 
-**Archiving Requirements**
+Retain the original certified XML, required complements, related payment/replacement documents and cancellation acknowledgments/status records. Deliver the electronic file; provide a printed representation on request. The printed document only presumes the XML's existence and does not replace it.
 
-| Requirement | Detail |
-| --- | --- |
-| Retention Period | 5 years from date the tax return was filed (CFF Art. 30); effectively 6-7 years |
-| Format | Original signed XML (with TimbreFiscalDigital) |
-| Accessibility | Must be available for SAT audit; queryable from SAT portal |
-| Storage | Electronic; taxpayer's own systems + copy maintained by SAT |
-| PDF Representation | Optional; XML is the legal document; PDF/printed version is courtesy copy |
-| Complementos | Must retain all associated complementos (pagos, carta porte, etc.) |
-| Cancellation Records | Retain cancelled CFDIs with cancellation acknowledgment |
-| Platform Data (from 1 April 2026) | Platforms must provide SAT permanent online access; data archived 5+ years |
+CFF 30's ordinary five-year clock starts when the related returns were filed or should have been filed. For acts with continuing tax effects it starts with the return for the last affected year; a dispute uses the final resolution date. Specified corporate/return documents must be retained for the company's or contract's existence. Do not apply a universal five years from invoice issuance or automatic 6–7 years rule. SAT's copy/query service is not the taxpayer's sole archive.
+
+Digital-service access under 30-B has its own population/information scope above; it does not independently establish a “5+years platform-data” retention period.
 
 ## Penalties and interest
 
-**Penalties for Non-Compliance**
-
-| Violation | Penalty |
+| Original issue | Actual scope / limitation |
 | --- | --- |
-| Not issuing CFDI | MXN 19,700.00 - MXN 112,650.00 per event for tax year 2025 (RMF 2025 Anexo 5); MXN 22,300.00 - MXN 127,530.00 for 2026 (CFF Art. 84 fr. IV a), updated DOF 28-12-2025). Infraction: CFF Art. 83 fr. VII |
-| Issuing CFDI without fiscal requirements | Same range as above (CFF Art. 83 fr. VII: "expedirlos sin que cumplan los requisitos") |
-| Not delivering CFDI to client upon request | Same range as above (CFF Art. 83 fr. VII: "no entregar o no poner a disposición de los clientes") |
-| CSD cancellation by SAT | SAT may cancel CSD for repeated violations (prevents all future CFDI issuance) |
-| Simulated operations (EFOS) | 2-9 years imprisonment + fines (CFF Art. 113 Bis) |
-| Acquiring/using CFDI from EFOS | Tax deductions/credits disallowed + penalty |
-| Late cancellation | Administrative fines; SAT may reject cancellation |
+| Failure to issue, deliver/make available, or satisfy CFDI requirements | CFF 83 VII and 84 IV apply according to the particular category. For 2026,84 IV(a) prints MXN 22,300–127,530; this is not a universal per-event rate for every taxpayer. |
+| Special taxpayer/document categories | 84 IV(b) prints 1,910–3,800 for the specified Title IV Chapter II Sections II/IV taxpayers; IV(c) 19,050–108,870 for authorised donees; IV(d) 450–670 for each receipt missing a required complement. Select the applicable infraction/category before assessing a fine. |
+| Historical 2025 amount |19,700–112,650 is retained as historical provenance, not a 2026 penalty. |
+| Repetition | IV(a) permits preventive closure 3–15 days; do not equate this automatically with permanent CSD cancellation. |
+| CSD restriction/cancellation | Preserve this separate topic, but the actual 17-H/17-H Bis grounds, remediation and restoration require individual verification. Check this point with one of our partner accountants. |
+| Fictitious/false invoices |113 Bis provides 2–9 years imprisonment for the statutory issue/sale/purchase/acquisition/fiscal-effect conduct; criminal responsibility is not inferred just from a supplier label. Check this point with one of our partner accountants. |
+| Acquisition/use of listed-supplier invoices | Actual-supply evidence and the applicable procedure matter; no automatic deduction/credit or blanket penalty outcome. Check this point with one of our partner accountants. |
+| Late cancellation | No usable fixed fine or presumed cancellation result supplied; establish actual breach, correction and final status. Check this point with one of our partner accountants. |
 
 ### Receiver Consequences
 
-- **Receiver Consequences** - Receiver who deducts/credits a CFDI that does not meet requirements risks deduction disallowance. ISR deductions and IVA credits require a valid CFDI with correct receiver data.
+A valid stamp alone does not establish that the transaction occurred or that a deduction/IVA credit is allowed. Check actual business purpose, supporting evidence, correct recipient data, separately stated tax, actual payment and applicable deductibility/credit rules.
 
 ## Cross-border points
 
 ### Monthly VAT Return (Declaración Mensual IVA)
 
-- **Monthly VAT Return** - IVA trasladado (output VAT) derived from type "I" CFDIs issued. IVA acreditable (input VAT) derived from type "I" CFDIs received. IVA retenido from retention CFDIs. SAT pre-fills monthly return proposals based on CFDI data.
+Reconcile issued/received XML, credit notes, retentions and actual settlements to the VAT working papers. CFDI type alone does not determine the period, taxable base or credit. Actual payment under LIVA 1-B governs ordinary cashflow VAT; the payment-complement issuance date does not move the tax point. A prefilled proposal must be reconciled, not adopted as proof of the correct return.
 
 ### Annual ISR Return
 
-- **Annual ISR Return** - Income declared must match sum of type "I" CFDIs issued in the fiscal year. Deductions must be backed by valid received CFDIs. SAT cross-references reported income vs. CFDI issuance records.
+Reconcile CFDIs to the applicable ISR regime and supporting books. Do not equate annual income automatically with the sum of type I invoice face values: payment/accrual rules, credit notes, advances and the taxpayer's actual regime matter. A receipt is necessary where required, but not sufficient for a deduction. This Guide does not supply a separate annual ISR computation.
 
 ### Payroll (Nómina)
 
-- **Payroll (Nómina) interactions** - Payroll CFDIs (type "N" with Nómina complemento) feed into: Employee's annual tax return (pre-filled income); Employer's ISR withholding obligations; Social security (IMSS) cross-validation.
+Type N requires its applicable Nómina complement. Preserve payroll/employee-return/withholding/IMSS reconciliation as a control. The original assertions about automatic prefill and IMSS cross-validation are not verified operational guarantees; use the actual statements, payroll records and official responses. Check this point with one of our partner accountants.
 
 ### Complemento de Pago
 
-- **Complemento de Pago rules** - For PPD method invoices, actual VAT is recognized only when payment CFDI is issued. Cashflow-based IVA timing: VAT liability/credit arises on payment date, not invoice date. Monthly IVA return uses payment CFDIs for deferred-payment transactions.
+Where the operation is deferred or partly paid, issue the full-operation invoice then the required payment CFDI for actual receipts. Ordinary PPD uses 99; a fully paid ordinary invoice at/before issue uses PUE and the actual form. One REP may cover a payment or that month's payments for the same recipient; issue by the fifth natural day of the following month, applying actual calendar rules. The P receipt has zero main SubTotal/Total and currency XXX; it records the actual payment, related UUID, instalment/balances, currency/FX and applicable tax detail in its complement. Do not duplicate the sale or infer VAT is postponed until REP issuance.
 
 ### SAT Audit Crossmatching
 
-- **SAT Audit Crossmatching** - SAT automatically cross-references buyer-seller CFDI pairs. Discrepancies flagged in taxpayer's "Buzón Tributario" (tax mailbox). Invitation letters ("carta invitación") issued for unexplained income vs. CFDI mismatches.
+Reconcile issuer/recipient and SAT/provider records, retain Buzón Tributario notices and investigate differences. Do not assume a particular mismatch always triggers an automated invitation letter, or treat an invitation as a final assessment. The old automation claim is nonusable. Check this point with one of our partner accountants.
 
 ## Worked examples
 
 ### Worked example 1: Services CFDI with ISR retention
 
-**Input:** Professional services CFDI under the general regime: subtotal $10,000.00; IVA transferred at 16%; the payer retains ISR at 10% (LISR Art. 106).
+**Original inputs preserved:** general-regime professional services; subtotal $10,000.00; IVA 16%; ISR retention 10%. For this computation the payee is an individual rendering personal independent professional services and the payer is a persona moral; the payment is fully settled, there are no discounts/other taxes and the ordinary IVA-retention rule applies.
 
-**Computation:**
-```
-Subtotal:             $10,000.00
-IVA trasladado 16%:    $1,600.00
-Total:                $11,600.00
-ISR retenido 10%:      $1,000.00
-Net cash to issuer:   $11,600.00 - $1,000.00 = $10,600.00
-```
+| Computation | MXN |
+| --- | ---: |
+| Subtotal |10,000.00 |
+| IVA transferred,16% |1,600.00 |
+| Gross before retentions |11,600.00 |
+| ISR retained,10% of fee |1,000.00 |
+| IVA retained, two thirds of 1,600 |1,066.67 |
+| CFDI Total / net paid to issuer |9,533.33 |
+
+The original 10,600 was gross less ISR alone; it omits the applicable IVA retention and is not the final cash/CFDI Total. Keep the tax allocations separate and do not subtract the retentions again from the already-net XML Total.
 
 ```oa-check
-name: Services CFDI with 10 percent ISR retention (Art. 106)
+name: Services CFDI with 10 percent ISR and two thirds IVA retention
 inputs:
   subtotal: 10000
 steps:
   - iva: round(subtotal * 0.16, 2)
-  - total: subtotal + iva
+  - gross: subtotal + iva
   - isr: round(subtotal * 0.10, 2)
-  - net: total - isr
+  - iva_retained: round(iva * 2 / 3, 2)
+  - total: gross - isr - iva_retained
+  - net: total
 expected:
   iva: 1600.00
-  total: 11600.00
+  gross: 11600.00
   isr: 1000.00
-  net: 10600.00
+  iva_retained: 1066.67
+  total: 9533.33
+  net: 9533.33
 ```
 
 ## Ask the client first
 
 - Which CFDI types and monthly volumes; which PAC do they use?
-- Do they issue CFDIs to digital platforms or receive platform CFDIs (CFF Art. 30-B, platform access from 1 April 2026)?
-- General regime (10% ISR retention, LISR Art. 106) or RESICO (1.25%, LISR Art. 113-J)?
+- Do they themselves supply digital services within LIVA 1-A BIS/18-B, or merely transact with a platform? CFF 30-B is not a duty of every platform customer.
+- Is the individual payee in the general professional-services regime or RESICO, and is the payer a persona moral? Which actual service and IVA-retention conditions apply?
 - Who monitors acceptance and rejection of cancellation requests in the SAT portal?
 
 ## Sources
 
-| Source | URL | Read on |
+| Primary source and actual scope | URL | Actual read |
 | --- | --- | --- |
-| SAT article portal, LIVA Arts. 1, 2-A, 15 and 20, read for 16%, the 0% list, exempt education (Art. 15 Fr. IV), medical services (Art. 15 Fr. XIV) and residential rent (Art. 20 Fr. II) | https://wwwmatnp.sat.gob.mx/ordenamiento/37585/ley-del-impuesto-al-valor-agregado | 2026-11-14 |
-| DOF 11-12-2013, decree issuing the LISR, read for Art. 106 (10% retention) | https://dof.gob.mx/nota_detalle.php?codigo=5325373&fecha=11/12/2013 | 2026-11-14 |
-| DOF 12-11-2021, RESICO reform, read for LISR Art. 113-J (1.25%) | https://dof.gob.mx/nota_detalle.php?codigo=5635286&fecha=12/11/2021 | 2026-11-14 |
-| DOF 04-12-2006, Reglamento de la Ley del IVA, read for Art. 3 fr. I (two thirds) and fr. II (4% on land freight) | https://dof.gob.mx/nota_detalle.php?codigo=4939297&fecha=04/12/2006 | 2026-11-14 |
-| Codigo Fiscal de la Federacion, texto vigente (ultima reforma DOF 09-04-2026; multas actualizadas DOF 28-12-2025) | https://www.diputados.gob.mx/LeyesBiblio/pdf/CFF.pdf | 2026-10-31 |
-| Ley del Impuesto sobre la Renta, texto vigente (DOF 01-04-2024) | https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf | 2026-10-28 |
-| Ley del Impuesto al Valor Agregado, texto vigente 2026 | https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf | 2026-11-02 |
-| Reglamento de la Ley del IVA, texto vigente (Cámara de Diputados, DOF 04-12-2006, ultima reforma DOF 25-09-2014), Art. 3 frs. I y II | https://www.diputados.gob.mx/LeyesBiblio/regley/Reg_LIVA_250914.pdf | 2026-11-02 |
-| Resolucion Miscelanea Fiscal 2025 (reglas 2.7.1.34, 2.7.1.35) | http://omawww.sat.gob.mx/normatividad_RMF_RGCE/Paginas/documentos2025/rmf/rmf/RMF_2025-30122024.pdf | 2026-11-02 |
-| RMF 2025 Anexo 5 (multas actualizadas) | http://omawww.sat.gob.mx/normatividad_RMF_RGCE/Paginas/documentos2025/rmf/anexos/Anexo5_RMF2025-30122024.pdf | 2026-11-02 |
+| CFDI 4.0 operative version; unchanged prior exact quote reused | https://wwwmat.sat.gob.mx/consultas/35025/formato-de-factura-electronica-%28anexo-20%29 |2026-11-27 |
+| Anexo 20 base schema/fields; new targeted field/rounding/signature/TFD passages, not a fresh whole 248-page review | https://dof.gob.mx/2022/SHCP/SHCP_130122.pdf |2026-11-27;2026-12-01 |
+| RMF 2026: matching CSD/payment/cancellation provisions reused from completed CFDI proof | https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/rmf/RMF_2026-DOF-28122025.pdf |2026-11-27 |
+| Anexo 29 plus July/November amendments: matching P/N/certification/cancellation dependencies reused | https://sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/anexos/Anexo_29_RMF2026-09012026.pdf |2026-11-27 |
+| CFF, last reform 9 April 2026: article 29 trigger;30 archive;30-B and commencement;84 IV categories; 113 Bis, targeted new reads. Unchanged certification/cancellation/recipient quotations retain earlier provenance | https://www.diputados.gob.mx/LeyesBiblio/pdf/CFF.pdf |2026-12-01; unchanged reused quotes 2026-11-27 |
+| LIVA: actual payment,16%, qualifying zero/exempt supplies and credit conditions, completed IVA proof reused | https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf |2026-11-27 |
+| RLIVA 3: two-thirds and 4% retentions, completed exact proof reused | https://www.ordenjuridico.gob.mx/Documentos/Federal/pdf/wo88442.pdf |2026-11-27 |
+| LISR 106/113-J: matched professional/RESICO withholding clauses, completed income proof reused | https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf |2026-12-01 |
 
-Not yet confirmed: number of active PACs; PAC-to-SAT copy transmission window; error-code table (301-402) is PAC-vendor convention, not statute text.
+The earlier 31 October/2 November/14 November 2026 source-read entries and PR 909/1250 review are retained as historical provenance in the private ledger; they are not new reads or a whole-current-Guide independent pass. Specialist complement/catalogue/error lookups, current free-service endpoint and individually held procedure outcomes above are nonusable pending confirmation. Check this point with one of our partner accountants.
 
 ## Disclaimer
 
