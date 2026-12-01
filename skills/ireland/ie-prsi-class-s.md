@@ -212,6 +212,8 @@ Read the selected SWCA definitions and sections 20, 21, 23, 24, 26, 38BA and Sch
 
 ## Specific nonusable points and resolved earlier gaps
 
+Not yet confirmed: the specific outcomes below remain nonusable; the original topics are preserved.
+
 - The reverse question whether a Class S payment is deductible in computing income tax is not established by section 23(4), which concerns relief from the contribution charge. Do not claim that deduction from this Guide. Check this point with one of our partner accountants.
 - The ordinary Class S base is before personal pension relief, as explained above; this resolves the earlier pension-relief gap for the ordinary computation.
 - The annual minimum is established, but the actual collection adjustment for a director whose only Class S is under PAYE and whose deductions fall below EUR 650 is not. Do not infer the adjustment or PAYE contribution-credit outcome from the self-assessed 21(1)(d) rule. Check this point with one of our partner accountants.
