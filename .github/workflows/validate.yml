@@ -197,6 +197,8 @@ jobs:
           python-version: "3.11"
       - name: Install pdftotext
         run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      - name: Test figure reader offline
+        run: python3 -m unittest discover -s tests -p 'test_row_sources*.py' -v
       - name: Check each linked row against its page
         env:
           BASE_REF: ${{ github.base_ref }}
