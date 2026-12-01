@@ -214,6 +214,6 @@ The 23 October dates below record the original completed review/read scope. Sele
 | BMF, Verrechnungspreisrichtlinien 2021 (VPR 2021), BMF-AV Nr. 140/2021 | https://findok.bmf.gv.at/findok/resources/pdf/450cc0c6-d106-4f65-ba18-e3d0d33d2227/80297.1.1.pdf | 2026-10-23 |
 | BMF, VPR 2021 maintenance decree 2025, BMF-AV Nr. 33/2025 (11 March 2025) | https://findok.bmf.gv.at/findok/resources/pdf/35436263-c864-4e44-b7f1-d8b242ef00e3/83497.1.1.pdf | 2026-10-23 |
 
-Remaining source hold: retrospective application of the optional 23% company rate to Alpha’s tax-office liability assessment is not established; the 23% and 27.5% calculations are conditional only. Check this point with one of our partner accountants.
+Not yet confirmed: retrospective application of the optional 23% company rate to Alpha’s tax-office liability assessment is not established; the 23% and 27.5% calculations are conditional only. Check this point with one of our partner accountants.
 
 Specific nonusable referrals: the actual treaty/country and procedural result of a MAP or APA, any bilateral APA fee, the detailed 2011 ruling-guidelines procedure, an individual VAT correction and the amount/application of a § 111 BAO coercive penalty are not determined here. Check this point with one of our partner accountants. The KStR Rz 820 text itself was not read; the quoted VPR supplies the gross-up method only. No absence of VPR updates after March 2025 is certified.
