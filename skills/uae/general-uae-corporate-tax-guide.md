@@ -8,6 +8,8 @@ reviewed_by: "Jonathan I. Ruiz"
 reviewed_on: 2026-11-03
 tier: 1
 domain: corporate-tax
+tax_year: 2026
+version: "1.0"
 ---
 
 # General UAE Corporate Tax guide
@@ -31,6 +33,8 @@ For a resident or non-resident natural person, combined UAE Business or Business
 Sources: [Law, Articles 11–14 and 51](https://mof.gov.ae/wp-content/uploads/2026/01/Federal-Decree-Law-No.-47-of-2022-and-its-amendments-en-v13.1.26.pdf); [Cabinet Decision 49/2023](https://tax.gov.ae/DataFolder/Files/Legislation/05-06-2023/3/Cabinet%20Decision%20No.%2049%20of%202023%20-%20for%20publishing.pdf). For disputed business character, PE/nexus, exemption or treaty treatment: **Check this point with one of our partner accountants.** Do not use the affected result until resolved.
 
 ## 3. Tax Rates
+
+### Rates, bands and thresholds
 
 | Taxable income band or status | Treatment | Source |
 | --- | --- | --- |
@@ -143,9 +147,9 @@ inputs:
   taxable_income: 375001
   zero_band: 375000
   rate: 0.09
-calc:
-  tax: max(0, taxable_income - zero_band) * rate
-expect:
+steps:
+  - tax: max(0, taxable_income - zero_band) * rate
+expected:
   tax: 0.09
 ```
 
@@ -158,15 +162,31 @@ inputs:
   tax_ebitda: 50000000
   threshold: 12000000
   ratio: 0.30
-calc:
-  limit: max(threshold, tax_ebitda * ratio)
-  disallowed: max(0, net_interest - limit)
-expect:
+steps:
+  - limit: max(threshold, tax_ebitda * ratio)
+  - disallowed: max(0, net_interest - limit)
+expected:
   limit: 15000000
   disallowed: 5000000
 ```
 
 ## Sources
+
+| Source | Read date and actual scope |
+| --- | --- |
+| [Corporate Tax Law](https://mof.gov.ae/wp-content/uploads/2026/01/Federal-Decree-Law-No.-47-of-2022-and-its-amendments-en-v13.1.26.pdf) | 2026-11-26 shared operative clauses; 2026-12-01 only Articles11(4),12,69 gaps |
+| [Decision49 natural-person exclusions](https://tax.gov.ae/DataFolder/Files/Legislation/05-06-2023/3/Cabinet%20Decision%20No.%2049%20of%202023%20-%20for%20publishing.pdf) | 2026-11-26; turnover/exclusion definitions |
+| [Decision116 ordinary band](https://tax.gov.ae/Datafolder/Files/Legislation/Corporate%20Tax/Cabinet%20Decision%20No.%20116%20of%202022%20-%20for%20publishing.pdf) | 2026-11-26; single AED 375,000 band and 9% excess |
+| [Decision73 SBR](https://tax.gov.ae/Datafolder/Files/Legislation/Corporate%20Tax/Ministerial%20Decision%20No.%2073%20of%202023%20-%20for%20publishing.pdf) and [Decision131 amendment](https://mof.gov.ae/wp-content/uploads/2026/08/Ministerial-Decision-No.-131-of-2026-Amending-Certain-Provisions-of-Ministerial-Decision-No.-73-of-2023-on-Small-Business-Relief-for-the-Purposes-of-Federal-Decree-Law-No.-47-of-2022-EN.pdf) | 2026-11-26; current eligibility, carryforward and end date |
+| [Decision229 QFZP](https://tax.gov.ae/Datafolder/Files/Pdf/2025/MD-No-229.pdf) and [Decision100 qualifying income](https://tax.gov.ae/Datafolder/Files/Legislation/Cabinet%20Decision%20No.%20100%20of%202023%20on%20Determining%20Qualifying%20Income%20for%20the%20Qualifying%20Free%20Zone%20Person%20-%20for%20publishing.pdf) | 2026-11-26; screen, de-minimis exclusions and loss of status |
+| [Decision126 interest](https://tax.gov.ae/Datafolder/Files/Pdf/2023/Ministerial%20Decision%20No.%20126%20of%202023%20on%20the%20General%20Interest%20Deduction%20Limitation%20Rule%20-%20for%20publishing.pdf) | 2026-11-26; higher-of threshold/proration |
+| [Decision3 registration](https://tax.gov.ae/Datafolder/Files/Legislation/RE%20FTA%20Decision%20No.%203%20of%202024%20on%20Registration%20Timeline%20for%20Corporate%20Tax%20%20-%20For%20publishing.pdf) | 2026-11-26 new UAE entity clause; 2026-12-01 historical table and category conditions |
+| [Decision142 DMTT](https://tax.gov.ae/Datafolder/Files/Legislation/Cabinet-Decision-No-142-of-2024-on-Top-up-Tax-on-MNEs.pdf) | 2026-12-01 scope, proration and minimum, reused from formation AEF37 |
+| [MOF DMTT overview](https://mof.gov.ae/en/public-finance/tax/top-up-tax/) and [FTA explanation](https://tax.gov.ae/en/media.centre/news/federal.tax.authority.issues.new.guide.on.scope.and.registration.for.topup.tax.on.multinational.enterprises.aspx) | 2026-12-01; scope/minimum and exclusively domestic groups |
+| [Penalty schedule](https://tax.gov.ae/Datafolder/Files/Legislation/Cabinet%20Decision%20No.%2075%20of%202023%20and%20amendments%20-%20For%20Publishing.pdf) and [CTP006](https://tax.gov.ae/Datafolder/Files/Pdf/2025/CTP006-Waiver-of-Late-Registration-Administrative-Penalty-02-07-2025.pdf) | 2026-11-26;AED 10,000 late registration and first-period seven-month waiver |
+| [VAT rate](https://tax.gov.ae/Datafolder/Files/Legislation/2025/Federal%20Decree-Law%20No.%208%20of%202017%20and%20amendments%20-%20publishing%2028%2011%202025.pdf) | 2026-11-26; standard rate only |
+
+Not yet confirmed: specific classifications, special exceptions, DMTT procedures and disputes expressly held in the sections above. Check this point with one of our partner accountants.
 
 The linked legislation is the competent authority's supplied English text; the UAE legislation PDFs identify it as an unofficial translation. Shared unchanged operative clauses were read on **26 November 2026** for `ae-corporate-tax` and `uae-vat`, and reused here after an applicability check. **1 December 2026** new reads covered only Law Articles 11(4), 12 and 69; Decision 3/2024's historical registration table and category conditions; and the linked MOF/FTA DMTT overview and scope paragraphs. Decision 142/2024 scope and minimum-rate clauses were read on 1 December 2026 for the companion formation Guide and reused here. Detailed outcomes explicitly held above must not be used.
 
