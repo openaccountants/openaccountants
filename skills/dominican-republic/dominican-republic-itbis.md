@@ -4,6 +4,7 @@ description: Prepare and review ordinary Dominican Republic ITBIS for 2025, with
 version: 2.1
 jurisdiction: DO
 tax_year: 2025
+tax_year_notes: "2025–2026 ITBIS period context: ordinary 2025 rules and the three expressly dated April 2026 examples under their stated conditions; no blanket later-2026 regime, penalty or collection-rule update."
 last_updated: 2026-11-28
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 reviewed_by: "Miguel Lantigua"
