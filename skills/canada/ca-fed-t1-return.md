@@ -4,7 +4,7 @@ description: Use this skill whenever asked about a Canadian federal T1 General i
 version: 2.2
 jurisdiction: CA
 tax_year: 2025
-tax_year_notes: This Guide intentionally computes the 2025 T1 filed in 2026; original 2026 cross-references are separately labelled and never substituted.
+tax_year_notes: "2025–2026 return-filing period: this Guide computes the 2025 T1 filed in 2026; original separately labelled 2026 cross-references never replace the 2025 computation."
 type: computation
 last_updated: 2026-11-27
 source_checked: 2026-11-27
