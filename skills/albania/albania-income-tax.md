@@ -1,7 +1,7 @@
 ---
 name: albania-income-tax
 description: "Albanian personal income tax (tatimi mbi të ardhurat personale) for tax year 2026 under Law No. 29/2023 as amended to Law No. 81/2025. Covers employees (13% and 23% scale, monthly payroll, the ALL 600,000 / 420,000 / 360,000 personal deductions), the self-employed and individual traders (15% and 23% scale, the 0% rate to 2029 for gross income up to ALL 14 million, presumed expenses, instalments), the disguised-employment rule in art. 12(1)(ç) and its two exceptions, investment income (dividends 8%; interest, rent and gains 15%), gifts and inheritances, the 31 March DVAP return, and penalties and interest. Trigger on 'Albanian income tax', 'DVAP', 'TAP Albania', 'self-employed Albania 0%', 'disguised employment Albania', 'tax on rent Albania'. Out of scope: companies (al-corporate-tax), VAT (albania-vat), payroll mechanics (albania-payroll), contributions (albania-social-contributions), treaties (al-cross-border), planning (albania-tax-optimization)."
-version: 0.5
+version: 0.6
 type: computation
 jurisdiction: AL
 tax_year: 2026
@@ -107,7 +107,7 @@ There are two exceptions:
 
 **Not taxable** (art. 11) includes: benefits from compulsory social and health insurance; social assistance; income exempt under ratified treaties; expropriation compensation; state prizes for science, sport and culture; scholarships; court-awarded and insurance damages; agricultural grants; sponsorship received within art. 50(1)(p) limits.
 
-**Deductions** (art. 22). The personal deduction applies separately against employment income and business income (Instruction 26 para. 22.1). The base cannot go below zero (art. 21(2)). The child deduction and education costs are claimed by the family member with the highest annual taxable income, with supporting documents (art. 23(1); Instruction 26 para. 23.1).
+**Deductions** (arts. 22 and 23). Article 22 provides deductions for a personal income taxpayer with employment and/or business income. Article 23 states that the personal deduction may be claimed only once in a tax year and not more than once in a month; do not duplicate it across income categories. The exact allocation where employment and business income coexist is non-usable here because Instruction 26 para. 22.1 has not been read for that condition. Check this point with one of our partner accountants. The base cannot go below zero (art. 21(2)). The child deduction and education costs are claimed by the family member with the highest annual taxable income, with supporting documents (art. 23(1); Instruction 26 para. 23.1).
 
 **CFC rule** (art. 19). An individual who, with related persons, controls more than 50% of a foreign entity that pays less than 50% of the Albanian tax it would owe includes its undistributed passive profits in investment income, unless passive income is 30% or less of the entity's profit.
 
@@ -123,7 +123,7 @@ There are two exceptions:
 | Business instalments (parapagime) | Quarterly by 31 March, 30 June, 30 September and 31 December, or monthly by the 15th; January to March based on the tax of two years before ÷ 12, April to December on last year's tax ÷ 12 | Law 29/2023 art. 63 |
 | Payroll tax (TAP) and payroll return, employers that are entities or VAT-registered individuals | By the 20th of the following month | Law 29/2023 art. 65(1); Instruction 26 para. 65 |
 | Payroll tax and return, self-employed and traders not registered for VAT | By the 20th of the month after each quarter | Law 29/2023 art. 65(1) |
-| Withholding tax return and payment | By the 20th of the month after payment | Law 29/2023 art. 56(4) |
+| Withholding tax return and payment | By the 20th of the month after payment or withholding, subject to art. 56(2). For a declared but unpaid dividend, withhold and transfer by the end of the third month after the month of the statutory distribution decision. The entity deposits its profit-allocation decision with the tax authority by 31 July each year. | Law 29/2023 art. 56(2), (4) |
 | Tax on a real estate gain | Paid by the seller before the cadastre registers the transfer | Law 29/2023 art. 17(7) |
 | Change of residence | Return for income up to the date of change | Law 29/2023 art. 61(4); Instruction 26 para. 61.5 |
 
