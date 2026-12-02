@@ -4,7 +4,7 @@ description: Use this skill whenever asked about forming, incorporating, or regi
 version: 1.2
 jurisdiction: CA
 tax_year: 2025
-tax_year_notes: Historical 2025 formation workpaper; separately dated 2026 fees, access routes and source checks do not recertify the entire skill for the current year.
+tax_year_notes: "2025–2026 formation-reference period: historical 2025 formation workpaper with separately dated 2026 fee and access-route references; source checks do not recertify the entire Guide for 2026."
 last_updated: 2026-11-30
 depends_on:
   - company-formation-workflow-base
