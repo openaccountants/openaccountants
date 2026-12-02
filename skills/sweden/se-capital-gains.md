@@ -144,7 +144,7 @@ Late-return fees, tax surcharges and tax-account interest follow the income-retu
 
 Apply the departure and treaty screen under Leaving Sweden above before stating a non-resident's tax. Foreign holdings still require Swedish SEK proceeds and cost. If foreign-currency disposal proceeds are converted to SEK within 30 days, 44 kap. 16 § uses the conversion-day rate. Never import another country's gain or cost figure without reconciling its Swedish treatment.
 
-## Worked examples that recompute
+## Two worked examples that recompute
 
 The three complete prose examples and recomputing blocks above cover listed-share loss restriction, the ISK deduction and a private-home gain. Their inputs are hypothetical and their expected values remain unchanged.
 
@@ -171,7 +171,7 @@ The three complete prose examples and recomputing blocks above cover listed-shar
 
 These dates record selected cited provisions and guidance, not whole-instrument certification. Consolidations can include future-effective text; this method uses the applicable 2026 rules. Separately scoped specialist cases are identified in the method.
 
-Specialist migration cases: the partner referral under Leaving Sweden applies only to the separately identified reorganisation/deemed-transfer/deferred-gain question. It does not replace the ordinary disposal, ten-year, ISK or home-deferral methods above, and does not permit a blanket tax-free departure statement.
+Not yet confirmed by this Guide: only the separately scoped specialist migration outcome. The partner referral under Leaving Sweden applies only to the separately identified reorganisation/deemed-transfer/deferred-gain question. It does not replace the ordinary disposal, ten-year, ISK or home-deferral methods above, and does not permit a blanket tax-free departure statement.
 
 > Working paper only. ISK standard income rates change every year; confirm the
 > current year rate from Skatteverket. Have a qualified Swedish tax adviser (skatterådgivare)
