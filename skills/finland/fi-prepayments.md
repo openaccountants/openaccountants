@@ -2,10 +2,10 @@
 name: fi-prepayments
 description: >
   Calculate and reconcile Finnish income-tax prepayments for individuals, sole traders, partnership partners and corporate entities for 2026. Use a complete annual income-tax forecast, deductions, credits and withholding to establish the outstanding advance requirement, then apply the issued decision and instalment calendar. Covers ennakkovero, ennakkoperintä registration, revised estimates, additional prepayment, residual tax, payment references and the distinction between interest with relief and overdue-payment interest. Includes corporate accounting-period rules, individual seasonal or monthly schedules and the January 2027 weekend trap for 2026 tax. Read with the individual or corporate income-tax computation skill; this payment procedure does not replace those tax-base calculations.
-version: 1.4
+version: 1.5
 jurisdiction: FI
 tax_year: 2026
-last_updated: 2026-11-14
+last_updated: 2026-12-02
 depends_on:
   - fi-income-tax
 category: international
@@ -15,7 +15,7 @@ domain: income-tax
 type: computation
 ---
 
-# Finland prepayments v1.4
+# Finland prepayments v1.5
 
 ## Who this applies to
 
@@ -55,7 +55,7 @@ A qualifying business on the prepayment register receives its work invoice witho
 
 Request and revise advances through MyTax using the taxpayer and year concerned. A small-scale business whose income and expenses can be included in the wage tax card changes the tax card instead of requesting a separate prepayment decision. [Vero tax prepayment][prepayment-home]. New businesses supply their own forecast; existing decisions use the latest completed assessment until revised. Preserve the old decision, request, acknowledgement, replacement decision and payment ledger. Continue the old instalments until the replacement arrives. [Act §24][law]; [Vero payment instructions][payments].
 
-Additional prepayment requires a **request before payment**. Individuals can request from December of the tax year until assessment completion; the exact December 2026 opening day is not asserted here. A December request cannot select a December due date: the earliest is the first banking day in January. Corporate requests start only after the tax year ends. Do not confuse an ordinary in-year increase with additional prepayment. Use the new decision's reference and due date; additional prepayments are not paid by e-invoice/web invoice. [Vero additional prepayment][additional].
+Additional prepayment requires a **request before payment**. Individuals can request from December of the tax year until assessment completion. For 2026, MyTax requests open on **7 December 2026** and the earliest selectable due date is **4 January 2027**, the first banking day of January. A paper request intended to obtain a January due date must reach Vero by **31 December 2026**. A December request cannot select a December due date. Corporate requests start only after the tax year ends. Do not confuse an ordinary in-year increase with additional prepayment. Use the new decision's reference and due date; additional prepayments are not paid by e-invoice/web invoice. [Vero additional prepayment][additional].
 
 For 2026 individual tax, a due date **within January 2027** avoids relief interest. Since 31 January 2027 is Sunday, select a due date no later than **Friday 29 January 2027**; a weekend due date moves into February and interest follows the moved due date even if money was sent earlier. Companies have the first month after tax-year end free of relief interest, subject to the same business-day issue. [Act §24][law]; [Vero interest guidance][relief].
 
@@ -65,7 +65,7 @@ Uncovered tax after assessment is back tax. Use the issued decision for final in
 
 Distinguish a forecast change, an unpaid decision and a deficient tax return. A good-faith forecast revision is not itself a late tax return. An unpaid advance bears ordinary interest from the day after its due date; follow MyTax for the amount payable and payment-arrangement route. A request to reduce an advance does not suspend its existing due date. A late payment is applied first to the accrued late-payment interest and then to the overdue instalment; tax left unpaid is transferred to enforcement, which adds an enforcement fee. [Vero if you pay late][late]. [Vero payment instructions][payments].
 
-For an additional prepayment due after the interest-free month, calculate relief interest from the first day of the second month after tax-year end **through its due date**, using actual days and the number of days in the relevant calendar year. Split a calculation across calendar years/rate changes. Early payment does not shorten relief interest determined by the chosen due date. After that due date ordinary late interest applies until payment. Back-tax relief interest has the EUR 20 deduction; additional prepayment does not. Vero notes that where the tax is no more than approximately EUR 880 it can cost less to leave it as back tax; compare actual decision dates and interest rather than treating EUR 880 as a fixed cut-off. [Vero additional prepayment][additional]. The **2027 interest rates are not confirmed in this skill**; do not carry 2026's 4.5% or 9.5% into 2027. [Vero interest calculation][relief].
+For an additional prepayment due after the interest-free month, calculate relief interest from the first day of the second month after tax-year end **through its due date**, using actual days and the number of days in the relevant calendar year. Split a calculation across calendar years/rate changes. Early payment does not shorten relief interest determined by the chosen due date. After that due date ordinary late interest applies until payment. Back-tax relief interest has the EUR 20 deduction; additional prepayment does not. Vero notes that where the tax is no more than approximately EUR 880 it can cost less to leave it as back tax; compare actual decision dates and interest rather than treating EUR 880 as a fixed cut-off. [Vero additional prepayment][additional]. For **2027**, Vero confirms ordinary late-payment interest of **9.5% for taxes other than inheritance tax**. This Guide does not certify a 2027 relief-interest rate: Check this point with one of our partner accountants before calculating that period. Do not copy the 2026 relief rate into another year. [Vero interest rates](https://www.vero.fi/en/individuals/payments/paying-taxes/interest-on-late-payments/).
 
 ## Cross-border points
 
@@ -134,10 +134,13 @@ expected:
 | [Vero instalment table][instalments] | Individual and corporate minimums, bands and scheduling | 2026-10-26 |
 | [Vero payment instructions][payments] | Due day, revisions and forecasts | 2026-10-26 |
 | [Vero additional prepayment][additional] | Requests, tax year and payment procedure | 2026-10-26 |
+| [Vero additional prepayment][additional] | Current dated notice: 7 December opening, 4 January earliest due date, 29 January interest-free cutoff and 31 December paper-arrival condition | 2026-12-02 |
+| [Prepayment Act 1118/1996][law] | Complete native sections 1–3,9–13,23–25 with displayed amendment notes and current 2026 EEA addition | 2026-12-02 |
 | [Vero interest guidance][relief] | 2026 rates, periods and EUR 20 distinction | 2026-10-26 |
+| [Vero interest rates](https://www.vero.fi/en/individuals/payments/paying-taxes/interest-on-late-payments/) | Completed corporate-writer read reused: actual days, relief period and 20 deduction, 2026 relief4.5 and 2026/2027 ordinary9.5 for other taxes | 2026-12-02 |
 | [Vero prepayment register][register]; [if you pay late][late]; [claim for adjustment][adjust]; [back taxes][backtax]; [tax prepayment][prepayment-home] | Withholding rates, payment allocation, 60-day claim, back-tax instalments, wage-card route | 2026-11-14 |
 
-Not yet confirmed: 2027 interest rates and the exact December 2026 opening day for individual 2026 additional-prepayment requests. These are future parameters; they do not change the confirmed 2026 procedures.
+For 2027 relief interest, confirm the applicable annual rate before computing a payment: Check this point with one of our partner accountants. Ordinary overdue-tax interest for 2027 is stated above. The confirmed 2026 additional-prepayment opening date is 7 December 2026.
 
 [law]: https://www.finlex.fi/fi/lainsaadanto/1996/1118
 [instalments]: https://www.vero.fi/en/businesses-and-corporations/taxes-and-charges/tax-prepayment/instructions-for-making-prepayments/how-many-instalments/
