@@ -12,11 +12,11 @@ description: >
   regime with the VND 1 billion threshold set by Decree 141/2026, other income,
   non-residents and the 2026 filing deadlines. Tier 2, not reviewed by an
   accountant.
-version: "2.0"
+version: "2.1"
 jurisdiction: VN
 tax_year: 2026
 tax_year_notes: "Calendar tax year 2026. Law 109/2025/QH15 applies to employment and business income of residents from tax period 2026 and to all other income from 1 July 2026."
-last_updated: 2026-11-14
+last_updated: 2026-12-02
 depends_on:
   - income-tax-workflow-base
 category: international
@@ -26,7 +26,7 @@ domain: income-tax
 type: computation
 ---
 
-# Vietnam Personal Income Tax (Thuế Thu Nhập Cá Nhân, TNCN) v2.0
+# Vietnam Personal Income Tax (Thuế Thu Nhập Cá Nhân, TNCN) v2.1
 
 > **General reference only.** This skill is general tax/accounting reference material for AI-assisted workflows. It has not been reviewed for any specific person's facts, documents, elections, deadlines, residency, filing status, or local procedures. Do not rely on it to file, pay, amend, or take a tax position without review by a qualified professional in the relevant jurisdiction.
 
@@ -114,6 +114,8 @@ Individuals with Vietnam personal income tax obligations for the calendar tax ye
 
 **Business income of residents (Art. 7).** Revenue up to VND 1 billion a year: no PIT (threshold from Decree 141/2026). Above it, tax = (revenue less costs) times 15%, 17% or 20% by revenue band. Where revenue is above the threshold and up to VND 3 billion, the individual may instead choose the revenue method: (revenue above the threshold) times the activity rate. Property rental (not accommodation business) always uses revenue above the threshold times 5%.
 
+**Temporary reduction for resident businesses.** For tax periods 2026 and 2027, reduce qualifying PIT on business income by 30% if the resident's total annual business revenue is VND 10 billion or less. The reduction applies to either calculation method. Check method eligibility for the applicable period and include all business activities when determining annual revenue. [Decree 398/2026, art. 2](https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-398-2026-nd-cp-ve-giam-thue-thu-nhap-ca-nhan-thue-thu-nhap-doanh-nghiep-doi-voi-ca-nhan-va-doanh-nghiep-119261031044659307.htm).
+
 **Exempt income (Art. 4), main items.** Real estate transfers, inheritances and gifts of real estate between spouses, parents and children (natural, adopted, in-law), grandparents and grandchildren, and siblings; transfer of the taxpayer's only home and residential land in Vietnam; interest on government and local government bonds, bank deposits and life insurance; remittances; night-shift and overtime pay and pay for untaken leave; social insurance pensions and payments from supplementary and voluntary pension funds; state and programme scholarships; insurance and compensation payments; income from approved charities and foreign humanitarian aid; salaries of Vietnamese seafarers on international routes; first transfer of carbon credits and green bond interest; pay for state science and technology tasks; income of investors and founders in innovative start-ups; after-CIT income of a private enterprise owner or single-member LLC owner. Art. 5 adds a five-year exemption for qualifying high-tech and digital technology staff and an exemption for open-ended fund certificates held two years or more.
 
 ### Conservative defaults
@@ -190,7 +192,9 @@ expected:
 
 ### Example 2: designer with a household business, revenue VND 2.5 billion, costs 1.9 billion: which method?
 
-Revenue is above VND 1 billion and not above 3 billion, so she may choose. Income method: (2.5 billion less 1.9 billion) times 15% = 90 million. Revenue method for services: (2.5 billion less 1 billion) times 2% = 30 million. The revenue method costs 60 million less; the decision turns on the cost ratio. The income method wins only where profit times 15% is below (revenue above threshold) times 2%.
+Assume the resident designer's total annual business revenue in 2026 is VND 2.5 billion, all from eligible ordinary services, and her deductible costs are VND 1.9 billion. Her revenue is above VND 1 billion and up to VND 3 billion, so she may choose either method. Before relief, the income method gives VND 90 million (VND 600 million × 15%) and the revenue method gives VND 30 million (VND 1.5 billion × 2%). [PIT Law, art. 7](https://xaydungchinhsach.chinhphu.vn/luat-thue-thu-nhap-ca-nhan-119260623093630882.htm) · [Decree 141/2026, art. 1](https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/4/141-ndcp.signed.pdf).
+
+After the 30% reduction, she pays VND 63 million under the income method or VND 21 million under the revenue method. The revenue method costs VND 42 million less in this example. The comparison depends on deductible costs and the activity rate. [Decree 398/2026, art. 2](https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-398-2026-nd-cp-ve-giam-thue-thu-nhap-ca-nhan-thue-thu-nhap-doanh-nghiep-doi-voi-ca-nhan-va-doanh-nghiep-119261031044659307.htm).
 
 ```oa-check
 name: VN 2026 household business, income method vs revenue method
@@ -198,16 +202,21 @@ inputs:
   revenue: 2500000000
   costs: 1900000000
   threshold: 1000000000
+  reduction: 0.30
 steps:
-  - income_method: (revenue - costs) * 0.15
-  - revenue_method: (revenue - threshold) * 0.02
-  - saving: income_method - revenue_method
-  - chosen: min(income_method, revenue_method)
+  - income_before_relief: (revenue - costs) * 0.15
+  - revenue_before_relief: (revenue - threshold) * 0.02
+  - income_after_relief: income_before_relief * (1 - reduction)
+  - revenue_after_relief: revenue_before_relief * (1 - reduction)
+  - saving: income_after_relief - revenue_after_relief
+  - chosen: min(income_after_relief, revenue_after_relief)
 expected:
-  income_method: 90000000
-  revenue_method: 30000000
-  saving: 60000000
-  chosen: 30000000
+  income_before_relief: 90000000
+  revenue_before_relief: 30000000
+  income_after_relief: 63000000
+  revenue_after_relief: 21000000
+  saving: 42000000
+  chosen: 21000000
 ```
 
 ## Ask the client first
@@ -230,5 +239,6 @@ Self-check before finalisation: five-band schedule used; 15.5 million and 6.2 mi
 | Read for Decree 141/2026/ND-CP Art. 1 (1 billion threshold, e-invoices) and Art. 3 (in force 1 January 2026) | https://congbaocdn.chinhphu.vn/180507251028987904/2026/5/14/469455-1778231931_v1_1778720623_signed.pdf | 2026-11-14 |
 | Read for Law 108/2025/QH15 (Tax Administration) Art. 16(2)(a) late payment interest | https://congbaocdn.chinhphu.vn/180507251028987904/2026/1/24/108signed-17692413914281416017170.pdf | 2026-11-14 |
 | Read for the Decree 252/2026 filing deadlines (monthly, quarterly, finalisation 3rd and 4th month) as published on the Government portal | https://xaydungchinhsach.chinhphu.vn/quy-dinh-thoi-han-nop-ho-so-khai-thue-119260703120801722.htm | 2026-11-14 |
+| Read for Decree 398/2026 Art. 2, qualifying resident business PIT reduction and annual revenue test | https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-398-2026-nd-cp-ve-giam-thue-thu-nhap-ca-nhan-thue-thu-nhap-doanh-nghiep-doi-voi-ca-nhan-va-doanh-nghiep-119261031044659307.htm | 2026-12-02 |
 
 Not yet confirmed: the old Law 04/2007/QH12 thresholds and rates for non-employment income received 1 January to 30 June 2026 (prizes, royalties, inheritances, gifts; the old file showed VND 10 million thresholds); the Government cap on voluntary pension and life insurance deductions and the health and education deduction levels (implementing decree not read); the dependant income limit set by the Minister of Finance; late filing and under-declaration fines (administrative penalty decree not read for 2026); the full text of Decree 252/2026 (read through the Government portal summary only); Decree 68/2026 business filing deadlines.
