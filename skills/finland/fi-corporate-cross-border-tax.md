@@ -11,10 +11,10 @@ description: >
   two executable examples. Read alongside the corporate, transfer-pricing and
   individual-residence skills; specialist fund, hybrid, restructuring and
   minimum-tax regimes require separate analysis.
-version: 0.3
+version: 0.4
 jurisdiction: FI
 tax_year: 2026
-last_updated: 2026-11-14
+last_updated: 2026-12-02
 category: cross-border
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
@@ -22,7 +22,7 @@ domain: cross-border
 type: situation-rules
 ---
 
-# Finland Corporate Cross-Border Tax v0.3
+# Finland Corporate Cross-Border Tax v0.4
 
 **Tax year:** 2026. Scope: ordinary commercial corporations, Finnish PEs and Finnish payers. Domestic law establishes a liability before a treaty or EU exemption restricts it. Independent source-review evidence and remaining publication gates are recorded in the [pack README](README.md); this skill does not establish worldwide-goal completion.
 
@@ -32,7 +32,7 @@ A Finnish-incorporated corporation is resident and taxable on worldwide income. 
 
 Assess corporate residence before PE. For a nonresident, section 13a's domestic PE rule identifies a permanent business place, with examples such as a management place, branch, office, factory and workshop. Then apply the actual treaty's PE definition, agency provisions, construction/project threshold and any effective MLI changes. There is no universal six-month or 183-day exemption for a foreign company. Finnish immovable-property income and other section 10 source income require their own treaty classification even without a PE. [Income Tax Act, sections 10 and 13a][ita]; [Vero, nonresident corporations][pe].
 
-Foreign funds require separate treatment, including the current section 9a management-company exception; this skill's ordinary-corporation route does not decide a fund's residence. A registered Finnish branch and an income-tax PE are different classifications. [Income Tax Act, sections 9–9a][ita].
+Foreign funds require separate treatment. The section 9a management-company exception introduced by Act 547/2026 takes effect on 1 January 2027; it must not be used as a 2026 safe harbour. This Guide's ordinary-corporation route does not decide a fund's residence. A registered Finnish branch and an income-tax PE are different classifications. [Income Tax Act, sections 9–9a][ita].
 
 ## Rates, bands and thresholds
 
@@ -67,13 +67,13 @@ For work performed in Finland, a Finnish payer or comparable foreign payer gener
 
 ### Ordinary EU exemptions: record every condition
 
-For the parent-subsidiary dividend exemption, establish that the recipient qualifies as a company under Directive 2011/96/EU article 2: a listed legal form, EU tax residence without third-country treaty residence, and liability without an option or exemption to the listed corporate tax. Record direct ownership of at least 10% of the payer's capital at distribution. Nonresident Income Tax Act section 3 implements this exemption; an indirect 10% interest or an EU postal address alone is insufficient. Apply the Directive's anti-abuse rule and domestic anti-avoidance provisions to non-genuine arrangements. EEA comparability and investment/pension/fund exemptions are distinct routes and require their own proof. [Nonresident Income Tax Act, section 3][source-act]; [Directive 2011/96/EU, articles 1–2 and Annex I][parent-directive].
+For the parent-subsidiary dividend exemption, Nonresident Income Tax Act section 3 requires a recipient company within Directive 2011/96/EU article 2 and direct ownership of at least 10% of the payer's capital. An indirect 10% interest or an EU postal address alone is insufficient. Record legal form, EU and treaty residence, tax status and anti-abuse facts separately. The Directive/Annex was not directly verified in the retained review and remains unread here: this Guide does not establish a qualifying form, listed tax or case-specific exemption. Those eligibility outcomes are non-usable until separately evidenced. Check this point with one of our partner accountants. Domestic anti-avoidance and the actual treaty's anti-abuse conditions must also be considered. EEA comparability and investment/pension/fund exemptions are distinct routes and require their own proof. [Nonresident Income Tax Act, section 3][source-act]; [Vero, payer procedure, sections 1.4 and 2.4][payer].
 
-For EU interest/royalty relief, identify the payment under section 3a and its actual beneficial owner. The owner must be a qualifying company in another EU state or its qualifying EU PE. The company must have a Directive-listed form, be subject without exemption to the relevant listed tax and be EU resident without third-country treaty residence. One company must directly hold at least 25% of the other's capital, or an EU company must directly hold at least 25% of each. For a PE, the debt/right must be actually connected with it and the receipt subject to the qualifying tax there; a third-country PE does not qualify. Keep ownership, legal-form, residence, tax-status and beneficial-owner evidence before applying zero withholding. [Nonresident Income Tax Act, sections 3a–3e][source-act].
+For EU interest/royalty relief, identify the payment under section 3a and its actual beneficial owner. The owner must be a qualifying company in another EU state or its qualifying EU PE. The company must have a Directive-listed form, be subject without exemption to the relevant listed tax and be EU resident without third-country treaty residence. One company must directly hold at least 25% of the other's capital, or an EU company must directly hold at least 25% of each. For a PE, the debt/right must be actually connected with it and the receipt subject to the qualifying tax there; a third-country PE does not qualify. Keep ownership, legal-form, residence, tax-status and beneficial-owner evidence before applying zero withholding. The actual Directive-listed legal form and tax must be separately evidenced; this Guide supplies no Annex list or case-specific zero-tax approval. [Nonresident Income Tax Act, sections 3a–3e][source-act].
 
 ### Foreign-tax credit and exemption
 
-1. Establish the same income, period, foreign tax paid and its legal/treaty eligibility. Foreign tax above the treaty's permitted amount must be reclaimed from the source state; it is not automatically Finnish credit.
+1. Establish the same income, period, foreign tax paid and its legal/treaty eligibility. Do not assume Finnish credit for foreign tax that the actual treaty does not permit. Establish the eligible amount under that treaty and the Relief Act first. Any source-state refund entitlement, procedure and deadline require separate evidence; no foreign refund outcome is supplied here.
 2. Calculate taxable foreign **net** income and the corresponding total taxable income within the income source. Section 4's limitation is the source's Finnish tax multiplied by the ratio of eligible taxable foreign net income to the source's taxable income. Exempt income is excluded. Do not divide gross foreign receipts by total turnover.
 3. Apply confirmed, unexpired prior credits first; then current eligible credit, within the remaining limitation. Keep a five-year vintage schedule. A zero/loss tax base can prevent current utilisation.
 4. Claim credit with supporting assessments/payment evidence and report later foreign-tax changes. If the treaty instead requires exemption, exclude that income; section 7 also addresses related expense/interest restrictions and its dividend exception.
@@ -109,7 +109,7 @@ Corporate income-tax omissions follow Assessment Procedure Act sections 32–32b
 
 In 2026 ordinary late-payment interest is 9.5% annually; interest with relief is a separate 4.5% route. Use the relevant assessment, type and period, not a single interest rate for every liability. Count actual calendar days from the day after the due date through payment; the 2026 denominator is 365. [Vero, interest][interest].
 
-For dividend/interest self-assessed returns, Act 768/2016 sections 35–36 charge EUR 3 per day late, capped at EUR 135; after 45 days add 2% of the late positive tax. The **tax-based component** is capped at EUR 15,000 per tax type/period. A replacement return within 45 days has no late fee; later positive-tax corrections use the 2% component without another daily charge. Section 35 provides valid-reason/non-taxpayer-cause exceptions and prevents a late fee on tax subject to a tax increase. Under sections 37–38 a failure to collect source tax or a deficient return normally produces an increase of 10% of tax imposed, 15–50% for repeated/manifestly negligent failures, 25% on estimated tax or 3% in specified unclear/unreasonable cases; if no tax is imposed the maximum is EUR 200. Incomes Register late-report penalties follow their separate Act, not this self-assessed-return daily formula. [Self-assessed Tax Procedure Act, sections 35–38][self-act].
+For dividend/interest self-assessed returns, Act 768/2016 sections 35–36 charge EUR 3 per day late, capped at EUR 135; after 45 days add 2% of the late positive tax. The **tax-based component** is capped at EUR 15,000 per tax type/period. A replacement return within 45 days has no late fee; later positive-tax corrections use the 2% component without another daily charge. Section 35 provides valid-reason/non-taxpayer-cause exceptions and prevents a late fee on tax subject to a tax increase. Under sections 37–38 a failure to collect source tax or a deficient return normally produces an increase of 10% of tax imposed, 15–50% for repeated failures or manifest disregard of tax obligations, 25% on estimated tax or 3% in specified unclear/unreasonable cases; if no tax is imposed the maximum is EUR 200. Incomes Register late-report penalties follow their separate Act, not this self-assessed-return daily formula. [Self-assessed Tax Procedure Act, sections 35–38][self-act].
 
 ## Cross-border points
 
@@ -169,7 +169,9 @@ expected:
 
 ## Sources
 
-| Official source | Provisions / scope | Read on |
+Earlier dates below are retained review records, not a claim that every instrument or annex was fully read. The current update reuses completed Finnish income-tax, corporate and payroll clauses and reads only missing ordinary source-tax, relief, exit and procedural units. Selected actual read dates are stated separately below. Where the consolidations also display amendments effective on 1 January 2027, this Guide uses the wording applicable to 2026; it does not apply the future PE or relief amendments to the current cases.
+
+| Official source | Provisions / scope | Recorded review/read date |
 |---|---|---|
 | [Income Tax Act 1535/1992][ita] | Sections 9–10, 13a, 124; residence, source, interest and PE | 2026-10-26 |
 | [Nonresident Income Tax Act 627/1978][source-act] | Sections 3–3f, 7–11, 15; source-tax structure and rates | 2026-10-26 |
@@ -177,7 +179,7 @@ expected:
 | [Double Taxation Relief Act 1552/1995][relief-act] | Sections 3–5, 7–9; credit, exemption, ordering and claims | 2026-10-26 |
 | [Assessment Procedure Act 1558/1995][assessment] | Sections 32–33, 50a; sanctions, deferral conditions and acceleration | 2026-10-26 |
 | [Self-assessed Tax Procedure Act 768/2016][self-act] | Sections 35–38; payer late filing and tax increases | 2026-10-26 |
-| [Directive 2011/96/EU][parent-directive] | Articles 1–2, Annex I; parent-company qualification and anti-abuse | 2026-10-26 |
+| [Directive 2011/96/EU][parent-directive] | Retained access-limit record: direct consolidated Directive/Annex not verified; no legal-form/tax list or case-specific exemption established | 2026-10-26 |
 | [Vero, source-tax calendar][source-calendar]; [Incomes Register deadlines][ir-deadline]; [payment instructions][payment] | Tax-period/annual reporting, five-day earnings reports and payment dates | 2026-10-26 |
 | [Vero, residence][residence]; [nonresident corporations][pe] | Administrative interpretation; English translations | 2026-10-26 |
 | [Vero, corporate relief][relief] | Form 70, relief routes and foreign-tax evidence | 2026-10-26 |
@@ -188,7 +190,15 @@ expected:
 | [Vero, interest][interest] | 2026 ordinary and relief rates | 2026-10-26 |
 | [Vero, treaty-rate index][rates]; [France notice][france] | 2026 rate-table availability; new France treaty starts 2027 | 2026-10-26 |
 
-Not yet confirmed: transaction-specific treaty/MLI entitlement and nonordinary fund, CFC, hybrid, restructuring and minimum-tax conclusions. Those specialist cases require a separately scoped analysis. Independent review of the ordinary procedures is recorded in the pack README; no professional attestation is claimed.
+
+| Selected current Income Tax Act sections 9–10, 13a and124; section9a and Act547 commencement distinguish2027 | https://www.finlex.fi/fi/lainsaadanto/1992/1535 | 2026-12-02 |
+| Selected current source-tax Act627 sections3–3f,7–11,15; full ordinary collection/exemption gateways | https://finlex.fi/fi/lainsaadanto/1978/627 | 2026-12-02 |
+| Selected current Relief Act1552 sections1–9;2027 amendments distinguished | https://finlex.fi/fi/lainsaadanto/1995/1552 | 2026-12-02 |
+| Selected current Business Income Tax Act51e–51f and Assessment Procedure Act50a; other current base/sanction clauses reused from completed corporate evidence | https://finlex.fi/fi/lainsaadanto/1968/360 ; https://www.finlex.fi/fi/lainsaadanto/1995/1558 | 2026-12-02 |
+| Selected self-assessed-tax sections35–38; actual payer, nonwage, PE,6U,refund,source-calendar and reporting guidance passages | https://www.finlex.fi/fi/lainsaadanto/2016/768 ; https://www.vero.fi/en/detailed-guidance/guidance/108027/withholding-tax-at-source-on-dividends-interest-and-royalties-and-the-payors-obligations/ | 2026-12-02 |
+| Vero2026 rate-table index and France commencement notice; no individual treaty-rate entitlement inferred | https://www.vero.fi/en/detailed-guidance/guidance/49131/tax_rates_on_dividends_and_other_paymen/ ; https://www.vero.fi/en/About-us/newsroom/news/uutiset/2026/new-tax-treaty-between-finland-and-france-to-be-applied-starting-2027/ | 2026-12-02 |
+
+Not yet confirmed: transaction-specific treaty/MLI entitlement and nonordinary fund, CFC, hybrid, restructuring and minimum-tax conclusions. Those specialist cases require a separately scoped analysis. Directive/Annex qualification and any source-state refund procedure also remain non-usable without their own evidence. Check this point with one of our partner accountants. Independent review of the ordinary procedures is recorded in the pack README; no professional attestation is claimed.
 
 [ita]: https://www.finlex.fi/fi/lainsaadanto/1992/1535
 [source-act]: https://finlex.fi/fi/lainsaadanto/1978/627
