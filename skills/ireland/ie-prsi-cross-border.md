@@ -1,10 +1,10 @@
 ---
 name: ie-prsi-cross-border
 description: "Irish PRSI for workers who cross borders, and PRSI Class K on unearned income, for tax year 2026. Covers which country's social insurance applies under EU Regulation 883/2004 (Article 11 work-country rule, Article 12 postings of up to 24 months, Article 13 work in two or more states), the A1 portable document, Ireland's bilateral social security agreements and their posting periods, retention on Irish PRSI for postings elsewhere (52 weeks), inbound workers with an A1 or certificate of coverage, Class K for employees and occupational pensioners under 66 with rent, dividends or interest, and the 2026 PRSI rates by class after the 1 October 2026 increase. Trigger on: A1 certificate Ireland, posted worker PRSI, certificate of coverage, PRSI working abroad, Class K PRSI, PRSI on rental income employee. Out of scope: ie-prsi-class-s (self-employed), ie-payroll (PAYE and Class A detail), ie-cross-border (tax residence)."
-version: 0.5
+version: 0.6
 jurisdiction: IE
 tax_year: 2026
-last_updated: 2026-12-01
+last_updated: 2026-12-02
 category: international
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
@@ -18,7 +18,7 @@ PRSI (Pay Related Social Insurance) is set by the Department of Social Protectio
 
 Related skills: Class S for the self-employed is in [ie-prsi-class-s](ie-prsi-class-s.md); Class A payroll mechanics, the PRSI credit and PAYE are in [ie-payroll](ie-payroll.md); tax residence, SARP and the PAYE Exclusion Order are in [ie-cross-border](ie-cross-border.md). A PAYE Exclusion Order changes the employer's PAYE/USC deduction obligation; it does not decide social-insurance coverage or by itself prove a tax exemption. Continue Irish PRSI where Irish coverage remains applicable.
 
-**Unverified ordinary posting/filing decisions.** The detailed Irish prior-insurance benchmarks, fixed bilateral/UK periods, 52-week eligibility, two-month provisional process and monthly/SC1 collection rules identified below remain unverified and nonusable. Do not decide a posting exemption or file from those references. The separately quoted ordinary EU principles and Class K statutory method do not resolve those gaps.
+**Unverified ordinary posting/filing decisions.** The detailed Irish prior-insurance benchmarks, fixed bilateral/UK periods, two-month provisional process and monthly/SC1 collection rules identified below remain unverified and nonusable. Do not decide a posting exemption or file from those references. The separately quoted ordinary EU principles and Class K statutory method do not resolve those gaps.
 
 ## Who this applies to
 
@@ -69,7 +69,9 @@ The detailed prior-period posting conditions above remain nonusable until establ
 
 **The UK: unverified ordinary posting period/bridge.** Do not apply EU-only guidance automatically to Great Britain or Northern Ireland. The original source reference below remains nonusable pending its actual treaty/commencement and posting conditions. DSP applies the EU Regulation's posting rules to postings from Ireland to Great Britain and Northern Ireland. The EU-UK Trade and Cooperation Agreement's Protocol on Social Security and the Ireland-UK Convention on Social Security (commenced 31 December 2020) keep the arrangements in place.
 
-**Anywhere else: eligibility/retention unverified and nonusable.** The original article 98 conditions below are not sufficient for a decision. Article 98 of SI 312/1996 keeps an employee posted by an Irish employer on Irish PRSI for the first 52 weeks (longer only in exceptional cases), on application to the International Postings Section. It does not stop the other country charging its own contributions, so double contributions are possible.
+**Domestic outbound retention: article 98.** Establish the applicable international rules first. Under article 98 of SI 312/1996, an insured person ordinarily resident in Ireland who is temporarily employed abroad in the service of an employer resident or with a place of business in Ireland remains within the employment-contribution provisions where the employment would fall within paragraph 1 of Part I of the First Schedule to the Principal Act but for the words “in the State”. For this rule, the person ceases to be treated as temporarily employed abroad after **52 contribution weeks**, unless the Minister decides otherwise in that particular case. Do not describe the extension as automatic or infer eligibility from an Irish payroll alone. This Irish rule does not itself exempt the worker from another country's charge; double contributions can arise where no applicable coordination instrument prevents them. The current application form/channel remains on hold below. [SI 312/1996, article 98](https://revisedacts.lawreform.ie/eli/1996/si/312/revised/en/html).
+
+**Domestic inbound exception: article 97.** This is a discretionary Ministerial exception for temporary employment, for at most **52 contribution weeks**, not an automatic first-year exemption. The person must not be ordinarily resident in Ireland. The employer must satisfy the statutory alternative: it is not ordinarily resident in Ireland **or** does not have its principal place of business in Ireland, Northern Ireland, Great Britain or the Isle of Man. Apply the actual Article 97 decision and any governing international rules; do not replace these conditions with a blanket non-EEA/non-agreement-employer test. The required exemption evidence remains necessary for payroll. [SI 312/1996, article 97](https://revisedacts.lawreform.ie/eli/1996/si/312/revised/en/html).
 
 **Class K: use its own statutory gateways.** Chapter 5B sections 30E–30G govern K9; they are not the Class S charge in section 21. Section 30E covers the specified modified-rate employed contributors, and employed contributors/occupational pensioners aged at least 16 but below pensionable age (66) with the specified unearned reckonable income and no reckonable emoluments or trade/profession/partnership income in that branch. Pension income may arise from the person's or a spouse/civil partner's previous employment. Use the actual statutory category; a job label alone is insufficient.
 
@@ -210,6 +212,10 @@ Read the independent Commission country-coverage guidance for its EU scope; SW14
 - Percentage and collection: https://revisedacts.lawreform.ie/eli/2005/act/26/revised/en/html#PARTII-CHAPVA-SEC30F (Read 2026-12-01.)
 - Relevant amendment history: https://www.irishstatutebook.ie/eli/isbc/2005_26.html (Read 2026-12-01.)
 
+### Additional domestic-rule read, 2 December 2026
+
+Read the Law Reform Commission's administrative consolidation of SI 312/1996, displayed as updated to 1 January 2026: full articles 97–98 and the continuance annotations, for the domestic 52-contribution-week rules and their complete conditions. This is an administrative consolidation, not an authentic Gazette or a fresh read of every amendment. The separate filing/channel, bilateral, UK and provisional-decision gaps below remain nonusable. Source: https://revisedacts.lawreform.ie/eli/1996/si/312/revised/en/html.
+
 ### Not yet confirmed
 
 Historical fixed-rule inputs, retained for audit only; unverified and nonusable:
@@ -217,10 +223,8 @@ Historical fixed-rule inputs, retained for audit only; unverified and nonusable:
 | Unverified rule | Historical period | Year | Original citation |
 |---|---|---|---|
 | Bilateral posting periods: unverified/nonusable fixed-rule reference | Australia 4 years; Canada 2; Japan 5; New Zealand 2; Republic of Korea 5; Québec 2; UK (Isle of Man and Channel Islands) 3; USA 5 | 2026 | Same (DSP working abroad) |
-| Unverified/nonusable retention period and eligibility outside the EEA/agreement countries (SI 312/1996, article 98) | First 52 weeks | 2026 | Same (DSP working abroad) |
-| Unverified/nonusable eligibility and period for a non-resident employee of a non-EEA/non-agreement employer temporarily here | Up to 52 weeks | 2026 | Same (DSP working abroad) |
 
-Not yet confirmed: the ordinary Irish prior-insurance/detailed posting benchmarks (one month employee/two months self-employed); fixed bilateral periods and eligibility; the Great Britain/Northern Ireland treaty bridge and period; article 98/outside-agreement and inbound 52-week eligibility; current EUW1/separate-form/residence-institution and two-month provisional process; monthly/SC1 collection and the specified inspector/arrears procedure. These remain unverified and nonusable; do not use them to decide coverage or file.
+Not yet confirmed: the ordinary Irish prior-insurance/detailed posting benchmarks (one month employee/two months self-employed); fixed bilateral periods and eligibility; the Great Britain/Northern Ireland treaty bridge and period; current EUW1/separate-form/residence-institution and two-month provisional process; monthly/SC1 collection and the specified inspector/arrears procedure. These remain unverified and nonusable; do not use them to decide coverage or file.
 
 The earlier Class K questions are now separated from those gaps. Section 30E states the under-66 condition; a mid-year birthday allocation remains specifically nonusable. Section 30F sets the percentage/chargeable-person method; section 21's EUR 650 minimum is not imported. The original source conflict recorded 4.0125%/4.235% as DSP K-page figures: those historical numbers are not used; the statutory 9/3-month formula gives 4.125%/4.2375%.
 
