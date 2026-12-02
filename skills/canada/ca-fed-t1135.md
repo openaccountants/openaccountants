@@ -4,6 +4,7 @@ description: Use this skill whenever asked about Canada Form T1135, Foreign Inco
 version: 2.1
 jurisdiction: CA
 tax_year: 2025
+tax_year_notes: "2025–2026 foreign-reporting cycle: the 2025 property-reporting workpaper and its applicable return-filing obligations in 2026; actual taxpayer, taxation-year and fiscal-period conditions govern, with no new form or later-year rule substitution."
 last_updated: 2026-11-30
 depends_on:
   - income-tax-workflow-base
