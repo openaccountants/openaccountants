@@ -1,10 +1,10 @@
 ---
 name: ad-transfer-pricing
 description: "Andorra transfer pricing for resident companies, related individuals, group entities and permanent establishments in tax year 2026. Identifies the distinct ownership, family, director and control tests; builds a market-value working paper from actual transactions, comparables, functions, risks and evidence; reconciles services and related financing to the tax base. Covers financing deduction proof, advance-pricing applications, approval effects and annual agreement reporting, plus country-by-country group thresholds, notification, report contents, local filing and surrogate conditions. Includes current information sanctions and tax interest. Use for Andorra intercompany charges, shareholder loans, service allocations, pricing adjustments and CbCR questions. Actual treaty disputes and live exchange eligibility need the operative case-specific instruments."
-version: 0.5
+version: 0.6
 jurisdiction: AD
 tax_year: 2026
-last_updated: 2026-11-16
+last_updated: 2026-12-02
 category: international
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
@@ -12,7 +12,7 @@ domain: transfer-pricing
 type: situation-rules
 ---
 
-# Andorra transfer pricing v0.5
+# Andorra transfer pricing v0.6
 
 ## Who this applies to
 
@@ -34,7 +34,7 @@ These are relationship tests and the related deduction limits, not rates of tax 
 | Group entities | Direct/indirect control; majority voting rights establish the stated presumption | 2026 | [Law 95/2010, Article 16(1)(e), (2)](https://www.portaljuridicandorra.ad/L2010095) |
 | Resident entity and foreign PE; non-resident entity and Andorran PE | Express relationship categories | 2026 | [Law 95/2010, Article 16(1)(g)–(h)](https://www.portaljuridicandorra.ad/L2010095) |
 | Related-party expense, low-taxed recipient | Not deductible where the related recipient's income is exempt, not taxed, or taxed at a nominal rate below 50% of the 10% general rate | 2026 | [Law 95/2010, Articles 13(1)(g), 41](https://www.portaljuridicandorra.ad/L2010095) |
-| Net finance cost limit | 30% of corrected profit, with EUR 500,000 always deductible | 2026; not for banks, credit or insurance entities, stand-alone entities, or groups with an Andorran-resident parent | [Law 95/2010, Article 14](https://www.portaljuridicandorra.ad/L2010095) |
+| Net finance cost limit | 30% of corrected profit; EUR 500,000 minimum for a full-year period, subject to prior tax deductibility, short-period proration and group allocation | 2026; not for banks, credit or insurance entities, stand-alone entities, or groups with an Andorran-resident parent | [Law 95/2010, Article 14](https://www.portaljuridicandorra.ad/L2010095) |
 | CbCR group threshold | Consolidated revenue of EUR 750 million or more in the preceding fiscal year | 2026 | [Law 95/2010, Article 16 quater(c)](https://www.portaljuridicandorra.ad/L2010095) |
 
 The opening test also addresses common direct/indirect participation in management, control or capital. Review the complete relationship, not only a percentage. Do not use the 25% indirect/common-ownership tests as a universal threshold. [Article 16(1)–(2)][law]
@@ -189,7 +189,7 @@ expected:
 | Budget Law 1/2026, art 17 | https://www.portaljuridicandorra.ad/L2026001 | 2026-11-16 |
 | Corporate-law version register, read for the current consolidation (text 21, in force 13 February 2026) and amendment provenance; consolidation lacks official legal status | https://www.portaljuridicandorra.ad/L2010095_F | 2026-11-16 |
 
-Not yet confirmed: a universal minimum transaction threshold, fixed markup/interest safe harbour, mandatory general annual master/local-file submission date or maximum agreement term is not established by these provisions. A real group's CbCR exemption needs the actual qualifying exchange relationship, reporting receipts and any systemic-failure notices effective at its deadline; no complete live matrix or electronic filing schema is certified here. A foreign corresponding adjustment or treaty dispute needs the operative treaty and actual competent-authority procedure; domestic binding valuation alone does not grant foreign relief. These specialist checks do not prevent the ordinary related-party workpaper above. Whether, when related financing is above market terms, the ministry denies the whole finance cost under Article 16(6) or only corrects the excess under Article 16(3)-(4) is not settled by the text read; no published practice was read.
+Not yet confirmed: a universal minimum transaction threshold, fixed markup/interest safe harbour, mandatory general annual master/local-file submission date or maximum agreement term is not established by these provisions. A real group's CbCR exemption needs the actual qualifying exchange relationship, reporting receipts and any systemic-failure notices effective at its deadline; no complete live matrix or electronic filing schema is certified here. A foreign corresponding adjustment or treaty dispute needs the operative treaty and actual competent-authority procedure; domestic binding valuation alone does not grant foreign relief. These specialist checks do not prevent the ordinary related-party workpaper above. Whether, when related financing is above market terms, the ministry denies the whole finance cost under Article 16(6) or only corrects the excess under Article 16(3)-(4) is not settled by the text read; no published practice was read. Do not use worked example 3 as a final deduction or tax assessment for an actual loan until this point is settled. Check this point with one of our partner accountants.
 
 [law]: https://www.portaljuridicandorra.ad/L2010095
 [reg]: https://www.portaljuridicandorra.ad/R20231229C
