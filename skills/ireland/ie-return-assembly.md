@@ -100,8 +100,9 @@ The published 2025-return guide documents the following procedure; check the act
 
 | Item | Amount | Source |
 |---|---|---|
-| Return filed within two months after the deadline (including the two-month boundary) | Surcharge of 5% of the tax due, up to EUR 12,695 | [Revenue: pay and file](https://www.revenue.ie/en/self-assessment-and-self-employment/guide-to-self-assessment/pay-file-system.aspx) |
+| Return filed less than two months after the deadline | Surcharge of 5% of the tax due, up to EUR 12,695 | [Revenue: pay and file](https://www.revenue.ie/en/self-assessment-and-self-employment/guide-to-self-assessment/pay-file-system.aspx) |
 | Return filed more than two months after the deadline | Surcharge of 10% of the tax due, up to EUR 63,485 | same |
+| Return filed exactly two months after the deadline | Check this point with one of our partner accountants. | Exact-boundary treatment is not certified here. |
 | Local Property Tax obligations not met | A 10% surcharge can apply to the final liability, even if the return is on time | same |
 | Late payment of income tax or CGT | Interest of 0.0219% per day | [Revenue: guidelines for charging interest on late payment](https://www.revenue.ie/en/tax-professionals/tdm/collection/debt-management/guidelines-for-charging-interest-on-late-payment.pdf) |
 
