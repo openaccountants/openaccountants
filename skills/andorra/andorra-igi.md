@@ -1,10 +1,10 @@
 ---
 name: andorra-igi
 description: "Andorra IGI indirect tax for entrepreneurs, professionals and importers in tax year 2026. Covers registration thresholds and voluntary status, domestic goods and services, place of supply, foreign digital services, import valuation, reverse charge, zero and reduced rates, input deduction, investment cars, private use, bad debts, corrections, credit carryforward, refunds and business closure. Includes the half-yearly, quarterly and monthly filing thresholds, invoice evidence, property payment rules and penalties. Distinguishes Andorran IGI from EU VAT, non-subject activities from zero-rated supplies, and investment vehicles from dealer inventory. Use for Andorra VAT or IGI returns, SaaS purchases, Customs IGI, deductible input tax and cessation questions. Source-cited draft requiring professional review."
-version: 2.3
+version: 2.4
 jurisdiction: AD
 tax_year: 2026
-last_updated: 2026-11-14
+last_updated: 2026-12-02
 category: international
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
@@ -102,7 +102,7 @@ Spain/France purchases of goods are imports into Andorra, not EU intra-community
 
 Check exported goods, B2B/B2C service location, actual recipient establishment and reverse charge separately. Foreign digital services to a consumer have the special Andorran location/presumption; the supplier and representative obligations remain relevant. An IRNR withholding obligation can coexist with IGI reverse charge because they tax different matters; use `ad-non-resident-income-tax` for that separate computation. [IGI arts 43–44, 52, 76](https://www.portaljuridicandorra.ad/L2012011).
 
-## 7. Two worked examples that recompute
+## 7. Worked examples that recompute
 
 ### Ordinary supplies and input credit
 
@@ -159,6 +159,34 @@ expected:
   total_input: 990
   payable: 1485
 ```
+
+### Historical bank inputs retained from the original Guide
+
+These six original inputs are retained with their dates, narrations and amounts. They are incomplete historical workpapers, not filing instructions. The old A1–C5 boxes remain unconfirmed. Obtain the actual invoice, status, place, use and Customs/export evidence before completing a return; do not infer those facts from a counterparty name or bank narration.
+
+1. `05.04.2026 ; CONSULTORIA BARCELONA SL ; DEBIT ; Consulting services ; EUR 5,000`
+
+   If this is a taxable B2B service received by an established Andorran entrepreneur from a non-established supplier, the EUR 5,000 base gives EUR 225 reverse-charge output at 4.5%. Equal input and a zero net effect require full deduction eligibility and documents. The narration alone establishes neither liability nor recovery. [Arts 43–44, 52, 63–65](https://www.portaljuridicandorra.ad/L2012011).
+
+2. `10.04.2026 ; ANDBANK ; DEBIT ; Account management fee Q1 ; -150`
+
+   If the invoice establishes a taxable banking commission and EUR 150 includes 9.5% IGI, the conditional split is EUR 136.99 base and EUR 13.01 tax. A bank debit alone does not establish an inclusive taxable price, and deduction remains subject to business allocation and a valid invoice. Commission-free financial transactions have a separate non-subject rule. [Arts 6(10), 47, 60, 63–65](https://www.portaljuridicandorra.ad/L2012011).
+
+3. `12.04.2026 ; CASH SALE ; CREDIT ; Daily bakery sales ; +2,020`
+
+   If all supplies are qualifying food and EUR 2,020 is an IGI-inclusive price at 1%, the split remains EUR 2,000 base and EUR 20 IGI. Identify the actual products and taxable supplier first; the narration is not proof of their classification. [Arts 4–5, 47, 58](https://www.portaljuridicandorra.ad/L2012011).
+
+4. `18.04.2026 ; SPANISH MACHINERY SL ; DEBIT ; Customs entry — CNC machine ; -30,000`
+
+   EUR 30,000 as the final assessed import base at 4.5% would give EUR 1,350 IGI. The supplier amount alone does not establish that base, Customs-duty relief, actual importer or deduction. Keep the final Customs assessment and any investment-asset allocation separate. [Arts 11–12, 46, 51, 53, 57, 63–65](https://www.portaljuridicandorra.ad/L2012011).
+
+5. `22.04.2026 ; RESTAURANT LA BORDA ; DEBIT ; Client dinner ; -209`
+
+   No recoverable IGI amount is established. The old automatic zero recovery under article 60 is retired: article 64 contains the relevant exclusions and an income-tax-deductibility exception for restaurant services. The invoice, purpose and applicable exception must be proved; neither blanket denial nor a deduction follows from the narration. [Arts 63–65](https://www.portaljuridicandorra.ad/L2012011).
+
+6. `28.04.2026 ; UK CUSTOMER LTD ; CREDIT ; Invoice AD-2026-012 electronics ; +12,000`
+
+   No final output tax is established. Article 14 may exempt an evidenced qualifying export; article 58 does not supply that exemption. Obtain actual dispatch/export and transaction evidence before applying it, and test input recovery separately. A foreign customer's name is insufficient. [Arts 14, 63–65](https://www.portaljuridicandorra.ad/L2012011).
 
 ## 8. Ask the client first
 
