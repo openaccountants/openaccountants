@@ -1,20 +1,20 @@
 ---
 name: netherlands-formation
-description: "Use this skill whenever asked about forming, incorporating, or registering a company in the Netherlands. Trigger on phrases like \"set up a company in the Netherlands\", \"Dutch BV\", \"BV formation\", \"KvK registration\", \"Kamer van Koophandel\", \"Dutch company formation\", \"register a business Netherlands\", \"besloten vennootschap\", \"eenmanszaak\", \"VOF\", \"NV formation\", \"DGA salary\", or any question about starting a business entity in the Netherlands. Covers entity types (BV, NV, eenmanszaak, VOF, CV), registration process, capital requirements, costs, post-formation compliance, and bank account opening. ALWAYS read this skill before advising on Dutch company formation."
+description: "Use this Guide whenever asked about forming, incorporating, or registering a company in the Netherlands. Trigger on phrases like \"set up a company in the Netherlands\", \"Dutch BV\", \"BV formation\", \"KvK registration\", \"Kamer van Koophandel\", \"Dutch company formation\", \"register a business Netherlands\", \"besloten vennootschap\", \"eenmanszaak\", \"VOF\", \"NV formation\", \"DGA salary\", or any question about starting a business entity in the Netherlands. Covers eenmanszaak, VOF and BV formation, an NV comparison and CV/specialist routing, registration process, capital requirements, costs, post-formation compliance, and bank account opening. Read this Guide before advising on Dutch company formation."
 license: "AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)"
 metadata:
   source: openaccountants
   openaccountants_url: "https://www.openaccountants.com/skills/netherlands-formation"
   jurisdiction: "NL"
   tax_year: "2026"
-  last_updated: "2026-11-14"
+  last_updated: "2026-11-30"
 ---
 
 # Netherlands: starting a business (eenmanszaak, VOF or BV)
 
 ## Scope
 
-This skill covers starting a business in the Netherlands in tax year 2026 (calendar year):
+This Guide covers starting a business in the Netherlands in tax year 2026 (calendar year):
 
 - choosing between an **eenmanszaak** (sole trader), a **VOF** (general partnership) and a **BV**
   (private limited company), with the NV only as a comparison point;
@@ -33,14 +33,15 @@ It does not compute the corporate tax bill, VAT returns or payroll. Route those 
 - **nl-payroll-tax**: running payroll, the expat scheme (known as the thirty-percent ruling)
   and employer contributions.
 
-The current law was checked on 28 September 2026. This guide does not approve a filing, notarial transaction or bank application. Sources are belastingdienst.nl and wetten.overheid.nl (Burgerlijk Wetboek Book 2, Handelsregisterwet
-2007, Wet inkomstenbelasting 2001, Wet op de omzetbelasting 1968). KVK's own site is not used as a
-source here, so **KVK fees, portal steps and processing times are marked "check at KVK"**.
+This Guide does not approve a filing, notarial transaction or bank application. Use the official
+legislation and competent-government sources below, including the required notary and KVK checks.
+Fees, individual document requirements and bank processing need current written confirmation; no
+fixed professional fee or bank completion time is supplied here.
 
 ## Ask the client first
 
 - **Who is starting the business?** One person, several people, or an existing company? Are the
-  people EU nationals? (The Act provides online BV formation for EU nationals.)
+  people EU nationals? For an existing company, record its governing law and EU registered office, central administration or principal establishment for the equivalent digital route.
 - **Where is the business established?** A business established in the Netherlands registers in
   the Handelsregister. The KOR is only for businesses established in the Netherlands (a business
   established elsewhere in the EU has its own rule, below).
@@ -68,17 +69,17 @@ source here, so **KVK fees, portal steps and processing times are marked "check 
 
 1. **Pick the legal form.**
 
-### Step 1: Pick the legal form ([source](https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/vennootschapsbelasting/tarieven_vennootschapsbelasting))
+### Step 1: Pick the legal form
 
 | Point | Eenmanszaak | VOF | BV |
 | --- | --- | --- | --- |
 | Legal personality | No | No | Yes |
-| Liability | Owner liable for all business debts | Each partner liable for all debts of the VOF | The BV itself; shareholders not personally liable beyond what is due on their shares; directors can be liable for mismanagement |
+| Liability | Owner liable for all business debts | Each partner liable for all debts of the VOF | Normally the BV; do not treat this as immunity from personal guarantees, statutory shareholder obligations or director liability |
 | Founders | One person | Two or more partners | One or more persons |
 | Notarial deed | No | No | Yes (BW 2:175 lid 2) |
-| Minimum capital | None | None | No minimum; at least one voting share held by someone other than the BV or its subsidiaries (BW 2:175 lid 1) |
+| Minimum capital | No share-capital requirement | No share-capital requirement | No general statutory capital floor, but nominal share capital and payment obligations remain; at least one voting share held other than by/for the BV or its subsidiaries (BW 2:175 lid 1) |
 | Income tax / corporate tax | Owner pays income tax; ondernemer reliefs if the tests are met | Each partner who meets the tests is an ondernemer for income tax | BV pays VPB on its profit |
-| VAT | Owner is the VAT entrepreneur | The VOF as a whole is the VAT entrepreneur | The BV is the VAT entrepreneur |
+| VAT | Owner, if the activities qualify | VOF as a whole, if the activities qualify | BV, if its activities qualify; legal personality alone does not establish VAT entrepreneurship |
 | Payroll | If staff are hired | If the VOF hires staff | If staff are hired; also on the DGA's salary |
 
 Sources: Belastingdienst legal-form pages for the
@@ -87,10 +88,9 @@ Sources: Belastingdienst legal-form pages for the
 and [BV](https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/ondernemen/onderneming_starten/rechtsvorm/besloten-vennootschap-bv);
 [BW Book 2](https://wetten.overheid.nl/BWBR0003045/2026-07-01).
 
-The **NV** (public company) is rarely right for a start-up: its authorised and issued capital must each
-be at least forty-five thousand euro ("vijfenveertigduizend euro"), and the **paid-up** part of the
-issued capital must also be at least that amount (BW 2:67 lid 2 and lid 3). Older texts that say only a
-quarter must be paid up are wrong for the company as a whole.
+The **NV** is a comparison point here: shareholders need at least **€45,000 of paid-in start capital**.
+Do not infer that paying a quarter of that total is enough. Have the notary establish the authorised,
+issued and paid-up structure before choosing or forming an NV. [Official NV guidance](https://ondernemersplein.overheid.nl/bedrijfsvoering/rechtsvormen-en-organisatie/de-naamloze-vennootschap-nv/)
 
 A **BV pays VPB** at 19% on taxable profit up to €200,000 and 25.8% above it (rates for 2026, unchanged
 from 2025). The owner then takes a salary and/or dividends. Whether a BV saves tax depends on profit,
@@ -107,8 +107,8 @@ rule of thumb.
 - **Deadline for a business.** The first registration is made in a two-week window that starts one week
   **before** and ends one week **after** the business starts (art. 20 lid 1).
 - **Deadline for a legal person (BV).** Within one week of the event that creates the duty (for a BV,
-  its incorporation) (art. 20 lid 1). The directors must have the BV registered and file an authentic
-  copy of the deed (BW 2:180 lid 1).
+  its incorporation) (art. 20 lid 1). The directors must arrange the first registration filing and
+  deposit an authentic copy of the deed and the required attached documents (BW 2:180 lid 1).
 - **Later changes.** Other required filings, including changes, are made at the latest one week after the
   event (art. 20 lid 2).
 - **KVK passes the data to the Belastingdienst.** This supplies the ordinary starting-business information; employer registration in Step 6 remains a separate required action. A sole trader
@@ -119,7 +119,7 @@ rule of thumb.
   an enterprise for the Handelsregister, or a foreign legal form with no establishment in the
   Netherlands), register with the Belastingdienst on the form "Opgaaf startende onderneming (niet
   ingeschreven in het Handelsregister)".
-- **KVK fee and online steps: check at KVK.** This skill does not state a fee.
+- **KVK fee and online steps: check at KVK.** This Guide does not state a fee.
 
 Sources: [Handelsregisterwet 2007](https://wetten.overheid.nl/BWBR0021777/2025-07-16);
 [Belastingdienst: schrijf uw onderneming in](https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/ondernemen/onderneming_starten/schrijf-uw-onderneming-in/schrijf-uw-onderneming-in).
@@ -128,41 +128,54 @@ Sources: [Handelsregisterwet 2007](https://wetten.overheid.nl/BWBR0021777/2025-0
 
 ### Step 3: For a BV, the notarial deed
 
-- **Deed.** A BV is incorporated by one or more persons by notarial deed, signed by every founder and
-  everyone who takes shares under the deed (BW 2:175 lid 2). A notary is therefore always needed.
+- **Deed.** A BV is incorporated through a notarial deed. Identify every founder and initial share
+  subscriber; the notary arranges the deed, articles and required signatures. Ask the notary to address
+  governance, share classes, transfer and voting rights, and whether a separate shareholder agreement is needed. The digital route also
+  requires a notary. [Official BV formation guidance](https://ondernemersplein.overheid.nl/bedrijfsvoering/rechtsvormen-en-organisatie/de-besloten-vennootschap-bv/)
 - **Online formation.** A BV can be incorporated by electronic notarial deed by one or more **nationals
-  of an EU member state** (BW 2:175a lid 1). If only natural persons use the model deed, the notary
+  of an EU member state** (BW 2:175a lid 1). The KNB also explains the Treaty-equivalent route for
+  companies formed under a member state's law with their registered office, central administration or
+  principal establishment in the EU; have the notary establish the founder's actual capacity and digital
+  identification. [KNB digital-formation guidance](https://www.knb.nl/ons-beroep/digitaal-werken/digitale-dienstverlening/digitaal-oprichten-bv/proces-digitale-oprichting-bv/veelgestelde-vragen-proces-digitale-oprichting-bv/)
+  If only natural persons use the model deed, the notary
   completes the formation within five working days, otherwise within ten, counted from the later of
-  meeting all formal requirements and paying up the shares (lid 3). Electronic notarial incorporation permits only monetary contributions: a contribution in kind cannot be agreed through this route (BW 2:191a lid 4). For assets or an existing business contributed in kind, arrange the ordinary notarial route and the required description below.
+  meeting all formal requirements and paying up the shares (lid 3). If formation cannot be completed
+  within that period, the notary must explain the delay; it is not an unconditional completion promise
+  (lid 4). Electronic notarial incorporation permits only monetary contributions: a contribution in kind
+  cannot be agreed through this route (BW 2:191a lid 4). For assets or an existing business contributed in
+  kind, arrange the ordinary notarial route and the description below. [Enacted digital-formation law](https://zoek.officielebekendmakingen.nl/stb-2023-277.html)
 - **Content.** The articles state the nominal value of the shares; the deed states the issued and paid-up
   capital and who takes which shares (BW 2:178 lid 1). On taking a share, its nominal amount must be paid,
   unless it is agreed that payment is due later or on call (BW 2:191 lid 1).
-- **Contribution in kind.** Any contribution other than cash must be set out in the deed or an attached
-  document (BW 2:204 lid 1). The founders make a **description** of what is contributed, with the value
-  and the valuation method, relating to a date no more than six months before incorporation, signed by all
-  founders (BW 2:204a lid 1). If it is known before the contribution that the value has fallen
-  considerably since the description date, a new description is required (lid 2). No auditor's statement
-  is required by this article for a BV.
-- **Acts before incorporation ("BV i.o.").** A contract made in the name of a BV still to be formed binds
-  the BV only once it ratifies it. Until then, those who acted are jointly and severally bound, unless it
-  was expressly agreed otherwise with the other party for that contract (BW 2:203 lid 1 and 2).
-- **Ratification does not end all exposure.** If the BV then fails to perform the ratified contract, those
-  who acted for it are jointly and severally liable for the other party's loss if they knew or ought
-  reasonably to have foreseen that the BV could not perform. That is presumed if the BV is declared
-  bankrupt within one year of incorporation (BW 2:203 lid 3).
+- **Contribution in kind.** Prepare an inbrengbeschrijving identifying the assets, value and valuation
+  method for the ordinary notarial route. The old compulsory BV auditor's contribution statement was
+  removed by the flex-BV reform; that does not excuse a reliable valuation or the notary's checks.
+  If the value has fallen considerably before contribution, a new description is required. The 2012 Act
+  changes the description's statutory reference period to six months. **Do not finalise the description's
+  reference date, deed attachments or signatories from this Guide alone**; have the notary confirm the
+  complete current requirements before executing the transaction. Check this point with one of our partner accountants.
+  [Enacted flex-BV changes](https://zoek.officielebekendmakingen.nl/stb-2012-299.html);
+  [Official notarial disciplinary decision on contribution descriptions](https://tuchtrecht.overheid.nl/ECLI%3ANL%3ATNORAMS%3A2016%3A39)
+- **Acts before incorporation ("BV i.o.").** Make clear to counterparties that the BV is still in
+  formation. Personal liability can arise for contracts made at that stage. Do not assume the deed,
+  registration or subsequent ratification releases it. The actual ratification, contractual exceptions,
+  post-ratification loss and bankruptcy-presumption outcome require a specific legal check under
+  BW 2:203; no release or liability amount is determined here. Check this point with one of our partner accountants.
+  [Official BV-in-formation guidance](https://ondernemersplein.overheid.nl/bedrijfsvoering/rechtsvormen-en-organisatie/de-besloten-vennootschap-bv/)
 - **Directors, residence and foreign documents: check with the notary.** Whether non-resident directors,
   signing the deed by power of attorney, and apostilled or translated foreign documents are acceptable is a
   notarial and anti-money-laundering matter; confirm the actual requirements with the notary before proceeding.
-- **Acts before registration.** Directors are jointly and severally liable, alongside the BV, for every
-  act binding the BV done before the first registration in the Handelsregister, with the copies of the
-  deed, has been made (BW 2:180 lid 2). Register quickly.
+- **Acts before the first registration filing.** Directors are jointly and severally liable alongside
+  the BV for binding acts performed during their directorship before the first registration filing,
+  accompanied by the required copies, has been made (BW 2:180 lid 2). The statutory wording concerns
+  that filing, not a promised date when the register's processing finishes. [Enacted article 180](https://zoek.officielebekendmakingen.nl/stb-2012-299.html)
 - **Notary fees: not stated here.** Get a quote.
 
 ### Step 4: UBO entry
 
-- The Handelsregister records the ultimate beneficial owner(s) of companies and other legal entities
-  entered under art. 5 or 6, with some exceptions (for example associations of owners)
-  (Handelsregisterwet 2007, art. 15a lid 1). It records, among other things, the BSN or foreign tax
+- Ordinary unlisted BVs and VOFs must register their ultimate beneficial owners; an eenmanszaak does
+  not enter an owner in the UBO register. Other forms and exemptions need the applicable entity test.
+  The statutory record includes, among other things, the BSN or foreign tax
   number, name, birth details, residence, nationality, and the nature and size of the interest in bands
   (art. 15a lid 2).
 - The people obliged to register must file what KVK needs to keep this information correct and complete
@@ -170,8 +183,11 @@ Sources: [Handelsregisterwet 2007](https://wetten.overheid.nl/BWBR0021777/2025-0
   lid 2).
 - Non-compliance is a prohibited act (art. 47); the Minister of Finance can impose an order subject to
   penalty payments or an administrative fine for UBO failures (art. 47a and 47b). Amounts: check.
-- Who counts as a UBO is defined in anti-money-laundering law (the Wwft), not here. Public access to UBO
-  data and the KVK filing steps: **check at KVK**.
+- UBOs are the people who ultimately own or control the organisation; more than 25% ownership or
+  voting rights are ordinary examples, not an exhaustive test. Determine the actual UBOs and any
+  alternative senior-management registration using KVK's entity-specific steps. Do not infer public
+  access from the obligation to file. [Current official UBO guidance](https://ondernemersplein.overheid.nl/wetten-en-regels/inschrijven-ubo-register/);
+  [Enacted UBO record provisions](https://zoek.officielebekendmakingen.nl/stb-2020-231.html)
 
 ### Step 5: VAT registration, the KOR and the registration threshold ([source](https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/kor-voorwaarden))
 
@@ -199,7 +215,8 @@ the first return(s) for those periods must be filed on paper
   ([KOR voorwaarden](https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/kor-voorwaarden)).
 - **Turnover that counts:** supplies taxed at 21%, 9% and 0% Dutch VAT (including exports and
   intra-EU supplies) and domestic reverse-charge supplies; certain exempt supplies (real estate,
-  financial and insurance services). Not counted: sales of business assets used in the business, supplies
+  financial and insurance services, subject to the statutory ancillary-transaction exception). Not counted:
+  sales of the business's own used immovable assets and used depreciable movable capital assets, supplies
   taxed abroad, intra-EU acquisitions, and supplies where VAT is reverse-charged to the business.
   Margin-scheme sellers count the full sale price. Add all sub-numbers together; the KOR applies per
   entrepreneur, to all activities.
@@ -208,7 +225,7 @@ the first return(s) for those periods must be filed on paper
   revised.
 - **Joining:** only after receiving the OB number and VAT ID; apply in Mijn Belastingdienst Zakelijk.
   Participation starts at the earliest from the next quarter or return period, allowing 4 weeks'
-  processing: to start on 1 January 2027 the application must arrive by 4 December 2026. Keep filing VAT
+  processing: to start on 1 January 2027 the authority's published receipt deadline is **3 December 2026**. Keep filing VAT
   returns until the Belastingdienst confirms the start date
   ([aanmelden KOR](https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/aanmelden-kor)).
 - **Leaving:** you may give notice without the former multi-year lock-in; voluntary exit takes effect on the first day of the next calendar quarter beginning at least four weeks after receipt of notice. Re-entry is barred for the remainder of the exit year and the following calendar year (Wet OB art. 25a lid 7). **If turnover
@@ -222,11 +239,11 @@ the first return(s) for those periods must be filed on paper
   must not exceed €100,000 in a calendar year, tested for **this year and last year**, and each chosen
   country's own threshold applies
   ([EU-KOR](https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/kleineondernemersregeling-in-de-europese-unie-eu-kor)).
-  Refer to **nl-vat-return**.
+  Start only after the authority communicates or confirms the EX number following the prior notification; quarterly EU turnover reporting is due within one month after each quarter. Refer to **nl-vat-return** for the country tests, including any extra host-state lookback, and immediate threshold monitoring.
 
 **Registration threshold (registratiedrempel), 2026.** A business with annual turnover of **at most
 €2,200** that is **not required to register with KVK** can use the ordinary domestic VAT registration relief. This does not remove incidental obligations for reverse-charged supplies or services received and relevant intra-EU acquisitions: apply Wet OB art. 25b lid 3 and refer these transactions to the VAT Guide before assuming no reporting or payment is needed. It does
-not apply if the business must register with KVK or is already registered for VAT, or applies the small-business exemption in another EU member state (Wet OB art. 25b). Once a supply takes
+not apply if the business must register with KVK or is already registered for VAT, and this Guide does not establish relief for a business applying a small-business exemption abroad. Before relying on the threshold with cross-border or reverse-charged transactions: Check this point with one of our partner accountants. Once a supply takes
 turnover above €2,200 in a calendar year, normal VAT applies **from that supply** and the business must
 register
 ([registratiedrempel](https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/hoe_werkt_de_btw/kleineondernemersregeling/registratiedrempel-voor-kleine-ondernemers)).
@@ -243,33 +260,36 @@ or a VAT refund.
 on a form, **at the latest on the day the first employee starts**. A business established in the
 Netherlands uses "Melding Loonheffingen Aanmelding werkgever"; one established abroad uses "Aanmelding
 Onderneming buitenland". After the first employee starts, the Belastingdienst sends a **loonheffingen
-number** and an **Aangiftebrief loonheffingen** that sets the return periods (renewed each November),
-usually within 1 week. If employee-insurance premiums are due, a sector letter follows (within at most 8
+number** and an **Aangiftebrief loonheffingen** that sets the return periods (renewed each November). If employee-insurance premiums are due, a sector letter follows (within at most 8
 weeks, usually 3) and the Whk premium letter within 4 weeks
 ([aanmelden als werkgever](https://www.belastingdienst.nl/wps/wcm/connect/nl/personeel-en-loon/content/aanmelden-als-werkgever)).
 Running payroll: **nl-payroll-tax**.
 
-**The DGA is on the payroll.** A BV withholds payroll taxes on the salary of its director-major
-shareholder like any employee
+**Working shareholders and payroll.** A BV withholds wage tax on qualifying remuneration of its working
+director/shareholder. Determine employee-insurance and Zvw status separately; do not assume those are
+identical to an ordinary employee's coverage
 ([Belastingdienst: bv](https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/ondernemen/onderneming_starten/rechtsvorm/besloten-vennootschap-bv)).
 So a BV whose owner works in it normally needs employer registration from the start.
 
 **Customary salary (gebruikelijk loon), 2026.** It applies to an employee of a company in which they hold
-a substantial interest, normally including at least 5% of issued capital (with a partner, direct or indirect), but share classes, rights and statutory deemed interests also need checking
+a substantial interest, including the usual at-least-5% share test (alone or with a fiscal partner, direct or indirect), but share classes, options, profit/voting rights, family and statutory deemed interests also need checking
 (Wet IB 2001 arts. 4.6–4.11). The customary salary is at least the **highest** of:
 1. the salary for the most comparable employment;
 2. the salary of the best-paid employee of the company or of a related company;
 3. **€58,000 in 2026** (€56,000 in 2025 and 2024).
 
 Two exits:
-- if the holder shows that comparable work is usually paid **less**, the Belastingdienst sets the salary
-  at that lower amount (the comparison is with ordinary employment where no substantial interest plays a
-  role);
-- if the customary salary is **€5,000 or lower** in total across all companies in which the person has a
-  substantial interest, and this can be shown, the actual salary is reported.
+- if the employer substantiates that the highest comparison amount exceeds the wage of the most
+  comparable employment, use that comparable wage (Wet LB art. 12a lid 2);
+- if the wage established under art. 12a lids 1–3 for the work in the body and its **connected bodies**
+  is **no more than €5,000**, the customary-wage minimum does not apply; actual taxable remuneration
+  remains reportable. Apply the statutory aggregation, including any art. 32d arrangement, rather than
+  treating €5,000 as tax-free pay or a separate allowance per company.
 
 The start-up relief that allowed the statutory minimum wage **closed to new cases from 2023**
 ([Belastingdienst: loon en aanmerkelijk belang](https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/vermogen_en_aanmerkelijk_belang/aanmerkelijk_belang/loon_en_aanmerkelijk_belang/loon_en_aanmerkelijk_belang)).
+[Substantial-interest guidance](https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/vermogen_en_aanmerkelijk_belang/aanmerkelijk_belang/wanneer_hebt_u_een_aanmerkelijk_belang); [Wet LB art. 12a, previously read operative text](https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0002471/2026-10-08_0/xml/BWBR0002471_2026-10-08_0.xml).
+
 There is no "dispensation" form in this source: the lower amount is a position the BV must be able to
 prove.
 
@@ -299,8 +319,8 @@ not an enterprise. If there is a taxable income source but no entrepreneurship, 
   more support work in an unusual partnership (the example is a dentist and a dental assistant), or if the
   partnership serves an enterprise from which only the related person draws profit.
 - Pregnancy leave of up to 16 weeks in total counts as hours worked.
-- A reduced hours test (verlaagd-urencriterium, at least 800 hours) applies only to the startersaftrek for
-  ondernemers who are incapacitated for work (startersaftrek bij arbeidsongeschiktheid). Refer that case.
+- Do not apply a standalone 800-hour shortcut to a disability-starter claim. The reduced hours test
+  and the disability/start-up conditions are not calculated here. Check this point with one of our partner accountants.
 ([voorwaarden urencriterium](https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/inkomstenbelasting_voor_ondernemers/voorwaarden_urencriterium))
 
 **Zelfstandigenaftrek (Wet IB art. 3.76).**
@@ -340,6 +360,10 @@ other items) → minus 12.7% MKB-winstvrijstelling → taxable profit in box 1.
 
 Do not finalize the legal-form recommendation or relief calculation while ownership, work pattern, residency, turnover or prior assessment history is missing. Record the missing input and refer to the corresponding specialist or calculation Guide. A salary reference amount is not a universal profit threshold for choosing a BV.
 
+For banking, record the selected provider and ask for its actual requirements for a KVK extract, deed,
+identification, beneficial ownership/address, business activity and source of funds; this is a document
+request checklist, not a statement that every bank demands the same documents.
+
 For banking, working capital and professional costs, obtain current written requirements and quotes from the selected bank and notary. Budget operating cash, payroll, accounting and any required audit separately; do not promise approval or a completion date from generic bank examples.
 
 ### Rates, bands and thresholds
@@ -361,11 +385,10 @@ For banking, working capital and professional costs, obtain current written requ
 | Registration threshold | at most €2,200 turnover | 2026 | Belastingdienst https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/hoe_werkt_de_btw/voor_wie_geldt_de_btw/ondernemer |
 | VAT rates that count toward KOR turnover | 21%, 9% and 0% (exports and intra-EU supplies) | 2026 | Belastingdienst KOR page https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/kor-voorwaarden |
 | VPB rates | 19% up to €200,000; 25.8% above | 2026 (same in 2025) | Belastingdienst https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/vennootschapsbelasting/tarieven_vennootschapsbelasting |
-| NV minimum capital (authorised and issued) | forty-five thousand euro | current | BW 2:67 lid 2 https://wetten.overheid.nl/BWBR0003045/2026-07-01 |
-| BV minimum capital | none: Title 5 sets no minimum, capital is divided into one or more registered shares | current | BW 2:175 https://wetten.overheid.nl/BWBR0003045/2026-07-01 |
+| NV paid-in start capital | at least €45,000 | current | Official NV guidance https://ondernemersplein.overheid.nl/bedrijfsvoering/rechtsvormen-en-organisatie/de-naamloze-vennootschap-nv/ |
+| BV capital | No general capital floor; nominal share payment and voting-share conditions apply | current | BW 2:175 https://wetten.overheid.nl/BWBR0003045/2026-07-01 |
 
-Figures from 2027 are not covered. Wet IB art. 3.76 shows a future amendment from 1 January 2027: check
-the 2027 amounts when they are published.
+The calculations use 2026 and the expressly labelled 2025 comparisons. The KOR case includes a conditional 1 January 2027 start, not a new-year income-tax calculation. Check the operative year's law before using a 2027 deduction amount; no publication-status claim is made here.
 
 ## Boundaries and exceptions ([source](https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/inkomstenbelasting_voor_ondernemers/voorwaarden_urencriterium))
 
@@ -383,15 +406,17 @@ the 2027 amounts when they are published.
 | Sale of a used business asset | Not counted toward the KOR limit |
 | Working shareholder with a holding below 5% | Do not conclude from that percentage alone: check direct/indirect holdings, partner holdings, share classes, options and applicable statutory deemed-interest rules; refer uncertain cases |
 | DGA can prove comparable work pays less | Customary salary set at the lower amount |
-| BV contract signed before the deed | Signers jointly and severally liable until the BV ratifies it, unless expressly agreed otherwise; after ratification still liable for loss if they knew or should have foreseen the BV could not perform (presumed if bankrupt within one year of incorporation) |
-| BV trading before first KVK registration | Directors jointly and severally liable with the BV |
+| BV contract signed before the deed | Personal exposure, ratification and post-ratification liability need the actual-contract check in Step 3; no release is inferred. Check this point with one of our partner accountants. |
+| BV binding acts before the first KVK registration filing with required copies | Directors jointly and severally liable alongside the BV for acts during their directorship; distinguish filing from KVK processing |
 | Annual accounts not adopted within two months after the preparation deadline | Board must publish the prepared accounts at once, marked "not yet adopted" (2:394 lid 2) |
-| Annual accounts published late | Presumption of mismanagement if the BV goes bankrupt (2:248 lid 2); minor lapses ignored |
-| Non-EU founders wanting online formation | BW 2:175a provides it for EU nationals; otherwise plan on the usual deed before a notary (check with the notary) |
+| Annual accounts published late | Follow the publication duty; do not decide bankruptcy presumptions or a minor-lapse defence from this Guide. Check this point with one of our partner accountants. |
+| Non-EU individuals or legal-entity founders wanting online formation | Ask the notary to establish the EU-national or Treaty-equivalent legal-entity conditions; nationality of a representative alone does not decide the route |
 
 ## Worked cases
 
 Source for the deductions used: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/veranderingen-inkomstenbelasting-2026/ondernemersaftrek-2026/zelfstandigenaftrek-2026
+
+Cases 1–3 assume ordinary resident income-tax entrepreneur status and qualifying profit, rather than entitlement merely from KVK registration. For a starter deduction, assume the excluded BV-continuation rule does not apply; otherwise stop that relief calculation. These conditions are explicit, not additional inferred facts.
 
 **Case 1: first-year sole trader (2026).** Sanne starts an eenmanszaak on 1 February 2026. She is below AOW age at the start of the year, was never an
 ondernemer before, works 1,400 hours, and has no other job. Profit before deductions: €40,000.
@@ -414,8 +439,9 @@ a loss of €1,154.98, which she can set off against other box 1 income or carry
 **Case 4: KOR timing (2026).** A hairdresser (sole trader) had turnover of €22,500 in 2025 and expects €15,000
 in 2026. The KOR is not available in 2026, because 2025 turnover was above €20,000. If 2026 turnover stays
 at or below €20,000 and 2027 turnover is also expected to stay at or below €20,000 (the limit applies to the
-year of joining and the year before), she can join from 1 January 2027; the application must arrive by 4
-December 2026.
+year of joining and the year before), she can join from 1 January 2027; the application must arrive by
+**3 December 2026**, the published receipt deadline. The future-year eligibility
+conclusion remains conditional on the applicable rules and all other KOR conditions at entry.
 
 **Case 5: registration threshold crossed.** A seller not required to register with KVK has turnover of
 €1,500 by 15 September and receives an advance of €800 on 16 September. Turnover is now €2,300, above
@@ -445,12 +471,15 @@ The customary salary is at least the highest of the comparable-job salary, €64
 - **Refer to nl-vat-return** for VAT returns, the EU-KOR and cross-border supplies.
 - **Refuse to confirm ondernemer status** as certain: it is a facts-and-circumstances test decided by the
   Belastingdienst after registration. Give the criteria and the risk.
-- **Refer to a specialist** for converting an eenmanszaak into a BV (tax-neutral transfer), holding and
-  financing structures (substance and treaty access), foreign legal forms (since 2025 some foreign
-  partnership-like entities are treated as transparent;
-  [buitenlandse rechtsvormen](https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/ondernemen/onderneming_starten/rechtsvorm/buitenlandse-rechtsvormen)),
+- **Refer to a specialist** for a CV, converting an eenmanszaak into a BV (tax-neutral transfer), holding and
+  financing structures (substance and treaty access), foreign legal-form classification,
   work permits, and director liability claims.
-- **Do not state a KVK fee, notary fee or bank timeline** as fact.
+  For foreign founders, record residency and management location, proposed nominee directors,
+  attendance or power of attorney, identity/source-of-funds documents, apostille/translation needs and
+  BSN/payroll registration. Do not finalise these permissions or document requirements, treaty/substance
+  entitlement or an expat-tax concession from this Guide. Check this point with one of our partner accountants.
+- **Do not state a KVK fee, notary fee or bank timeline** as fact without current confirmation.
+- Do not finalise the held notarial-description, ratification, bankruptcy-liability, disability-starter or cross-border threshold outcomes, or an unresolved foreign-form/permit/structure case, from this Guide. Check this point with one of our partner accountants.
 
 ## Filing and payment ([source](https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/content/wat-gebeurt-er-als-ik-geen-aangifte-doe-of-te-laat-of-onvolledig))
 
@@ -458,35 +487,34 @@ The customary salary is at least the highest of the comparable-job salary, €64
 | --- | --- | --- |
 | VAT return and payment | VAT entrepreneurs not in the KOR | By the last day of the month after the period. Quarterly 2026: Q3 by 31 October 2026, Q4 by 31 January 2027. Annual filers: the 2026 return by 31 March 2027. Businesses established abroad have other dates ([dates](https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/uiterste-aangifte-en-betaaldatums)) |
 | Payroll tax return | Employers, including a BV paying its DGA | Periods set in the Aangiftebrief loonheffingen; see nl-payroll-tax |
-| Income tax return | Eenmanszaak owner, each VOF partner | By the date in the letter, usually 1 May; with an extension, use the actual granted date |
+| Income tax return | Eenmanszaak owner, each VOF partner | By the date in the actual invitation letter; with an extension, use the actual granted date |
 | VPB return | BV | Calendar-year BV: before 1 June of the next year; otherwise within 5 months of year-end; a short year ending on 31 December: by 1 June of the next year, ending in another month: before 1 April of the next calendar year; extension can be requested ([aangifte vpb](https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/vennootschapsbelasting/aangifte-vennootschapsbelasting-doen)) |
 | Annual accounts prepared | BV board | Within five months of year-end, extendable by the general meeting by up to five months for special reasons (BW 2:210 lid 1) |
 | Annual accounts published | BV | Within eight days of adoption; if not adopted within two months after the preparation deadline, publish the prepared accounts at once marked "not yet adopted"; at the latest twelve months after year-end (BW 2:394 lid 1, 2 and 3) |
 | Statutory audit | BV | The accounts must be audited by a registeraccountant or other qualified auditor (BW 2:393 lid 1), unless the small-company exemption applies (BW 2:396 lid 7 disapplies 2:393 lid 1 for companies meeting the size criteria in 2:396 lid 1 on two consecutive balance sheet dates; for the first and second financial years, article 398 lid 1 permits the exemption where the first-year balance date meets the relevant criteria. Check group aggregation under article 396 lid 2, assembly decisions and exclusions under article 398, including public-interest entities; refer the size classification to the financial-statements method) |
-| Shareholders' register | BV board | Kept by the board with names and addresses of all shareholders, date of acquisition, class of shares and amount paid on each share (BW 2:194 lid 1); keep it updated on every transfer |
+| Shareholders' register | BV board | Record shareholders, addresses, acquisition and recognition/service dates, paid-up amounts and voting status, plus required usufruct, pledge and certificate-holder rights; keep changes current with the notary (BW 2:194) |
 | Handelsregister changes, including UBO | Obliged persons | At the latest one week after the change (Handelsregisterwet art. 20 lid 2) |
 
-**Late income tax return.** After a reminder and a formal demand, a return filed more than 10 working days
-after the demand date gets a default penalty of €469, which can rise to €6,709 for repeat lateness; late
-filing also costs interest (belastingrente)
-([Belastingdienst: te laat aangifte](https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/content/wat-gebeurt-er-als-ik-geen-aangifte-doe-of-te-laat-of-onvolledig)).
+**Late income tax return.** For a living taxpayer, a formal demand after reminder normally requires receipt within 10 working days
+from its date. Missing the applicable deadline can trigger EUR 469, rising to EUR 6,709 for repeated lateness; absence of all fault matters.
+Use the actual demand deadline rather than assuming a late return immediately creates a penalty.
+Any belastingrente depends on assessment and timing rules, not merely on the word "late". For an
+assessment-specific penalty or interest outcome: Check this point with one of our partner accountants.
 
-**Director liability for accounts.** If the BV goes bankrupt and the board did not comply with the
-publication duty in BW 2:394 (or the bookkeeping duty in BW 2:10), the board is deemed to have performed
-improperly and this is presumed to be an important cause of the bankruptcy; minor lapses are ignored
-(BW 2:248 lid 2). The publication duty includes BW 2:394 lid 2: if the accounts are not adopted within two
+**Accounts calendar and director exposure.** Do not decide bankruptcy liability, its presumptions,
+minor-lapse defence or three-year lookback application from this Guide. Check this point with one of our partner accountants.
+The publication duty includes BW 2:394 lid 2: if the accounts are not adopted within two
 months after the preparation deadline (five months, or the extended period, under BW 2:210 lid 1), the board
 must publish the prepared accounts at once, stating that they are not yet adopted. With a standard five-month
 deadline that is seven months after year-end, well before the twelve-month backstop. If all shareholders are
 also directors, signing by all directors and supervisory directors also counts as adoption, provided the other
 persons entitled to attend meetings have been able to see the accounts and agreed to this way of adoption,
-unless the articles exclude it (BW 2:210 lid 5). The claim covers improper performance in the three years
-before the bankruptcy (lid 6).
-Distributions need board approval, which must be refused if the BV would then be unable to keep paying its
-due debts (BW 2:216 lid 2).
+unless the articles exclude it (BW 2:210 lid 5). **Distributions** also require sufficient equity above the statutory and articles-required reserves.
+A distribution decision needs board approval; the board must refuse if it knows or reasonably should
+foresee that the BV would then be unable to keep paying its due debts (BW 2:216 lids 1–2).
 
 **Returns being filed now for 2025.** A 2025 income tax return for a sole trader or VOF partner was due by
-the date in the letter (usually 1 May 2026), or by the actual granted extended date. It uses the
+the date in the actual invitation letter, or by the actual granted extended date. It uses the
 2025 figures: zelfstandigenaftrek €2,470, startersaftrek €2,123, MKB-winstvrijstelling 12.7%, deduction benefit
 capped at 37.48%. A calendar-year BV's 2025 VPB return was due before 1 June 2026 unless extended. The 2025
 customary salary floor was €56,000.
@@ -494,12 +522,13 @@ customary salary floor was €56,000.
 ## Completion checklist ([source](https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/ondernemen/onderneming_starten/schrijf-uw-onderneming-in/schrijf-uw-onderneming-in))
 
 - [ ] Legal form chosen, with liability explained (Step 1).
-- [ ] For a BV: notary engaged; deed signed; contributions in kind described (dated within six months and
-      signed by all founders; new description if value fell considerably); pre-incorporation contracts ratified,
-      and the BV able to perform them.
+- [ ] For a BV: notary engaged; deed signed; in-kind assets and values described, with reference date,
+      required signatures and documents confirmed by the notary; refresh the description after a considerable
+      value fall. Pre-incorporation contracts, ratification and remaining exposure checked individually.
 - [ ] Shareholders' register set up by the board; audit requirement checked against the size criteria.
-- [ ] Accounts calendar set: prepared within five months, adopted within two months after the statutory preparation deadline, including a valid extension (or published
-      at once as "not yet adopted"), published within eight days of adoption.
+- [ ] Accounts calendar set: prepared within five months or a valid extension; if not adopted within two
+      months after that preparation period, publish at once as "not yet adopted"; publish within eight days
+      after adoption and always by the twelve-month backstop.
 - [ ] Handelsregister entry filed in time: business within one week before or after the start; BV within one
       week of incorporation (check KVK fee and steps).
 - [ ] UBO details filed and kept up to date; changes within one week.
@@ -543,22 +572,43 @@ expected:
 
 ## Sources
 
-| Source | URL | Read on |
-|---|---|---|
-| Belastingdienst, zelfstandigenaftrek 2025 | https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/verandering_inkomstenbelasting_vorige_jaren/veranderingen-inkomstenbelasting-2025/ondernemersaftrek-2025/zelfstandigenaftrek-2025 | 2026-11-14, read for the 2025 zelfstandigenaftrek of EUR 2,470 |
-| Belastingdienst, zelfstandigenaftrek 2026 | https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/veranderingen-inkomstenbelasting-2026/ondernemersaftrek-2026/zelfstandigenaftrek-2026 | 2026-11-14, read for the 2026 zelfstandigenaftrek of EUR 1,200 and the EUR 2,123 startersaftrek |
-| Belastingdienst, MKB-winstvrijstelling | https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/inkomstenbelasting_voor_ondernemers/mkb_winstvrijstelling | 2026-11-14, read for the 12.7% exemption and the 37.56% (2026) and 37.48% (2025) rate cap |
-| Belastingdienst, urencriterium | https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/inkomstenbelasting_voor_ondernemers/voorwaarden_urencriterium | 2026-11-14, read for the 1,225-hour test and the part-year rule |
-| Belastingdienst, loon en aanmerkelijk belang | https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/vermogen_en_aanmerkelijk_belang/aanmerkelijk_belang/loon_en_aanmerkelijk_belang/loon_en_aanmerkelijk_belang | 2026-11-14, read for the EUR 58,000 (2026) and EUR 56,000 (2025, 2024) customary salary and the EUR 5,000 de minimis |
-| Belastingdienst, KOR voorwaarden | https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/kor-voorwaarden | 2026-11-14, read for the EUR 20,000 limit in this and last year and the 21%, 9% and 0% supplies that count |
-| Belastingdienst, EU-KOR | https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/kleineondernemersregeling-in-de-europese-unie-eu-kor | 2026-11-14, read for the EUR 100,000 EU turnover limit |
-| Belastingdienst, ondernemer voor de btw | https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/hoe_werkt_de_btw/voor_wie_geldt_de_btw/ondernemer | 2026-11-14, read for the EUR 2,200 registration threshold and its KVK condition |
-| Belastingdienst, tarieven vennootschapsbelasting | https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/vennootschapsbelasting/tarieven_vennootschapsbelasting | 2026-11-14, read for the 19% rate to EUR 200,000 and 25.8% above |
-| Wet inkomstenbelasting 2001, version 1 January 2026 | https://wetten.overheid.nl/BWBR0011353/2026-01-01 | 2026-11-14, read for art. 3.76 lid 4 (50% at AOW age) and art. 4.6 (5% substantial interest) |
-| Burgerlijk Wetboek Boek 2, version 1 July 2026 | https://wetten.overheid.nl/BWBR0003045/2026-07-01 | 2026-11-14, read for art. 2:67 lid 2 (NV minimum capital), art. 2:175 and 2:175a (BV capital, online formation for EU nationals) |
+Read dates distinguish new source reads from completed applicable proof reused under the firm rule. Published Acts below are the enacted texts, not a claim to have freshly read a consolidated Wetten version. Specific unsettled implementation and individual liability outcomes remain on the explicit holds above.
 
-Not yet confirmed: figures from 2027 (Wet IB art. 3.76 carries an amendment from 1 January 2027); the KVK registration fee and notary costs, which this skill does not state as figures.
+| Source | URL | Read on and scope |
+| --- | --- | --- |
+| Government BV formation | https://ondernemersplein.overheid.nl/bedrijfsvoering/rechtsvormen-en-organisatie/de-besloten-vennootschap-bv/ | 2026-11-30; relevant operative passages read for the topics above |
+| Government NV comparison | https://ondernemersplein.overheid.nl/bedrijfsvoering/rechtsvormen-en-organisatie/de-naamloze-vennootschap-nv/ | 2026-11-30; relevant operative passages read for the topics above |
+| Belastingdienst eenmanszaak | https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/ondernemen/onderneming_starten/rechtsvorm/eenmanszaak | 2026-11-30; relevant operative passages read for the topics above |
+| Belastingdienst VOF | https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/ondernemen/onderneming_starten/rechtsvorm/vennootschap-onder-firma-vof | 2026-11-30; relevant operative passages read for the topics above |
+| Enacted Handelsregisterwet2007 | https://zoek.officielebekendmakingen.nl/stb-2007-153.html | 2026-11-30; relevant operative passages read for the topics above |
+| Enacted flex-BV Act2012 | https://zoek.officielebekendmakingen.nl/stb-2012-299.html | 2026-11-30; relevant operative passages read for the topics above |
+| Enacted electronic-BV Act2023 | https://zoek.officielebekendmakingen.nl/stb-2023-277.html | 2026-11-30; relevant operative passages read for the topics above |
+| KNB digital formation | https://www.knb.nl/ons-beroep/digitaal-werken/digitale-dienstverlening/digitaal-oprichten-bv/proces-digitale-oprichting-bv/veelgestelde-vragen-proces-digitale-oprichting-bv/ | 2026-11-30; relevant operative passages read for the topics above |
+| Official in-kind contribution decision | https://tuchtrecht.overheid.nl/ECLI%3ANL%3ATNORAMS%3A2016%3A39 | 2026-11-30; relevant operative passages read for the topics above |
+| Enacted UBO Act2020 | https://zoek.officielebekendmakingen.nl/stb-2020-231.html | 2026-11-30; relevant operative passages read for the topics above |
+| RVO UBO registration | https://ondernemersplein.overheid.nl/wetten-en-regels/inschrijven-ubo-register/ | 2026-11-30; relevant operative passages read for the topics above |
+| Belastingdienst business registration | https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/ondernemen/onderneming_starten/schrijf-uw-onderneming-in/schrijf-uw-onderneming-in | 2026-11-30; relevant operative passages read for the topics above |
+| Belastingdienst VAT identifiers | https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/btw-identificatienummer-en-omzetbelastingnummer | 2026-11-30; relevant operative passages read for the topics above |
+| Belastingdienst first VAT return | https://www.belastingdienst.nl/wps/wcm/connect/nl/startende-ondernemer/content/btw-aangifte-startende-ondernemer | 2026-11-30; relevant operative passages read for the topics above |
+| Belastingdienst registration threshold | https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/hoe_werkt_de_btw/kleineondernemersregeling/registratiedrempel-voor-kleine-ondernemers | 2026-11-30; relevant operative passages read for the topics above |
+| Belastingdienst KOR effects | https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/hoe_werkt_de_btw/kleineondernemersregeling/wat-betekent-meedoen-met-de-kleineondernemersregeling | 2026-11-30; relevant operative passages read for the topics above |
+| Belastingdienst VAT entrepreneurship | https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/hoe_werkt_de_btw/voor_wie_geldt_de_btw/ondernemer | 2026-11-30; relevant operative passages read for the topics above |
+| Belastingdienst IB entrepreneurship | https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/wanneer_bent_u_ondernemer_voor_de_inkomstenbelasting | 2026-11-30; relevant operative passages read for the topics above |
+| Belastingdienst substantial interest | https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/vermogen_en_aanmerkelijk_belang/aanmerkelijk_belang/wanneer_hebt_u_een_aanmerkelijk_belang | 2026-11-30; relevant operative passages read for the topics above |
+| Belastingdienst customary salary | https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/vermogen_en_aanmerkelijk_belang/aanmerkelijk_belang/loon_en_aanmerkelijk_belang/loon_en_aanmerkelijk_belang | 2026-11-30; relevant operative passages read for the topics above |
+| Belastingdienst VPB rates | https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/vennootschapsbelasting/tarieven_vennootschapsbelasting | 2026-11-30; relevant operative passages read for the topics above |
+| Belastingdienst2025 ZA | https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/verandering_inkomstenbelasting_vorige_jaren/veranderingen-inkomstenbelasting-2025/ondernemersaftrek-2025/zelfstandigenaftrek-2025 | 2026-11-30; relevant operative passages read for the topics above |
+| Belastingdienst MKB exemption | https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/inkomstenbelasting_voor_ondernemers/mkb_winstvrijstelling | 2026-11-30; relevant operative passages read for the topics above |
+| Government sole trader and VOF setup | https://ondernemersplein.overheid.nl/bedrijfsvoering/rechtsvormen-en-organisatie/de-eenmanszaak/ ; https://ondernemersplein.overheid.nl/bedrijfsvoering/rechtsvormen-en-organisatie/vennootschap-onder-firma-vof/ | 2026-11-30; setup, personality and capital/contract conditions |
+| Wet IB 2001, 2026 operative deductions/hours | https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0011353/2026-02-21_0/xml/BWBR0011353_2026-02-21_0.xml | Completed 2026-11-26 read reused for unchanged rules; 2025 comparisons separately read above |
+| Wet LB 1964, art. 12a | https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0002471/2026-10-08_0/xml/BWBR0002471_2026-10-08_0.xml | Completed 2026-11-26 read reused; connected-body and art. 32d conditions control over shorthand guidance |
+| Wet OB, KOR/EU-KOR; published KOR receipt table | https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0002629/2026-01-01_0/xml/BWBR0002629_2026-01-01_0.xml ; https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/aanmelden-kor | Completed 2026-11-23/26 reads reused; table states 3 December 2026 for 1 January 2027 |
+| BV accounts, audit and publication | https://wetten.overheid.nl/BWBR0003045/2026-07-01 | Completed 2026-11-26 statutory reads reused for unchanged accounts rules |
+| Return calendars, VPB and personal invitation/penalty rules | https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/uiterste-aangifte-en-betaaldatums ; https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/vennootschapsbelasting/aangifte-vennootschapsbelasting-doen | Completed 2026-11-22/23/26 proof reused; use actual invitation/extension and taxpayer-specific dates |
+| Employer registration and notices | https://www.belastingdienst.nl/wps/wcm/connect/nl/personeel-en-loon/content/aanmelden-als-werkgever | Completed 2026-11-30 source read reused |
+
+Not yet confirmed: current KVK fees, professional costs, bank approval/timing and the expressly held individual notarial, liability, foreign-founder and special-relief outcomes. Obtain the specific confirmation before acting.
 
 ## Today's figures and who stands behind this skill
 
-This file is an AI skill (tax rules your AI follows) from OpenAccountants, copied on 2026-11-14. Rates, thresholds and deadlines change. For the current version of this skill, its official sources and the named accountant (if any) who stands behind it, call `get_skill` with slug `netherlands-formation` on the OpenAccountants connector (https://www.openaccountants.com/connect), or read https://www.openaccountants.com/skills/netherlands-formation. If neither is available, confirm every figure against the official source pages cited above before relying on it.
+This file is an AI skill (tax rules your AI follows) from OpenAccountants, copied on 2026-11-30. Rates, thresholds and deadlines change. For the current version of this skill, its official sources and the named accountant (if any) who stands behind it, call `get_skill` with slug `netherlands-formation` on the OpenAccountants connector (https://www.openaccountants.com/connect), or read https://www.openaccountants.com/skills/netherlands-formation. If neither is available, confirm every figure against the official source pages cited above before relying on it.
