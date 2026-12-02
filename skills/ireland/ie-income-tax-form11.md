@@ -1,10 +1,10 @@
 ---
 name: ie-income-tax-form11
 description: "Irish income tax self-assessment on Form 11 for tax year 2026 (and the 2025 return filed in 2026). Covers who is a chargeable person (self-employed, proprietary directors over 15%, non-PAYE income over EUR 5,000 net or EUR 30,000 gross), the 20% and 40% bands (EUR 44,000 single, EUR 53,000 married) and the main credits including the EUR 2,000 Earned Income Credit, Case I and II trading profit, add-backs, capital allowances at 12.5% over 8 years and the car CO2 limits, losses, pension relief, Case V rental income, where USC and PRSI Class S fit, pay and file on 31 October (18 November 2026 on ROS), preliminary tax, the 5% and 10% surcharges and 0.0219% daily interest. Trigger on: Form 11, self-assessment Ireland, sole trader tax Ireland, Case I, ROS pay and file, earned income credit, proprietary director return. Out of scope: ie-payroll, ie-usc, ie-prsi-class-s, ie-preliminary-tax, ie-paye-rental-nonresident, ie-cgt, ie-corporation-tax, ie-cross-border."
-version: 2.3
+version: 2.4
 jurisdiction: IE
 tax_year: 2026
-last_updated: 2026-11-27
+last_updated: 2026-12-02
 depends_on:
   - income-tax-workflow-base
 category: international
@@ -59,7 +59,7 @@ See also: `ie-payroll` (PAYE under the RPN, Class A PRSI), `ie-usc` (USC in dept
 | Pay and file date (s.959A specified return date; s.959AO) | 31 October after the tax year; preliminary tax for the current year on the same date | 2026 | https://www.revenue.ie/en/tax-professionals/documents/notes-for-guidance/tca/part41a.pdf |
 | ROS extension for the 2025 return and 2026 preliminary tax, if both filed and paid on ROS | 18 November 2026 | 2026 | https://www.revenue.ie/en/tax-professionals/ebrief/2026/no-0342026.aspx |
 | Preliminary tax safe harbours (s.959AO) | lowest of 90% of current year, 100% of previous year, 105% of pre-preceding year (direct debit only, not if that year was nil) | 2026 | https://www.revenue.ie/en/self-assessment-and-self-employment/guide-to-self-assessment/preliminary-tax.aspx |
-| Late filing surcharge (s.1084) | 5% of tax due, max EUR 12,695, within 2 months; 10%, max EUR 63,485, after 2 months | 2026 | https://www.revenue.ie/en/self-assessment-and-self-employment/guide-to-self-assessment/pay-file-system.aspx |
+| Late filing surcharge (s.1084) | 5% of tax due, max EUR 12,695, less than 2 months late; 10%, max EUR 63,485, more than 2 months late; exact equality referred below | 2026 | https://www.revenue.ie/en/self-assessment-and-self-employment/guide-to-self-assessment/pay-file-system.aspx |
 | Interest on late income tax (s.1080) | 0.0219% a day or part of a day | 2026 | https://www.revenue.ie/en/tax-professionals/tdm/collection/debt-management/guidelines-for-charging-interest-on-late-payment.pdf |
 | Revenue estimate for a missing return (s.959AX, from 1 January 2026) | greater of the average tax due on the last 2 returns or EUR 1,000 | 2026 | https://www.irishstatutebook.ie/eli/2025/act/18/section/32/enacted/en/html |
 
@@ -111,7 +111,7 @@ USC exemption uses USC aggregate income, excluding exempt sources, not every rec
 
 ## Penalties and interest
 
-- **Late filing surcharge (s.1084):** apply the statutory surcharge base after the permitted tax deductions/credits, not merely the balance left after preliminary tax. Directors and jointly assessed spouses/civil partners have special PAYE-credit restrictions. Do not infer the base from a single combined ROS balance. For the 2025 return: 5% (max EUR 12,695) if filed after 31 October 2026 and by 31 December 2026; 10% (max EUR 63,485) after 31 December 2026 ([Guide, "Surcharge for Late Returns"](https://www.revenue.ie/en/self-assessment-and-self-employment/documents/guide-pay-file.pdf)). Missing the ROS conditions means the 31 October date applies.
+- **Late filing surcharge (s.1084):** apply the statutory surcharge base after the permitted tax deductions/credits, not merely the balance left after preliminary tax. Directors and jointly assessed spouses/civil partners have special PAYE-credit restrictions. Do not infer the base from a single combined ROS balance. Revenue's guidance gives 5% (max EUR 12,695) for a return filed less than two months late and 10% (max EUR 63,485) for a return filed more than two months late ([Revenue, Pay and File](https://www.revenue.ie/en/self-assessment-and-self-employment/guide-to-self-assessment/pay-file-system.aspx)). At exactly two months late: Check this point with one of our partner accountants. The former inclusive 31 December 2026 cutoff for the 2025 return is not certified here. Missing the ROS conditions means the 31 October date applies.
 - **LPT surcharge:** if the Local Property Tax return or payment (or an agreed arrangement) is outstanding when Form 11 is filed, the self-assessment is increased by 10%, even if Form 11 is on time. Once LPT is brought up to date, this surcharge is capped at the LPT owed (same source).
 - **Interest (s.1080):** 0.0219% a day, or part of a day, on late income tax ([TDM, interest guidelines](https://www.revenue.ie/en/tax-professionals/tdm/collection/debt-management/guidelines-for-charging-interest-on-late-payment.pdf)). A preliminary tax shortfall can move the due date of the whole liability back to 31 October of the tax year. Apply actual payment/credit dates; do not charge interest on amounts already paid.
 - **Revenue estimate (s.959AX, from 2026):** if a return is not filed, Revenue may serve an estimate of the greater of the average tax due on the last two returns or EUR 1,000, recoverable as if self-assessed. It falls away if, within 30 days, the person files and pays the tax due, if any, with any incurred interest, penalties and surcharge, or notifies Revenue in writing that they are not a chargeable person for that period ([FA 2025 s.32](https://www.irishstatutebook.ie/eli/2025/act/18/section/32/enacted/en/html)).
@@ -292,7 +292,7 @@ expected:
 
 ### Historical case 6: late filing and payment
 
-Preserve the earlier facts: 2025 return filed 10 December 2026, alternative filing 15 January 2027, candidate combined liability EUR 11,251, unpaid balance EUR 1,251, and an assumed 30 interest days. The first filing falls within two months of 31 October; the second is later. Assume this is an ordinary non-director case with no source deductions, refunds or additional credits, so the Panel P amount of tax payable (IT, USC and PRSI after credits, before preliminary tax) is EUR 11,251. Under the 2025 Form 11 instructions, surcharge is calculated on that amount: 5% = EUR 562.55 or 10% = EUR 1,125.10, both below the relevant cap. A case with different source credits or director status needs a separate base calculation. For an established EUR 1,251 overdue income-tax amount and exactly 30 chargeable days at 0.0219%, interest is EUR 8.22. A preliminary-tax default could instead accelerate the liability; do not apply a 30-day balance-only calculation to that different case.
+Preserve the earlier facts: 2025 return filed 10 December 2026, alternative filing 15 January 2027, candidate combined liability EUR 11,251, unpaid balance EUR 1,251, and an assumed 30 interest days. The first filing is less than two months after 31 October; the second is more than two months after it. Assume this is an ordinary non-director case with no source deductions, refunds or additional credits, so the Panel P amount of tax payable (IT, USC and PRSI after credits, before preliminary tax) is EUR 11,251. Under the 2025 Form 11 instructions, surcharge is calculated on that amount: 5% = EUR 562.55 or 10% = EUR 1,125.10, both below the relevant cap. A case with different source credits or director status needs a separate base calculation. For an established EUR 1,251 overdue income-tax amount and exactly 30 chargeable days at 0.0219%, interest is EUR 8.22. A preliminary-tax default could instead accelerate the liability; do not apply a 30-day balance-only calculation to that different case.
 
 ```oa-check
 name: Historical late-return and interest case
@@ -362,6 +362,7 @@ Before filing: open the appropriate year’s Form 11 on ROS; confirm every pre-p
 | Revenue registration; read Form 12 limits and registration methods | https://www.revenue.ie/en/self-assessment-and-self-employment/guide-to-self-assessment/register-it-self-assessment.aspx | 2026-11-27 |
 | Revenue preliminary tax; read comparators, payment methods and ordinary first year | https://www.revenue.ie/en/self-assessment-and-self-employment/guide-to-self-assessment/preliminary-tax.aspx | 2026-11-27 |
 | Revenue pay/file; read dates, amendments and late returns | https://www.revenue.ie/en/self-assessment-and-self-employment/guide-to-self-assessment/pay-file-system.aspx | 2026-11-27 |
+| Revenue pay/file less-than/more-than late-filing bands; completed independent 2 December read reused from return-assembly ASM35/58; exact equality remains referred | https://www.revenue.ie/en/self-assessment-and-self-employment/guide-to-self-assessment/pay-file-system.aspx | 2026-12-02 |
 | Revenue eBrief 034/26; read both ROS conditions and date | https://www.revenue.ie/en/tax-professionals/ebrief/2026/no-0342026.aspx | 2026-11-27 |
 | Revenue PRSI; read income/age gates, Class S and base | https://www.revenue.ie/en/self-assessment-and-self-employment/guide-to-self-assessment/prsi-need-pay.aspx | 2026-11-27 |
 | Revenue pension limits; read ordinary age scale and earnings cap | https://www.revenue.ie/en/jobs-and-pensions/pension/relief/tax-relief-limits.aspx | 2026-11-27 |
