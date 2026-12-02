@@ -1,7 +1,7 @@
 ---
 name: albania-payroll
 description: "Albanian monthly payroll for tax year 2026: how an employer computes and pays employment income tax (TAP) at 13% and 23% with the art. 22 monthly deductions, employee and employer social and health contributions within the ALL 50,000 floor and ALL 186,416 social ceiling, net pay and total employer cost, and files the monthly listëpagesa (E-SIG 025/a) with payment by the 20th. Covers the personal status declaration, second employers, part-time staff, new-hire notice (E-SIG 027/a), the annual position on the employee's DVAP return, and Law 9920/2008 penalties and interest. Trigger on 'Albania payroll', 'listëpagesa', 'gross to net Albania', 'TAP Albania', 'employer cost Albania', 'E-SIG 025'. Out of scope: contribution rules for the self-employed and special categories (albania-social-contributions), the annual return and other income (albania-income-tax), companies (al-corporate-tax), treaties (al-cross-border)."
-version: 0.6
+version: 0.7
 type: computation
 jurisdiction: AL
 tax_year: 2026
@@ -210,7 +210,11 @@ expected:
 
 ## Sources
 
-| Source | URL | Read on |
+The earlier recorded dates below are preserved historical source-index and maintenance records. They do not certify that every listed instrument or paragraph was fully read on that date. Completed, limited reading scopes used for this Guide are listed separately below; they do not extend to unread provisions or procedures.
+
+### Historical source index
+
+| Historical source / recorded scope | URL | Recorded date |
 |---|---|---|
 | Law No. 29/2023 "Për tatimin mbi të ardhurat", consolidated (General Directorate of Taxes copy), arts. 4, 12, 20, 22 to 24, 61, 65 to 67 | https://tatime.gov.al/wp-content/uploads/2026/09/Ligj-Nr.-29-2023-Per-Tatimin-mbi-te-Ardhurat-i-ndryshuar.pdf | 2026-11-14 |
 | General Instruction No. 26 of 8.9.2023: read for consolidated to Instruction No. 9 of 12.3.2026, paras. 4.8, 4.9, 9.4, 24.1, 65, 66 and Annex 2 (listëpagesa filing notes, items 8 to 33) | https://tatime.gov.al/wp-content/uploads/2026/09/Udhezimi-nr-26-date-8.9.2023-Per-tatimin-mbi-te-ardhuart.pdf | 2026-11-14 |
@@ -228,6 +232,17 @@ expected:
 | Social Insurance Institute: read for compulsory insurance | https://www.issh.gov.al/sigurimi-i-detyruar/ | 2026-11-14 |
 | Social Insurance Institute: read for social insurance for foreigners | https://www.issh.gov.al/sigurimet-shoqerore-per-te-huajt-ne-shqiperi/ | 2026-11-14 |
 | Social Insurance Institute: read for bilateral agreements in force | https://www.issh.gov.al/shtetet-me-te-cilat-shqiperia-ka-marreveshje/ | 2026-11-14 |
+
+
+### Completed scoped readings used here
+
+| Source | Scope actually read | Official URL | Date read |
+|---|---|---|---|
+| Law 29/2023, selected employment-tax provisions | Full selected arts. 4, 12, 22, 23, 24, 61, 65, 66 and 67, plus the operative commencement paragraph of art. 72. These establish only their stated tax rules, not every contribution or e-Filing procedure. | https://tatime.gov.al/wp-content/uploads/2026/09/Ligj-Nr.-29-2023-Per-Tatimin-mbi-te-Ardhurat-i-ndryshuar.pdf | 2026-12-02 |
+| General Instruction 26/2023, annual self-employed classification pointer | Full paras. 12.7 to 12.8 and the complete 2025 example, used for the annual self-employed reclassification pointer. The new reading does not cover Annex 2, payroll-form fields, para. 24.1, para. 65 or para. 66.4. | https://tatime.gov.al/wp-content/uploads/2026/09/Udhezimi-nr-26-date-8.9.2023-Per-tatimin-mbi-te-ardhuart.pdf | 2026-12-02 |
+| Decision 77/2015, selected contribution chapters | Full chapter II points 1 to 8 and chapter III introduction and points 1 to 9, including all table cells. Employee bases, exclusions and the stated contract branches are used here. Exactly 87 hours and two-employer cap allocation are not established by these provisions; old printed fixed amounts are not 2026 parameters. | https://www.issh.gov.al/wp-content/uploads/2026/08/VENDIM-NR.-77-DATE-28.1.2015-PER-KONTRIBUTET-E-DETYRUESHME-DHE-PERFITIMET-NGA-SISTEMI-I-SIGURIMEVE-SHOQERORE-DHE-SIGURIMI-I-KUJDESIT-SHENDETESOR.pdf | 2026-12-02 |
+| General Directorate of Taxes, 2026 contribution-base notice | Full notice main body, published 14 January 2026 and effective 1 January 2026: ALL 50,000 minimum, ALL 186,416 social ceiling, employee health gross-pay base and ALL 100,000 self-employed/family health base. The notice does not itself supply contribution percentages. | https://tatime.gov.al/nga-1-janari-2026-rritet-paga-minimale-dhe-maksimale/ | 2026-12-02 |
+| Law 9920/2008, reused administrative quotations | Specified quoted provisions in arts. 113 to 116 and 76(1), (3) to (5), used for ordinary filing/payment, incorrect-return, evasion and interest conditions. The 27 November reading is not a complete payroll-penalty review or proof of quarterly interest percentages. | https://tatime.gov.al/wp-content/uploads/2026/10/Ligj-Nr-9920-Dt-2008.05.19-perditesuar-1.pdf | 2026-11-27 |
 
 Not yet confirmed: when and on which form a resident employee of a foreign employer with no Albanian payroll agent pays the tax during the year (Instruction 26 para. 4.8 gives the duty, not the timing); how the listëpagesa rounds contribution and tax amounts (the examples here are unrounded); how the ALL 186,416 social cap is split between two employers in practice (Instruction 23 and listëpagesa categories 8 to 10 set the rules, not worked through today); whether art. 117 (withholding agents) or only art. 114 applies to employee contributions withheld but not paid; the ISSH page still says ALL 10,000 for every late listëpagesa and Instruction 23 para. 6.2 still says ALL 500,000 or 250,000 for an undeclared worker, while the consolidated Law 9920/2008 arts. 113 and 119 give the amounts in the table (this skill follows the law); whether the E-SIG 025/a form codes on tatime.gov.al match the current e-Filing screens; the E-SIG 027/a filing notes on tatime.gov.al still say the form goes in at least 48 hours before work starts, while Instruction 23/2014 para. 4.1 (consolidated to 2026) and Law 9920/2008 art. 119(1) say at least one calendar day (this skill follows the law).
 
