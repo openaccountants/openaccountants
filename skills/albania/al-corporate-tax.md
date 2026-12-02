@@ -1,11 +1,11 @@
 ---
 name: al-corporate-tax
 description: "Albanian corporate income tax (tatimi mbi të ardhurat e korporatave, often called tatimi mbi fitimin) for tax year 2026 under Law No. 29/2023 'Për tatimin mbi të ardhurat' as amended to Law No. 81/2025. Covers resident companies and permanent establishments of foreign companies: the 15% rate, the 8% dividend rate, the 0% rate for entities with gross income up to ALL 14 million until 2029, the 5% sector rates, the taxable base, 30% EBITDA interest limit, depreciation rates, participation exemption, five-year loss carry-forward, quarterly advance payments, the 31 March annual return, penalties under the tax procedures law, withholding at 8% and 15%, and exit tax. Trigger on 'Albania corporate tax', 'tatimi mbi fitimin', 'Albanian profit tax', 'SHPK tax Albania', '15% Albania', 'parapagime', 'withholding tax Albania dividends'. Out of scope: individuals and sole traders (albania-income-tax), VAT (albania-vat), payroll (albania-payroll), social contributions (albania-social-contributions), planning (albania-tax-optimization)."
-version: 0.4
+version: 0.5
 type: computation
 jurisdiction: AL
 tax_year: 2026
-last_updated: 2026-11-14
+last_updated: 2026-12-02
 category: international
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
@@ -28,7 +28,7 @@ See also: `albania-income-tax` (individuals, self-employed, sole traders), `al-t
 
 **Resident entities** are taxed on worldwide income (art. 2(1)).
 
-**Non-residents** are taxed on income attributable to an Albanian permanent establishment and on other Albanian-source income (art. 2(2)). A permanent establishment (selia e përhershme) is a fixed place of business: a place of management, branch, office, factory, workshop, mine or quarry (art. 5(2)). A building or construction site counts only if it lasts more than six months in any 12-month period; services, including consulting, furnished through employees count only if they continue more than six months in any 12-month period; natural-resource exploration with substantial equipment counts after three months (art. 5(2)(e), (ë), (f)). A dependent agent who habitually concludes contracts creates a PE (art. 5(5)). Preparatory or auxiliary activities do not (art. 5(3)).
+**Non-residents** are taxed on income attributable to an Albanian permanent establishment and on other Albanian-source income (art. 2(2)). A permanent establishment (selia e përhershme) is a fixed place of business: a place of management, branch, office, factory, workshop, mine or quarry (art. 5(2)). A building or construction site counts only if it lasts more than six months in any 12-month period; services, including consulting, furnished through employees count only if they continue more than six months in any 12-month period; natural-resource exploration with substantial equipment counts after three months (art. 5(2)(e), (ë), (f)). The art. 5(5) contract-conclusion/principal-role and regular stock-delivery routes can create a PE, subject to the statutory activity and independent-agent conditions. Preparatory or auxiliary activities do not (art. 5(3)).
 
 **Exempt entities** (art. 27(2)): central government bodies; the Bank of Albania, the Financial Supervisory Authority and the Deposit Insurance Agency; certain state development funds; entities carrying on only religious, humanitarian, charitable, scientific or educational activity whose assets or profit do not benefit organisers or members; trade unions and chambers of commerce on the same condition; entities exempt under ratified international agreements; and licensed film production houses subsidised by the National Cinematography Centre. All of these except government bodies and the central bank group must still file the return and financial statements on the normal dates (art. 27(3)).
 
@@ -45,7 +45,7 @@ See also: `albania-income-tax` (individuals, self-employed, sole traders), `al-t
 | Agricultural cooperation companies (Law 38/2012) | 5% until 31 Dec 2029 | 2026 | [Law 29/2023 art. 69(1)(c)](https://tatime.gov.al/wp-content/uploads/2026/09/Ligj-Nr.-29-2023-Per-Tatimin-mbi-te-Ardhurat-i-ndryshuar.pdf) |
 | Automotive industry | 5% until 31 Dec 2029 | 2026 | [Law 29/2023 art. 69(1)(d)](https://tatime.gov.al/wp-content/uploads/2026/09/Ligj-Nr.-29-2023-Per-Tatimin-mbi-te-Ardhurat-i-ndryshuar.pdf) |
 | Software production or development, entities registered before the law | 5% ended 31 Dec 2025; standard rules from 2026 | 2025 only | [Law 29/2023 art. 69(1)(ç)](https://tatime.gov.al/wp-content/uploads/2026/09/Ligj-Nr.-29-2023-Per-Tatimin-mbi-te-Ardhurat-i-ndryshuar.pdf) |
-| 4 and 5 star "special status" hotels and resorts with an international brand | Exempt for 10 years, for structures obtaining special status by December 2026 | 2026 | [Law 29/2023 art. 69(1)(b)](https://tatime.gov.al/wp-content/uploads/2026/09/Ligj-Nr.-29-2023-Per-Tatimin-mbi-te-Ardhurat-i-ndryshuar.pdf) |
+| 4 and 5 star "special status" hotels and resorts holding a registered, internationally recognised brand | Exempt for 10 years for structures obtaining special status by December 2026; exemption effects begin when the accommodation business starts, no later than 5 years after special status | 2026 | [Law 29/2023 art. 69(1)(b)](https://tatime.gov.al/wp-content/uploads/2026/09/Ligj-Nr.-29-2023-Per-Tatimin-mbi-te-Ardhurat-i-ndryshuar.pdf) |
 | Interest deduction cap | 30% of EBITDA (profit + taxes + interest + depreciation and amortisation); excess carried forward 5 years | 2026 | Law 29/2023 art. 30; [Instruction 26/2023 points 30.2, 30.4](https://tatime.gov.al/wp-content/uploads/2026/09/Udhezimi-nr-26-date-8.9.2023-Per-tatimin-mbi-te-ardhuart.pdf) |
 | Representation and entertainment costs | Deductible up to 0.3% of annual revenue | 2026 | [Law 29/2023 art. 50(1)(g)](https://tatime.gov.al/wp-content/uploads/2026/09/Ligj-Nr.-29-2023-Per-Tatimin-mbi-te-Ardhurat-i-ndryshuar.pdf) |
 | Employee life and health insurance | Deductible up to 5% of gross wages | 2026 | [Law 29/2023 art. 50(1)(ll)](https://tatime.gov.al/wp-content/uploads/2026/09/Ligj-Nr.-29-2023-Per-Tatimin-mbi-te-Ardhurat-i-ndryshuar.pdf) |
@@ -56,11 +56,11 @@ See also: `albania-income-tax` (individuals, self-employed, sole traders), `al-t
 | Minimum tax | None in Law 29/2023 | 2026 | [Law 29/2023](https://tatime.gov.al/wp-content/uploads/2026/09/Ligj-Nr.-29-2023-Per-Tatimin-mbi-te-Ardhurat-i-ndryshuar.pdf) |
 | Pillar Two (15% global minimum tax) | No provision in the consolidated Law 29/2023 read today; Albania is not an EU member, so the EU directive does not apply directly | 2026 | [Law 29/2023](https://tatime.gov.al/wp-content/uploads/2026/09/Ligj-Nr.-29-2023-Per-Tatimin-mbi-te-Ardhurat-i-ndryshuar.pdf) |
 
-**The ALL 14 million rule is a threshold, not a band.** Art. 69(1)(dh) applies the 0% rate to entities "with gross income up to ALL 14 million a year". It does not say the first ALL 14 million of a larger entity is taxed at 0%. Read literally, an entity with gross income of ALL 14,000,001 pays 15% on all its taxable profit. Confirm with the client's adviser how gross income is measured (the law does not define "gross income" in this article) before relying on the threshold near the line.
+**The ALL 14 million rule is a threshold, not a band.** Art. 69(1)(dh) applies the 0% rate to entities "with gross income up to ALL 14 million a year". It does not say the first ALL 14 million of a larger entity is taxed at 0%. For an ordinary entity outside another applicable concession, gross income of ALL 14,000,001 removes this 0% concession and leaves the standard 15% rate on all taxable profit. Confirm with the client's adviser how gross income is measured (the law does not define "gross income" in this article) before relying on the threshold near the line.
 
 ## The taxable base
 
-**Starting point.** Taxable profit is all income in the tax year less deductible expenses, determined from the financial statements prepared under the accounting law and adjusted by Law 29/2023 (art. 43). All activities of an entity are business activities and all its income is business income (art. 40(1)). From the Law 81/2025 amendment, sponsorship received is not taxable income of the recipient up to the limits in art. 50(1)(p) (art. 40(1/1)). Expenses are deductible if they are actually incurred to earn profit, are in the business interest, are documented and are not restricted (art. 48). The supporting document is the invoice under the invoice and fiscalisation law (art. 62(2)).
+**Starting point.** Taxable profit is all income in the tax year less deductible expenses, determined from the financial statements prepared under the accounting law and adjusted by Law 29/2023 (art. 43). All activities of an entity are business activities and all its income is business income (art. 40(1)). From the Law 81/2025 amendment, sponsorship received is not taxable income of the recipient up to the limits in art. 50(1)(p) (art. 40(1/1)). Expenses are deductible if they are actually incurred to earn profit, are in the business interest, are documented and are not restricted (art. 48). The supporting document is the invoice under the invoice and fiscalisation law, or another document prepared or issued under instructions approved by the minister responsible for finance (art. 62(2)).
 
 **Main add-backs** (art. 50(1)):
 - Purchase and improvement of land; cost of depreciable assets (relieved through tax depreciation instead).
@@ -70,17 +70,17 @@ See also: `albania-income-tax` (individuals, self-employed, sole traders), `al-t
 - Fines and penalties paid to public authorities.
 - Provisions and reserves, unless the law allows them.
 - Corporate income tax itself, creditable VAT, and excise paid by excise-goods operators.
-- Representation and entertainment above 0.3% of annual revenue (exporters with over 70% export revenue in the last three years may deduct trade-fair costs up to 3% of revenue).
+- Representation and entertainment above 0.3% of annual revenue. The separate export-fair rule excludes manufacturers using customer-supplied materials: qualifying exporters must have earned more than 70% of income from exports over the last three years, and the costs must be documented participation or presentation at fairs or exhibitions abroad, deductible up to 3% of annual revenue.
 - Personal consumption by shareholders, partners, administrators and their families.
 - Gifts and donations.
-- Technical, consulting and management fees invoiced by non-residents and not paid by the return filing date. They become deductible in the year paid.
+- Technical, consulting and management fees invoiced by non-residents and not paid by the end of the statutory return-filing period. They become deductible in the year paid.
 - Salaries and other employment payments not paid through a bank or licensed e-money institution.
 - Cash payments above the limits in the tax procedures law.
 - Employee life and health insurance above 5% of their gross wages.
 - Bribes; costs linked to income excluded from taxable profit; undocumented or unreal costs.
-- Sponsorship above 5% of pre-tax profit (press, literary, cultural, sport, research) or 3% (other). Qualifying sport sponsorship by entities with taxable profit over ALL 100 million can be deducted at three times its value with a General Directorate authorisation.
+- Sponsorship above 5% of pre-tax profit for the press and literary, scientific or encyclopedic publications, cultural or artistic activities, sports, and qualifying research and development; 3% applies to other activities. The R&D category requires work to obtain new scientific or technological knowledge and apply it through innovation in products or services. For sports sponsorship within its 5% cap, the three-times deduction is confined to the qualifying sports-team/organisation/federation/Olympic and recognised high-level-athlete population specified in art. 50(1)(p)(ii). The sponsoring entity's annual taxable profit must exceed ALL 100 million; the Director General of Taxes must issue the Sponsorship Authorisation under the ministerial procedure. These amounts cannot be carried forward. Establish the recipient and activity conditions before claiming the multiplier.
 
-**Interest limitation** (art. 30). Net interest expense (interest expense in excess of taxable interest income) is deductible up to 30% of EBITDA. Under General Instruction 26/2023 as amended to Instruction 9/2026, EBITDA starts from profit before tax and adds back the tax-adjusted excess interest and the tax-adjusted depreciation and amortisation (point 30.2); the worked formula is EBITDA = profit + taxes + interest expense + depreciation and amortisation (point 30.4). Exempt income is left out of EBITDA (art. 30(2)). Law 29/2023 art. 30(2) still words the starting point as taxable income; where the two give different numbers, ask before relying on the instruction's figure. Deductible interest is measured after the art. 50(1)(dh) rate cap (point 30.4). Disallowed interest carries forward five years. Worked numbers are in `al-transfer-pricing`. The rule does not apply to banks, non-bank lenders, insurers and leasing companies, or to loans for long-term public infrastructure projects where the operator, assets and income are all in Albania. Law 29/2023 contains no debt-to-equity ratio test; the limits are art. 30 and the interest rate cap in art. 50(1)(dh).
+**Interest limitation** (art. 30). Net interest expense (deductible interest expense in excess of taxable interest income and other taxable economically equivalent income) is deductible up to 30% of EBITDA. Under General Instruction 26/2023 as amended to Instruction 9/2026, EBITDA starts from profit before tax and adds back the tax-adjusted excess interest and the tax-adjusted depreciation and amortisation (point 30.2); the worked formula is EBITDA = profit + taxes + interest expense + depreciation and amortisation (point 30.4). Exempt income is left out of EBITDA (art. 30(2)). Law 29/2023 art. 30(2) still words the starting point as taxable income; where the two give different numbers, ask before relying on the instruction's figure. Deductible interest is measured after the art. 50(1)(dh) rate cap (point 30.4). Disallowed interest carries forward five years. Worked numbers are in `al-transfer-pricing`. The rule does not apply to banks, non-bank lenders, insurers and leasing companies, or to loans for long-term public infrastructure projects where the operator, borrowing costs, assets and income are all in Albania. Law 29/2023 contains no debt-to-equity ratio test; the limits are art. 30 and the interest rate cap in art. 50(1)(dh).
 
 **Depreciation** (art. 51), each asset individually, straight line:
 - Buildings, installations and constructions with life over 15 years: 5%.
@@ -95,7 +95,7 @@ See also: `albania-income-tax` (individuals, self-employed, sole traders), `al-t
 
 **Participation exemption** (art. 29). Dividends received by a resident entity are exempt if it holds at least 10% of capital or voting rights and has held it for an uninterrupted 24 months. The exemption can be claimed before 24 months are reached if the taxpayer gives the tax administration a guarantee for the tax. Dividends that do not qualify are taxed at 8% gross (art. 41). The law has no separate exemption for gains on shares; gains form part of business income at 15%.
 
-**Losses** (art. 54). A tax loss is set against taxable profit of the next five years, oldest first. There is no carry-back. Losses of the current and earlier years are forfeited if more than 50% of shares, quotas or voting rights change hands and the activity also changes. Art. 54 applies to losses arising from 2024 onwards (art. 69(3)); how losses from 2023 and earlier are treated is not stated in the consolidated text read today.
+**Losses** (art. 54). A tax loss is set against taxable profit of the next five years, oldest first. There is no carry-back. Losses of the current and earlier years are forfeited if more than 50% of shares, quotas or voting rights change hands and the activity also changes. Art. 54 applies to losses arising from 2024 onwards (art. 69(3)); treatment of losses from 2023 and earlier remains unverified here.
 
 **Ownership change in special sectors** (art. 55). Entities holding mineral or hydrocarbon rights, telecom operators and financial institutions with average turnover of ALL 500 million over the three prior years are treated as selling and reacquiring a proportionate share of their assets at market value when ownership changes by more than 20%. They must notify within 45 days.
 
@@ -109,7 +109,7 @@ See also: `albania-income-tax` (individuals, self-employed, sole traders), `al-t
 
 | Obligation | When | Source |
 |---|---|---|
-| Annual corporate income tax return, filed with the financial statements | By 31 March of the following year (31 March 2027 for tax year 2026) | Law 29/2023 art. 61(2), (5) |
+| Annual corporate income tax return; financial statements for taxpayers required to keep accounting records under the accounting law | By 31 March of the following year (31 March 2027 for tax year 2026) | Law 29/2023 art. 61(2), (5) |
 | Advance payments (parapagime) | Quarterly by 31 March, 30 June, 30 September and 31 December; or monthly by the 15th of each month | Law 29/2023 art. 63(2) |
 | Advance amount, January to March | Tax for the year before last ÷ 12, per month | Law 29/2023 art. 63(2)(a) |
 | Advance amount, April to December | Tax for the previous year ÷ 12, per month | Law 29/2023 art. 63(2)(b) |
@@ -124,7 +124,7 @@ All returns are filed electronically through e-Filing ([efiling.tatime.gov.al](h
 
 **Refunds.** If advances, withholding and foreign tax credit exceed the tax due, the excess is refunded within 60 days of a claim; if not claimed, it counts as an advance for the next year (art. 40(3)).
 
-**Final payment.** Art. 61 sets the return date. It does not state a separate payment date for the balance of tax for resident entities; in practice the balance is settled with the return. See "Not yet confirmed" below.
+**Final payment.** Art. 61 sets the return date. It does not state a separate payment date for the balance of tax for resident entities, and the completed Instruction 26/2023 point 61 quotation does not supply one. Do not infer the payment date from the filing deadline. Check this point with one of our partner accountants. See "Not yet confirmed" below.
 
 **Transfer pricing.** Taxpayers whose controlled transactions, including loan balances, exceed ALL 50,000,000 in total in the period file an annual controlled transactions notice by the corporate return date, 31 March 2027 for tax year 2026 (art. 37(2); Instruction 29/2023 points 14.1, 14.3). Documentation must be produced within 45 days of a request (art. 37(1)). See `al-transfer-pricing`.
 
@@ -146,7 +146,9 @@ All under Law No. 9920/2008 "On tax procedures", consolidated to Law No. 79/2025
 | Treaty documentation not filed by the end of the following year | ALL 10,000 per month, up to 24 months; then treaty benefit lost | Law 9920/2008 art. 115/3 |
 | Failure to register or update registration | ALL 15,000 for legal persons | Law 9920/2008 art. 112 |
 
-**Late payment interest** (kamatëvonesë) runs from the due date to the payment date at 120% of the Bank of Albania interbank rate, set each quarter from the previous quarter's average. The General Directorate publishes the rate in use on its website (Law 9920/2008 art. 76(1), (3)). Interest cannot be waived (art. 76(4)). The current quarter's rate was not read for this skill.
+**Late payment interest** (kamatëvonesë) runs from the due date to the payment date at 120% of the Bank of Albania interbank rate, set each quarter from the previous quarter's average. The General Directorate publishes the rate in use on its website (Law 9920/2008 art. 76(1), (3)). Under art. 76(4), interest is generally not removable by the tax administration or appealable, except for calculation errors or a change in the underlying tax liability. Art. 76(5) specifically disapplies interest for central-government and local-government units where late declaration results from retroactive legislation or a final court judgment. Apply that exception only to the stated entities and events.
+
+The current quarter's published rate remains unverified here; no amount of late interest is computed. Check this point with one of our partner accountants.
 
 Where a taxpayer that produced transfer pricing documentation is adjusted, it pays the extra tax and interest but not the penalty (art. 115/1(3)).
 
@@ -158,7 +160,7 @@ Where a taxpayer that produced transfer pricing documentation is adjusted, it pa
 - Payments for services, except services received physically outside Albania: 15%.
 - Insurance services, directors' fees, construction and installation work, and payments for performers and sportspeople: 15%.
 
-Dividends, interest and royalties paid to Albanian residents and PEs are also subject to withholding as a final tax (art. 58(1)). No withholding applies to exempt persons, to dividends meeting the art. 29 participation exemption, to interest and capital gains on eurobonds issued by the Republic of Albania paid to non-resident entities without an Albanian PE, or to interest paid to banks and financial institutions (art. 58(3)). The eurobond rule covers entities only; for non-resident individuals, eurobond interest and gains are exempt investment income under art. 15(2)(c). Treaty rates can be lower; the payer must file treaty documentation by the end of the following year (Law 9920/2008 art. 115/3).
+For resident entities and PEs, art. 58(1) withholding on dividends, interest and royalties is against final liability. Corporate tax is calculated under arts. 40–41, with Chapter V withholding credited under art. 40(2)(b); do not treat that withholding as a second tax or as the art. 58(2) final non-resident charge. No withholding applies to exempt persons, to dividends meeting the art. 29 participation exemption, to interest and capital gains on eurobonds issued by the Republic of Albania paid to non-resident entities without an Albanian PE, or to interest paid to banks and financial institutions (art. 58(3)). The eurobond rule covers entities only; for non-resident individuals, eurobond interest and gains are exempt investment income under art. 15(2)(c). Treaty rates can be lower; the payer must file treaty documentation by the end of the following year (Law 9920/2008 art. 115/3).
 
 **Low-tax jurisdictions.** Law 29/2023 has no separate withholding rate for payments to low-tax jurisdictions. Instead, transactions with residents of the jurisdictions listed in Annex 1 to Instruction 29/2023 are "controlled transactions" under the transfer pricing rules even if the parties are unrelated (art. 32(2)(ç); Instruction 29/2023 point 3.6). The list is set out in `al-transfer-pricing`.
 
@@ -168,13 +170,13 @@ Dividends, interest and royalties paid to Albanian residents and PEs are also su
 
 **Exit tax** (art. 47). A resident that moves assets from its Albanian head office to a foreign PE, or moves its tax residence abroad, is taxed on the market value of the assets less their tax value, unless the assets stay connected with an Albanian PE. Assets moving into Albania take market value as their tax base.
 
-**Transfer pricing** (arts. 32 to 39, 44). Arm's length principle, five OECD methods, an arm's length range with adjustment to its median, advance pricing agreements and corresponding adjustments. See `al-transfer-pricing` for the full rules, the ALL 50,000,000 notice and the Annex 1 list.
+**Transfer pricing** (arts. 32 to 39, 44). Arm's length principle, five OECD methods, an arm's length range with adjustment to its median unless the administration or taxpayer demonstrates that the circumstances warrant another point, advance pricing agreements and corresponding adjustments. See `al-transfer-pricing` for the full rules, the ALL 50,000,000 notice and the Annex 1 list.
 
 ## Worked examples
 
 ### Example 1: trading company, standard rate
 
-Drini SHPK is an Albanian resident wholesaler. In 2026 its revenue is ALL 60,000,000, so it is above the ALL 14 million threshold and pays 15%. Accounting profit before tax is ALL 9,000,000. The accounts include ALL 200,000 of fines paid to a public authority (not deductible) and ALL 400,000 of representation costs. The representation cap is 0.3% of annual revenue, ALL 180,000, so ALL 220,000 is added back. Taxable profit is ALL 9,420,000 and tax at 15% is ALL 1,413,000. Advance payments made during 2026 were ALL 1,200,000, so the balance due with the 31 March 2027 return is ALL 213,000.
+Drini SHPK is an Albanian resident wholesaler. In 2026 its revenue is ALL 60,000,000, so it is above the ALL 14 million threshold and pays 15%. Accounting profit before tax is ALL 9,000,000. The accounts include ALL 200,000 of fines paid to a public authority (not deductible) and ALL 400,000 of representation costs. The representation cap is 0.3% of annual revenue, ALL 180,000, so ALL 220,000 is added back. Taxable profit is ALL 9,420,000 and tax at 15% is ALL 1,413,000. Advance payments made during 2026 were ALL 1,200,000, so the numeric balance is ALL 213,000. The annual return is due by 31 March 2027. The resident entity's final-balance payment date remains unverified in the cited operative clauses; do not use that filing date as a proven payment deadline.
 
 ```oa-check
 name: Drini SHPK, 2026, 15% with fines and representation add-backs
@@ -202,7 +204,7 @@ expected:
 
 Vlora Tech SHA, revenue ALL 30,000,000, made tax losses of ALL 3,000,000 in 2024 and ALL 1,000,000 in 2025. Both arose from 2024 onwards, so art. 54 applies: each can be used for five years, oldest first. There was no change of ownership. In 2026 its taxable profit before losses is ALL 5,000,000. Both losses are used in full (ALL 4,000,000), leaving taxable profit of ALL 1,000,000 and tax at 15% of ALL 150,000.
 
-It also received a dividend of ALL 2,000,000 from an Albanian company in which it holds 5%. That is below the 10% participation threshold, so the dividend is not exempt. The paying company withheld 8%, ALL 160,000, as a final tax (arts. 41, 58(1), 59). The dividend is kept out of the 15% computation. The total Albanian tax borne by Vlora Tech for 2026 is ALL 310,000.
+It also received a dividend of ALL 2,000,000 from an Albanian company in which it holds 5%. That is below the 10% participation threshold, so the dividend is not exempt. The dividend has a separate corporate charge at 8% gross, ALL 160,000, with no costs deducted (art. 41). The paying company withheld the same ALL 160,000 under arts. 58(1) and 59; art. 40(2)(b) credits that withholding against corporate liability. The dividend is kept out of the 15% trading-profit computation, and there is no second ALL 160,000 charge on the annual reconciliation. Total tax borne remains ALL 310,000: ALL 150,000 on trading profit plus ALL 160,000 withheld against the dividend charge.
 
 ```oa-check
 name: Vlora Tech SHA, 2026, losses from 2024 and 2025 plus non-exempt dividend
@@ -229,8 +231,8 @@ expected:
 
 ## Ask the client first
 
-1. **Gross income for 2026.** At or below ALL 14,000,000 the rate is 0% until 2029; above it, 15% on all taxable profit.
-2. **Sector and status.** Agrotourism certification, agricultural cooperative, automotive industry, or a branded 4 or 5 star special-status hotel changes the rate. Software companies lost their 5% rate after 2025.
+1. **Gross income for 2026.** For an ordinary company outside another applicable concession, gross income at or below ALL 14,000,000 qualifies for 0% until 2029; above it, the standard 15% applies to all taxable profit.
+2. **Sector and status.** Agrotourism certification, agricultural cooperative, automotive industry, or a branded 4 or 5 star special-status hotel changes the rate. For qualifying software entities registered before the law, the 5% rate ended on 31 December 2025.
 3. **Where the board meets and who owns and runs the company.** A foreign-incorporated company can be Albanian resident under art. 28(2).
 4. **Losses and ownership changes.** The year each loss arose, and whether more than 50% of ownership changed together with the activity.
 5. **Related-party and foreign payments.** Interest, royalties, services and management fees paid abroad drive withholding at 15% (8% for dividends), the 30% EBITDA cap, and the unpaid-fee add-back.
