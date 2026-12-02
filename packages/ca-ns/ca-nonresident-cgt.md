@@ -1,10 +1,10 @@
 ---
 name: ca-nonresident-cgt
 description: "Canada 2026 non-resident property sales: classify taxable Canadian property and treaty exceptions; prepare T2062, T2062A, T2062B or purchaser T2062C; calculate certificate payments and purchaser withholding separately from final Canadian tax; former-home principal residence relief. Trigger on non-resident selling Canadian property or shares, section 116 certificate, purchaser holdback, CRA certificate limit, non-resident rental property sale, T2062 or T2062A."
-version: 1.1
+version: 1.2
 jurisdiction: CA
 tax_year: 2026
-last_updated: 2026-11-14
+last_updated: 2026-11-30
 category: international
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
@@ -39,7 +39,7 @@ It covers:
 
 **Sources read on 14 November 2026.** Current consolidated Income Tax Act sections 2, 13, 38, 40, 54, 110.6, 115, 116, 120, 128.1, 150, 162, 212, 220 and 227, and the relevant definitions in section 248; the current CRA disposition page; IC72-17R6; the relevant parts of CRA 2025 T4058 and T4037 and principal residence Folio S1-F3-C2; actual T2062 E(21), T2062A E(21), T2062B E(16), T2062C(18), T1261 E(25) and T2091(IND) E(25) forms. These older edition numbers are the actual available forms read, not invented 2026 forms. The source list below links them.
 
-**Resolve source conflicts before answering.** Enacted section 116 controls the tax and purchaser-liability formulas. The current CRA process page controls current submission channels and addresses over the 2011 circular. The old T2062C explanatory list of private shares/trust interests predates the current TCP definition: use section 248, not that list, to decide whether property is TCP. The old circular's T1261 attachment and annual-return mailing instructions are not current instructions. Do not treat a transport download, a proposed law, a source check or an AI review as an accountant's approval. This version has no named professional approval; use only the approval actually returned for the exact method/version.
+**Resolve source conflicts before answering.** Enacted section 116 controls the tax and purchaser-liability formulas. The current CRA process page controls current submission channels and addresses over the 2011 circular. The old T2062C explanatory list of private shares/trust interests predates the current TCP definition: use section 248, not that list, to decide whether property is TCP. The old circular's T1261 attachment and annual-return mailing instructions are not current instructions. Do not treat a transport download, a proposed law, a source check or an AI review as an accountant's approval. Use only the approval actually returned for the exact method/version; this source work makes no new professional approval declaration.
 
 ## Ask the client first
 
@@ -139,7 +139,7 @@ Points that are easy to get wrong:
 
 **Supporting documents** include the purchase and sale agreement, proof of ACB, and an appraisal or valuation where needed. If the CRA thinks the reported ACB is wrong it treats the information as not provided and withholds the certificate (para 21). Foreign currency: ACB at the historical rate, proceeds at the rate on the disposition date (para 22).
 
-**Gifts and non-arm's-length sales.** For a non-arm's-length disposition below FMV, an acquisition above FMV in the statutory case, or a gift **other than a gift on death**, subsection 116(5.1) substitutes FMV for the relevant proceeds and purchaser cost. Do not net this with an unrelated ordinary sale or assume a no-cash gift has no purchaser exposure. A death is a distinct deemed-disposition/estate case requiring review; this subsection expressly excludes a gift on death.
+**Gifts and non-arm's-length sales.** For a lifetime gift, or a non-arm's-length disposition for no proceeds or below FMV, subsection 116(5.1) substitutes FMV for the specified vendor-proceeds and purchaser-cost references. It excludes excluded property and property transferred or distributed on or after death as a consequence of death. It does not establish a general above-FMV acquisition adjustment. Do not net this with an unrelated ordinary sale or assume a no-cash gift has no purchaser exposure. A death is a distinct deemed-disposition/estate case requiring review; this subsection expressly excludes a gift on death.
 
 **Several vendors.** Each co-owner files a separate notice for their share. For a partnership, the CRA accepts one notice for all partners with a full listing (para 10).
 
@@ -542,6 +542,8 @@ expected:
 
 ## Required handoff and unresolved work
 
+**Specific non-usable outcomes.** Do not prepare a final result from the unconfirmed final 2026 return-credit fields, a blank T2064/T2068 layout assumed to match another certificate, the full T2062A/B Schedule 1 computation, or an incomplete provincial allocation. A disputed residence, Quebec provincial obligation, actual treaty exemption, death/estate, resource-pool, rollover or policy-event outcome requires the missing operative documents and specialist workpaper. The after-2026 proposal is not usable authority for a later closing without checking its enacted law and effective date. Continue the supported federal classification, notice and payment computations separately. Check this point with one of our partner accountants.
+
 Return a working paper identifying: the actual residence date and status; property/TCP/excluded/treaty classification with supporting facts; the exact forms and owner shares; vendor deposit/security calculation; purchaser liability calculation and certificate coverage; each separate notice/remittance/annual deadline; proof of submissions and actual CRA payments; annual capital-gain/income/recapture/PRE treatment; and the final tax-versus-interim-payment reconciliation. Include the source/section and actual year for each figure. Do not name a Canadian accountant as approving this method because a different Canadian skill or the country directory names them: use only the exact method's approval record, and do not invent approval for this rewritten version.
 
 List missing agreements, ACB/FX/CCA records, valuations, ownership history, treaty residence evidence, certificate documents, account allocation confirmations, schedules and annual facts as open items with the consequence for the conclusion. An estimated calculation can be shown with explicit assumptions, but unresolved mandatory facts mean the relevant result and completion status stay unresolved. A download, a proposed bank transfer, an unremitted holdback, a portal receipt or passing automated checks alone is not a filed notice, an issued certificate, a paid tax or a complete annual return.
@@ -562,6 +564,8 @@ List missing agreements, ACB/FX/CCA records, valuations, ownership history, trea
 - [ ] Cross-checked with the ca-tax-residency skill for departure tax and Part XIII items.
 
 ## Sources
+
+- Gap verification 2026-11-30: current ITA116, TCP definition248, annual/excluded-disposition150, surtax120 and selected115/227 clauses; current CRA disposition channels; selected IC72-17R6 operative paragraphs; UHT1.1/6.1; actual T2062/A operative fields/instructions, T2062B/C, T1261 and T2091 passages cited below. Exact earlier quotations/read dates and completed Canadian capital-gains/residency proof are retained in the private ledger. No final2026 annual layout, client certificate or specialist schedule is newly certified.
 
 - [C01] [Official source](https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-116.html). Read for ITA116: notice, certificates, purchaser liability, exclusions and UHT gate. Read 2026-11-14.
 - [C02] [Official source](https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-212.html). Read for ITA212: separate Part XIII boundary. Read 2026-11-14.
