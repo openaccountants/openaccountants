@@ -37,7 +37,7 @@ IDENT_RE = re.compile(
     r"form|line|schedule|pub\.?|publication|notice|rev\. ?proc\.?|rev\. ?rul\.?|act|chapter|ch\.|p\.l\.|"
     r"public law|regulation|reg\.|no\.)\s*[\d.\-:()a-z]+"
 )
-FIG_RE = re.compile(r"\$\s?\d[\d,]*(?:\.\d+)?|\b\d{1,3}(?:,\d{3})+(?:\.\d+)?\b|\b\d+(?:\.\d+)?\s?%")
+FIG_RE = re.compile(r"\$\s?\d[\d,]*(?:\.\d+)?|\b\d{1,3}(?:,\d{3})+(?:\.\d+)?\b|(?<![\w.,])\d+(?:[.,]\d+)?\s?%")
 NUM_RE = re.compile(r"\d[\d.,]*\d|\d")
 
 
@@ -68,7 +68,9 @@ def figures(row):
 
 
 def _value(s):
-    s = s.replace("$", "").replace(",", "").replace("%", "").strip()
+    percent = s.rstrip().endswith("%")
+    s = s.replace("$", "").replace("%", "").strip()
+    s = s.replace(",", ".") if percent else s.replace(",", "")
     try:
         return float(s)
     except ValueError:
@@ -253,6 +255,92 @@ def word_money_values(page_text):
     return vals
 
 
+
+# Spanish statutory money amounts: consume the whole cardinal before the unit,
+# including unsupported tokens, so a malformed compound cannot match a suffix.
+_ES_UNITS = dict(zip("cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciseis diecisiete dieciocho diecinueve".split(), range(20)))
+_ES_UNITS.update({"un": 1})
+_ES_SMALL = {w: n for n in range(1, 100) for w in _es(n)} | _ES_UNITS
+_ES_HUNDREDS = dict(zip("cien ciento doscientos trescientos cuatrocientos quinientos seiscientos setecientos ochocientos novecientos".split(), [100, 100, 200, 300, 400, 500, 600, 700, 800, 900]))
+_ES_NUMBER_WORDS = set(" ".join(_ES_SMALL).split()) | set(_ES_HUNDREDS) | set("mil millon millones billon billones trillon trillones coma punto menos negativo cero medio media y".split())
+_ES_TOKEN = "(?:" + "|".join(sorted(_ES_NUMBER_WORDS, key=len, reverse=True)) + ")"
+_ES_MONEY_RE = re.compile(r"(?<![\w.,-])(?P<phrase>" + _ES_TOKEN + r"(?:[\s,-]+" + _ES_TOKEN + r")*)(?![\w-])\s+(?:de\s+)?euros?\b", re.I)
+
+
+def _es_cardinal(words):
+    phrase = " ".join(words)
+    if phrase in _ES_SMALL:
+        return _ES_SMALL[phrase]
+    if words and words[0] in _ES_HUNDREDS:
+        h = _ES_HUNDREDS[words[0]]
+        if len(words) == 1:
+            return h if words[0] != "ciento" else None
+        tail = _ES_SMALL.get(" ".join(words[1:]))
+        if words[0] != "cien" and tail and tail < 100:
+            return h + tail
+    return None
+
+
+def spanish_money_values(text):
+    values = set()
+    text = _strip_accents(text).lower()
+    for match in _ES_MONEY_RE.finditer(text):
+        prefix = text[max(0, match.start() - 80):match.start()]
+        if re.search(r"(?:\d[\s,.-]*|\b(?:articulo|seccion|capitulo)\s*)$", prefix):
+            continue
+        words = re.sub(r"[\s,]+", " ", match.group("phrase")).split()
+        total, last = 0, 10**12
+        valid = True
+        for scale, multiplier in (("millon", 1_000_000), ("millones", 1_000_000), ("mil", 1000)):
+            if scale not in words:
+                continue
+            i = words.index(scale)
+            n = _es_cardinal(words[:i]) if i else (1 if scale in ("millon", "mil") else None)
+            if n is None or n <= 0 or multiplier >= last or (scale == "millon" and n != 1) or (scale == "millones" and n < 2):
+                valid = False
+                break
+            total += n * multiplier
+            last, words = multiplier, words[i + 1:]
+        if words:
+            tail = _es_cardinal(words)
+            if tail is None or tail >= last:
+                valid = False
+            else:
+                total += tail
+        if valid and total > 0:
+            values.add(total)
+    return values
+
+
+def spaced_cent_values(text):
+    """PDF form constants such as '7 455 70', never joined across lines/columns.
+
+    Consume and validate the entire run. Adjacent constants on a form line are
+    accepted only when every group has an unambiguous thousands/cents shape.
+    """
+    values = set()
+    for match in re.finditer(r"(?<![\d.,])\d+(?:[ \u00a0\u202f\u2009]\d+)+(?![\d.,])", text):
+        groups = re.split(r"[ \u00a0\u202f\u2009]", match.group())
+        parsed = set()
+        i = 0
+        while i < len(groups):
+            whole = groups[i]
+            if not 1 <= len(whole) <= 3 or (whole.startswith("0") and whole != "0"):
+                break
+            i += 1
+            thousands = 0
+            while i < len(groups) and len(groups[i]) == 3:
+                whole += groups[i]
+                thousands += 1
+                i += 1
+            if i == len(groups) or len(groups[i]) != 2 or (not thousands and whole != "0"):
+                break
+            parsed.add(float(whole + "." + groups[i]))
+            i += 1
+        else:
+            values |= parsed
+    return values
+
 # Consume entire Korean Arabic-number compounds, including unsupported units,
 # before parsing. A malformed "1경5억원" must not fall back to "5억원".
 _KO_CHARS = r"0-9.,십백천만억조경해자양구간정재극일이삼사오육칠팔구영공"
@@ -344,6 +432,8 @@ def page_values(page_text):
             pass
     vals |= word_percent_values(page_text)
     vals |= word_money_values(page_text)
+    vals |= spanish_money_values(page_text)
+    vals |= spaced_cent_values(page_text)
     for m in _SCALED_NUMBER_RE.finditer(page_text):
         multiplier = 1_000_000 if m.group('scale').lower() == 'million' else 1_000_000_000
         vals.add(round(float(Decimal(m.group('number').replace(',', '')) * multiplier), 6))
@@ -497,7 +587,9 @@ def fetch(url):
     browser_check = (re.search(
         rb"(?is)<title\b[^>]*>\s*Even geduld\s*-\s*Wettenbank\s*</title>", raw)
         and b"anubis" in raw.lower())
-    text = read_bytes(raw) if code.startswith("2") and not browser_check else ""
+    radware_check = (re.search(rb"(?is)<title\b[^>]*>\s*Radware Page\s*</title>", raw)
+                     and b"verifying your browser before proceeding" in raw.lower())
+    text = read_bytes(raw) if code.startswith("2") and not (browser_check or radware_check) else ""
     _cache[url] = text if len(text) >= 400 else None
     return _cache[url]
 
