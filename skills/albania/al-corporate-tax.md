@@ -240,7 +240,9 @@ expected:
 
 ## Sources
 
-| Source | URL | Read on |
+The dates below are retained historical records. The 14 November 2026 pass checked selected missing citations; it was not a complete rereading of every listed source. The additional scoped readings below identify the clauses actually read. Unresolved provisions remain unverified.
+
+| Source | URL | Recorded read / access date |
 |---|---|---|
 | Law No. 29/2023 "Për tatimin mbi të ardhurat", consolidated to Law No. 81/2025 (General Directorate of Taxes copy) | https://tatime.gov.al/wp-content/uploads/2026/09/Ligj-Nr.-29-2023-Per-Tatimin-mbi-te-Ardhurat-i-ndryshuar.pdf | 2026-10-22 |
 | Law No. 9920/2008 "Për procedurat tatimore", consolidated to Law No. 79/2025 (General Directorate of Taxes copy) | https://tatime.gov.al/wp-content/uploads/2026/10/Ligj-Nr-9920-Dt-2008.05.19-perditesuar-1.pdf | 2026-10-22 |
@@ -252,5 +254,9 @@ expected:
 | General Directorate of Taxes, completing and amending returns | https://tatime.gov.al/entitete/?artikull=plotesimi-i-deklaratave-2 | 2026-10-22 |
 | General Directorate of Taxes, tax returns and payment | https://tatime.gov.al/entitete/?artikull=deklaratat-tatimore-2 | 2026-10-22 |
 | Official Publications Centre, Law 29/2023 entry | https://qbz.gov.al/eli/ligj/2023/03/30/29 | 2026-10-22: page loads only a script shell and could not be read; not relied on for any figure |
+
+| Additional actual scoped read: Law 29/2023, articles 2; 3(3); 5; 13; 24; 27–30; 32–44; 48; 50; 54; 56; 58–59; 61–64; 68–69; 71. This is selected-clause coverage, not a whole-instrument read | https://tatime.gov.al/wp-content/uploads/2026/09/Ligj-Nr.-29-2023-Per-Tatimin-mbi-te-Ardhurat-i-ndryshuar.pdf | 2026-12-02 — selected clauses |
+| Additional actual scoped read: General Instruction 26/2023, 30.1–30.8 with the complete interest table/examples, and 61.1–61.6 with closing procedure paragraphs. The printed interest-method/table inconsistency remains unresolved where relevant | https://tatime.gov.al/wp-content/uploads/2026/09/Udhezimi-nr-26-date-8.9.2023-Per-tatimin-mbi-te-ardhuart.pdf | 2026-12-02 — selected sections |
+| Reused actual scoped Tax Procedures quotations: 76(1), (3)–(5); 111; 112; 113; 114; 115; 116(1) — selected paragraphs only | https://tatime.gov.al/wp-content/uploads/2026/10/Ligj-Nr-9920-Dt-2008.05.19-perditesuar-1.pdf | 2026-11-27 — selected quotations reused |
 
 Not yet confirmed: the payment date for the final balance of corporate income tax for resident entities (Law 29/2023 art. 61 sets only the return date); the current quarter's late payment interest rate published under Law 9920/2008 art. 76(3); the Bank of Albania 12-month average lending rate that caps deductible interest under art. 50(1)(dh); treatment of tax losses from 2023 and earlier; Albania's position on Pillar Two beyond the absence of rules in Law 29/2023; the official name of the annual corporate return form on e-Filing.
