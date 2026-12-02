@@ -203,15 +203,21 @@ expected:
 
 ## Sources
 
-| Source | URL | Read on |
+The dates below are retained historical records. The 14 November 2026 pass checked selected missing citations; it was not a complete rereading of every listed source. The additional scoped readings below identify the clauses actually read. Unresolved provisions remain unverified.
+
+| Source | URL | Recorded read / access date |
 |---|---|---|
 | Law No. 29/2023 "Për tatimin mbi të ardhurat", consolidated to Law No. 81/2025 (General Directorate of Taxes copy), arts. 2, 4, 5, 8, 12, 13, 15, 17, 19, 24, 25, 28, 29, 41, 42, 47, 55, 56, 58, 59, 60, 61, 67, 68 | https://tatime.gov.al/wp-content/uploads/2026/09/Ligj-Nr.-29-2023-Per-Tatimin-mbi-te-Ardhurat-i-ndryshuar.pdf | 2026-11-14 |
 | Law No. 9920/2008 "Për procedurat tatimore", consolidated to Law No. 79/2025, arts. 9, 76, 113, 114, 115/3, 117 | https://tatime.gov.al/wp-content/uploads/2026/10/Ligj-Nr-9920-Dt-2008.05.19-perditesuar-1.pdf | 2026-11-14 |
-| General Instruction No. 26 of 8.9.2023 on income tax: read for paras. 2.3, 3.5, 4.8, 4.9, 47.1, 56.1, 58.7, 61.5 | https://tatime.gov.al/wp-content/uploads/2026/09/Udhezimi-nr-26-date-8.9.2023-Per-tatimin-mbi-te-ardhuart.pdf | 2026-11-14 |
-| General Directorate of Taxes: read for double tax treaties in force | https://tatime.gov.al/legjislacioni/marreveshje-nderkombetare/ | 2026-11-14 |
+| General Instruction No. 26 of 8.9.2023 on income tax: earlier cited scope, paras. 2.3, 3.5, 4.8, 4.9, 47.1, 56.1, 58.7, 61.5 | https://tatime.gov.al/wp-content/uploads/2026/09/Udhezimi-nr-26-date-8.9.2023-Per-tatimin-mbi-te-ardhuart.pdf | 2026-11-14 |
+| General Directorate of Taxes: earlier cited scope, double tax treaties in force | https://tatime.gov.al/legjislacioni/marreveshje-nderkombetare/ | 2026-11-14 |
 | Albania-Italy convention for the avoidance of double taxation, arts. 10, 11, 12, 29 | https://tatime.gov.al/wp-content/uploads/2026/01/Itali.pdf | 2026-11-14 |
-| General Directorate of Taxes: read for non-resident individual | https://tatime.gov.al/individ/?artikull=jo-rezident | 2026-11-14 |
-| General Directorate of Taxes: read for foreign tax credit | https://tatime.gov.al/individ/?artikull=kreditimi-i-tatimit | 2026-11-14 |
-| General Directorate of Taxes: read for tax representative | https://tatime.gov.al/entitete/?artikull=perfaqesuesi-tatimor | 2026-11-14 |
+| General Directorate of Taxes: earlier cited scope, non-resident individual | https://tatime.gov.al/individ/?artikull=jo-rezident | 2026-11-14 |
+| General Directorate of Taxes: earlier cited scope, foreign tax credit | https://tatime.gov.al/individ/?artikull=kreditimi-i-tatimit | 2026-11-14 |
+| General Directorate of Taxes: earlier cited scope, tax representative | https://tatime.gov.al/entitete/?artikull=perfaqesuesi-tatimor | 2026-11-14 |
+
+| Additional actual scoped read: Law 29/2023, articles 2; 4–5; 8; 12–13; 24–25; 28–29; 32–39; 41–42; 44; 56; 58–59; 61; 67–69. This is selected-clause coverage, not a whole-instrument read | https://tatime.gov.al/wp-content/uploads/2026/09/Ligj-Nr.-29-2023-Per-Tatimin-mbi-te-Ardhurat-i-ndryshuar.pdf | 2026-12-02 — selected clauses |
+| Additional actual scoped read: General Instruction 26/2023, section 61, including 61.5 and its complete departure-return example. | https://tatime.gov.al/wp-content/uploads/2026/09/Udhezimi-nr-26-date-8.9.2023-Per-tatimin-mbi-te-ardhuart.pdf | 2026-12-02 — selected sections |
+| Reused actual scoped Tax Procedures quotations: 76(1), (3)–(5); 111; 113; 114 — selected paragraphs only; representative, treaty-document and withholding-agent penalty clauses remain unverified | https://tatime.gov.al/wp-content/uploads/2026/10/Ligj-Nr-9920-Dt-2008.05.19-perditesuar-1.pdf | 2026-11-27 — selected quotations reused |
 
 Not yet confirmed: the content and form of the treaty application documentation under the Minister's instruction (the "Annex 2" treaty form linked from tatime.gov.al returned an error page on 2026-10-23); whether a treaty rate may be applied at source without prior approval in every case, or only through the refund route for some treaties; whether art. 29(2) lets a non-resident parent receive dividends from an Albanian subsidiary free of withholding when it holds 10% for 24 months; how tax on a non-resident's gain from shares in an Albanian company, and on Albanian rent received by a non-resident individual, is collected (neither is in the art. 58(2) withholding list); the filing deadline for the part-year return on change of residence (art. 61(4) states no date); the rate on an individual trader's art. 47 gain (the Instruction's 15% example is a company); the treaty in force status and effective date for India (blank on the treaty list); the current quarter's late payment interest rate under Law 9920/2008 art. 76(3); treaty rates for treaties other than Italy.
