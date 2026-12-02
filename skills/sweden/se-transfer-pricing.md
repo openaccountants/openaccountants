@@ -16,7 +16,7 @@ type: situation-rules
 
 Built from the law. Not yet approved.
 
-Sweden taxes related-party prices through one adjustment rule in Inkomstskattelagen (1999:1229), "IL" below, and a documentation duty in Skatteförfarandelagen (2011:1244), "SFL" below, filled in by Skatteförfarandeförordningen (2011:1261), "SFF" below. All three were read on 2026-10-23 in the consolidated text on riksdagen.se (IL to SFS 2026:1393, SFL to SFS 2026:1305, SFF to SFS 2026:1570). The tax authority is Skatteverket. Amounts are in Swedish kronor (SEK).
+Sweden taxes related-party prices through one adjustment rule in Inkomstskattelagen (1999:1229), "IL" below, and a documentation duty in Skatteförfarandelagen (2011:1244), "SFL" below, filled in by Skatteförfarandeförordningen (2011:1261), "SFF" below. The 23 October 2026 review record is historical. This revision uses the selected completed readings dated in Sources; it does not certify every provision or an entire amendment chain. The tax authority is Skatteverket. Amounts are in Swedish kronor (SEK).
 
 See also, in this pack: `se-corporate-tax` (the 20.6% rate, the taxable base, the interest limitation rules in IL 24 kap., filing dates, kostnadsränta), `se-cross-border` (non-residents, treaties, exit tax), `sweden-bookkeeping` (annual accounts). This skill does not repeat them.
 
@@ -183,7 +183,6 @@ expected:
 | Read for EU dispute resolution request: Lag (2019:601) om tvistlösningsförfarande i ärenden som rör skatteavtal inom Europeiska unionen | https://data.riksdagen.se/dokument/sfs-2019-601.text | 2026-11-14 |
 | Read for the points the body cites to it: Skatteverket: Internprissättning och vinstallokering | https://www.skatteverket.se/foretag/internationellt/internprissattningochvinstallokering.4.3dfca4f410f4fc63c8680005982.html | 2026-11-14 |
 | Read for the points the body cites to it: Skatteverket: Ansökan om prissättningsbesked | https://www.skatteverket.se/foretag/internationellt/ansokanomprissattningsbesked.4.58d555751259e4d661680003946.html | 2026-11-14 |
-| Read for MAP request: Skatteverket: Undanröjande av dubbelbeskattning (MAP, Arbitration Convention, Lag 2019:601) | https://www.skatteverket.se/foretagochorganisationer/skatter/internationellt/dubbelbeskattning/undanrojandeavdubbelbeskattning.106.233f91f71260075abe8800018011.html | 2026-11-14 |
 
 Not yet confirmed: how many days Skatteverket gives to hand over documentation on request in practice (the law sets no period); which treaties lack a three-year MAP deadline; the Swedish statute implementing the EU Arbitration Convention (90/436/EEC) was not read.
 
