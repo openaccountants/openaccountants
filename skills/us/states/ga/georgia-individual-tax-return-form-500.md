@@ -3,7 +3,7 @@ name: georgia-individual-tax-return-form-500
 description: Prepare Georgia Form 500 for tax year 2025, including residency allocation, deductions, credits, filing and payment.
 jurisdiction: US-GA
 tax_year: 2025
-tax_year_notes: This Guide deliberately covers the 2025 Form 500; later-year law must not replace the preserved 2025 return rules.
+tax_year_notes: "2025–2026 return-filing period: this Guide covers the 2025 Form 500 filed and paid in 2026; later-year law must not replace the preserved 2025 return rules."
 last_updated: 2026-11-28
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 reviewed_by: "Jeff Watts"
