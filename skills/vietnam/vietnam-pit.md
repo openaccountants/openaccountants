@@ -49,7 +49,7 @@ Individuals with Vietnam personal income tax obligations for the calendar tax ye
 
 **Which law applies in 2026.** Law 109/2025/QH15 Art. 29(2) applies the new rules on business income and on employment income of residents from tax period 2026, so the full 2026 year of salary and business income uses the new schedule and deductions. Its other rules (investment income, capital and property transfers, prizes, royalties, inheritances, gifts, non-residents) take effect on 1 July 2026 (Art. 29(1)); income of those kinds received from 1 January to 30 June 2026 falls under the old Law 04/2007/QH12 as amended, whose figures are not restated here (see "Not yet confirmed").
 
-**Residence (Art. 2).** A resident is present in Vietnam 183 days or more in a calendar year or in 12 consecutive months from first arrival, or has a regular place of residence in Vietnam (a registered permanent residence, or a rented home under a fixed-term lease). Everyone else is a non-resident.
+**Residence (Art. 2).** Test for at least 183 days in Vietnam in a calendar year or in 12 consecutive months from first arrival, or a regular place of residence in Vietnam. The regular residence test can include registered residence or qualifying rental contracts totalling at least 183 days in the tax year. For someone with a regular residence who is present fewer than 183 days in the tax year, check evidence of residence elsewhere and any applicable treaty. [Consolidated PIT Law, art. 2](https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/5/112-vbhn-vpqh.pdf#page=2) · [Tax Department, Decree 253 art. 4](https://chinhsachonline.chinhphu.vn/luong-nuoc-ngoai-chuyen-ve-tai-khoan-viet-nam-co-phai-nop-thue-92780.htm).
 
 | Status | Taxed on | Employment income |
 | --- | --- | --- |
@@ -93,13 +93,13 @@ Individuals with Vietnam personal income tax obligations for the calendar tax ye
 | Royalties, franchising | 5% of amount above VND 20 million per contract | Art. 16, 17, from 1 July 2026 | same |
 | Inheritances and gifts | 10% of value above VND 20 million per receipt | Art. 18, from 1 July 2026 | same |
 | Non-resident employment income | 20% of gross pay for work in Vietnam | Art. 21 | same |
-| Non-resident business income | Goods 1%; services 5%; production, transport, construction with materials 2%; digital content 5%; other 2% of revenue | Art. 20(3) | same |
+| Non-resident business income | Goods 1%; services and construction without materials 5%; production, transport, services tied to goods and construction with materials 2%; specified digital content 5%; other 2% of Vietnam-source revenue | Art. 20(3), from 1 July 2026 | same |
 | Non-resident investment income | 5% | Art. 22 | same |
 | Non-resident capital transfer | 20% of gain; 2% of price where cost cannot be determined | Art. 23(1) | same |
 
 ## The base
 
-**Employment income of residents (Art. 8).** Taxable income = employment income for the period, less compulsory social insurance, health insurance and unemployment insurance contributions, compulsory professional liability insurance for certain professions, supplementary pension contributions under the Social Insurance Law, voluntary pension and life insurance up to the Government cap, the family deductions (Art. 10) and the charity, health and education deductions (Art. 11). The employee contribution rates are owned by [vn-payroll-social](vn-payroll-social.md).
+**Employment income of residents (Art. 8).** Deduct eligible compulsory social, health, unemployment and professional liability insurance, eligible supplementary pension, voluntary pension and life insurance, family deductions (Art. 10) and eligible charity, health and education deductions (Art. 11). For 2026, Decree 253 caps the qualifying supplementary and voluntary pension and life insurance deductions at VND 3 million a month combined, including eligible contributions by both employee and employer. [Decree 253, art. 46](https://xaydungchinhsach.chinhphu.vn/thue-thu-nhap-ca-nhan-doi-voi-thu-nhap-tu-tien-luong-tien-cong-119260703141953435.htm) · [vn-payroll-social](vn-payroll-social.md).
 
 1. Gross employment income: salary, wages, remuneration, cash and non-cash benefits, allowances other than the listed exempt allowances (Art. 3(2)).
 2. Less exempt items (Art. 4), including night-shift and overtime pay and pay for untaken leave (Art. 4(8), new in 2026).
@@ -122,10 +122,10 @@ Individuals with Vietnam personal income tax obligations for the calendar tax ye
 
 | Situation | Default |
 | --- | --- |
-| Residence unknown | Treat as resident and ask for days present and housing |
+| Residence unknown | Ask for days present, housing and treaty facts before selecting rates |
 | Number of dependants unknown | Zero dependants |
 | Dependant registration unclear | Do not claim |
-| Income category unclear | Employment income |
+| Income category unclear | Confirm the source and classification before calculating |
 | Allowance taxability unclear | Taxable |
 | Business revenue unclear against the threshold | Ask for full-year revenue before applying the 1 billion threshold |
 
@@ -133,8 +133,8 @@ Individuals with Vietnam personal income tax obligations for the calendar tax ye
 
 | Flag | Why |
 | --- | --- |
-| Monthly withholding used the old seven bands | Over-withholding to refund at finalisation |
-| A second income source with no withholding | Self-filing needed |
+| Monthly withholding used the old seven bands | Recompute using the 2026 resident salary bands and reconcile withholding at finalisation |
+| A second income source with no withholding | Check the direct finalisation rules and any tax still payable |
 | Dependant claimed by two taxpayers | Each dependant counts once (Art. 10(3)) |
 | Business revenue near VND 1 billion or 3 billion | The threshold and the band change the method |
 
@@ -145,10 +145,14 @@ Individuals with Vietnam personal income tax obligations for the calendar tax ye
 | Employer monthly withholding return | 20th day of the following month | Decree 252/2026, as published by the Government portal |
 | Employer quarterly return (quarterly filers) | Last day of the first month of the next quarter | same |
 | Employer annual finalisation for employees | Last day of the 3rd month after year end (31 March 2027 for 2026) | same |
-| Individual self-filed finalisation of employment income | Last day of the 4th month after year end (30 April 2027 for 2026) | same |
+| Individual self-filed finalisation of employment income | Last day of the 4th month after year end, subject to the next working day rule | same |
 | Household and individual business filing | Under Decree 68/2026 as amended by Decree 141/2026 | Decree 141/2026 |
 
-An individual with one employer and no other income may authorise that employer to finalise. An individual self-files when there is income from two or more sources with tax still payable, income not subject to withholding, or foreign income (residents), or to claim deductions the employer did not apply. A first-year resident who is in Vietnam less than 183 days in the calendar year but 183 days in 12 consecutive months files by the last day of the 4th month after the 12-month period ends. Household businesses with revenue above VND 1 billion must use electronic invoices with a tax authority code (Decree 141/2026 Art. 1(2)).
+An eligible resident employee may authorise the employer to finalise when they have a contract of at least 3 months and still work there at finalisation. This can also cover specified other employment income averaging no more than VND 15 million a month for the year where the required 10% was withheld. Check the direct finalisation exceptions in Article 51. [Decree 253, art. 51](https://xaydungchinhsach.chinhphu.vn/quy-dinh-quyet-toan-thue-thu-nhap-ca-nhan-119260703162819669.htm).
+
+A first-year resident who is in Vietnam less than 183 days in the calendar year but at least 183 days in the 12 consecutive months from first arrival ordinarily files by the last day of the 4th month after the month that completes those 12 months. If a statutory filing deadline falls on a non-working day, use the next working day. [Decree 252, arts 3(7) and 10](https://vanban.chinhphu.vn/?docid=218690&pageid=27160).
+
+Household and individual businesses with annual revenue above VND 1 billion must use coded electronic invoices or cash-register electronic invoices connected to the tax authority. Confirm the applicable invoicing and registration rules. [Decree 141, art. 1(2)](https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-so-141-2026-nd-cp-nang-nguong-doanh-thu-khong-phai-chiu-thue-len-1-ty-dong-119260504154326455.htm).
 
 ## Penalties and interest
 
@@ -157,12 +161,12 @@ An individual with one employer and no other income may authorise that employer 
 | Late payment interest | 0.03% per day of the unpaid tax | Law 108/2025/QH15 Art. 16(2)(a) |
 | Late filing, under-declaration and evasion fines | Not stated here: the administrative penalty decree was not read for 2026 | Not yet confirmed |
 
-Failure to register a dependant means the deduction is refused, with back tax and late payment interest.
+Confirm dependant registration and eligibility before claiming the deduction. Reconcile tax and any applicable interest if an invalid deduction was claimed.
 
 ## Cross-border points
 
-- Non-residents pay flat rates on gross amounts (Art. 20 to 27); no family deductions.
-- A resident's capital transfer is taxed wherever the transfer happens; a non-resident's transfer of capital in a Vietnamese entity is taxed whether made in Vietnam or abroad (Art. 23(1)).
+- Verify the tax base separately for each category of non-resident income. Ordinary employment uses Vietnam-work pay and the 20% rate. The family deductions above apply to resident salaries.
+- Residents account for covered worldwide income. From 1 July 2026, non-resident transfers of capital in a Vietnamese entity are within scope whether made in Vietnam or abroad. Use the gain where ascertainable and the statutory 2% price method where the purchase price and related costs cannot be determined. [PIT Law, arts 2, 13 and 23](https://xaydungchinhsach.chinhphu.vn/quy-dinh-thue-thu-nhap-ca-nhan-doi-voi-thu-nhap-tu-chuyen-nhuong-von-119260327092024617.htm).
 - Tax treaties may reduce Vietnam's taxing right; the treaty text decides. Foreign tax credits for residents: escalate.
 - Foreign employees' social insurance: see [vn-payroll-social](vn-payroll-social.md).
 
@@ -170,7 +174,7 @@ Failure to register a dependant means the deduction is refused, with back tax an
 
 ### Example 1: single employee, VND 40 million a month, no dependants (2026)
 
-Employee insurance at 10.5% (8% social, 1.5% health, 1% unemployment, below every cap): 4.2 million. Taxable income: 40 million less 4.2 million less 15.5 million = 20.3 million. Tax: 5% of 10 million = 0.5 million, plus 10% of 10.3 million = 1.03 million. Total 1.53 million a month. (The old file used 15% for band 2 and got 2.045 million: wrong.)
+Assume a resident employee covered by all 3 schemes and VND 40 million as the monthly wage for each scheme, below the applicable ceilings. Employee insurance at 10.5% (8% social, 1.5% health and 1% unemployment) is VND 4.2 million. Taxable income is VND 20.3 million after insurance and the VND 15.5 million personal deduction. Tax at 5% on VND 10 million and 10% on VND 10.3 million totals VND 1.53 million a month. [Social Insurance Law, art. 33](https://xaydungchinhsach.chinhphu.vn/toan-van-luat-so-41-2024-qh15-bao-hiem-xa-hoi-119240723163650489.htm) · [Decree 188, art. 6](https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/7/188-ndcp.signed.pdf#page=6) · [Decree 374, art. 4](https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/374-1.signed.pdf#page=2).
 
 ```oa-check
 name: VN 2026 employee 40m a month, no dependants
@@ -228,7 +232,7 @@ expected:
 5. For business income: full-year revenue, costs with invoices, activity type, and the method chosen.
 6. Whether the employer will finalise on the individual's behalf.
 
-Self-check before finalisation: five-band schedule used; 15.5 million and 6.2 million deductions; insurance deducted before the bands; every income source categorised; withholding reconciled to the annual liability; the right deadline (31 March employer, 30 April self-filer).
+Before finalisation, check the applicable bands, family deductions, insurance, income categories, withholding and filing deadline for the actual route.
 
 ## Sources
 
@@ -240,5 +244,7 @@ Self-check before finalisation: five-band schedule used; 15.5 million and 6.2 mi
 | Read for Law 108/2025/QH15 (Tax Administration) Art. 16(2)(a) late payment interest | https://congbaocdn.chinhphu.vn/180507251028987904/2026/1/24/108signed-17692413914281416017170.pdf | 2026-11-14 |
 | Read for the Decree 252/2026 filing deadlines (monthly, quarterly, finalisation 3rd and 4th month) as published on the Government portal | https://xaydungchinhsach.chinhphu.vn/quy-dinh-thoi-han-nop-ho-so-khai-thue-119260703120801722.htm | 2026-11-14 |
 | Read for Decree 398/2026 Art. 2, qualifying resident business PIT reduction and annual revenue test | https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-398-2026-nd-cp-ve-giam-thue-thu-nhap-ca-nhan-thue-thu-nhap-doanh-nghiep-doi-voi-ca-nhan-va-doanh-nghiep-119261031044659307.htm | 2026-12-02 |
+| Read for Decree 252/2026 arts 3(7) and 10, including non-working days and first-year finalisation | https://vanban.chinhphu.vn/?docid=218690&pageid=27160 | 2026-12-02 |
+| Read for Decree 253/2026 arts 4, 46 and 51, residence, deductions and finalisation | https://vanban.chinhphu.vn/?docid=218684&pageid=27160&typegroupid=4 | 2026-12-02 |
 
-Not yet confirmed: the old Law 04/2007/QH12 thresholds and rates for non-employment income received 1 January to 30 June 2026 (prizes, royalties, inheritances, gifts; the old file showed VND 10 million thresholds); the Government cap on voluntary pension and life insurance deductions and the health and education deduction levels (implementing decree not read); the dependant income limit set by the Minister of Finance; late filing and under-declaration fines (administrative penalty decree not read for 2026); the full text of Decree 252/2026 (read through the Government portal summary only); Decree 68/2026 business filing deadlines.
+Not yet confirmed: the pre-July 2026 treatment for categories outside the resident salary and business rules, the applicable dependant income, health and education deduction conditions, penalty rules, the business return and form, and the issued 2027 method rules. Obtain the actual eligibility, filing and payment evidence before relying on a calculation.
