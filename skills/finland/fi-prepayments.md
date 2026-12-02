@@ -140,7 +140,7 @@ expected:
 | [Vero interest rates](https://www.vero.fi/en/individuals/payments/paying-taxes/interest-on-late-payments/) | Completed corporate-writer read reused: actual days, relief period and 20 deduction, 2026 relief4.5 and 2026/2027 ordinary9.5 for other taxes | 2026-12-02 |
 | [Vero prepayment register][register]; [if you pay late][late]; [claim for adjustment][adjust]; [back taxes][backtax]; [tax prepayment][prepayment-home] | Withholding rates, payment allocation, 60-day claim, back-tax instalments, wage-card route | 2026-11-14 |
 
-For 2027 relief interest, confirm the applicable annual rate before computing a payment: Check this point with one of our partner accountants. Ordinary overdue-tax interest for 2027 is stated above. The confirmed 2026 additional-prepayment opening date is 7 December 2026.
+Not yet confirmed (non-usable outcome): the 2027 relief-interest rate for a calculation under this Guide. Check this point with one of our partner accountants before computing that period. Ordinary overdue-tax interest for 2027 is stated above. The confirmed 2026 additional-prepayment opening date is 7 December 2026.
 
 [law]: https://www.finlex.fi/fi/lainsaadanto/1996/1118
 [instalments]: https://www.vero.fi/en/businesses-and-corporations/taxes-and-charges/tax-prepayment/instructions-for-making-prepayments/how-many-instalments/
