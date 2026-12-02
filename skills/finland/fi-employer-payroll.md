@@ -12,10 +12,10 @@ description: >
   consequences and two executable examples. Pension contributions for entrepreneurs
   are computed in the linked YEL skill; international coverage requires the
   actual A1 or applicable-law decision.
-version: "0.13"
+version: "0.14"
 jurisdiction: FI
 tax_year: 2026
-last_updated: 2026-11-14
+last_updated: 2026-12-02
 category: payroll
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
@@ -23,7 +23,7 @@ domain: payroll
 type: computation
 ---
 
-# Finland employer payroll reporting v0.13
+# Finland employer payroll reporting v0.14
 **Tax year:** 2026. Ordinary private-sector payroll, including taxable benefits. Independent source-review evidence is in the [pack README](README.md).
 
 ## Who this applies to
@@ -71,7 +71,7 @@ These are valuation rules after eligibility/classification, not automatic benefi
 
 For every pay item record contractual gross cash, benefit value, employee reimbursement, taxable value, each insurance flag and income type. Ordinary salary, bonuses, holiday pay and compensation for unused leave are wages; a true termination damages payment can be taxable without being pension/unemployment earnings. Board fees, stock options, staff benefits and profit-sharing require their specific base exclusions. The insurance bases follow TyEL section 70, Unemployment Financing Act section 19, Accident Act section 81 and employer-health Act section 5, not merely the tax-wage total. [Prepayment Act, section 13][prepayment-law]; [TyEL Act, section 70][tyel-law]; [Act 555/1998, section 19][fund-law]; [Accident Act, section 81][accident-law]; [Act 771/2016, section 5][employer-health].
 
-For taxable benefits, deduct the employee's after-tax reimbursement from the benefit value without reducing contractual cash salary twice. Car replacement-price base is the recommended new retail price less EUR 3,400 plus taxable accessories above EUR 1,200; round the percentage basic component down to EUR 10. Unlimited means employer pays all costs; limited means employee pays at least fuel/energy. Commuting is private driving. Use a driving log for actual-km valuation and the decision's adjustments, including business driving over 30,000 km, pure-electric/qualifying hybrid operating reductions, and Income Tax Act section 64a's EUR 170/month zero-emission car-benefit reduction where eligible. Do not continue the expired workplace-charging exemption in 2026. [Benefit Decision, sections 17–25][benefits]; [Income Tax Act, sections 64–64a][income-law].
+For taxable benefits, deduct the employee's after-tax reimbursement from the benefit value without reducing contractual cash salary twice. Car replacement-price base is the recommended new retail price less EUR 3,400 plus accessories above EUR 1,200, excluding ordinary winter tyres mounted on rims; round the percentage basic component down to EUR 10. Unlimited means employer pays all costs; limited means employee pays at least fuel/energy. Commuting is private driving. Use a driving log for actual-km valuation and the decision's adjustments, including business driving over 30,000 km, pure-electric/qualifying hybrid operating reductions, and Income Tax Act section 64a's EUR 170/month zero-emission car-benefit reduction where eligible. Do not continue the expired workplace-charging exemption in 2026. [Benefit Decision, sections 17–25][benefits]; [Income Tax Act, sections 64–64a][income-law].
 
 Housing value uses correct postal district, full private floor area, heating/electricity and statutory reductions; ordinary rent charged to the employee reduces the taxable benefit. For meals record actual workdays, direct cost, restricted-payment terms, free meals elsewhere and employee payments. A cash meal allowance is not automatically valued at the voucher discount. Section 69's staff-benefit exemption needs collective, ordinary/reasonable arrangements and the particular condition; the October amendment increases the eligible annual personal sports/culture benefit to EUR 540 for tax year 2026, not just benefits provided after 13 October. [Benefit Decision, sections 2–14][benefits]; [Income Tax Act, section 69 and Act 873/2026 commencement][income-law].
 
@@ -106,13 +106,13 @@ Net cash is cash wages + genuine cash reimbursements − collectible withholding
 | TyEL | Insurer invoice/contract; earnings reporting uses statutory Incomes Register timing | [TyEL Act, sections 142–144, 152][tyel-law] |
 | Unemployment | Fund decision/invoice; quarterly invoices in April, July, October, January | [Act 555/1998, section 21][fund-law]; [Fund payment page][fund-payment] |
 
-Regular employers register and report monthly; a casual employer's limited reporting does not remove each earnings-payment report. Preserve accepted report IDs, tax-period liabilities, actual due dates and payment references; reporting does not make a payment. On errors, replace the original report with complete corrected information using its identifier; cancellation/replacement is required for the particular identifying facts that cannot be replaced. Correct the separate report if employer-health totals change. Overpayments require an unjust-enrichment report and separate recovery details; do not merely net an old error against an unrelated later salary. Under section 12, unjust benefit data are due without undue delay and within one month of discovery; recovery details within five days after receipt of the required repayment information. [Incomes Register Act, sections 6, 12][ir-law]; [Incomes Register correction guidance][corrections].
+Regular employers register and report monthly; a casual employer's limited reporting does not remove each earnings-payment report. Preserve accepted report IDs, tax-period liabilities, actual due dates and payment references; reporting does not make a payment. On errors, replace the original report with complete corrected information using its identifier; cancellation/replacement is required for the particular identifying facts that cannot be replaced. Correct the separate report if employer-health totals change. For monetary income paid on incorrect grounds or in excess, correct the original report with unjust-enrichment data and report actual recovery separately. Noncash benefits and amounts deducted from earnings instead use the replacement-report route without unjust-enrichment data. Do not merely net an old error against an unrelated later salary. Under section 12, unjust benefit data are due without undue delay and within one month of discovery; recovery details within five days after receipt of the required repayment information. [Incomes Register Act, sections 6, 12][ir-law]; [Incomes Register correction guidance][corrections].
 
 ## Penalties and interest
 
 The five-day filing duty and late-fee trigger are separate. Incomes Register Act sections 22–23 generally start the monthly late-fee clock **after the following month's eighth day**: EUR 3/day, maximum EUR 135; after 45 calendar days add 1% of late taxable remuneration or the larger pension-insured earnings. The amount-based component is capped at EUR 15,000/month. Corrections within 45 days of that eighth-day trigger avoid the fee; later positive corrections use the 1% route. Valid-reason/independent-cause and specified personal-payer exceptions apply. Do not use the self-assessed dividend/VAT return's 2% formula on an earnings report. [Incomes Register Act, sections 22–23][ir-law].
 
-Failure to withhold/pay tax and omitted employer-health liabilities can cause assessed tax and tax increases under Self-assessed Tax Procedure Act sections 37–38: ordinary 10% of tax imposed; 15–50% repeated/manifest disregard; 25% estimated tax; 3% specified unclear/unreasonable cases; up to EUR 200 when no tax imposed, with statutory waiver conditions. Ordinary late tax payment interest is 9.5% annually for 2026, actual days after due date through payment/365. Pension, Fund and accident neglect/default charges follow their own laws/invoices, not the tax-interest rate by assumption. [Act 768/2016, sections 37–38][self-act]; [Vero interest][interest].
+Omitted or incorrect required tax reporting, and failure to make required withholding or collect source tax on time, can cause assessed tax and tax increases under Self-assessed Tax Procedure Act sections 37–38. Late payment alone is addressed by payment interest, rather than automatically triggering these tax increases: ordinary 10% of tax imposed; 15–50% repeated/manifest disregard; 25% estimated tax; 3% specified unclear/unreasonable cases; up to EUR 200 when no tax imposed, with statutory waiver conditions. Ordinary late tax payment interest is 9.5% annually for 2026, actual days after due date through payment/365. Pension, Fund and accident neglect/default charges follow their own laws/invoices, not the tax-interest rate by assumption. [Act 768/2016, sections 37–38][self-act]; [Vero interest][interest].
 
 ## Cross-border points
 
@@ -185,7 +185,9 @@ expected:
 
 ## Sources
 
-| Primary source | Provisions / purpose | Read on |
+Earlier dates below record the stated scoped independent source reads. On 2 December 2026, the selected payroll provisions and annual-decision passages were read for this update; this does not assert a whole-instrument reread. The TELP link with its recorded automated-access refusal was not retrieved or used for new quotation proof.
+
+| Primary source | Provisions / purpose | Recorded scoped read date |
 |---|---|---|
 | [Prepayment Act 1118/1996][prepayment-law]; [Decree 1124/1996][decree] | Act sections 9–13, 25; decree sections 2–4, 9, 17; wage/card/cash rules | 2026-10-26 |
 | [Income Tax Act 1535/1992][income-law]; [2026 Benefit Decision][benefits]; [2026 Travel Decision][travel] | Sections 64–69, 71–73, Act 873/2026 commencement; annual valuation/reimbursement rules | 2026-10-26 |
@@ -198,7 +200,9 @@ expected:
 | [Incomes Register Act 53/2018][ir-law]; [deadlines][deadlines]; [reporting][reporting]; [corrections][corrections] | Sections 6, 12, 22–23; reports, recovery and late fees | 2026-10-26 |
 | [Self-assessed Tax Procedure Act 768/2016][self-act]; [Vero interest][interest] | Tax collection/understatement penalties and 2026 late interest | 2026-10-26 |
 
-Not yet confirmed: separately scoped public/seafarer/athlete schemes, share incentives, unusual termination and foreign coverage cases. Their own laws apply; the ordinary payroll route’s independent review is recorded in the pack README. No professional attestation is claimed.
+On 2 December 2026 the following scope was read: Prepayment Act sections 9–13 and 25; Prepayment Decree sections 2–4, 9 and 17; Income Tax Act sections 64, 64a, 69 and 71–73 with Act 873/2026 commencement; Benefit Decision sections 1–14 and 17–26, 28–29; Travel Decision sections 1–12 and the foreign-per-diem gateway; TyEL sections 4, 7, 70, 72, 96, 147, 152–153; YEL section 3; Unemployment Financing Act sections 12, 12a, 13, 15, 18, 19, 21 and Unemployment Security Act chapter 1 section 6; Employer Health Act sections 4–5; Health Insurance Act chapter 18 sections 5, 14–15 and 17–18; Decrees 952/2025 sections 1–2 and 1026/2025 sections 1–4; Accident Act sections 3, 81, 166 and 268; Incomes Register Act sections 6, 12, 22–23; Self-assessed Tax Procedure Act sections 37–38. Matching Vero, Employment Fund and insurer guidance was read for the ordinary 2026 rates, reports, payments and corrections.
+
+Not yet confirmed: separately scoped public/seafarer/athlete schemes, share incentives, unusual termination and foreign coverage cases. These outcomes remain non-usable here. Check this point with one of our partner accountants. Their own laws apply; the ordinary payroll route’s independent review is recorded in the pack README. No professional attestation is claimed.
 
 [prepayment-law]: https://www.finlex.fi/fi/lainsaadanto/1996/1118
 [decree]: https://www.finlex.fi/fi/lainsaadanto/1996/1124
