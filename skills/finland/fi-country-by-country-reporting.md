@@ -2,17 +2,17 @@
 name: fi-country-by-country-reporting
 description: >
   Prepare Finland country-by-country tax reporting and reporting-entity notifications for 2026 periods. Determine the group or standalone-with-PE threshold, ultimate-parent, secondary or surrogate role and the separate notification duty. Covers statutory foreign-parent failure conditions, information refusal, currency thresholds, jurisdictional revenue and tax aggregation, equity, employees, tangible assets and constituent-entity identifiers. Distinguish consolidated sales used for the threshold from country rows in the report. Includes MyTax and CSV preparation, report and notification deadlines, exchange evidence and sanctions. Trigger on CbCR, DAC4, maakohtainen raportti, reporting entity, EUR 750 million group or Finnish secondary reporting. Public company-law reporting and Pillar Two returns are separate obligations.
-version: 0.8
+version: 0.9
 jurisdiction: FI
 tax_year: 2026
-last_updated: 2026-11-14
+last_updated: 2026-12-02
 category: international
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
 type: situation-rules
 ---
 
-# Finland country-by-country reporting v0.8
+# Finland country-by-country reporting v0.9
 
 ## Who this applies to
 
@@ -31,7 +31,7 @@ Apply Assessment Procedure Act 1558/1995 §14d to Finnish ultimate-parent groups
 
 ### Establish the reporting perimeter and role
 
-The ultimate parent is the entity required to consolidate under the applicable accounting law, or that would be required to consolidate if its equity were listed in its tax-residence jurisdiction, and that has no higher directly/indirectly controlling entity with that consolidation duty. Constituent entities include business units in the consolidated financial statements (or included under the hypothetical listing test), **entities excluded solely for size or materiality**, and their PEs where separate accounts are prepared for financial/regulatory/tax reporting or internal management. Obtain the full legal/consolidation perimeter, not only a list of material subsidiaries. Apply the threshold to the statutory preceding-period consolidated net sales separately from this entity-inclusion test. [Act §14d(2)–(4)][law]; [Vero detailed guidance §2][detail].
+The ultimate parent is the entity required to consolidate under the applicable accounting law, or that would be required to consolidate if its equity were listed in its tax-residence jurisdiction, and that has no higher directly/indirectly controlling entity with that consolidation duty. Constituent entities include business units in the consolidated financial statements (or included under the hypothetical listing test), **entities excluded solely for size or materiality**, and their PEs where separate accounts are prepared for financial/regulatory/tax reporting or internal management. Use the full legal/consolidation perimeter, not only material subsidiaries. Include a joint venture only where fully or proportionally consolidated and in that proportion; an equity-accounted investment is not a reporting constituent entity. Apply the threshold to the statutory preceding-period consolidated net sales separately from this entity-inclusion test. [Act §14d(2)–(4)][law]; [Vero detailed guidance §2][detail].
 
 The Finnish ultimate parent generally files the full report. A foreign parent's report can reach Finland through exchange, but the Finnish entity must establish the parent's obligation and applicable exchange arrangements. If that route fails, examine surrogate and exceptional Finnish local-filing requirements; foreign ownership alone does not settle the issue. [CbCR overview][overview]
 
@@ -41,7 +41,7 @@ For non-euro accounts, the overview describes the ultimate parent's jurisdiction
 
 Section 14d requires the Finnish secondary-filing screen where the foreign parent has no CbCR obligation, the specified non-EU international-agreement route lacks a CbCR exchange agreement by the deadline, or Vero has notified the relevant systemic failure. The threshold and entity conditions still apply. [Section 14d(5)][law]
 
-A designated EU group filer can remove the secondary duty under the statutory conditions, but cannot be appointed under that exception without all required report information. For a designated non-EU filer, verify all five gates: local reporting obligation, timely Finnish exchange agreement, no relevant systemic-failure notification, notification in that jurisdiction and notification to Vero. Keep evidence for every gate. [Section 14d(7)][law]
+A designated EU group filer can remove the secondary duty under the statutory conditions, but cannot be appointed under that exception without all required report information. That designation does not remove a required parent-refusal notice. For a designated non-EU filer, verify all five gates: local reporting obligation, timely Finnish exchange agreement, no relevant systemic-failure notification, notification in that jurisdiction and notification to Vero. Keep evidence for every gate. [Section 14d(7)][law]
 
 If the parent refuses information despite a request, preserve the request/refusal, notify Vero and report the information obtained/held under the statutory rule; do not simply omit filing. The Act also extends specified duties to standalone foreign enterprises with qualifying Finnish PEs, Finnish partnerships and certain Finnish-organised entities without a tax residence. [Section 14d(6), (8) and (10)][law]
 
@@ -49,11 +49,11 @@ If the parent refuses information despite a request, preserve the request/refusa
 
 Under §14e, aggregate each tax jurisdiction's constituent-entity revenues, pre-tax profit/loss, paid and accrued income/source taxes, book equity, retained earnings, employees and tangible assets excluding cash/cash equivalents. Include the reporting entity's own jurisdiction and entities without residence, not only foreign subsidiaries. Retain entity/TIN, residence/incorporation jurisdiction, main activities, data-source and currency information. The threshold's consolidated-sales elimination is **not** permission to eliminate all intercompany revenue from jurisdictional report rows. [Act §14e][law].
 
-Use one documented source policy consistently: consolidation packages, statutory/regulatory accounts or management reports. Explain changes and bridge the reporting period to the group's period. Split unrelated-party and associated-party revenue, exclude covered intercompany dividends, and report losses as negative figures. Attribute PE information to the PE jurisdiction, avoiding a second inclusion in the head-office totals. Distinguish cash income tax paid (including relevant withholding) from current-period accrued tax; deferred tax and prior-period provisions do not become current accrued tax merely because posted now. Keep a reconciliation for equity, retained earnings, full-time-equivalent employees and net tangible-asset values. [Detailed guidance §§5.1–5.3][detail].
+Use consolidation packages, statutory/regulatory accounts or management reports consistently from year to year, and explain source changes. Align country data with the group reporting period. Split unrelated- and associated-party revenues; exclude payments from other reported entities that the payer jurisdiction treats as dividends, and report losses as negative figures. Attribute PE information to the PE jurisdiction, avoiding a second inclusion in the head-office totals. Distinguish cash income tax paid (including relevant withholding) from current-period accrued tax; deferred tax and prior-period provisions do not become current accrued tax merely because posted now. Reconcile refunds according to their accounting treatment. Keep a reconciliation for equity, retained earnings, full-time-equivalent employees and net tangible-asset values. [Detailed guidance §§5.1–5.3][detail].
 
 For periods beginning from 1 January 2020, exclude covered intercompany dividends from **pre-tax profit/loss** as well as revenue; exclude their paid/accrued income taxes, including source withholding, from the tax rows. Group contributions are not revenue and are excluded from reported pre-tax profit/loss. Report book equity excluding retained earnings, with retained earnings in its separate field; PE equity is reported by the head-office legal entity except the specified regulatory-capital case. PE retained earnings are reported by the head-office legal entity; that equity exception does not extend to retained earnings. These are the current guidance's §§5.3.1–5.3.5 rules, not the archived 2017 dividend treatment. The detailed guidance's older transmission references do not replace the current MyTax/Ilmoitin instructions below. [Current detailed CbCR guidance][detail].
 
-Choose the report currency, document conversion rates and retain the source-currency bridge. MyTax permits the ultimate parent's consolidated-financial-statement currency; that choice does not change the threshold's January 2015 conversion route. In the CSV route report financial amounts as integers, use the official current-year template, country codes or X5 for no residence and the required entity/activity fields. An upload populates a draft: validate, preview and submit it. [MyTax report instructions][report]; [CSV instructions][csv].
+Choose the report currency, document conversion rates and retain the source-currency bridge. MyTax permits the ultimate parent's consolidated-financial-statement currency; that choice does not change the threshold's January 2015 conversion route. In the CSV route report financial amounts as integers, use Vero's published template, preserve its required blank separator, use country codes or X5 for no residence, and complete the required identity/activity fields and addresses (at least country and city). An upload populates a draft: validate, preview and submit it. [MyTax report instructions][report]; [CSV instructions][csv].
 
 ## Deadlines and filing
 
@@ -61,15 +61,17 @@ The notification instructions cover Finnish-resident companies and qualifying Fi
 
 Prepare the reporting entity's name, Finnish Business ID or foreign identifier as applicable, and the jurisdiction receiving the report. Preserve the filer-role decision and any other Finnish entities included in the notification. Vero describes including other Finnish subsidiaries in one notification; record which entities it actually covers rather than assuming group-wide completion. [Notification instructions][notification]
 
-The MyTax guidance distinguishes an unfinished saved notification from a submitted one. Preview it, submit it and preserve the confirmation. Verify amendments and the represented entities before using a prior notification as a template. [Notification instructions][notification]
+Preview and submit the notification, retain its confirmation and check the period and represented entities when copying an earlier notification. A saved draft is not a submission. [Notification instructions][notification]
 
 The notification is due at the reported period's end; the report and refusal notice are due within twelve months afterwards. For a calendar 2026 period, the unadjusted statutory dates are 31 December 2026 and 31 December 2027. Calendar the actual period and any statutory holiday rule rather than assuming notification and report share a deadline. [Act §14d(11)][law].
+
+For an exceptional extension request or grant, this Guide supplies no revised deadline or eligibility outcome: Check this point with one of our partner accountants. Continue to use the established statutory deadline unless an actual applicable decision establishes otherwise.
 
 Use MyTax for notification and full report or Ilmoitin.fi using the appropriate year-specific notification/XML specification. Agents need the applicable Suomi.fi authorisation. Reconcile identifiers, roles and constituent entities, preserve the submission acknowledgement and resolve validation failures. Correct the submitted report through its correction route with a complete reconciled replacement; a saved template or CSV upload is not proof of filing. No taxpayer account upload is performed by this skill. [Vero overview][overview]; [report instructions][report].
 
 ## Penalties and interest
 
-Specified late, materially incomplete or incorrect CbCR notification/report failures carry a discretionary tax increase up to EUR 25,000 under §§32(1)(3),32a. It is not an automatic flat fee, not a threshold for tolerating missing entities and not a substantive transfer-pricing tax ceiling. Preserve the hearing, explanation and decision. No tax amount is computed from CbCR's revenue table itself; interest on an actual assessed tax follows its own decision and [prepayment rules](fi-prepayments.md). [Act §§32–32a][law].
+The failures in §32(1)(3)—missing the statutory deadline or giving materially incomplete/incorrect notification or report information—trigger the statutory tax-increase rules, with a maximum EUR 25,000 under §32a. The ordinary company minimum is EUR 150. Section 32 requires nonimposition for a minor omission, valid reason and its specified unreasonable circumstances; the maximum is not an automatic fee or a substantive transfer-pricing tax ceiling. Preserve the explanation, hearing and actual decision. No tax amount is computed from CbCR's revenue table itself; interest on an actual assessed tax follows its own decision and [prepayment rules](fi-prepayments.md). [Act §§32–32a][law].
 
 ## Cross-border points
 
@@ -130,16 +132,18 @@ expected:
 
 ## Sources
 
-| Official source | Scope | Read date |
-|---|---|---|
-| [Assessment Procedure Act 1558/1995][law] | §§14d–14e,31–32a | 2026-10-26 |
-| [Vero CbCR overview][overview] | Currency threshold, transmission and notification | 2026-10-26 |
-| [Vero detailed CbCR guidance][detail] | §§4–5: roles and data definitions | 2026-10-26 |
-| [MyTax full-report instructions][report] | Report roles, currency and submission | 2026-10-26 |
-| [CSV instructions][csv] | Format and field aggregation | 2026-10-26 |
-| [Notification instructions][notification] | Reporting entity and covered entities | 2026-10-23 |
+The completed ordinary CbCR pack review is retained for unchanged content. On 2 December 2026 the full selected native sections14d–14e were read with displayed version notes; sections31–32a reuse the completed corporate-writer read. Current filing and data-definition passages below were read; no Directive/Annex recovery or taxpayer-account filing is claimed.
 
-Not yet confirmed: no taxpayer-specific foreign exchange relationship or filing is assumed. Confirm those live facts for the reporting period; the statutory ordinary reporting method is set out above.
+| Official source | Completed scope | Read date |
+|---|---|---|
+| [Assessment Procedure Act][law] | Complete14d–14e; shared complete31–32a | 2026-12-02 |
+| [Vero CbCR overview][overview] | Currency threshold, roles, transmission and authorisations | 2026-12-02 |
+| [Detailed CbCR guidance][detail] | Definitions; data-source/period and data fields in5; sanctions/data-use6.2–6.3 | 2026-12-02 |
+| [MyTax report instructions][report] | Roles, country/entity fields, currency, filing and correction | 2026-12-02 |
+| [CSV instructions][csv] | Integer financial data, separator and mandatory fields | 2026-12-02 |
+| [Notification instructions][notification] | Filer roles/IDs, covered entities, draft/submission and correction | 2026-12-02 |
+
+Not yet confirmed: an individual extension outcome, actual foreign exchange relationship and completed filing are not established here. An extension outcome is non-usable: Check this point with one of our partner accountants. Confirm the actual reporting-period facts before filing.
 
 [law]: https://www.finlex.fi/fi/lainsaadanto/1995/1558
 [overview]: https://www.vero.fi/en/businesses-and-corporations/business-operations/transfer-pricing/countrybycountry-report-and-notification/
