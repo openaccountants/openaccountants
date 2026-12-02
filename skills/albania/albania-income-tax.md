@@ -1,7 +1,7 @@
 ---
 name: albania-income-tax
 description: "Albanian personal income tax (tatimi mbi të ardhurat personale) for tax year 2026 under Law No. 29/2023 as amended to Law No. 81/2025. Covers employees (13% and 23% scale, monthly payroll, the ALL 600,000 / 420,000 / 360,000 personal deductions), the self-employed and individual traders (15% and 23% scale, the 0% rate to 2029 for gross income up to ALL 14 million, presumed expenses, instalments), the disguised-employment rule in art. 12(1)(ç) and its two exceptions, investment income (dividends 8%; interest, rent and gains 15%), gifts and inheritances, the 31 March DVAP return, and penalties and interest. Trigger on 'Albanian income tax', 'DVAP', 'TAP Albania', 'self-employed Albania 0%', 'disguised employment Albania', 'tax on rent Albania'. Out of scope: companies (al-corporate-tax), VAT (albania-vat), payroll mechanics (albania-payroll), contributions (albania-social-contributions), treaties (al-cross-border), planning (albania-tax-optimization)."
-version: 0.6
+version: 0.7
 type: computation
 jurisdiction: AL
 tax_year: 2026
@@ -242,7 +242,11 @@ expected:
 
 ## Sources
 
-| Source | URL | Read on |
+The earlier recorded dates below are preserved historical source-index and maintenance records. They do not certify that every listed instrument or paragraph was fully read on that date. Completed, limited reading scopes used for this Guide are listed separately below; they do not extend to unread provisions or procedures.
+
+### Historical source index
+
+| Historical source / recorded scope | URL | Recorded date |
 |---|---|---|
 | Law No. 29/2023 "Për tatimin mbi të ardhurat", consolidated to Law No. 81/2025 (General Directorate of Taxes copy), arts. 2 to 26, 56 to 69 | https://tatime.gov.al/wp-content/uploads/2026/09/Ligj-Nr.-29-2023-Per-Tatimin-mbi-te-Ardhurat-i-ndryshuar.pdf | 2026-11-14 |
 | General Instruction No. 26 of 8.9.2023 "Për tatimin mbi të ardhurat": read for consolidated to Instruction No. 9 of 12.3.2026, paras. 12 to 26, 61 to 67 and payroll form notes | https://tatime.gov.al/wp-content/uploads/2026/09/Udhezimi-nr-26-date-8.9.2023-Per-tatimin-mbi-te-ardhuart.pdf | 2026-11-14 |
@@ -255,6 +259,15 @@ expected:
 | General Directorate of Taxes: read for filing form and e-Filing | https://tatime.gov.al/individ/?artikull=formulari-i-deklarimit | 2026-11-14 |
 | General Directorate of Taxes: read for self-employed individual | https://tatime.gov.al/person-fizik/?artikull=individi-i-vetepunesuar | 2026-11-14 |
 | General Directorate of Taxes: read for tax returns of natural persons in business | https://tatime.gov.al/person-fizik/?artikull=deklaratat-tatimore | 2026-11-14 |
+
+
+### Completed scoped readings used here
+
+| Source | Scope actually read | Official URL | Date read |
+|---|---|---|---|
+| Law 29/2023, selected personal-tax provisions | Full selected arts. 2, 4, 8, 12, 13, 22 to 25, 56, 58, 59, 61, 63, 65, 67 and 69; art. 3(1) to (10) definitions and the operative commencement paragraph of art. 72. This is not a whole-law reading. | https://tatime.gov.al/wp-content/uploads/2026/09/Ligj-Nr.-29-2023-Per-Tatimin-mbi-te-Ardhurat-i-ndryshuar.pdf | 2026-12-02 |
+| General Instruction 26/2023, selected classification and annual-return provisions | Full paras. 12.7 to 12.9, including 12.8.1, the complete 2025 example and all five classification examples; full 61.1 to 61.6 and its closing procedure/payment-account paragraphs. This does not establish a separate annual balance payment deadline or the unread payroll-form provisions. | https://tatime.gov.al/wp-content/uploads/2026/09/Udhezimi-nr-26-date-8.9.2023-Per-tatimin-mbi-te-ardhuart.pdf | 2026-12-02 |
+| Law 9920/2008, reused administrative quotations | Specified quoted provisions in arts. 112 to 116 and 76(1), (3) to (5): registration, late filing/payment, incorrect returns, evasion and interest conditions. This is a reused 27 November scope, not a new full reading; quarterly interest percentages and other penalty provisions remain outside it. | https://tatime.gov.al/wp-content/uploads/2026/10/Ligj-Nr-9920-Dt-2008.05.19-perditesuar-1.pdf | 2026-11-27 |
 
 Not yet confirmed: the payment date for the balance on DVAP and on the annual business return (Law 29/2023 art. 61 sets only the filing date, and tatime.gov.al refers to "official instructions"); whether a self-employed person's or trader's late business return is fined ALL 3,000 (art. 113(c), individuals) or ALL 5,000 (art. 113(b)); how "gross income" is measured for the ALL 14,000,000 test in art. 69(1)(dh); the tatime.gov.al self-employed page says "three or fewer clients" for the 90% test while art. 12(1)(ç) says "fewer than 3" (this skill follows the law); how employment income from a foreign employer with no Albanian payroll agent is taxed during the year; the Council of Ministers decision classifying activities for the art. 14 presumed-expense rates; the 2026 national minimum wage that caps the private pension deduction under art. 20(4) (see `albania-social-contributions`).
 
