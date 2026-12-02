@@ -4,6 +4,7 @@ description: Use this skill whenever asked about Canadian federal quarterly inst
 version: 2.1
 jurisdiction: CA
 tax_year: 2025
+tax_year_notes: "2025–2026 instalment and return cycle: this remains a 2025 instalment workpaper, including the stated 2026 balance-payment and filing dates; current-page year labels do not replace the preserved 2025 inputs or rules."
 last_updated: 2026-11-30
 depends_on:
   - income-tax-workflow-base
