@@ -1,11 +1,11 @@
 ---
 name: al-transfer-pricing
 description: "Albanian transfer pricing for tax year 2026 under Law No. 29/2023 'Për tatimin mbi të ardhurat' (arts. 3(13), 32 to 39, 44) and Instruction No. 29 of 16.11.2023 on transfer pricing and advance pricing agreements. Covers who is a related person (the 50% tests, relatives, de facto control), which transactions are controlled, the five methods, the arm's length range and adjustment to the median, documentation produced within 45 days, the annual controlled transactions notice above ALL 50 million due with the corporate return, APAs (EUR 30 million admission test, fees, five-year term), country-by-country reporting at ALL 105 billion, penalties under Law No. 9920/2008, and how the 30% EBITDA interest cap sits beside transfer pricing. Trigger on 'Albania transfer pricing', 'transferimi i çmimit', 'njoftimi vjetor për transaksionet e kontrolluara', 'Albania APA', 'Albanian related party'. Out of scope: the corporate computation (al-corporate-tax), individuals (albania-income-tax), planning (albania-tax-optimization)."
-version: 0.3
+version: 0.4
 type: situation-rules
 jurisdiction: AL
 tax_year: 2026
-last_updated: 2026-11-14
+last_updated: 2026-12-02
 category: international
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
@@ -53,7 +53,7 @@ The listed jurisdictions are in Annex 1 to Instruction 29/2023 (point 3.6), prin
 | Notice deadline | The filing date of the corporate income tax return: 31 March 2027 for tax year 2026 | 2026 | [Instruction 29/2023 point 14.3](https://tatime.gov.al/wp-content/uploads/2026/09/UDHEZIM-Nr.29-DT.-16.11.2023-PER-TRANSFERIMIN-E-CMIMIT-DHE-MARREVESHJET-E-CMIMIT-NE-AVANCE.pdf); [Law 29/2023 art. 61](https://tatime.gov.al/wp-content/uploads/2026/09/Ligj-Nr.-29-2023-Per-Tatimin-mbi-te-Ardhurat-i-ndryshuar.pdf) |
 | Documentation produced on request | Within 45 days of the tax administration's request | 2026 | [Law 29/2023 art. 37(1)](https://tatime.gov.al/wp-content/uploads/2026/09/Ligj-Nr.-29-2023-Per-Tatimin-mbi-te-Ardhurat-i-ndryshuar.pdf); [Instruction 29/2023 point 15.2](https://tatime.gov.al/wp-content/uploads/2026/09/UDHEZIM-Nr.29-DT.-16.11.2023-PER-TRANSFERIMIN-E-CMIMIT-DHE-MARREVESHJET-E-CMIMIT-NE-AVANCE.pdf) |
 | Comparables refresh relief | Below ALL 50,000,000 of controlled transactions, external comparables may be updated once every three reporting periods if nothing material changed | 2026 | [Instruction 29/2023 point 15.5](https://tatime.gov.al/wp-content/uploads/2026/09/UDHEZIM-Nr.29-DT.-16.11.2023-PER-TRANSFERIMIN-E-CMIMIT-DHE-MARREVESHJET-E-CMIMIT-NE-AVANCE.pdf) |
-| Adjustment point when outside the range | Median (50th percentile) of the arm's length range | 2026 | [Law 29/2023 art. 36(3)](https://tatime.gov.al/wp-content/uploads/2026/09/Ligj-Nr.-29-2023-Per-Tatimin-mbi-te-Ardhurat-i-ndryshuar.pdf); [Instruction 29/2023 points 12.2, 12.3](https://tatime.gov.al/wp-content/uploads/2026/09/UDHEZIM-Nr.29-DT.-16.11.2023-PER-TRANSFERIMIN-E-CMIMIT-DHE-MARREVESHJET-E-CMIMIT-NE-AVANCE.pdf) |
+| Adjustment point when outside the range | Median (50th percentile), unless the administration or taxpayer proves that the circumstances warrant another point | 2026 | [Law 29/2023 art. 36(3)](https://tatime.gov.al/wp-content/uploads/2026/09/Ligj-Nr.-29-2023-Per-Tatimin-mbi-te-Ardhurat-i-ndryshuar.pdf); [Instruction 29/2023 points 12.2, 12.3](https://tatime.gov.al/wp-content/uploads/2026/09/UDHEZIM-Nr.29-DT.-16.11.2023-PER-TRANSFERIMIN-E-CMIMIT-DHE-MARREVESHJET-E-CMIMIT-NE-AVANCE.pdf) |
 | APA admission test | Controlled transactions over the whole APA period above EUR 30,000,000 (lower accepted if complex or of high importance for Albania) | 2026 | [Instruction 29/2023 points 19.1, 19.2](https://tatime.gov.al/wp-content/uploads/2026/09/UDHEZIM-Nr.29-DT.-16.11.2023-PER-TRANSFERIMIN-E-CMIMIT-DHE-MARREVESHJET-E-CMIMIT-NE-AVANCE.pdf) |
 | APA application fee | ALL 50,000, non-refundable | 2026 | [Instruction 29/2023 point 20.1](https://tatime.gov.al/wp-content/uploads/2026/09/UDHEZIM-Nr.29-DT.-16.11.2023-PER-TRANSFERIMIN-E-CMIMIT-DHE-MARREVESHJET-E-CMIMIT-NE-AVANCE.pdf) |
 | APA administrative fee | ALL 300,000 unilateral; ALL 1,200,000 bilateral or multilateral; 90% refunded if the application is rejected after phases 2 and 3 | 2026 | [Instruction 29/2023 points 20.2, 20.3](https://tatime.gov.al/wp-content/uploads/2026/09/UDHEZIM-Nr.29-DT.-16.11.2023-PER-TRANSFERIMIN-E-CMIMIT-DHE-MARREVESHJET-E-CMIMIT-NE-AVANCE.pdf) |
@@ -62,9 +62,9 @@ The listed jurisdictions are in Annex 1 to Instruction 29/2023 (point 3.6), prin
 | Country-by-country report deadline | 12 months after the last day of the group's reporting fiscal year | 2026 | [Law 9920/2008 art. 63/5](https://tatime.gov.al/wp-content/uploads/2026/10/Ligj-Nr-9920-Dt-2008.05.19-perditesuar-1.pdf) |
 | Penalty: late controlled transactions notice | ALL 10,000 per month late | 2026 | [Law 9920/2008 art. 115/1(1)](https://tatime.gov.al/wp-content/uploads/2026/10/Ligj-Nr-9920-Dt-2008.05.19-perditesuar-1.pdf) |
 | Penalty on a transfer pricing adjustment | 0.06% of the unpaid tax per day, for at most 365 days; none if documentation was prepared and submitted | 2026 | [Law 9920/2008 arts. 114(1), 115/1(2), (3)](https://tatime.gov.al/wp-content/uploads/2026/10/Ligj-Nr-9920-Dt-2008.05.19-perditesuar-1.pdf) |
-| Late payment interest | 120% of the Bank of Albania interbank rate; published rate 7.8% from 08.10.2026 | 2026 | Law 9920/2008 art. 76; https://tatime.gov.al/institucioni/publikime/normat-e-interesit/ |
+| Late payment interest | 120% of the Bank of Albania interbank rate; current published rate held. Earlier 7.8% from 08.10.2026 is historical only; see below | 2026 | Law 9920/2008 art. 76; https://tatime.gov.al/institucioni/publikime/normat-e-interesit/ |
 | Interest deduction cap (sits beside transfer pricing) | 30% of EBITDA; excess carried forward 5 years | 2026 | [Law 29/2023 art. 30](https://tatime.gov.al/wp-content/uploads/2026/09/Ligj-Nr.-29-2023-Per-Tatimin-mbi-te-Ardhurat-i-ndryshuar.pdf) |
-| Corporate income tax on an adjustment | 15% | 2026 | [Law 29/2023 art. 41](https://tatime.gov.al/wp-content/uploads/2026/09/Ligj-Nr.-29-2023-Per-Tatimin-mbi-te-Ardhurat-i-ndryshuar.pdf); see `al-corporate-tax` |
+| Ordinary corporate income tax on a taxable adjustment | 15% standard rate; establish any applicable art. 69 relief first | 2026 | [Law 29/2023 art. 41](https://tatime.gov.al/wp-content/uploads/2026/09/Ligj-Nr.-29-2023-Per-Tatimin-mbi-te-Ardhurat-i-ndryshuar.pdf); see `al-corporate-tax` |
 
 ## The taxable base
 
@@ -84,9 +84,9 @@ The listed jurisdictions are in Annex 1 to Instruction 29/2023 (point 3.6), prin
 
 **Interest: how the limits stack.** Financing is a controlled transaction (point 3.1), so the interest rate on a related-party loan must be arm's length. Two further limits apply to all interest, related or not:
 1. Interest above the Bank of Albania's published average annual 12-month lending rate of commercial banks is not deductible (art. 50(1)(dh)); microcredit loans are excepted. Each entity uses the rate published on the Bank of Albania website for the month in which the loan was taken (General Instruction 26/2023 point 50.1(f)).
-2. Net interest expense is deductible only up to 30% of EBITDA; the disallowed amount carries forward five years, oldest first (art. 30; General Instruction 26/2023 points 30.1 to 30.8). Under the General Instruction as amended by Instruction 9/2026, EBITDA starts from profit before tax (point 30.2) and adds back interest expense and depreciation and amortisation as adjusted for tax (point 30.4: profit + taxes + interest + depreciation). Law 29/2023 art. 30(2) still words the starting point as taxable income; where the two give different numbers, ask before relying on the instruction's figure. Exempt income is left out of EBITDA (art. 30(2)).
+2. Net interest expense includes deductible interest above taxable interest and other taxable economically equivalent income. It is deductible only up to 30% of EBITDA; the disallowed amount carries forward five years, oldest first (art. 30; General Instruction 26/2023 points 30.1 to 30.8). Under the General Instruction as amended by Instruction 9/2026, EBITDA starts from profit before tax (point 30.2) and adds back interest expense and depreciation and amortisation as adjusted for tax (point 30.4: profit + taxes + interest + depreciation). Law 29/2023 art. 30(2) still words the starting point as taxable income; where the two give different numbers, ask before relying on the instruction's figure. Exempt income is left out of EBITDA (art. 30(2)).
 
-The General Instruction says the art. 50(1)(dh) rate cap is taken into account when measuring deductible interest for the EBITDA test (point 30.4). Law 29/2023 has no debt-to-equity ratio. Banks, non-bank lenders, insurers and leasing companies are outside the EBITDA rule (art. 30(5)).
+The General Instruction says the art. 50(1)(dh) rate cap is taken into account when measuring deductible interest for the EBITDA test (point 30.4). Law 29/2023 has no debt-to-equity ratio. Banks, non-bank lenders, insurers and leasing companies are outside the EBITDA rule. It also excludes qualifying long-term public-infrastructure loan interest where the operator, borrowing costs, assets and income are all in Albania (art. 30(5)); this does not remove a separate rate-cap or TP test.
 
 ## Deadlines and filing
 
@@ -118,22 +118,24 @@ The General Instruction says the art. 50(1)(dh) rate cap is taken into account w
 | Failure | Consequence | Source |
 |---|---|---|
 | Annual controlled transactions notice filed late | ALL 10,000 for each month of delay | Law 9920/2008 art. 115/1(1) |
-| Transfer pricing adjustment, no compliant documentation | Extra tax at 15%, plus the late payment penalty of 0.06% of the unpaid tax per day for at most 365 days, plus late payment interest | Law 9920/2008 arts. 114(1), 115/1(2), 76 |
+| Transfer pricing adjustment, no compliant documentation | Tax actually due on the adjustment (15% standard corporate rate, subject to applicable art. 69 relief), plus the late payment penalty of 0.06% of the unpaid tax per day for at most 365 days, plus late payment interest | Law 9920/2008 arts. 114(1), 115/1(2), 76 |
 | Transfer pricing adjustment, documentation prepared and submitted (within 45 days of the request) | Extra tax and interest only; no penalty | Law 9920/2008 art. 115/1(3); Instruction 29/2023 point 15.2 |
 | Country-by-country report late | ALL 10,000 per month late, for up to 12 months | Law 9920/2008 art. 115/4(1) |
 | Country-by-country report not filed after that | ALL 200,000 | Law 9920/2008 art. 115/4(2) |
 | Country-by-country report inaccurate or incomplete | ALL 50,000 | Law 9920/2008 art. 115/4(3) |
 | APA annual compliance report missing or wrong | Treated as non-compliance with the APA, which allows revision, cancellation or revocation | Instruction 29/2023 points 29.4, 31 |
 
-**Late payment interest** (kamatëvonesë) runs from the original due date to the payment date at 120% of the Bank of Albania interbank rate, reset each quarter (Law 9920/2008 art. 76(1), (3)). The General Directorate of Taxes publishes the rate: 7.8% from 08.10.2026. Interest cannot be waived (art. 76(4)).
+**Late payment interest** (kamatëvonesë) runs from the original due date to the payment date at 120% of the Bank of Albania interbank rate, reset each quarter (Law 9920/2008 art. 76(1), (3)). The General Directorate of Taxes publishes the applicable rate. Under art. 76(4), interest is generally not removable by the tax administration or appealable, except for calculation errors or a change in the underlying tax liability. Art. 76(5) specifically disapplies interest for central-government and local-government units where late declaration results from retroactive legislation or a final court judgment. Apply that exception only to the stated entities and events.
+
+The earlier reading recorded a published 7.8% rate from 8 October 2026. Its current-quarter applicability and annual-to-daily basis are not established by the retained operative quotations. Do not compute interest from that historical figure. Check this point with one of our partner accountants.
 
 Concealment or false documents fall under the tax evasion penalty in art. 116 of Law 9920/2008; see `al-corporate-tax`.
 
 ## Cross-border points
 
-- **Withholding still applies.** A related-party payment of interest, royalties, or services to a non-resident carries 15% withholding, dividends 8% (Law 29/2023 arts. 58, 59; see `al-corporate-tax`). A transfer pricing adjustment does not remove the withholding duty on the amount actually paid.
+- **Withholding still applies.** For a resident payer or Albanian PE paying a non-resident individual or an entity without an Albanian PE, test the listed art. 58(2) categories and art. 58(3) exceptions. Dividends use 8%; other covered payments use 15% under art. 59. Services received physically outside Albania are excluded from art. 58(2)(c). Check treaty conditions separately; a TP adjustment does not establish an exemption from withholding on a covered payment.
 - **Treaty relief and related parties.** Under Instruction No. 11 of 23.7.2024 on applying double tax treaties, a payment between related persons, or to a country listed in Annex 1 of Instruction 29/2023, is classed as a risk case when the treaty documentation is reviewed. The treaty documentation is filed by the end of the following calendar year; late filing costs ALL 10,000 a month for up to 24 months and then the treaty benefit is lost (Law 9920/2008 art. 115/3).
-- **Unpaid non-resident fees.** Technical, consulting and management fees invoiced by non-residents and unpaid by the return date are added back until paid (Law 29/2023 art. 50; see `al-corporate-tax`). This is separate from, and can stack with, a transfer pricing challenge to the size of the fee.
+- **Unpaid non-resident fees.** Technical, consulting and management fees invoiced by non-residents and unpaid by the end of the statutory return-filing period are added back until paid (Law 29/2023 art. 50; see `al-corporate-tax`). This is separate from, and can stack with, a transfer pricing challenge to the size of the fee.
 - **Foreign tested party.** A foreign related party can be the tested party if the method is the most appropriate one, the choice follows point 10, and the taxpayer gives enough information on it (point 10.3).
 - **Not an EU member.** The EU Arbitration Convention and the EU dispute resolution directive do not apply. Disputes go through the mutual agreement procedure of the relevant treaty (point 13.5).
 - **Country-by-country reports** are used for high-level risk assessment only; no adjustment is based on the report itself (Law 9920/2008 art. 63/6(1)).
@@ -144,7 +146,7 @@ Concealment or false documents fall under the tax evasion penalty in art. 116 of
 
 Drini Distribution SHPK is an Albanian subsidiary of an Italian manufacturer. In 2026 it buys goods from its parent for ALL 180,000,000 and sells them in Albania for ALL 200,000,000. Its operating profit is ALL 2,000,000, a 1.0% net margin on sales. Its controlled transactions (ALL 180,000,000) are above ALL 50,000,000, so it files the annual controlled transactions notice by 31 March 2027.
 
-On audit, the benchmark of seven comparable distributors shows net margins on sales of 2.8%, 2.9%, 2.9%, 3.0%, 3.1%, 3.6% and 3.7% (the range in Instruction 29/2023, point 12.3, example 1). Drini's 1.0% is outside the range, so the administration adjusts to the median. With seven results the median is the fourth, 3.0%. Arm's length operating profit is ALL 6,000,000, so taxable profit rises by ALL 4,000,000 and extra corporate tax at 15% is ALL 600,000.
+On audit, the benchmark of seven comparable distributors shows net margins on sales of 2.8%, 2.9%, 2.9%, 3.0%, 3.1%, 3.6% and 3.7% (the range in Instruction 29/2023, point 12.3, example 1). Drini's 1.0% is outside the range, so the administration adjusts to the median. With seven results the median is the fourth, 3.0%. Arm's length operating profit is ALL 6,000,000, so taxable profit rises by ALL 4,000,000 and extra corporate tax at 15% is ALL 600,000. This median outcome applies unless the administration or taxpayer proves that the circumstances warrant another point under art. 36(3).
 
 If Drini produced compliant documentation within 45 days, it pays the ALL 600,000 plus late payment interest and no penalty. If it did not, the art. 114 penalty is added. Assume the extra tax is paid more than 365 days after the original due date, so the 365-day cap applies: 0.06% × 365 = 21.9% of ALL 600,000, which is ALL 131,400. Late payment interest is due in both cases and is not computed here.
 
@@ -205,7 +207,7 @@ expected:
 
 ## Ask the client first
 
-1. **The group chart, with percentages and board control.** Any 50% link, direct or through a chain, board control, or a relative makes the party related.
+1. **The group chart, with percentages, board control and family relationships.** Apply the actual art. 3(13) management/control test and specified ownership rights: its family list is spouses, cohabitants and first-degree ascendants and descendants. A relative or board link alone is not a substitute for the applicable statutory or instruction test.
 2. **Which counterparties are abroad, or in a listed jurisdiction.** Only cross-border, permanent establishment, or listed-jurisdiction dealings are controlled transactions under art. 32(2).
 3. **Total controlled transactions for 2026, including loan balances.** Above ALL 50,000,000 the annual notice is due with the 31 March 2027 return.
 4. **Is there a transfer pricing file that could be produced within 45 days?** It decides whether an adjustment carries the 0.06% a day penalty.
