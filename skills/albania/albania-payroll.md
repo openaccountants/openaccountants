@@ -1,7 +1,7 @@
 ---
 name: albania-payroll
 description: "Albanian monthly payroll for tax year 2026: how an employer computes and pays employment income tax (TAP) at 13% and 23% with the art. 22 monthly deductions, employee and employer social and health contributions within the ALL 50,000 floor and ALL 186,416 social ceiling, net pay and total employer cost, and files the monthly listëpagesa (E-SIG 025/a) with payment by the 20th. Covers the personal status declaration, second employers, part-time staff, new-hire notice (E-SIG 027/a), the annual position on the employee's DVAP return, and Law 9920/2008 penalties and interest. Trigger on 'Albania payroll', 'listëpagesa', 'gross to net Albania', 'TAP Albania', 'employer cost Albania', 'E-SIG 025'. Out of scope: contribution rules for the self-employed and special categories (albania-social-contributions), the annual return and other income (albania-income-tax), companies (al-corporate-tax), treaties (al-cross-border)."
-version: 0.4
+version: 0.5
 type: computation
 jurisdiction: AL
 tax_year: 2026
@@ -28,7 +28,7 @@ See also: `albania-social-contributions` (contribution rules in full, self-emplo
 
 **Employees.** Anyone paid under an employment or similar relationship, including directors and partners paid for work in their company (Law 29/2023 art. 12). Foreign nationals working in Albania are covered on the same terms (Law 7703/1993 art. 7). Self-employed persons who meet the art. 12(1)(ç) disguised-employment test are taxed as employees on their annual return, not through a payroll: see `albania-income-tax`.
 
-**Not payroll.** A one-off payment to an individual who is not an employee (a board member employed elsewhere, an occasional consultant or trainer) bears 15% withholding on the gross, not the payroll scale. No tax is withheld if that individual is self-employed with a NIPT (Law 29/2023 art. 65(1)(b); Instruction 26 para. 65).
+**Classify the payment before withholding.** Directors’ and board remuneration is employment income under Law 29/2023 art. 12(1)(b); a one-off payment or employment elsewhere does not automatically make it subject to 15% gross withholding. For actual employment with another employer, art. 65(1) requires the progressive art. 24 scale without the art. 22(1)(a) to (c) deduction at that other employer. The residual 15% rule in art. 65(1)(b) applies to its specified cases outside the signed-declaration branch that are not employment income. Establish the actual relationship before classifying an occasional consultant or trainer. Whether a genuinely self-employed NIPT holder is outside payroll withholding also requires the applicable Instruction 26 conditions; that unproved outcome is non-usable here. Check this point with one of our partner accountants.
 
 ## Rates, bands and thresholds
 
