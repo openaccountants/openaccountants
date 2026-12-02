@@ -131,8 +131,6 @@ Earlier dates below are retained source-maintenance records. This update reuses 
 | Vero, tax rates on capital income | https://www.vero.fi/en/individuals/tax-cards-and-tax-returns/income/capital-income/ | 2026-10-31 |
 | Earlier individual-return maintenance entry: Vero pre-completed return; recorded April 2026 examples concern 2025 returns, not 2026 income returned in 2027. Use the actual allocated deadline | https://www.vero.fi/en/individuals/tax-cards-and-tax-returns/your_tax_return_and_tax_assessment_deci/ | 2026-11-14 |
 | Read for the corporate return: Vero, limited companies tax return ("within 4 months after the end of the last calendar month" of the accounting year) | https://www.vero.fi/en/businesses-and-corporations/taxes-and-charges/limited-companies-and-cooperatives/tax-return/ | 2026-11-14 |
-
-
 | Selected current Income Tax Act sections 1, 9, 30 and 124; tax levels, income scope, taxable bases and rates | https://www.finlex.fi/fi/lainsaadanto/1992/1535 | 2026-12-02 |
 | Selected Assessment Procedure Act section 3; tax-year/accounting-period rule | https://www.finlex.fi/fi/lainsaadanto/1995/1558 | 2026-12-02 |
 | Selected VAT Act sections 84–85a, including the 1 January 2026 reduced-rate commencement and publication exclusions; reused completed reading | https://www.finlex.fi/fi/lainsaadanto/1993/1501 | 2026-11-27 |
