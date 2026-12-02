@@ -4,6 +4,7 @@ description: Use this skill whenever asked about Canada transfer pricing rules, 
 version: 1.1
 jurisdiction: CA
 tax_year: 2025
+tax_year_notes: "2025–2026 transition period: preserve the 2025 workpaper and the expressly stated rule for taxation years or fiscal periods beginning after 4 November 2025, enacted on 26 March 2026; the actual period beginning and stated holds control, without new whole-year certification."
 last_updated: 2026-11-30
 source_checked: 2026-10-17
 depends_on:
