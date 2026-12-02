@@ -71,7 +71,7 @@ Use MyTax for notification and full report or Ilmoitin.fi using the appropriate 
 
 ## Penalties and interest
 
-The failures in §32(1)(3)—missing the statutory deadline or giving materially incomplete/incorrect notification or report information—trigger the statutory tax-increase rules, with a maximum EUR 25,000 under §32a. The ordinary company minimum is EUR 150. Section 32 requires nonimposition for a minor omission, valid reason and its specified unreasonable circumstances; the maximum is not an automatic fee or a substantive transfer-pricing tax ceiling. Preserve the explanation, hearing and actual decision. No tax amount is computed from CbCR's revenue table itself; interest on an actual assessed tax follows its own decision and [prepayment rules](fi-prepayments.md). [Act §§32–32a][law].
+Section32(1)(3) covers a missed statutory deadline or materially incomplete/incorrect notification or report information. These failures trigger the statutory tax-increase rules, with a maximum EUR 25,000 under §32a. The ordinary company minimum is EUR 150. Section 32 requires nonimposition for a minor omission, valid reason and its specified unreasonable circumstances; the maximum is not an automatic fee or a substantive transfer-pricing tax ceiling. Preserve the explanation, hearing and actual decision. No tax amount is computed from CbCR's revenue table itself; interest on an actual assessed tax follows its own decision and [prepayment rules](fi-prepayments.md). [Act §§32–32a][law].
 
 ## Cross-border points
 
