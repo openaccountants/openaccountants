@@ -1,7 +1,7 @@
 ---
 name: albania-payroll
 description: "Albanian monthly payroll for tax year 2026: how an employer computes and pays employment income tax (TAP) at 13% and 23% with the art. 22 monthly deductions, employee and employer social and health contributions within the ALL 50,000 floor and ALL 186,416 social ceiling, net pay and total employer cost, and files the monthly listëpagesa (E-SIG 025/a) with payment by the 20th. Covers the personal status declaration, second employers, part-time staff, new-hire notice (E-SIG 027/a), the annual position on the employee's DVAP return, and Law 9920/2008 penalties and interest. Trigger on 'Albania payroll', 'listëpagesa', 'gross to net Albania', 'TAP Albania', 'employer cost Albania', 'E-SIG 025'. Out of scope: contribution rules for the self-employed and special categories (albania-social-contributions), the annual return and other income (albania-income-tax), companies (al-corporate-tax), treaties (al-cross-border)."
-version: 0.5
+version: 0.6
 type: computation
 jurisdiction: AL
 tax_year: 2026
@@ -41,7 +41,7 @@ See also: `albania-social-contributions` (contribution rules in full, self-emplo
 | Social insurance, employee working more than 87 hours a month | Employer 15.0%, employee 9.5% (total 24.5%) | 2026 | [Decision 77/2015 ch. III para. 3(a)](https://www.issh.gov.al/wp-content/uploads/2026/08/VENDIM-NR.-77-DATE-28.1.2015-PER-KONTRIBUTET-E-DETYRUESHME-DHE-PERFITIMET-NGA-SISTEMI-I-SIGURIMEVE-SHOQERORE-DHE-SIGURIMI-I-KUJDESIT-SHENDETESOR.pdf) |
 | Social insurance, employee working less than 87 hours a month | Employer 13.9%, employee 9.4% (total 23.3%) | 2026 | [Decision 77/2015 ch. III para. 4(a)](https://www.issh.gov.al/wp-content/uploads/2026/08/VENDIM-NR.-77-DATE-28.1.2015-PER-KONTRIBUTET-E-DETYRUESHME-DHE-PERFITIMET-NGA-SISTEMI-I-SIGURIMEVE-SHOQERORE-DHE-SIGURIMI-I-KUJDESIT-SHENDETESOR.pdf) |
 | Social insurance, contract shorter than one week | 0.3% of gross, employer only | 2026 | [Decision 77/2015 ch. III para. 5(a)](https://www.issh.gov.al/wp-content/uploads/2026/08/VENDIM-NR.-77-DATE-28.1.2015-PER-KONTRIBUTET-E-DETYRUESHME-DHE-PERFITIMET-NGA-SISTEMI-I-SIGURIMEVE-SHOQERORE-DHE-SIGURIMI-I-KUJDESIT-SHENDETESOR.pdf) |
-| Health insurance, all employees | Employer 1.7%, employee 1.7% (total 3.4%) | 2026 | [Decision 77/2015 ch. III paras. 3(b), 4(b), 5(b)](https://www.issh.gov.al/wp-content/uploads/2026/08/VENDIM-NR.-77-DATE-28.1.2015-PER-KONTRIBUTET-E-DETYRUESHME-DHE-PERFITIMET-NGA-SISTEMI-I-SIGURIMEVE-SHOQERORE-DHE-SIGURIMI-I-KUJDESIT-SHENDETESOR.pdf); [Law 10383/2011 art. 8](https://fsdksh.gov.al/project/ligji-i-fondit/) |
+| Health insurance, employee contracts covered by Decision 77 ch. III paras. 3 to 5 | Employer 1.7%, employee 1.7% (total 3.4%) | 2026 | [Decision 77/2015 ch. III paras. 3(b), 4(b), 5(b)](https://www.issh.gov.al/wp-content/uploads/2026/08/VENDIM-NR.-77-DATE-28.1.2015-PER-KONTRIBUTET-E-DETYRUESHME-DHE-PERFITIMET-NGA-SISTEMI-I-SIGURIMEVE-SHOQERORE-DHE-SIGURIMI-I-KUJDESIT-SHENDETESOR.pdf); [Law 10383/2011 art. 8](https://fsdksh.gov.al/project/ligji-i-fondit/) |
 | Employment income tax (TAP), annual base | 13% up to ALL 2,040,000; 23% above | 2026 | [Law 29/2023 art. 24(1)](https://tatime.gov.al/wp-content/uploads/2026/09/Ligj-Nr.-29-2023-Per-Tatimin-mbi-te-Ardhurat-i-ndryshuar.pdf) |
 | TAP, monthly base | 13% up to ALL 170,000; 23% above | 2026 | [Instruction 26/2023 para. 24.1](https://tatime.gov.al/wp-content/uploads/2026/09/Udhezimi-nr-26-date-8.9.2023-Per-tatimin-mbi-te-ardhuart.pdf) |
 | Monthly deduction, gross up to ALL 50,000 | ALL 50,000 (1/12 of ALL 600,000) | 2026 | [Law 29/2023 arts. 22(1)(a), 65(1)](https://tatime.gov.al/wp-content/uploads/2026/09/Ligj-Nr.-29-2023-Per-Tatimin-mbi-te-Ardhurat-i-ndryshuar.pdf) |
@@ -52,6 +52,8 @@ See also: `albania-social-contributions` (contribution rules in full, self-emplo
 | Late-payment interest (art. 76) | 7.8% a year from 11.04.2026, confirmed from 08.10.2026 | 2026 | [tatime.gov.al: Normat e interesit](https://tatime.gov.al/institucioni/publikime/normat-e-interesit/) |
 
 The ceiling rose by the same ALL 10,000 as the minimum wage, not by the same percentage (tatime.gov.al notice of 14.01.2026). Law 7703/1993 art. 10 sets the employer social rate for sickness, maternity and pensions at 13.8%; the 15.0% in Decision 77/2015 adds the employer-only work-accident (0.3%) and unemployment (0.9%) branches.
+
+**Exactly 87 hours remains held.** The quoted Decision 77 ch. III para. 3 applies above 87 hours and para. 4 below 87 hours. These paragraphs do not expressly assign a branch at exactly 87 hours. Do not select a contribution branch for that boundary from this Guide. Check this point with one of our partner accountants.
 
 ## The taxable base
 
