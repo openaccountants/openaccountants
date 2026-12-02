@@ -99,11 +99,11 @@ Individuals with Vietnam personal income tax obligations for the calendar tax ye
 
 ## The base
 
-**Employment income of residents (Art. 8).** Deduct eligible compulsory social, health, unemployment and professional liability insurance, eligible supplementary pension, voluntary pension and life insurance, family deductions (Art. 10) and eligible charity, health and education deductions (Art. 11). For 2026, Decree 253 caps the qualifying supplementary and voluntary pension and life insurance deductions at VND 3 million a month combined, including eligible contributions by both employee and employer. [Decree 253, art. 46](https://xaydungchinhsach.chinhphu.vn/thue-thu-nhap-ca-nhan-doi-voi-thu-nhap-tu-tien-luong-tien-cong-119260703141953435.htm) · [vn-payroll-social](vn-payroll-social.md).
+**Employment income of residents (Art. 8).** Deduct eligible compulsory social, health, unemployment and professional liability insurance. Qualifying voluntary social insurance under the Social Insurance Law and voluntary health insurance under the Health Insurance Law are also deductible. For 2026, qualifying supplementary pension, voluntary pension and life insurance deductions share a VND 3 million monthly cap, including eligible employee and employer contributions. Apply the family deductions under Art. 10 and eligible charity, health and education deductions under Art. 11. [Decree 253, art. 46](https://xaydungchinhsach.chinhphu.vn/thue-thu-nhap-ca-nhan-doi-voi-thu-nhap-tu-tien-luong-tien-cong-119260703141953435.htm) · [vn-payroll-social](vn-payroll-social.md).
 
 1. Gross employment income: salary, wages, remuneration, cash and non-cash benefits, allowances other than the listed exempt allowances (Art. 3(2)).
 2. Less exempt items (Art. 4), including night-shift and overtime pay and pay for untaken leave (Art. 4(8), new in 2026).
-3. Less employee compulsory insurance (see the payroll skill).
+3. Deduct eligible insurance contributions under Article 46, applying the combined cap to the specified pension and life insurance contributions.
 4. Less VND 15.5 million personal deduction and VND 6.2 million per registered dependant, per month.
 5. Less allowable charity (approved funds and organisations only), and health and education costs at the level the Government sets (Art. 11(2)).
 6. Apply the five bands to the result.
@@ -148,7 +148,7 @@ Individuals with Vietnam personal income tax obligations for the calendar tax ye
 | Individual self-filed finalisation of employment income | Last day of the 4th month after year end, subject to the next working day rule | same |
 | Household and individual business filing | Under Decree 68/2026 as amended by Decree 141/2026 | Decree 141/2026 |
 
-An eligible resident employee may authorise the employer to finalise when they have a contract of at least 3 months and still work there at finalisation. This can also cover specified other employment income averaging no more than VND 15 million a month for the year where the required 10% was withheld. Check the direct finalisation exceptions in Article 51. [Decree 253, art. 51](https://xaydungchinhsach.chinhphu.vn/quy-dinh-quyet-toan-thue-thu-nhap-ca-nhan-119260703162819669.htm).
+Subject to the direct filing exceptions in Article 51, a resident employee with a contract of at least 3 months at one organisation who still works there at finalisation may authorise it to finalise. Article 51 also covers specified transfers in a reorganisation or within the same system. Qualifying outside employment income averaging no more than VND 15 million a month for the year, with the required 10% withheld, leaves the employee eligible to authorise. The employer excludes that outside income from its finalisation. [Decree 253, art. 51](https://xaydungchinhsach.chinhphu.vn/quy-dinh-quyet-toan-thue-thu-nhap-ca-nhan-119260703162819669.htm).
 
 A first-year resident who is in Vietnam less than 183 days in the calendar year but at least 183 days in the 12 consecutive months from first arrival ordinarily files by the last day of the 4th month after the month that completes those 12 months. If a statutory filing deadline falls on a non-working day, use the next working day. [Decree 252, arts 3(7) and 10](https://vanban.chinhphu.vn/?docid=218690&pageid=27160).
 
@@ -228,7 +228,7 @@ expected:
 1. Days in Vietnam in 2026 and in the 12 months from first arrival, and whether there is a registered or leased home in Vietnam.
 2. Every income source in 2026, with the dates income was received (before or after 1 July 2026 for non-employment income).
 3. Number of dependants, their registration, and their own income.
-4. Employee compulsory insurance actually deducted, and any voluntary pension or life insurance.
+4. Which compulsory and qualifying voluntary insurance contributions were paid, the amounts and who paid them.
 5. For business income: full-year revenue, costs with invoices, activity type, and the method chosen.
 6. Whether the employer will finalise on the individual's behalf.
 
@@ -247,4 +247,4 @@ Before finalisation, check the applicable bands, family deductions, insurance, i
 | Read for Decree 252/2026 arts 3(7) and 10, including non-working days and first-year finalisation | https://vanban.chinhphu.vn/?docid=218690&pageid=27160 | 2026-12-02 |
 | Read for Decree 253/2026 arts 4, 46 and 51, residence, deductions and finalisation | https://vanban.chinhphu.vn/?docid=218684&pageid=27160&typegroupid=4 | 2026-12-02 |
 
-Not yet confirmed: the pre-July 2026 treatment for categories outside the resident salary and business rules, the applicable dependant income, health and education deduction conditions, penalty rules, the business return and form, and the issued 2027 method rules. Obtain the actual eligibility, filing and payment evidence before relying on a calculation.
+Not yet confirmed: the pre-July 2026 treatment for categories outside the resident salary and business rules, the applicable dependant income, health and education deduction conditions, penalty rules, the business return and form, and the issued 2027 method rules. Check this point with one of our partner accountants. Obtain the actual eligibility, filing and payment evidence before relying on a calculation.
