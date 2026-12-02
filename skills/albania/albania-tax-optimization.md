@@ -1,11 +1,11 @@
 ---
 name: albania-tax-optimization
 description: "Albanian tax planning for self-employed individuals, traders and small businesses in tax year 2026. Compare the temporary small-business income-tax rate with ordinary individual or company taxation; test client concentration before using business treatment; retain VAT and compulsory contributions. Trigger on 'reduce tax Albania', 'small business Albania', 'simplified profit tax', 'freelancer Albania', 'self-employed vs company Albania', 'save tax Albania' and 'tax planning Albania'. Includes the gross-income cliff, dividend extraction, contribution minimum and anti-avoidance refusals. Out of scope: complete personal or corporate returns, VAT calculations, payroll, detailed contribution coverage, treaties and sector incentives; load the linked Albanian owners. Use before giving Albanian tax-optimization guidance."
-version: 0.5
+version: 0.6
 type: decision
 jurisdiction: AL
 tax_year: 2026
-last_updated: 2026-11-16
+last_updated: 2026-12-02
 depends_on:
   - albania-income-tax
   - al-corporate-tax
@@ -41,7 +41,7 @@ The detailed computations belong to [albania-income-tax](albania-income-tax.md) 
 3. For self-employment, who pays each invoice, directly and indirectly? Obtain annual client shares, residence and Albanian permanent-establishment facts for every customer, contracts, and evidence of control, equipment, hours, substitution and financial risk.
 4. What are the calendar-year and rolling turnover records, VAT status, start date and profession? Is voluntary registration being considered?
 5. What contribution coverage, active periods, chosen social base and other work apply? Are agriculture, family work or other special coverage rules involved?
-6. How much profit will the owner retain or distribute, to whom, and when? Obtain other personal income, deductions already used, dependants, losses, credits, salary proposals and incorporation/compliance costs before ranking structures.
+6. How much profit has the statutory body decided to distribute, what will remain retained without a distribution decision, to whom will payment be made, and when? Obtain the profit-allocation decision and payment dates, other personal income, deductions already used, dependants, losses, credits, salary proposals and incorporation/compliance costs before ranking structures.
 
 ## The method, step by step
 
@@ -64,8 +64,8 @@ The zero rate applies to the whole qualifying business profit while the gross-in
 | Comparison | Treatment and boundary | Official source |
 |---|---|---|
 | Individual trader or genuine self-employed individual | Apply the ordinary individual scale in the quick reference if the concession fails. Resolve deductible expenses and personal deductions in the income-tax owner; a personal deduction is claimed only once. | [Law 29/2023 arts. 13(2), 21–24](https://tatime.gov.al/wp-content/uploads/2026/09/Ligj-Nr.-29-2023-Per-Tatimin-mbi-te-Ardhurat-i-ndryshuar.pdf) |
-| Ordinary resident company | Apply corporate tax to its entire taxable profit when the gross-income concession fails. A distribution to a resident individual shareholder then bears **8%** dividend tax on the gross dividend, with no investment-expense deduction; dividend withholding is also **8%**. Corporate tax and dividend tax are separate. The business zero rate does not make individual dividends tax-free. | [Law 29/2023 arts. 24(3)(a)–(4), 41, 58–59, 69(1)(dh)](https://tatime.gov.al/wp-content/uploads/2026/09/Ligj-Nr.-29-2023-Per-Tatimin-mbi-te-Ardhurat-i-ndryshuar.pdf) |
-| Retained versus distributed company profit | Show the corporate tax first, then the additional tax on the actual distribution. Undistributed profit is company money, not the individual's net cash. Owner remuneration for work requires a separate employment/payroll analysis. | [Law 29/2023 arts. 3(19), 12(1)(c), 24, 40–41, 58–59](https://tatime.gov.al/wp-content/uploads/2026/09/Ligj-Nr.-29-2023-Per-Tatimin-mbi-te-Ardhurat-i-ndryshuar.pdf) |
+| Ordinary resident company | Apply corporate tax to its entire taxable profit when the gross-income concession fails. A distribution to a resident individual shareholder then bears **8%** dividend tax on the gross dividend, with no investment-expense deduction unless the law expressly provides otherwise; dividend withholding is also **8%**. Corporate tax and dividend tax are separate. The business zero rate does not make individual dividends tax-free. | [Law 29/2023 arts. 24(3)(a)–(4), 41, 58–59, 69(1)(dh)](https://tatime.gov.al/wp-content/uploads/2026/09/Ligj-Nr.-29-2023-Per-Tatimin-mbi-te-Ardhurat-i-ndryshuar.pdf) |
+| Retained versus distributed company profit | Show the corporate tax first, then the additional tax on the actual distribution. Undistributed profit is company money, not the individual's net cash. Owner remuneration for work requires a separate employment/payroll analysis. For a dividend decided by the statutory body but still unpaid, art. 56(2) requires withholding and transfer by the end of the third month after the decision month; the profit-destination decision must be deposited with the tax authority by 31 July each year. Record the decision as well as the payment: this unpaid-dividend rule is distinct from profits retained without a distribution decision. | [Law 29/2023 arts. 3(19), 12(1)(c), 24, 40–41, 56, 58–59](https://tatime.gov.al/wp-content/uploads/2026/09/Ligj-Nr.-29-2023-Per-Tatimin-mbi-te-Ardhurat-i-ndryshuar.pdf) |
 
 The old simplified profit tax in Chapter III of Law 9632/2006 was repealed by art. 71(2). Art. 69(1)(e) preserved old forms and responsibilities only for the 2024 tax period; do not use those transitional forms to justify a current exemption. The business concession ends on **31 December 2029** under current art. 69(1)(dh). For planning after that date, model the current ordinary individual/company rules subject to any future amendment; do not promise an extension or present a future year's rates as settled ([Law 29/2023 arts. 24, 41, 69, 71–72](https://tatime.gov.al/wp-content/uploads/2026/09/Ligj-Nr.-29-2023-Per-Tatimin-mbi-te-Ardhurat-i-ndryshuar.pdf)).
 
@@ -191,6 +191,7 @@ Read dates below mean the specified provisions were actually read on that date, 
 | Official source and actual read scope | URL | Read on |
 |---|---|---|
 | Law 29/2023, GDT consolidation through Law 81/2025: arts. 3, 6, 12–14, 21–24, 40–41, 43, 48, 58–59, 61, 67, 69–72 and Annex 1; classification, tax bases/rates, distribution, returns, transition and commencement. | https://tatime.gov.al/wp-content/uploads/2026/09/Ligj-Nr.-29-2023-Per-Tatimin-mbi-te-Ardhurat-i-ndryshuar.pdf | 2026-11-16 |
+| Law 29/2023, full arts. 24 and 56: investment-income rates/cost exception and withholding agents/payment/declared-but-unpaid dividend timing; bounded missing-condition read, without re-dating the earlier source scopes. | https://tatime.gov.al/wp-content/uploads/2026/09/Ligj-Nr.-29-2023-Per-Tatimin-mbi-te-Ardhurat-i-ndryshuar.pdf | 2026-12-02 |
 | Law 81/2025, amending arts. 4 and 8, attached Annex 1; promulgation recital and commencement condition. Does not establish an exact Gazette publication date here. | https://tatime.gov.al/wp-content/uploads/2026/10/Ligj-Nr-81-2025-Per-disa-ndryshime-dhe-shtesa-ne-ligjin-nr.-29-2023-Per-tatimin-mbi-te-ardhurat-i-ndryshuar.pdf | 2026-11-16 |
 | General Instruction 26/2023, GDT consolidation amended through Instruction 9 of 12 March 2026: paras. 12.8–12.9 with examples and para. 61; status, annual declaration and following-year timing. | https://tatime.gov.al/wp-content/uploads/2026/09/Udhezimi-nr-26-date-8.9.2023-Per-tatimin-mbi-te-ardhuart.pdf | 2026-11-16 |
 | VKM 953/2014, GDT consolidation through VKM 612 of 30 July 2026: art. 11 and neighbouring transition to art. 11/1; VAT threshold, election and zero-threshold professions only. | https://tatime.gov.al/wp-content/uploads/2026/09/VKM-Nr.953-date-29.12.2014-i-ndryshuar.pdf | 2026-11-16 |
