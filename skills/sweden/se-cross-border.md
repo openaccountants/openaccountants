@@ -1,10 +1,10 @@
 ---
 name: se-cross-border
 description: "Use when a person or company crosses the Swedish border for tax. Covers unlimited tax liability for individuals (living in Sweden, a stay of six months in a row, or an essential connection after leaving, presumed for five years for citizens and people who lived here ten years), company residence by registration, the expert tax relief (25% of pay tax-free for up to seven years, 2026 pay floor SEK 88,801 a month, apply within three months), SINK at 22.5% for non-residents in 2026 (20% from 2027) and the option to be taxed as a resident, the ten-year rule on shares for people who leave, company exit taxation and the EEA payment deferral, kupongskatt at 30% on dividends, and EU social security. Tax year 2026. Trigger on: moving to Sweden, leaving Sweden, non-resident, expat, expertskatt, SINK, kupongskatt, exit tax Sweden, väsentlig anknytning, A1. Out of scope: se-income-tax, se-capital-gains, sweden-payroll, se-social-contributions."
-version: 0.3
+version: 0.4
 jurisdiction: SE
 tax_year: 2026
-last_updated: 2026-11-16
+last_updated: 2026-12-02
 category: cross-border
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
@@ -12,7 +12,7 @@ domain: cross-border
 type: situation-rules
 ---
 
-# Sweden: cross-border tax for people and companies v0.3 (2026)
+# Sweden: cross-border tax for people and companies v0.4 (2026)
 
 Built from the law. Not yet approved.
 
@@ -106,7 +106,7 @@ Conditions: the employer is Swedish or a foreign company with a permanent establ
 ([Skatteverket: belopp och procent 2026](https://www.skatteverket.se/privat/skatter/beloppochprocent/2026.4.1522bf3f19aea8075ba21.html))
 
 - **Late income tax return (förseningsavgift):** each fee is SEK 1,250 for individuals and others, and SEK 6,250 for aktiebolag and economic associations (SFL 48 kap. 6 §). A second fee of the same amount is charged if the return is still missing three months after the deadline, and a third after two more months (SFL 48 kap. 7 §). So an individual pays SEK 1,250, then SEK 2,500 in total, then SEK 3,750 in total; a company SEK 6,250, SEK 12,500 and SEK 18,750 in total.
-- **Tax surcharge (skattetillägg) for an incorrect statement:** 40% of the tax that would have been withheld on final tax; 20% on other taxes (for example VAT and employer contributions); 10% for a timing error on final tax (5% or 2% on other taxes). The same 40% and 20% apply on a discretionary assessment. Where tax should have been withheld and was not, the surcharge is 5% of the amount that should have been withheld.
+- **Tax surcharge (skattetillägg) for an incorrect statement:** 40% of the tax that would have been understated on final tax; 20% on other taxes (for example VAT and employer contributions); 10% for a timing error on final tax (5% or 2% on other taxes). The same 40% and 20% apply on a discretionary assessment. Where tax should have been withheld and was not, the surcharge is 5% of the amount that should have been withheld.
 - **Interest on the tax account (kostnadsränta):** both rates follow the base rate (basränta), which is 125% of the six-month Treasury bill rate with a floor of 1.25% (SFL 65 kap. 3 §). The low rate equals the base rate (65 kap. 4 §); the high rate is the base rate plus 15 percentage points (65 kap. 13 §). The base rate has been 2.5% since 1 December 2024, so the low rate is 2.5% and the high rate 17.5%. The previous source record checked these on 22 October 2026; Skatteverket still showed them when reread on 16 November 2026. The low rate applies to deferred tax (anstånd) and to final tax up to the due date; the high rate to amounts unpaid after the due date through the day when a decision to send the amount to Kronofogden for collection or execution of payment security is registered there. After that registration day, the base rate applies instead (SFL 65 kap. 13 §). The interest is not deductible. ([Skatteverket: ränta på skattekontot](https://www.skatteverket.se/privat/skatter/skattekontobetalaochfatillbaka/rantapaskattekontot.4.18e1b10334ebe8bc80002582.html))
 - **Deferred company exit tax:** carries the low cost interest while deferred; on a renewed deferral, interest runs from the day after it is granted (SFL 65 kap. 7 §). Skatteverket may withdraw or reduce the deferral if circumstances change materially (SFL 63 kap. 22 §).
 
@@ -208,11 +208,11 @@ expected:
 | Read for Lag (1986:468) om avräkning av utländsk skatt | https://data.riksdagen.se/dokument/sfs-1986-468.text | 2026-11-16 |
 | Read for Folkbokföringslag (1991:481), 3 § with the required-status and special-category exceptions in 4, 5 and 5 a §§ | https://data.riksdagen.se/dokument/sfs-1991-481.text | 2026-11-16 |
 | Read for Lag (1930:173) om beräkning av lagstadgad tid, 2 § (previous source record dated 2026-10-23; provisions reread 2026-11-16) | https://data.riksdagen.se/dokument/sfs-1930-173.text | 2026-11-16 |
-| Read for Skatteverket, belopp och procent inkomstår 2026 | https://www.skatteverket.se/privat/skatter/beloppochprocent/2026.4.1522bf3f19aea8075ba21.html | 2026-11-16 |
-| Read for Skatteverket, skattskyldighet | https://www.skatteverket.se/privat/skatter/arbeteochinkomst/sabeskattasdinlon/skattskyldighet.4.65fc817e1077c25b8328000206.html | 2026-11-16 |
-| Read for Skatteverket, har du flyttat från Sverige? | https://www.skatteverket.se/privat/internationellt/bosattutomlands/harduflyttatfransverige.4.7459477810df5bccdd4800030036.html | 2026-11-16 |
+| Read for Skatteverket, belopp och procent inkomstår 2026 | https://www.skatteverket.se/privat/skatter/beloppochprocent/2026.4.1522bf3f19aea8075ba21.html | 2026-12-02 |
+| Read for Skatteverket, skattskyldighet | https://www.skatteverket.se/privat/skatter/arbeteochinkomst/sabeskattasdinlon/skattskyldighet.4.65fc817e1077c25b8328000206.html | 2026-12-02 |
+| Read for Skatteverket, har du flyttat från Sverige? | https://www.skatteverket.se/privat/internationellt/bosattutomlands/harduflyttatfransverige.4.7459477810df5bccdd4800030036.html | 2026-12-02 |
 | Read for Skatteverket, moving away from Sweden | https://www.skatteverket.se/servicelankar/otherlanguages/englishengelska/individualsandemployees/movingfromsweden/movingawayfromsweden.4.6bef7d451695d90def41857.html | 2026-11-16 |
-| Read for Skatteverket, SINK | https://www.skatteverket.se/privat/internationellt/bosattutomlands/sinksarskildinkomstskattforutomlandsbosatta.4.6fdde64a12cc4eee23080002583.html | 2026-11-16 |
+| Read for Skatteverket, SINK | https://www.skatteverket.se/privat/internationellt/bosattutomlands/sinksarskildinkomstskattforutomlandsbosatta.4.6fdde64a12cc4eee23080002583.html | 2026-12-02 |
 | Read for Skatteverket, ränta på skattekontot | https://www.skatteverket.se/privat/skatter/skattekontobetalaochfatillbaka/rantapaskattekontot.4.18e1b10334ebe8bc80002582.html | 2026-11-16 |
 | Read for Forskarskattenämnden, about tax relief | https://forskarskattenamnden.se/andra-sprak/taxation-of-research-workers-board/about-tax-relief | 2026-11-16 |
 | Read for Forskarskattenämnden, conditions for tax relief | https://forskarskattenamnden.se/andra-sprak/taxation-of-research-workers-board/conditions-for-tax-relief | 2026-11-16 |
@@ -224,3 +224,5 @@ expected:
 | Read for 110% table withholding before a SINK decision and applying the decision prospectively | https://www.skatteverket.se/foretag/arbetsgivare/internationellanstallning/anstallautlandskarbetskraftforarbeteisverige/sinksarskildinkomstskattforutomlandsbosatta.4.1657ce2817f5a993c3a5b98.html | 2026-11-16 |
 
 Not yet confirmed: whether a changed work period for the same payer requires a replacement SINK application in every case (the old text imposed that universally); treaty rates on dividends for specific countries (read the treaty); the treaty tie-breaker order, which is the OECD model wording and must be read in each treaty; the events that end a company exit deferral beyond SFL 63 kap. 17 and 22 §§.
+
+Not yet confirmed for a filing outcome: complete applicable conditions for the expert exemption, remuneration floor and application; the Lena illustration assumes a granted decision. Also retain a non-usable hold on company residence and exit events/deferral, the ten-year instrument/exemption rules, foreign dividend/royalty exemptions and payer duties, registration exceptions, foreign-credit limitations, SINK source and expense exemptions, filing/interest conditions and A1 special-category rules until their complete applicable conditions are established. The ordinary residence tests, SINK/IL election and rates supported by the separately dated authority guidance remain available within that scope; no individual treaty, immigration or social-insurance determination is inferred.
