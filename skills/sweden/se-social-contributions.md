@@ -1,10 +1,10 @@
 ---
 name: se-social-contributions
 description: "Use for Swedish social contributions of the self-employed in 2026: egenavgifter of 28.97% on active business income of a sole trader or a partner in a handelsbolag, and their components; 10.21% for those born 1938-1958 or on full pension or sickness compensation; särskild löneskatt of 24.26% on passive business; the 25% schablonavdrag and its NE or N3A reconciliation; the 7.5% special deduction and the regional deduction; waiting-period sickness rates; the 7% allmän pensionsavgift, its ceiling and tax credit; payment through F-skatt and settlement in the final tax decision; penalties and interest. Also lists the employer rates (31.42%, 10.21% from 67, youth reduction, växa refund) a sole trader with staff needs. Trigger on: egenavgifter, särskild löneskatt, schablonavdrag, allmän pensionsavgift, karensdagar, enskild firma avgifter. Out of scope: sweden-payroll, se-income-tax, se-employee-income-tax, se-cross-border."
-version: 2.2
+version: 2.3
 jurisdiction: SE
 tax_year: 2026
-last_updated: 2026-11-14
+last_updated: 2026-12-02
 category: international
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
@@ -14,19 +14,19 @@ type: computation
 
 # Sweden: self-employed social contributions (egenavgifter)
 
-This skill computes the social contributions a self-employed person in Sweden pays for income year 2026: egenavgifter and allmän löneavgift on active business income, särskild löneskatt on passive business income, and the allmän pensionsavgift on earned income. It also covers the provisional deduction in the return and the next-year reconciliation. Income tax on the same profit is in [se-income-tax](se-income-tax.md). Running payroll for staff is in [sweden-payroll](sweden-payroll.md). Residence and foreign coverage are in [se-cross-border](se-cross-border.md).
+This Guide computes the social contributions a self-employed person in Sweden pays for income year 2026: egenavgifter and allmän löneavgift on active business income, särskild löneskatt on passive business income, and the allmän pensionsavgift on earned income. It also covers the provisional deduction in the return and the next-year reconciliation. Income tax on the same profit is in [se-income-tax](se-income-tax.md). Running payroll for staff is in [sweden-payroll](sweden-payroll.md). Residence and foreign coverage are in [se-cross-border](se-cross-border.md).
 
 ## Who this applies to
 
 - **Sole traders (enskild näringsidkare) with active business.** A natural person pays egenavgifter on the surplus of a business in which they have worked to a not insignificant extent (Socialavgiftslag (2000:980), SAL, 3 kap. 1 and 3 §§). Work-dependent activity such as consulting or a trade is active even at low hours. Holding and managing assets needs its own test of how much the person works in it.
 - **Partners in a Swedish handelsbolag or kommanditbolag.** Each partner pays on their own tax-adjusted share. The provisional deduction is computed for each partner separately (Inkomstskattelag (1999:1229), IL, 16 kap. 31 §).
-- **Passive business.** A person or estate with a surplus of passive business pays särskild löneskatt of 24.26% instead of egenavgifter (Lag (1990:659) om särskild löneskatt på vissa förvärvsinkomster, SLF, 2 §). Passive business is still business income, not capital income.
+- **Passive business.** A person or estate with a surplus of passive business in Sweden pays särskild löneskatt of 24.26% instead of egenavgifter (Lag (1990:659) om särskild löneskatt på vissa förvärvsinkomster, SLF, 2 §). Passive business is still business income, not capital income.
 - **Estates.** An estate after a person who died in 2026 or earlier pays 24.26% särskild löneskatt instead of egenavgifter and allmän löneavgift on active business income (SLF 2 §; Skatteverket table for 2026). No egenavgift base is set for a person who died during the year (SAL 3 kap. 12 § third paragraph).
 - **F-skatt holders paid like employees.** Pay for work from a payer who does not owe employer contributions because the worker holds F-skatt is liable to egenavgifter (SAL 3 kap. 8 §). It is reported on schedule T1, not added to business income.
 - **Hobby income** is not business and takes a different return route.
 - **Employer side.** If the sole trader employs staff, employer contributions on their pay are a separate payroll calculation, listed below for reference and set out in full in [sweden-payroll](sweden-payroll.md). None of the employer reliefs changes the owner's own rate.
 
-F-skatt, FA-skatt and special A-skatt govern how tax is collected. The absence of F-skatt alone does not make business income free of contributions. With FA-skatt, keep employment withholding apart from business preliminary tax. A partner in a handelsbolag pays personal preliminary tax as special A-skatt; do not assume a sole-trader F-skatt registration.
+F-skatt, FA-skatt and special A-skatt govern how tax is collected. The absence of F-skatt alone does not make business income free of contributions. With FA-skatt, keep employment withholding apart from business preliminary tax. A partner pays their own preliminary tax under the applicable personal decision; do not assume a sole-trader F-skatt registration or derive the payment solely from contributions.
 
 ## Rates, bands and thresholds
 
@@ -52,20 +52,24 @@ F-skatt, FA-skatt and special A-skatt govern how tax is collected. The absence o
 | Price base amount (prisbasbelopp) | SEK 59,200 (higher amount SEK 60,500) | 2026 | Socialförsäkringsbalk 2 kap. 6-7 §§; Skatteverket belopp och procent 2026; https://www.skatteverket.se/privat/skatter/beloppochprocent/2026.4.1522bf3f19aea8075ba21.html |
 | Employer contributions (staff of a sole trader) | 31.42% = 18.80% (sickness 3.55%, parental 2.00%, old-age pension 10.21%, survivor's 0.30%, labour market 2.64%, work injury 0.10%) + 12.62% allmän löneavgift | 2026 | SAL 2 kap. 26 §; Lag 1994:1920 1 and 3 §§; https://www.skatteverket.se/privat/skatter/beloppochprocent/2026.4.1522bf3f19aea8075ba21.html |
 | Employer: employee aged 67 at 1 January 2026 | 10.21%; 0% for employees born 1937 or earlier | 2026 | SAL 2 kap. 27 §; SAL transitional rules point 5; https://data.riksdagen.se/dokument/sfs-2000-980.text |
-| Employer: youth reduction, employee aged 18-22 at 1 January 2026 (born 2003-2007), pay from 1 April 2026 to 30 September 2027 | 20.81% on pay up to SEK 25,000 a calendar month; 31.42% above | 2026 | Lag (2026:100) 2 §; https://data.riksdagen.se/dokument/sfs-2026-100.text |
-| Employer: växa refund (first and second employee; sole traders qualify) | Refund of all employer contributions except the 10.21% part, on pay up to SEK 35,000 a month, for the first 24 months; employment of at least three months and at least 20 hours a week; can be combined with the youth reduction (10 § bars only the old växa rules and Lag 2021:423) | 2026 | Lag (2025:1334) 3, 7-8, 10 §§; https://data.riksdagen.se/dokument/sfs-2025-1334.text; https://data.riksdagen.se/dokument/sfs-2000-980.text |
+| Employer: youth reduction, age 18-22 at the start of each payment year (2026: born 2003-2007), pay from 1 April 2026 to 30 September 2027 | 20.81% on pay up to SEK 25,000 a calendar month; 31.42% above | 2026 | Lag (2026:100) 2 §; https://data.riksdagen.se/dokument/sfs-2026-100.text |
+| Employer: växa refund (first and second employee; qualifying sole traders included) | Refund of all employer contributions except the 10.21% part, on pay up to SEK 35,000 a month, for the first 24 months; employment of at least three months and at least 20 hours a week; subject to the qualifying-business, group, worker-history, related-person and aid conditions; section 10 also bars reuse under this new law in another business, as well as the old växa rules and Lag 2021:423 | 2026 | Lag (2025:1334) 3, 7-8, 10 §§; https://data.riksdagen.se/dokument/sfs-2025-1334.text; https://data.riksdagen.se/dokument/sfs-2000-980.text |
 | Employer: no contributions on small pay | Pay to one person under SEK 1,000 in the year | 2026 | SAL 2 kap. 14 §; https://data.riksdagen.se/dokument/sfs-2000-980.text |
 
-The 2026 components of egenavgifter changed from 2025 (parental 2.60% to 2.00%, survivor's 0.60% to 0.30%, work injury 0.20% to 0.10%, allmän löneavgift 11.62% to 12.62%), but the total stays 28.97%. From 1 January 2026 the age for the 10.21% rate is 67 at the start of the year, not 66. Someone born 1959 turns 67 during 2026 and pays the full rate for the whole year.
+For youth relief, test age 18 to under 23 at the beginning of each payment year; the 2027 cohort is not fixed by the 2026 birth-year list. Växa is an application-based refund after reporting, not an automatic reduction of all first hires: employment must begin after 30 April 2024 and the business must meet the staffing-history test from 1 January 2024 or its later start. Check the exclusions, relevant de minimis rules and any earlier use in another business. Apply electronically for each calendar month within one year after that month. Actual worker and aid eligibility is not established by this reference table; use [sweden-payroll](sweden-payroll.md) before claiming it.
+
+The 2026 components of egenavgifter changed from 2025 (parental 2.60% to 2.00%, survivor's 0.60% to 0.30%, work injury 0.20% to 0.10%, allmän löneavgift 11.62% to 12.62%), but the total stays 28.97%. From 1 January 2026 the age for the 10.21% rate is 67 at the start of the year, not 66. Someone born 1959 turns 67 during 2026 and remains on the full age-based route for that year, unless the separately stated full-pension or sickness/activity-compensation exception applies.
 
 ## The taxable base
 
-**Start point.** The contribution base is the sum of the person's liable net incomes in the final tax decision, plus other liable net income computed as if earned by a Swedish resident (SAL 3 kap. 12 §). For a sole trader that is the business surplus after this year's schablonavdrag (NE box R47). Start from the tax-adjusted business result, not revenue, withdrawals or the bank balance, and keep a bridge from the accounts through every tax adjustment.
+**Start point.** The contribution base is the sum of the person's liable net incomes in the final tax decision, plus other liable net income computed as if earned by a Swedish resident (SAL 3 kap. 12 §). For a sole trader use the final liable surplus after the provisional deduction and all remaining applicable adjustments and exclusions; do not assume R42 minus R43 is always the final NE box R47. Start from the tax-adjusted business result, not revenue, withdrawals or the bank balance, and keep a bridge from the accounts through every tax adjustment.
 
 **Excluded from the base.**
 - Sickness and rehabilitation benefit (SAL 3 kap. 10 §). In N3A it goes in box 29.
 - Business receipts on which the payer owes employer contributions (SAL 3 kap. 11 §). Deduct that income less its costs. Where costs cannot be matched, split them in proportion to the two kinds of receipts. Report the excluded income and costs at point 10.5 of Inkomstdeklaration 1.
 - Pay for work under SEK 1,000 in the year from one payer, but only for income that is not business income (SAL 3 kap. 9 §).
+
+**Grouping.** The individual's sole-trader activities are normally one business; independently carried-on activities outside the EEA form a separate business (IL 14 kap. 12 §). Partnership shares are handled separately. Classify the activity and reconcile the proper business before applying the loss rule.
 
 **Losses.** A deficit in one business does not reduce a surplus in another business for contribution purposes (SAL 3 kap. 12 § second paragraph). A loss never produces negative contributions. Treat loss carry-forward in the income tax computation, not here.
 
@@ -75,7 +79,7 @@ The 2026 components of egenavgifter changed from 2025 (parental 2.60% to 2.00%, 
 1. NE box R40: add back last year's allowed schablonavdrag.
 2. NE box R41: deduct the egenavgifter actually charged for last year (from last year's final tax notice).
 3. NE box R42: surplus before this year's deduction.
-4. NE box R43: this year's schablonavdrag. Its base is R42 less sickness benefit and less income that counts as employment income for pension purposes (IL 16 kap. 30 §). Use 25% at the full rate, 10% where only 10.21% is due, 20% for passive business.
+4. NE box R43: this year's schablonavdrag. Its base is R42 less sickness benefit and less income counted as employment under SFB 59 kap. 8-13 §§, except income covered by the exceptions in 59 kap. 23 or 25 § (IL 16 kap. 30 §). Resolve that classification before using the deduction base. Use 25% at the full rate, 10% where only 10.21% is due, 20% for passive business.
 
 The schablonavdrag is a return adjustment, not a bookkeeping expense. Keep the before-deduction base and the final base as two separate numbers. Do the reconciliation in the return for the year after the business stops too. If a reassessment changes a year's schablonavdrag, change its reversal in R40 of the next return. If a reassessment changes the charged egenavgifter, adjust R41 in the return for the year the decision was made.
 
@@ -85,46 +89,50 @@ The schablonavdrag is a return adjustment, not a bookkeeping expense. Keep the b
 
 **Special deduction (Lag 2023:748 3 §).** Deduct 7.5% of the business part of the base, at most SEK 15,000, from egenavgifter first, then allmän löneavgift. Conditions: the business part of the base is over SEK 40,000 (exactly SEK 40,000 gives nothing); the person was under 67 at 1 January; and they are not on the 10.21%-only route under SAL 3 kap. 16 §. The total may not fall below the 10.21% old-age pension part. Never for passive income. Skatteverket applies it automatically. There is no first-years-of-business condition.
 
-**Regional deduction (Lag 2001:1170).** Applies to income from a fixed establishment inside the support area listed in the annex to the act. A postal address in a named county is not enough. Not for anyone paying only 10.21%. From 1 January 2026 it is not available for steel, lignite and coal; transport and related infrastructure; or a business mainly in finance and insurance or intra-group activity (4 §). It is de minimis aid: obtain the history of other aid before relying on it. Claim it at point 13.1 and give the NACE code at point 13.2 of Inkomstdeklaration 1, ticking the agriculture or fisheries boxes where they apply. For a handelsbolag, the partners' combined relief is capped at SEK 85,200 and split in proportion to taxable shares; employer-side regional relief shares that cap (6-6 a §§). If eligibility evidence is missing, report the charge before regional relief and list the open claim.
+**Regional deduction (Lag 2001:1170): eligibility hold.** The Swedish percentage, cap and support-area annex are established, but the incorporated EU aid conditions in 6 c § have not been fully established here. Do not claim a regional deduction from this Guide until the applicable aid regime, sector, other aid and remaining conditions have been checked. The rule applies to income from a fixed establishment inside the support area listed in the annex to the act. A postal address in a named county is not enough. Not for anyone paying only 10.21%. From 1 January 2026 it is not available for steel, lignite and coal; transport and related infrastructure; or a business mainly in finance and insurance or intra-group activity (4 §). It is de minimis aid: obtain the history of other aid before relying on it. Claim it at point 13.1 and give the NACE code at point 13.2 of Inkomstdeklaration 1, ticking the agriculture or fisheries boxes where they apply. For a handelsbolag, the partners' combined relief is capped at SEK 85,200 and split in proportion to taxable shares; employer-side regional relief shares that cap. An owner who also claims employer-side regional relief has an aggregate SEK 85,200 annual ceiling; do not treat the owner and staff caps as independent (6-6 a §§). The full annex also includes specified municipalities and parts of municipalities, with territorial parishes defined as at 31 December 1999. Check the actual establishment against that annex; a county name alone is insufficient. Report the charge before regional relief while eligibility is unresolved. The ordering and combined floor where the owner also claims the 2023:748 deduction remain unconfirmed; do not subtract both independently.
 
-**Allmän pensionsavgift base.** The fee is 7% of income from employment and of income from other gainful work, which includes active business income (Socialförsäkringsbalk 59 kap. 14 §). Passive business income is not in it. Round each income type down to the nearest SEK 100. Ignore total income above SEK 673,038, cutting business income first. Round the fee to the nearest SEK 100, with SEK 50 rounded down (Lag 1994:1744 3 §). Skatteverket sets the base in the final tax decision (5 §). The fee is not deductible; it is credited in full against income tax (IL 67 kap. 4 §). The credit cannot exceed municipal and state income tax plus property tax and fee.
+**Allmän pensionsavgift base.** Build this separately from the egenavgift base. For the ordinary current-law route, the fee is 7% of employment income and other gainful-work income under SFB 59 kap., where the person is liable to income tax on it. Active business is included, with the incorporated conditions in 59 kap. 15-21 §§; replacement benefits can also count, although excluded from egenavgifter. Apply the SFB chapter 59 category definitions and exclusions, including its per-source SEK 1,000 exclusions; do not assume every business receipt or benefit is pension-fee income. Passive business is not active business income. The fee does not apply below 42.3% of the price base amount or to the specified income-related sickness/activity compensation. For employment income, deduct work expenses net of reimbursement only to the extent they exceed SEK 5,000. Do not treat an egenavgift calculation as proof of this separate fee base. Round each income type down to the nearest SEK 100. Ignore total income above SEK 673,038, cutting business income first. Round the fee to the nearest SEK 100, with SEK 50 rounded down (Lag 1994:1744 3 §). Skatteverket sets the base in the final tax decision (SFL 56 kap. 3 § 5). The separate income-tax deductibility question is not established by the fee-base and credit provisions quoted here; do not treat the pension fee as an additional business deduction from this calculation alone. The pension-fee credit requires the owner's fee to be paid within the SFL 62 kap. 17 § period (IL 67 kap. 4 §). The credit cannot exceed the available municipal and state income tax plus property tax and fee, in the statutory credit order. People born 1937 or earlier have a preserved older pension-fee provision whose outcome is not established here: Check this point with one of our partner accountants. This separate fee question does not change the established zero egenavgift rate for that cohort.
 
 ## Deadlines and filing
 
 | Step | Date for income year 2026 | Source |
 |---|---|---|
-| Preliminary tax decision (F-skatt or special A-skatt) for the year | By 20 January 2026; nothing is debited under SEK 2,400 | SFL 55 kap. 2 § |
-| Default preliminary tax | 110% of the last final tax (105% if that final tax was below the debited preliminary tax), unless a preliminary income declaration gives another figure | SFL 55 kap. 3 § |
-| Monthly F-skatt payments | Equal amounts from February 2026 to January 2027; due the 12th, but the 17th in January and August (12 August if VAT turnover is above SEK 40 million) | SFL 62 kap. 4 § |
+| Preliminary tax decision (F-skatt or special A-skatt) for the year | By 20 January 2026 for an existing liability; if liability arises later, as soon as possible. Nothing is debited under SEK 2,400 | SFL 55 kap. 2 § |
+| Default preliminary tax | 110% of the last final tax (105% if that final tax was below the debited preliminary tax), but not below the latest debited preliminary tax; a decision based on available information follows its own rules | SFL 55 kap. 3 § |
+| Monthly F-skatt payments | Equal amounts from February 2026 to January 2027; due the 12th, but the 17th in January and August (12 August if the VAT taxable base, excluding intra-EU acquisitions and imports, is estimated above SEK 40 million) | SFL 62 kap. 4 § |
 | New business deferral | First payment pushed back three months on request; not if the decision comes after the year ends, the business was taken over, the person already runs a business, or special reasons argue against it | SFL 62 kap. 7 § |
 | Seasonal business | Payments only in the months the business runs, on request | SFL 62 kap. 6 § |
 | Preliminary income declaration when final tax will exceed debited tax | Mandatory when the gap is significant (Skatteverket: about 30% and at least one price base amount) or the financial year changed without permission; within 14 days; not needed in the last month of the year. Can be filed until six months after the year ends | SFL 28 kap. 4-5 §§; Skatteverket preliminärskatt page |
 | Extra payment to avoid cost interest on a shortfall above SEK 30,000 | On the tax account by 12 February 2027 | SFL 65 kap. 4 and 6 §§ |
 | Inkomstdeklaration 1 with NE or N3A | Due 2 May 2027, a Sunday, so a return filed on Monday 3 May 2027 is on time | SFL 32 kap. 1 §; Lag (1930:173) om beräkning av lagstadgad tid 2 § |
 | Final tax decision | Fixes egenavgifter, allmän löneavgift, särskild löneskatt and the allmän pensionsavgift base | SFL 56 kap. 3 § point 5 and 6 § points 2, 4, 6 |
-| Payment of tax still owed | The due date that falls next after 90 days from the final tax decision | SFL 62 kap. 8 § |
+| Payment of tax still owed | The first statutory due date after 90 days from the ordinary final tax decision; use the actual notice. Reassessments and separately decided charges can have a different 30-day rule | SFL 62 kap. 8 § |
 | Pension fee counted as paid | Credited in proportion to preliminary tax paid; later payments count until the end of June in the second year after the income year; fees still unpaid then are not taken out | SFL 62 kap. 17 § |
+
+A business declaration-helper may apply for an extension for an individual or estate; SFL 36 kap. 3 § requires it subject to the prior-mismanaged-extension exception, with a maximum of 15 June. This does not itself grant an extension or establish a future agent calendar. Ordinary special-reason extensions under 36 kap. 2 § normally stop at 31 May, except for exceptional reasons. Use the actual extension decision.
 
 Pay what the preliminary tax decision says, not an amount derived from the estimated egenavgifter alone: the decision also covers income tax. Keep paying under the current decision until a new one arrives.
 
 ## Penalties and interest
 
 - **Late return (förseningsavgift).** SEK 1,250 for an individual's income return. A second fee is charged if the return is still missing three months after the due date, and a third after a further two months (SFL 48 kap. 1, 6-7 §§). A person living abroad on the due date who files by 31 May pays no fee (48 kap. 3 §).
-- **Incorrect information (skattetillägg).** 40% of the income tax that would have been lost (SFL 49 kap. 11 § with 56 kap. 3 § 1); 10% where the error is only one of timing (49 kap. 13 §). There is no skattetillägg on egenavgifter, on the self-employed allmän löneavgift or on the allmän pensionsavgift: SFL treats them as avgifter (2 kap. 2 §), and 49 kap. 3 § charges skattetillägg only on employer contributions under SAL 2 kap., the employer allmän löneavgift and the kommunal fastighetsavgift. There is none on särskild löneskatt on passive business either (49 kap. 2 §). Under-reported business income therefore draws the 40% surcharge on the extra income tax only.
-- **Cost interest (kostnadsränta).** Basränta 2.5% from 1 December 2024 (Skatteverket). Final tax owed carries interest at the basränta from 13 February 2027. On up to SEK 30,000 there is no interest from 13 February to 3 May 2027 (SFL 65 kap. 4 and 6 §§). Late payment after a due date carries basränta plus 15 points, now 17.5% (65 kap. 13 §). Cost interest is not deductible.
+- **Incorrect information (skattetillägg).** 40% of the income tax that would have been lost (SFL 49 kap. 11 § with 56 kap. 3 § 1); 10% where the error is only one of timing (49 kap. 13 §). There is no skattetillägg on egenavgifter, on the self-employed allmän löneavgift or on the allmän pensionsavgift: SFL treats them as avgifter (2 kap. 2 §), and 49 kap. 3 § charges skattetillägg only on employer contributions under SAL 2 kap., the employer allmän löneavgift and the kommunal fastighetsavgift. There is none on särskild löneskatt on passive business either (49 kap. 2 §). Where a chargeable incorrect statement affects ordinary income tax, the 40% rule concerns that tax, not these owner contributions. It is not an automatic penalty on every adjustment: apply the definition of incorrect information, the matching-information, own-initiative-correction and insignificant-tax exceptions, and the full or partial unfairness relief (49 kap. 4-5, 10 §§; 51 kap. 1 §).
+- **Cost interest (kostnadsränta).** The authority's rates read on 2 December 2026 are basränta 2.5% and high cost interest 17.5%, effective from 1 December 2024; they may change during the year. Ordinary final tax owed carries interest at the then-applicable basränta from 13 February 2027. On up to SEK 30,000 there is no interest from 13 February to 3 May 2027 (SFL 65 kap. 4 and 6 §§). Late payment after a due date carries basränta plus 15 points until the specified debt-enforcement registration, then basränta (65 kap. 13 §). Do not assume the current numerical rates remain unchanged in 2027. Cost interest is not deductible.
 - **Unpaid pension fee.** A fee not paid in time is not taken out, but the tax credit is lost (IL 67 kap. 4 §; SFL 62 kap. 17 §).
 
 ## Cross-border points
 
 - Egenavgifter are due on liable income from work in Sweden, and on work abroad only while the person is covered by Swedish social insurance under EU/EEA rules or a social security agreement (SAL 3 kap. 2 §). EU law and agreements override the Act (SAL 1 kap. 3 §).
-- Tax residence alone does not decide coverage. Before charging Swedish rates for work outside Sweden, or before leaving income out, get the coverage certificate (A1 within the EU/EEA) with its dates and covered activities. Keep foreign-covered income separate. Do not treat an unconfirmed claim of foreign coverage as an exemption.
+- Tax residence alone does not decide coverage. Before charging Swedish rates for work outside Sweden, or before leaving income out, establish the applicable social-insurance system and obtain the relevant decision or certificate, including A1 where applicable, with its dates and covered activities. Keep foreign-covered income separate. Do not treat an unconfirmed claim of foreign coverage as an exemption.
 - Where the person is covered in Sweden, income earned abroad still enters the base, computed as if earned by a Swedish resident (SAL 3 kap. 12 § point 2).
-- An independent business carried on outside the EEA is always passive (IL 2 kap. 23 §), so it carries no egenavgifter. Särskild löneskatt under SLF 2 § reaches passive business "här i landet" (in Sweden) only.
+- An independent business carried on outside the EEA is passive for income-tax classification (IL 2 kap. 23 §). That classification alone does not establish an egenavgift exemption: Swedish-insured proprietors can owe egenavgifter on foreign business income. Apply the SAL coverage, actual-work and foreign-base rules separately. Särskild löneskatt under SLF 2 § reaches passive business "här i landet" (in Sweden) only; do not substitute that territorial exclusion for the social-insurance test.
 - Residence, SINK and treaty points are in [se-cross-border](se-cross-border.md).
 
 ## Worked examples
 
-**Example 1: ordinary sole trader.** Born 1985, active business, 7 waiting days, no other income, no regional relief. Surplus before this year's deduction (R42) SEK 400,000. Schablonavdrag 25% = SEK 100,000, so the contribution base (R47) is SEK 300,000. Gross egenavgifter 300,000 × 28.97% = SEK 86,910. The business base is above SEK 40,000, so the special deduction is the lower of 7.5% × 300,000 = SEK 22,500 and SEK 15,000: SEK 15,000. Egenavgifter are SEK 71,910, above the 10.21% floor of SEK 30,630. Allmän pensionsavgift 7% × 300,000 = SEK 21,000, credited in full against income tax. Next year R40 adds back 100,000 and R41 deducts 71,910, a net SEK 28,090 added to the 2027 result.
+These are conditional ordinary Swedish-coverage calculations using the stated rate route, with no additional base exclusions or fee-base adjustments. The supplied profit is not evidence that these eligibility conditions, timely payment or creditable tax have been established.
+
+**Example 1: ordinary sole trader.** Born 1985, active business, 7 waiting days, no other income, no regional relief. Surplus before this year's deduction (R42) SEK 400,000. Schablonavdrag 25% = SEK 100,000, so the contribution base (R47) is SEK 300,000. Gross egenavgifter 300,000 × 28.97% = SEK 86,910. The business base is above SEK 40,000, so the special deduction is the lower of 7.5% × 300,000 = SEK 22,500 and SEK 15,000: SEK 15,000. Egenavgifter are SEK 71,910, above the 10.21% floor of SEK 30,630. Allmän pensionsavgift 7% × 300,000 = SEK 21,000. A full credit requires timely payment and enough creditable tax; those conditions must be established separately. Next year R40 adds back 100,000 and R41 deducts 71,910, a net SEK 28,090 added to the 2027 result.
 
 ```oa-check
 name: Sweden sole trader, R42 SEK 400,000, born 1985 (2026)
@@ -149,7 +157,7 @@ expected:
   next_year_net_addback: 28090.00
 ```
 
-**Example 2: 30 waiting days and the pension fee ceiling.** Born 1980, active business, 30 waiting days chosen for the whole of 2026, no other income. R42 SEK 1,000,000. Schablonavdrag 25% = SEK 250,000; base SEK 750,000. Sickness part: 592,000 × 3.34% = SEK 19,772.80, plus (750,000 − 592,000) × 3.64% = SEK 5,751.20, total SEK 25,524. Other components 25.33% × 750,000 = SEK 189,975. Gross SEK 215,499. The special deduction is capped at SEK 15,000, giving SEK 200,499. The pension fee ignores income above 8.07 × 83,400 = SEK 673,038: 7% of that is SEK 47,112.66, rounded to SEK 47,100.
+**Example 2: 30 waiting days and the pension fee ceiling.** Born 1980, active business, 30 waiting days chosen for the whole of 2026, no other income. R42 SEK 1,000,000. Schablonavdrag 25% = SEK 250,000; base SEK 750,000. Sickness part: 592,000 × 3.34% = SEK 19,772.80, plus (750,000 − 592,000) × 3.64% = SEK 5,751.20, total SEK 25,524. Other components 25.33% × 750,000 = SEK 189,975. Gross SEK 215,499. The special deduction is capped at SEK 15,000, giving SEK 200,499 before any separately established regional relief. The pension fee ignores income above 8.07 × 83,400 = SEK 673,038: 7% of that is SEK 47,112.66, rounded to SEK 47,100.
 
 ```oa-check
 name: Sweden sole trader, 30 waiting days, R42 SEK 1,000,000 (2026)
@@ -176,7 +184,26 @@ expected:
   pension_fee: 47100.00
 ```
 
+The worked amounts and the following boundary amounts are unrounded calculation illustrations; use the final assessment and any applicable rounding for the amount actually charged.
+
 Boundary checks from the law: a base of SEK 999 gives no egenavgifter, and SEK 1,000 gives SEK 289.70. A base of exactly SEK 40,000 gets no special deduction (SEK 11,588 gross); at SEK 40,100 the deduction is SEK 3,007.50. A passive owner born 1956 with a base of SEK 100,000 pays SEK 24,260 särskild löneskatt, with no age rate and no special deduction. A person born 1958 with an active base of SEK 180,000 pays SEK 18,378 and gets no special deduction.
+
+
+### Preserved earlier 2026 input checks
+
+These retain the pre-revision facts and calculation outputs. They are conditional worksheets, not findings that a client meets the coverage, full-component, pension or relief tests. Unless specified, the ordinary active-business examples assume Swedish coverage, seven waiting days and no regional relief; figures are before assessment rounding.
+
+| Earlier check and retained input | Conditional result |
+|---|---|
+| Born 1985; active; profit before provisional deduction SEK 200,000 | Deduction 50,000; base 150,000; gross 43,455; special deduction 11,250; combined charge 32,205 |
+| Special-deduction boundary: bases 40,000 and 40,100 | At 40,000: gross 11,588, no deduction. At 40,100: gross 11,616.97, deduction 3,007.50, remainder 8,609.47 |
+| Contribution boundary: bases 999 and 1,000 | No charge at 999; unrounded 289.70 at 1,000 |
+| Born 1958; active; profit before deduction 200,000 | 10% provisional deduction 20,000; base 180,000; pension-only charge 18,378; no special deduction |
+| Passive business in Sweden; profit before deduction 200,000 | 20% provisional deduction 40,000; base 160,000; särskild löneskatt 38,816 |
+| Whole-year 30-day choice; established base 600,000 | Sickness 592,000 × 3.34% + 8,000 × 3.64% = 20,064; other components 151,980; gross 172,044; special deduction 15,000; remainder 157,044 before regional relief |
+| Partnership: prior allowed deduction 50,000; allocated assessed charge 32,205 | Reverse 50,000, deduct 32,205: net upward adjustment 17,795. Allocate a multi-business charge before using this result |
+| Passive owner born 1956; base 100,000 | Särskild löneskatt 24,260; no active-business age rate or special deduction |
+| Sole-trader loss 30,000 plus a separate partnership surplus or salary | No negative contributions and no reduction of the separate partnership contribution base. Employment payroll remains separate |
 
 ## Ask the client first
 
@@ -191,7 +218,9 @@ Working paper output: income year; classification and coverage evidence; base be
 
 ## Sources
 
-| Source | URL | Read on |
+The dates below record the earlier selected 24 October research, not a fresh whole-instrument read. The 14 November pass checked selected citation/figure misses. On 2 December 2026, the relevant complete clauses and authority passages were read as scoped below; unread incorporated EU conditions, the older pension-fee rule and future administrative decisions remain unconfirmed.
+
+| Source | URL | Earlier recorded read date |
 |---|---|---|
 | Socialavgiftslag (2000:980), 1 kap. 3 §, 2 kap. 14, 26-27 §§, 3 kap. 1-17 §§, transitional rules points 5-6 and 2025:1362 | https://data.riksdagen.se/dokument/sfs-2000-980.text | 2026-10-24 |
 | Lag (1994:1920) om allmän löneavgift, 1-3 and 6 §§ | https://data.riksdagen.se/dokument/sfs-1994-1920.text | 2026-10-24 |
@@ -210,4 +239,8 @@ Working paper output: income year; classification and coverage evidence; base be
 | Skatteverket, preliminärskatt för företag och föreningar (significant difference, six-month limit) | https://www.skatteverket.se/foretag/skatterochavdrag/skattekontobetalaochfatillbaka/preliminarskattforforetagochforeningar.4.233f91f71260075abe8800010616.html | 2026-10-24 |
 | Skatteverket, ränta på skattekontot (basränta 2.5%, high rate 17.5%) | https://www.skatteverket.se/rantapaskattekontot | 2026-10-24 |
 
-Not yet confirmed: the support-area annex to Lag 2001:1170 was not listed here, and the de minimis conditions in its 6 c § were not worked through; the statutory basis of the sickness rates for waiting periods other than 7 days (SAL 3 kap. 17 § delegates them; the figures are Skatteverket's); the statutory basis of the 10% schablonavdrag on the 10.21% route (IL sets only the 25% and 20% maximums); the later filing date for returns filed through a tax agent; and how the regional and special deductions interact when both apply to the same base.
+Completed scoped reads, 2 December 2026: SAL 1 kap. 1-10 §§, 2 kap. 1-27 §§ and 3 kap. 1-17 §§ with the necessary age/component transitions; levy 1-3 and 6 §§; SLF 2-3 §§; special-deduction law 1-3 §§ and transitions; regional law 1-7 §§, the full annex and 2025:1338 transition; the complete applicable 2026 egenavgifter tables and waiting, provisional-deduction and reconciliation guidance; N3A boxes 25-30; the native preliminary-tax and classification passages; and matching complete IL, SFL, pension and SFB clauses supplied by the related Guides. The pension-fee base relies on SFL 56 kap. 3 §, not a newly read pension-law 5 §. The sickness-rate and 10% provisional-deduction figures are the authority's express 2026 guidance, not invented statutory percentages. Agent extension is the statutory maximum subject to decision, not a confirmed future filing calendar.
+
+Classification guidance: https://www.skatteverket.se/foretag/drivaforetag/foretagsformer/enskildnaringsverksamhet/inkomstavnaringsverksamhet.4.361dc8c15312eff6fd2b612.html (selected passages read 2026-12-02). Statutory agent extensions: SFL 36 kap. 1-3 §§ (read 2026-12-02).
+
+Not yet confirmed: the separate pension-fee non-deductibility assertion from the earlier version lacks an explicit operative quotation in this assessment; the complete incorporated EU aid conditions needed for regional relief under 6 c § and an actual eligible claim; the combined regional/special-deduction calculation where both apply; and the preserved older pension-fee provision for those born 1937 or earlier. Regional relief is non-usable here until its open conditions are settled. For the separately scoped older pension-fee or complex combined-relief case: Check this point with one of our partner accountants.
