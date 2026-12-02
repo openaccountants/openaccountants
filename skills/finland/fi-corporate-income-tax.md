@@ -179,7 +179,7 @@ The linked Vero return, Form 6B, depreciation, detailed broadcasting-tax section
 | [Vero broadcasting/media fee][yle]; [detailed broadcasting guidance][yle-detail] | Mainland/Åland and expense timing | 2026-10-26 |
 | [Vero instalments][instalments]; [calendar][calendar]; [interest][interest-guide] | Payments and 2026 interest | 2026-10-26 |
 
-Not yet confirmed: proposals only, not 2026 law and not to be applied: an announced 18% corporate rate from 2027 and a 25-year loss carry-forward period (not found enacted in Finlex at the 27 Oct 2026 pack review). Also not covered: separately scoped specialist incentives, reorganisations, financial-sector/fund treatment, final foreign subsidiary losses, CFC/hybrid and minimum-tax computations. Fresh independent whole-pack review is pending. No named professional sign-off is claimed.
+Not yet confirmed: the 27 October 2026 pack review recorded an announced 18% corporate rate from 2027 and a proposed 25-year loss carry-forward period without finding enacted provisions at that time. This is historical evidence only: it establishes neither their current enactment status nor a usable 2027 calculation. Both future-year topics are outside this 2026 computation. Also not covered: separately scoped specialist incentives, reorganisations, financial-sector/fund treatment, final foreign subsidiary losses, CFC/hybrid and minimum-tax computations. The completed prior pack review is reused for unchanged content. No named professional sign-off is claimed.
 
 [input-vat]: https://www.vero.fi/en/businesses-and-corporations/taxes-and-charges/vat/deducting-vat-on-purchases/
 [income-law]: https://www.finlex.fi/fi/lainsaadanto/1992/1535
