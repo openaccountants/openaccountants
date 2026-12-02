@@ -1,7 +1,7 @@
 ---
 name: se-cross-border
 description: "Use when a person or company crosses the Swedish border for tax. Covers unlimited tax liability for individuals (living in Sweden, a stay of six months in a row, or an essential connection after leaving, presumed for five years for citizens and people who lived here ten years), company residence by registration, the expert tax relief (25% of pay tax-free for up to seven years, 2026 pay floor SEK 88,801 a month, apply within three months), SINK at 22.5% for non-residents in 2026 (20% from 2027) and the option to be taxed as a resident, the ten-year rule on shares for people who leave, company exit taxation and the EEA payment deferral, kupongskatt at 30% on dividends, and EU social security. Tax year 2026. Trigger on: moving to Sweden, leaving Sweden, non-resident, expat, expertskatt, SINK, kupongskatt, exit tax Sweden, väsentlig anknytning, A1. Out of scope: se-income-tax, se-capital-gains, sweden-payroll, se-social-contributions."
-version: 0.4
+version: 0.5
 jurisdiction: SE
 tax_year: 2026
 last_updated: 2026-12-02
@@ -12,7 +12,7 @@ domain: cross-border
 type: situation-rules
 ---
 
-# Sweden: cross-border tax for people and companies v0.4 (2026)
+# Sweden: cross-border tax for people and companies v0.5 (2026)
 
 Built from the law. Not yet approved.
 
@@ -24,7 +24,7 @@ Detail lives elsewhere. Read [se-income-tax](se-income-tax.md) for income tax on
 
 ### Individuals: unlimited and limited tax liability
 
-Swedish residence is not decided by a single annual day count. A person is unlimited taxable (obegränsat skattskyldig) if they (3 kap. 3 § IL):
+The ordinary tests below are subject to the special limited-liability rules in 3 kap. 17 § 2–4 IL for non-Swedish foreign mission or career-consulate personnel who were limited taxable when taking that role, their non-Swedish spouse and children under 18 living with them, and non-Swedish personal servants living with them. Establish those conditions before applying an ordinary residence conclusion. Swedish residence is not decided by a single annual day count. A person is unlimited taxable (obegränsat skattskyldig) if they (3 kap. 3 § IL):
 
 1. are resident (bosatt) in Sweden: Skatteverket reads this as having their real home here, and such a person should be registered in the population register;
 2. stay in Sweden on a lasting basis (stadigvarande vistelse): Skatteverket's rule is a stay of at least six months in a row, and short trips home do not break it; or
@@ -36,7 +36,7 @@ Swedish residence is not decided by a single annual day count. A person is unlim
 
 Everyone else is limited taxable (begränsat skattskyldig, 3 kap. 17 § IL).
 
-**No split-year rule in the statute.** Liability runs from the day a person becomes resident or starts a lasting stay, and ends when they are no longer resident and have no essential connection. Income before arrival or after departure is taxed only if it is Swedish-source income caught by the limited liability rules. A resident who works abroad can be exempt on that pay under the six-month rule (taxed in the work country) or the one-year rule (3 kap. 9 § IL).
+**Arrival and departure during the year.** Liability runs from the day a person becomes resident or starts a lasting stay, and ends when they are no longer resident and have no essential connection. Income before arrival or after departure is taxed only if it is Swedish-source income caught by the limited liability rules. Employment abroad for at least six months can qualify to the extent the pay is taxed in the work country, provided that taxation does not contravene that country’s law or the treaty. For at least one year in the same country, the exemption can also apply where non-taxation follows local law or administrative practice or an agreement other than a tax treaty; this one-year rule excludes employment by the state, regions, municipalities or Church of Sweden parishes except service exports; it also excludes European Parliament mandates. Qualifying temporary breaks must not fall at the start or end of the foreign employment; Swedish breaks are limited to six days per complete month or 72 days in an employment year (3 kap. 9–10 §§ IL).
 
 ### Companies
 
@@ -52,8 +52,8 @@ A legal person is unlimited taxable if it counts as Swedish by registration or, 
 | SINK monthly allowance on social insurance pensions | SEK 3,799 a month (1/12 of 0.77 price base amount) | 2026 | [Skatteverket: belopp och procent 2026](https://www.skatteverket.se/privat/skatter/beloppochprocent/2026.4.1522bf3f19aea8075ba21.html) |
 | Non-resident opting to be taxed under IL: municipal tax | 32.38% (average municipal rate) | 2026 | [Skatteverket: belopp och procent 2026](https://www.skatteverket.se/privat/skatter/beloppochprocent/2026.4.1522bf3f19aea8075ba21.html) |
 | State income tax on earned income | 20% above taxable earned income of SEK 643,000 (skiktgräns) | 2026 | [Skatteverket: belopp och procent 2026](https://www.skatteverket.se/privat/skatter/beloppochprocent/2026.4.1522bf3f19aea8075ba21.html) |
-| Basic deduction (under 66) | SEK 17,400 at high incomes, up to SEK 45,600 | 2026 | [Skatteverket: belopp och procent 2026](https://www.skatteverket.se/privat/skatter/beloppochprocent/2026.4.1522bf3f19aea8075ba21.html) |
-| Tax on capital income (incl. ten-year rule gains and Swedish rental income of individuals) | 30% | 2026 | [Skatteverket: belopp och procent 2026](https://www.skatteverket.se/privat/skatter/beloppochprocent/2026.4.1522bf3f19aea8075ba21.html) |
+| Basic deduction (under 66 at the start of the income year) | SEK 17,400 at high incomes, up to SEK 45,600 | 2026 | [Skatteverket: belopp och procent 2026](https://www.skatteverket.se/privat/skatter/beloppochprocent/2026.4.1522bf3f19aea8075ba21.html) |
+| Tax on capital income (including ten-year gains assessed as capital and Swedish private-housing rental income) | 30% | 2026 | [Skatteverket: belopp och procent 2026](https://www.skatteverket.se/privat/skatter/beloppochprocent/2026.4.1522bf3f19aea8075ba21.html) |
 | Expert tax relief | 25% of pay tax-free, for up to 7 years | 2026 | [11 kap. 22-23 §§ IL](https://data.riksdagen.se/dokument/sfs-1999-1229.text); [Forskarskattenämnden](https://forskarskattenamnden.se/andra-sprak/taxation-of-research-workers-board/about-tax-relief) |
 | Expert relief pay floor | more than 1.5 x price base amount a month: at least SEK 88,801 for work starting in 2026 (price base amount SEK 59,200); SEK 89,401 for 2027 starts | 2026 | [Forskarskattenämnden: remuneration rate](https://forskarskattenamnden.se/andra-sprak/taxation-of-research-workers-board/conditions-for-tax-relief/remuneration-rate) |
 | Company income tax (also the rate on company exit gains) | 20.6% | 2026 | [65 kap. 10 § IL](https://data.riksdagen.se/dokument/sfs-1999-1229.text); [Skatteverket: belopp och procent 2026](https://www.skatteverket.se/privat/skatter/beloppochprocent/2026.4.1522bf3f19aea8075ba21.html) |
@@ -76,9 +76,9 @@ Departure alone does not charge unrealised gains on an individual's private hold
 
 **SINK exemptions (SINK 6 and 6 a §§).** Pay from an employer other than the Swedish state, a municipality or a region is exempt where the person is in Sweden no more than 183 days in a 12-month period, the employer is not resident here, and the pay is not borne by a Swedish permanent establishment. This does not apply to hired-out labour, except work of up to 15 days in a row and 45 days a year. On a temporary employment in Sweden, employer reimbursement of travel to Sweden at the start and home at the end, and of lodging while working here, is also exempt, as is income a treaty exempts.
 
-**Choosing IL instead of SINK (SINK 4 §).** A non-resident can ask to be taxed under IL for the year. They then pay the average municipal rate (32.38% for 2026) and state tax. If at least 90% of their earned income for the year comes from Sweden, they get the basic deduction and the job tax credit. ([Skatteverket: belopp och procent 2026](https://www.skatteverket.se/privat/skatter/beloppochprocent/2026.4.1522bf3f19aea8075ba21.html)) How those are computed is in [se-employee-income-tax](se-employee-income-tax.md).
+**Choosing IL instead of SINK (SINK 4 §).** A non-resident can ask to be taxed under IL for the year. They then pay the average municipal rate (32.38% for 2026) and state tax. The basic deduction uses the earned-income-surplus test in 63 kap. 2 § IL, not gross receipts. The job tax credit has its own applicable earned-income conditions; Skatteverket states that at least 90% of total earned income must be assessed under IL and included in a Swedish final-tax decision. ([Skatteverket: belopp och procent 2026](https://www.skatteverket.se/privat/skatter/beloppochprocent/2026.4.1522bf3f19aea8075ba21.html)) How those are computed is in [se-employee-income-tax](se-employee-income-tax.md).
 
-**The ten-year rule (3 kap. 19 § IL).** A limited taxpayer is taxed on a gain on shares and similar rights (delägarrätter, 48 kap. 2 § IL) and on interests in Swedish partnerships, if they lived in Sweden or stayed here on a lasting basis at any time in the calendar year of the sale or the ten calendar years before. Units in investment funds and special funds are outside the rule, and so are shares held in an investment savings account (ISK), with narrow exceptions set out in 3 kap. 19 §. Foreign company shares are caught only if acquired while the person was unlimited taxable. A tax treaty can limit or remove the right to tax.
+**The ten-year rule (3 kap. 19 § IL).** A limited taxpayer is taxed on a gain on shares and similar rights (delägarrätter, 48 kap. 2 § IL) and on interests in Swedish partnerships, if they lived in Sweden or stayed here on a lasting basis at any time in the calendar year of the sale or the ten calendar years before. Units in investment funds and special funds are outside the rule, and so are shares held in an investment savings account (ISK), with narrow exceptions set out in 3 kap. 19 §. Interests in foreign fiscally transparent legal persons are also covered. Foreign-issued rights and foreign fiscally transparent interests normally require acquisition while unlimited taxable; replacement rights retain the original acquisition time. That acquisition restriction does not apply to foreign rights or interests replacing Swedish rights or Swedish partnership interests. The ten-year rule applies regardless of income class, so classify the gain before applying the 30% capital-income rate. A tax treaty can limit or remove the right to tax.
 
 **Expert tax relief (11 kap. 22-23 a §§ IL).** For specialist or qualified research/development work that is hard to recruit for in Sweden, or a company-management/key-person role, the person does not take up:
 
@@ -135,7 +135,7 @@ Lena is a German software architect with no earlier link to Sweden. A Swedish co
 - State income tax: 20% of (807,600 minus 643,000) = SEK 32,920.
 - Municipal tax at the 2026 average rate of 32.38%: SEK 261,500.88. Her actual municipality's rate applies, and the job tax credit and other credits come off; see [se-employee-income-tax](se-employee-income-tax.md).
 - Without the relief, taxable earned income would be SEK 1,082,600 and state tax SEK 87,920. The relief cuts state tax by SEK 55,000 and the municipal tax base by SEK 275,000.
-- Had she earned substantial pay abroad in January, her basic deduction would instead be one twelfth of 0.293 price base amount for each month of unlimited liability (63 kap. 4 § first paragraph IL), and the foreign pay itself would be outside Swedish tax.
+- Had her earned-income surplus abroad in January been sufficient that the Swedish surplus was not exclusively or almost exclusively her total Swedish and foreign earned-income surplus, her basic deduction would instead be one twelfth of 0.293 price base amount for each calendar month or part-month of unlimited liability (63 kap. 4 § IL). The foreign pay would be outside Swedish tax only if it was not independently caught by the limited-liability source rules. No January amount or new tax result is assumed.
 
 ```oa-check
 name: Expert relief, SEK 100,000 a month from 1 February 2026
@@ -223,6 +223,8 @@ expected:
 | Read for the year-bound decision and one application per payer | https://www.skatteverket.se/privat/etjansterochblanketter/blanketterbroschyrer/blanketter/info/4350.4.3810a01c150939e893fbe71.html | 2026-11-16 |
 | Read for 110% table withholding before a SINK decision and applying the decision prospectively | https://www.skatteverket.se/foretag/arbetsgivare/internationellanstallning/anstallautlandskarbetskraftforarbeteisverige/sinksarskildinkomstskattforutomlandsbosatta.4.1657ce2817f5a993c3a5b98.html | 2026-11-16 |
 
+| Read for the separately completed native IL 3 kap. 3, 7–10, 17–19 §§; 63 kap. 2–5 §§, including both explicitly dated 3 a versions; and 65 kap. 3–5, 7, 8, 10 §§ in the consolidation through SFS 2026:1929. Selected clauses only, not a whole-Act read; the future 67-age version is not applied in 2026 | https://data.riksdagen.se/dokument/sfs-1999-1229.text | 2026-12-02 |
+
 Not yet confirmed: whether a changed work period for the same payer requires a replacement SINK application in every case (the old text imposed that universally); treaty rates on dividends for specific countries (read the treaty); the treaty tie-breaker order, which is the OECD model wording and must be read in each treaty; the events that end a company exit deferral beyond SFL 63 kap. 17 and 22 §§.
 
-Not yet confirmed for a filing outcome: complete applicable conditions for the expert exemption, remuneration floor and application; the Lena illustration assumes a granted decision. Also retain a non-usable hold on company residence and exit events/deferral, the ten-year instrument/exemption rules, foreign dividend/royalty exemptions and payer duties, registration exceptions, foreign-credit limitations, SINK source and expense exemptions, filing/interest conditions and A1 special-category rules until their complete applicable conditions are established. The ordinary residence tests, SINK/IL election and rates supported by the separately dated authority guidance remain available within that scope; no individual treaty, immigration or social-insurance determination is inferred.
+Not yet confirmed for a filing outcome: complete applicable conditions for the expert exemption, remuneration floor and application; the Lena illustration assumes a granted decision. Also retain a non-usable hold on company residence and exit events/deferral, foreign dividend/royalty exemptions and payer duties, registration exceptions, foreign-credit limitations, SINK source and expense exemptions, filing/interest conditions and A1 special-category rules until their complete applicable conditions are established. The ordinary residence tests, SINK/IL election and rates supported by the separately dated authority guidance remain available within that scope; no individual treaty, immigration or social-insurance determination is inferred.
