@@ -3,8 +3,8 @@ name: ie-freelance-intake
 description: ALWAYS USE THIS SKILL when a user asks for help preparing an Irish tax return AND mentions freelancing, self-employment, sole trader, LTD, contractor, or PSC in Ireland. Trigger on phrases like "Ireland tax return", "Form 11 Ireland", "Form 12 Ireland", "Irish sole trader", "Irish LTD CT1", "ROS Revenue Online Service", "self-assessment Ireland", "preliminary tax Ireland", "PRSI Class S", "USC Ireland", "Irish VAT registration", "Pillar Two QDMTT Ireland", or any similar phrasing where the user is an Irish tax resident self-employed individual, sole trader, partner, or small LTD director-shareholder. This is the REQUIRED entry point for the Irish freelance / SME workflow , every downstream skill in the stack (ie-income-tax-form11, ie-preliminary-tax, ie-prsi-class-s, ie-usc, ie-vat-return, ie-corporation-tax, ie-paye, ie-payroll, ie-cgt, ie-cat, ie-formation, ie-return-assembly) depends on this skill running first. Uses ask_user_input_v0-style structured questions. Irish tax residents only (full-year residents under Section 819 TCA 1997, plus the 280-day combined test). ALWAYS read this skill first when starting an Irish freelance / SME tax workflow.
 jurisdiction: IE
 tax_year: 2026
-last_updated: 2026-12-01
-version: 1.2
+last_updated: 2026-12-02
+version: 1.3
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
 domain: income-tax
@@ -538,7 +538,7 @@ expected:
 
 ### Case 2: Which VAT threshold applies to a mixed business
 
-Goods of EUR 80,000 with services of EUR 5,000 are 94.12% goods. The EUR 85,000 threshold applies only if these are qualifying goods rather than the standard/reduced-rate goods manufactured wholly or mainly from zero-rated materials and turnover of EUR 85,000 does not exceed it. This establishes only the current-year amount test: an election requires the previous year and all other gateways also to permit it. The original case supplies no previous-year amount, so none is invented. With services of EUR 12,000 the goods share is 86.96%, below 90%, so the goods threshold does not apply and turnover of EUR 92,000 is above every threshold in the table: registration is obligatory.
+Goods of EUR 80,000 with services of EUR 5,000 are 94.12% goods. The EUR 85,000 threshold applies only if these are qualifying goods rather than the standard/reduced-rate goods manufactured wholly or mainly from zero-rated materials and turnover of EUR 85,000 does not exceed it. This establishes only the current-year amount test. The previous-year turnover and separate accountability gateways determine whether registration is compulsory or optional; they do not impose a separate prohibition on registering. Where the small-supplier exception applies, an election can waive it, subject to the actual election and effective-date procedure. The original case supplies no previous-year amount, so none is invented. With services of EUR 12,000 the goods share is 86.96%, below 90%, so the goods threshold does not apply and turnover of EUR 92,000 is above every threshold in the table: registration is obligatory.
 
 ```oa-check
 name: Goods share of turnover, two service levels
