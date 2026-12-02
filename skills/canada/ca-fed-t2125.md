@@ -4,6 +4,7 @@ description: Use this skill whenever asked about Canadian self-employment busine
 version: 2.1
 jurisdiction: CA
 tax_year: 2025
+tax_year_notes: "2025–2026 return-filing period: 2025 business income uses the 2025 T2125 and Schedule 8, with the stated 2026 filing and payment dates; the separately held 2026 vehicle-limit application does not replace a 2025 acquisition limit."
 last_updated: 2026-11-30
 depends_on:
   - income-tax-workflow-base
