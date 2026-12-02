@@ -7,10 +7,10 @@ metadata:
   openaccountants_url: "https://www.openaccountants.com/skills/sg-income-tax"
   jurisdiction: "SG"
   tax_year: "2026"
-  last_updated: "2026-11-22"
+  last_updated: "2026-11-30"
 ---
 
-# Singapore self-employed income tax, 2026 income / YA 2027 v3.1
+# Singapore self-employed income tax, 2026 income / YA 2027 v3.2
 
 2026 income, ordinarily YA 2027, for resident sole proprietors and freelancers. Confirm the accounting basis period. The [IRAS calendar](https://www.iras.gov.sg/due-dates?dueYear=2027) gives 18 April 2027 as the filing deadline. The resident rate table applies from YA 2024. Section 5 covers the YA 2027 changes to deemed expenses and CPF cash top-up relief.
 
@@ -46,7 +46,7 @@ A foreign employee with a work pass valid for at least 1 year can be treated as 
 | --- | --- |
 | Tax residence unknown | STOP. Do not compute. |
 | GST status unknown | Hold GST/revenue split pending registration date and invoices; ask |
-| Vehicle type unknown | Private car (S-plate): no capital allowances and no running costs |
+| Vehicle type unknown | Hold capital allowances and running-cost deductions until the vehicle type and use are confirmed |
 | Business vs capital expenditure unclear | Capital: no deduction until confirmed as revenue |
 | Home office apportionment unknown | No deduction until a basis is confirmed |
 | Personal relief facts unknown | Apply only reliefs whose 2026 conditions are confirmed |
@@ -125,7 +125,7 @@ No Personal Income Tax Rebate is printed for YA 2027. The IRAS rebate page cover
 3. Confirm the accounting period. Most businesses end on 31 Dec, so the 2026 accounts feed YA 2027; a different year end feeds the YA after the year in which it ends ([IRAS basic guide for self-employed persons](https://www.iras.gov.sg/taxes/individual-income-tax/self-employed-and-partnerships/tax-obligations-of-self-employed-persons/basic-guide-for-self-employed-persons)).
 4. Reconcile invoices, settlement reports and receipts (Sections 3 and 8). Exclude output GST shown on the supply records. Check the effective registration date and the GST treatment of each supply. [IRAS GST rates](https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/basics-of-gst/current-gst-rates)
 5. Deduct the actual allowable expenses or the applicable deemed expenses. Check the industry-specific and YA 2027 broad-based FEDR conditions in Section 5.3. [IRAS business expenses and deductions](https://www.iras.gov.sg/taxes/individual-income-tax/self-employed-and-partnerships/business-expenses-and-deductions) · [IRAS FEDR](https://www.iras.gov.sg/taxes/individual-income-tax/self-employed-and-partnerships/business-expenses-and-deductions/fixed-expense-deduction-ratio-for-self-employed-persons-and-platform-workers)
-6. Claim capital allowances on qualifying plant and machinery under Section 19 or 19A of the Income Tax Act 1947 (Section 5.2; [IRAS capital allowances page](https://www.iras.gov.sg/taxes/corporate-income-tax/income-deductions-for-companies/claiming-allowances/capital-allowances)). Never on an S-plated private car.
+6. Claim capital allowances on qualifying plant and machinery under Section 19 or 19A of the Income Tax Act 1947. For motor vehicles, check the exclusions and exceptions in Section 5.2. [IRAS capital allowances](https://www.iras.gov.sg/taxes/corporate-income-tax/income-deductions-for-companies/claiming-allowances/capital-allowances)
 7. Report revenue and adjusted profit on Form B/B1 using the 2-line or 4-line statement for the revenue level (Section 5.5). [IRAS basic guide for self-employed persons](https://www.iras.gov.sg/taxes/individual-income-tax/self-employed-and-partnerships/tax-obligations-of-self-employed-persons/basic-guide-for-self-employed-persons)
 8. Deduct qualifying donations made in 2026 from statutory income to reach assessable income ([IRAS donations page](https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-reliefs-rebates-and-deductions/donations)).
 9. Deduct personal reliefs, each tested on 2026 facts, within the overall relief cap (Section 5.4; [IRAS tax reliefs page](https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-reliefs-rebates-and-deductions/tax-reliefs)). The result is chargeable income.
@@ -146,16 +146,16 @@ This is the deterministic pre-classifier. When a bank statement line matches a p
 | PayNow [sender name] / PAYNOW CREDIT | Potential business income | Verify invoice/purpose | PayNow linked to NRIC or UEN |
 | GIRO CREDIT [client] | Business income | Revenue | GIRO standing instruction payment from a client |
 | TT FROM [client] / TELEGRAPHIC TRANSFER | Business income | Revenue | Overseas client wire transfer |
-| STRIPE PAYOUT SG / STRIPE TRANSFER | Business income | Revenue, grossed up | Payout is net of Stripe fees: record gross revenue and the fee separately |
+| STRIPE PAYOUT SG / STRIPE TRANSFER | Potential business receipt | Reconcile settlement | Match the gross customer receipts, any refunds and the fees |
 | WISE TRANSFER IN / WISE CREDIT | Business income | Revenue | Wise international payout |
-| PAYPAL SG TRANSFER / PAYPAL CREDIT | Business income | Revenue, grossed up | PayPal payout, net of fees |
+| PAYPAL SG TRANSFER / PAYPAL CREDIT | Potential business receipt | Reconcile settlement | Match the gross customer receipts, any refunds and the fees |
 | SHOPEE PAY SETTLEMENT / SHOPEE PAYOUT | Business income | Revenue, grossed up | Shopee seller settlement |
 | CAROUSELL PAYOUT / CAROUSELL SETTLEMENT | Business income | Revenue | Carousell business seller payout |
 | GRAB FOR BUSINESS / GRABPAY SETTLEMENT | Business income | Revenue | GrabPay business payout; check whether FEDR applies (Section 5.3) |
 | CHEQUE DEPOSIT / CHQ DEP [ref] | Business income | Revenue | Client cheque |
 | SALARY CREDIT [employer] | Employment income | NOT business income | Separate source; Form IR8A |
-| INTEREST CREDIT / INT EARNED [bank] | Interest | NOT business income | IRAS treats bank interest as generally tax-exempt for individuals |
-| DIVIDEND FROM [company] | Dividends | NOT business income | IRAS treats dividends as generally tax-exempt for individuals |
+| INTEREST CREDIT / INT EARNED [bank] | Potential interest | Check the exemption | Verify the payer and interest type. [IRAS interest](https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/what-is-taxable-what-is-not/interest) |
+| DIVIDEND FROM [company] | Potential dividend | Check the exemption | Verify the source and how it was received. [IRAS dividends](https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/what-is-taxable-what-is-not/dividends) |
 | INCOME TAX REFUND / IRAS REFUND | EXCLUDE | Not income | Tax refund |
 | LOAN DRAWDOWN / LOAN DISBURSEMENT | EXCLUDE | Not income | Loan proceeds |
 
@@ -173,13 +173,13 @@ This is the deterministic pre-classifier. When a bank statement line matches a p
 | MRT / SBS TRANSIT / EZ-LINK | Travel | Allowable only in the course of business | Travel to and from home is private |
 | GOOGLE ADS / META / LINKEDIN | Advertising | Allowable | IRAS lists advertising costs as allowable |
 | AMAZON.SG [supplies] / CHALLENGER [office] | Stationery, supplies or equipment | Allowable if a running cost | Equipment is capital: Section 5.2 |
-| ADOBE / MICROSOFT 365 / NOTION / SLACK | Software subscription | Allowable | Owned software or a computer is capital: Section 5.2 |
+| ADOBE / MICROSOFT 365 / NOTION / SLACK | Software subscription | Business portion only | Check the capital allowance or statutory deduction rules for a purchase or licence. See Sections 5.2 and 6.3. |
 | CPFB [CPF BOARD] MEDISAVE | Own CPF | NOT a business expense | IRAS lists your own MediSave and CPF contributions as disallowable; claim CPF relief instead (Section 5.4) |
 | AIA / PRUDENTIAL / GREAT EASTERN / INCOME INSURANCE | Own life insurance | NOT a business expense | Private; Life Insurance Relief may apply (Section 5.4) |
 | IRAS INCOME TAX / IRAS NOA | EXCLUDE | Tax payment | Personal income tax is disallowable |
 | IRAS GST PAYMENT | EXCLUDE | GST payment | Not income tax |
 | BANK CHARGES / ADMIN FEE [DBS/OCBC/UOB] | Bank charges | Allowable if business account | Personal account: private |
-| STRIPE FEE / PAYPAL FEE / WISE FEE | Transaction fees | Allowable | Payment processing |
+| STRIPE FEE / PAYPAL FEE / WISE FEE | Transaction fees | Check business purpose | Deduct the supported fee incurred to earn business income |
 | HIRE PURCHASE / VEHICLE LOAN [bank] | Capital repayment | Principal NOT deductible | Hire purchase interest is allowable; the asset itself goes to capital allowances if it qualifies |
 | SHELL / ESSO / SPC / CALTEX [fuel] | Motor | Check the vehicle and use | Qualifying business vehicles and eligible driving businesses have their own rules (Section 6.2) |
 | PERSONAL WITHDRAWAL / OWN TRANSFER | EXCLUDE | Drawings | Not a business expense |
@@ -192,7 +192,7 @@ This is the deterministic pre-classifier. When a bank statement line matches a p
 | Office phone / tablet | 1-year write-off if a low-value asset, Section 19A(10A); otherwise 3 years or working life | Low-value limit and yearly cap in Section 5.2 |
 | Office furniture / desk [IKEA/Harvey Norman/Gain City] | Low-value 1-year write-off, or 3 years, or working life | Furniture and fixtures qualify as plant |
 | Camera / video equipment (business) | Low-value 1-year write-off, or 3 years, or working life | If used in the business |
-| Private car (S-plate) | NO capital allowances | Running costs are also disallowable |
+| Ordinary private car (S-plate) | NO capital allowances | Running costs are also disallowable. For eligible driving income, see Section 5.3 |
 | Commercial van / lorry / motorcycle | Section 19 or 19A | Capital allowances claimable; COE paid is part of cost |
 
 
@@ -225,12 +225,12 @@ Capital allowances replace depreciation, which is not deductible. They apply to 
 
 | Method or limit | Value | Note |
 | --- | --- | --- |
-| 1-year write-off, Section 19A(2) and 19A(10A): computers, prescribed automation equipment, low-value assets | 100% | Of cost in one YA. Only these assets, not every asset  [Official source](https://www.iras.gov.sg/taxes/corporate-income-tax/income-deductions-for-companies/claiming-allowances/capital-allowances) |
+| 1-year write-off, Section 19A(2) and 19A(10A): computers, prescribed automation equipment, low-value assets | 100% | Of eligible cost in one YA. Claims under either provision may be deferred to a later YA. [Official source](https://www.iras.gov.sg/taxes/corporate-income-tax/income-deductions-for-companies/claiming-allowances/capital-allowances) |
 | Low-value asset, Section 19A(10A): cost per asset | SGD 5,000 | "A low-value asset is one that does not cost more than" this amount  [Official source](https://www.iras.gov.sg/taxes/corporate-income-tax/income-deductions-for-companies/claiming-allowances/capital-allowances) |
 | Low-value assets: total 1-year claim per YA | SGD 30,000 | "must not exceed" this per YA. Assets above the cap go to 3 years or working life  [Official source](https://www.iras.gov.sg/taxes/corporate-income-tax/income-deductions-for-companies/claiming-allowances/capital-allowances) |
-| 3-year write-off, Section 19A(1) | 1/3 of cost a year | Any qualifying asset  [Official source](https://www.iras.gov.sg/taxes/corporate-income-tax/income-deductions-for-companies/claiming-allowances/capital-allowances) |
-| Working life, Section 19: initial allowance in the first YA | 20% | Of cost  [Official source](https://www.iras.gov.sg/taxes/corporate-income-tax/income-deductions-for-companies/claiming-allowances/capital-allowances) |
-| Working life, Section 19: annual allowance each YA | 80% after the initial allowance | Divide by the working life. If the initial allowance is not claimed, use 100% divided by the working life. Elect 6 or 12 years if the Sixth Schedule life is 12 years or less, or 6, 12 or 16 years if it is 16 years. The election is irrevocable. [Official source](https://www.iras.gov.sg/taxes/corporate-income-tax/income-deductions-for-companies/claiming-allowances/capital-allowances) |
+| 3-year write-off, Section 19A(1) | 1/3 of cost per claim year | Applies to qualifying assets. Claims may be deferred and can be taken in non-consecutive years. [Official source](https://www.iras.gov.sg/taxes/corporate-income-tax/income-deductions-for-companies/claiming-allowances/capital-allowances) |
+| Working life, Section 19: initial allowance in the YA of expenditure | 20% | Of cost. Claim it in the YA in which the capital expenditure is incurred. [Official source](https://www.iras.gov.sg/taxes/corporate-income-tax/income-deductions-for-companies/claiming-allowances/capital-allowances) |
+| Working life, Section 19: annual allowance per claim year | 80% after the initial allowance | Divide by the working life. If the initial allowance is not claimed, use 100% divided by the working life. Annual claims may be deferred. Elect 6 or 12 years if the Sixth Schedule life is 12 years or less, or 6, 12 or 16 years if it is 16 years. The election is irrevocable. [Official source](https://www.iras.gov.sg/taxes/corporate-income-tax/income-deductions-for-companies/claiming-allowances/capital-allowances) |
 
 - **Private cars.** The general capital-allowance bar covers private, RU-plated and company cars. Check the exception for registered vehicles hired out or used for driving instruction in the business. A foreign-registered car can qualify if used exclusively outside Singapore for business. Private hire and taxi drivers can separately claim eligible running costs under Section 5.3. Business vans, lorries and motorcycles can qualify under Section 19 or 19A, including the COE cost. [IRAS capital allowances](https://www.iras.gov.sg/taxes/corporate-income-tax/income-deductions-for-companies/claiming-allowances/capital-allowances)
 - **Hire purchase.** Allowances follow the principal (and deposit) actually paid in each period, not the full price.
@@ -242,7 +242,7 @@ Capital allowances replace depreciation, which is not deductible. They apply to 
 IRAS's general rules: the expense must be incurred (the legal liability to pay has arisen), related to the business, not personal or private, and not capital. Records must be kept for at least five years ([IRAS business expenses and deductions](https://www.iras.gov.sg/taxes/individual-income-tax/self-employed-and-partnerships/business-expenses-and-deductions)).
 
 - **Allowable (IRAS examples):** accountancy fees; hire purchase interest; interest on money borrowed for the business; legal fees to recover trade debts; advertising; business licence renewal; public transport in the course of business; rent, utility and telephone charges for the business; repairs and upkeep of business assets and premises; stationery and postage; bad trade debts; upkeep of motorcycles, pick-ups, vans, buses and lorries; car-related expenses of private hire car and taxi drivers earning driving income.
-- **Disallowable (IRAS examples):** your own salary, drawings, CPF and MediSave contributions, income tax, insurance and donations (donations are claimed separately); purchase of fixed assets and depreciation (claim capital allowances); start-up licence, registration and signboard fees; club fees for the proprietor; travel to and from home; food, household and entertainment for yourself, family and friends; the proprietor's own life insurance and medical expenses; personal trips; the proprietor's own training costs; fines and penalties; interest on private loans; loan repayments; any expense on private cars or private hire cars (E, Q or S-plate), "even if the private cars were used for business purposes".
+- **Disallowable (IRAS examples):** your own salary, drawings, CPF and MediSave contributions, income tax, insurance and donations (donations are claimed separately); purchase of fixed assets and depreciation (claim capital allowances); start-up licence, registration and signboard fees; club fees for the proprietor; travel to and from home; food, household and entertainment for yourself, family and friends; the proprietor's own life insurance and medical expenses; personal trips; the proprietor's own training costs; fines and penalties; interest on private loans; loan repayments; ordinary private-car costs, including business use. Apply the separate rule above to eligible costs incurred to earn private hire car or taxi driving income.
 - **Related-party pay.** Pay to the proprietor's parents, spouse, children or siblings who do not work in the business is disallowable, as is pay above an arm's length rate.
 - **FEDR.** Qualifying commission agents, private hire car and taxi drivers and delivery workers may claim a deemed expense equal to a prescribed share of gross income instead of actual expenses ([IRAS FEDR page](https://www.iras.gov.sg/taxes/individual-income-tax/self-employed-and-partnerships/business-expenses-and-deductions/fixed-expense-deduction-ratio-for-self-employed-persons-and-platform-workers)). Check the conditions on that page before using it.
 
@@ -276,6 +276,8 @@ This current working method applies the ongoing relief rules to YA 2027, tested 
 | Spouse's 2026 annual income must not exceed | SGD 8,000 | Raised with effect from YA 2025; the lower YA 2024 limit is stale  [Official source](https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-reliefs-rebates-and-deductions/tax-reliefs/spouse-relief-spouse-relief-%28disability%29) |
 | Spouse Relief | SGD 2,000 | Spouse Relief (Disability): SGD 5,500  [Official source](https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-reliefs-rebates-and-deductions/tax-reliefs/spouse-relief-spouse-relief-%28disability%29) |
 
+If you claim Spouse Relief or Spouse Relief (Disability), check that nobody else claims Parent Relief, Parent Relief (Disability) or Sibling Relief (Disability) on the same person. The Grandparent Caregiver Relief exception still applies. [IRAS spouse relief](https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-reliefs-rebates-and-deductions/tax-reliefs/spouse-relief-spouse-relief-%28disability%29)
+
 **Qualifying Child Relief (QCR).** All conditions in 2026: the child is unmarried; born to the taxpayer and spouse or ex-spouse, a step-child or legally adopted; below 16, or studying full-time at any university, college or other educational institution; the child's 2026 annual income was not more than SGD 8,000 (the same limit as the spouse table); and the taxpayer maintained the child. The age, study and income conditions do not apply to Child Relief (Disability) for a disabled child.
 
 | Item | Value | Note |
@@ -283,7 +285,7 @@ This current working method applies the ongoing relief rules to YA 2027, tested 
 | QCR, per child | SGD 4,000 | Child Relief (Disability): SGD 7,500 per child  [Official source](https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-reliefs-rebates-and-deductions/tax-reliefs/qualifying-child-relief-%28qcr%29-child-relief-%28disability%29) |
 | QCR (or Child Relief (Disability)) plus WMCR on the same child | SGD 50,000 | Cap per child  [Official source](https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-reliefs-rebates-and-deductions/tax-reliefs/qualifying-child-relief-%28qcr%29-child-relief-%28disability%29) |
 
-**Working Mother's Child Relief (WMCR).** Only for a working mother who is married, divorced or widowed and has taxable earned income in 2026, for a child who is a Singapore Citizen at 31 Dec 2026 and meets every QCR condition. Single and male taxpayers cannot claim. Two regimes, by the date the child was born, adopted or became a citizen:
+**Working Mother's Child Relief (WMCR).** A married, divorced or widowed working mother with taxable earned income in 2026 may claim for a child she maintains who meets the conditions for QCR or Child Relief (Disability). The child must be a Singapore Citizen at 31 Dec 2026, subject to the exception below for a child who died during the year. Two regimes apply, by the date the child was born, adopted or became a citizen:
 
 | Child order | Child born or adopted on or after 1 Jan 2024 (fixed amount) | Child born or adopted before 1 Jan 2024 (share of mother's earned income) |
 | --- | --- | --- |
@@ -369,16 +371,9 @@ Additional relief coordination: Parent Relief is for no more than two dependants
 ### Section 8. Statement reading
 
 
-### Singapore Bank Statement Formats
+### Bank statement imports
 
-| Bank | Format | Key Fields |
-| --- | --- | --- |
-| DBS / POSB | CSV / PDF | Date, Reference, Debit, Credit, Balance |
-| OCBC | CSV | Transaction Date, Description, Withdrawals (SGD), Deposits (SGD), Balance (SGD) |
-| UOB | CSV / PDF | Trans. Date, Description, Debit, Credit, Available Balance |
-| Standard Chartered SG | CSV | Date, Description, Debit, Credit, Running Balance |
-| Citibank SG | CSV | Date, Description, Debit Amount, Credit Amount |
-| Wise SG | CSV | Date, Description, Amount, Currency, Running Balance |
+Confirm the date, description, currency, amounts and balance fields against the statement or export provided. Check whether debits and credits have separate fields or share a signed amount field.
 
 ### Key Singapore Banking Narrations
 
@@ -388,12 +383,12 @@ Additional relief coordination: Parent Relief is for no more than two dependants
 | PayNow Credit [name/UEN] | PayNow receipt | Potential business income; verify purpose |
 | GIRO Credit / GIRO Debit | Standing instruction | Regular income or recurring expense |
 | IBG / INTERBANK GIRO | Interbank GIRO | Income or expense transfer |
-| TT FROM [bank/name] | Telegraphic transfer in | Overseas client income |
-| PAYNOW QR | PayNow QR code payment | Business income |
+| TT FROM [bank/name] | Telegraphic transfer in | Identify and match the source before classifying |
+| PAYNOW QR | PayNow QR code payment | Match to a customer invoice or other supporting record |
 | ATM WITHDRAWAL | Cash withdrawal | Personal: investigate |
-| INTEREST CREDIT | Bank interest | Generally tax-exempt for individuals |
+| INTEREST CREDIT | Bank interest | Verify the institution and interest type before treating it as exempt |
 | IRAS GIRO | IRAS tax payment | Tax payment: exclude |
-| CPFB | CPF Board payment | MediSave: CPF relief, not an expense |
+| CPFB | CPF Board payment | Reconcile to CPF records to check whether a relief applies |
 
 
 ### Section 9. Onboarding fallback
@@ -604,7 +599,7 @@ REVIEWER FLAGS:
   [ ] Accounting year end confirmed?
   [ ] GST status confirmed?
   [ ] Capital vs revenue reviewed?
-  [ ] Private car: no capital allowances and no running costs?
+  [ ] Motor vehicles: check capital allowances under Section 5.2 and running costs under Section 5.3, including the private hire and taxi driving-income exception.
   [ ] Relief conditions tested on 2026 facts?
   [ ] Relief cap SGD 80,000 checked?
   [ ] Donations deducted before reliefs, outside the cap?
@@ -772,7 +767,7 @@ IRAS: "The NOR scheme has ceased. The last NOR status granted will run / be vali
 - [ ] YA 2027 = income earned in 2026, and every relief tested on 2026 facts?
 - [ ] Tax residence confirmed before applying resident rates?
 - [ ] GST excluded from revenue for a GST-registered person?
-- [ ] Private car: no capital allowances, no running costs (running costs only for a private hire car or taxi driver)?
+- [ ] Motor vehicles: checked capital allowance eligibility under Section 5.2 and any separate driving-cost deduction under Section 5.3?
 - [ ] 1-year write-off used only for computers, automation equipment and low-value assets?
 - [ ] Compulsory MediSave relief given in full; voluntary CPF relief capped?
 - [ ] Relief cap applied; donations deducted before reliefs?
@@ -827,4 +822,4 @@ Not yet confirmed: the allowable home-office allocation without evidence of busi
 
 ## Today's figures and who stands behind this skill
 
-This file is an AI skill (tax rules your AI follows) from OpenAccountants, copied on 2026-11-22. Rates, thresholds and deadlines change. For the current version of this skill, its official sources and the named accountant (if any) who stands behind it, call `get_skill` with slug `sg-income-tax` on the OpenAccountants connector (https://www.openaccountants.com/connect), or read https://www.openaccountants.com/skills/sg-income-tax. If neither is available, confirm every figure against the official source pages cited above before relying on it.
+This file is an AI skill (tax rules your AI follows) from OpenAccountants, copied on 2026-11-30. Rates, thresholds and deadlines change. For the current version of this skill, its official sources and the named accountant (if any) who stands behind it, call `get_skill` with slug `sg-income-tax` on the OpenAccountants connector (https://www.openaccountants.com/connect), or read https://www.openaccountants.com/skills/sg-income-tax. If neither is available, confirm every figure against the official source pages cited above before relying on it.

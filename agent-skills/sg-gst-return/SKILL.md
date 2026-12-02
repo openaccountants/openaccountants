@@ -7,12 +7,12 @@ metadata:
   openaccountants_url: "https://www.openaccountants.com/skills/sg-gst-return"
   jurisdiction: "SG"
   tax_year: "2026"
-  last_updated: "2026-11-22"
+  last_updated: "2026-12-01"
 ---
 
-# Singapore GST: registration, GST F5, input tax and reverse charge v1.1 (2026)
+# Singapore GST: registration, GST F5, input tax and reverse charge v1.2 (2026)
 
-Tax year 2026. The rules below are those published by the Inland Revenue Authority of Singapore (IRAS) and the applicable legislation as at 22 November 2026; historical periods and announced future phases remain explicitly dated. All amounts are Singapore dollars. Source: [IRAS GST pages](https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/filing-gst/completing-gst-returns).
+The rules apply to 2026 unless stated otherwise. The source table records when each source was checked, including targeted checks on 1 December 2026. All amounts are Singapore dollars. [IRAS GST returns](https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/filing-gst/completing-gst-returns)
 
 ## Scope and who this is for
 
@@ -26,7 +26,7 @@ Tax year 2026. The rules below are those published by the Inland Revenue Authori
 - Are you GST-registered? If yes, since when, and was the registration compulsory or voluntary? (Voluntary registrants have a minimum registration period and, for newer registrations, InvoiceNow duties.)
 - If not registered: what were your taxable supplies for each calendar year, and what do you expect over the next 12 months? Do you have signed contracts or purchase orders that point to a large increase?
 - Which accounting period is this return for, and is it a quarterly or a special accounting period?
-- Do you make any exempt supplies (interest income, residential rent or sale, financial services, digital payment tokens, investment precious metals)? Do you have non-business receipts such as donations or grants? This decides the de minimis test and whether you must reverse charge.
+- Do you make any exempt supplies (interest income, residential rent or sale, financial services, digital payment tokens, investment precious metals)? Do you have non-business receipts such as donations or grants? Check the de minimis result, input tax recovery and any reverse-charge election in force.
 - Do you buy services from overseas suppliers or buy low-value goods from overseas? Get the invoices and check whether the supplier charged Singapore GST.
 - Do you sell to overseas customers? For services, who is the contracting customer, where do they belong, and who directly benefits from the service? For goods, do you have export documents?
 - Do you run an online marketplace or act as a redeliverer, or sell goods held overseas to Singapore consumers?
@@ -43,11 +43,11 @@ Tax year 2026. The rules below are those published by the Inland Revenue Authori
 3. **Handle the special sale items.** Deemed supplies (gifts costing more than the IRAS limit where input tax was claimed, business assets put to private use), sales of business assets, and credit or debit notes in the period.
 4. **List every purchase and import.** For each, check the input tax conditions: tax invoice or import permit in the client's name, business purpose, attributable to taxable supplies, not a disallowed expense, supplier actually GST-registered.
 5. **Take out blocked items** (motor cars, club subscriptions, most staff medical costs and medical or accident insurance, family benefits, betting) from both Box 5 and Box 7.
-6. **Decide whether the client is a reverse charge business.** Only a business not entitled to full input tax credit (because it makes exempt supplies or has non-business receipts) reverse charges imported services and low-value goods. A fully taxable business does not.
+6. **Check whether reverse charge applies.** Check restrictions on input tax recovery and any election in force before reporting imported services and low-value goods.
 7. **If the client makes exempt supplies, run the de minimis test.** If it is not met, check the regulations 33 to 35 exceptions for specified exempt supplies and refer any residual input tax apportionment.
 8. **Fill Boxes 1 to 17** using the box table below. Track output tax and input tax from the invoices; do not recompute them from Box 1 or Box 5.
 9. **Check prior-period errors.** Decide whether each can be adjusted in this return under the IRAS concession or needs a GST F7.
-10. **File on myTax Portal and pay** by one month after the period end. File a nil return if there was no activity.
+10. **File on myTax Portal and pay** by the applicable deadline below. File a nil return if there was no activity.
 11. **For InvoiceNow-covered businesses**, make sure invoice data for the period has been transmitted by the earlier of the filing date and the filing due date.
 
 ## Rates, bands and thresholds
@@ -74,6 +74,7 @@ Tax year 2026. The rules below are those published by the Inland Revenue Authori
 - **Taxable turnover** is standard-rated plus zero-rated supplies made in Singapore in the course of business, including low-value goods sold to non-registered customers in Singapore from 1 Jan 2023. It excludes exempt supplies, including financial services which are international services and thus zero-rated, out-of-scope supplies and sales of capital assets such as machinery, equipment, office buildings and furniture.
 - **Exactly $1 million is not over the line.** Both views use "more than".
 - **Prospective view needs evidence.** IRAS lists signed contracts, accepted quotations or confirmed purchase orders, fixed monthly fee invoices, or income statements showing the past 12 months already close to $1 million and rising.
+- Use the effective date IRAS confirms. Under paragraph 5 of the First Schedule, the Comptroller may agree to an earlier date. For a forecast on or after 1 Jul 2025, the Comptroller may also register the business from the forecast date if there are reasonable grounds to expect qualifying turnover to exceed $1 million before the ordinary effective date. [GST Act, First Schedule](https://sso.agc.gov.sg/Act/GSTA1993?ProvIds=Sc1-)
 - **Retrospective exception.** A business caught only by the retrospective view need not register if it is certain that taxable turnover for the next 12 months will not exceed $1 million because of specific circumstances (for example large-scale downsizing), and it keeps documentary evidence and a detailed computation. It must keep monitoring.
 - **Mid-year crossing.** If turnover passes $1 million during the year but the prospective view does not apply, the business may wait for the year end and apply under the retrospective view in January, or register voluntarily.
 - **Exemption from registration** may be applied for where taxable supplies are wholly or mainly zero-rated.
@@ -87,7 +88,7 @@ Tax year 2026. The rules below are those published by the Inland Revenue Authori
 
 ### Filing and payment deadlines ([IRAS: Due dates and requests for extension](https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/filing-gst/due-dates-and-requests-for-extension))
 
-Both the return and the payment are due one month after the end of the accounting period. Returns are filed electronically on myTax Portal.
+File electronically on myTax Portal. Payment is due by the return deadline unless the Comptroller allows or directs otherwise. [GST (General) Regulations, regulation 59](https://sso.agc.gov.sg/SL/GSTA1993-RG1?ProvIds=pr59-)
 
 | Accounting period (2026) | Filing and payment due | Nominal GIRO date, subject to next-working-day rule |
 | --- | --- | --- |
@@ -97,7 +98,7 @@ Both the return and the payment are due one month after the end of the accountin
 | Oct to Dec 2026 | 31 Jan 2027 | 15 Feb 2027  [Official source](https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/filing-gst/due-dates-and-requests-for-extension) |
 
 - GIRO is deducted on the 15th of the month after the payment due date, shifted to the next working day if a weekend/public holiday. Confirm the actual arrangement on the filing acknowledgement; the filing deadline itself does not become the GIRO date.
-- Special accounting periods: due one month from the end date of the period.
+- Confirm the accounting period approved by IRAS. Regulation 52(5) sets the filing deadline at the end of the following month for a full standard or special period and for a first return ending on the last day of such a period. For other periods under regulation 52(6), use the corresponding day of the following month or its last day if there is no corresponding day. Use any later deadline the Comptroller allows. [GST (General) Regulations, regulation 52](https://sso.agc.gov.sg/SL/GSTA1993-RG1?ProvIds=pr52-)
 - No extension is granted as a rule. IRAS may extend for a newly registered business's first return (up to one month) or for listed reasons such as a computer breakdown (up to two weeks); the request must reach IRAS at least 5 working days before the due date.
 - A nil return is required when there was no activity.
 - Refunds are normally processed within a period equal to the accounting period (quarterly: three months after receipt), subject to exceptions such as outstanding returns or audit review. GIRO/PayNow is the refund route; it is not an unconditional payment guarantee.
@@ -121,7 +122,7 @@ All values are in Singapore dollars and exclude GST. Track output tax (Box 6) an
 | 11 | Bad debt relief and/or refund claims for reverse charge transactions? | Yes/No plus amount, if included in Box 7.  [Official source](https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/filing-gst/completing-gst-returns) |
 | 12 | Pre-registration claims? | First return only.  [Official source](https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/filing-gst/completing-gst-returns) |
 | 13 | Revenue | Main operating income from the accounts; best estimate allowed. An error only in Box 13 does not need a GST F7.  [Official source](https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/filing-gst/completing-gst-returns) |
-| 14 | Imported services and/or low-value goods subject to reverse charge? | Reverse charge businesses only. The same value also goes in Box 1.  [Official source](https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/filing-gst/completing-gst-returns) |
+| 14 | Imported services and/or low-value goods subject to reverse charge? | Enter the value of covered imports where reverse charge applies, including under an election. The same value also goes in Box 1. [IRAS return instructions](https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/filing-gst/completing-gst-returns) and [IRAS reverse-charge guide, paragraph 4.1.7](https://www.iras.gov.sg/docs/default-source/e-tax/gst-taxing-imported-services-by-way-of-reverse-charge-%282nd-edition%29.pdf?sfvrsn=64fc1f4a_53) |
 | 15 | Electronic marketplace operator supplying remote services for third parties? | Marketplace operators only; same value also in Box 1.  [Official source](https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/filing-gst/completing-gst-returns) |
 | 16 | Redeliverer or marketplace operator supplying imported low-value goods for third parties? | Same value also in Box 1.  [Official source](https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/filing-gst/completing-gst-returns) |
 | 17 | Own supplies of imported low-value goods subject to GST? | Same value also in Box 1.  [Official source](https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/filing-gst/completing-gst-returns) |
@@ -174,8 +175,8 @@ Also not claimable: purely private purchases, and household costs of staff worki
 
 ### Reverse charge: imported services and low-value goods ([IRAS: Local businesses importing services and low-value goods](https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/gst-and-digital-economy/local-businesses))
 
-- **Who:** only a GST-registered business belonging in Singapore that is not entitled to full input tax credit because it makes exempt supplies or receives non-business receipts (an "RC business"). IRAS's examples: banks and financial institutions, investment-holding companies with dividend income, companies with substantial inter-company loan interest, residential or mixed-use developers, and charities providing free or subsidised services.
-- **A business that makes only taxable supplies does not reverse charge** and leaves Box 14 blank. A business with restricted recovery must still self-account for covered imports where the supplier correctly charges no Singapore GST. Check the invoice and the business's recovery entitlement.
+- Compulsory reverse charge applies to a GST-registered business belonging in Singapore with restricted input tax recovery because of exempt supplies or non-business receipts. It must self-account for covered imports where the supplier correctly charges no Singapore GST. IRAS examples include banks and other financial institutions, investment-holding companies with dividend income, companies with substantial inter-company loan interest, residential or mixed-use developers and charities providing free or subsidised services.
+- A GST-registered business entitled to full input tax credit may elect to apply reverse charge. Complete and retain the declaration each year within one month after the end of the first accounting period for the election. Account for GST on covered imported services and low-value goods consistently for one year. With full recovery and no election, leave Box 14 blank. [IRAS reverse-charge guide, paragraph 4.1.7](https://www.iras.gov.sg/docs/default-source/e-tax/gst-taxing-imported-services-by-way-of-reverse-charge-%282nd-edition%29.pdf?sfvrsn=64fc1f4a_53)
 - **What:** from 1 Jan 2020, all services procured from overseas suppliers except those specifically excluded; from 1 Jan 2023, low-value goods bought from local or overseas suppliers, marketplaces or redeliverers, registered or not.
 - **How:** account for GST as if you were the supplier: value in Box 1 and Box 14, GST in Box 6; the value in Box 5 and the claimable part of the GST in Box 7 under the normal recovery rules.
 - **Unregistered businesses:** a business that would not get full input tax credit if registered must register when its taxable turnover and/or the total value of its imported services and low-value goods is more than $1 million over 12 months.
@@ -211,7 +212,7 @@ Businesses in scope must submit invoice data to IRAS through InvoiceNow using an
 
 ### Deemed supplies and other output tax items ([IRAS: Completing GST return](https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/filing-gst/completing-gst-returns))
 
-- Gifts of goods: output tax is due on a gift that costs more than $200 excluding GST where input tax on it was claimed (including gifts to staff). Use the gift's open market value to calculate output tax.
+- For gifts of goods, account for output tax on open market value in the period of the gift if the total cost per recipient per occasion exceeds $200 excluding GST and input tax was claimed or treated as claimed. This includes gifts imported with GST suspended under the Major Exporter Scheme. Check the separate rules for genuine samples. [IRAS gifts and samples](https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/charging-gst-%28output-tax%29/common-scenarios---do-i-charge-gst/gifts-and-samples)
 - Private use of business assets or free use of business premises by a third party can create a deemed supply in Box 1. Check whether input tax was allowed on the asset and whether the use is for a business purpose.
 - Sales of business assets (office furniture, equipment, machinery, commercial property) are standard-rated even though they are not trading stock.
 - On cancellation (GST F8), check whether the total open market value of qualifying business assets held on the last day exceeds $10,000. Include assets on which input tax was claimed or is deemed claimed and qualifying assets acquired through a transfer of a business as a going concern.
@@ -226,7 +227,7 @@ Businesses in scope must submit invoice data to IRAS through InvoiceNow using an
 | Customer with a Singapore residential address | Singapore proxy, subject to the published usual-residence/multiple-address overseas-study or work conditions, not an absolute nationality rule | [Official source](https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/charging-gst-%28output-tax%29/when-to-charge-0-gst-%28zero-rate%29/providing-international-services) |
 | Goods sold with no export documents | Standard-rated, not zero-rated | [IRAS completing returns](https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/filing-gst/completing-gst-returns) |
 | Exempt supplies averaging exactly $40,000 a month and not more than 5% of total supplies | De minimis met ("less than or equal to") | [IRAS de minimis](https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/claiming-gst-%28input-tax%29/claiming-input-tax-incurred-to-make-exempt-supplies) |
-| Fully taxable business buys software from a US supplier with no Singapore GST | No reverse charge, no Box 14 | [IRAS completing returns](https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/filing-gst/completing-gst-returns) |
+| Business with full input tax credit and no reverse-charge election buys software from a US supplier with no Singapore GST | No reverse charge or Box 14 amount | [IRAS completing returns](https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/filing-gst/completing-gst-returns) and [IRAS reverse-charge guide, paragraph 4.1.7](https://www.iras.gov.sg/docs/default-source/e-tax/gst-taxing-imported-services-by-way-of-reverse-charge-%282nd-edition%29.pdf?sfvrsn=64fc1f4a_53) |
 | Club food/drink versus other facility charges | Test actual food/drink under entertainment conditions; membership itself is blocked. Do not claim green/buggy/locker fees from the old blanket statement pending confirmation | [IRAS input tax](https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/claiming-gst-%28input-tax%29/conditions-for-claiming-input-tax) |
 | Petrol for a van or lorry | Claimable (not a "motor car") | [Official source](https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/claiming-gst-%28input-tax%29/common-scenarios---do-i-claim-gst/Motor-Vehicles-Expenses) |
 | Airport limousine paid per trip | Claimable from 1 Apr 2022 with a valid invoice | [Official source](https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/claiming-gst-%28input-tax%29/conditions-for-claiming-input-tax) |
@@ -245,7 +246,7 @@ Amounts in cases 1 to 5 are hypothetical. Cases 6 and 7 are IRAS's own published
 A trading company made standard-rated and zero-rated sales of $1,050,000 in calendar year 2025 and also sold a used delivery machine for $150,000. It does not expect more than $1 million of taxable supplies in the next 12 months, but has no specified circumstance to show a drop.
 
 - Taxable turnover is $1,050,000: the machine is a capital asset and is excluded.
-- $1,050,000 is more than $1 million, so the company is liable under the retrospective view. It must apply between 1 Jan and 30 Jan 2026 and is registered from 1 Mar 2026. Its first GST F5 is due one month after the end of the first accounting period IRAS assigns, and may carry pre-registration input tax claims (Box 12).
+- $1,050,000 is more than $1 million, so the company is liable under the retrospective view. It must apply between 1 Jan and 30 Jan 2026 and is registered from 1 Mar 2026. Calculate the first GST F5 deadline from the accounting period IRAS assigns, using regulation 52. The first return may carry eligible pre-registration input tax claims (Box 12).
 - Had taxable turnover been exactly $1,000,000, there would be no liability under the retrospective view.
 
 ### Case 2: prospective registration after 1 Jul 2025 ([IRAS registration](https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/gst-registration-deregistration/do-i-need-to-register-for-gst))
@@ -259,7 +260,7 @@ On 15 Aug 2026 a consultancy signs a contract for $1,200,000 of taxable supplies
 
 ### Case 3: a quarterly GST F5 for Jul to Sep 2026 ([IRAS completing returns](https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/filing-gst/completing-gst-returns))
 
-A Singapore distributor (confirmed entitled to full input recovery and not an RC business) has, for 1 Jul to 30 Sep 2026:
+A Singapore distributor has full input tax recovery and has made no reverse-charge election. For 1 Jul to 30 Sep 2026 it has the following transactions.
 
 - Local sales $200,000 plus GST $18,000 (per invoices).
 - Exports $50,000 with export permits and bills of lading.
@@ -272,7 +273,7 @@ Working:
 
 - De minimis: exempt supplies of $400 for the quarter are far below an average of $40,000 a month and below 5% of total supplies of $250,400, so the rule is met.
 - The club subscription and car petrol are blocked: they stay out of Box 5 and Box 7.
-- The US subscription is not reverse charged because the assumed distributor is entitled to full input recovery, including the satisfied de minimis test; it is not on IRAS's list of Box 5 taxable purchases.
+- The distributor has full input recovery under the stated facts and has made no election. Leave the US subscription out of reverse-charge reporting and Box 5 because no Singapore GST was charged.
 
 | Box | Amount |
 | --- | --- |
@@ -292,7 +293,7 @@ An investment-holding company that receives dividend income is GST-registered an
 
 - It must reverse charge: $10,000 in Box 1 and Box 14 and in Box 5; GST of $900 (9% of $10,000) in Box 6.
 - Only the part of the $900 allowed by its input tax recovery rules goes in Box 7. That fraction depends on its apportionment and is not computed here; refer if it has not been agreed.
-- Contrast case 3: a fully taxable business buying the same service does nothing under reverse charge.
+- A business buying the same service with full input tax recovery and no election follows Case 3.
 
 ### Case 5: correcting an error ([IRAS GST F7](https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/filing-gst/correcting-errors-made-in-gst-return-%28filing-gst-f7%29))
 
@@ -396,7 +397,7 @@ The penalty month count reproduces the published 2025 case only: the source spec
 
 ### Filing the GST F5 ([IRAS: Due dates](https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/filing-gst/due-dates-and-requests-for-extension); [IRAS: Late filing](https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/filing-gst/late-filing-or-non-filing-of-GST-returns-f5-f8))
 
-- In authorised myTax Portal access choose GST → File GST Return/Edit Past Return, select the actual period and F5, reconcile boxes and declarations, then submit and retain the acknowledgement. Check payment/GIRO status and retain settlement evidence. Preparation is not submission. File by one month after the period end and pay by the same date unless an actual approved GIRO/extension arrangement applies. See the 2026 due-date table above.
+- In authorised myTax Portal access choose GST → File GST Return/Edit Past Return, select the actual period and F5, reconcile the boxes and declarations, then submit and retain the acknowledgement. Check payment/GIRO status and retain settlement evidence. Use the 2026 due-date table for standard quarters and regulation 52 for the applicable filing deadline. Check any approved extension or GIRO arrangement.
 - A nil return is needed for a period with no activity. A business that has ceased should apply to cancel its registration.
 - Failing to file on time is an offence. IRAS may issue an estimated Notice of Assessment and charge a 5% late payment penalty on unpaid estimated GST, impose a late submission penalty, and summon the business or the people running it. The estimate is revised when the actual return is filed; it can only be revised if the return is filed within 5 years of the period end.
 
@@ -439,11 +440,11 @@ The penalty month count reproduces the published 2025 case only: the source spec
 - [ ] Deemed supplies, asset sales and credit notes included.
 - [ ] Every input tax claim backed by a valid tax invoice or import permit in the client's name, for business use, in the right period.
 - [ ] Blocked items (club subscriptions, motor cars, staff medical costs and insurance, family benefits, betting) removed from Boxes 5 and 7.
-- [ ] Reverse charge applied only if the client is an RC business, with the value in Boxes 1, 5 and 14.
+- [ ] Compulsory reverse charge and any election checked. Include covered value in Boxes 1, 5 and 14.
 - [ ] De minimis test run if there are any exempt supplies, including exchange differences and interest in Box 3.
 - [ ] Boxes 1 to 17 completed; Box 6 and Box 7 taken from invoices, not recomputed.
 - [ ] Prior-period errors tested against both concession criteria; GST F7 prepared where needed.
-- [ ] Return filed and GST paid by one month after the period end; nil return filed if no activity.
+- [ ] Return filed and GST paid by the applicable deadlines. Nil return filed if no activity.
 - [ ] InvoiceNow data transmitted where the business is in scope [IRAS InvoiceNow](https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/gst-invoicenow-requirement).
 - [ ] Records kept for at least 5 years.
 
@@ -466,11 +467,15 @@ The penalty month count reproduces the published 2025 case only: the source spec
 | Read for F7/concession tests, five-year limits, complete revised boxes, request/14-day/payment process and conditional disclosure relief. | https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/filing-gst/correcting-errors-made-in-gst-return-%28filing-gst-f7%29 | 2026-11-14 |
 | Read for late-payment rates/trigger, published four-month2025 example, approved GIRO, collection and waiver. | https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/gst-payments-refunds/late-payment-or-non-payment-of-gst | 2026-11-14 |
 | Read for late-submission200/10,000, estimated assessments, five-year correction and court/waiver conditions. | https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/filing-gst/late-filing-or-non-filing-of-GST-returns-f5-f8 | 2026-11-14 |
-
 | Read for motor-car definition, blocked business use, third-party and connected-person exceptions, pay-per-trip and special vehicle-business distinctions. | https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/claiming-gst-%28input-tax%29/common-scenarios---do-i-claim-gst/Motor-Vehicles-Expenses | 2026-11-14 |
+| GST Act, First Schedule paragraph 5, for effective dates of prospective local registration, including the accelerated date from 1 July 2025. | https://sso.agc.gov.sg/Act/GSTA1993?ProvIds=Sc1- | 2026-12-01 |
+| GST (General) Regulations 52(5) and 52(6), for the applicable return deadlines. | https://sso.agc.gov.sg/SL/GSTA1993-RG1?ProvIds=pr52- | 2026-12-01 |
+| GST (General) Regulations 59, for payment by the return deadline and Comptroller discretion. | https://sso.agc.gov.sg/SL/GSTA1993-RG1?ProvIds=pr59- | 2026-12-01 |
+| IRAS reverse-charge guide, paragraph 4.1.7, for the declaration and accounting under an election. | https://www.iras.gov.sg/docs/default-source/e-tax/gst-taxing-imported-services-by-way-of-reverse-charge-%282nd-edition%29.pdf?sfvrsn=64fc1f4a_53 | 2026-12-01 |
+| IRAS gifts and samples, for recipient and occasion aggregation, market value and when input tax is treated as claimed. | https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/charging-gst-%28output-tax%29/common-scenarios---do-i-charge-gst/gifts-and-samples | 2026-12-01 |
 
-Not yet confirmed: old blanket green/buggy/locker club-facility input recovery;  client-specific registration/return/GIRO dates and extension approval, actual export/customer-belonging evidence, any special-scheme permission, residual input recovery and longer-period adjustment, permitted posting-date claim conditions, and detailed F8/TRS procedures remain the stated hold/referral matters. No fresh statutory article-by-article read is claimed; the legislation references above are those in the scoped authority guidance. Historic2025 examples remain explicitly historical, and future InvoiceNow phases are announced dates, not evidence that every current business is already covered.
+Not yet confirmed: recovery for green, buggy and locker fees, client-specific registration, return and GIRO dates and any extension approval, export and customer-belonging evidence, special-scheme approval, residual input recovery and longer-period adjustment, permitted posting-date claim conditions and detailed F8 and TRS procedures. The statutory checks cover the provisions listed in the source table. The 2025 examples retain their historical dates. Check the applicable InvoiceNow cohort before acting on an announced phase.
 
 ## Today's figures and who stands behind this skill
 
-This file is an AI skill (tax rules your AI follows) from OpenAccountants, copied on 2026-11-22. Rates, thresholds and deadlines change. For the current version of this skill, its official sources and the named accountant (if any) who stands behind it, call `get_skill` with slug `sg-gst-return` on the OpenAccountants connector (https://www.openaccountants.com/connect), or read https://www.openaccountants.com/skills/sg-gst-return. If neither is available, confirm every figure against the official source pages cited above before relying on it.
+This file is an AI skill (tax rules your AI follows) from OpenAccountants, copied on 2026-12-01. Rates, thresholds and deadlines change. For the current version of this skill, its official sources and the named accountant (if any) who stands behind it, call `get_skill` with slug `sg-gst-return` on the OpenAccountants connector (https://www.openaccountants.com/connect), or read https://www.openaccountants.com/skills/sg-gst-return. If neither is available, confirm every figure against the official source pages cited above before relying on it.

@@ -1,10 +1,10 @@
 ---
 name: fr-business-accounting
 description: French business accounting, VAT declarations, invoicing, and e-invoicing 2026 reform. Trigger on phrases like "comptabilité française", "expert-comptable", "TVA France", "déclaration CA3", "déclaration CA12", "TVA intracommunautaire", "facturation France", "facture électronique", "e-invoicing France", "Factur-X", "UBL", "CII", "plateforme agréée", "PDP", "PPF", "réforme facturation 2026", "e-reporting", "PEPPOL France", "mentions obligatoires facture", "avoir facture", "numérotation factures", "franchise en base TVA", "autoliquidation TVA", "régime réel simplifié TVA", "régime réel normal TVA", "FEC", "fichier des écritures comptables", "Plan Comptable Général", "PCG", "liasse fiscale", "bilan France", "compte de résultat", "clôture annuelle", "amortissements comptables", "IS France", "impôt sur les sociétés", "taux réduit PME 15%". Covers TVA regimes and rates, e-invoicing/e-reporting reform timeline, mandatory invoice mentions, IS computation, annual closing, and FEC generation.
-version: 2.0
+version: 2.1
 jurisdiction: FR
 tax_year: 2026
-last_updated: 2026-11-14
+last_updated: 2026-11-30
 category: international
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
@@ -40,8 +40,8 @@ In scope: a business established in France (company under corporation tax, or a 
 2. **Keep the books under the PCG** and keep records for the periods in Section 4 (https://entreprendre.service-public.gouv.fr/vosdroits/F37169 and https://entreprendre.service-public.gouv.fr/vosdroits/F10029).
 3. **Invoice correctly**: the mentions in Section 4, the four new mentions on the company's start date, and receive electronic invoices through a plateforme agréée from 1 September 2026 (https://entreprendre.service-public.gouv.fr/vosdroits/F31808 and https://www.impots.gouv.fr/professionnel/questions/partir-de-quand-suis-je-concerne-par-la-reforme-de-la-facturation).
 4. **File and pay VAT**: CA3 monthly or quarterly, or CA12 with two instalments, in the espace professionnel; import VAT self-assessed on the VAT return (https://entreprendre.service-public.gouv.fr/vosdroits/F23566 and https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professionnel/EV/2_gestion/210_declarer_payer/tva_a_limportation_-_notice.pdf). Line-level work is in `france-vat-return`.
-5. **Close the year**: the workflow in Section 6, add back corporation tax and other non-deductible items, apply the small-equipment tolerance and the current-account interest ceiling (https://bofip.impots.gouv.fr/bofip/2102-PGP.html and https://bofip.impots.gouv.fr/bofip/2109-PGP.html and https://bofip.impots.gouv.fr/bofip/5505-PGP.html).
-6. **Compute corporation tax** with the rates table, test both reduced-rate conditions, then the social contribution (https://entreprendre.service-public.gouv.fr/vosdroits/F23575 and https://bofip.impots.gouv.fr/bofip/3492-PGP.html).
+5. **Close the year**: the workflow in Section 6, add back corporation tax and other non-deductible items, apply the small-equipment tolerance and the current-account interest ceiling (https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054373444/2026-10-29 and https://bofip.impots.gouv.fr/bofip/2109-PGP.html and https://bofip.impots.gouv.fr/bofip/5505-PGP.html).
+6. **Compute corporation tax** with the rates table, test both reduced-rate conditions, then the social contribution (https://entreprendre.service-public.gouv.fr/vosdroits/F23575 and https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000031011715/2026-10-29).
 7. **File the 2065 and the liasse 2033 or 2050** electronically, pay the balance on form 2572, and set the next year's instalments on form 2571 (https://entreprendre.service-public.gouv.fr/vosdroits/F23575).
 8. **Approve and file the accounts** with the registry within the periods in Section 8 (https://entreprendre.service-public.gouv.fr/vosdroits/F31214).
 9. **Keep the FEC ready** in the required format for any audit (https://bofip.impots.gouv.fr/bofip/9026-PGP.html and https://bofip.impots.gouv.fr/bofip/9028-PGP.html).
@@ -69,10 +69,10 @@ In scope: a business established in France (company under corporation tax, or a 
 
 | What | Value | Note |
 | --- | --- | --- |
-| Source | all figures below | https://bofip.impots.gouv.fr/bofip/1013-PGP.html |
-| Standard rate (CGI art. 278), the rate whenever no other rate is provided | 20% | "la seconde du taux de 20 %" https://bofip.impots.gouv.fr/bofip/1013-PGP.html |
-| Intermediate rate (CGI art. 279), for example television subscriptions | 10% | "soumet au taux de 10 % de la TVA les abonnements" https://bofip.impots.gouv.fr/bofip/1013-PGP.html |
-| Reduced rate (CGI art. 278-0 bis) | 5.5% | "relevant du taux réduit de 5,5 % de la TVA" https://bofip.impots.gouv.fr/bofip/1013-PGP.html |
+| Source | all figures below | CGI arts. 278, 278-0 bis and 279: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000026950057/2021-05-01 ; https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053562844/2026-07-12 ; https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053562872 |
+| Standard rate (CGI art. 278), the rate whenever no other rate is provided | 20% | "Le taux normal de la taxe sur la valeur ajoutée est fixé à 20 %." https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000026950057/2021-05-01 |
+| Intermediate rate (CGI art. 279), for example television subscriptions | 10% | CGI art. 279, introductory rate and b octies television-services scope https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053562872 |
+| Reduced rate (CGI art. 278-0 bis) | 5.5% | "La taxe sur la valeur ajoutée est perçue au taux réduit de 5,5 % en ce qui concerne :" Apply the statutory categories and exclusions. https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053562844/2026-07-12 |
 
 **Particular rate**
 
@@ -92,15 +92,15 @@ For 2026 the French franchise thresholds are unchanged. The single franchise thr
 | What | Value | Note |
 | --- | --- | --- |
 | Source | all figures below | https://entreprendre.service-public.gouv.fr/vosdroits/F21746 |
-| Trade and accommodation: turnover of the previous calendar year (2025) at or below | EUR 85,000 | "est inférieur ou égal à 85 000 € (seuil de la franchise en base de TVA)" https://entreprendre.service-public.gouv.fr/vosdroits/F21746 |
-| Trade and accommodation: turnover of the current year (2026) at or below | EUR 93,500 | "est inférieur ou égal à 93 500 € (seuil majoré de la franchise en base de TVA)" https://entreprendre.service-public.gouv.fr/vosdroits/F21746 |
-| Services and liberal professions other than lawyers: previous year at or below | EUR 37,500 | "est inférieur ou égal à 37 500 € (seuil de la franchise en base de TVA)" https://entreprendre.service-public.gouv.fr/vosdroits/F21746 |
-| Services and liberal professions other than lawyers: current year at or below | EUR 41,250 | "est inférieur ou égal à 41 250 € (seuil majoré de la franchise en base de TVA)" https://entreprendre.service-public.gouv.fr/vosdroits/F21746 |
-| Lawyers' regulated activities, and authors' and performers' deliveries of works and copyright: previous year at or below | EUR 50,000 | "inférieur ou égal à 50 000 € (seuil de la franchise en base de TVA)" https://entreprendre.service-public.gouv.fr/vosdroits/F21746 |
-| The same activities: current year at or below | EUR 55,000 | "est inférieur ou égal à 55 000 € (seuil majoré de la franchise en base de TVA)" https://entreprendre.service-public.gouv.fr/vosdroits/F21746 |
-| Lawyers' and authors' other activities: previous year at or below | EUR 35,000 | "est inférieur ou égal à 35 000 € (seuil de la franchise en base de TVA)" https://entreprendre.service-public.gouv.fr/vosdroits/F21746 |
-| Lawyers' and authors' other activities: current year at or below | EUR 38,500 | "est inférieur ou égal à 38 500 € (seuil majoré" https://entreprendre.service-public.gouv.fr/vosdroits/F21746 |
-| EU-wide franchise scheme | EUR 100,000 | For an EU business claiming another Member State’s franchise, test EU-wide turnover in BOTH the preceding and current year, the host-state conditions and the home-state notification/identification process. This does not by itself remove the French franchise from domestic operations. https://entreprendre.service-public.gouv.fr/vosdroits/F21746 |
+| Trade and accommodation: turnover of the previous calendar year (2025) at or below | EUR 85,000 | CGI art. 293 B, I; apply the previous/current-year and category conditions below. https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006069577/LEGISCTA000006162567/2026-10-29 |
+| Trade and accommodation: turnover of the current year (2026) at or below | EUR 93,500 | CGI art. 293 B, I; apply the previous/current-year and category conditions below. https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006069577/LEGISCTA000006162567/2026-10-29 |
+| Services and liberal professions other than lawyers: previous year at or below | EUR 37,500 | CGI art. 293 B, I; apply the previous/current-year and category conditions below. https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006069577/LEGISCTA000006162567/2026-10-29 |
+| Services and liberal professions other than lawyers: current year at or below | EUR 41,250 | CGI art. 293 B, I; apply the previous/current-year and category conditions below. https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006069577/LEGISCTA000006162567/2026-10-29 |
+| Lawyers' regulated activities, and authors' and performers' deliveries of works and copyright: previous year at or below | EUR 50,000 | CGI art. 293 B, I bis; apply the previous/current-year and category conditions below. https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006069577/LEGISCTA000006162567/2026-10-29 |
+| The same activities: current year at or below | EUR 55,000 | CGI art. 293 B, I bis; apply the previous/current-year and category conditions below. https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006069577/LEGISCTA000006162567/2026-10-29 |
+| Lawyers' and authors' other activities: previous year at or below | EUR 35,000 | CGI art. 293 B, I bis; apply the previous/current-year and category conditions below. https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006069577/LEGISCTA000006162567/2026-10-29 |
+| Lawyers' and authors' other activities: current year at or below | EUR 38,500 | CGI art. 293 B, I bis; apply the previous/current-year and category conditions below. https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006069577/LEGISCTA000006162567/2026-10-29 |
+| EU-wide franchise scheme | EUR 100,000 | For an EU business claiming another Member State’s franchise, test EU-wide turnover in BOTH the preceding and current year, the host-state conditions and the home-state notification/identification process. This does not by itself remove the French franchise from domestic operations. https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006069577/LEGISCTA000006162567/2026-10-29 |
 
 Test the previous calendar year against the basic ceiling: exceeding it removes the ordinary domestic franchise from 1 January of the following year. Separately, exceeding the higher ceiling during the current year removes it from the day of that overrun (CGI art.293 B, II). Retain the dated turnover and actual transaction. The invoice wording is in Section4; foreign purchases can create VAT liabilities even where the business’s own domestic sales remain franchised.
 
@@ -112,11 +112,11 @@ For a new activity, the Service Public annualisation wording expressly tests the
 
 | What | Value | Note |
 | --- | --- | --- |
-| Source | all figures below | https://entreprendre.service-public.gouv.fr/vosdroits/F23575 |
-| Trade, catering and accommodation other than furnished lets: turnover excluding VAT of the previous year (N-1) between | EUR 85,000 | "doit être compris entre : 85 000 € et 945 000 €" https://entreprendre.service-public.gouv.fr/vosdroits/F23575 |
-| ... and | EUR 945,000 | "85 000 € et 945 000 €" https://entreprendre.service-public.gouv.fr/vosdroits/F23575 |
-| Other services, furnished lets included: turnover excluding VAT of N-1 between | EUR 37,500 | "37 500 € et 286 000 €" https://entreprendre.service-public.gouv.fr/vosdroits/F23575 |
-| ... and | EUR 286,000 | "37 500 € et 286 000 €" https://entreprendre.service-public.gouv.fr/vosdroits/F23575 |
+| Source | all figures below | https://entreprendre.service-public.gouv.fr/vosdroits/F23566 |
+| Trade, catering and accommodation other than furnished lets: turnover excluding VAT of the previous year (N-1) between | EUR 85,000 | "doit être compris entre : 85 000 € et 945 000 €" https://entreprendre.service-public.gouv.fr/vosdroits/F23566 |
+| ... and | EUR 945,000 | "85 000 € et 945 000 €" https://entreprendre.service-public.gouv.fr/vosdroits/F23566 |
+| Other services, furnished lets included: turnover excluding VAT of N-1 between | EUR 37,500 | "37 500 € et 286 000 €" https://entreprendre.service-public.gouv.fr/vosdroits/F23566 |
+| ... and | EUR 286,000 | "37 500 € et 286 000 €" https://entreprendre.service-public.gouv.fr/vosdroits/F23566 |
 | Trade, catering and accommodation: turnover of the current year (N) must not pass | EUR 1,040,000 | "1 040 000 €" https://entreprendre.service-public.gouv.fr/vosdroits/F23566 |
 | Other services: turnover of N must not pass | EUR 323,000 | "323 000 €" https://entreprendre.service-public.gouv.fr/vosdroits/F23566 |
 | Previous-year VAT liability: the statutory monthly-return trigger is strictly above | EUR 15,000 | CGI287-3bis; equality alone does not trigger this rule. Test all the other regime conditions separately. https://entreprendre.service-public.gouv.fr/vosdroits/F23566 |
@@ -220,12 +220,14 @@ The page below (Vérifié le 11 août 2026) lists these mentions for every invoi
 | Seller's identity | | Company: name, SIREN, registered office address, legal form and amount of share capital. Sole trader: name preceded or followed by "Entrepreneur individuel" or "EI", address, SIREN. A company being registered invoices in its own name with "Siret en cours d'attribution" https://entreprendre.service-public.fr/vosdroits/F31808 |
 | Buyer's identity | | Business: its name. Individual: full name and address, unless the individual objects https://entreprendre.service-public.fr/vosdroits/F31808 |
 | Purchase order number | | Where the buyer issued one first https://entreprendre.service-public.fr/vosdroits/F31808 |
-| Small-invoice exception | EUR150 excluding VAT, inclusive | CGI annexeII242nonies A, II permits omission of I2°(supplier VAT identification) and I12°(exemption/legal-reference wording). It does not generally waive customer VAT identification, reverse-charge wording or another independently imposed particular. https://entreprendre.service-public.fr/vosdroits/F31808 |
+| Small-invoice exception | EUR150 excluding VAT, inclusive | CGI annexe II art. 242 nonies A, II permits omission only of I2° (supplier VAT identification) and I12° (exemption wording), subject to the exclusions below. https://bofip.impots.gouv.fr/bofip/142-PGP.html/identifiant=BOI-TVA-DECLA-30-20-20-20-20220119 |
 | Description, quantity, unit price excluding VAT, VAT rate or the exemption relied on | | One line for each product and service https://entreprendre.service-public.fr/vosdroits/F31808 |
 | Totals excluding VAT and including VAT | | With any price supplement, and any discount earned at the date of sale https://entreprendre.service-public.fr/vosdroits/F31808 |
 | Payment date, and the early-payment discount terms | | With no discount, write "Escompte pour paiement anticipé : néant" https://entreprendre.service-public.fr/vosdroits/F31808 |
 | Late-payment penalty rate | | Due without any reminder https://entreprendre.service-public.fr/vosdroits/F31808 |
 | Fixed recovery indemnity for late payment, which applies only where the client is a business ("ne peut être réclamée que par un client professionnel") | EUR 40 | "indemnité forfaitaire de 40 €" https://entreprendre.service-public.fr/vosdroits/F31808 |
+
+The EUR150 simplification does not waive a VAT number or exemption mention independently required by another provision. It excludes the invoices under CGI art. 289, I-1-b (the specified intra-Community distance sales, exempt intra-Community supplies and new means of transport, subject to the art. 298 sexdecies G special-regime exception) and the cross-border transactions under art. 289-0, II-1, which have their own simplification. Customer VAT identification and reverse-charge wording are not generally waived. Establish the actual invoice category before omitting a particular; if it cannot be established, do not use the simplification. Check this point with one of our partner accountants. (BOI-TVA-DECLA-30-20-20-20, paragraphs 20–50: https://bofip.impots.gouv.fr/bofip/142-PGP.html/identifiant=BOI-TVA-DECLA-30-20-20-20-20220119.)
 
 **Particular mentions (same page)**
 
@@ -273,10 +275,10 @@ The two periods run side by side: keep for the longer one. The earlier version c
 | What | Value | Note |
 | --- | --- | --- |
 | Source | all figures below | https://entreprendre.service-public.gouv.fr/vosdroits/F23575 |
-| Standard rate on profits made in France in the financial year | 25% | "imposée au taux normal de 25 %" https://entreprendre.service-public.gouv.fr/vosdroits/F23575 |
-| Reduced rate, on the first slice of profit only | 15% | "un taux réduit fixé à 15 %" https://entreprendre.service-public.gouv.fr/vosdroits/F23575 |
-| The slice of profit the reduced rate covers; the profit above it is taxed at the standard rate | EUR 42,500 | "la part des bénéfices allant jusqu'à 42 500 €" https://entreprendre.service-public.gouv.fr/vosdroits/F23575 |
-| Reduced rate, first condition: turnover of the financial year, restated to 12 months where needed, at or below | EUR 10,000,000 | "Chiffre d'affaires inférieur ou égal à 10 000 000 €" https://entreprendre.service-public.gouv.fr/vosdroits/F23575 |
+| Standard rate on profits made in France in the financial year | 25% | "Le taux normal de l'impôt est fixé à 25 %." https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000046868562/2026-10-29 |
+| Reduced rate, on the first slice of profit only | 15% | CGI art. 219, I-b, subject to all eligibility and period conditions below. https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000046868562/2026-10-29 |
+| The slice of profit the reduced rate covers; the profit above it is taxed at the standard rate | EUR 42,500 | "42 500 € de bénéfice imposable par période de douze mois" https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000046868562/2026-10-29 |
+| Reduced rate, first condition: turnover of the financial year, restated to 12 months where needed, at or below | EUR 10,000,000 | "un chiffre d'affaires n'excédant pas 10 millions d'euros"; restate to twelve months where necessary. https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000046868562/2026-10-29 |
 | Reduced rate, capital condition | At least75% | The capital must be fully paid and held continuously to at least75% by individuals, or by a company satisfying the same conditions whose capital is held at least75% by individuals. Apply the statutory fund exceptions and group-turnover rule where relevant. https://entreprendre.service-public.gouv.fr/vosdroits/F23575 |
 | No quarterly instalments where the corporation tax is below | EUR 3,000 | "Le montant de l'IS est inférieur à 3 000 €" https://entreprendre.service-public.gouv.fr/vosdroits/F23575 |
 | Surcharge for filing the results return other than electronically, share of the tax | 0.2% | "une majoration de 0,2 % du montant de l'impôt" https://entreprendre.service-public.gouv.fr/vosdroits/F23575 |
@@ -292,22 +294,22 @@ CGI219I-b states the EUR42,500 reduced-rate slice per twelve-month period, and s
 
 | What | Value | Note |
 | --- | --- | --- |
-| Source | all figures below | https://bofip.impots.gouv.fr/bofip/3492-PGP.html |
-| Rate, applied to the corporation tax (not to the profit) after the abatement | 3.3% | "x 3,3 %" https://bofip.impots.gouv.fr/bofip/3492-PGP.html |
-| Abatement deducted from the relevant corporation-tax base before applying the contribution | EUR763,000 per twelve months | CGI235ter ZC adjusts this amount proportionately for a shorter or longer period. https://bofip.impots.gouv.fr/bofip/3492-PGP.html |
+| Source | all figures below | https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000031011715/2026-10-29 |
+| Rate, applied to the corporation tax (not to the profit) after the abatement | 3.3% | CGI art. 235 ter ZC, I https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000031011715/2026-10-29 |
+| Abatement deducted from the relevant corporation-tax base before applying the contribution | EUR763,000 per twelve months | CGI235ter ZC adjusts this amount proportionately for a shorter or longer period. https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000031011715/2026-10-29 |
 
 **Who is exempt**
 
 | What | Value | Note |
 | --- | --- | --- |
-| Source | all figures below | https://bofip.impots.gouv.fr/bofip/3491-PGP.html |
-| Exemption | Turnover strictly below EUR 7,630,000 | Restate turnover to twelve months; for a tax-group parent aggregate member turnover. Company capital must be fully paid and held continuously to at least75% under the stated direct/intermediary and fund conditions. https://bofip.impots.gouv.fr/bofip/3492-PGP.html |
+| Source | all figures below | https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000031011715/2026-10-29 |
+| Exemption | Turnover strictly below EUR 7,630,000 | Restate turnover to twelve months; for a tax-group parent aggregate member turnover. Company capital must be fully paid and held continuously to at least75% under the stated direct/intermediary and fund conditions. https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000031011715/2026-10-29 |
 
 A company whose corporation tax is not above the abatement owes no contribution, because the rate applies only to the tax left after the abatement.
 
 ### Corporation tax is not deductible
 
-- **IS non-deductibility**: corporation tax itself (account 695) is not a deductible charge and is added back when moving from the accounting result to the taxable result. The basis is CGI art. 213, which "dispose par ailleurs que l'impôt sur les sociétés, l'impôt sur le revenu et la taxe sur les voitures des sociétés visée à l' article 1010 du CGI ne sont pas admis dans les charges déductibles" (https://bofip.impots.gouv.fr/bofip/2102-PGP.html). The earlier version of this skill cited art. 39-1-4°, which is the general rule that taxes are deductible; the exclusion of corporation tax is art. 213.
+- **IS non-deductibility**: corporation tax itself (account 695) is not a deductible charge and is added back when moving from the accounting result to the taxable result. CGI art. 213 states: "L'impôt sur les sociétés, la contribution sociale mentionnée à l'article 235 ter ZC et l'impôt sur le revenu ne sont pas admis dans les charges déductibles pour l'établissement de l'impôt." (https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054373444/2026-10-29). The earlier version of this skill cited art. 39-1-4°, which is the general rule that taxes are deductible; the exclusion of corporation tax is art. 213.
 
 ### Non-deductible charges (common traps)
 
@@ -318,7 +320,7 @@ A company whose corporation tax is not above the abatement owes no contribution,
 | Source | all rows below | https://entreprendre.service-public.gouv.fr/vosdroits/F31973 |
 | Luxury/private leisure spending | Not deductible within the statutory scope | The source separately preserves genuinely professional hunting/fishing activities; do not extend the private-leisure exclusion to those professional operations without checking their conditions. |
 | Personal spending of a shareholder or director paid by the company | Not deductible; risk of "acte anormal de gestion" | "Les dépenses personnelles de l'exploitant individuel, du dirigeant ou d'un associé ne sont pas déductibles" |
-| Corporation tax itself | Not deductible (CGI art. 213, above) | See the art. 213 line above (https://bofip.impots.gouv.fr/bofip/2102-PGP.html) |
+| Corporation tax itself | Not deductible (CGI art. 213, above) | See the art. 213 line above (https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054373444/2026-10-29) |
 | Directors' remuneration in a company under corporation tax | Deductible only where it corresponds to actual work and is not excessive | "déductibles lorsqu'elles correspondent à un travail effectif et ne sont pas excessives" |
 | Statutory fines and penalties | Not deductible under CGI39-2 | This covers sanctions for breaching legal obligations; it is not a claim that every contractual compensation payment is a statutory fine. https://bofip.impots.gouv.fr/bofip/1683-PGP.html |
 
@@ -380,8 +382,8 @@ High fiscal risk zone, especially for a SASU or an EURL.
 
 | What | Value | Note |
 | --- | --- | --- |
-| Source | all figures below | https://bofip.impots.gouv.fr/bofip/5505-PGP.html |
-| Highest deductible rate for a 12-month financial year closed between 30 June 2026 and 29 September 2026 | 4.33% | "Entre le 30 juin 2026 et le 30 juillet 2026 4,33 %" https://bofip.impots.gouv.fr/bofip/5505-PGP.html |
+| Source | all figures below | https://bofip.impots.gouv.fr/bofip/5505-PGP.html/identifiant=BOI-BIC-CHG-50-50-30-20260805 |
+| Highest deductible rate for a 12-month financial year closed between 30 June 2026 and 29 September 2026 | 4.33% | "Entre le 30 juin 2026 et le 30 juillet 2026 4,33 %" https://bofip.impots.gouv.fr/bofip/5505-PGP.html/identifiant=BOI-BIC-CHG-50-50-30-20260805 |
 
 The reference is the annual average bank rate for variable-rate business loans with an initial term exceeding two years, not the ECB policy rate. The retained5August2026 BOFiP table prints4.33% for the three stated twelve-month closing-date bands30June–29September2026. It does not establish a31December2026 ceiling. The fully paid capital condition and its specified capital-increase/cooperative exceptions are in BOI-BIC-CHG-50-50-20 (https://bofip.impots.gouv.fr/bofip/2114-PGP.html); the scope overview remains https://bofip.impots.gouv.fr/bofip/2113-PGP.html. Other statutory interest-limitation provisions are separate tests in `fr-corporate-tax`; this dated table is not a complete interest-deduction method for every loan.
 
@@ -499,39 +501,52 @@ expected:
 
 | Source and what was read | Official URL | Read on |
 |---|---|---|
-| Mentions obligatoires sur une facture: read for Date of issue; Unique invoice number; Date of the sale or of the service; Seller's identity; Buyer's identity; and 7 more rows | https://entreprendre.service-public.fr/vosdroits/F31808 | 2026-11-14 |
-| TVA - Droits à déduction - Conditions formelles d'exercice du droit à déduction - Récupéra: read for EUR 2,000 and the conditions next to them | https://bofip.impots.gouv.fr/bofip/1100-PGP.html | 2026-11-14 |
-| BIC – Frais et charges - Charges exceptionnelles – Opérations concernées - Pénalités et am: read for 40% and the conditions next to them | https://bofip.impots.gouv.fr/bofip/1683-PGP.html | 2026-11-14 |
-| BIC - Frais et charges - Charges financières - Intérêts des avances consenties par les ass: read for the procedure and conditions this skill cites from it | https://bofip.impots.gouv.fr/bofip/2114-PGP.html | 2026-11-14 |
-| CGI art. 1734 (in force since 1 January 2024): read for the EUR 10,000 fine for refusing the right of communication, or for not keeping or destroying documents before the time limits | https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048651374 | 2026-11-14 |
-| Taux réduits, services (BOI-TVA-LIQ-30-20-100):  Historical/navigation URL retained; this URL body has no accepted direct read claim. Replacement CGI278 current quoted standard/reduced-rate source scopes read 2026-10-29.: read for Standard rate (CGI art. 278), the rate whenever no other rate is provided; Intermediate rate (CGI art. 279), for example television subscriptions; Reduced rate (CGI art. 278-0 bis) | https://bofip.impots.gouv.fr/bofip/1013-PGP.html | 2026-11-14 |
-| Franchise en base de TVA: read for Trade and accommodation: turnover of the previous calendar year (2025) at or bel; Trade and accommodation: turnover of the current year (2026) at or below; Services and liberal professions other than lawyers: previous year at or below; Services and liberal professions other than lawyers: current year at or below; Lawyers' regulated activities, and authors' and performers' deliveries of works; The same activities: current year at or below; and 3 more rows | https://entreprendre.service-public.gouv.fr/vosdroits/F21746 | 2026-11-14 |
-| Impôt sur les sociétés, taux, déclaration, paiement (also the simplified VAT regime limits): read for Trade, catering and accommodation other than furnished lets: turnover excluding; ... and; Other services, furnished lets included: turnover excluding VAT of N-1 between; Standard rate on profits made in France in the financial year; Reduced rate, on the first slice of profit only; The slice of profit the reduced rate covers; the profit above it is taxed at the; and 5 more rows | https://entreprendre.service-public.gouv.fr/vosdroits/F23575 | 2026-11-14 |
-| Déclarer et payer la TVA: read for Régime réel normal: the CA3 is filed every three months instead of monthly where; Trade, catering and accommodation: turnover of the current year (N) must not pas; Other services: turnover of N must not pass; Previous-year VAT liability: the statutory monthly-return trigger is strictly ab; Régime réel simplifié, calendar-year July instalment, calculated on the previous; Régime réel simplifié, calendar-year December instalment, on the same statutory; and 1 more rows | https://entreprendre.service-public.gouv.fr/vosdroits/F23566 | 2026-11-14 |
-| Dates limites de transmission des CA3:  Historical/navigation URL retained; this URL body has no accepted direct read claim. Replacement F23566 current quoted CA3 procedural source read 2026-10-29.: read for the procedure and conditions this skill cites from it | https://www.impots.gouv.fr/le-regime-reel-normal-dates-limites-de-transmission-des-ca3 | 2026-11-14 |
-| Notice, TVA à l'importation: read for the procedure and conditions this skill cites from it | https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professionnel/EV/2_gestion/210_declarer_payer/tva_a_limportation_-_notice.pdf | 2026-11-14 |
-| Facturation électronique, start dates: read for the procedure and conditions this skill cites from it | https://www.impots.gouv.fr/professionnel/questions/partir-de-quand-suis-je-concerne-par-la-reforme-de-la-facturation | 2026-11-14 |
-| Je découvre la facturation électronique: read for the procedure and conditions this skill cites from it | https://www.impots.gouv.fr/professionnel/je-decouvre-la-facturation-electronique | 2026-11-14 |
-| Mentions obligatoires sur une facture: read for EUR 1,000 and the conditions next to them | https://entreprendre.service-public.gouv.fr/vosdroits/F31808 | 2026-11-14 |
-| Obligations comptables d'une société commerciale: read for A commercial company keeps its accounting documents and supporting documents, in | https://entreprendre.service-public.gouv.fr/vosdroits/F37169 | 2026-11-14 |
-| Délais de conservation des documents: read for Books, registers and documents open to the administration's rights of inspection | https://entreprendre.service-public.gouv.fr/vosdroits/F10029 | 2026-11-14 |
-| Dépôt des comptes annuels: read for EUR 3,000, EUR 1,000 and the conditions next to them | https://entreprendre.service-public.gouv.fr/vosdroits/F31214 | 2026-11-14 |
-| Charges déductibles du résultat fiscal: read for EUR 1,000, EUR 3,000, EUR 500 and the conditions next to them | https://entreprendre.service-public.gouv.fr/vosdroits/F31973 | 2026-11-14 |
-| Contribution sociale sur l'IS, calcul (BOI-IS-AUT-10-20):  Historical/navigation URL retained; this URL body has no accepted direct read claim. Replacement CGI235terZC current quoted contribution calculation read 2026-10-29.: read for Rate, applied to the corporation tax (not to the profit) after the abatement; Abatement deducted from the relevant corporation-tax base before applying the co; Exemption | https://bofip.impots.gouv.fr/bofip/3492-PGP.html | 2026-11-14 |
-| Contribution sociale sur l'IS, exonérations (BOI-IS-AUT-10-10):  Historical/navigation URL retained; this URL body has no accepted direct read claim. Replacement CGI235terZC current quoted exemption conditions read 2026-10-29.: read for 75%, EUR 2,050 and the conditions next to them | https://bofip.impots.gouv.fr/bofip/3491-PGP.html | 2026-11-14 |
-| Impôts et taxes, art. 213 (BOI-BIC-CHG-40-30): read for the procedure and conditions this skill cites from it | https://bofip.impots.gouv.fr/bofip/2102-PGP.html | 2026-11-14 |
-| Conditions générales de déduction (BOI-BIC-CHG-10): read for the procedure and conditions this skill cites from it | https://bofip.impots.gouv.fr/bofip/3848-PGP.html | 2026-11-14 |
-| Petits matériels et outillages (BOI-BIC-CHG-20-30-10): read for Unit value excluding VAT up to which materials and tooling may be deducted at on | https://bofip.impots.gouv.fr/bofip/2109-PGP.html | 2026-11-14 |
-| Intérêts des comptes courants, champ (BOI-BIC-CHG-50-50-10):  Historical/navigation URL retained; this URL body has no accepted direct read claim. Replacement CGI39/212 current quoted shareholder-interest conditions read 2026-10-29.: read for EUR 100,000 and the conditions next to them | https://bofip.impots.gouv.fr/bofip/2113-PGP.html | 2026-11-14 |
-| Intérêts des comptes courants, taux limite (BOI-BIC-CHG-50-50-30): read for Highest deductible rate for a 12-month financial year closed between 30 June 202 | https://bofip.impots.gouv.fr/bofip/5505-PGP.html | 2026-11-14 |
-| FEC, remise de la copie (BOI-CF-IOR-60-40-10): read for Fine where the accounts are not presented in the required form; Or, where the tax is adjusted and the amount is higher, an increase of the tax c | https://bofip.impots.gouv.fr/bofip/9026-PGP.html | 2026-11-14 |
-| FEC, format (BOI-CF-IOR-60-40-20): read for EUR 400 and the conditions next to them | https://bofip.impots.gouv.fr/bofip/9028-PGP.html | 2026-11-14 |
-| Fichiers standards des écritures comptables:  Historical/navigation URL retained; this URL body has no accepted direct read claim. Replacement BOI-CF-IOR-60-40-20 current quoted FEC-format source read 2026-10-29.: read for the procedure and conditions this skill cites from it | https://www.impots.gouv.fr/fichiers-standards-des-ecritures-comptables | 2026-11-14 |
+| Mentions obligatoires sur une facture | https://entreprendre.service-public.fr/vosdroits/F31808 | 2026-10-29 |
+| TVA - Droits à déduction - Conditions formelles d'exercice du droit à déduction - Récupéra | https://bofip.impots.gouv.fr/bofip/1100-PGP.html | 2026-10-29 |
+| BIC – Frais et charges - Charges exceptionnelles – Opérations concernées - Pénalités et am | https://bofip.impots.gouv.fr/bofip/1683-PGP.html | 2026-10-29 |
+| BIC - Frais et charges - Charges financières - Intérêts des avances consenties par les ass | https://bofip.impots.gouv.fr/bofip/2114-PGP.html | 2026-10-29 |
+| CGI art. 1734 (in force since 1 January 2024) | https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048651374 | 2026-10-29 |
+| Franchise en base de TVA | https://entreprendre.service-public.gouv.fr/vosdroits/F21746 | 2026-10-29 |
+| Impôt sur les sociétés, taux, déclaration, paiement | https://entreprendre.service-public.gouv.fr/vosdroits/F23575 | 2026-10-29 |
+| Déclarer et payer la TVA | https://entreprendre.service-public.gouv.fr/vosdroits/F23566 | 2026-10-29 |
+| Notice, TVA à l'importation | https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professionnel/EV/2_gestion/210_declarer_payer/tva_a_limportation_-_notice.pdf | 2026-10-29 |
+| Je découvre la facturation électronique | https://www.impots.gouv.fr/professionnel/je-decouvre-la-facturation-electronique | 2026-10-29 |
+| Mentions obligatoires sur une facture | https://entreprendre.service-public.gouv.fr/vosdroits/F31808 | 2026-10-29 |
+| Obligations comptables d'une société commerciale | https://entreprendre.service-public.gouv.fr/vosdroits/F37169 | 2026-10-29 |
+| Délais de conservation des documents | https://entreprendre.service-public.gouv.fr/vosdroits/F10029 | 2026-10-29 |
+| Dépôt des comptes annuels | https://entreprendre.service-public.gouv.fr/vosdroits/F31214 | 2026-10-29 |
+| Charges déductibles du résultat fiscal | https://entreprendre.service-public.gouv.fr/vosdroits/F31973 | 2026-10-29 |
+| Conditions générales de déduction (BOI-BIC-CHG-10) | https://bofip.impots.gouv.fr/bofip/3848-PGP.html | 2026-10-29 |
+| Petits matériels et outillages (BOI-BIC-CHG-20-30-10) | https://bofip.impots.gouv.fr/bofip/2109-PGP.html | 2026-10-29 |
+| Intérêts des comptes courants, taux limite (BOI-BIC-CHG-50-50-30) | https://bofip.impots.gouv.fr/bofip/5505-PGP.html/identifiant=BOI-BIC-CHG-50-50-30-20260805 | 2026-10-29 |
+| FEC, remise de la copie (BOI-CF-IOR-60-40-10) | https://bofip.impots.gouv.fr/bofip/9026-PGP.html | 2026-10-29 |
+| FEC, format (BOI-CF-IOR-60-40-20) | https://bofip.impots.gouv.fr/bofip/9028-PGP.html | 2026-10-29 |
+| Small-invoice exclusions, BOI-TVA-DECLA-30-20-20-20 paragraphs 20–50 | https://bofip.impots.gouv.fr/bofip/142-PGP.html/identifiant=BOI-TVA-DECLA-30-20-20-20-20220119 | 2026-11-28 |
+| Social contribution: operative CGI art. 235 ter ZC, calculation and exemption | https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000031011715/2026-10-29 | 2026-10-29 |
+| IS non-deductibility: operative CGI art. 213 | https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054373444/2026-10-29 | 2026-10-29 |
+| Mainland headline VAT rates: CGI arts. 278, 278-0 bis and 279 | https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000026950057/2021-05-01 ; https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053562844/2026-07-12 ; https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053562872 | 2026-10-29 |
+| Franchise year/category/Union conditions: CGI arts. 293 B to 293 D | https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006069577/LEGISCTA000006162567/2026-10-29 | 2026-10-29 |
+| IS rates and reduced-rate conditions: CGI art. 219 | https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000046868562/2026-10-29 | 2026-10-29 |
 
 - Taux particulier (BOI-TVA-LIQ-40-10): https://bofip.impots.gouv.fr/bofip/1449-PGP.html ; CGI art. 281 octies: https://www.legifrance.gouv.fr/codes/id/LEGISCTA000006191656 (both literal selected blood-product scopes reread31October2026 from the retained official readers; original29October acquisition preserved) Selected cited scope read 2026-10-29.
 
 
+## Historical navigation and unconfirmed methods
+
+The following links are retained for navigation. Their bodies are not accepted evidence for the operative rules; use the specific law and source passages cited above.
+
+- Taux réduits, services (BOI-TVA-LIQ-30-20-100): navigation only; no accepted direct body read. CGI278 current quoted standard/reduced-rate source scopes read 2026-10-29. https://bofip.impots.gouv.fr/bofip/1013-PGP.html
+- Dates limites de transmission des CA3: navigation only; no accepted direct body read. F23566 current quoted CA3 procedural source read 2026-10-29. https://www.impots.gouv.fr/le-regime-reel-normal-dates-limites-de-transmission-des-ca3
+- Facturation électronique, start dates: navigation only; use the scoped operative source passages cited in the body. https://www.impots.gouv.fr/professionnel/questions/partir-de-quand-suis-je-concerne-par-la-reforme-de-la-facturation
+- Contribution sociale sur l'IS, calcul (BOI-IS-AUT-10-20): navigation only; no accepted direct body read. CGI235terZC current quoted contribution calculation read 2026-10-29. https://bofip.impots.gouv.fr/bofip/3492-PGP.html
+- Contribution sociale sur l'IS, exonérations (BOI-IS-AUT-10-10): navigation only; no accepted direct body read. CGI235terZC current quoted exemption conditions read 2026-10-29. https://bofip.impots.gouv.fr/bofip/3491-PGP.html
+- Impôts et taxes, art. 213 (BOI-BIC-CHG-40-30): navigation only; use the scoped operative source passages cited in the body. https://bofip.impots.gouv.fr/bofip/2102-PGP.html
+- Intérêts des comptes courants, champ (BOI-BIC-CHG-50-50-10): navigation only; no accepted direct body read. CGI39/212 current quoted shareholder-interest conditions read 2026-10-29. https://bofip.impots.gouv.fr/bofip/2113-PGP.html
+- Fichiers standards des écritures comptables: navigation only; no accepted direct body read. BOI-CF-IOR-60-40-20 current quoted FEC-format source read 2026-10-29. https://www.impots.gouv.fr/fichiers-standards-des-ecritures-comptables
+
 Not yet confirmed: the precise startup-franchise source conflict and noncalendar simplified-VAT reconciliation; a universal credit-note reason field; exact nonstandard-period reduced-rate proration convention; pre-incorporation adoption timing; the home-office floor-area/plan and reimbursement method; a universal monthly-average currency permission; an automatic LPF L192 burden reversal from an FEC format defect; the 31 December 2026 shareholder-interest ceiling; and specialist reduced-rate, e-invoice and consolidated/group methods routed to their named companions.
+
+These unconfirmed methods and outcomes are not usable for an invoice, deduction, election or filing under this Guide. Check this point with one of our partner accountants.
 
 ## Disclaimer
 
