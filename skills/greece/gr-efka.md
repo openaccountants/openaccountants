@@ -55,8 +55,10 @@ All amounts are monthly, in euro, from 1 January 2026. They are the 2025 amounts
 
 | Item | Amount a month | Year | Source |
 |---|---|---|---|
-| Unemployment branch (DYPA, still named OAED in the circular), freelancers and the self-employed, every category including the special one | EUR 10 | 2026 | [decision Δ.15/Δ΄/1865/2026](https://api.et.gr/apiFEK/2/2026/318/pdf#page=1); [circular 3/2020](https://www.e-efka.gov.gr/sites/default/files/2021-08/%CE%95%CE%93%CE%9A%CE%A5%CE%9A%CE%9B%CE%99%CE%9F%CE%A3%203-2020.pdf), section 4.B |
-| Health professionals' housing fund (Στέγη Υγειονομικών), health professionals only | EUR 2 | 2026 | [decision Δ.15/Δ΄/1865/2026](https://api.et.gr/apiFEK/2/2026/318/pdf#page=1) |
+| Unemployment branch (DYPA, still named OAED in the circular), freelancers and the self-employed, every category including the special one | EUR 10 | 2026 | [circular 3/2020](https://www.e-efka.gov.gr/sites/default/files/2021-08/%CE%95%CE%93%CE%9A%CE%A5%CE%9A%CE%9B%CE%99%CE%9F%CE%A3%203-2020.pdf), section 4.B |
+| Health professionals' housing fund (Στέγη Υγειονομικών), health professionals only | EUR 2 | 2026 | [circular 3/2020](https://www.e-efka.gov.gr/sites/default/files/2021-08/%CE%95%CE%93%CE%9A%CE%A5%CE%9A%CE%9B%CE%99%CE%9F%CE%A3%203-2020.pdf), section 4.A |
+
+For parallel employment, the unemployment and health-professional housing charges are collected once through employment where required; if they are not collected there, they accompany the non-salaried contributions. For former OGA insured people with parallel employment, unemployment is collected through employment where required; where that payment is not provided, LAE is collected with the non-salaried contributions (circular 3/2020, section Δ.4).
 
 **Supplementary pension and lump-sum branches** (only for activities compulsorily insured in those branches; supplementary goes to e-EFKA or TEKA)
 
