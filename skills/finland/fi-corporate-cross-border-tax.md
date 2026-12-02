@@ -191,6 +191,8 @@ Earlier dates below are retained review records, not a claim that every instrume
 | [Vero, treaty-rate index][rates]; [France notice][france] | 2026 rate-table availability; new France treaty starts 2027 | 2026-10-26 |
 
 
+| Selected current source / scope | Official URL | Actual read date |
+|---|---|---|
 | Selected current Income Tax Act sections 9–10, 13a and124; section9a and Act547 commencement distinguish2027 | https://www.finlex.fi/fi/lainsaadanto/1992/1535 | 2026-12-02 |
 | Selected current source-tax Act627 sections3–3f,7–11,15; full ordinary collection/exemption gateways | https://finlex.fi/fi/lainsaadanto/1978/627 | 2026-12-02 |
 | Selected current Relief Act1552 sections1–9;2027 amendments distinguished | https://finlex.fi/fi/lainsaadanto/1995/1552 | 2026-12-02 |
