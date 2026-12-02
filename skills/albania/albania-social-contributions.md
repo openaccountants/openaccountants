@@ -1,7 +1,7 @@
 ---
 name: albania-social-contributions
 description: "Albanian compulsory social insurance and health insurance contributions for tax year 2026 under Law 7703/1993, Law 10383/2011 and Council of Ministers Decision 77/2015. Covers employees (employer 15% and employee 9.5% social, 1.7% and 1.7% health; part-time and short-contract rates), the ALL 50,000 minimum base and ALL 186,416 social ceiling, the self-employed (23% social on at least the minimum wage, 3.4% health on double the minimum wage), unpaid family workers, technology-park staff, people with two jobs, declaration and payment by the 20th, and Law 9920/2008 penalties and interest. Trigger on 'Albania social insurance', 'sigurime shoqërore', 'sigurime shëndetësore', 'self-employed contributions Albania', 'paga maksimale 2026', 'contribution ceiling Albania'. Out of scope: running the monthly payroll and income tax withholding (albania-payroll), income tax (albania-income-tax), farmers insured through ISSH, treaties (al-cross-border)."
-version: 0.5
+version: 0.6
 type: computation
 jurisdiction: AL
 tax_year: 2026
@@ -178,7 +178,11 @@ expected:
 
 ## Sources
 
-| Source | URL | Read on |
+The earlier recorded dates below are preserved historical source-index and maintenance records. They do not certify that every listed instrument or paragraph was fully read on that date. Completed, limited reading scopes used for this Guide are listed separately below; they do not extend to unread provisions or procedures.
+
+### Historical source index
+
+| Historical source / recorded scope | URL | Recorded date |
 |---|---|---|
 | Law No. 7703/1993 "Për sigurimet shoqërore", consolidated to Law No. 64/2023 (ISSH copy), arts. 7, 9 to 11, 13 | https://www.issh.gov.al/wp-content/uploads/2026/08/LIGJ-NR.-7703-DATE-11.5.1993-PER-SIGURIMET-SHOQERORE-NE-REPUBLIKEN-E-SHQIPERISE-I-NDRYSHUAR-1-1.pdf | 2026-11-14 |
 | Law No. 10383/2011 "Për sigurimin e detyrueshëm të kujdesit shëndetësor", consolidated to Law No. 65/2023 (FSDKSH), arts. 6 to 9 | https://fsdksh.gov.al/project/ligji-i-fondit/ | 2026-11-14 |
@@ -196,6 +200,16 @@ expected:
 | Social Insurance Institute: read for compulsory insurance | https://www.issh.gov.al/sigurimi-i-detyruar/ | 2026-11-14 |
 | Social Insurance Institute: read for social insurance for foreigners | https://www.issh.gov.al/sigurimet-shoqerore-per-te-huajt-ne-shqiperi/ | 2026-11-14 |
 | Social Insurance Institute: read for bilateral agreements in force | https://www.issh.gov.al/shtetet-me-te-cilat-shqiperia-ka-marreveshje/ | 2026-11-14 |
+
+
+### Completed scoped readings used here
+
+| Source | Scope actually read | Official URL | Date read |
+|---|---|---|---|
+| Law 29/2023, limited personal-tax pointers | Full selected arts. 22, 23, 65 and 69, used only for the personal-tax and tax-agent pointers. They do not establish contribution-specific registration, filing or payment procedures. | https://tatime.gov.al/wp-content/uploads/2026/09/Ligj-Nr.-29-2023-Per-Tatimin-mbi-te-Ardhurat-i-ndryshuar.pdf | 2026-12-02 |
+| Decision 77/2015, selected contribution chapters | Full chapter II points 1 to 8 and chapter III introduction and points 1 to 9, including all table cells: stated bases, exclusions, partial-invalidity branches, employee contract branches and non-farm self-employed/family rules. Exactly 87 hours and two-employer cap allocation remain unproved; old printed fixed amounts are not 2026 parameters. | https://www.issh.gov.al/wp-content/uploads/2026/08/VENDIM-NR.-77-DATE-28.1.2015-PER-KONTRIBUTET-E-DETYRUESHME-DHE-PERFITIMET-NGA-SISTEMI-I-SIGURIMEVE-SHOQERORE-DHE-SIGURIMI-I-KUJDESIT-SHENDETESOR.pdf | 2026-12-02 |
+| General Directorate of Taxes, 2026 contribution-base notice | Full notice main body, published 14 January 2026 and effective 1 January 2026: ALL 50,000 minimum, ALL 186,416 social ceiling, employee health gross-pay base and ALL 100,000 self-employed/family health base. Contribution percentages come from the separate Decision provisions. | https://tatime.gov.al/nga-1-janari-2026-rritet-paga-minimale-dhe-maksimale/ | 2026-12-02 |
+| Law 9920/2008, reused administrative quotations | Specified quoted provisions in arts. 113 to 116 and 76(1), (3) to (5), used for ordinary filing/payment, incorrect-return, evasion and interest conditions. The actual 27 November scope does not establish all employment penalties or the current quarterly interest percentage. | https://tatime.gov.al/wp-content/uploads/2026/10/Ligj-Nr-9920-Dt-2008.05.19-perditesuar-1.pdf | 2026-11-27 |
 
 Not yet confirmed: the 2026 fixed monthly amounts for ambulant traders and domestic workers (Decision 77/2015 ch. III paras. 13 and 14 still print ALL 4,696 and ALL 3,948, computed on older minimum wages); the 2026 rules and amounts for self-employed farmers; whether the self-employed person's own contributions are deductible in computing business income under Law 29/2023; how the social ceiling is shared between two employers in practice (listëpagesa categories 8 to 10 and 17 to 19); whether a self-employed person who is also an employee elsewhere at or above the ceiling still owes self-employed social contributions; the start date and scope of each bilateral agreement and the certificate of coverage procedure (the ISSH procedure page returned no text today); the ISSH page still gives ALL 10,000 for every late listëpagesa, while Law 9920/2008 art. 113 gives ALL 10,000, 5,000 or 3,000 by type of taxpayer (this skill follows the law); the E-SIG 027/a filing notes on tatime.gov.al still say at least 48 hours before work starts, while Instruction 23/2014 para. 4.1 and Law 9920/2008 art. 119(1) say at least one calendar day (this skill follows the law).
 
