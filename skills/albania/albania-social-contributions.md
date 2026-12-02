@@ -1,7 +1,7 @@
 ---
 name: albania-social-contributions
 description: "Albanian compulsory social insurance and health insurance contributions for tax year 2026 under Law 7703/1993, Law 10383/2011 and Council of Ministers Decision 77/2015. Covers employees (employer 15% and employee 9.5% social, 1.7% and 1.7% health; part-time and short-contract rates), the ALL 50,000 minimum base and ALL 186,416 social ceiling, the self-employed (23% social on at least the minimum wage, 3.4% health on double the minimum wage), unpaid family workers, technology-park staff, people with two jobs, declaration and payment by the 20th, and Law 9920/2008 penalties and interest. Trigger on 'Albania social insurance', 'sigurime shoqërore', 'sigurime shëndetësore', 'self-employed contributions Albania', 'paga maksimale 2026', 'contribution ceiling Albania'. Out of scope: running the monthly payroll and income tax withholding (albania-payroll), income tax (albania-income-tax), farmers insured through ISSH, treaties (al-cross-border)."
-version: 0.4
+version: 0.5
 type: computation
 jurisdiction: AL
 tax_year: 2026
@@ -41,7 +41,7 @@ See also: `albania-payroll` (gross to net, the listëpagesa, income tax withhold
 | Employee working more than 87 hours a month, social | Employer 15.0%, employee 9.5% (24.5%) | 2026 | [Decision 77/2015 ch. III para. 3(a)](https://www.issh.gov.al/wp-content/uploads/2026/08/VENDIM-NR.-77-DATE-28.1.2015-PER-KONTRIBUTET-E-DETYRUESHME-DHE-PERFITIMET-NGA-SISTEMI-I-SIGURIMEVE-SHOQERORE-DHE-SIGURIMI-I-KUJDESIT-SHENDETESOR.pdf); [Law 7703/1993 art. 10](https://www.issh.gov.al/wp-content/uploads/2026/08/LIGJ-NR.-7703-DATE-11.5.1993-PER-SIGURIMET-SHOQERORE-NE-REPUBLIKEN-E-SHQIPERISE-I-NDRYSHUAR-1-1.pdf) |
 | Employee working less than 87 hours a month, social | Employer 13.9%, employee 9.4% (23.3%) | 2026 | [Decision 77/2015 ch. III para. 4(a)](https://www.issh.gov.al/wp-content/uploads/2026/08/VENDIM-NR.-77-DATE-28.1.2015-PER-KONTRIBUTET-E-DETYRUESHME-DHE-PERFITIMET-NGA-SISTEMI-I-SIGURIMEVE-SHOQERORE-DHE-SIGURIMI-I-KUJDESIT-SHENDETESOR.pdf) |
 | Contract shorter than one week, social | 0.3% of gross, employer only | 2026 | [Decision 77/2015 ch. III para. 5(a)](https://www.issh.gov.al/wp-content/uploads/2026/08/VENDIM-NR.-77-DATE-28.1.2015-PER-KONTRIBUTET-E-DETYRUESHME-DHE-PERFITIMET-NGA-SISTEMI-I-SIGURIMEVE-SHOQERORE-DHE-SIGURIMI-I-KUJDESIT-SHENDETESOR.pdf) |
-| Health insurance, every employee | Employer 1.7%, employee 1.7% (3.4%) | 2026 | [Decision 77/2015 ch. III paras. 3(b) to 5(b)](https://www.issh.gov.al/wp-content/uploads/2026/08/VENDIM-NR.-77-DATE-28.1.2015-PER-KONTRIBUTET-E-DETYRUESHME-DHE-PERFITIMET-NGA-SISTEMI-I-SIGURIMEVE-SHOQERORE-DHE-SIGURIMI-I-KUJDESIT-SHENDETESOR.pdf); [Law 10383/2011 art. 8](https://fsdksh.gov.al/project/ligji-i-fondit/) |
+| Health insurance, employee contracts covered by Decision 77 ch. III paras. 3 to 5 | Employer 1.7%, employee 1.7% (3.4%) | 2026 | [Decision 77/2015 ch. III paras. 3(b) to 5(b)](https://www.issh.gov.al/wp-content/uploads/2026/08/VENDIM-NR.-77-DATE-28.1.2015-PER-KONTRIBUTET-E-DETYRUESHME-DHE-PERFITIMET-NGA-SISTEMI-I-SIGURIMEVE-SHOQERORE-DHE-SIGURIMI-I-KUJDESIT-SHENDETESOR.pdf); [Law 10383/2011 art. 8](https://fsdksh.gov.al/project/ligji-i-fondit/) |
 | Split of the 24.5% by branch | Pensions 21.6%, maternity 1.4%, unemployment 0.9%, sickness 0.3%, work accidents 0.3% | 2026 | [Decision 77/2015 ch. III para. 1](https://www.issh.gov.al/wp-content/uploads/2026/08/VENDIM-NR.-77-DATE-28.1.2015-PER-KONTRIBUTET-E-DETYRUESHME-DHE-PERFITIMET-NGA-SISTEMI-I-SIGURIMEVE-SHOQERORE-DHE-SIGURIMI-I-KUJDESIT-SHENDETESOR.pdf); [ISSH, compulsory insurance](https://www.issh.gov.al/sigurimi-i-detyruar/) |
 | Self-employed, social | 23% of a base of at least ALL 50,000, up to ALL 186,416 at the person's choice: at least ALL 11,500 a month | 2026 | Decision 77/2015 ch. III para. 6; [ISSH, compulsory insurance](https://www.issh.gov.al/sigurimi-i-detyruar/); tatime.gov.al notice |
 | Self-employed, health | 3.4% of double the minimum wage (ALL 100,000): ALL 3,400 a month | 2026 | [Law 10383/2011 arts. 7(3), 8(1)](https://fsdksh.gov.al/project/ligji-i-fondit/); [ISSH, compulsory insurance](https://www.issh.gov.al/sigurimi-i-detyruar/); [tatime.gov.al notice](https://tatime.gov.al/nga-1-janari-2026-rritet-paga-minimale-dhe-maksimale/) |
@@ -54,14 +54,16 @@ See also: `albania-payroll` (gross to net, the listëpagesa, income tax withhold
 
 **Employer rate in the law and in the decision.** Law 7703/1993 art. 10 gives employers 13.8% for sickness, maternity and pensions. Decision 77/2015 adds the employer-only accident (0.3%) and unemployment (0.9%) branches to reach 15.0%.
 
+**Exactly 87 hours remains held.** The quoted Decision 77 ch. III para. 3 applies above 87 hours and para. 4 below 87 hours. These paragraphs do not expressly assign a branch at exactly 87 hours. Do not select a contribution branch for that boundary from this Guide. Check this point with one of our partner accountants.
+
 ## The taxable base
 
 **Employees.** The base is monthly gross pay on the listëpagesa, cash and in kind, including the first 14 days of sick pay the employer pays (Decision 77/2015 ch. II; Instruction 26/2023 payroll form items 16 and 24).
 - Social: not below ALL 50,000 and not above ALL 186,416. The floor applies to part-time staff too (Decision 77/2015 ch. III para. 4(a)); only absences justified by documents, such as certified sick leave, reduce it in proportion to days worked ([tatime.gov.al payroll Q&A, answer 6](https://tatime.gov.al/pyetje-pergjigje-per-listepagesat/)).
 - Health: not below ALL 50,000, no ceiling.
-- Left out of the base (Decision 77/2015 ch. II para. 2): court-ordered maintenance, antidotes given in kind under the rules, non-permanent bonuses for family misfortune, long illness, damage or natural disaster, travel costs for work away from home that are not pay, and fees unrelated to the current employment.
+- Left out of the base (Decision 77/2015 ch. II para. 2): court-ordered maintenance, antidotes given in kind under the rules, non-permanent bonuses permitted under applicable law for family misfortune, long illness, damage or natural disaster, travel costs for work away from home that are not pay, and fees unrelated to the current employment.
 - **Technology parks.** Employees in IT working for companies in parks under Law 58/2022 may, with prior written consent in the contract, pay social and health contributions on the minimum wage whatever their gross (Law 7703/1993 art. 10; Law 10383/2011 art. 7(5)).
-- **Partly disabled employees** receiving a partial invalidity pension may pay on a lower base by working time, but not below 50% of the minimum wage (Decision 77/2015 ch. II para. 3(ç)).
+- **Partly disabled employees, social base only.** An employee receiving a partial invalidity pension uses the effective working time and actual pay for the social-insurance base, but not below 50% of the minimum wage or above the social ceiling (Decision 77/2015 ch. II para. 3(ç)(ii)). This does not establish a reduced health-insurance base; the separate health rule is in ch. II para. 4(a).
 
 **Two or more jobs** (Decision 77/2015 ch. III para. 15). Each employer must calculate and pay contributions. Health is paid on each salary. Social contributions in total may not exceed those computed on the ceiling. Where the work at each employer is below the minimum wage (cleaners, maintenance staff and similar), one employer is agreed as the main employer and declares the person; the total base cannot fall below the minimum wage.
 
@@ -136,7 +138,7 @@ expected:
 
 Gentian works 80 hours a month in a shop owned by a company, for ALL 30,000 gross a month. He has signed his personal status declaration there.
 
-He works under 87 hours, so the social rates are 13.9% employer and 9.4% employee. The floor still applies: both bases are ALL 50,000, not his ALL 30,000. Employer social 13.9% × 50,000 = ALL 6,950; employee social 9.4% × 50,000 = ALL 4,700. Health 1.7% × 50,000 = ALL 850 each. His gross is under ALL 50,000, so no income tax (see `albania-payroll`). Net pay ALL 24,450. Employer cost ALL 37,800. Contributions of ALL 13,350 are 44.5% of his actual pay, against 27.9% for a full-time employee at or above the minimum wage.
+He works under 87 hours, so the social rates are 13.9% employer and 9.4% employee. The floor still applies: both bases are ALL 50,000, not his ALL 30,000. Employer social 13.9% × 50,000 = ALL 6,950; employee social 9.4% × 50,000 = ALL 4,700. Health 1.7% × 50,000 = ALL 850 each. His gross is under ALL 50,000, so no income tax (see `albania-payroll`). Net pay ALL 24,450. Employer cost ALL 37,800. Contributions of ALL 13,350 are 44.5% of his actual pay, against 27.9% for an employee working more than 87 hours whose gross pay is within the ordinary social floor and ceiling.
 
 ```oa-check
 name: Gentian, part-time under 87 hours, ALL 30,000 gross (2026 floor)
