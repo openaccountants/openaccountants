@@ -1,7 +1,7 @@
 ---
 name: se-cross-border
 description: "Use when a person or company crosses the Swedish border for tax. Covers unlimited tax liability for individuals (living in Sweden, a stay of six months in a row, or an essential connection after leaving, presumed for five years for citizens and people who lived here ten years), company residence by registration, the expert tax relief (25% of pay tax-free for up to seven years, 2026 pay floor SEK 88,801 a month, apply within three months), SINK at 22.5% for non-residents in 2026 (20% from 2027) and the option to be taxed as a resident, the ten-year rule on shares for people who leave, company exit taxation and the EEA payment deferral, kupongskatt at 30% on dividends, and EU social security. Tax year 2026. Trigger on: moving to Sweden, leaving Sweden, non-resident, expat, expertskatt, SINK, kupongskatt, exit tax Sweden, väsentlig anknytning, A1. Out of scope: se-income-tax, se-capital-gains, sweden-payroll, se-social-contributions."
-version: 0.5
+version: 0.6
 jurisdiction: SE
 tax_year: 2026
 last_updated: 2026-12-02
@@ -12,7 +12,7 @@ domain: cross-border
 type: situation-rules
 ---
 
-# Sweden: cross-border tax for people and companies v0.5 (2026)
+# Sweden: cross-border tax for people and companies v0.6 (2026)
 
 Built from the law. Not yet approved.
 
@@ -47,9 +47,9 @@ A legal person is unlimited taxable if it counts as Swedish by registration or, 
 | Item | Amount | Tax year | Source |
 |---|---|---|---|
 | SINK on pay, pensions and board fees of non-residents | 22.5% of gross taxable income (Lag 2025:1355) | 2026 (income received after 31 Dec 2025) | [SINK 7 §](https://data.riksdagen.se/dokument/sfs-1991-586.text); [Skatteverket: SINK](https://www.skatteverket.se/privat/internationellt/bosattutomlands/sinksarskildinkomstskattforutomlandsbosatta.4.6fdde64a12cc4eee23080002583.html) |
-| SINK from 2027 | 20% (Lag 2025:1356, in force 1 Jan 2027, for income received after 31 Dec 2026) | 2027 | [SINK 7 §](https://data.riksdagen.se/dokument/sfs-1991-586.text) |
-| SINK on seamen's income | 15% | 2026 | [SINK 7 §](https://data.riksdagen.se/dokument/sfs-1991-586.text) |
-| SINK monthly allowance on social insurance pensions | SEK 3,799 a month (1/12 of 0.77 price base amount) | 2026 | [Skatteverket: belopp och procent 2026](https://www.skatteverket.se/privat/skatter/beloppochprocent/2026.4.1522bf3f19aea8075ba21.html) |
+| Ordinary SINK from 2027 | 20% (Lag 2025:1356, in force 1 Jan 2027, for income received after 31 Dec 2026) | 2027 | [SINK 7 §](https://data.riksdagen.se/dokument/sfs-1991-586.text) |
+| SINK on qualifying seamen's income | 15% (also remains 15% from 2027) | 2026 | [SINK 7 §](https://data.riksdagen.se/dokument/sfs-1991-586.text) |
+| SINK monthly allowance on qualifying social-insurance pension, sickness and activity benefits (child pension is outside the charge) | SEK 3,799 a month (1/12 of 0.77 price base amount) | 2026 | [Skatteverket: belopp och procent 2026](https://www.skatteverket.se/privat/skatter/beloppochprocent/2026.4.1522bf3f19aea8075ba21.html) |
 | Non-resident opting to be taxed under IL: municipal tax | 32.38% (average municipal rate) | 2026 | [Skatteverket: belopp och procent 2026](https://www.skatteverket.se/privat/skatter/beloppochprocent/2026.4.1522bf3f19aea8075ba21.html) |
 | State income tax on earned income | 20% above taxable earned income of SEK 643,000 (skiktgräns) | 2026 | [Skatteverket: belopp och procent 2026](https://www.skatteverket.se/privat/skatter/beloppochprocent/2026.4.1522bf3f19aea8075ba21.html) |
 | Basic deduction (under 66 at the start of the income year) | SEK 17,400 at high incomes, up to SEK 45,600 | 2026 | [Skatteverket: belopp och procent 2026](https://www.skatteverket.se/privat/skatter/beloppochprocent/2026.4.1522bf3f19aea8075ba21.html) |
@@ -61,6 +61,8 @@ A legal person is unlimited taxable if it counts as Swedish by registration or, 
 | Interest paid to non-residents | No standalone withholding on passive interest merely because the payer is Swedish; interest attributable to a Swedish permanent establishment follows its assessed business-income rules | 2026 | [3 kap. 18 § and 6 kap. 11 § IL](https://data.riksdagen.se/dokument/sfs-1999-1229.text) |
 | Royalties paid to non-residents | No withholding. Taxed by assessment as income of a Swedish permanent establishment if paid from a Swedish business; exempt for qualifying associated EU companies (6 a kap. IL) | 2026 | [6 kap. 11 § and 6 a kap. IL](https://data.riksdagen.se/dokument/sfs-1999-1229.text) |
 
+Under SINK 7 §, fractional kronor (öre) are discarded when computing the tax. The ordinary rate applies to income received after 31 December 2025 at 22.5%, and after 31 December 2026 at 20%; the qualifying seamen’s rate remains 15% in both versions.
+
 Departure alone does not charge unrealised gains on an individual's private holdings. Business assets and deferred transactions require their own exit-tax screen. The departure rule for individuals is the ten-year rule on shares (see the base).
 
 ## The taxable base
@@ -69,12 +71,18 @@ Departure alone does not charge unrealised gains on an individual's private hold
 
 **Limited taxpayers (individuals)** are taxed in Sweden on, among others (3 kap. 18 § IL and SINK 5 §):
 
-- pay for work done in Sweden, board fees from Swedish companies wherever the work is done, Swedish public pay and pensions, and Swedish pensions: under SINK at 22.5%, unless they ask to be taxed under IL;
+- qualifying employment or assignment income from Swedish activity, Swedish public employment income, fees for membership or alternate membership of boards or similar organs of Swedish legal persons wherever performed, and the pensions and benefits specified in SINK 5 §: ordinarily SINK at 22.5%, subject to the exemptions and IL election. Apply the specific insurance and prior-employment conditions for pensions; a Swedish payer alone does not establish that every pension is taxable;
 - income of a Swedish permanent establishment or Swedish real property (business income);
 - current income from, and gains on, Swedish private housing and tenant-owner flats (capital income);
 - dividends from Swedish companies: through kupongskatt, not SINK.
 
-**SINK exemptions (SINK 6 and 6 a §§).** Pay from an employer other than the Swedish state, a municipality or a region is exempt where the person is in Sweden no more than 183 days in a 12-month period, the employer is not resident here, and the pay is not borne by a Swedish permanent establishment. This does not apply to hired-out labour, except work of up to 15 days in a row and 45 days a year. On a temporary employment in Sweden, employer reimbursement of travel to Sweden at the start and home at the end, and of lodging while working here, is also exempt, as is income a treaty exempts.
+For work in a Swedish company, a foreign company’s Swedish permanent establishment or the qualifying labour-hire arrangement, SINK 5 § treats business trips abroad as Swedish activity; it also treats other foreign work as Swedish activity if that work is at most half the person’s total working time in the activity in each twelve-month period. Advances on the employment, board and seamen’s income categories are included. Only income that would have been taxable for an unlimited taxpayer is taxable under SINK.
+
+**SINK exemptions (SINK 6, 6 a and 6 b §§).** For non-public employment, the 183-day exemption requires no more than 183 days in Sweden in a twelve-month period, payment by or on behalf of an employer not resident in Sweden, and no charge to its Swedish permanent establishment. The labour-hire exclusion requires work under the client’s control and direction and a client in the listed categories: a business-income taxpayer, a Swedish partnership or foreign fiscally transparent entity with one or more partners unlimited taxable for that income or otherwise taxable for Swedish-permanent-establishment income, or the Swedish state, a municipality or a region. Work for at most 15 consecutive days is outside that labour-hire definition only to the extent Swedish work does not exceed 45 days in the calendar year.
+
+For temporary Swedish employment, employer reimbursement of travel to Sweden at the start, travel home at the end and lodging during the Swedish work is exempt. Qualifying members’ or alternates’ travel for boards or comparable bodies to and from an assignment and related lodging paid by the Swedish legal person have their own exemption. Other expense-reimbursement exemptions require the separate SFL/IL conditions cross-referenced in 6 §; do not extend the travel and lodging rule to every allowance.
+
+SINK also excludes the specified income taxed under the separate A-SINK artist regime, income exempt under a treaty, and Swedish-state employment pay or pension for a citizen of the work country hired by a Swedish authority abroad or abroad for a bilateral-aid field project. These are separate conditions, not a general exemption for all public pay abroad.
 
 **Choosing IL instead of SINK (SINK 4 §).** A non-resident can ask to be taxed under IL for the year. They then pay the average municipal rate (32.38% for 2026) and state tax. The basic deduction uses the earned-income-surplus test in 63 kap. 2 § IL, not gross receipts. The job tax credit has its own applicable earned-income conditions; Skatteverket states that at least 90% of total earned income must be assessed under IL and included in a Swedish final-tax decision. ([Skatteverket: belopp och procent 2026](https://www.skatteverket.se/privat/skatter/beloppochprocent/2026.4.1522bf3f19aea8075ba21.html)) How those are computed is in [se-employee-income-tax](se-employee-income-tax.md).
 
@@ -225,6 +233,12 @@ expected:
 
 | Read for the separately completed native IL 3 kap. 3, 7–10, 17–19 §§; 63 kap. 2–5 §§, including both explicitly dated 3 a versions; and 65 kap. 3–5, 7, 8, 10 §§ in the consolidation through SFS 2026:1929. Selected clauses only, not a whole-Act read; the future 67-age version is not applied in 2026 | https://data.riksdagen.se/dokument/sfs-1999-1229.text | 2026-12-02 |
 
+| Read for the separately completed full SINK 5, 6, 6 a, 6 b and both 7 § versions, plus the 2020:951 and 2025:1355/1356 commencement provisions. Consolidation through SFS 2025:1356; no whole-Act read claimed | https://data.riksdagen.se/dokument/sfs-1991-586.text | 2026-12-02 |
+
+| Read for the separately completed full SFL 32 kap. 1–2 §§ filing deadlines, consolidation through SFS 2026:1305; no broader new SFL read claimed | https://data.riksdagen.se/dokument/sfs-2011-1244.text | 2026-12-02 |
+
+| Read for the separately completed Credit Act 1 kap. 2, 3, 6, 7 §§; 2 kap. 1, 1 a, 2, 7–11 §§ including 10 a–b; and 2024:1127/2025:1354 commencement. Consolidation through SFS 2025:1354; selected ordinary qualification and cap conditions only, not a whole-Act or treaty read | https://data.riksdagen.se/dokument/sfs-1986-468.text | 2026-12-02 |
+
 Not yet confirmed: whether a changed work period for the same payer requires a replacement SINK application in every case (the old text imposed that universally); treaty rates on dividends for specific countries (read the treaty); the treaty tie-breaker order, which is the OECD model wording and must be read in each treaty; the events that end a company exit deferral beyond SFL 63 kap. 17 and 22 §§.
 
-Not yet confirmed for a filing outcome: complete applicable conditions for the expert exemption, remuneration floor and application; the Lena illustration assumes a granted decision. Also retain a non-usable hold on company residence and exit events/deferral, foreign dividend/royalty exemptions and payer duties, registration exceptions, foreign-credit limitations, SINK source and expense exemptions, filing/interest conditions and A1 special-category rules until their complete applicable conditions are established. The ordinary residence tests, SINK/IL election and rates supported by the separately dated authority guidance remain available within that scope; no individual treaty, immigration or social-insurance determination is inferred.
+Not yet confirmed for a filing outcome: complete applicable conditions for the expert exemption, remuneration floor and application; the Lena illustration assumes a granted decision. Also retain a non-usable hold on company residence and exit events/deferral, foreign dividend/royalty exemptions and payer duties, registration exceptions, transaction-specific foreign-tax eligibility and additional regime-specific relief conditions, SINK expense exemptions depending on separate SFL/IL tests not implemented here, filing/interest conditions and A1 special-category rules until their complete applicable conditions are established. The ordinary residence tests, SINK/IL election and rates supported by the separately dated authority guidance remain available within that scope; no individual treaty, immigration or social-insurance determination is inferred.
