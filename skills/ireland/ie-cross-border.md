@@ -4,8 +4,8 @@ description: "Use this skill when a person or company crosses the Irish border f
 jurisdiction: IE
 category: cross-border
 tax_year: 2026
-last_updated: 2026-12-01
-version: 0.4
+last_updated: 2026-12-02
+version: 0.5
 tier: 2
 type: situation-rules
 domain: cross-border
@@ -73,7 +73,7 @@ Finance Act 2024 changed how it is claimed. The out-of-year system operates from
 | Patent royalties (section 238) | Standard rate of income tax (20% for 2026) | 2026 | [TDM Part 08-03-06](https://www.revenue.ie/en/tax-professionals/tdm/income-tax-capital-gains-tax-corporation-tax/part-08/08-03-06.pdf) |
 | Rent paid to a non-resident landlord (section 1041) | 20% | 2026 | [TDM Part 45-01-04a](https://www.revenue.ie/en/tax-professionals/tdm/income-tax-capital-gains-tax-corporation-tax/part-45/45-01-04a.pdf) |
 
-**Non-resident band hold:** identify the income type, statutory rates and actual band/credit entitlement. This hub’s EUR 44,000 single-person example is a resident case, not an established non-resident band allocation. The current non-resident band amendment chain remains unverified; do not calculate a non-resident’s band from the personal-credit apportionment ratio. Check this point with one of our partner accountants.
+**Ordinary non-resident income-tax band:** an ordinary individual with Irish income within the income-tax charge uses section 15's graduated bands for the applicable assessment category. Part 1 covers single persons, widowed persons without children and married persons or civil partners assessed as single: EUR 44,000 at 20%, then 40%. Section 1032 apportions qualifying personal credits, reliefs and deductions, rather than the rate band. Fiduciary or representative capacity, joint-assessment entitlement and a specific treaty outcome require their own applicable conditions. This rule is supported by [Revenue's Notes for Guidance Part 2, section 15, Finance Act 2025 edition](https://www.revenue.ie/en/tax-professionals/documents/notes-for-guidance/tca/part02.pdf#page=5), read 2 December 2026.
 
 The company exit-tax charge below is not an automatic tax on an individual merely leaving Ireland. Section 29A can nevertheless charge a qualifying individual who becomes temporarily outside the Irish CGT charge and becomes taxable here again within its statutory five-year period. This is not a guarantee that every other individual asset or transaction is exempt on departure.
 
@@ -221,7 +221,7 @@ expected:
 
 ## Sources
 
-The source rows retain the original investigation’s 14 November 2026 dates. Targeted missing-clause reads were completed on 1 December, with applicable completed Irish proof reused once. This does not claim a new full read of every Act or fresh Bill 98 status. Denied Finance Act 2025 section 23 and Finance Act 2018 section 32 routes were not read or retried; healthy independent Revenue guidance supports its own stated rules.
+The source rows retain the original investigation’s 14 November 2026 dates. Targeted missing-clause reads were completed on 1 December, with applicable completed Irish proof reused once. The full ordinary individual population, tables and qualifications in Revenue's section 15 guidance were read on 2 December to settle the ordinary non-resident band rule; this does not certify the whole statutory amendment chain. This does not claim a new full read of every Act or fresh Bill 98 status. Denied Finance Act 2025 section 23 and Finance Act 2018 section 32 routes were not read or retried; healthy independent Revenue guidance supports its own stated rules.
 
 | Source | What was read | URL | Read on |
 |---|---|---|---|
@@ -258,8 +258,9 @@ The source rows retain the original investigation’s 14 November 2026 dates. Ta
 | Revenue, CT payment and filing | Read for CT payment and filing | https://www.revenue.ie/en/companies-and-charities/corporation-tax-for-companies/corporation-tax-payment-and-filing/payment-and-filing.aspx | 2026-11-14 |
 | Department of Social Protection, PRSI for those working abroad | Read for updated 7 January 2026 | https://www.gov.ie/en/department-of-social-protection/publications/operational-guidelines-prsi-for-those-working-abroad-and-the-special-prsi-collection-system/ | 2026-11-14 |
 
+| Revenue, Notes for Guidance TCA 1997 Part 2, Finance Act 2025 edition (December 2025), section 15 | Full ordinary individual population, tables and qualifications; no fiduciary/representative, joint-assessment or treaty adjudication | https://www.revenue.ie/en/tax-professionals/documents/notes-for-guidance/tca/part02.pdf#page=5 | 2026-12-02 |
 | Revenue, nonresident credits, current section 1032 guidance (completed applicable sibling quotation reused) | EU/UK residence 75% test versus proportionate citizenship/other categories | https://www.revenue.ie/en/tax-professionals/tdm/income-tax-capital-gains-tax-corporation-tax/part-45/45-01-01.pdf | 2026-12-01 |
 | European Commission, current EU country-coverage guidance (completed applicable sibling quotation reused) | Ordinary EU PD A1 maximum 24 months, agreed extension and substantial multi-state activity | https://europa.eu/youreurope/citizens/work/social-security-and-benefits/country-coverage/index_en.htm | 2026-12-01 |
 
 
-Not yet confirmed: the shareholder-control exit-exemption conflict, non-resident band allocation, non-EU coverage/application and eight bilateral posting-period source holds above remain Open; do not use them to determine contributions or file. The numerical deferred-exit interest rate and a client-specific treaty tie-breaker result are not usable from this hub. Check this point with one of our partner accountants. Current Bill 98 enactment status is not freshly established; the retained 27 November evidence must not be relabelled as a 1 December Act-status check. Any later unresolved operative-rate outcome needs that status resolved before use. The original 2026 bands and credits are not substituted with announced 2027 amounts.
+Not yet confirmed: the shareholder-control exit-exemption conflict, non-EU coverage/application and eight bilateral posting-period source holds above remain Open; do not use them to determine contributions or file. The numerical deferred-exit interest rate and a client-specific treaty tie-breaker result are not usable from this hub. Check this point with one of our partner accountants. Current Bill 98 enactment status is not freshly established; the retained 27 November evidence must not be relabelled as a 1 December Act-status check. Any later unresolved operative-rate outcome needs that status resolved before use. The original 2026 bands and credits are not substituted with announced 2027 amounts.
