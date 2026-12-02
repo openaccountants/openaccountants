@@ -102,7 +102,7 @@ Spain/France purchases of goods are imports into Andorra, not EU intra-community
 
 Check exported goods, B2B/B2C service location, actual recipient establishment and reverse charge separately. Foreign digital services to a consumer have the special Andorran location/presumption; the supplier and representative obligations remain relevant. An IRNR withholding obligation can coexist with IGI reverse charge because they tax different matters; use `ad-non-resident-income-tax` for that separate computation. [IGI arts 43–44, 52, 76](https://www.portaljuridicandorra.ad/L2012011).
 
-## 7. Worked examples that recompute
+## 7. Worked examples
 
 ### Ordinary supplies and input credit
 
