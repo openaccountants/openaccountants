@@ -4,7 +4,7 @@ description: Use this skill whenever asked about Germany transfer pricing rules,
 version: 2.0
 jurisdiction: DE
 tax_year: 2026
-last_updated: 2026-11-14
+last_updated: 2026-11-30
 depends_on:
   - transfer-pricing-workflow-base
 category: transfer-pricing
@@ -18,7 +18,7 @@ type: situation-rules
 
 ## Scope
 
-How Germany prices and documents dealings between a business and its related parties abroad: the arm's length rule, the records a business must keep, the master file, the country-by-country report, what must be handed over in a tax audit and when, the surcharges, and advance pricing procedures. It is for German companies, partnerships and permanent establishments that deal with related parties abroad, and for their advisers. Figures are for tax year 2026. The statute figures are read from the consolidated federal law pages as they stood in September 2026. Four finance ministry papers are also used, each dated another year: the administrative principles on transfer pricing of 12 December 2024, the information sheet on the transaction matrix of 2 April 2025, the application decree on advance pricing procedures of 26 June 2024, and the administrative principles on documentation duties of 3 December 2020. The 2020 paper is older than the changes that apply from 1 January 2025. This Guide uses it only for points that the later law did not change, and names it each time.
+How Germany prices and documents dealings between a business and its related parties abroad: the arm's length rule, the records a business must keep, the master file, the country-by-country report, what must be handed over in a tax audit and when, the surcharges, and advance pricing procedures. It is for German companies, partnerships and permanent establishments that deal with related parties abroad, and for their advisers. Figures are for tax year 2026. The operative law and cited administrative passages were checked on 30 November 2026, with unchanged 2026 corporate-return deadline proof reused from its completed 26 November read. Four finance ministry papers are also used, each dated another year: the administrative principles on transfer pricing of 12 December 2024, the information sheet on the transaction matrix of 2 April 2025, the application decree on advance pricing procedures of 26 June 2024, and the administrative principles on documentation duties of 3 December 2020. The 2020 paper is older than the changes that apply from 1 January 2025. This Guide uses it only for the identified points consistent with current law, and names it each time. The official 2026 corporate-tax handbook includes the 2024 pricing principles; this is not a guarantee that every later administrative communication has been inventoried.
 
 ## Ask the client first
 
@@ -37,7 +37,7 @@ How Germany prices and documents dealings between a business and its related par
 4. Build the records that § 90(3) AO asks for: the transaction matrix, the facts and the appropriateness analysis, with the content of § 4 GAufzV. Write them in German, or apply early for another language under § 2(5) GAufzV. https://www.gesetze-im-internet.de/gaufzv_2017/__4.html
 5. Test the master file duty under § 90(3) sentence 3 AO: part of a multinational group, and own turnover of the previous financial year against the table in 2.1. If it applies, prepare the items of the annex to § 5 GAufzV. https://www.gesetze-im-internet.de/gaufzv_2017/__5.html
 6. Record extraordinary transactions close in time, at the latest within six months after the end of the financial year, under § 3 GAufzV. https://www.gesetze-im-internet.de/gaufzv_2017/__3.html
-7. When an audit order is announced, note the date. Under § 90(4) AO the transaction matrix, the master file and the records on extraordinary transactions are due 30 days later without a request. Everything else is due 30 days after a request. Ask for a longer period early and give reasons. https://www.gesetze-im-internet.de/ao_1977/__90.html
+7. Record the legal notification (Bekanntgabe) of the audit order, not merely its issue date. Under § 90(4) AO the transaction matrix, the required master file and the records on extraordinary transactions are due within 30 days after notification without a separate request. Other requested records are due within 30 days after the request. Apply § 108 AO to deadline calculation, including the next-working-day rule for a Saturday, Sunday or public-holiday ending. An extension is possible in justified individual cases; asking does not itself grant one. https://www.gesetze-im-internet.de/ao_1977/__108.html https://www.gesetze-im-internet.de/ao_1977/__90.html
 8. For groups at the revenue test in 2.4: file the country-by-country report with the BZSt under § 138a AO within one year after the financial year ends, and make the group statement in the tax return (Anlage WA for corporations). https://www.gesetze-im-internet.de/ao_1977/__138a.html
 9. Where certainty is wanted in advance and a tax treaty applies, consider an advance pricing procedure under § 89a AO with the BZSt. Weigh the fee in Section 7 and the waiver of legal remedies. https://www.gesetze-im-internet.de/ao_1977/__89a.html
 10. If records were missed or are late, read § 162(3) and (4) AO before answering the tax office: late usable records and missing records lead to different surcharges, and an excusable failure leads to none. https://www.gesetze-im-internet.de/ao_1977/__162.html
@@ -50,7 +50,7 @@ Germany; currency EUR.
 
 | Field | Value | Source |
 | --- | --- | --- |
-| Tax authority | Local tax office (Finanzamt): assessment and tax audit. Federal Central Tax Office (Bundeszentralamt für Steuern, BZSt): receives country-by-country reports and runs advance pricing procedures | https://www.gesetze-im-internet.de/fvg_1971/__5.html |
+| Tax authority | Local tax office (Finanzamt): assessment and tax audit. Federal Central Tax Office (Bundeszentralamt für Steuern, BZSt): receives country-by-country reports and runs advance pricing procedures | § 17 FVG; §§ 138a and 89a AO: https://www.gesetze-im-internet.de/fvg_1971/__17.html https://www.gesetze-im-internet.de/ao_1977/__138a.html https://www.gesetze-im-internet.de/ao_1977/__89a.html |
 | Key TP legislation | § 1 Außensteuergesetz (AStG, Foreign Tax Act): the arm's length rule. § 90(3) and (4) Abgabenordnung (AO, General Tax Code): records and handover deadlines. § 162(3) and (4) AO: estimates and surcharges. § 138a AO: country-by-country report. § 89a AO: advance pricing procedures | https://www.gesetze-im-internet.de/astg/__1.html |
 | Documentation regulation | GAufzV (Gewinnabgrenzungsaufzeichnungs-Verordnung) | https://www.gesetze-im-internet.de/gaufzv_2017/__1.html |
 | Who is a related party | A holding of at least one quarter, direct or indirect, in capital, membership rights, participation rights, voting rights or company assets; a claim to at least one quarter of the profit or of the liquidation proceeds; controlling influence, direct or indirect; a third person who stands in one of these positions to both sides; or influence that comes from outside the business relation, or an own interest in the other side earning the income (§ 1(2) AStG). The law prints the share in words | https://www.gesetze-im-internet.de/astg/__1.html |
@@ -70,10 +70,10 @@ The law pages behind this table: § 1 AStG at https://www.gesetze-im-internet.de
 - **A fourth part for larger group companies.** The master file. See 2.1.
 - **The standard.** The records must show a serious effort to deal at arm's length. An expert third party must be able to see, within a reasonable time, what the taxpayer did and whether it kept to the arm's length rule. See § 2(1) GAufzV at https://www.gesetze-im-internet.de/gaufzv_2017/__2.html Records that are unusable in essence count as not made. See § 1(1) GAufzV at https://www.gesetze-im-internet.de/gaufzv_2017/__1.html
 - **One method is enough.** The taxpayer does not have to keep records for more than one suitable method (§ 2(2) GAufzV).
-- **Per transaction, with grouping allowed.** Records are made per transaction. Transactions that are comparable in functions and risks may be grouped, if the grouping follows rules set in advance and the transactions are alike, or if grouping is usual between third parties. Group transfer pricing guidelines that are in fact followed can replace records per transaction (§ 2(3) GAufzV).
+- **Per transaction, with grouping allowed.** Records are made per transaction. Transactions that are comparable in functions and risks may be grouped, if the grouping follows rules set in advance and the transactions are alike, or if grouping is usual between third parties. Group transfer pricing guidelines that are in fact followed can replace records per transaction only if they satisfy the statutory record requirements; a group policy alone is not enough (§ 2(3) GAufzV).
 - **Long-running arrangements.** If circumstances change in a way that matters for the price, the taxpayer must go on collecting information after the deal is closed. This applies above all where tax losses show up that a third party would not have accepted (§ 2(4) GAufzV).
-- **Language.** Records are made in German. The tax office can allow exceptions on application. The application can be made before the records are written. It must be made at the latest without delay after the tax office asks for the records (§ 2(5) GAufzV). The ministry's 2020 paper adds that another living language, English above all, can be allowed if the records can still be understood in reasonable time, that this applies to the master file in particular, and that translations asked for later must then be supplied in reasonable time (no. 34).
-- **Database searches.** A taxpayer that uses databases must disclose the search strategy, the search criteria, the result and the further selection steps. The whole search must be open to checking at the time of the audit. See § 4(3) GAufzV at https://www.gesetze-im-internet.de/gaufzv_2017/__4.html
+- **Language.** Records are made in German. The tax office can allow exceptions on application. The application can be made before the records are written. It must be made at the latest without delay after the tax office asks for the records. Required translations of contracts and similar documents form part of the records (§ 2(5) GAufzV). The ministry's 2020 paper adds that another living language, English above all, can be allowed if the records can still be understood in reasonable time, that this applies to the master file in particular, and that translations asked for later must then be supplied in reasonable time (no. 34). The application itself does not stop the handover clock.
+- **Database searches.** A taxpayer that uses databases must disclose the search strategy, the search criteria, the result and the further selection steps. The whole search must be open to checking at the time of the audit, and the database configuration used for the search must be fully documented. See § 4(3) GAufzV at https://www.gesetze-im-internet.de/gaufzv_2017/__4.html
 
 ### 2.1 Master File (Stammdokumentation)
 
@@ -134,7 +134,7 @@ Where the annex uses open terms, the business may judge for itself, provided it 
 | Name in the regulation | Landesspezifische, unternehmensbezogene Dokumentation (§ 4 GAufzV) |
 | Required? | Yes, for every taxpayer with business relations within § 1(4) AStG, so far as the records matter for checking those relations. There is no amount below which the duty ends. Smaller businesses meet it in a lighter way. See the relief table below |
 | Format | Four blocks (§ 4(1) GAufzV): (1) general information on shareholdings, the business and the organisation; (2) the business relations: kind and size, the contracts behind them, and a list of the main intangibles; (3) function and risk analysis, with the value chain and the taxpayer's share in it; (4) transfer pricing analysis: when the price was set, the information used, the method, why it is suitable, the calculations, and the comparables used |
-| Extra records where the case calls for them | Offsetting arrangements; cost sharing contracts and how the key is applied; mutual agreement or arbitration procedures and foreign advance rulings that touch the taxpayer; price adjustments; the causes of losses and the steps taken, where the taxpayer shows a tax loss from business relations in more than three financial years in a row; research records around a change of functions (§ 4(2) GAufzV) |
+| Extra records where the case calls for them | Offsetting arrangements; cost sharing contracts and how the key is applied; mutual agreement or arbitration procedures and foreign advance rulings that touch the taxpayer; price adjustments; the causes of losses and the steps taken, where the taxpayer shows a tax loss from business relations in more than three financial years in a row; research records for relevant projects and activities in the three years before a function change, subject to § 4(2) no. 6's R&D and existing-document conditions (§ 4(2) GAufzV) |
 | Filing | The tax office can ask for the records at any time. They are due within 30 days of the request. In justified single cases the period can be made longer (§ 90(4) AO). As a rule the records should be asked for only for a tax audit (§ 2(6) GAufzV) |
 
 **Relief for smaller businesses (§ 6 GAufzV)**
@@ -151,7 +151,7 @@ Where the annex uses open terms, the business may judge for itself, provided it 
 - **What is counted.** The ministry's 2020 paper (no. 39): payments for supplies and services received from foreign related parties and provided to them. Goods can be any tangible asset and any intangible. Dealings with German related parties are left out.
 - **Also covered.** The same relief applies to taxpayers whose income from business relations is not profit income (§ 6(1) GAufzV).
 - **The pricing rule is untouched.** The arm's length rule applies below the limits as well. The estimate and surcharge rules also apply to a smaller business that breaches the duties it still has (ministry's 2020 paper, no. 88).
-- **Transaction matrix.** The pages do not say whether a smaller business must still hand over a transaction matrix. § 6 GAufzV dates from 2017, before the matrix existed, and still cites old sentence numbers. § 162(4) sentence 1 AO prints no exception for smaller businesses.
+- **Transaction matrix.** The specific extent of matrix relief for a smaller business is unresolved here; the old § 6 GAufzV cross-references do not establish an exemption from the current matrix duty. Do not omit the matrix or promise no surcharge on this basis. Check this point with one of our partner accountants.
 
 ### 2.3 Transaction Matrix (Aufzeichnungen über die Geschäftsbeziehungen)
 
@@ -167,7 +167,7 @@ From 1 January 2025 (Fourth Bureaucracy Relief Act, BEG IV). The law's own word 
 | Grouping | Transactions with one related party or permanent establishment in one jurisdiction that are comparable in functions and risks may be grouped and entered as a group (§ 2(3) GAufzV) |
 | Submission | In a tax audit: without being asked, within 30 days of the announcement of the audit order (§ 90(4) sentence 3 AO) |
 | Format | The information sheet of 2 April 2025 gives two sample layouts. The tax office can allow a different form, content or size. A taxpayer who wants that must say so and give reasons early, at the latest within the 30-day period |
-| Earlier years | The sheet's example year is 2025: an audit order issued in 2025 as a rule also covers years before 2025, and the matrix must then be made for those earlier years too. The 30-day period also applies to a request for the matrix made in 2025 where the audit order was issued before 1 January 2025 |
+| Earlier years | The sheet's example year is 2025: an audit order notified in 2025 can cover years before 2025, and the matrix must then be made for those earlier years too. The 30-day period also applies to a request for the matrix made in 2025 where the audit order was notified before 1 January 2025 |
 | Other audits | Where the audit does not look at income tax matters with a foreign link (VAT special audits, wage tax audits, insurance tax audits), the matrix, the master file and the records on extraordinary transactions are due only on separate request |
 | If it is not presented | The fixed surcharge in the table in Section 6 |
 
@@ -188,9 +188,9 @@ From 1 January 2025 (Fourth Bureaucracy Relief Act, BEG IV). The law's own word 
 | Appointed company | A foreign group parent can appoint an included German group company to file for the group. That company then files with the BZSt (§ 138a(3) AO) |
 | Fallback | If the BZSt has not received the report of a group with a foreign parent, an included German group company must as a rule file it. When one German company files, the others are free. A company that cannot get or make the report must tell the BZSt within the filing period and give all the data it has or can get (§ 138a(4) AO). The same duties apply to the German permanent establishment of a foreign business that is included in consolidated accounts as foreign group parent or as included foreign group company (§ 138a(4) sentence 5 AO) If that company could reasonably expect timely transmission and later learns that transmission failed without its fault, it must fulfil the report duty or the unavailable-report notice/data duty within one month after learning of the non-transmission (§ 138a(4) sentence 4 AO). This exception also extends to the specified German permanent establishment under sentence 5; it does not excuse a culpable failure. |
 | Filing deadline | Ordinarily at the latest one year after the end of the financial year that the report covers. For the justified-expectation, no-fault fallback in § 138a(4) sentence 4 AO, the deadline is instead one month after learning of the non-transmission, including the specified German permanent establishment (§ 138a(6) AO). It is not another twelve-month period. |
-| Filing method | Electronic, in the officially prescribed data set. The BZSt takes the data as an XML file through its bulk data interface (DIP) or by file upload in the BZSt online.portal. See https://www.bzst.de/DE/Unternehmen/Intern_Informationsaustausch/CountryByCountryReporting/ElektronischeDatenuebermittlung/elektronische_Datenuebermittlung.html |
+| Filing method | Electronic, in the officially prescribed data set. The BZSt describes XML transmission through its bulk data interface (DIP) or manual file upload in the BZSt online.portal. Its page still phrases availability as earliest 1 November 2025; this Guide does not prove that a particular account or channel is operational. Check access and the current official schema before transmission. See https://www.bzst.de/DE/Unternehmen/Intern_Informationsaustausch/CountryByCountryReporting/ElektronischeDatenuebermittlung/elektronische_Datenuebermittlung.html |
 | Notification | There is no separate yearly notice to the BZSt. A German business states in its tax return whether it is a German group parent, an appointed company, or an included German company of a group with a foreign parent. In the last case it also states which business files the report and with which authority. If that statement is missing, the included German company must itself file the report on time (§ 138a(5) AO). The same applies to such a German permanent establishment (§ 138a(5) sentence 4 AO). The BZSt's questions and answers page says the BZSt need not be told in advance which group company will file: https://www.bzst.de/DE/Unternehmen/Intern_Informationsaustausch/CountryByCountryReporting/FAQ/FAQ_node.html Its page on tax return statements says the corporate tax return takes these entries in Anlage WA: https://www.bzst.de/DE/Unternehmen/Intern_Informationsaustausch/CountryByCountryReporting/Steuererklaerungen/steuererklaerungen_node.html |
-| Content | Per tax jurisdiction: revenue with related and with unrelated businesses, income tax paid and accrued, profit before income tax, equity, retained earnings, number of employees, tangible assets. Plus a list of all businesses and permanent establishments with their main activities (§ 138a(2) AO) |
+| Content | Per tax jurisdiction: revenue with related and with unrelated businesses, income tax paid and accrued, profit before income tax, equity, retained earnings, number of employees, tangible assets. Plus a list of all businesses and permanent establishments with their main activities, and additional information considered necessary to understand the jurisdictional overview and entity list (§ 138a(2) AO) |
 | Effective | Financial years beginning after 31 December 2015. The fallback rule and the tax return statement: financial years beginning after 31 December 2016 (Art. 97 § 31 EGAO) |
 
 ## Section 3: Arm's Length Standard
@@ -260,7 +260,7 @@ The ministry says the list is not closed and that a mix of methods can be right 
 | Local File submission | 30 days from the request | § 90(4) sentence 2 AO, same page |
 | Longer period | Possible in justified single cases | § 90(4) sentence 4 AO, same page |
 | CbCR filing | Ordinarily at the latest one year after the end of the financial year. For the qualifying justified-expectation, no-fault fallback, fulfil the report or unavailable-report notice/data duty within one month after learning of the non-transmission; the specified German permanent establishment is included | § 138a(4) sentences 3–5 and (6) AO, https://www.gesetze-im-internet.de/ao_1977/__138a.html |
-| Corporate tax return | Seven months after the end of the calendar year. Where a tax adviser prepares the return: the last day of February of the second calendar year after the tax period. The tax office can call for it earlier in listed cases | § 149(2) to (4) AO, https://www.gesetze-im-internet.de/ao_1977/__149.html |
+| Corporate tax return | For the ordinary mandatory 2026 calendar-year return: 2 August 2027 without an adviser (31 July falls on Saturday), or 29 February 2028 where a qualifying adviser prepares it, subject to a valid extension or earlier § 149(4) demand. An earlier demand normally allows four months after notification and cannot shorten the ordinary § 149(2) deadline. Apply the public-holiday rule to the actual competent place. Earlier audit years need their own transitional deadlines | § 149(2) to (4) AO, https://www.gesetze-im-internet.de/ao_1977/__149.html |
 
 ## Section 6: Penalties
 
@@ -316,7 +316,7 @@ The ministry says the list is not closed and that a mix of methods can be right 
 | Conditions | Germany signs the agreement with the other state only if it stands at least under the condition that the applicant agrees to its content and waives legal remedies against tax assessments so far as they carry out the agreement correctly for the term. After signing, the BZSt tells the applicant the content and sets a period. If the applicant does not meet the conditions in time, the procedure fails (§ 89a(3) AO) |
 | Binding effect | The local tax office is bound, unless the conditions in the agreement are not met or no longer met, the other state does not keep to the agreement, or the law it rests on is repealed or changed (§ 89a(4) AO) |
 | Annual reporting | As a rule the agreement obliges the taxpayer to make and present a yearly report ("Compliance Report"). It shows that the facts were realised and the conditions kept, and points out every deviation. It goes to the BZSt and the local tax office at the same time, in German or with a German translation (decree, no. 4.2) |
-| Processing time | The pages read for this Guide print no processing time |
+| Processing time | No completion date is promised. The actual procedure's timetable is unresolved; do not treat the five-year agreement term as a processing deadline. Check this point with one of our partner accountants. |
 
 **Fees for an advance pricing procedure (§ 89a(7) AO)**
 
@@ -331,14 +331,14 @@ The ministry says the list is not closed and that a mix of methods can be right 
 - **Cases that are not transfer pricing cases** pay one quarter of the standard fees. The law prints this share in words.
 - **When the fee is due.** The fee is set before the procedure opens and is due within one month of the fee notice. The procedure opens only when the fee notice is final and the fee is paid (§ 89a(7) AO).
 - **One fee or several.** Several applicants who must apply together pay one fee. One combined application that covers several treaty states pays a separate fee for each procedure (§ 89a(7) AO).
-- **No refund.** A fee that is final is not paid back if the application is withdrawn or refused, or if the procedure fails (§ 89a(8) AO).
+- **Withdrawal and refund.** If the application is withdrawn before notification of the fee notice, the fee can be waived. A fee that is already final is not paid back if the application is withdrawn or refused, or if the procedure fails (§ 89a(8) AO).
 - **Same number, other rule.** The smaller-case fee in this table and the highest fine in the last table of Section 6 happen to be the same amount. They are different rules.
 
 The ministry's decree of 26 June 2024: https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Weitere_Steuerthemen/Abgabenordnung/AO-Anwendungserlass/2024-06-26-aenderung-aeao-89-89a.pdf?__blob=publicationFile&v=6 The BZSt's service page: https://online.portal.bzst.de/SharedDocs/Leistungsbeschreibung/DE/vorabverstaendigungsverfahren_in_verrechnungspreisfaellen.html
 
 ## Section 8: Safe Harbours
 
-The pages read for this Guide print no general safe harbour. § 1 AStG prints no minimum amount. What the pages do print:
+The documentation thresholds do not prescribe an arm's length price. § 1 AStG applies to covered dealings without a general transaction-value exemption. The following administrative approaches have their own conditions:
 
 **Safe Harbours**
 
@@ -357,7 +357,7 @@ The pages read for this Guide print no general safe harbour. § 1 AStG prints no
 
 ### 8.1 Practical Implications of Documentation Thresholds
 
-Germany has no formal safe harbour. The documentation thresholds lower the paperwork, not the pricing standard:
+The documentation thresholds lower the paperwork, not the pricing standard. Test the conditional administrative approaches separately:
 - Within both amounts in the relief table in 2.2: no full Local File has to be written. The business answers the tax office's questions to the standard of § 2(1) GAufzV and backs the answers with the documents it already has, within the same 30-day periods.
 - Own turnover in the previous financial year below the amount in the table in 2.1, or no multinational group: no Master File required. Group revenue is not the test.
 - However, the general obligation under § 90 AO to cooperate with the tax office remains. For facts abroad the taxpayer must clear up the facts and get the evidence, and cannot plead that this is impossible if it could have secured the means when it set up its affairs (§ 90(2) AO).
@@ -386,7 +386,7 @@ Germany has no formal safe harbour. The documentation thresholds lower the paper
 | --- | --- |
 | `germany-bookkeeping` | Transfer pricing records build on the general bookkeeping records and the related-party disclosures |
 | `de-corporate-tax` | A correction under § 1 AStG raises taxable income and so affects corporate income tax (Körperschaftsteuer) and trade tax (Gewerbesteuer). The ministry's 2020 paper says the surcharge under § 162(4) AO cannot be deducted (no. 89) |
-| `germany-vat-return` | The arm's length price can differ from the customs value and from the value for import VAT. Later price adjustments that raise the price must be reported to the main customs office without delay. A later credit can give a refund claim only if the adjustment was agreed in the contract, in principle and in amount, before the imports, and is tied to the products (no. 4.7 and 4.8 of the 2024 administrative principles) |
+| `germany-vat-return` | The arm's length price can differ from customs and import-VAT values (BMF no. 4.7). BMF no. 4.8 calls for prompt notification to the competent main customs office of seller debit adjustments and describes a possible credit/refund route with advance contractual and product-specific conditions. This is not a complete current customs test: BFH judgment 15 July 2025, VII R 36/22, distinguishes later increases and reductions and requires examination of price influence and valuation conditions. No automatic extra duty, import-VAT adjustment or refund is calculated here. Hold the actual notification, valuation and recovery outcome pending the contracts, products, declarations and applicable current customs law. Check this point with one of our partner accountants. https://www.bundesfinanzhof.de/de/entscheidung/entscheidungen-online/detail/STRE202520318/ |
 | CbCR | The BZSt passes each report to the competent tax office and to the treaty states, and may evaluate the reports within its legal tasks (§ 138a(7) AO). The transaction matrix is the tool the ministry names for the risk-based choice of audit fields |
 | Financial statements | Related-party disclosures under HGB or IFRS should agree with the transfer pricing position. The consolidated accounts are item 17 of the master file and the base for the revenue test in 2.4 |
 
@@ -402,7 +402,7 @@ These are fictional 2026 inputs, not a benchmark for a real client. A German com
 
 ### Example 3: surcharge for missing records (§ 162(4) AO)
 
-Fictional 2026 inputs. A tax audit asks for the records of a related-party licence. None are produced, so the office estimates and raises income by EUR 200,000. The surcharge is at least 5% and at most 10% of that increase where this gives more than EUR 5,000, otherwise EUR 5,000: here between EUR 10,000 and EUR 20,000. Had usable records been produced 40 days late instead, the late-filing surcharge would be at least EUR 100 for each full day, EUR 4,000, and at most EUR 1,000,000. Rule: [§ 162(4) AO](https://www.gesetze-im-internet.de/ao_1977/__162.html).
+Fictional 2026 inputs. A tax audit asks for the records of a related-party licence. None are produced, so the office estimates and raises income by EUR 200,000. The conditional arithmetic under § 162(4) is at least 5% and at most 10% of that increase where this gives more than EUR 5,000, otherwise EUR 5,000: here between EUR 10,000 and EUR 20,000. Had usable records been produced 40 days late instead, the conditional late-presentation calculation would be at least EUR 100 for each full day, EUR 4,000, and at most EUR 1,000,000. These facts do not establish a lawful § 162(3) income estimate, the effective deadline and any extension, or whether the failure is excusable or fault only slight. The latter conditions eliminate the surcharge; representative fault is attributed. The blocks calculate conditional amounts, not an assessed liability. Hold the actual surcharge and amount until those facts are established. Check this point with one of our partner accountants. Rule: [§ 162(4) AO](https://www.gesetze-im-internet.de/ao_1977/__162.html).
 
 ```oa-check
 name: Fictional § 162(4) AO surcharge range and late-filing minimum
@@ -459,49 +459,57 @@ expected:
 - Dealings with non-cooperative jurisdictions: the Steueroasen-Abwehrgesetz adds stricter duties, and § 162(4a) AO applies the surcharge to them.
 - The global minimum tax (MinStG), the interest barrier (§ 4h EStG) and the anti-hybrid rules (§ 4k EStG). They are outside this Guide. The licence barrier of § 4j EStG, which older material still names, has been repealed: the page now reads "weggefallen". It still applies up to and including assessment period 2024 (§ 52(8c) sentence 3 EStG), so it matters in audits of those years. See https://www.gesetze-im-internet.de/estg/__4j.html and https://www.gesetze-im-internet.de/estg/__52.html
 - Dealings between German related parties only: hidden profit distributions and hidden contributions follow other rules.
-- Whether a smaller business within § 6 GAufzV must still hand over a transaction matrix: the pages read for this Guide do not say.
+- Whether a smaller business within § 6 GAufzV can omit a transaction matrix: no exemption is established here; the actual outcome is held. Check this point with one of our partner accountants.
 
 ## Sources
 
-Every address below was opened again on the read date shown; the figures quoted in the body come from the page linked on their row or in their table.
+The table records completed reads of the relevant passages, rather than a guarantee about every provision on a linked page. The ordinary 2026 corporate-return deadline reuses completed 26 November proof.
 
 | Source | URL | Read on |
 | --- | --- | --- |
-| Read for § 1 AStG, Berichtigung von Einkünften, and the figures quoted from it | https://www.gesetze-im-internet.de/astg/__1.html | 2026-11-14 |
-| Read for § 6 GAufzV, and the figures quoted from it | https://www.gesetze-im-internet.de/gaufzv_2017/__6.html | 2026-11-14 |
-| Read for § 4 GAufzV, Landesspezifische, unternehmensbezogene Dokumentation, and the figures quoted from it | https://www.gesetze-im-internet.de/gaufzv_2017/__4.html | 2026-11-14 |
-| Read for § 5 GAufzV, Stammdokumentation, and the figures quoted from it | https://www.gesetze-im-internet.de/gaufzv_2017/__5.html | 2026-11-14 |
-| Read for § 3 GAufzV, Zeitnahe Erstellung von Aufzeichnungen bei außergewöhnlichen Geschäftsvorfällen, and the figures quoted from it | https://www.gesetze-im-internet.de/gaufzv_2017/__3.html | 2026-11-14 |
-| Read for § 90 AO, Mitwirkungspflichten der Beteiligten, and the figures quoted from it | https://www.gesetze-im-internet.de/ao_1977/__90.html | 2026-11-14 |
-| Read for § 138a AO, Länderbezogener Bericht multinationaler Unternehmensgruppen, and the figures quoted from it | https://www.gesetze-im-internet.de/ao_1977/__138a.html | 2026-11-14 |
-| Read for § 89a AO, Vorabverständigungsverfahren, and the figures quoted from it | https://www.gesetze-im-internet.de/ao_1977/__89a.html | 2026-11-14 |
-| Read for § 162 AO, Schätzung von Besteuerungsgrundlagen, and the figures quoted from it | https://www.gesetze-im-internet.de/ao_1977/__162.html | 2026-11-14 |
-| Read for § 5 FVG, Aufgaben des Bundeszentralamtes für Steuern, and the figures quoted from it | https://www.gesetze-im-internet.de/fvg_1971/__5.html | 2026-11-14 |
-| Read for § 1 GAufzV, Grundsätze der Aufzeichnungspflicht, and the figures quoted from it | https://www.gesetze-im-internet.de/gaufzv_2017/__1.html | 2026-11-14 |
-| Read for bundesfinanzministerium.de document 2024 12 12 vwg verrechnungspreise 2024, the passages cited in this skill | https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Internationales_Steuerrecht/Allgemeine_Informationen/2024-12-12-vwg-verrechnungspreise-2024.pdf?__blob=publicationFile&v=1 | 2026-11-14 |
-| Read for § 7 GAufzV, and the figures quoted from it | https://www.gesetze-im-internet.de/gaufzv_2017/__7.html | 2026-11-14 |
-| Read for § 2 GAufzV, Art, Inhalt und Umfang der Aufzeichnungen, and the figures quoted from it | https://www.gesetze-im-internet.de/gaufzv_2017/__2.html | 2026-11-14 |
-| Read for anlage GAufzV, and the figures quoted from it | https://www.gesetze-im-internet.de/gaufzv_2017/anlage.html | 2026-11-14 |
-| Read for bundesfinanzministerium.de document 2025 04 02 merkblatt zur transaktionsmatrix, the passages cited in this skill | https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Internationales_Steuerrecht/Allgemeine_Informationen/2025-04-02-merkblatt-zur-transaktionsmatrix.pdf?__blob=publicationFile&v=3 | 2026-11-14 |
-| Read for BZSt - Country-by-Country Reporting - Elektronische Datenübermittlung über die neue DIP-Schnittste, the passages cited in this skill | https://www.bzst.de/DE/Unternehmen/Intern_Informationsaustausch/CountryByCountryReporting/ElektronischeDatenuebermittlung/elektronische_Datenuebermittlung.html | 2026-11-14 |
-| Read for BZSt - Fragen & Antworten, the passages cited in this skill | https://www.bzst.de/DE/Unternehmen/Intern_Informationsaustausch/CountryByCountryReporting/FAQ/FAQ_node.html | 2026-11-14 |
-| Read for BZSt - Steuererklärungen, the passages cited in this skill | https://www.bzst.de/DE/Unternehmen/Intern_Informationsaustausch/CountryByCountryReporting/Steuererklaerungen/steuererklaerungen_node.html | 2026-11-14 |
-| Read for § 37 EGAO, Modernisierung der Außenprüfung, and the figures quoted from it | https://www.gesetze-im-internet.de/aoeg_1977/art_97__37.html | 2026-11-14 |
-| Read for § 149 AO, Abgabe der Steuererklärungen, and the figures quoted from it | https://www.gesetze-im-internet.de/ao_1977/__149.html | 2026-11-14 |
-| Read for § 379 AO, Steuergefährdung, and the figures quoted from it | https://www.gesetze-im-internet.de/ao_1977/__379.html | 2026-11-14 |
-| Read for bundesfinanzministerium.de document 2024 06 26 aenderung aeao 89 89a, the passages cited in this skill | https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Weitere_Steuerthemen/Abgabenordnung/AO-Anwendungserlass/2024-06-26-aenderung-aeao-89-89a.pdf?__blob=publicationFile&v=6 | 2026-11-14 |
-| Read for Vorabverständigungsverfahren bei grenzüberschreitenden Sachverhalten beantragen - BZSt online.po, the passages cited in this skill | https://online.portal.bzst.de/SharedDocs/Leistungsbeschreibung/DE/vorabverstaendigungsverfahren_in_verrechnungspreisfaellen.html | 2026-11-14 |
-| Read for § 21 AStG, Anwendungsvorschriften, and the figures quoted from it | https://www.gesetze-im-internet.de/astg/__21.html | 2026-11-14 |
-| Read for § 101 MINSTG, Anwendungsvorschriften, and the figures quoted from it | https://www.gesetze-im-internet.de/minstg/__101.html | 2026-11-14 |
-| Read for § 1a AStG, and the figures quoted from it | https://www.gesetze-im-internet.de/astg/__1a.html | 2026-11-14 |
-| Read for § 342b HGB, Unverbundene Unternehmen mit Sitz im Inland, and the figures quoted from it | https://www.gesetze-im-internet.de/hgb/__342b.html | 2026-11-14 |
-| Read for § 4j EStG, and the figures quoted from it | https://www.gesetze-im-internet.de/estg/__4j.html | 2026-11-14 |
-| Read for § 52 EStG, Anwendungsvorschriften, and the figures quoted from it | https://www.gesetze-im-internet.de/estg/__52.html | 2026-11-14 |
-| Read for art_97§ 31 EGAO, and the figures quoted from it | https://www.gesetze-im-internet.de/aoeg_1977/art_97__31.html | 2026-11-14 |
-| Read for bundesfinanzministerium.de document 2020 12 03 Verwaltungsgrundsaetze 2020, the passages cited in this skill | https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Weitere_Steuerthemen/Abgabenordnung/2020-12-03-Verwaltungsgrundsaetze-2020.pdf?__blob=publicationFile&v=1 | 2026-11-14 |
-| Read for BZSt - Verfahren CbCR - Das Verfahren CbCR, the passages cited in this skill | https://www.bzst.de/DE/Unternehmen/Intern_Informationsaustausch/CountryByCountryReporting/Country_by_Country_Reporting/cbcr.html | 2026-11-14 |
+| Read for § 1 AStG, Berichtigung von Einkünften, and the figures quoted from it | https://www.gesetze-im-internet.de/astg/__1.html | 2026-11-30 |
+| Read for § 6 GAufzV, and the figures quoted from it | https://www.gesetze-im-internet.de/gaufzv_2017/__6.html | 2026-11-30 |
+| Read for § 4 GAufzV, Landesspezifische, unternehmensbezogene Dokumentation, and the figures quoted from it | https://www.gesetze-im-internet.de/gaufzv_2017/__4.html | 2026-11-30 |
+| Read for § 5 GAufzV, Stammdokumentation, and the figures quoted from it | https://www.gesetze-im-internet.de/gaufzv_2017/__5.html | 2026-11-30 |
+| Read for § 3 GAufzV, Zeitnahe Erstellung von Aufzeichnungen bei außergewöhnlichen Geschäftsvorfällen, and the figures quoted from it | https://www.gesetze-im-internet.de/gaufzv_2017/__3.html | 2026-11-30 |
+| Read for § 90 AO, Mitwirkungspflichten der Beteiligten, and the figures quoted from it | https://www.gesetze-im-internet.de/ao_1977/__90.html | 2026-11-30 |
+| Read for § 138a AO, Länderbezogener Bericht multinationaler Unternehmensgruppen, and the figures quoted from it | https://www.gesetze-im-internet.de/ao_1977/__138a.html | 2026-11-30 |
+| Read for § 89a AO, Vorabverständigungsverfahren, and the figures quoted from it | https://www.gesetze-im-internet.de/ao_1977/__89a.html | 2026-11-30 |
+| Read for § 162 AO, Schätzung von Besteuerungsgrundlagen, and the figures quoted from it | https://www.gesetze-im-internet.de/ao_1977/__162.html | 2026-11-30 |
+| Read for § 1 GAufzV, Grundsätze der Aufzeichnungspflicht, and the figures quoted from it | https://www.gesetze-im-internet.de/gaufzv_2017/__1.html | 2026-11-30 |
+| Read for bundesfinanzministerium.de document 2024 12 12 vwg verrechnungspreise 2024, the passages cited in this skill | https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Internationales_Steuerrecht/Allgemeine_Informationen/2024-12-12-vwg-verrechnungspreise-2024.pdf?__blob=publicationFile&v=1 | 2026-11-30 |
+| Read for § 7 GAufzV, and the figures quoted from it | https://www.gesetze-im-internet.de/gaufzv_2017/__7.html | 2026-11-30 |
+| Read for § 2 GAufzV, Art, Inhalt und Umfang der Aufzeichnungen, and the figures quoted from it | https://www.gesetze-im-internet.de/gaufzv_2017/__2.html | 2026-11-30 |
+| Read for anlage GAufzV, and the figures quoted from it | https://www.gesetze-im-internet.de/gaufzv_2017/anlage.html | 2026-11-30 |
+| Read for bundesfinanzministerium.de document 2025 04 02 merkblatt zur transaktionsmatrix, the passages cited in this skill | https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Internationales_Steuerrecht/Allgemeine_Informationen/2025-04-02-merkblatt-zur-transaktionsmatrix.pdf?__blob=publicationFile&v=3 | 2026-11-30 |
+| Read for BZSt - Country-by-Country Reporting - Elektronische Datenübermittlung über die neue DIP-Schnittste, the passages cited in this skill | https://www.bzst.de/DE/Unternehmen/Intern_Informationsaustausch/CountryByCountryReporting/ElektronischeDatenuebermittlung/elektronische_Datenuebermittlung.html | 2026-11-30 |
+| Read for BZSt - Fragen & Antworten, the passages cited in this skill | https://www.bzst.de/DE/Unternehmen/Intern_Informationsaustausch/CountryByCountryReporting/FAQ/FAQ_node.html | 2026-11-30 |
+| Read for BZSt - Steuererklärungen, the passages cited in this skill | https://www.bzst.de/DE/Unternehmen/Intern_Informationsaustausch/CountryByCountryReporting/Steuererklaerungen/steuererklaerungen_node.html | 2026-11-30 |
+| Read for § 37 EGAO, Modernisierung der Außenprüfung, and the figures quoted from it | https://www.gesetze-im-internet.de/aoeg_1977/art_97__37.html | 2026-11-30 |
+| Read for § 149 AO, Abgabe der Steuererklärungen, and the figures quoted from it | https://www.gesetze-im-internet.de/ao_1977/__149.html | 2026-11-26 (reused DCT-46) |
+| Read for § 379 AO, Steuergefährdung, and the figures quoted from it | https://www.gesetze-im-internet.de/ao_1977/__379.html | 2026-11-30 |
+| Read for bundesfinanzministerium.de document 2024 06 26 aenderung aeao 89 89a, the passages cited in this skill | https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Weitere_Steuerthemen/Abgabenordnung/AO-Anwendungserlass/2024-06-26-aenderung-aeao-89-89a.pdf?__blob=publicationFile&v=6 | 2026-11-30 |
+| Read for § 21 AStG, Anwendungsvorschriften, and the figures quoted from it | https://www.gesetze-im-internet.de/astg/__21.html | 2026-11-30 |
+| Read for § 101 MINSTG, Anwendungsvorschriften, and the figures quoted from it | https://www.gesetze-im-internet.de/minstg/__101.html | 2026-11-30 |
+| Read for § 4j EStG, and the figures quoted from it | https://www.gesetze-im-internet.de/estg/__4j.html | 2026-11-30 |
+| Read for § 52 EStG, Anwendungsvorschriften, and the figures quoted from it | https://www.gesetze-im-internet.de/estg/__52.html | 2026-11-30 |
+| Read for art_97§ 31 EGAO, and the figures quoted from it | https://www.gesetze-im-internet.de/aoeg_1977/art_97__31.html | 2026-11-30 |
+| Read for bundesfinanzministerium.de document 2020 12 03 Verwaltungsgrundsaetze 2020, the passages cited in this skill | https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Weitere_Steuerthemen/Abgabenordnung/2020-12-03-Verwaltungsgrundsaetze-2020.pdf?__blob=publicationFile&v=1 | 2026-11-30 |
+| Local tax-office authority | https://www.gesetze-im-internet.de/fvg_1971/__17.html | 2026-11-30 |
+| Deadline calculation | https://www.gesetze-im-internet.de/ao_1977/__108.html | 2026-11-30 |
+| Income-tax ancillary-charge deduction rule | https://www.gesetze-im-internet.de/estg/__12.html | 2026-11-30 |
+| Corporate-tax ancillary-charge deduction rule | https://www.gesetze-im-internet.de/kstg_1977/__10.html | 2026-11-30 |
+| Official 2026 handbook: current cited pricing principles | https://ao.bundesfinanzministerium.de/ksth/2026/B-Anlagen/Anlage-04/inhalt.html | 2026-11-30 |
+| BFH 15 July 2025 VII R 36/22: customs price adjustments | https://www.bundesfinanzhof.de/de/entscheidung/entscheidungen-online/detail/STRE202520318/ | 2026-11-30 |
+| APA applicant and parallel foreign application guidance | https://online.portal.bzst.de/SharedDocs/Leistungsbeschreibung/DE/vorabverstaendigungsverfahren_in_verrechnungspreisfaellen.html | 2026-11-30 |
 
-Not yet confirmed: whether the ministry's 2024 administrative principles (letter of 12 December 2024) were changed by a later letter was not checked beyond that letter; the 2020 administrative principles are cited only for the points the 2024 letter keeps.
+Not yet confirmed / non-usable outcomes:
+
+- The precise SME transaction-matrix relief and its penalty consequences; do not omit the matrix on an assumed exemption. Check this point with one of our partner accountants.
+- Actual Amount B transaction/jurisdiction eligibility and its price under the annexes; the baseline conditions in Section 8 are not a country-specific determination. Check this point with one of our partner accountants.
+- Actual customs/import-VAT notification, valuation, additional duty or refund after a price adjustment. The 2024 administrative summary is not a complete current entitlement test. Check this point with one of our partner accountants.
+- Actual pricing, benchmarking, functions/intangibles and permanent-establishment allocations, financing rates, APA/MAP/arbitration outcomes, non-cooperative-jurisdiction duties, Pillar Two, interest/hybrid barriers and public income-information reporting. Their subjects remain in the referral list; this Guide supplies no unproved special-case result. Check this point with one of our partner accountants.
+- Actual surcharge liability in Example 3, until notice/deadline, lawful estimate, extension and fault/excuse are established; actual APA completion time and portal/channel access are not promised. Check this point with one of our partner accountants.
 
 ## Disclaimer
 
