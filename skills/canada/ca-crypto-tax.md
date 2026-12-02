@@ -4,6 +4,7 @@ description: Use this skill whenever asked about Canadian cryptocurrency taxatio
 version: "1.1"
 jurisdiction: CA
 tax_year: 2025
+tax_year_notes: "2025–2026 return-filing period: this Guide retains 2025 transactions and tax rules with the stated 2026 filing/payment dates; it does not substitute 2026 tax bands or certify later-year transactions."
 last_updated: 2026-11-30
 category: international
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
