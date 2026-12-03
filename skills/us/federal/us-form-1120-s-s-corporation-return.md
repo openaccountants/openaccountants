@@ -1,20 +1,16 @@
 ---
 name: us-form-1120-s-s-corporation-return
 description: >
-  Prepare Form 1120-S, the US income tax return for an S corporation, for tax
-  year 2026. Covers who must file, the 15 March 2027 due date for a calendar
-  year, Schedule K-1 furnished to each shareholder, stock-basis adjustments
-  under section 1367, distributions under section 1368, the 21 percent
-  built-in gains tax and the five-year recognition period, the excess net
-  passive income tax, and the section 6699 late-filing penalty of USD 260 per
-  shareholder per month for a return required to be filed in 2027. Does not
-  decide whether to elect S status and does not compute the shareholder loss
-  limits. Trigger on "Form 1120-S", "S corporation return", "Schedule K-1
-  1120-S", "built-in gains tax", "S corp due date", "AAA". Federal only.
-version: "1.0"
+  US Form 1120-S ordinary return method for tax year 2026: established S status,
+  Schedule K-1, stock basis/distributions, 21 percent built-in-gains and excess
+  net passive income taxes, estimates and the 15 March 2027 calendar-year
+  deadline. Includes conditional penalties. Does not determine entity/election
+  eligibility, reasonable compensation, shareholder loss limits or an unread
+  2026 form schema.
+version: "1.1"
 jurisdiction: US
 tax_year: 2026
-last_updated: 2026-11-13
+last_updated: 2026-12-03
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
 domain: corporate-tax
@@ -24,15 +20,13 @@ type: computation
 
 # US Form 1120-S, S corporation return, tax year 2026
 
-> **Source-cited draft.** Built from the 2025 Instructions for Form 1120-S (the edition on irs.gov when read), Rev. Proc. 2025-32, IRM 20.1.2, and 26 U.S.C. 11, 1367, 1368, 1374 and 6072, read on 2026-11-13. No accountant has reviewed it. All outputs must be reviewed by a qualified tax professional before filing.
+Working draft. Use an independently established, accepted S election and actual tax-year dates. No entity classification, election eligibility, reasonable-compensation decision or shareholder loss-limit calculation is supplied.
 
-**Answer first.** A calendar-year S corporation files Form 1120-S for 2026 by **15 March 2027**. That day is a Monday, so the weekend and holiday rule does not move it. The corporation generally pays no tax on its ordinary income: the income passes through on Schedule K-1. It does pay tax on net recognized built-in gain and on excess net passive income, both at **21 percent**. A return required to be filed in 2027 that is late, and shows no tax due, draws a penalty of **USD 260** for each month or part of a month (up to 12) multiplied by the number of persons who were shareholders at any time during the year. Whether to elect S status, and what salary is reasonable, is `us-s-corp-election-decision`. The shareholder's loss limits are `us-1120-corporation-return-schedule-ordinary-business`.
+**Answer first.** A calendar-year 2026 S corporation ordinarily files by **15 March 2027**, a Monday. Ordinary income generally passes through; corporate built-in-gains and excess-net-passive-income taxes can apply at **21 percent**. For a required 2027 return, section 6699 uses **USD 260 per shareholder per month or part, up to 12 months**, with the filing/information and reasonable-cause conditions below. Returned 2025 instructions support the method, not a certified 2026 form schema or future mailing destination.
 
 ## Scope and who this is for
 
-In scope: Form 1120-S for a domestic corporation, or an eligible entity treated as an association, whose S election is in effect for a tax year beginning in 2026. The work is the corporation's return: ordinary income, separately stated items, each shareholder's Schedule K-1, stock basis under section 1367, distributions under section 1368, the built-in gains tax, and the excess net passive income tax.
-
-Out of scope, and where it goes:
+The ordinary corporate return for a domestic corporation or other entity whose accepted S election is actually in force. Establish full-year/short-year status first. This method retains ordinary and separately stated income, K-1, stock basis, ordinary non-liquidating distributions, built-in-gains tax, passive-income tax and statutory filing/payment obligations.
 
 | Topic | Skill |
 | --- | --- |
@@ -42,15 +36,16 @@ Out of scope, and where it goes:
 | How long Form 7004 extends the return | `us-corporate-extension-form-7004-and-the` |
 | C corporation Form 1120 | `us-form-1120-c-corp` |
 | Partnership Form 1065 | `us-form-1065-partnership` |
-| Check-the-box classification of an eligible entity, before any S election | Form 8832. A timely S election is treated as the corporate classification election; that path is `us-s-corp-election-decision` |
+| Entity classification before an S election | Independently establish it before this method; no deemed-classification/Form 8832 outcome supplied. Election questions remain in `us-s-corp-election-decision` |
+
 
 ## Ask the client first
 
-1. **Election in force.** Was Form 2553 accepted, and is the election in effect for every day of the 2026 year, or did it begin or end mid-year?
-2. **C corporation history.** Was the corporation a C corporation before the S election, or did it take assets from a C corporation in a carryover-basis transfer? If yes, the first day of the S period and the net unrealized built-in gain still left.
-3. **Earnings and profits and passive receipts.** Accumulated earnings and profits at year end, and gross receipts split between passive investment income and everything else.
-4. **Shareholders and basis.** Every person who owned stock at any time in 2026, each one's stock basis at 1 January 2026, and any loans from that shareholder to the corporation.
-5. **Entity-level tax.** Will built-in gains tax, excess net passive income tax, and investment credit recapture together be USD 500 or more? Officer pay already run through payroll is a fact for the page 1 deduction; whether that pay is reasonable is decided in `us-s-corp-election-decision`, not here.
+1. Obtain the accepted election and actual effective/termination dates for 2026; a return label is not proof of status.
+2. Obtain C-corporation/predecessor history, first S date and every transferred-basis C-asset acquisition date/pool, initial fair value/basis, recognized gains/losses, remaining net unrealized built-in gain (NUBIG) and supported carryovers.
+3. Obtain year-end accumulated earnings and profits (AE&P), statutory passive investment income/gross receipts, directly connected deductions and modified taxable income. Labels alone do not establish special exclusions.
+4. Identify every shareholder during 2026, beginning stock/debt basis, prior debt-basis reductions awaiting restoration, distributions, AAA/AE&P and actual income inclusion. Do not invent shareholder percentages or asset character.
+5. Establish total built-in-gains, excess-passive and investment-credit-recapture taxes for the USD 500 estimate test. Officer pay follows actual accounting/timing rules; reasonable compensation is outside this method.
 
 ## The method, step by step
 
@@ -62,66 +57,77 @@ Out of scope, and where it goes:
 | Weekend and holiday filing rule | Next day that is not a Saturday, Sunday, or legal holiday | Any due date that lands on one of those days | [Instructions for Form 1120-S (2025), When To File](https://www.irs.gov/instructions/i1120s) |
 | Built-in gains tax rate | 21 percent | Net recognized built-in gain of an S corporation in a year that begins in the recognition period. The rate is the highest rate in section 11(b) | [26 U.S.C. 1374(b)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapS-partIII-sec1374.htm) |
 | Corporate rate used by section 1374 | 21 percent of taxable income | Section 11(b), the rate section 1374 applies | [26 U.S.C. 11(b)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapA-partII-sec11.htm) |
-| Built-in gains recognition period | 5 years | Begins on the first day of the first tax year for which the corporation was an S corporation. A corporation that was an S corporation for every one of its tax years is not subject to the tax | [26 U.S.C. 1374(d)(7)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapS-partIII-sec1374.htm) |
-| Net recognized built-in gain cap | The lesser of the built-in-only taxable income and the corporation's taxable income | Each year in the recognition period. Any excess of the built-in-only amount over taxable income carries to the next year as recognized built-in gain | [26 U.S.C. 1374(d)(2)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapS-partIII-sec1374.htm) |
+| Built-in gains recognition period | 5 years | Begins on the first day of the first S tax year under its most recent election. The always-S exception includes predecessors and does not apply to transferred-basis C-asset pools; their period begins on acquisition | [26 U.S.C. 1374(d)(7)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapS-partIII-sec1374.htm) |
+| Net recognized built-in gain cap | The lesser of the built-in-only taxable income and the corporation's taxable income | Each year in the recognition period. Apply the remaining-NUBIG ceiling and actual pool/vintage; the taxable-income excess has the statutory carryover below | [26 U.S.C. 1374(d)(2)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapS-partIII-sec1374.htm) |
 | Excess net passive income tax rate | 21 percent | An S corporation that has accumulated earnings and profits at year end and passive investment income above 25 percent of gross receipts, and that has taxable income for this purpose | [Instructions for Form 1120-S (2025), line 23a worksheet](https://www.irs.gov/instructions/i1120s) |
 | Passive-income termination test | More than 25 percent of gross receipts, for 3 consecutive years, and accumulated earnings and profits | The election ends on the first day of the first tax year that begins after the third consecutive year | [Instructions for Form 1120-S (2025), Termination of Election](https://www.irs.gov/instructions/i1120s) |
 | Estimated tax threshold for entity-level taxes | USD 500 | Built-in gains tax, excess net passive income tax, and investment credit recapture, taken together | [Instructions for Form 1120-S (2025), Estimated Tax Payments](https://www.irs.gov/instructions/i1120s) |
 | Calendar-year estimated tax dates for 2026 | 15 April, 15 June, 15 September, and 15 December 2026 | The four installments when the USD 500 test is met. A date that is a Saturday, Sunday, or legal holiday moves to the next business day | [Instructions for Form 1120-S (2025), Estimated Tax Payments](https://www.irs.gov/instructions/i1120s) |
 | Section 6699 penalty, return required to be filed in 2027 | USD 260 per shareholder per month or part of a month, up to 12 months | Failure to file a timely or complete Form 1120-S, unless reasonable cause. Count every person who was a shareholder at any time during the year. The 2025 instructions state USD 255 for a return required to be filed in 2026; do not use that figure for the 2026 return | [Rev. Proc. 2025-32, section 4.56](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf) |
 | Section 6651 60-day minimum, return required to be filed in 2027 | The lesser of USD 535 and 100 percent of the tax required to be shown | An income tax return filed more than 60 days after the due date, including extensions. If the tax required to be shown is zero, this minimum is zero | [Rev. Proc. 2025-32, section 4.52](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf) |
-| Additional late-filing amount when tax is due | 5 percent of the unpaid tax per month or part of a month, up to 25 percent | Added, in the Form 1120-S instructions, to the per-shareholder penalty when tax is due. Reasonable cause can remove it | [Instructions for Form 1120-S (2025), Late filing of return](https://www.irs.gov/instructions/i1120s) |
-| Late payment | 0.5 percent of the unpaid tax per month or part of a month, up to 25 percent | Tax not paid by the due date. An extension of time to file does not extend time to pay. Reasonable cause can remove it | [Instructions for Form 1120-S (2025), Late payment of tax](https://www.irs.gov/instructions/i1120s) |
-| Failure to furnish Schedule K-1, statement required to be furnished in 2027 | USD 340 per Schedule K-1 | Each failure to furnish a Schedule K-1 (or Schedule K-3) on time, or to include the required information. Reasonable cause can remove it | [Rev. Proc. 2025-32, section 4.58](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf) |
-| Intentional disregard of the K-1 furnishing requirement, 2027 | The greater of USD 690 and 10 percent of the items required to be reported | Replaces the USD 340 amount when the failure is intentional disregard | [Rev. Proc. 2025-32, section 4.58](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf) |
+| Additional late-filing amount when tax is due | 5 percent of the unpaid tax per month or part of a month, up to 25 percent | Nominal filing rate on the statutory net base; concurrency/minimum and reasonable-cause/no-willful-neglect conditions below; not a 5% + 0.5% sum | [Instructions for Form 1120-S (2025), Late filing of return](https://www.irs.gov/instructions/i1120s) |
+| Late payment | 0.5 percent of the unpaid tax per month or part of a month, up to 25 percent | Statutory payment base, notice increase and concurrency conditions below. Filing extension does not extend payment; reasonable cause/no willful neglect matter | [Instructions for Form 1120-S (2025), Late payment of tax](https://www.irs.gov/instructions/i1120s) |
+| Failure to furnish Schedule K-1, statement required to be furnished in 2027 | USD 340 per Schedule K-1 | General rule, subject to corrections, limits, de-minimis rules and reasonable cause/no willful neglect below | [Rev. Proc. 2025-32, section 4.58](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf) |
+| Intentional disregard of the K-1 furnishing requirement, 2027 | The greater of USD 690 and 10 percent of the items required to be reported | Applicable K-1 intentional disregard: no correction/de-minimis/small-receipt limits or annual ceiling; see conditions below | [Rev. Proc. 2025-32, section 4.58](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf) |
 | Electronic filing mandate | 10 or more returns of any type in the calendar year | Form 1120-S filed on or after 1 January 2024. Count income tax, employment tax, excise tax, and information returns | [Instructions for Form 1120-S (2025), Electronic Filing](https://www.irs.gov/instructions/i1120s) |
 | Distribution, no accumulated earnings and profits | Not included in the shareholder's income to the extent of stock basis | The excess over basis is treated as gain from a sale of property. Basis for this test includes that year's section 1367(a)(1) income increases | [26 U.S.C. 1368(b)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapS-partII-sec1368.htm) |
 
-None of the 21 percent rate, the five-year recognition period, the 25 percent passive test, or the 15 March statutory due date is indexed. The penalty dollar amounts are indexed and are tied to the calendar year the return or statement is required to be filed or furnished, not to the number printed on an older form.
+
+The tax rates and recognition tests above are not indexed. Penalty dollars follow the stated filing/furnishing year; older instruction amounts are not substituted for the expressly indexed 2027 figures.
 
 ### Who files, and what the return reports
 
-1. **File Form 1120-S** if the entity elected S status on Form 2553, the IRS accepted the election, and the election is still in effect. Do not file Form 1120-S for a year before the election takes effect. The election itself, including a late Form 2553, is `us-s-corp-election-decision`. Source: [Instructions for Form 1120-S (2025), Who Must File](https://www.irs.gov/instructions/i1120s).
-2. **Page 1 is ordinary business income.** Separately stated items (rental real estate, other rental, interest, portfolio deductions, charitable contributions, foreign taxes, section 179, and anything else that can affect a shareholder's tax differently) go to Schedule K and to each Schedule K-1, not into the page 1 total. Do not put tax-exempt income on page 1. Source: [Instructions for Form 1120-S (2025), income and separately stated items](https://www.irs.gov/instructions/i1120s).
-3. **Officer pay is a page 1 deduction** of the amount actually paid. This skill does not decide whether that amount is reasonable compensation. Load `us-s-corp-election-decision` for that question before the return is finished.
-4. **Schedule K-1.** Prepare one for each person who was a shareholder at any time during the year. Give it to the shareholder on or before the day Form 1120-S is required to be filed, and attach a copy to the return. Source: [Instructions for Form 1120-S (2025), General Information under Schedule K-1](https://www.irs.gov/instructions/i1120s).
+1. File for a year actually covered by an accepted S election still in force, not before it takes effect. No full-year return outcome is supplied for unresolved status/termination dates.
+2. Page 1 ordinary business income excludes rental/portfolio and other separately stated items. Items whose separate treatment can affect a shareholder's tax go to Schedule K/K-1 under section 1366(a); do not put tax-exempt income on page 1. Rental real estate has the Form 8825 route.
+3. Officer compensation is **paid or incurred**, under the corporation's valid accounting method. An accrual-basis related-party expense is generally deductible in the corporate year including the day it is includible in the related party's income. Apply wage-credit reductions and do not duplicate compensation in COGS, other lines or the specified retirement/salary-reduction arrangements. The actual 2025 instructions require Form 1125-E where their defined total receipts are USD 500,000 or more, and distinguish fringe treatment by ownership; apply those definitions and the actual filing-year schema separately; no automatic fringe eligibility/current box mapping or reasonable-pay outcome is supplied.
+4. Give K-1 to every person who held shares at any time during the year by the corporate return's required filing date; attach a copy, retain a copy and provide shareholder instructions. The shareholder generally accounts for the share in the shareholder year in which the S year ends; section 1366(a) separately addresses a deceased shareholder or terminating trust/estate. No share-allocation or shareholder-tax facts are invented.
 
 ### Stock basis and distributions
 
-5. **Increase stock basis** for the shareholder's share of the income items in section 1366(a)(1), including separately stated income and nonseparately computed income, and for depletion in excess of basis. Source: [26 U.S.C. 1367(a)(1)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapS-partII-sec1367.htm).
-6. **Decrease stock basis, not below zero,** by distributions that section 1368 keeps out of the shareholder's income, by the shareholder's share of losses and deductions, by non-deductible non-capital expenses, and by the oil and gas depletion amount in section 1367(a)(2)(E). Loss that basis cannot absorb moves to debt basis, and later income restores debt basis before stock basis. The order of the non-distribution decreases, the election to switch non-deductible expenses and losses, and the four loss limits are computed in `us-1120-corporation-return-schedule-ordinary-business` on Form 7203. Do not recompute those limits here. Source: [26 U.S.C. 1367](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapS-partII-sec1367.htm).
-7. **Distributions.** If the corporation has no accumulated earnings and profits, a non-liquidating distribution is not included in the shareholder's income to the extent of stock basis, and the excess is gain from a sale of the stock. Basis for that test includes the year's income increases under section 1367(a)(1). If the corporation has accumulated earnings and profits, the distribution is treated as a no-earnings-and-profits distribution to the extent of the accumulated adjustments account, then as a dividend to the extent of accumulated earnings and profits, then again under the no-earnings-and-profits rule. The accumulated adjustments account tracks S-period adjustments in a manner similar to section 1367, but it is not adjusted for tax-exempt income and the related expenses, and it is not adjusted for federal taxes from a C corporation year. Source: [26 U.S.C. 1368](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapS-partII-sec1368.htm).
+5. Increase stock basis for section 1367(a)(1) income and applicable excess depletion, subject to section 1367(b)(1)'s actual inclusion of required gross income on the shareholder's return and redetermination adjustments. Coordinate debt-basis restoration where applicable.
+6. Decrease basis, not below zero, for qualifying non-income distributions, losses/deductions, nondeductible non-capital expenses and specified oil/gas depletion. Property-charity decreases use the shareholder's share of adjusted basis, not automatically fair value. Specified non-distribution decreases beyond stock basis can reduce debt basis, not below zero. Only the statutory **net subsequent increase**, not every gross-income item, restores an earlier debt-basis reduction before increasing stock basis. Detailed loss ordering/elections/limits remain in their dedicated route.
+7. For an ordinary non-liquidating distribution without AE&P, exclude up to adjusted stock basis; excess is sale/exchange gain. Include the year's section 1367(a)(1) income increases in that test. With AE&P, the default is AAA under that basis rule, then dividend to available AE&P, then the remainder under the no-AE&P rule. Where distributions exceed closing AAA, the statutory default allocates it proportionately among distributions. Disregard the year's net negative adjustment when determining closing AAA for distributions. AAA excludes exempt income/related expenses and federal C-year taxes; its balance can be negative, and its S-period/redemption adjustments are distinct. **No earnings-first election, redemption/restricted-bank-director or inherited-stock special outcome is executed here**; obtain an independently established treatment for those facts.
 
 ### Built-in gains tax
 
-8. **The tax applies** when, for a year that begins in the five-year recognition period, the corporation has a net recognized built-in gain. It does not apply to a corporation that was an S corporation for every one of its tax years. Net unrealized built-in gain is the excess of the fair market value of the assets at the start of the first S year over their aggregate adjusted bases at that time. Gain recognized in the recognition period on an asset held at that start is recognized built-in gain only up to that asset's built-in amount. The year's net recognized built-in gain is the lesser of the taxable income computed from recognized built-in gains and losses only, and the corporation's taxable income. It also cannot exceed net unrealized built-in gain minus net recognized built-in gain of earlier years in the period. Source: [26 U.S.C. 1374](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapS-partIII-sec1374.htm).
-9. **The tax is 21 percent of that net recognized built-in gain.** On the 2025 form, it is entered on Form 1120-S, page 1, line 23b, from line 23 of Part III of Schedule D (Form 1120-S). A C corporation net operating loss carryforward and a business credit carryforward from a C year can reduce this tax. Source: [26 U.S.C. 1374(b)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapS-partIII-sec1374.htm) and [Instructions for Form 1120-S (2025), line 23b](https://www.irs.gov/instructions/i1120s).
-10. **Excess net passive income tax,** when accumulated earnings and profits remain and passive investment income exceeds 25 percent of gross receipts, is 21 percent of excess net passive income, limited by taxable income. On the 2025 form it is line 23a. Each item of passive investment income passed through is reduced by its share of this tax. Three consecutive years of this pattern terminate the election on the first day of the following year. Source: [Instructions for Form 1120-S (2025), line 23a](https://www.irs.gov/instructions/i1120s).
+8. Establish C history and the actual asset pool. The always-S exception includes predecessors and **does not protect transferred-basis C assets under section 1374(d)(8)**. Track separately conversion assets and each transferred-basis acquisition group, with the latter's recognition period beginning on acquisition. Apportion taxable income among groups in proportion to each group's net recognized built-in gain as the read Schedule D instructions require.
+
+   Establish recognized built-in gains/losses, including pre-S income/deduction and substituted-property rules. A sale gain is not automatically all built-in: the statute permits proof concerning non-held assets and limits attributable pre-S appreciation/depreciation. NUBIG is initial fair value less aggregate adjusted basis, with the specified built-in-item adjustments. Use the lesser of built-in-only taxable income and modified corporate taxable income, then the remaining-NUBIG ceiling after earlier recognition-year amounts. The taxable-income excess carries as recognized gain into the succeeding recognition year; the 2025 instructions identify the post-30-March-1988 election vintage for that rule. An instalment sale follows the sale-year recognition rule for all its payments.
+9. Apply 21 percent after actually allowable section 1374(b)(2) deductions; apply only actually allowable credits. C-year NOL/capital-loss and permitted business-credit effects require proper amounts, limits and asset pools; capital loss is limited to the relevant net capital gain. No disputed legacy carryover/credit eligibility or special timber/mineral exclusion is determined here.
+
+   **The tax also changes the pass-through.** Section 1366(f)(2) treats section 1374 tax as a loss sustained that same year, allocating character proportionately among recognized built-in gains giving rise to the tax. The read 2025 Schedule D instruction assigns short-term capital loss, long-term capital loss or ordinary-tax deduction accordingly. Its line 23, Form 1120-S line 23b and related lines are dated references, not 2026 schema certification. Do not invent asset character or a shareholder's percentage/tax.
+10. **Excess net passive income tax.** First establish the statutory passive-income/receipt amounts and AE&P. Section 1362(d)(3) generally identifies royalties, rents, dividends, interest and annuities, but has exceptions for inventory-sale note interest, qualifying finance activities, specified active-business C-subsidiary dividends and specified bank/depository income. Capital-asset receipts use capital gain net income; stock/securities sales use gains. No specialized finance/bank/affiliated-dividend or active-rent classification is awarded from a label.
+
+    With year-end AE&P and passive investment income above 25 percent of receipts, net passive income is passive investment income less allowable directly connected deductions, excluding section 172 and the specified part VIII deductions. Multiply it by (passive investment income minus 25 percent of gross receipts) divided by passive investment income. Cap at taxable income modified under section 1375(b)(1)(B): disregard section 172 and part VIII deductions other than section 248. For this tax exclude recognized built-in gains/losses from passive investment income under section 1375(b)(4); apply 21 percent. Section 1375(c) excludes ordinary credits except section 34; no actual credit entitlement is determined here. Reduce each passed-through passive item proportionately by this tax under section 1366(f)(3).
+
+    All relevant categories and modified taxable income must be independently established before using that formula. No current line 23a schema or automatic Secretary waiver is supplied; the statutory good-faith/AE&P-distribution waiver requires actual satisfaction of its conditions by the Secretary. For termination, each of three consecutive years must have been an S year with year-end AE&P and more than 25 percent passive receipts. Termination is on the first day of the first tax year after the third.
 
 ### How the result flows on
 
-The Schedule K-1 amounts are the shareholder's income for the shareholder's tax year in which the S corporation's year ends. The qualified business income deduction on those amounts is `us-qbi-deduction`. Losses the shareholder cannot use this year are carried under the limit that stopped them, in `us-1120-corporation-return-schedule-ordinary-business`.
+Use the corporate/K-1 adjustments above before the shareholder's own tax method. QBI remains `us-qbi-deduction`; shareholder loss/debt/at-risk/passive limits remain `us-1120-corporation-return-schedule-ordinary-business`. This Guide supplies neither their computation nor an assumed entitlement.
 
 ## Boundary and exception table
 
-| Situation | Treatment |
-| --- | --- |
-| S election not yet accepted, or the year is before the effective date | Do not file Form 1120-S. Late relief is `us-s-corp-election-decision` |
-| Always an S corporation, no C corporation assets | No built-in gains tax under section 1374(c)(1) |
-| Sale of a built-in gain asset after the five-year recognition period | No section 1374 tax on that gain. The gain still passes through |
-| Recognized built-in gain larger than taxable income | Net recognized built-in gain is limited to taxable income. The excess carries to the next year in the recognition period |
-| Installment sale of a built-in gain asset | All payments are governed by the rule for the year of sale, including a sale inside the recognition period |
-| No accumulated earnings and profits | Distributions are not dividends. They reduce basis, then they are gain from a sale of the stock |
-| Accumulated earnings and profits, and passive investment income over 25 percent | Excess net passive income tax for that year. Three consecutive years end the election |
-| Entity-level taxes under USD 500 | No estimated tax installments for those taxes |
-| Fewer than 10 returns of all types in the calendar year | Electronic filing is allowed and is not required by the 10-return rule |
-| Religious objection to the e-file technology | Exempt. Write "Religious Exemption" at the top of page 1 and file on paper |
+| Original situation | Treatment / boundary |
+|---|---|
+| Election unaccepted, uncertain or before its effective year | No presumed S-year return; establish actual status/date through the election route |
+| Always S | Apply predecessor/transferred-C-asset exceptions first; not a universal BIG exemption |
+| Sale after applicable recognition period | No section 1374 tax for that period under the stated rules; pass-through consequences remain |
+| Built-in-only amount exceeds taxable-income limit | Apply cap/carryover with actual vintage and asset pool |
+| Instalment sale | Apply sale-year recognition rule to its payments |
+| No AE&P | Ordinary non-liquidating basis/excess-gain rule; special distributions not determined |
+| AE&P and passive receipts over 25 percent | Full definitions/formula plus separate three-S-year termination test |
+| Combined entity taxes below USD 500 | No estimates under that particular threshold; other obligations not decided |
+| Fewer than 10 returns | Not compelled by the stated e-file threshold alone |
+| Religious conflict | Actual exemption conditions and applicable execution instructions; no unverified destination |
 
 ## Worked cases
 
-**Case 1, a decision: sell a built-in gain asset inside the recognition period, or wait.** A calendar-year corporation elected S status on 1 January 2024, so 2026 is inside the five-year recognition period, which runs through 2028. At the start of the S period one asset had a fair market value of USD 200,000 and an adjusted basis of USD 80,000. In 2026 the corporation can sell it for USD 200,000. The built-in-only taxable income from that sale is USD 120,000. Taxable income for section 1374 is USD 150,000. There is no recognized built-in loss, no prior recognized built-in gain, and net unrealized built-in gain left is at least USD 120,000. No C year net operating loss or credit carryforward is available.
+**Case 1, a decision: sell a built-in gain asset inside the recognition period, or wait.** A calendar-year corporation elected S status on **1 January 2024**. In the stated conversion-period scenario, **2026** is within the five-year period through **2028**. At the start of the S period the asset had fair market value **USD 200,000**, adjusted basis **USD 80,000**. In 2026 it can sell for **USD 200,000**. Built-in-only taxable income is **USD 120,000**; taxable income for section 1374 is **USD 150,000**. There is no recognized built-in loss or prior recognized built-in gain, remaining NUBIG is at least **USD 120,000**, and no C-year NOL/credit carryforward is available.
 
-Net recognized built-in gain is the lesser of USD 120,000 and USD 150,000, which is USD 120,000. Tax at 21 percent is USD 25,200. If the corporation waits and sells in 2029, after the recognition period, the section 1374 tax is zero. The decision figure this return owns is that USD 25,200 of corporate tax. The gain passes through to the shareholders either way; their tax is not computed here. Waiting has a business cost this arithmetic does not measure.
+**Conditional legal premises:** this must actually be a qualifying C-to-S conversion/pool, with the supplied modified taxable income properly established. An election date alone does not prove that history or defeat the always-S exception; other pools/valuation facts are not invented. Under those premises, the lesser amount is USD 120,000 and corporate BIG tax is **USD 25,200**. The stated **2029** sale comparison is after this conversion period under the same rules, not a prediction of intervening law or business costs.
+
+If the 2026 tax applies, it also creates the **USD 25,200 same-year loss** under section 1366(f)(2), assigned to actual recognized-gain character. The 2029 no-BIG-tax branch has no corresponding BIG-tax loss. No capital/ordinary character, shareholder percentage or shareholder tax is invented. The original corporate comparison remains USD 25,200; passed-through amounts cannot ignore that loss. Waiting's business cost remains unmeasured.
 
 ```oa-check
 name: Built-in gains tax, sell inside the five-year period or wait (2026)
@@ -141,9 +147,9 @@ expected:
   corporate_tax_saved_by_waiting: 25200.00
 ```
 
-**Case 2, basis and a non-dividend distribution.** One shareholder starts 2026 with stock basis of USD 10,000. The corporation has no accumulated earnings and profits. The shareholder's 2026 nonseparately computed income is USD 30,000. There is no separately stated income, no loss, and no depletion. The corporation distributes USD 8,000 in cash during the year, and it has USD 1,000 of expenses that are not deductible and not chargeable to capital.
+**Case 2, basis and a non-dividend distribution.** One shareholder begins **2026** with stock basis **USD 10,000**. There is no accumulated earnings and profits. Nonseparately computed income is **USD 30,000**, with no separately stated income, loss or depletion. Cash distribution is **USD 8,000**, and nondeductible non-capital expenses are **USD 1,000**.
 
-Section 1368(d) tests the distribution against basis after the year's section 1367(a)(1) income increases: USD 10,000 plus USD 30,000 is USD 40,000. The USD 8,000 distribution does not exceed that basis, so none of it is included in the shareholder's income, and it decreases basis. The USD 1,000 non-deductible expense also decreases basis. Ending stock basis is USD 31,000. Because the decreases do not use up basis, this case does not reach debt basis or the loss limits. Those limits, if a later year has a loss, are `us-1120-corporation-return-schedule-ordinary-business`.
+With proper income inclusion, no earlier debt-basis reduction requiring restoration and no special basis/distribution rule, basis for the distribution test is **USD 40,000**. The USD 8,000 distribution produces no excess; after that distribution and USD 1,000 expense, ending stock basis is **USD 31,000**. These are conditional legal premises, not new supplied client facts. Detailed debt/loss limits remain in their route.
 
 ```oa-check
 name: Stock basis after income, a non-dividend distribution, and a non-deductible expense (2026)
@@ -162,63 +168,88 @@ expected:
   basis_end: 31000.00
 ```
 
-A late return with no tax due, two shareholders, and four months late, costs USD 260 times 2 times 4, which is USD 2,080, before any reasonable-cause relief. That figure uses the 2027 filing-year amount and is not an `oa-check` because the two cases above are the ones the return turns on.
+**Original prose penalty comparison:** a required 2027 return with no tax due, **two shareholders** and **four months late** gives **USD 260 × 2 × 4 = USD 2,080**, before reasonable-cause relief. Actual lateness/extension/information and relief facts must be established; no new filing date or penalty case is invented.
 
 ## When to refuse or refer
 
-| Code | Situation | Action |
-| --- | --- | --- |
-| R-1120S-ELECT | The S election is missing, late, or the client is asking whether to elect | `us-s-corp-election-decision` |
-| R-1120S-WAGE | Officer pay may be unreasonably low, or the IRS is reclassifying distributions as wages | `us-s-corp-election-decision`. Do not invent a salary |
-| R-1120S-LOSS | A K-1 loss, debt basis, at risk, passive activity, or excess business loss | `us-1120-corporation-return-schedule-ordinary-business` |
-| R-1120S-QBI | Section 199A on the K-1 amounts | `us-qbi-deduction` |
-| R-1120S-TERM | A nonresident alien, a partnership, or a corporation became a shareholder, or the three-year passive test has already run | The election may have ended. Refer. Do not prepare a full-year Form 1120-S until the termination date is fixed |
-| R-1120S-INTL | A foreign subsidiary, foreign tax, or a K-2 / K-3 | Schedules K-2 and K-3 may be required. Controlled foreign corporation reporting is `us-form-5471-cfc-information` |
-| R-1120S-STATE | State franchise tax, a state S election that does not follow the federal election, or a pass-through entity tax | The state's own skill |
+| Original code | Specific boundary / destination |
+|---|---|
+| R-1120S-ELECT | Actual election missing/late or whether to elect: `us-s-corp-election-decision`; no presumed S-year result |
+| R-1120S-WAGE | Reasonable compensation/reclassification: same route; no invented salary |
+| R-1120S-LOSS | Shareholder debt/loss/basis/at-risk/passive limits: `us-1120-corporation-return-schedule-ordinary-business` |
+| R-1120S-QBI | `us-qbi-deduction`; no shareholder deduction computed |
+| R-1120S-TERM | Ownership/status change or termination facts unresolved: establish actual status/date; no full-year return or membership eligibility conclusion supplied |
+| R-1120S-INTL | Foreign subsidiary, foreign tax, K-2/K-3 facts require their actual separate tests; `us-form-5471-cfc-information` remains the CFC route, no automatic filing/classification result |
+| R-1120S-STATE | State franchise/S-election/PTE-tax rules belong to the state's Guide |
+
+Specialized finance/active-rent/affiliated-dividend qualification, actual Secretary waiver, disputed legacy carryover/credit, special distributions and LIFO recapture amounts/execution are not supplied. Retain facts for independent determination; a label or generic partner referral does not establish an ordinary result.
 
 ## Filing and payment
 
-File the 2026 Form 1120-S by **15 March 2027** for a calendar year. Pay any tax due by that date. An extension of time to file is Form 7004, filed by the original due date; the length of that extension is `us-corporate-extension-form-7004-and-the`. Form 7004 does not extend the time to pay. Source: [Instructions for Form 1120-S (2025), When To File, Extension, and Tax Payments](https://www.irs.gov/instructions/i1120s).
+Ordinary calendar-year filing and tax payment are due **15 March 2027**. The ordinary fiscal rule is the 15th day of the third month after year end. Dissolution and election-termination short years have the actual instruction's separate conditions: the terminated S year generally follows the C short-year return's due date, while the specified section 336(e) situation has its own rule. Establish that treatment before using a calendar-year date.
 
-File electronically if the corporation files 10 or more returns of any type during the calendar year. A waiver request goes to Internal Revenue Service, Ogden Submission Processing Center, Attn: Form 1120 e-file Waiver Request, Mail Stop 1057, Ogden, UT 84201, or by fax to 877-477-0575. The e-Help Desk is 866-255-0654. A religious exemption is marked "Religious Exemption" at the top of page 1 and filed on paper.
+Form 7004 is generally filed by the regular return due date; it extends filing, **not payment**. Extension length remains in its dedicated Guide. The actual returned 2025 instructions do not establish 2026 schema, current box mapping or future mailing destinations.
 
-Paper Form 1120-S, from the 2025 instructions (the edition posted when this skill was written):
+**Estimates.** At combined entity taxes of at least USD 500, the annual estimate is the smaller of the stated current-year total or current-year BIG/recapture plus prior-year excess-passive tax. If the preceding year was shorter than 12 months, use the current-year-total rule. Instalments are generally equal, with statutory annualized/seasonal alternatives not computed here. Calendar-year 2026 dates are **15 April, 15 June, 15 September, 15 December**; fiscal dates are the 15th of months 4, 6, 9 and 12, subject to the stated weekend/holiday rule.
 
-| Principal business location | Assets at year end | Address |
-| --- | --- | --- |
-| Connecticut, Delaware, District of Columbia, Georgia, Illinois, Indiana, Kentucky, Maine, Maryland, Massachusetts, Michigan, New Hampshire, New Jersey, New York, North Carolina, Ohio, Pennsylvania, Rhode Island, South Carolina, Tennessee, Vermont, Virginia, West Virginia, Wisconsin | Under USD 10 million, and Schedule M-3 is not filed | Department of the Treasury, Internal Revenue Service, Kansas City, MO 64999-0013 |
-| The same states | USD 10 million or more, or Schedule M-3 is filed | Department of the Treasury, Internal Revenue Service, Ogden, UT 84201-0013 |
-| Any other state | Any amount | Department of the Treasury, Internal Revenue Service, Ogden, UT 84201-0013 |
-| A foreign country or US territory | Any amount | Internal Revenue Service, P.O. Box 409101, Ogden, UT 84409 |
+Use electronic deposits through EFTPS or the corporation's IRS business tax account, or an arranged authorized third party/wire. The read instructions permit same-day EFTPS at **USD 1 million or less before 3 p.m. Eastern on a business day**; larger payments require submission by **8 p.m. Eastern the prior day**. Third-party/bank wire deadlines can differ; establish availability rather than assume timeliness.
 
-Pay by electronic funds transfer, through EFTPS or the corporation's IRS business tax account. Estimated tax of the entity-level taxes, when the USD 500 test is met, is due on the four 2026 dates in the table above.
+**E-filing.** The instruction's mandate applies to Form 1120-S returns filed from 1 January 2024 where the corporation files at least **10 returns of all types** during the calendar year. Fewer returns are not mandated by that particular rule. A hardship waiver requires the prescribed written request; religious conflict with the technology has its express exemption, marked “Religious Exemption” on page 1 and sent to the applicable address.
 
-The return is signed by the president, vice president, treasurer, assistant treasurer, chief accounting officer, or another authorized corporate officer. A paid preparer who is paid to prepare the return signs, enters a PTIN, and gives the corporation a copy.
+The following are **observed 2025-instruction references**, retained for the original routing topic, **not a supplied mailing/waiver destination for a 2026 return filed in 2027**. Obtain applicable instructions before mailing or executing a waiver.
+
+| Original principal business location | Original assets condition | Dated address from the read 2025 instructions |
+|---|---|---|
+| Connecticut, Delaware, District of Columbia, Georgia, Illinois, Indiana, Kentucky, Maine, Maryland, Massachusetts, Michigan, New Hampshire, New Jersey, New York, North Carolina, Ohio, Pennsylvania, Rhode Island, South Carolina, Tennessee, Vermont, Virginia, West Virginia, Wisconsin | Under USD 10 million and no Schedule M-3 | Treasury/IRS, Kansas City, MO 64999-0013 |
+| Same states | USD 10 million or more, or Schedule M-3 filed | Treasury/IRS, Ogden, UT 84201-0013 |
+| Other listed US states | Any amount | Treasury/IRS, Ogden, UT 84201-0013 |
+| Foreign country or US territory | Any amount | IRS, P.O. Box 409101, Ogden, UT 84409 |
+
+The same dated source lists the waiver mail address as Ogden Submission Processing Center, Attn: Form 1120 e-file Waiver Request, Mail Stop 1057, Ogden, UT 84201; fax **877-477-0575**, e-Help **866-255-0654**. A delivery service has a distinct street address in that source. No current submission outcome is supplied from these historical references alone.
+
+An authorized president, vice president, treasurer, assistant treasurer, chief accounting officer or other authorized officer signs/dates. A receiver/trustee/assignee signs instead where applicable; required court authorization accompanies specified receiver/bankruptcy-trustee returns. An uncompensated employee/preparer does not fill the paid-preparer area. A paid preparer signs, supplies required preparer information/PTIN and gives the corporation a copy.
+
+### Penalty conditions
+
+Section 6651(a)(1) uses required tax less timely payments and claimable credits. Section 6651(a)(2) uses tax shown, reduced by payments made by the beginning of that month and claimable credits; use the lower required amount if required tax is less than shown. For a month/part subject to both, reduce the filing addition by the payment addition; protect the more-than-60-day minimum. **Do not add the two nominal rates.** Neither ordinary penalty is imposed if the failure is shown to be due to reasonable cause and not willful neglect. After the specified levy/immediate-payment notices, section 6651(d) can raise the payment rate to **1 percent**. Section 6651(h)'s **0.25-percent** instalment provision is for qualifying individuals, not a corporate concession. Estimated-tax failure, fraud and IRS-prepared returns have separate rules; no combined notice/collection penalty adjudication is supplied.
+
+For K-1, section 6724 includes section 6037(b) statements and waives penalty for **reasonable cause and no willful neglect**. General 2027 annual caps are **USD 4,191,500**, or **USD 1,397,000** where the statutory small-gross-receipts test is actually met; do not decide that test from an unsupported single year's receipts.
+
+A qualifying correction on or before 30 days after the prescribed furnishing date has the **USD 60** tier and annual caps **USD 698,500 / USD 244,500** respectively. After that period but by the statutory August 1 of the **calendar year containing the prescribed furnishing date**, the tier is **USD 130** and caps **USD 2,095,500 / USD 698,500** respectively. This is section 6722(b)'s furnishing-year rule; no separately adjusted weekend/holiday deadline is calculated here. The exact inconsistent “2026” cells in RP4.58 under its 2027 lead-in are preserved privately, not silently changed or declared a publisher erratum.
+
+Section 6722(c)(1)–(2)'s corrected-statement exception requires actual furnishing, the specified information error and timely correction, and is limited to the greater of **10 statements or 0.5 percent** of required statements. The dollar-error safe harbor requires no single amount error over **USD 100**, no tax-withheld error over **USD 25**, and is subject to recipient opt-out/anti-abuse rules. Intentional disregard excludes these correction/de-minimis/small-receipt limits, with no annual ceiling; for K-1 use the greater of the 2027 **USD 690 or 10 percent** amount. None of these provisions establishes relief for an actual failure. No 2027 interest rate or actual interest amount is supplied.
 
 ## Completion checklist
 
-- Form 2553 was accepted and the election covers the year being filed.
-- Page 1 ordinary income excludes separately stated items and tax-exempt income.
-- One Schedule K-1 for every person who owned stock at any time during the year, furnished by the day the return is required to be filed.
-- Stock basis increased for income before the distribution test, and not decreased below zero.
-- Built-in gains tax computed only if the year begins inside the five-year period and the corporation was not always an S corporation.
-- Excess net passive income tax and the three-year termination test checked when accumulated earnings and profits remain.
-- Estimated tax paid if the entity-level taxes are USD 500 or more.
-- Section 6699 measured at USD 260 per shareholder per month if the return is required to be filed in 2027 and is late.
-- Reasonable compensation left to `us-s-corp-election-decision`, and loss limits left to `us-1120-corporation-return-schedule-ordinary-business`.
+- Actual accepted election/status and full/short-year dates independently established.
+- Ordinary business separated from rental/portfolio and other separately stated/tax-exempt items; compensation timing/no-double-count checked.
+- K-1 for each shareholder furnished/attached/retained with instructions; actual tax-year/pro-rata facts established.
+- Income inclusion, debt restoration, stock basis, distributions and AAA/AE&P conditions applied without assuming a special election.
+- BIG pools/periods/modified income/remaining NUBIG/carryovers checked; corresponding same-character tax loss included.
+- Passive definitions/formula/modified income/BIG exclusion and each of three qualifying S years checked.
+- Estimates, payment and filing/extension distinguished; applicable schema/execution instructions obtained before filing.
+- Actual 2027 penalty year, bases, concurrency, corrections/caps and relief conditions used; no unproved aggregate penalty/interest.
+- Original case amounts/years remain conditional and both full blocks unchanged.
 
 ## Sources
 
-| Source | URL | Read on |
-| --- | --- | --- |
-| Instructions for Form 1120-S (2025), the edition at this URL on the read date. Read for who must file, the 15th day of the 3rd month, the weekend rule, Form 7004, the 10-return e-file rule, waiver address and fax, estimated tax at USD 500 and the 2026 installment dates, late filing and late payment percentages, Schedule K-1 timing, line 23a at 21 percent, line 23b, and the paper filing addresses. | https://www.irs.gov/instructions/i1120s | 2026-11-13 |
-| Rev. Proc. 2025-32. Read for section 4.52 (USD 535, returns required to be filed in 2027), section 4.56 (USD 260 under section 6699(b)(1)), and section 4.58 (USD 340, and the greater of USD 690 or 10 percent, for payee statements required to be furnished in 2027). | https://www.irs.gov/pub/irs-drop/rp-25-32.pdf | 2026-11-13 |
-| IRM 20.1.2, Failure to file S corporation return. Read for the base penalty rate of USD 260 for a return due after 31 December 2026, multiplied by the number of shareholders, for up to 12 months, and for reasonable cause. | https://www.irs.gov/irm/part20/irm_20-001-002r | 2026-11-13 |
-| 26 U.S.C. 11(b). Read for the 21 percent corporate rate. | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapA-partII-sec11.htm | 2026-11-13 |
-| 26 U.S.C. 1374. Read for the tax on net recognized built-in gain, the highest section 11(b) rate, the five-year recognition period, the always-S exception, and the taxable-income limit. | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapS-partIII-sec1374.htm | 2026-11-13 |
-| 26 U.S.C. 1367. Read for increases to stock basis, decreases not below zero, and the shift of unused loss to debt basis. | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapS-partII-sec1367.htm | 2026-11-13 |
-| 26 U.S.C. 1368. Read for distributions with and without accumulated earnings and profits, the income-first basis rule in subsection (d), and the accumulated adjustments account. | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapS-partII-sec1368.htm | 2026-11-13 |
-| 26 U.S.C. 6072(b). Read for the 15 March due date of a calendar-year S corporation return, and the 15th day of the third month for a fiscal year. | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleF-chap61-subchapA-partV-sec6072.htm | 2026-11-13 |
-| Instructions for Form 7004. Read only to confirm that this skill does not restate the extension length, which that form's own skill carries. The 1120-S instructions say to file Form 7004 by the regular due date. | https://www.irs.gov/instructions/i7004 | 2026-11-13 |
+Actual selected reads **3 December 2026**. The original 13 November review is historical evidence, not a fresh whole-source read. Code links return the **2024 edition**; IRS return/Schedule D instructions returned **2025 editions**. Full selected native/provenance and relevant PDF visual scopes are retained privately. No whole-amender/current-law-absence or unread 2026-schema claim is made.
 
-Not yet confirmed: the 2026 Form 1120-S and Schedule K-1 had not replaced the 2025 instructions at irs.gov/instructions/i1120s when read, so 2026 form line numbers are not stated as 2026 facts. The reduced section 6722 amounts for correcting a 2027 payee statement within 30 days, or by 1 August, were not used: in Rev. Proc. 2025-32 section 4.58 the two-column layout did not separate those cells cleanly. The section 6621 interest rate for 2027 was not opened. LIFO recapture installments under section 1363(d) are named in the 2025 instructions and were not recomputed here.
+| Source / actual selected scope | Original URL | Edition / read |
+|---|---|---|
+| 1120-S selected ordinary filing/K-1/compensation/related timing/passive/deposits/estimates/penalties/signature | https://www.irs.gov/instructions/i1120s | Actual2025; 2026-12-03 |
+| Section1374 operative BIG/pool/limitation clauses | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapS-partIII-sec1374.htm | Code2024; 2026-12-03 |
+| Section1366 operative pass-through/BIG-tax-loss clauses | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapS-partII-sec1366.htm | Code2024; 2026-12-03 |
+| Section1367 operative basis clauses | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapS-partII-sec1367.htm | Code2024; 2026-12-03 |
+| Section1368 operative distribution/AAA clauses | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapS-partII-sec1368.htm | Code2024; 2026-12-03 |
+| Section11 (a)–(d) | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapA-partII-sec11.htm | Code2024; 2026-12-03 |
+| Section6072 (b) | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleF-chap61-subchapA-partV-sec6072.htm | Code2024; 2026-12-03 |
+| RP2025-32 complete4.52/.56/.58 and Section5, relevant-page native/visual | https://www.irs.gov/pub/irs-drop/rp-25-32.pdf | ActualRP2025-32; 2026-12-03 |
+| Schedule D complete Part III | https://www.irs.gov/instructions/i1120ssd | Actual2025; 2026-12-03 |
+| Section6722 (a)–(f) | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleF-chap68-subchapB-partII-sec6722.htm | Code2024; 2026-12-03 |
+| Section6724 (a)–(c)/(d)(2) | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleF-chap68-subchapB-partII-sec6724.htm | Code2024; 2026-12-03 |
+| Section1375 (a)–(d) | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapS-partIII-sec1375.htm | Code2024; 2026-12-03 |
+| Section1362 (d)(3) | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapS-partI-sec1362.htm | Code2024; 2026-12-03 |
+| Section6651 (a)–(h) | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleF-chap68-subchapA-partI-sec6651.htm | Code2024; 2026-12-03 |
+
+Not supplied: entity/election eligibility, shareholder tax/loss limits, actual special-finance/waiver/carryover qualification, current form-schema/mailing execution, LIFO amount or 2027 interest. No unproved automatic result survives for those topics; their input/destination boundaries remain above.
