@@ -115,8 +115,8 @@ Narrations below are classification prompts, not proof of income or deduction. G
 | E-07 | `AEROMEXICO` / `VOLARIS` / `VIVAAEROBUS` | Air travel, deductible (business) | Require CFDI or factura; business purpose needed |
 | E-08 | `HOTEL` / `RESERVACION HOTEL` / `AIRBNB` | Accommodation, deductible (business travel) | Require CFDI; meals follow E-09 |
 | E-09 | `RESTAURANTE` / `ALIMENTOS` | Meals: 8.5% deductible (Art. 28 fr. XX LISR) | 91.5% of restaurant consumption is non-deductible; the 8.5% is deductible only if paid by credit, debit or service card or SAT-authorised e-wallet |
-| E-09a | `VIATICOS` / `GASTOS DE VIAJE` | Travel expenses (viáticos): deductible only for hospedaje, alimentación, transporte, temporary use of automobiles and kilometraje paid to the beneficiary, and only outside a 50 km band around the taxpayer's establishment (Art. 28 fr. V LISR) | Beneficiary must have an employment relationship with the taxpayer or be rendering professional services; supported by CFDI in Mexico or comprobatoria documentation abroad; the alimentación portion is deductible only up to MXN 750.00 per day per beneficiary in Mexico, MXN 1,500.00 abroad (Art. 28 fr. V LISR) |
-| E-10 | `COMBUSTIBLE` / `GASOLINA` / `PEMEX` / `OXXO GAS` | Fuel, deductible (vehicle proportion) | Require CFDI; electronic payment only (cash fuel NOT deductible) |
+| E-09a | `VIATICOS` / `GASTOS DE VIAJE` | Travel expenses (viáticos): deductible only for hospedaje, alimentación, transporte, temporary use of automobiles and kilometraje paid to the beneficiary, and only outside a 50 km band around the taxpayer's establishment (Art. 28 fr. V LISR) | Beneficiary must have an employment relationship with the taxpayer or be rendering professional services; supported by CFDI in Mexico or comprobatoria documentation abroad; the alimentación portion is deductible only up to MXN 750.00 per day per beneficiary in Mexico, MXN 1,500.00 abroad (Art. 28 fr. V LISR); meal proof must be accompanied by hotel or transport evidence. If only transport evidence accompanies it, payment must be by the traveller's credit card |
+| E-10 | `COMBUSTIBLE` / `GASOLINA` / `PEMEX` / `OXXO GAS` | Fuel, deductible (vehicle proportion) | Require CFDI with valid, unsuspended supplier permit; use the statutory payment methods in T1-MX-6, including a nominative cheque. Only an actually established applicable authority release changes that payment requirement |
 | E-11 | `SEGURO VEHICULO EMPRESARIAL` | Vehicle insurance, deductible (proportion) | Business use proportion |
 | E-12 | `PAGO PROVISIONAL ISR SAT` / `LINEA DE CAPTURA` | Pago provisional: NOT deductible | ISR advance payment; not an expense |
 | E-13 | `PAGO IVA SAT` | IVA payment: NOT deductible | Separate tax |
@@ -171,11 +171,13 @@ A documented professional-fee 10% ISR withholding by a persona moral is a credit
 
 ### T1-MX-5: Meals deduction: 8.5% cap
 
-Ordinary eligible restaurant consumption has a derived 8.5% deductible portion with card/authorised e-wallet payment; bars and representation are excluded. Qualifying travel consumption can be 100% within Art. 28 V limits, not automatically 8.5%. Travel must meet the 50-km, beneficiary and document conditions; MXN 750/day in Mexico or 1,500/day abroad is not an allowance without evidence. If only transport evidence accompanies meals, the traveller-credit-card condition applies.
+Ordinary eligible restaurant consumption has a derived 8.5% deductible portion with card/authorised e-wallet payment; bars and representation are excluded. Qualifying travel consumption can be 100% within Art. 28 V limits, not automatically 8.5%. Travel must meet the 50-km, beneficiary and document conditions in E-09a, including hotel OR transport evidence alongside meal proof; MXN 750/day in Mexico or 1,500/day abroad is not an allowance without evidence. If only transport evidence accompanies meals, the traveller-credit-card condition applies.
 
-### T1-MX-6: Fuel: electronic payment mandatory
+<a id="t1-mx-6-fuel-electronic-payment-mandatory"></a>
 
-- **T1-MX-6**: Gasoline and diesel expenses are only deductible when paid electronically (CFDI with electronic payment method). The required noncash method applies even below MXN 2,000, together with the qualifying supplier permit shown on the CFDI. Establish the payment method; narration alone is not proof of a cash purchase.
+### T1-MX-6: Fuel: qualifying payment methods and permits
+
+- **T1-MX-6**: For fuel, Art. 27 III ordinarily requires a transfer from the taxpayer's own qualifying account, a nominative cheque from that account, credit/debit/service card or a SAT-authorised e-wallet, even below MXN 2,000. A nominative cheque must carry the issuer RFC and the beneficiary-account deposit legend. The CFDI must show the supplier's current permit, not suspended when issued. Apply a rural/no-financial-services authority release only if actually established as applicable; location alone is not permission and no other deduction/evidence condition is waived. A bank narration does not establish the payment method.
 
 ### T1-MX-7: Pagos provisionales are not deductible
 
@@ -572,7 +574,7 @@ Before computing Mexican ISR, collect:
 2. **CFDI de honorarios emitidos**: all CFDIs issued to clients (SAT portal or accounting system)
 3. **Retenciones comprobantes**: withholding certificates from PJ clients (10% ISR under Art. 106; 1.25% under Art. 113-J for RESICO payees)
 4. **Pagos provisionales made**: monthly ISR payments (línea de captura / recibos from SAT)
-5. **Deducciones autorizadas**: documented expenses with CFDI de proveedores
+5. **Deducciones autorizadas**: documented expenses with supplier CFDI or qualifying foreign-no-PE evidence under RMF 2.7.1.14
 6. **Deducciones personales**: document medical/insurance/mortgage/retirement payments and proposed tuition/IMSS separately; this Guide supplies no tuition/own-IMSS deduction or affected indexed allowance. Apply only the independently supported remaining conditions and caps.
 7. **Bank statements**: 12 months of the fiscal year
 8. **RFC**: client's Registro Federal de Contribuyentes
