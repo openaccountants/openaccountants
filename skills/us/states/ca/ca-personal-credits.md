@@ -6,14 +6,16 @@ jurisdiction: US-CA
 tax_year: 2026
 last_updated: 2026-12-03
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
-tier: 2
+tier: 1
+reviewed_by: "Raz Gasparyan"
+reviewed_on: 2026-12-03
 domain: income-tax
 type: situation-rules
 ---
 
 # California personal credits on Form 540 – tax year 2026
 
-> **Source-cited draft.** Built from the 2025 Form 540 and its booklet, the 2025 form FTB 3506 and its instructions, the 2025 Schedule P (540) instructions and the 2025 FTB 3514 booklet, read on 2026-12-03. No accountant has reviewed it. The FTB had not published the final 2026 forms on 2026-12-03 (drafts of the 2026 Form 540 instructions, FTB 3506 and Schedule P are listed on its draft forms page, can be requested by email, and were not read), so every amount below is the 2025 amount, shown for the 2025-2026 filing cycle. All outputs must be reviewed by a qualified tax professional before filing.
+> **Source-cited, accountant-approved.** Built from the 2025 Form 540 and its booklet, the 2025 form FTB 3506 and its instructions, the 2025 Schedule P (540) instructions and the 2025 FTB 3514 booklet, read on 2026-12-03. Reviewed and approved by Raz Gasparyan on 2026-12-03. The FTB had not published the final 2026 forms on 2026-12-03 (drafts of the 2026 Form 540 instructions, FTB 3506 and Schedule P are listed on its draft forms page, can be requested by email, and were not read), so every amount below is the 2025 amount, shown for the 2025-2026 filing cycle. All outputs must be reviewed by a qualified tax professional before filing.
 
 **Answer first.** California gives a resident filer a set of personal credits that reduce tax on Form 540. The ones most often missed are the **child and dependent care expenses credit** (federal AGI $100,000 or less, care provided in California, figured on form FTB 3506, Form 540 line 40), the **joint custody head of household** or **dependent parent** credit (30% of tax, capped at $610 for 2025; claim one, not both), the **senior head of household** credit (2% of taxable income, capped at $1,860 for 2025, for a filer 65 or older whose qualifying individual died in one of the two prior years), the **child adoption costs** credit (50% of costs, capped at $2,500 per child) and the **nonrefundable renter's credit** (line 46). All of these are nonrefundable: they reduce tax to nil but are not paid out, and only the adoption credit carries forward. The refundable CalEITC, young child and foster youth credits are claimed on form FTB 3514; their amounts are in `ca-income-tax`.
 
