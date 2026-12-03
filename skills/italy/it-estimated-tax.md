@@ -112,7 +112,7 @@ This Guide supplies no first/second-advance monthly-plan eligibility decision, o
 
 ### Bank-line classification aids
 
-The following are **unverified bookkeeping cues, not legal due-date rules or proof of payment**. Confirm the actual tax, reference year, amount and receipt. A June/July debit often contains the previous balance and current advance; a November debit can be the second/single advance. An instalment's actual due date comes from the rules above, not a matching window. Preserve the legacy matching patterns only as cues:
+The following are **unverified bookkeeping cues, not legal due-date rules or proof of payment**. Confirm the actual tax, reference year, amount and receipt. Every date window is candidate-only: require the actual taxpayer cohort, receipt and independently established due date. A date or generic F24/agency label identifies neither a tax nor an advance. Preserve the legacy matching patterns only as cues:
 
 Pre-classifier for bank lines. Confirm each match with the F24 receipt.
 
@@ -122,11 +122,11 @@ Pre-classifier for bank lines. Confirm each match with the F24 receipt.
 
 | Pattern | Treatment | Notes |
 | --- | --- | --- |
-| F24, MODELLO F24, PAGAMENTO F24 | IRPEF acconto (probable) | Check timing and tax code |
-| AGENZIA ENTRATE, AG ENTRATE | IRPEF acconto (probable) | Revenue agency payment |
-| ACCONTO IRPEF, PRIMO ACCONTO, SECONDO ACCONTO | IRPEF acconto | Explicit description |
-| Tax code 4033 | Primo acconto IRPEF | Code list in F24 codes and payment |
-| Tax code 4034 | Secondo or single acconto IRPEF | |
+| F24, MODELLO F24, PAGAMENTO F24 | Tax unknown; inspect receipt | Generic payment wording identifies no tax |
+| AGENZIA ENTRATE, AG ENTRATE | Tax unknown; inspect receipt | Agency name identifies no tax or advance |
+| ACCONTO IRPEF, PRIMO ACCONTO, SECONDO ACCONTO | Candidate advance; inspect receipt | Wording alone does not establish tax, year or amount |
+| Tax code 4033 | Primo acconto IRPEF only if confirmed on the actual receipt | Code list in F24 codes and payment |
+| Tax code 4034 | Secondo or single acconto IRPEF only if confirmed on the actual receipt | Confirm reference year and amount |
 | Tax code 1790 | Unverified supplementary-code cue | No payment allocation supplied |
 | Tax code 1791 | Unverified supplementary-code cue | No payment allocation supplied |
 | Tax code 1840 or 1841 | Unverified supplementary-code cue | No payment allocation supplied |
@@ -136,12 +136,12 @@ Pre-classifier for bank lines. Confirm each match with the F24 receipt.
 
 **Timing-based identification**
 
-| Debit date range | Likely payment | Confidence |
+| Debit date range | Candidate to investigate | Required evidence |
 | --- | --- | --- |
-| 25 June to 5 July | Balance plus primo acconto | High if F24 reference |
-| 25 July to 5 August | Primo acconto with the deferral surcharge (Deferral and monthly instalments) | High |
-| 16 th of each month, July to December (20 August in August) | Monthly instalment (Deferral and monthly instalments) | Medium |
-| 25 November to 5 December | Secondo or single acconto | High |
+| 25 June to 5 July | Candidate balance/first advance only | Actual taxpayer cohort, receipt and independently established due date |
+| 25 July to 5 August | Candidate first advance/deferral only | Actual taxpayer cohort, receipt and independently established due date; no surcharge inferred |
+| 16th of each month, July to December (20 August in August) | Candidate monthly payment only | Actual taxpayer cohort, receipt and independently established due date; this Guide supplies no payment-ready schedule |
+| 25 November to 5 December | Candidate second/single advance only | Actual taxpayer cohort, receipt and independently established due date |
 
 ### Related but NOT IRPEF acconti
 
@@ -164,18 +164,18 @@ Pre-classifier for bank lines. Confirm each match with the F24 receipt.
 
 **Sanzione table**
 
-| Violation | Base penalty (D.Lgs. 471/1997 art. 13(1), https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1997-12-18;471~art13!vig=2026-06-30) |
+| Violation | Base penalty (D.Lgs. 471/1997 art. 13(1), https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1997-12-18;471~art13!vig=2026-11-27) |
 | --- | --- |
 | Omitted acconto | venticinque per cento (twenty-five per cent) of the unpaid amount |
 | Insufficient acconto | The same, on the shortfall |
 | Paid within ninety days | Half of that |
 | Paid within fifteen days | One fifteenth of the halved penalty for each day late |
 
-D.Lgs. 471/1997 art. 13 and D.Lgs. 472/1997 art. 13 are shown on Normattiva as in force until 31 December 2026. The testo unico delle sanzioni tributarie (D.Lgs. 173/2024) applies from 1 January 2027 (its art. 102: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2024-11-05;173:1~art102!vig=). For a late 2026 payment regularised in 2027, check which text applies.
+D.Lgs. 471/1997 art. 13 and D.Lgs. 472/1997 art. 13 are shown on Normattiva as in force until 31 December 2026. The testo unico delle sanzioni tributarie (D.Lgs. 173/2024) applies from 1 January 2027 (its art. 102: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2024-11-05;173:1~art102!vig=2026-12-01). For a late 2026 payment regularised in 2027, check which text applies.
 
 ### Ravvedimento operoso (voluntary regularisation)
 
-The penalty is reduced if the client pays of their own accord (D.Lgs. 472/1997 art. 13(1): https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1997-12-18;472~art13!vig=2026-06-30). For taxes run by the Agenzia delle Entrate, such as IRPEF, an audit already under way does not bar this; only the notification of an assessment, or of a notice of amounts due after the checks of the return, does (art. 13(1-ter)). No post-notice or later-audit-stage reduction is supplied here. The statute states the reductions as fractions of the minimum penalty:
+The penalty is reduced if the client pays of their own accord (D.Lgs. 472/1997 art. 13(1): https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1997-12-18;472~art13!vig=2026-11-27). For taxes run by the Agenzia delle Entrate, such as IRPEF, an audit already under way does not bar this; only the notification of an assessment, or of a notice of amounts due after the checks of the return, does (art. 13(1-ter)). No post-notice or later-audit-stage reduction is supplied here. The statute states the reductions as fractions of the minimum penalty:
 
 **Ravvedimento operoso table**
 
