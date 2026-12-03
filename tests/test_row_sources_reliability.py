@@ -15,6 +15,57 @@ def row(figure):
 
 
 class FigureReaderReliability(unittest.TestCase):
+    def test_spanish_decimal_word_percentages(self):
+        samples = [('uno punto setenta y cinco por ciento', '1.75%'),
+                   ('cero punto seiscientos veinticinco por ciento', '0.625%'),
+                   ('uno punto ciento veinticinco por ciento', '1.125%'),
+                   ('cero punto setenta por ciento', '0.70%'),
+                   ('cero punto veinticinco por ciento', '0.25%'),
+                   ('uno punto cero cinco por ciento', '1.05%'),
+                   ('cero punto trescientos setenta y cinco por ciento', '0.375%'),
+                   ('cero coma veinticinco por ciento', '0.25%'),
+                   ('La cuota: UNO PUNTO CERO CINCO POR CIENTO.', '1.05%'),
+                   ('uno punto cero cero cinco por ciento', '1.005%'),
+                   ('y uno punto setenta y cinco por ciento', '1.75%')]
+        for text, figure in samples:
+            with self.subTest(text=text):
+                self.assertEqual(rs.check_text(row(figure), lambda _: text), (1, [], []))
+                value = rs._value(figure)
+                self.assertEqual(rs.word_percent_values(text), {value})
+                self.assertFalse(rs.found(f'{value + 0.001}%', rs.page_values(text)))
+        self.assertEqual(rs.word_percent_values('veinticinco por ciento'), {25})
+        self.assertEqual(rs.word_percent_values('uno punto cinco por ciento; veinte por ciento'), {1.5, 20})
+
+    def test_spanish_decimal_word_percentages_do_not_match_suffixes(self):
+        for text, suffixes in [
+                ('uno punto setenta y cinco por ciento', ['75%', '5%']),
+                ('cero punto seiscientos veinticinco por ciento', ['625%', '25%']),
+                ('uno punto ciento veinticinco por ciento', ['125%', '25%']),
+                ('cero punto trescientos setenta y cinco por ciento', ['375%', '75%'])]:
+            for figure in suffixes:
+                with self.subTest(text=text, figure=figure):
+                    self.assertFalse(rs.found(figure, rs.page_values(text)))
+
+    def test_spanish_malformed_decimal_runs_do_not_match_smaller_suffix(self):
+        for text in ['menos uno punto setenta y cinco por ciento',
+                     '- uno punto setenta y cinco por ciento',
+                     '−uno punto setenta y cinco por ciento',
+                     '+ uno punto setenta y cinco por ciento',
+                     'uno punto cero cero cero cero cero cero uno por ciento',
+                     'mil uno punto setenta y cinco por ciento',
+                     'cero uno punto setenta y cinco por ciento',
+                     'uno punto punto setenta y cinco por ciento',
+                     'uno punto cinco cinco por ciento',
+                     'uno punto veinticinco mil por ciento',
+                     'uno punto veinticinco millones por ciento',
+                     'uno punto setenta y por ciento',
+                     'uno-punto-setenta y cinco por ciento',
+                     'artículo uno punto setenta y cinco por ciento',
+                     '1 uno punto setenta y cinco por ciento',
+                     'uno punto cinco por cientos', 'uno punto cinco por cientox']:
+            with self.subTest(text=text):
+                self.assertEqual(rs.word_percent_values(text), set())
+
     def test_french_decimal_comma_is_one_rate_not_a_suffix(self):
         for english, french in [('7.87%', '7,87%'), ('4.72%', '4,72%'), ('21.59%', '21,59%'),
                                 ('8.64%', '8,64%'), ('12.95%', '12,95%'), ('1.29%', '1,29%')]:

@@ -211,7 +211,7 @@ def _zh_number(s):
 
 def word_percent_values(page_text):
     """Rates the page writes in words, as numbers (20 for "twenty per cent")."""
-    vals = set()
+    vals, page_text = spanish_decimal_percent_values_and_text(page_text)
     for m in _WORD_RE.finditer(_strip_accents(page_text)):
         vals.add(float(_WORD_VALUES[m.group(1).lower()]))
     for m in _HALF_PERCENT_RE.finditer(page_text):
@@ -279,6 +279,49 @@ def _es_cardinal(words):
         if words[0] != "cien" and tail and tail < 100:
             return h + tail
     return None
+
+
+# Consume the whole Spanish numeric run, even when malformed, before generic
+# integer-word matching can mistake its fractional tail for a separate rate.
+_ES_DECIMAL_PERCENT_RE = re.compile(
+    r"(?<![\w.,-])(?P<phrase>" + _ES_TOKEN + r"(?:[\s,-]+" + _ES_TOKEN
+    + r")*)(?![\w-])\s+por\s+(?P<unit>ciento\w*)", re.I)
+
+
+def spanish_decimal_percent_values_and_text(text):
+    """Literal Spanish word decimals, retaining leading fractional zeroes."""
+    values = set()
+    text = _strip_accents(text)
+
+    def replace(match):
+        phrase = match.group('phrase').lower()
+        if not re.search(r"\b(?:punto|coma)\b", phrase):
+            return match.group()
+        # Always hide a complete decimal run from suffix matching, including
+        # malformed syntax. Never turn 'menos uno punto ...' into a positive rate.
+        prefix = text[max(0, match.start() - 80):match.start()]
+        if (match.group('unit').lower() != 'ciento' or '-' in phrase
+                or re.search(r"(?:\d[\s,.-]*|[+\-\u2212]\s*|\b(?:articulo|seccion|capitulo)\s*)$", prefix)):
+            return ' '
+        words = phrase.split()
+        if words and words[0] == 'y':
+            words = words[1:]
+        separators = [i for i, word in enumerate(words) if word in ('punto', 'coma')]
+        if len(separators) != 1:
+            return ' '
+        i = separators[0]
+        whole, fraction = _es_cardinal(words[:i]), words[i + 1:]
+        zeros = 0
+        while fraction and fraction[0] == 'cero':
+            zeros += 1
+            fraction = fraction[1:]
+        tail = _es_cardinal(fraction) if fraction else 0
+        places = zeros + (len(str(tail)) if fraction else 0)
+        if whole is not None and tail is not None and 1 <= places <= 6:
+            values.add(round(float(Decimal(whole) + Decimal(tail) / 10**places), 6))
+        return ' '
+
+    return values, _ES_DECIMAL_PERCENT_RE.sub(replace, text)
 
 
 def spanish_money_values(text):
