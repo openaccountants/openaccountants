@@ -40,7 +40,7 @@ See also: `albania-income-tax` (individuals, self-employed, sole traders), `al-t
 |---|---|---|---|
 | Corporate income tax, standard rate | 15% | 2026 | Law 29/2023 art. 41, [tatime.gov.al consolidated text](https://tatime.gov.al/wp-content/uploads/2026/09/Ligj-Nr.-29-2023-Per-Tatimin-mbi-te-Ardhurat-i-ndryshuar.pdf) |
 | Dividends received (taxed gross, no costs deducted) | 8% | 2026 | [Law 29/2023 art. 41](https://tatime.gov.al/wp-content/uploads/2026/09/Ligj-Nr.-29-2023-Per-Tatimin-mbi-te-Ardhurat-i-ndryshuar.pdf) |
-| Entities with gross income up to ALL 14,000,000 a year | 0% until 31 Dec 2029 | 2026 | Law 29/2023 art. 69(1)(dh); [tatime.gov.al: Shoqëritë tregtare](https://tatime.gov.al/entitete/?artikull=shoqerite-tregtare) |
+| Entities with gross income up to ALL 14,000,000 a year | 0% until 31 Dec 2029 | 2026 | [Law 29/2023 art. 69(1)(dh)](https://tatime.gov.al/wp-content/uploads/2026/09/Ligj-Nr.-29-2023-Per-Tatimin-mbi-te-Ardhurat-i-ndryshuar.pdf); [tatime.gov.al: Shoqëritë tregtare](https://tatime.gov.al/entitete/?artikull=shoqerite-tregtare) |
 | Certified agrotourism | 5% until 31 Dec 2029 | 2026 | [Law 29/2023 art. 69(1)(a)](https://tatime.gov.al/wp-content/uploads/2026/09/Ligj-Nr.-29-2023-Per-Tatimin-mbi-te-Ardhurat-i-ndryshuar.pdf) |
 | Agricultural cooperation companies (Law 38/2012) | 5% until 31 Dec 2029 | 2026 | [Law 29/2023 art. 69(1)(c)](https://tatime.gov.al/wp-content/uploads/2026/09/Ligj-Nr.-29-2023-Per-Tatimin-mbi-te-Ardhurat-i-ndryshuar.pdf) |
 | Automotive industry | 5% until 31 Dec 2029 | 2026 | [Law 29/2023 art. 69(1)(d)](https://tatime.gov.al/wp-content/uploads/2026/09/Ligj-Nr.-29-2023-Per-Tatimin-mbi-te-Ardhurat-i-ndryshuar.pdf) |
