@@ -1,11 +1,11 @@
 ---
 name: us-itin-form-w-7
 description: How to get or renew a US individual taxpayer identification number on Form W-7 for tax year 2026. Covers who needs an ITIN and who must use an SSN instead, the tax return or the exception that must go with the application, the identity documents, acceptance agents and certifying acceptance agents, the Austin filing address, processing times, and when an unused ITIN expires. Trigger on "ITIN", "Form W-7", "individual taxpayer identification number", "acceptance agent", "certifying acceptance agent", "ITIN renewal", "no Social Security number".
-version: "1.0"
+version: "1.1"
 jurisdiction: US
 category: federal
 tax_year: 2026
-last_updated: 2026-11-13
+last_updated: 2026-12-03
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
 domain: income-tax
@@ -14,76 +14,140 @@ type: filing-howto
 
 # Getting an ITIN on Form W-7, tax year 2026
 
-> **Source-cited draft.** Built from the Instructions for Form W-7 (revised December 2024) and the IRS ITIN Acceptance Agent Program page, read on 2026-11-13. No accountant has reviewed it. All outputs must be reviewed by a qualified tax professional before filing.
+> **Working draft.** Uses the Instructions for Form W-7 (December 2024 revision) and the IRS ITIN Acceptance Agent Program guidance, with the selected application conditions read on 3 December 2026. Tax-return eligibility, treaty entitlement and an individual ITIN's expired status must be established from the actual facts.
 
-**Answer first.** An ITIN is a nine-digit tax number for a person who must have a US taxpayer identification number and who does not have, and cannot get, a Social Security number. Apply on Form W-7, attached to the front of the federal return that needs the number, unless an exception in the instructions applies. A valid passport is the only document that stands alone. An ITIN that was not on a return for three consecutive tax years expires on 31 December of that third year. Renew it only if it will be on a return.
+**Answer first.** An ITIN is a nine-digit federal tax number for someone who must have a US taxpayer identification number but does not have, and cannot get, a Social Security number. Apply on Form W-7, attached to the front of the federal return that needs it, unless a documented exception applies. Use original identity documents or issuing-agency-certified copies. A valid passport proves identity and foreign status by itself, but some dependents need additional US-residency evidence. Renew an actually expired ITIN only when it will be included on a federal tax return.
 
 ## Scope and who this is for
 
-In scope: a first ITIN application, or a renewal, filed with a 2026 federal return or under an exception in the Form W-7 instructions. That includes spouses and dependents claimed for an allowable tax benefit, nonresidents filing a return or claiming a treaty benefit, and applications sent by mail, a Taxpayer Assistance Center, or an acceptance agent.
+In scope: a first ITIN application or renewal associated with a 2026 federal return, or an applicable exception in the Form W-7 instructions. This includes spouses and dependents with an independently established allowable tax benefit or their own return, nonresidents filing a return or claiming an established treaty benefit, and submission by mail, a designated Taxpayer Assistance Center (TAC), or an acceptance agent.
 
-Out of scope, and where it goes:
+An ITIN is for federal tax purposes only. It does not confer Social Security benefits, immigration status or permission to work. This Guide does not determine residence, treaty entitlement, filing status or entitlement to a tax credit.
 
-| Topic | Skill |
+| Topic | Destination / boundary |
 | --- | --- |
 | Whether a nonresident must file Form 1040-NR | `us-form-1040-nr-nonresident-return` |
-| Withholding on a foreign seller of US real property, and attaching Form 8288-B to Form W-7 | `us-nonresident-cgt` |
-| The earned income credit and the child tax credit computations | the credit skills. The Form W-7 instructions say an ITIN return is not eligible for the earned income credit, and that a child with an ITIN was not a qualifying child for the child tax credit for 2018 through 2025. Confirm the 2026 credit instructions before applying that to a 2026 return |
-| An adoption taxpayer identification number | Form W-7A, not this skill |
+| Withholding on a foreign seller of US real property and Form 8288-B | `us-nonresident-cgt`; this Guide covers only the W-7 exception-document dependency |
+| Earned income credit and child tax credit computations | Outside this application method; establish the applicable tax-year credit rules separately, without treating an ITIN as proof of entitlement |
+| Adoption taxpayer identification number | Form W-7A, outside this Guide |
 
 ## Ask the client first
 
-1. **Does the person already have an SSN, or a pending SSN application?** If yes, do not file Form W-7. If the Social Security Administration has denied an SSN, get the denial letter.
-2. **New or renewal,** and the old ITIN and the name it was issued under, if any.
-3. **Why the number is needed.** The Form W-7 reason box (a through h). A spouse or dependent needs an allowable tax benefit, or their own return.
-4. **Which original documents** they can part with for up to 60 days, or whether they can go to a Taxpayer Assistance Center or a certifying acceptance agent so the documents are returned at once.
-5. **The last tax year the ITIN was on a filed return,** if this is a renewal.
+1. Does the person already have an SSN, qualify for one, or have an SSN application pending? Obtain any required SSA denial letter.
+2. New application or renewal? Record the old ITIN and the name under which it was issued. For renewal, establish that it is actually expired and will be included on a return.
+3. Why is the number needed? Identify the reason box, required return or exact exception, and evidence of any allowable tax benefit or treaty entitlement.
+4. Which current original or issuing-agency-certified documents are available? Does a dependent need US-residency evidence? Can an appropriate TAC or CAA authenticate the particular documents?
+5. Record the last tax year the number appeared on a filed return, but do not infer a concrete calendar expiry solely by adding three to that tax year; see the expiry boundary below.
 
 ## The method, step by step
 
-### Rates, bands and thresholds
+### Processing periods and application requirements
 
-These are processing and expiry rules from the Form W-7 instructions, not tax rates.
+These are application rules, not tax rates or guaranteed completion dates.
 
-| Item | Amount | Who it applies to | Source |
+| Item | Requirement / period | Population and condition | Source |
 | --- | --- | --- | --- |
-| IRS notice of the application | 7 weeks | Applications outside the peak season, filed from the United States | [Instructions for Form W-7](https://www.irs.gov/instructions/iw7) |
-| IRS notice of the application, peak or overseas | 9 to 11 weeks | Filed 15 January through 30 April, or from overseas | same |
-| Return of original documents | 60 days | If the documents are not back, call the IRS. A prepaid courier envelope may be enclosed | same |
-| Years off a return before the ITIN expires | 3 consecutive tax years | Expires on 31 December of that third year. An ITIN assigned before 2013 and never renewed must be renewed | same |
-| Acceptance-agent application, when complete | 60 days | Down from 120 days under the electronic application. This is the agent's own application, not the taxpayer's Form W-7 | [ITIN Acceptance Agent Program](https://www.irs.gov/individuals/itin-acceptance-agent-program) |
-| Exception 1(a) partnership papers | Required from 1 June 2026 | A certifying acceptance agent filing Exception 1(a) must attach the part of the partnership or LLC agreement that shows the name, the EIN, and the applicant's name and signature | same |
+| IRS application-status notice | Allow 7 weeks | Domestic application outside peak processing; call if no notice by then | [W-7 instructions](https://www.irs.gov/instructions/iw7) |
+| Peak or overseas application-status notice | Allow 9–11 weeks | Application submitted 15 January–30 April, or from overseas | same |
+| Original documents not returned | Contact IRS after 60 days | Use the current mailing address; a prepaid Express Mail or courier envelope may be enclosed | same |
+| Nonuse and expiry | The instructions say three consecutive tax years | The attributed general wording below is not a certified calendar-expiry calculation for the worked case | same |
+| Agent's electronic application | Properly submitted applications: 60 days instead of 120 | Separate AA/CAA application, not the taxpayer's Form W-7 | [Acceptance Agent Program](https://www.irs.gov/individuals/itin-acceptance-agent-program) |
+| CAA Exception 1(a) agreement evidence | From 1 June 2026 | Partnership/LLC name, EIN and applicant's name/signature; US-business partnership condition; EIN may instead be on included CP 575 or Letter 147C | same |
 
-### Who files, and in what order
+### 1. Check SSN eligibility and the application reason
 
-1. **Stop if an SSN is available.** Do not file Form W-7 if the person has an SSN or is eligible for one (a US citizen, or a person admitted for permanent residence or for US employment). If an SSN application is pending, wait. File Form W-7 only after the Social Security Administration says the person is not eligible, and attach the denial letter. Students, professors, and researchers on an F-1, J-1, or M-1 visa who will not work may attach a letter from the designated school official or responsible officer instead of a denial letter. Once an SSN is issued, stop using the ITIN. Source: [Instructions for Form W-7](https://www.irs.gov/instructions/iw7).
-2. **Pick the reason box.** Check one box even on a renewal. Use the box that best fits: (a) nonresident claiming a treaty benefit, (b) nonresident filing a return, (c) resident alien under the substantial presence test, (d) dependent of a US citizen or resident, (e) spouse of a US citizen or resident, (f) nonresident student, professor, or researcher, (g) dependent or spouse of a nonresident visa holder, or (h) other, including an exception for a third party who must file an information return. A spouse is never a dependent.
-3. **Attach the return, unless an exception applies.** Put Form W-7 on the front of the federal return. Leave the SSN box blank for each person applying. More than one Form W-7 (spouse, dependents) can go on the same return. The IRS assigns the numbers, then processes the return. Exceptions, listed in the instructions, replace the return. Name the exception on the dotted line by box h (for example, Exception 1a-Partnership Income). A treaty claim under box a or f also checks box h and names the treaty country and article.
-4. **Renew only if the number will be on a return.** Check "Renew an existing ITIN" and complete lines 6e and 6f. If the ITIN is used only on information returns filed by a bank or other third party, do not renew until a return is filed. An expired ITIN on a return can delay processing.
-5. **Documents.** Send originals, or copies certified by the issuing agency. A certified copy is not a notarized copy, except for the military cases the instructions allow. At least one document must have a photograph, unless the applicant is a dependent under 14 (under 18 if a student). A current passport is enough by itself. Without it, send at least two of the listed documents that together show identity and foreign status. Documents must be unexpired on the day the form is submitted (the postmark, in general). A civil birth certificate does not expire. A dependent under 18 who has no passport needs a birth certificate. Dependents who must prove US residency need a passport with a US entry date, or one of the extra residency documents in the instructions, unless they are a military dependent overseas or a Canadian or Mexican dependent claimed for a benefit other than the credit for other dependents.
-6. **Where it goes.** Do not use the address in the Form 1040 or 1040-NR instructions. Mail the package to Internal Revenue Service, ITIN Operation, P.O. Box 149342, Austin, TX 78714-9342. A private delivery service uses Internal Revenue Service, ITIN Operation, Mail Stop 6090-AUSC, 3651 S. Interregional Hwy 35, Austin, TX 78741-0000. A Taxpayer Assistance Center that authenticates documents does so by appointment (844-545-5640) and returns the documents at the visit. An acceptance agent helps complete the form and still sends the originals to the IRS. A certifying acceptance agent reviews the originals and returns them at once, except foreign military identification, and for dependents can authenticate only a passport and a civil birth certificate. The agent attaches Form W-7 (COA). From 1 June 2026, a certifying acceptance agent claiming Exception 1(a) also attaches the partnership or LLC agreement extract described in the table above.
-7. **After filing.** The IRS mails the ITIN notice and returns the documents. Allow 7 weeks, or 9 to 11 weeks in peak season or from overseas. A return cannot be e-filed with an ITIN in the calendar year the ITIN is assigned. Later years can be e-filed. Estimated tax (Form 1040-ES or 1040-ES (NR)) and an extension (Form 4868) do not wait for the ITIN and do not get a Form W-7 attached. Write "ITIN TO BE REQUESTED" where the number is asked.
+Do not file Form W-7 if the person has an SSN or is eligible for one. The instructions identify US citizens and people admitted for permanent residence or US employment as eligible. If an SSN application is pending, wait; file W-7 only after SSA says the person is ineligible and attach its denial letter where required. Once an SSN is issued, use it instead of the ITIN, even if employment authorization has ended.
 
-### When the ITIN expires
+The box-f student, professor or researcher alternative is narrower: for the instructions' F-1, J-1 or M-1 study-only population that will not be employed, a DSO/RO letter stating no employment and solely study-related presence can replace the SSA denial letter for a return or Exception 2 application. Do not extend that alternative to someone receiving personal-service income. Follow the box-f passport/visa and required lines; its stated visa exception covers foreign addresses in Canada, Mexico or Bermuda. The separate SEVP certification route has its own Exception 2 conditions and documents.
 
-If the ITIN was not on at least one federal return for the last three consecutive tax years, it expires on 31 December of that third year. Count tax years, not calendar years since the last notice. A renewal for a 2026 return goes out with that return.
+Select the best applicable reason, even on renewal: (a) nonresident treaty claim; (b) nonresident return; (c) resident alien under the substantial-presence test; (d) dependent of a US citizen/resident; (e) spouse of a US citizen/resident; (f) nonresident student/professor/researcher; (g) dependent/spouse of a nonresident visa holder; or (h) other. A spouse is never a dependent. These labels do not establish eligibility: spouses and dependents need their own return or an allowable benefit on the attached return and the applicable schedule/form. Old spouse/dependent personal-exemption reasons do not establish a current benefit.
+
+A box-a treaty exception also checks h and identifies the exception number, subsection/category, treaty country and article. Box-f treaty exceptions have the corresponding h/country/article requirements. Do not invent treaty entitlement. For b, supply the complete required foreign address; for c, the entry date. Dependent applications require the relationship and the US citizen/resident's full name and SSN/ITIN, plus the required entry date. Apply the stated military/Canada/Mexico residency exceptions rather than assuming them. A box-g application includes the required visa copy and entry date, subject to its actual eligibility conditions.
+
+### 2. Assemble the return or the exact exception package
+
+Attach the completed W-7 to the front of the original federal return(s) that need the ITIN. Multiple W-7s for the same return go on that return; leave the SSN area blank for each applicant. The IRS assigns the numbers and then processes the return. Identity information in the documents must match the W-7, including name, date of birth and citizenship.
+
+An exception replaces the return only when its population and complete evidence requirements are met. Identify the exact exception on the dotted line by box h. Federal withholding/information reporting must occur in the current tax year where the tables require it. The following is an evidence screen, not proof that a client qualifies:
+
+| Exception | Required population / evidence boundary |
+| --- | --- |
+| 1: partnership, specified bank interest or distributions | Apply the exact branch in the instructions; Exception 1 is unavailable if a federal tax return is required. Partnership 1(a) requires the specified US-investing partnership/assets/reporting-withholding population and agreement showing an applicant partner in a partnership conducting business in the United States. For CAA submissions from 1 June 2026, attach the partnership/LLC agreement portion showing partnership name and applicant name/signature; show the EIN there or include CP 575/Letter 147C. Bank 1(b)/(c) and distribution 1(d) require their specified original signed bank/withholding-agent evidence; a bank's request alone is insufficient |
+| 2: treaty wages, scholarship/grant income or gaming | Use the full applicable 2(a), (b), (c) or (d) table. Treaty wages require the specified payer/employment evidence and completed withholding-agent portion of Form 8233; treaty scholarships require the listed institutional/identity/SSA-or-permitted-DSO evidence and W-8BEN. Non-treaty scholarships and SEVP certification have separate complete letter/document requirements. Gaming 2(d) requires an appropriate gaming official acting as an IRS ITIN acceptance agent; otherwise the instructions describe a year-end return route |
+| 3: mortgage interest | Actual home mortgage on US real property and contract or similar evidence of the loan |
+| 4: foreign person's US real-property disposition | Complete applicable 8288/8288-A/8288-B and contract/settlement/closing or nonrecognition evidence; the seller and nonrecognition branches have additional specified documents. This does not decide the substantive withholding/exemption outcome |
+| 5: T.D. 9363 | Non-US representative of a foreign corporation needing an ITIN for its e-filing obligation; original signed employer letter on corporate letterhead stating the need and designated reporting responsibility |
+
+Do not substitute a generic exception number for the complete applicable table. An eligible exception application may be submitted at any time.
+
+### 3. Check identity, foreign status and dependent residency
+
+Send originals or copies certified as exact copies by the issuing agency with its official stamped seal. A normal photocopy or notarized copy is not that certification. The instructions' military spouse/dependent notarized-copy exception requires the specified overseas/APO/FPO application and a copy of the servicemember's US military ID.
+
+Use the instructions' 13-document table. Documents must be current when submitted; for passports/national IDs the postmark generally determines submission. At least one document must contain a photograph unless the applicant is a dependent under 14, or under 18 if a student. A valid passport or issuing-agency-certified passport copy proves identity and foreign status alone; include the visa pages when a visa is required. Without that passport, provide at least two listed document types that together establish identity/foreign status and satisfy the photograph rule.
+
+**Every applicant under 18 without a valid passport needs an original civil birth certificate**, not just dependent applicants. Civil birth certificates have no expiration date.
+
+Medical records are available only for dependents under 6; school records only for dependent students under 24. Apply the complete checklist: appropriate official document; applicant/provider or school details; US addresses where residency must be proved; care within 12 months or school term ending within 12 months; signed and dated letter where a letter is used; and attendance/coursework evidence for school records. A combination can cover the requirements. The instructions permit certain electronically received and printed school/medical/bank/utility/rental records to count as originals.
+
+A dependent who must prove US residency needs a passport with an entry date or the required additional original document. The exception covers military dependents stationed overseas and the specified Canada/Mexico non-ODC population; Canada/Mexico dependents claimed for ODC still need residency proof unless the military exception applies. The permitted evidence is age-specific: under 6 medical/school/state-ID/visa; age 6 to 17 school/state-ID/driver's-license/visa; age 18 or older the listed identity/visa documents, a school record only under 24, or a US bank/rental/utility statement listing the applicant's name and US address. Do not infer residency from a passport lacking its entry date.
+
+### 4. Complete renewal and signatures
+
+Renew only an actually expired ITIN that will appear on a federal income tax return. Information-return-only use by a bank or other third party does not itself require renewal. Check renewal, complete 6e/6f with the old number and issue name, and attach the required original return and current evidence. Support a legal name change with the required documentation. An expired ITIN used on a return can delay processing. For a spouse/dependent benefit, include the required return schedule/form or ODC box.
+
+The applicant normally supplies an original signature. For a dependent under 18 unable to sign, the parent or court-appointed guardian may sign, identify their relationship and attach guardianship papers where applicable; another adult requires the authorized Form 2848. An adult applicant or court-appointed guardian can sign, or authorize another signer using Form 2848; a spouse cannot sign for the other spouse without that power. If the applicant signs a mark, a witness must also sign and be identified. A submitted POA must be in English or accompanied by a certified English translation and clearly state its authorized purpose.
+
+For a deceased applicant, all ordinary ITIN requirements still apply. Write “Deceased” and the death date at the top. Follow the chart for the actual surviving-spouse, court-appointed-executor/administrator or other-filer population: return and identity/foreign-status documents, court certificate for the executor, and Form 1310 if a refund is due plus death certificate for the other-filer branch. The special under 18 birth-certificate/passport-entry rule also applies.
+
+### 5. Choose the correct submission channel
+
+Do not use the ordinary 1040/1040-NR return address.
+
+- **Mail:** Internal Revenue Service, ITIN Operation, P.O. Box 149342, Austin, TX 78714-9342.
+- **Private delivery:** Internal Revenue Service, ITIN Operation, Mail Stop 6090-AUSC, 3651 S. Interregional Hwy 35, Austin, TX 78741-0000. The service can explain written proof of mailing.
+- **Designated authenticating TAC:** appointment only, 844-545-5640. For dependent applicants it authenticates passports, national IDs and birth certificates; do not assume every document can be authenticated there. Authenticated documents are returned at the visit. A TAC without authentication service mails originals and the application to Austin.
+- **AA:** helps complete/file W-7 and sends originals or issuing-agency-certified copies to the IRS for all applicants.
+- **CAA:** authenticates originals or issuing-agency-certified copies except foreign military IDs; for dependents only passports and birth certificates. It returns authenticated documents immediately and attaches a certificate of accuracy for each W-7. Other dependent documents go to the IRS as originals or issuing-agency-certified copies.
+
+Both AAs and CAAs must interview each applicant in person. Video may be used for the interview only; a CAA must possess the originals or issuing-agency-certified copies during it. Becoming an AA/CAA is the separate electronic agent application and required training, not a taxpayer's W-7 application.
+
+### 6. Filing, payment and what happens next
+
+File a first-time complete W-7/return package by the actual return due date, or timely request an extension if the return cannot be filed then. The W-7 instructions warn of possible refundable-credit consequences for an untimely/incomplete package; this Guide does not determine credit eligibility.
+
+The ITIN application does not replace underlying return/payment duties. For Form 1040-ES, 1040-ES (NR) or 4868, complete the required information, write “ITIN TO BE REQUESTED” where the number is requested, and do not attach W-7. Do not wait for an ITIN before meeting an applicable estimated-payment or extension obligation.
+
+Keep a copy of the application. The IRS sends the status notice by mail and returns originals to the W-7 mailing address. Allow 7 weeks, or 9–11 weeks for 15 January–30 April applications or overseas filing; call if no notice arrives by then. If originals have not returned within 60 days, call. A prepaid Express Mail/courier envelope can be enclosed. If documents are needed within 60 days, consider an appropriate authenticating TAC or CAA, subject to the actual document limits above. Help: 800-829-1040 in the US; 267-941-1000 outside.
+
+You cannot e-file any return using an ITIN during the calendar year in which that ITIN is assigned, including a prior-year return. Multiple-year returns may be attached to W-7. E-filing is available in following calendar years.
+
+### Expiry: general rule and calendar boundary
+
+The December 2024 W-7 instructions state: “If your ITIN wasn’t included on at least one U.S. federal tax return for the last 3 consecutive tax years, it expires on December 31 of the third consecutive tax year, and must be renewed before being used again on a U.S. federal tax return.” They also require renewal with a federal return for an ITIN assigned before 2013 that was never renewed.
+
+**This Guide does not convert the return's tax year into a certified calendar expiry date.** Establish the individual's actual expired status independently before applying the renewal method. The IRS ITIN landing page read on 3 December 2026 says to renew if expired and needed for an income tax return; that reading did not establish a dated nonuse cohort or resolve the worked case's calendar conversion. No concrete expiry or renewal-eligibility result below is usable on the strength of the arithmetic alone.
 
 ### Boundary and exception table
 
-| Situation | Result |
+| Situation | Action |
 | --- | --- |
-| Person has or can get an SSN | Do not file Form W-7 |
-| SSN application still open | Wait for the denial letter |
-| Spouse or dependent, no allowable tax benefit and no own return | Not eligible for a new ITIN or a renewal |
-| ITIN used only on a third party's information return | Do not renew until a tax return will include it |
-| Passport with no US entry date, for a dependent who must prove residency | Passport is not enough. Add the residency document the instructions require |
-| Need the passport within 60 days | Use a Taxpayer Assistance Center or a certifying acceptance agent, not the mail |
-| First year the ITIN is issued | Paper file. E-file that calendar year is not available |
-| Deceased person | The instructions list the surviving spouse, the court-appointed executor, and Form 1310 when neither is filing. Follow that list |
+| R-W7-SSN: person has/can get an SSN, or SSN application pending | Do not prepare W-7; resolve SSA eligibility/pending application first |
+| Spouse/dependent without own return or established allowable benefit | No application/renewal on that basis |
+| ITIN used only on a third party's information return | No renewal solely for that use |
+| R-W7-EXCEPT: exception claimed without return | Establish exact branch and complete evidence; no invented exception or treaty entitlement |
+| R-W7-TREATY: box a or f treaty claim | Establish actual treaty entitlement and identify the article before using the exception; no treaty eligibility is assumed |
+| R-W7-DEP: dependent residency/benefit unclear | Obtain the missing actual facts/documents; do not conclude eligibility from a passport alone |
+| Need an original document within 60 days | Consider an eligible TAC/CAA channel, rather than promising every document can be returned at once |
+| First calendar year the ITIN is assigned | No e-file using that number in that calendar year |
+| R-W7-CAA: signer wants to become an acceptance agent | Separate electronic agent application/training |
+| Deceased applicant | Use the actual deceased-applicant chart and authorized signer |
 
-## Worked cases
+## Worked case and preserved arithmetic record
 
-**Renew, or wait?** An applicant's ITIN was last included on a federal return for tax year 2022. It was not on the 2023, 2024, or 2025 returns. It expired on 31 December 2025, the end of the third consecutive tax year without it. They will file a 2026 return that needs the number, so they renew: Form W-7 checked as a renewal, lines 6e and 6f completed, attached to the front of that return, with a current passport or two other documents. If instead a bank is the only one using the number, on an information return, they do not renew yet. The decision is whether a 2026 tax return will carry the number.
+**Renew, or wait?** The original scenario is an applicant whose ITIN was last included on a federal return for tax year 2022, absent from the 2023, 2024 and 2025 returns, with a 2026 return that needs the number. The former 31 December 2025 expiry result is withdrawn. No actual filing dates or independent expired-status facts are supplied, so this Guide certifies neither that date nor a different expiry date and does not determine renewal eligibility for this applicant. If actual expired status is established, use the complete renewal package above; bank information-return use alone does not require renewal.
+
+**The following historical arithmetic record is nonoperational. Its name, formula and expected 2025 value are not a certified expiry date, renewal decision or filing instruction.**
 
 ```oa-check
 name: ITIN expires after three unused tax years
@@ -96,47 +160,25 @@ expected:
   expiry_year: 2025
 ```
 
-## When to refuse or refer
-
-| Code | Situation | Action |
-| --- | --- | --- |
-| R-W7-SSN | The person may be eligible for an SSN | Send them to the Social Security Administration. Do not prepare Form W-7 |
-| R-W7-EXCEPT | They claim an exception and will not attach a return | Use the exception tables in the Form W-7 instructions. Do not invent the exception number |
-| R-W7-TREATY | Box a or f and a treaty claim | Name the treaty article from the treaty, not from memory. See Publication 901 |
-| R-W7-DEP | A dependent, and residency or the allowable benefit is unclear | Stop. The passport, entry date, and benefit rules differ for Canada, Mexico, and military families |
-| R-W7-CAA | The signer wants to become an acceptance agent | That is the electronic agent application, with training, not Form W-7 |
-
-## Filing and payment
-
-There is no tax to pay with Form W-7. The package is the form, the return or the exception papers, and the documents.
-
-Mail: Internal Revenue Service, ITIN Operation, P.O. Box 149342, Austin, TX 78714-9342.
-
-Private delivery: Internal Revenue Service, ITIN Operation, Mail Stop 6090-AUSC, 3651 S. Interregional Hwy 35, Austin, TX 78741-0000.
-
-In person: a designated Taxpayer Assistance Center, appointment on 844-545-5640. The center returns authenticated documents at the visit and sends the form on.
-
-Through an agent: an acceptance agent, or a certifying acceptance agent who returns the documents and attaches Form W-7 (COA). The agent must interview the applicant in person. Video may be used for the interview only if the agent has the original documents during it.
-
-What happens next: the IRS assigns the ITIN, or renews it, and then processes the attached return. The notice and the documents come by mail. Call if the notice is not there after 7 weeks, or after 9 to 11 weeks in peak season or from overseas, and call if original documents are not back within 60 days. From inside the United States the help line in the instructions is 800-829-1040. From outside, 267-941-1000.
-
-A first-time application should go in by the due date of the return it belongs to. If the return cannot be filed by then, file the extension by that due date. The instructions warn that a late return with an incomplete Form W-7 can cost refundable credits the person otherwise qualifies for.
-
 ## Completion checklist
 
-- SSN eligibility checked, and a denial letter attached if one was required.
-- Reason box checked, including on a renewal.
-- Return attached to the front, SSN line left blank, or a named exception with its papers.
-- Passport, or two other current documents, with the photograph rule and the dependent residency rule applied.
-- Renewal lines 6e and 6f filled if the old number is known.
-- Austin address used, not the address on the tax return.
-- Applicant told they cannot e-file in the calendar year the ITIN is assigned.
+- Actual SSN eligibility/pending status resolved; required denial or permitted study-only substitute obtained.
+- Actual tax purpose, own return/allowable benefit and reason selection established; required dependent/visa/foreign-address fields completed.
+- Original return(s) attached to front, SSN area blank, or complete documented exception with treaty evidence where applicable.
+- Current original/issuing-agency-certified evidence matches the application; passport or required document combination, photograph, under 18 birth-certificate and dependent-residency requirements met.
+- Original signature or valid authorized signature and supporting POA/guardianship documents supplied.
+- Renewal 6e/6f and legal-name-change evidence completed; actual expired status independently established.
+- Correct Austin channel/address and document authentication limits applied.
+- Applicant told the issuance-calendar-year e-file prohibition and actual notice/document follow-up periods.
 
 ## Sources
 
-| Source | URL | Read on |
-| --- | --- | --- |
-| Instructions for Form W-7 (December 2024). Read for who must apply, the SSN bar, expiry after 3 unused tax years, the 13 documents, reason boxes a through h, the Austin addresses, the 7 week and 9 to 11 week times, the 60 day document return, and the e-file limit in the year of assignment. | https://www.irs.gov/instructions/iw7 | 2026-11-13 |
-| ITIN Acceptance Agent Program. Read for acceptance agents and certifying acceptance agents, Form W-7 (COA), the in-person interview, the 60 day agent-application time, and the Exception 1(a) partnership-agreement rule effective 1 June 2026. | https://www.irs.gov/individuals/itin-acceptance-agent-program | 2026-11-13 |
+Historical 13 November 2026 source/review records are retained as prior research records; they do not establish that every operative paragraph was then read. The entries below identify the selected readings used for this revision; the displayed instruction edition remains December 2024.
 
-Not yet confirmed: a Form W-7 revision dated 2026 (the instructions read were the December 2024 revision); which middle digits, if any, the IRS expires on 31 December 2026 (the instructions read give the three-year non-use rule and the pre-2013 rule, not a 2026 middle-digit list); the 2026 earned income credit and child tax credit instructions on whether an ITIN still bars those credits.
+| Source / actual scope | URL | Date read / displayed edition |
+| --- | --- | --- |
+| W-7 eligibility, SSN, application/renewal, documents/table/footnotes, reason fields, exceptions 1–5/evidence, signatures/deceased, channels, deadlines/processing/e-file/extension-estimate and attributed general expiry | https://www.irs.gov/instructions/iw7 | 3 December 2026; instructions revised December 2024; page updated 24 August 2026 |
+| AA/CAA authentication/COA/interview, agent-application boundary and 1 June 2026 Exception 1(a) agreement/EIN update | https://www.irs.gov/individuals/itin-acceptance-agent-program | 3 December 2026; page updated 30 April 2026 |
+| ITIN landing-page renewal/after-application passage; no dated nonuse cohort/calendar-expiry determination supplied by that reading | https://www.irs.gov/itin | 3 December 2026 |
+
+Credit/filing-status computations, concrete calendar-expiry conversion, and underlying treaty/return eligibility are not supplied by this application Guide.
