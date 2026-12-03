@@ -162,7 +162,7 @@ expected:
 
 | Source | URL | Read date/scope |
 |---|---|---|
-| LISR, latest consolidated reform 1 April 2024 | https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf | 2026-12-01: selected 2–3,161,163,165–167 and 174 clauses; completed corporate/payroll/TP donor quotes for 1/4/9/10/76-A/153/156/158/160/164(I)/profit transition. Not a complete 313-page read |
+| LISR, latest consolidated reform 1 April 2024 | https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf | 2026-12-01: selected articles 2–3; 161; 163; 165–167; and 174; completed corporate/payroll/TP donor quotes for 1/4/9/10/76-A/153/156/158/160/164(I)/profit transition. Not a complete 313-page read |
 | CFF, consolidated reform 9 April 2026 | https://www.diputados.gob.mx/LeyesBiblio/pdf/CFF.pdf | 2026-12-01:6/12,26(I)+final,64–65,76 ordinaryfine/reduced-stage clauses; donor 17-A/21 quotes reused. Not a complete 377-page read |
 | Enacted 2026 LIF 11 | https://gaceta.diputados.gob.mx/PDF/66/2025/oct/DOF07NOV2025-LeyIngresos2026.pdf | 2026-12-01 completed corporate read reused, before the later failed LIF unit; only actual retained 11 scope, not an annual-interest-override read |
 
