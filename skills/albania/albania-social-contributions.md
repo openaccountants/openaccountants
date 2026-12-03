@@ -57,6 +57,8 @@ See also: `albania-payroll` (gross to net, the listëpagesa, income tax withhold
 
 ## The taxable base
 
+The ordinary monthly floor/ceiling formulas below apply to the stated ordinary contract branches. **For a contract shorter than one week**, Decision 77 III.5 instead specifies social 0.3% (employer) and health 3.4% (1.7% each) on gross earned during the days worked. Do not mechanically replace that separate branch with a normal full-month minimum.
+
 **Employees.** The base is monthly gross pay on the listëpagesa, cash and in kind, including the first 14 days of employer-paid medical/caring-report pay (Decision 77 II; Instruction 23 para. 10.2 and attached notes 14, 16 and 24).
 - Social: not below ALL 50,000 and not above ALL 186,416. The floor applies to part-time staff too (Decision 77/2015 ch. III para. 4(a)); there is no blanket reduction for documented absence. Instruction 23 para. 4.8 prorates pay for worked days when activity starts, is interrupted, ends or enters the passive register during a month; para. 3.2.3 separately addresses employment starting/ending. First-14-day employer-paid medical/caring absence is contributory; the attached notes distinguish wholly benefit-funded/non-working periods. Do not infer a general sick-leave exemption or floor reduction from a certificate alone.
 - Health: not below ALL 50,000, no ceiling.
