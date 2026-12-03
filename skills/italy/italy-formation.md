@@ -1,6 +1,6 @@
 ---
 name: italy-formation
-description: Use this skill whenever asked about forming, incorporating, or registering a company in Italy. Trigger on phrases like "set up a company in Italy", "SRL formation", "SRLS", "Camera di Commercio", "Italian company formation", "register a business Italy", "società a responsabilità limitata", "Registro delle Imprese", "partita IVA", "Italian notary", or any question about starting a business entity in Italy. Covers entity types (SRL, SRLS, SPA, SNC, SAS), registration process, capital requirements, costs, post-formation compliance, and bank account opening. ALWAYS read this skill before advising on Italian company formation. The cash-capital, deed and registry method is usable; deed-specific registration-tax classification and company IRAP filing deadlines are withheld outputs.
+description: Use this Guide whenever asked about forming, incorporating, or registering a company in Italy. Trigger on phrases like "set up a company in Italy", "SRL formation", "SRLS", "Camera di Commercio", "Italian company formation", "register a business Italy", "società a responsabilità limitata", "Registro delle Imprese", "partita IVA", "Italian notary", or any question about starting a business entity in Italy. Covers entity types (SRL, SRLS, SPA, SNC, SAS), registration process, capital requirements, costs, post-formation compliance, and bank account opening. ALWAYS read this Guide before advising on Italian company formation. The cash-capital, deed and registry method is usable; deed-specific registration-tax classification and company IRAP filing deadlines are withheld outputs.
 version: 2.2
 jurisdiction: IT
 tax_year: 2026
@@ -23,11 +23,11 @@ How to set up a business in Italy: which legal form to pick, the steps from the 
 **Execution boundary.** Use the supported cash-capital, deed and registration method below. Deed-specific registration-tax classification and amounts, and the ordinary company IRAP filing deadline, are withdrawn from its executable outputs. Establish a separately supported tax calculation before paying the deed tax and a separately supported filing instruction for the actual company period before filing IRAP. No figure, exemption or deadline may be inferred from this Guide for those two purposes. The other ordinary outcomes explicitly withheld below (an all-in price, VAT/SdI execution, beneficial-owner filing, bank timing/provider selection, a foreign tax-ID application route and INAIL coverage) also require separate completed instructions before use.
 
 
-Tax detail lives in other Guides: income tax for individuals and partners in `it-income-tax`, IRAP in `it-irap`, VAT returns in `italy-vat-return`, e-invoicing in `italy-einvoice`, and INPS contributions in `it-inps-contributions`. Where no official page prints a number, this Guide says so and gives none.
+Tax detail lives in other Guides: income tax for individuals and partners in `it-income-tax`, IRAP in `it-irap`, VAT returns in `italy-vat-return`, e-invoicing in `italy-einvoice`, and INPS contributions in `it-inps-contributions`.
 
 ## Scope
 
-This skill is the how-to for setting up a business in Italy in 2026: choosing the form (ditta individuale, S.n.c., S.a.s., S.r.l., S.r.l.s., S.p.A.), the deed and capital, registration with the Registro delle Imprese through ComUnica, the VAT number (partita IVA) and ATECO code, the INPS and INAIL registrations, the yearly concession tax on company books, and the first duties after formation.
+This Guide is the how-to for setting up a business in Italy in 2026: choosing the form (ditta individuale, S.n.c., S.a.s., S.r.l., S.r.l.s., S.p.A.), the deed and capital, registration with the Registro delle Imprese through ComUnica, the VAT number (partita IVA) and ATECO code, the INPS and INAIL registrations, the yearly concession tax on company books, and the first duties after formation.
 
 Who is in: residents and non-residents setting up a sole trade, partnership or company in Italy. Who is out: regulated activities (banks, insurers, investment firms, professions with their own registers), cooperatives, branches of foreign companies beyond the basics, and any cost quote from a notary or chamber. Tax after formation is in `it-income-tax`, `it-ires-corporate-tax`, `it-irap`, `italy-vat-return`, `italy-einvoice` and `it-inps-contributions`.
 
@@ -39,7 +39,7 @@ Who is in: residents and non-residents setting up a sole trade, partnership or c
 | Key legislation | Civil Code (Codice civile): arts. 2291 and following (S.n.c.), 2313 and following (S.a.s.), 2325 and following (S.p.A.), 2462 to 2483 (S.r.l.), 2463-bis (S.r.l. semplificata); D.L. 1/2012 art. 3 (S.r.l. semplificata costs); D.P.R. 633/1972 art. 35 (VAT registration) | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2463bis!vig= and https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1972-10-26;633~art35!vig=2026-06-30 |
 | Statutory deed deposit; total formation time not established | The notary must file a company deed within ten days (art. 2330); this is not a completion-time guarantee | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2330!vig= |
 | Taxes on an S.r.l. or S.p.A. | IRES and IRAP. The table below gives each rate. The taxes have different bases; do not combine the headline rates into one tax-on-profit rate | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art77!vig= |
-| Tax authority | Agenzia delle Entrate (codice fiscale, partita IVA, tax returns) | https://www.agenziaentrate.gov.it/portale/web/guest/schede/istanze/aa7_10/schedainfo-aa7_10 |
+| Tax authority | Agenzia delle Entrate (codice fiscale, partita IVA, tax returns) | https://www.to.camcom.it/sites/default/files/registro-imprese/A.CODICI%20ATECO%20KO%20AE%20E%20VISURA_ATTIVITA%27%20OK.pdf |
 
 **Company taxes (for detail see `it-irap` and `it-income-tax`)**
 
@@ -50,8 +50,8 @@ Who is in: residents and non-residents setting up a sole trade, partnership or c
 
 | What | Value | Note | Source |
 | --- | --- | --- |---|
-| Source | all figures below | https://www.agenziaentrate.gov.it/portale/documents/20143/9765340/IRAP_2026_istruzioni.pdf/6cd3bc0e-e7bd-f449-c86b-03cc142c1b74?t=1772192055414 |  |
-| IRAP, regional tax, ordinary rate on the net value of production. Regions may vary it, and some sectors pay a surcharge in 2026 (see `it-irap`) | 3.9% | "l'aliquota del 3,9 per cento" | https://www.agenziaentrate.gov.it/portale/documents/20143/9765340/IRAP_2026_istruzioni.pdf/6cd3bc0e-e7bd-f449-c86b-03cc142c1b74?t=1772192055414 |
+| Source | all figures below | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1997-12-15;446~art16!vig= ; https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2014-12-23;190~art1!vig= ; https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1997-12-15;446~art16!vig=2013-12-31 |  |
+| IRAP, regional tax, ordinary rate on the net value of production. Regions may vary it, and some sectors pay a surcharge in 2026 (see `it-irap`) | 3.9% | "l'aliquota del 3,9 per cento" | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1997-12-15;446~art16!vig= ; https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2014-12-23;190~art1!vig= ; https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1997-12-15;446~art16!vig=2013-12-31 |
 
 Ordinary commercial S.n.c. and S.a.s. are also within IRAP, subject to statutory exclusions such as the agricultural categories, under art. 3(1)(b) of D.Lgs. 446/1997 (https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1997-12-15;446~art3!vig=2026-06-30). Individuals, including a ditta individuale, have not paid IRAP since 2022 (L. 234/2021 art. 1 comma 8, quoted in note 70 on the same Normattiva page; see `it-irap`).
 
@@ -68,8 +68,8 @@ Ordinary commercial S.n.c. and S.a.s. are also within IRAP, subject to statutory
 
 1. Pick the legal form with the client's answers below, using the comparison in section "Entity Types Comparison" and the capital rules of Civil Code arts. 2463, 2463-bis, 2464, 2327 and 2342 (https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2463bis!vig=).
 2. For a company or partnership, arrange the required public deed or authenticated partnership deed with the notary; qualifying S.r.l./S.r.l.s. founders may use the video-deed route described below. Pay the capital as art. 2464 (S.r.l.) or art. 2342 (S.p.A.) requires, and check the notary files it within ten days under art. 2330 (https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2330!vig=). For an S.n.c. or S.a.s., file within thirty days under art. 2296 (https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2296!vig=).
-3. File the start-of-activity declaration within thirty days under D.P.R. 633/1972 art. 35 (https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1972-10-26;633~art35!vig=): through ComUnica if the business goes in the Registro delle Imprese, with form AA7/10 for entities (https://www.agenziaentrate.gov.it/portale/web/guest/schede/istanze/aa7_10/schedainfo-aa7_10) or AA9/12 for individuals (https://www.agenziaentrate.gov.it/portale/schede/istanze/aa9_11-apertura-variazione-chiusura-pf/scheda-informativa-aa9_11). State the 2025 ATECO code (https://www.agenziaentrate.gov.it/portale/documents/20143/8410900/RISOLUZIONE+ATECO+2025/05fdbeda-c727-bf26-ecab-a2e6c1080753) and establish the individual's actual forfettario eligibility; completing a form does not create eligibility.
-4. For an S.r.l. or S.p.A., pay the first-year concession tax on the books before the VAT declaration, then by 16 March each year (https://www.agenziaentrate.gov.it/portale/schede/pagamenti/f24verstassareg/comequando).
+3. File the start-of-activity declaration within thirty days under D.P.R. 633/1972 art. 35 (https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1972-10-26;633~art35!vig=): through ComUnica if the business goes in the Registro delle Imprese, with form AA7/10 for entities (https://www.to.camcom.it/sites/default/files/registro-imprese/A.CODICI%20ATECO%20KO%20AE%20E%20VISURA_ATTIVITA%27%20OK.pdf) or AA9/12 for individuals (https://www.to.camcom.it/sites/default/files/registro-imprese/A.CODICI%20ATECO%20KO%20AE%20E%20VISURA_ATTIVITA%27%20OK.pdf). State the 2025 ATECO code (https://www.istat.it/comunicato-stampa/nuova-classificazione-ateco-2025-da-aprile-adottata-operativamente-per-le-finalita-statistiche/) and establish the individual's actual forfettario eligibility; completing a form does not create eligibility.
+4. For an S.r.l. or S.p.A., pay the first-year concession tax on the books before the VAT declaration, then by 16 March each year (https://www.pd.camcom.it/it/gestisci-impresa/bollatura-e-vidimazione-di-libri-sociali-e-registri).
 5. Confirm the INPS fund for each owner or director and hand over to `it-inps-contributions`, `it-income-tax`, `it-irap`, `italy-vat-return` and `italy-einvoice`.
 
 ### Rates, bands and thresholds
@@ -81,10 +81,10 @@ Ordinary commercial S.n.c. and S.a.s. are also within IRAP, subject to statutory
 | S.r.l.: share of cash contributions paid to the directors at the deed (all of it for a single founder) | 25% | 2026 | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2464!vig= |
 | Notary files a company deed with the Registro delle Imprese within | 10 days | 2026 | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2330!vig= |
 | VAT start-of-activity declaration within | 30 days of starting | 2026 | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1972-10-26;633~art35!vig=2026-06-30 |
-| Concession tax on company books, capital not above EUR 516,456.90 | EUR 309.87 a year | 2026 | https://www.agenziaentrate.gov.it/portale/schede/pagamenti/f24verstassareg/f24-tassa-ccgg |
+| Concession tax on company books, capital not above EUR 516,456.90 | EUR 309.87 a year | 2026 | https://www.pd.camcom.it/it/gestisci-impresa/bollatura-e-vidimazione-di-libri-sociali-e-registri |
 | Concession tax on company books, capital above EUR 516,456.90 | EUR 516.46 a year | 2026 | same |
-| Concession tax for later years: paid by | 16 March each year | 2026 | https://www.agenziaentrate.gov.it/portale/schede/pagamenti/f24verstassareg/comequando |
-| Forfettario for a new sole trader: previous-year revenue or fees not above | EUR 85,000 | 2026 | https://www.agenziaentrate.gov.it/portale/regime-forfetario-le-regole-2020-/infogen-regime-forfetario-le-regole-2020- |
+| Concession tax for later years: paid by | 16 March each year | 2026 | https://www.pd.camcom.it/it/gestisci-impresa/bollatura-e-vidimazione-di-libri-sociali-e-registri |
+| Forfettario for a new sole trader: previous-year revenue or fees not above | EUR 85,000 | 2026 | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2014-12-23;190~art1!vig=2026-11-27 |
 | IRES on a company's income | 24% | 2026 | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art77!vig= |
 
 S.p.A. minimum capital is printed in words in art. 2327 ("cinquantamila euro"); see "Capital Requirements" below. This Guide gives no all-in notary/chamber/registration-tax/diritto-annuale quote; identify the actual 2026 chamber and filing before pricing it.
@@ -109,7 +109,6 @@ The capital amounts are in the linked tables of section "Capital Requirements".
 
 **Planning judgment, not a statutory ranking.** The governance/admin labels above are a comparison for discussing needs, not legal restrictions or guaranteed costs.
 
-**Recommended default:** standard S.r.l. for most commercial purposes. S.r.l.s. for small businesses owned by individuals who accept the fixed model statuto. A single individual starting small often begins as a ditta individuale.
 
 ### Registration Process
 
@@ -138,14 +137,14 @@ The steps below are for an S.r.l. A ditta individuale skips Steps 2 to 5: it reg
 #### Step 6: Obtain PEC and Codice Fiscale / Partita IVA
 
 - **PEC and Codice Fiscale / Partita IVA.** Anyone starting a business, trade or profession must declare it to the Agenzia delle Entrate within thirty days, and receives a partita IVA that does not change until the activity ends (D.P.R. 633/1972 art. 35). Companies use form AA7/10; individuals use form AA9/12. Anyone who must be entered in the Registro delle Imprese or the REA (companies, partnerships, a ditta individuale in trade or crafts) files through the Comunicazione Unica (ComUnica), which reaches the Registro delle Imprese, the Agenzia delle Entrate, INPS and INAIL in one filing. A professional who need not be in the Registro delle Imprese files form AA9/12 directly with the Agenzia.
-- **ATECO code.** The filing states the activity by its ATECO code. The 2025 classification replaced the 2007 one and has been used in filings with the Agenzia since 1 April 2025 (Agenzia resolution 24/E of 8 April 2025). The code matters later, but do not mechanically apply a 2025 code to an older tax-coefficient table: the retained statutory forfettario Annex 4 uses ATECO 2007 categories, so establish the applicable classification/raccordo in `it-income-tax`. IRAP category and regional treatment also need their own tax analysis.
-- **Forfettario for a ditta individuale.** The regime applies to eligible individuals under L. 190/2014; it is not obtained simply by ticking an opt-in box in AA9/12/ComUnica. Alongside annualised receipts of at most EUR 85,000, check the qualifying staff-cost ceiling, all exclusions and the prior-employment-income rule. The 5% rate requires no relevant business/professional activity in the preceding three years, no mere continuation (apart from compulsory practice), and the statutory predecessor-receipts condition where taking over a business. Its period is the year of commencement and the following four years. Reused completed primary proof is in `it-income-tax`; this table is not a complete eligibility decision.
+- **ATECO code.** The filing states the activity by its ATECO code. The 2025 classification replaced the 2007 one and has been used in filings with the Agenzia since 1 April 2025 (Istat implementation notice). The code matters later, but do not mechanically apply a 2025 code to an older tax-coefficient table: the retained statutory forfettario Annex 4 uses ATECO 2007 categories, so establish the applicable classification/raccordo in `it-income-tax`. IRAP category and regional treatment also need their own tax analysis.
+- **Forfettario for a ditta individuale.** The regime applies to eligible individuals under L. 190/2014; it is not obtained simply by ticking an opt-in box in AA9/12/ComUnica. Alongside annualised receipts of at most EUR 85,000, check the qualifying staff-cost ceiling, all exclusions and the prior-employment-income rule. The 5% rate requires no relevant business/professional activity in the preceding three years, no mere continuation (apart from compulsory practice), and the statutory predecessor-receipts condition where taking over a business. Its period is the year of commencement and the following four years. Use `it-income-tax` for the complete eligibility decision.
 - **PEC / digital domicile.** Company digital domicile must be recorded with the Registro delle Imprese; a missing domicile suspends the registration application (D.L. 185/2008 art. 16(6)–(6-bis)). The duty extends to individual businesses registering for the first time and, for corporate businesses, the sole director, delegated director or, in their absence, board chair. The specified director's domicile must differ from the company's and is communicated on appointment or renewal (D.L. 179/2012 art. 5(1)). Do not assume one company PEC covers the director.
 
 | What | Value | Note | Source |
 | --- | --- | --- |---|
-| Source | all figures below | https://www.agenziaentrate.gov.it/portale/regime-forfetario-le-regole-2020-/infogen-regime-forfetario-le-regole-2020- |  |
-| Forfettario: previous-year revenue or fees, annualised, must not be above | EUR 85,000 | "non superiori a 85.000 euro" | https://www.agenziaentrate.gov.it/portale/regime-forfetario-le-regole-2020-/infogen-regime-forfetario-le-regole-2020- |
+| Source | all figures below | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2014-12-23;190~art1!vig=2026-11-27 |  |
+| Forfettario: previous-year revenue or fees, annualised, must not be above | EUR 85,000 | "non superiori a 85.000 euro" | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2014-12-23;190~art1!vig=2026-11-27 |
 | Forfettario substitute tax, in place of IRPEF and its surcharges | 15% | "nella misura del 15%" | same |
 | Forfettario start-up rate, first five years, if the conditions are met | 5% | "L'imposta sostitutiva è ridotta al 5% per i primi cinque anni di attività" | same |
 
@@ -159,8 +158,8 @@ The steps below are for an S.r.l. A ditta individuale skips Steps 2 to 5: it reg
 
 | What | Value | Note | Source |
 | --- | --- | --- |---|
-| Source | all figures below | https://www.agenziaentrate.gov.it/portale/schede/pagamenti/f24verstassareg/f24-tassa-ccgg |  |
-| Yearly tax if capital is not above EUR 516,456.90 | EUR 309.87 | "309,87 euro, se l’ammontare del capitale o del fondo di dotazione non supera" | https://www.agenziaentrate.gov.it/portale/schede/pagamenti/f24verstassareg/f24-tassa-ccgg |
+| Source | all figures below | https://www.pd.camcom.it/it/gestisci-impresa/bollatura-e-vidimazione-di-libri-sociali-e-registri |  |
+| Yearly tax if capital is not above EUR 516,456.90 | EUR 309.87 | "309,87 euro, se l’ammontare del capitale o del fondo di dotazione non supera" | https://www.pd.camcom.it/it/gestisci-impresa/bollatura-e-vidimazione-di-libri-sociali-e-registri |
 | Capital limit | EUR 516,456.90 | "516.456,90 euro" | same |
 | Yearly tax if capital is above the limit | EUR 516.46 | "516,46 euro, se il capitale sociale o il fondo di dotazione supera tale importo" | same |
 
@@ -198,7 +197,7 @@ This Guide gives no verified all-in notary/chamber/registration-tax/stamp-duty/P
 | --- | --- |
 | Diritto annuale (Camera di Commercio) | Depends on the chamber, entity, turnover and applicable increases; use its current schedule |
 | Tassa concessione governativa (S.r.l., S.p.A.) | See the table in section "Registration Process", Step 8 |
-| Commercialista (accountant) fees | Market price; no official figure |
+| Commercialista (accountant) fees | Obtain an engagement-specific quote |
 | Bilancio deposit (annual accounts filing) | Use the competent chamber's current filing schedule |
 
 ### Post-Formation Compliance
@@ -227,7 +226,7 @@ This Guide gives no verified all-in notary/chamber/registration-tax/stamp-duty/P
 
 #### Common Banks
 
-- **Common banks.** The original illustrative list was Intesa Sanpaolo, UniCredit, BNL (BNP Paribas), Banca Sella, Qonto and Finom. Their current entity eligibility, products, prices and opening times have not been established; this is not a current recommendation or availability claim. The names are historical labels only: no current eligibility, availability, price or provider recommendation is supplied. Obtain actual bank terms before choosing a service.
+- **Provider eligibility.** Establish the actual entity eligibility, account terms, price and opening conditions with the provider before choosing a service. This Guide supplies no provider recommendation or opening-time promise.
 
 ### Foreign Founder Considerations
 
@@ -324,7 +323,7 @@ expected:
 
 ## Sources
 
-The original 14 November source index is preserved as history, not treated as recovered proof. Actual new 1 December primary reads and reused completed quotations are identified in the claims ledger. Stopped AdE/Notariato routes were not retried. The supplementary current sources below support the corrections.
+The source records below distinguish selected 1 December 2026 readings from earlier retained readings. The cited provisions and source scopes support the usable method; the withdrawn outcomes remain outside it.
 
 | Supplementary current source | URL | Read on |
 | --- | --- | --- |
@@ -351,15 +350,8 @@ The original 14 November source index is preserved as history, not treated as re
 | D.P.R. 322/1998 art. 2. Read for return deadlines | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1998-07-22;322~art2!vig=2026-06-30 | 2026-11-14 |
 | TUIR art. 77. Read for the 24% IRES rate | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art77!vig= | 2026-11-14 |
 | D.Lgs. 446/1997 art. 3. Read for IRAP for partnerships | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1997-12-15;446~art3!vig=2026-06-30 | 2026-11-14 |
-| Agenzia delle Entrate, IRAP 2026 instructions. Read for the 3.9% ordinary IRAP rate | https://www.agenziaentrate.gov.it/portale/documents/20143/9765340/IRAP_2026_istruzioni.pdf/6cd3bc0e-e7bd-f449-c86b-03cc142c1b74?t=1772192055414 | 2026-11-14 |
-| Agenzia delle Entrate, concession tax on company books. Read for the EUR 309.87 and EUR 516.46 amounts and the EUR 516,456.90 capital limit | https://www.agenziaentrate.gov.it/portale/schede/pagamenti/f24verstassareg/f24-tassa-ccgg | 2026-11-14 |
-| Agenzia delle Entrate, forfettario rules. Read for the EUR 85,000 limit and the 15% and 5% rates | https://www.agenziaentrate.gov.it/portale/regime-forfetario-le-regole-2020-/infogen-regime-forfetario-le-regole-2020- | 2026-11-14 |
-| Agenzia delle Entrate, form AA9/12. Read for the individual start-of-activity form | https://www.agenziaentrate.gov.it/portale/schede/istanze/aa9_11-apertura-variazione-chiusura-pf/scheda-informativa-aa9_11 | 2026-11-14 |
-| Agenzia delle Entrate, resolution 24/E of 2025 on ATECO. Read for the 2025 ATECO codes in use from 1 April 2025 | https://www.agenziaentrate.gov.it/portale/documents/20143/8410900/RISOLUZIONE+ATECO+2025/05fdbeda-c727-bf26-ecab-a2e6c1080753 | 2026-11-14 |
-| Agenzia delle Entrate, how and when to pay the concession tax. Read for the EUR 309.87 and EUR 516.46 amounts and the EUR 516,456.90 capital limit | https://www.agenziaentrate.gov.it/portale/schede/pagamenti/f24verstassareg/comequando | 2026-11-14 |
 | Civil Code art. 2330. Read for the 10-day filing by the notary | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2330!vig= | 2026-11-14 |
 | Civil Code art. 2463-bis. Read for the EUR 10,000 and EUR 1 capital rules | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2463bis!vig= | 2026-11-14 |
-| Agenzia, form AA7/10. Read for the company start-of-activity form | https://www.agenziaentrate.gov.it/portale/web/guest/schede/istanze/aa7_10/schedainfo-aa7_10 | 2026-11-14 |
 
 Not yet confirmed: particular compliant guarantee replacement, actual foreign-founder nationality/reciprocity/treaty eligibility and foreign-document formalities, specialist asset valuation, regulated activities and branch/permanent-establishment execution. These specific specialist outcomes remain non-usable. Check this point with one of our partner accountants.
 
