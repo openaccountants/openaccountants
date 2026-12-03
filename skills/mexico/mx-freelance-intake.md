@@ -11,7 +11,7 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
 domain: income-tax
 type: situation-rules
-tax_year_notes: "2026 onboarding and monthly compliance. Historical 2025 annual FAQ is explicitly identified; unpublished 2027 annual portal procedures are held."
+tax_year_notes: "2026 onboarding and monthly compliance. Historical 2025 annual FAQ is explicitly identified; unverified authenticated 2027 annual portal procedures are not supplied."
 ---
 
 # Mexico freelance intake
