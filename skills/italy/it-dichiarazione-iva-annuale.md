@@ -123,8 +123,8 @@ Facts (invented): Gamma S.r.l. supplies services, opted for quarterly settlement
 
 Walk-through:
 1. VL3 = 44,220 - 18,000 = 26,220.
-2. Interest on Q1 to Q3 at 1% = 18,000 x 1% = 180 (VL23). Each LIPE's VP14 shows the tax plus interest: 5,050, 6,060 and 7,070.
-3. December acconto, storico: 6,500 x 88% = 5,720, paid by 28 December 2026. The ordinary historical route uses 88% of the correctly established prior-period amount due, not merely cash that happened to be paid. Gamma's EUR 6,500 is retained as the given reference input; its quarterly-interest inclusion remains an unresolved dependency below. Here it is also below 88% of this year's Q4 tax (26,220 - 18,000 = 8,220; 88% is 7,233.60).
+2. Original worksheet interest on Q1 to Q3 at 1% = 18,000 x 1% = 180 (historical VL23 label). It records tax-plus-interest amounts of 5,050, 6,060 and 7,070 under the historical LIPE VP14 label; this is not a current field instruction.
+3. Original historical-method arithmetic: 6,500 x 88% = 5,720, with an assumed 28 December 2026 payment date. The ordinary route requires a correctly established prior-period reference, not merely cash paid. Gamma's given EUR 6,500 reference is preserved, but its quarterly-interest inclusion is unproved. The comparison with 88% of the worksheet's Q4 tax is also arithmetic: 26,220 - 18,000 = 8,220; 88% is 7,233.60. It does not establish a payable advance.
 4. VL30 = 5,050 + 6,060 + 7,070 + 5,720 = 23,900.
 5. Historical worksheet VL32 = 26,220 + 180 - 23,900 = 2,500; no approved 2027 row bridge is implied.
 6. The original worksheet applies 1% to the 2,500 balance: 25. Its VL36/VL38/VX1 labels produce 2,525 and assume 16 March 2027 as the payment date. This is arithmetic, not an actual payable amount, current form instruction or selected deadline.
@@ -208,7 +208,7 @@ The analitico route is a separate statutory calculation under article 6(3-bis) L
 1. **Regime and frequency.** Regime ordinario or forfettario; monthly or quarterly; any separate activities (art. 36) or a VAT group. The actual specific exemption must be established; the 1% balance charge concerns the ordinary elected article 7 quarterly population, not every special quarterly arrangement.
 2. **The year's settlements.** The four LIPE (or twelve monthly settlements), what was paid on each, and any credit used in F24 before filing. The annual reconciliation and actual approved fields depend on those records.
 3. **Last year.** The 2025 return result (balance or credit) and the December 2025 settlement, gross of the 2025 acconto. These are required reference inputs, not proof that annual conguaglio belongs in every monthly historic base.
-4. **Credit plans.** If the year ends in credit: refund, carry forward or F24 offset, and how much. Above EUR 5,000 offset or EUR 30,000 refund the return needs a visto (or a guarantee for refunds). Ask also whether it is under two years old, has had large assessments, or seeks a separately verified ISA/concordato relief; no such relief is determined here.
+4. **Credit plans.** If the year ends in credit: refund, carry forward or F24 offset, and how much? For an offset above EUR 5,000 or refund above EUR 30,000, which applicable signature, declaration and guarantee conditions are met? Include the qualified alternative signature and mandatory-guarantee branches above. Ask whether the business is under two years old, has had large recent assessments, or seeks separately verified ISA/concordato relief; no such relief is determined here.
 5. **Exempt supplies and capital goods.** Any art. 10 exempt supplies (pro-rata), and depreciable assets or buildings bought in the last five or ten years whose use changed (rettifica).
 6. **Cross-border.** Exports, intra-EU trade, services bought from abroad, or registration as a non-resident (direct or through a fiscal representative).
 
