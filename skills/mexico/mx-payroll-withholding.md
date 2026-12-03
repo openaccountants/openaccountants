@@ -1,19 +1,19 @@
 ---
 name: mx-payroll-withholding
 description: >
-  Mexico payroll withholding reference for 2026. Covers employer ISR withholding on wages under LISR Arts. 94-99 and the SAT monthly tariff tables, the February annual adjustment, monthly payment by the 17th, aguinaldo and PTU treatment on the payroll, and conditional gross-ups for independent services paid to non-residents. Trigger on Mexico payroll, retencion ISR salarios, tabuladores SAT, aguinaldo, determinacion mensual. Source-cited draft.
+  Mexico payroll withholding reference for 2026. Covers the employer ISR withholding framework under LISR Arts. 94-99, conditional annual calculation and February debit deadline, ordinary monthly remittance, aguinaldo/PTU classification and conditional non-resident independent-service gross-ups. No operational tariff, indexed tax-exemption, subsidy or irregular-pay calculation is supplied. Trigger on Mexico payroll, retencion ISR salarios, tabuladores SAT, aguinaldo, determinacion mensual. Source-cited draft.
 jurisdiction: MX
 category: payroll
 tax_year: 2026
 tier: 2
-last_updated: 2026-12-01
-version: 0.6
+last_updated: 2026-12-03
+version: 0.7
 type: computation
 ---
 
 # Mexico payroll withholding (ISR retenciones)
 
-> **Source-cited draft.** Ordinary wage rules below use the Cámara de Diputados LISR (last reform DOF 01-04-2024), selected operative provisions read on 2026-12-01. The 2026 tariff quotation and the operative unit for indexed exemptions remain unverified. Do not use the affected amounts or worked examples to run a payroll until those points are resolved by a qualified Mexican professional.
+> **Limited payroll reference, not a payroll calculation.** The supported ordinary wage framework uses selected Cámara de Diputados LISR provisions (last reform DOF 01-04-2024), read on 2026-12-01. This Guide supplies no operative tariff selection, indexed exemption, subsidy, severance/irregular-pay worksheet or individual residence/treaty/sanction result. The original salary example is retained as non-operational arithmetic only; it is not an amount to withhold.
 
 Tax year: the calendar year. Currency: Mexican peso (MXN). SAT administers ISR. See also: `mx-social-contributions` (IMSS, INFONAVIT, PTU), `mx-income-tax`, `mx-cross-border`.
 
@@ -21,7 +21,7 @@ Tax year: the calendar year. Currency: Mexican peso (MXN). SAT administers ISR. 
 
 For ordinary Title IV Chapter I wage payments, LISR Arts. 94 and 96 require monthly withholding and remittance as provisional payments toward annual ISR. Art. 96 expressly excludes withholding where the worker receives only one general minimum wage in the month; do not extend that exception to a different pay package or calculate its 2026 amount from this Guide. International organisations covered by the relevant treaty/convention and foreign states are excepted from Art. 99 employer obligations. Foreign-source wages and payments from those non-withholding employers can instead require the worker's own monthly provisional payment under Art. 96.
 
-The ordinary tariff method is cuota fija plus the marginal rate on income above the applicable bracket floor. Use the actual payroll year, pay classification and taxable amount; the retained tariff figures below are not cleared for operational use.
+The ordinary tariff method is cuota fija plus the marginal rate on income above the applicable bracket floor. Use the actual payroll year, pay classification and taxable amount. This statutory structure does not supply the missing tariff operands: no operational monthly or annual wage-tax amount is calculated by this Guide.
 
 The employer's Art. 97 annual calculation is separate from the employee's own filing duty. Do **not** make that employer calculation if the worker started after 1 January, ceased working for that payer before 1 December, earned **more than MXN 400,000** in Chapter I income, or notified the employer in writing that they will file their own annual return. Exactly MXN 400,000 does not meet the monetary exception by itself.
 
@@ -29,28 +29,28 @@ Art. 98(III) separately requires an employee return for other cumulative income;
 
 ## Rates, bands and thresholds
 
-**Tariff hold:** the prior 3 November independent review matched the 2026 figures, but its report is not a retained primary quotation of Anexo 8. The stopped SAT PDF/Internet Archive routes have not been retried. Retain the supplied year and numbers for audit history; do not load this table or example 1 into payroll from this Guide.
+**No tariff-selection method is supplied.** The earlier independent review is not a retained primary quotation of the applicable table. The current tariff and historical comparator have been withdrawn as tax methods. The numbers preserved in example 1 are original scenario data only; they do not establish an applicable bracket or a payroll result.
 
 | Item | Rate or amount | Tax year | Source |
 |---|---|---|---|
-| Monthly wage withholding ; **unverified tariff; nonusable** | Retained 2026 figures: 1.92% from MXN 0.01 rising to 35% over MXN 425,642.00 a month; top cuota fija MXN 133,488.54. The full primary B.V quotation is missing. | 2026 | [RMF 2026 Anexo 8, B.V](https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/anexos/Anexo-8-RMF-2026_DOF-28122025.pdf), historical review only |
-| Aguinaldo and other general bonuses ; **operative amount held** | Art. 93(XIV) literally refers to 30 days of the area's general minimum wage for general grants during the calendar year. No 2026 money exemption is computed: the operative indexed unit remains unverified. Excess is taxable under XV. | 2026 | [LISR 93(XIV–XV)](https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf) |
-| PTU ; **operative amount held** | Literal 15-day reference for this concept under 93(XIV), separately from vacation premium; excess taxable. No monetary exemption or PTU entitlement calculation supplied. | 2026 | Same |
-| General vacation premium ; **operative amount held** | Literal 15-day reference for this concept under 93(XIV); general-grant condition applies; excess taxable. No monetary exemption supplied. | 2026 | Same |
+| Monthly wage withholding | No operational tariff, bracket selection or monthly tax amount supplied; original scenario arithmetic is not a payroll result | 2026 | [LISR 96 framework only](https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf) |
+| Aguinaldo and other general bonuses | General-grant/excess framework only; no operative indexed limit, money exemption or taxable split supplied | 2026 | [LISR 93(XIV–XV)](https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf) |
+| PTU | Separate tax-exemption category; no indexed limit, money exemption, taxable split or PTU entitlement calculation supplied | 2026 | [LISR 93(XIV–XV)](https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf) |
+| General vacation premium | General-grant/excess framework only; no indexed limit, money exemption or taxable split supplied | 2026 | [LISR 93(XIV–XV)](https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf) |
 | Employer annual-calculation monetary exception | Chapter I income **exceeding** MXN 400,000 a year, alongside the other Art. 97 exceptions above | 2026 | [LISR 97](https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf) |
 | Nonresident **independent** services with Mexican source, subject to all conditions below | Art. 156 ordinary 25% of gross, no deductions; not the salary rule and not automatic for every foreign invoice | 2026 | [LISR 153/156](https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf) |
 
 ## The taxable base
 
-Art. 94 includes wages and other benefits from employment, including PTU and termination benefits; that does not make every item fully taxable at the ordinary monthly rate. Apply the actual Art. 93 exemption before withholding. Art. 93(XI) savings-fund exemption requires the applicable statutory deductibility conditions; their limits and the worker's qualifying facts are not established here. **Check this point with one of our partner accountants; do not exempt a contribution from this Guide alone.** Employee social-security contributions paid by the employer are separately listed in Art. 93(XII).
+Art. 94 includes wages and other benefits from employment, including PTU and termination benefits; that does not make every item fully taxable at the ordinary monthly rate. Apply the actual Art. 93 exemption before withholding. Art. 93(XI) savings-fund exemption requires the applicable statutory deductibility conditions; their limits and the worker's qualifying facts are not established here. This Guide does not determine savings-fund qualification or exempt any contribution. Collect the plan rules, employer/worker contributions and deductibility evidence; no exemption result is supplied. Employee social-security contributions paid by the employer are separately listed in Art. 93(XII).
 
-Severance and seniority payments have Art. 93(XIII) exemption conditions and special Arts. 95/96 calculation/withholding rules. Art. 96 uses a rate derived from the last ordinary monthly salary, with its tariff branch where the relevant payment is lower. Do not add the entire termination sum to ordinary monthly wages or infer an indexed exemption from the literal statutory wording. **No usable severance calculation is supplied; check the payment and exemption with one of our partner accountants.**
+Severance and seniority payments have Art. 93(XIII) exemption conditions and special Arts. 95/96 calculation/withholding rules. Art. 96 uses a rate derived from the last ordinary monthly salary, with its tariff branch where the relevant payment is lower. Do not add the entire termination sum to ordinary monthly wages or infer an indexed exemption from the literal statutory wording. No severance rate, exempt amount, taxable split or withholding/annual worksheet is supplied. Keep the service history, payment categories and last ordinary salary as evidence; the salary example cannot be used for severance.
 
-Art. 96 permits a regulatory alternative for annual bonuses, PTU, Sunday and vacation premiums. It does not by itself prove a blanket annual tariff or a particular proration formula. **The RLISR alternative, irregular/multi-month payroll calculation and any employment subsidy are not determined here; obtain the applicable method before paying.** Board/administrator-type fees also have a special Art. 96 minimum linked to Art. 152 unless the recipient has an employment relationship with the payer; the ordinary wage example does not calculate those fees.
+Art. 96 permits a regulatory alternative for annual bonuses, PTU, Sunday and vacation premiums. It does not by itself prove a blanket annual tariff or a particular proration formula. The regulatory alternative, irregular/multi-month calculation and employment-subsidy entitlement/amount method are excluded. Retain the pay-period, payment-category and subsidy-notice records; no proration formula, subsidy award or net-pay result is supplied. Board/administrator-type fees also have a special Art. 96 minimum linked to Art. 152 unless the recipient has an employment relationship with the payer; the ordinary wage example does not calculate those fees.
 
 For monthly and annual calculations respectively, Arts. 96/97 permit deduction of actual withheld local tax on wage income only where its rate does not exceed 5%. That is not a credit for any state payroll tax.
 
-The labour-law aguinaldo entitlement is distinct from the tax exemption: LFT Art. 87 requires at least **15 days of salary**, paid **before 20 December**, with proportionate entitlement for incomplete years even if the worker is no longer employed on the payment date. It does not establish a 30-day labour minimum or settle the indexed tax-exemption unit.
+The labour-law aguinaldo entitlement is distinct from the tax exemption: LFT Art. 87 requires at least **15 days of salary**, paid **before 20 December**, with proportionate entitlement for incomplete years even if the worker is no longer employed on the payment date. This labour entitlement does not establish a tax-exempt amount; the indexed tax-exemption computation is excluded.
 
 ## Deadlines and filing
 
@@ -66,9 +66,9 @@ CFF Art. 12 distinguishes periods stated in days from calendar periods/specified
 
 ## Penalties and interest
 
-Do not use the historical **45%–85%** or **50%–150%** figures previously attributed to CFF 64–65. Art. 64 is repealed. Art. 65 addresses payment or guarantee of assessed credits within 30 days after notification takes legal effect, with its Art. 41(II) exception; it is not the updating rule.
+The earlier draft's penalty ranges attributed to CFF 64–65 are withdrawn. Art. 64 is repealed. Art. 65 addresses payment or guarantee of assessed credits within 30 days after notification takes legal effect, with its Art. 41(II) exception; it is not the updating rule.
 
-CFF 76 ordinarily specifies **55%–75%** of omitted tax, including withheld/collected tax, where discovered through the authority's audit powers and excluding foreign-trade contributions. Procedural reductions and correction stages matter; this is not an automatic fine on every self-corrected late payment. CFF 17-A governs inflation updating; Art. 21 governs monthly/part-month late-payment recargos on the updated base. The completed LIF 2026 Art. 11 quotation gives a 1.38% monthly prórroga base; adding CFF 21's 50% gives ordinary **2026 mora of 2.07% per month or fraction**, distinct from authorised-instalment rates. No 2027 rate or final liability is inferred. CFF 26(I) addresses the withholding payer's joint liability within the amount withheld/required to be withheld; its accessories rule excludes fines from that joint liability. **Actual assessment, reductions and other payroll/social-security sanctions require the facts and applicable procedure: check with one of our partner accountants.**
+CFF 76 ordinarily specifies **55%–75%** of omitted tax, including withheld/collected tax, where discovered through the authority's audit powers and excluding foreign-trade contributions. Procedural reductions and correction stages matter; this is not an automatic fine on every self-corrected late payment. CFF 17-A governs inflation updating; Art. 21 governs monthly/part-month late-payment recargos on the updated base. The completed LIF 2026 Art. 11 quotation gives a 1.38% monthly prórroga base; adding CFF 21's 50% gives ordinary **2026 mora of 2.07% per month or fraction**, distinct from authorised-instalment rates. No 2027 rate or final liability is inferred. CFF 26(I) addresses the withholding payer's joint liability within the amount withheld/required to be withheld; its accessories rule excludes fines from that joint liability. No individual assessment, reduction, payroll/social-security sanction, debt amount or payment instruction is supplied. Retain notification, audit, payment and correction records; the framework alone does not determine an individual sanction.
 
 ## Cross-border points
 
@@ -82,7 +82,7 @@ CFF 76 ordinarily specifies **55%–75%** of omitted tax, including withheld/col
 
 ### Worked example 1: monthly withholding on a MXN 25,000 salary (2026 tariff)
 
-**Tariff/source hold; arithmetic only, nonusable for payroll.** Retain the supplied MXN 25,000 salary and 2026 year. The previously reviewed but not presently quoted 2026 B.V band runs from MXN 17,533.65 to 35,362.83, with cuota fija MXN 1,856.84 and 21.36% marginal rate. On those supplied operands the excess is MXN 7,466.35 and the rounded arithmetic is MXN 3,451.65. This is not a cleared 2026 withholding amount. The historical v0.2 comparison remains 2025 floor 15,487.72, cuota 1,640.18 and MXN 3,672.00; it is not a substitute 2026 tariff, and its original primary quotation is not retained here either. Taxable-only pay, exemptions, subsidy and classification must also be established; no new facts are assumed.
+**Original scenario arithmetic only; the tax result is withdrawn.** Retain the supplied MXN 25,000 salary and 2026 year. The original scenario used operands labelled as a 2026 B.V band: MXN 17,533.65 to 35,362.83, cuota fija MXN 1,856.84 and 21.36% marginal rate. No retained primary quotation establishes their tariff applicability. On those supplied operands the excess is MXN 7,466.35 and the rounded arithmetic is MXN 3,451.65. This Guide does not select or apply a 2026 bracket, and the displayed arithmetic output is not withholding payable. The historical v0.2 comparison labelled 2025 used floor 15,487.72, cuota 1,640.18 and output MXN 3,672.00; these remain original scenario data, not a tax determination or substitute 2026 tariff, and their primary quotation is not retained here either. Taxable-only pay, exemptions, subsidy and classification must also be established; no new facts are assumed.
 
 ```oa-check
 name: monthly ISR withholding 25000 salary 2026 tariff
@@ -118,7 +118,7 @@ expected:
 
 ## Ask the client first
 
-1. **Is the actual current SAT tariff loaded for the payroll year?** This Guide's retained 2026 figures are held; obtain the operative primary table before use.
+1. **Is the actual current SAT tariff loaded for the payroll year?** No current tariff is supplied here; neither the original scenario operands nor its output establishes a payroll-year bracket or tax amount.
 2. **Have exemptions and payment classifications been established?** Confirm the indexed unit, general-grant requirements, separate PTU/vacation limits, savings-fund qualification and any severance/irregular-pay method before applying them.
 3. **Which workers meet each Art. 97 exception and each separate Art. 98 filing trigger?** Obtain employment start/end dates, simultaneous jobs, other income and written notices; test more than MXN 400,000, not at least that amount.
 4. **Any foreign instructors or contractors paid net?** Establish employment versus independent service, source, payer residence/PE, days present, exemption/treaty conditions and the actual tax-bearing bargain before using the 25% block.
@@ -133,11 +133,8 @@ expected:
 | LFT 87, current last reform 14-05-2026, labour aguinaldo only | https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf | 2026-12-01 |
 | CFF, selected 6/12/26 completed cross-border quotations and 17-A/21/64/65/76 completed corporate quotations, reused only their operative scopes | https://www.diputados.gob.mx/LeyesBiblio/pdf/CFF.pdf | 2026-12-01 |
 | Enacted LIF 2026, completed corporate Art. 11 quotation, reused without new retrieval | https://gaceta.diputados.gob.mx/PDF/66/2025/oct/DOF07NOV2025-LeyIngresos2026.pdf | 2026-12-01 |
-| Historical Anexo 8 2026 B.V source claim: original 29 October IA and 14 November SAT/DOF entries; no retained full primary tariff quotation, not newly read and nonusable | https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/anexos/Anexo-8-RMF-2026_DOF-28122025.pdf | Historical claimed 2026-10-29 / 2026-11-14; no new read |
-| Historical 2013 LISR decree, retained source trail only; current operative clauses checked above instead | https://dof.gob.mx/nota_detalle.php?codigo=5325373&fecha=11/12/2013 | Historical claimed 2026-11-14 |
-| Historical 2025 Anexo 8 comparison; no newly retained primary quote or 2026 applicability | http://omawww.sat.gob.mx/normatividad_RMF_RGCE/Paginas/documentos2025/rmf/anexos/Anexo8_RMF2025-30122024.pdf | Historical claimed 2026-10-28 |
 
-Not yet confirmed / nonusable: the retained 2026 tariff and 2025 comparator lack primary quotations; the operative minimum-wage/UMA indexed tax-exemption unit is not established; savings-fund deductibility limits, severance indexed exemption, RLISR alternative/irregular-payment method, employment-subsidy entitlement, special current employee-filing relief and any personal residence/treaty outcome are not computed. The original aguinaldo labour minimum, ordinary Art. 97/98 populations and CFF updating/recargo authorities are now resolved only to the scoped extent stated above. No automatic 183-day residence conclusion, blanket 25% on wages, old CFF 45%–85%/50%–150% assessment or ordinary annual-tariff PTU shortcut is retained as usable law. Refer the unresolved special outcomes to one of our partner accountants; do not fill unknown facts with a conservative default.
+Not yet confirmed: the current tariff, historical comparator and operative indexed tax-exemption unit lack the necessary primary proof. They are excluded as usable methods. Savings-fund qualification, severance/irregular-pay worksheets, employment-subsidy entitlement/amount, special current employee-filing relief, technical payroll submissions and individual residence/treaty/sanction outcomes are also not supplied. Retain their evidence and use the relevant dedicated Guide only for its supported scope; no exemption, subsidy, relief, filing procedure or tax/debt amount can be inferred from these exclusions. The original scenario numbers and complete arithmetic blocks remain historical/conditional data only. The supported labour aguinaldo entitlement, conditional Art. 97/98 populations and ordinary CFF/LIF framework remain as stated; missing facts are not replaced with default rates or a generic referral.
 
 <!-- openaccountants-cta-block -->
 
