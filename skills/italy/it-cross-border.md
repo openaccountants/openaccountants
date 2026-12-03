@@ -1,6 +1,6 @@
 ---
 name: it-cross-border
-description: "Italy cross-border tax for tax year 2026: who is resident (TUIR art. 2 as reformed from 2024, 183 days counting part days, civil-law residence, domicile as the centre of personal and family relations, physical presence), AIRE registration, arriving under the impatriati regime, the flat-tax framework (no actual move-cohort selection supplied) and the 7% pensioners' option, leaving (exit tax under art. 166 for companies and anyone carrying on a business), non-residents with Italian income, withholding on outbound dividends, interest, royalties and fees, and the foreign tax credit (art. 165). Trigger on moving to Italy, leaving Italy, non-resident Italy, expat Italy, Italian tax residence, AIRE, exit tax Italy, imposizione in uscita, digital nomad Italy, ritenuta non residenti. Out of scope (see sibling skills) it-impatriati (full regime rules), it-income-tax, italy-payroll, it-inps-contributions, italy-transfer-pricing, italy-crypto-tax."
+description: "Italy cross-border tax for tax year 2026: who is resident (TUIR art. 2 as reformed from 2024, 183 days counting part days, civil-law residence, domicile as the centre of personal and family relations, physical presence), AIRE registration, arriving under the impatriati regime, the flat-tax framework (no actual move-cohort selection supplied) and the 7% pensioners' option, leaving (exit tax under art. 166 for companies and anyone carrying on a business), non-residents with Italian income, withholding on outbound dividends, interest, royalties and fees, and the foreign tax credit (art. 165). Trigger on moving to Italy, leaving Italy, non-resident Italy, expat Italy, Italian tax residence, AIRE, exit tax Italy, imposizione in uscita, digital nomad Italy, ritenuta non residenti. Out of scope (see sibling Guides) it-impatriati (full regime rules), it-income-tax, italy-payroll, it-inps-contributions, italy-transfer-pricing, italy-crypto-tax."
 version: 1.2
 jurisdiction: IT
 tax_year: 2026
@@ -14,11 +14,11 @@ domain: cross-border
 
 # Italy cross-border tax: residence, moving in, leaving, non-residents and withholding (2026)
 
-> **General reference only.** This skill is general tax reference material for AI-assisted work. It has not been reviewed for any specific person's facts. Do not rely on it to file, pay or take a tax position without review by a qualified Italian professional (commercialista).
+> **General reference only.** This Guide is general tax reference material for AI-assisted work. It has not been reviewed for any specific person's facts. Do not rely on it to file, pay or take a tax position without review by a qualified Italian professional (commercialista).
 
 **Ordinary decisions not supplied.** This Guide does not determine company residence or its worldwide-income scope, select an actual flat-tax move cohort, decide a nonresident’s return obligation or exemption, give the final filing calendar/channel for 2026 income in 2027, or provide withholding-agent remittance/reporting compliance. Those outcomes have been withdrawn from the usable method. The supported individual-residence, source-income, conditional exit-tax and foreign-credit rules below remain separate.
 
-This skill is the hub for what changes when a person or a company crosses Italy's border. It summarises the rules and links to the detailed skills in this pack rather than repeating them. Individual IRPEF uses the calendar year; a company may have another tax period, so use its applicable period rather than assuming a calendar year. The authority is the Agenzia delle Entrate. Currency is the euro.
+This Guide is the hub for what changes when a person or a company crosses Italy's border. It summarises the rules and links to the detailed Guides in this pack rather than repeating them. Individual IRPEF uses the calendar year; a company may have another tax period, so use its applicable period rather than assuming a calendar year. The authority is the Agenzia delle Entrate. Currency is the euro.
 
 **Which version applies.** Use each provision's actual period and amendment conditions. The old source list records 30 June 2026 versions; that is not proof every rule stayed unchanged for the rest of 2026.
 
@@ -55,7 +55,7 @@ No corporate residence or worldwide-income conclusion is provided here. The orig
 | Item | Figure | Tax year | Source |
 |---|---|---|---|
 | IRPEF bands (residents and non-residents alike): up to EUR 28,000 | 23% | 2026 | https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1986-12-22;917~art11!vig=2026-11-27 |
-| IRPEF, EUR 28,001 to 50,000 | 33% (35% in 2024 and 2025) | 2026 | same |
+| IRPEF, income over EUR 28,000 through EUR 50,000 | 33% (35% in 2024 and 2025) | 2026 | same |
 | IRPEF, above EUR 50,000 | 43%; tax on the first 50,000 is EUR 13,700 | 2026 | same |
 | IRES (corporate income tax) | 24% | 2026 | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art77!vig=2026-12-01 |
 | Impatriati regime (arrivals from 2024): share of qualifying income taxed | 50% (40% with a minor child) | 2026 | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2023-12-27;209~art5!vig=2026-12-01 |
@@ -102,7 +102,7 @@ Pensions, end-of-service payments and royalties paid by Italian payers are Itali
 
 **How a non-resident is taxed** (TUIR art. 24). Ordinary IRPEF bands apply. Article 24 limits deductions to 10(1)(a/g/h/i/l) and credits to the specified 13,15(a/b/g/h/h-bis/i) and 16-bis categories; family-load credits do not apply under that ordinary nonresident rule. The original **75% of total income in Italy** topic remains a nonusable eligibility boundary here: this Guide does not determine resident-equivalent treatment under article 24(3-bis). A threshold alone is not an entitlement decision; the actual implementing and personal conditions are not supplied.
 
-**Inbound regimes in one paragraph each.** Full rules, codes and edge cases are in the `it-impatriati` skill.
+**Inbound regimes in one paragraph each.** Full rules, codes and edge cases are in the `it-impatriati` Guide.
 
 - *Impatriati (D.Lgs. 209/2023 art. 5, arrivals from 2024).* Employment and professional income produced in Italy counts at 50% (40% with a minor child resident in Italy), up to EUR 600,000 a year, for the year of the move and the next four. Conditions: not resident in the three prior years (six or seven if staying with the same employer or group), commitment to stay at least four years (or the benefit is clawed back with interest), work done in Italy for most of the year, and high qualification under D.Lgs. 108/2012 and 206/2007 (or applied AI research). Business/investment/foreign-produced income is not in the listed relief income. Any degree alone is not the statutory qualification; apply the precise definitions and group-control tests. Statutory EU-aid conditions apply where relevant; EUR 600000 is an income limit, not an independently proven aid cap. A specific unresolved aid/qualification outcome is nonusable.
 - *Flat tax for new residents (article 24-bis).* The quoted text contains EUR 300000/year and EUR 50000 for a qualifying article 433 family member; historical figures EUR 200000/EUR 25000 and EUR 100000/EUR 25000 remain recorded. This Guide does not select which amount applies to an actual move. Historical date inputs only: 1 January 2026 and 10 August 2024. Neither date is supplied as an operative cohort boundary. At least 9 of 10 prior tax periods must be nonresident; foreign qualifying-holding gains in the first 5 periods remain ordinary. Each added family member independently meets eligibility. Statutory paragraph 3 provides favourable specific interpello before option; the option starts from the move period, lasts at most 15 periods, and payment is one amount by the income-tax balance date, nondeductible. Actual implementation is held if unverified. Country exclusions restore ordinary tax/foreign-credit treatment only for those countries. Main-optant revocation/loss extends to family members; a family member's payment failure does not by itself end the main option. Omitted/partial/late payment can end effects; prior years stand and revocation/loss bars a new option.
@@ -165,7 +165,7 @@ The impatriati regime has its own clawback: if the worker does not keep Italian 
 - Employer withholding and payroll for inbound and outbound staff: `italy-payroll`.
 - Related-party pricing and the arm's-length value used in the exit tax: `italy-transfer-pricing`.
 - Crypto held by people who move in or out: `italy-crypto-tax`.
-- For IRES itself (rate, base, losses, dividends) see it-ires-corporate-tax; this skill covers only the exit tax and outbound withholding.
+- For IRES itself (rate, base, losses, dividends) see it-ires-corporate-tax; this Guide covers only the exit tax and outbound withholding.
 
 ## Two worked examples that recompute
 
@@ -282,7 +282,7 @@ The original source list records 30 June 2026 versions and 14 November reads (fi
 | Read for D.Lgs. 471/1997 art. 1, 13 and 14 (penalties) | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1997-12-18;471~art14!vig=2026-06-30 | 2026-11-14 |
 | Read for D.L. 167/1990 art. 5 (RW penalties) | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:1990-06-28;167~art5!vig=2026-06-30 | 2026-11-14 |
 
-The following specific outcomes remain unverified and nonusable. Not yet confirmed: the taxable part of royalties paid to non-resident companies (TUIR art. 54-octies reduces royalties by 25% for individual authors and inventors, which would give 22.5% of the gross, but we did not confirm the same base for companies); the assessed-tax late-payment interest rate and the interest rate on exit tax instalments (D.Lgs. 241/1997 art. 20); any AIRE non-registration penalty; and the Regulation (EC) 883/2004 text, which we could not fetch from EUR-Lex today.
+The following specific outcomes remain unverified and nonusable. Not yet confirmed: the taxable part of royalties paid to non-resident companies (TUIR art. 54-octies reduces royalties by 25% for individual authors and inventors, which would give 22.5% of the gross, but we did not confirm the same base for companies); the assessed-tax late-payment interest rate and the interest rate on exit tax instalments (D.Lgs. 241/1997 art. 20); any AIRE non-registration penalty; and the Regulation (EC) 883/2004 text, whose operative text is not established here.
 
 ### Applicable source checks,2026-12-01
 
