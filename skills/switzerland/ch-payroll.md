@@ -4,7 +4,7 @@ description: "Swiss payroll for tax year 2026: what an employer deducts from wag
 version: 0.4
 jurisdiction: CH
 tax_year: 2026
-last_updated: 2026-12-02
+last_updated: 2026-12-03
 category: international
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
@@ -58,7 +58,7 @@ Out or partly out:
 | Small-wage limit (AHV only on request) | CHF 2,500 a year per employer | 2026 | [sheet 2.01, no. 19](https://www.ahv-iv.ch/p/2.01.d) |
 | AHV payment frequency | Normally quarterly if annual payroll is up to CHF 200,000; monthly above; the fund may approve longer periods for justified cases with annual AHV/IV/EO contributions at most CHF 3,000 | 2026 | [AHVV art. 34](https://www.fedlex.admin.ch/eli/cc/63/1185_1183_1185/de) |
 | AHV late payment interest | 5% a year, day by day (30-day month, 360-day year) | 2026 | [AHVV art. 41bis and 42](https://www.fedlex.admin.ch/eli/cc/63/1185_1183_1185/de) |
-| Tax at source tariff codes | A single, not living with children; B married, one earner; C married, two earners; H single living with and mainly supporting children; D AHV refunds under AHVG art. 18 para. 3; E simplified procedure; G replacement income not paid through the employer; L to Q German frontier workers; R to V Italian frontier workers | 2026 | [QStV art. 1](https://www.fedlex.admin.ch/eli/cc/2018/274/de) |
+| Tax at source tariff codes | A single, divorced, judicially or actually separated, or widowed, not sharing a household with children or persons needing support; B legally and actually unseparated spouses, one working; C legally and actually unseparated spouses, both working; H the same civil-status population as A, sharing a household with children or persons needing support and mainly maintaining them; D AHV refunds under AHVG art. 18 para. 3; E simplified procedure; G replacement income not paid through the employer; L to Q German frontier workers; R to V Italian frontier workers | 2026 | [QStV art. 1](https://www.fedlex.admin.ch/eli/cc/2018/274/de) |
 | Employer's commission on tax at source (federal range) | 1% to 2% of the tax, set by the canton | 2026 | [DBG art. 88 para. 4](https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de) |
 | Zurich commission on tax at source | 2% of the tax (1% on pension lump sums, max CHF 50 each) | 2026 | [Kantonales Steueramt Zürich](https://www.zh.ch/de/steuern-finanzen/steuern/quellensteuer/quellensteuer-abrechnen.html) |
 | Zurich tariff A0, no church tax, gross CHF 6,951 to 7,000 a month | 7.75% | 2026 | [Zurich Tarif A ohne Kirchensteuer, Ausgabe 2026](https://www.zh.ch/content/dam/zhweb/bilder-dokumente/themen/steuern-finanzen/steuern/quellensteuer/quellensteuertarif/2026/p208840_QuellensteuerTarif_A_ohne_KS_ENT1.pdf) |
@@ -166,7 +166,7 @@ expected:
 
 ### Example 2: B-permit employee taxed at source in Zurich, CHF 7,000 a month
 
-A single Portuguese citizen with a B permit lives in the canton of Zurich, has no children, belongs to no church and earns CHF 7,000 a month (12 payments, no 13th salary). She has no C permit and is not married, so the employer deducts tax at source under the Zurich tariff (DBG art. 83, art. 107). Her code is A0, no church tax (A0N). On the 2026 Zurich tariff A without church tax, CHF 7,000 falls in the band CHF 6,951 to 7,000, rate 7.75%. Tax at source is 7,000 x 7.75% = CHF 542.50 a month, computed on gross pay before social deductions.
+A single Portuguese citizen with a B permit lives in the canton of Zurich, has no children, belongs to no church and earns CHF 7,000 a month (12 payments, no 13th salary). She has no C permit and is not married, so the employer deducts tax at source under the Zurich tariff (DBG art. 83, art. 107). The following A0, no church tax (A0N), worksheet is conditional on verifying that she meets tariff A’s household conditions. Having no children does not establish whether she shares a household with a person needing support; no such unstated fact is assumed. On the 2026 Zurich tariff A without church tax, CHF 7,000 falls in the band CHF 6,951 to 7,000, rate 7.75%. Tax at source is 7,000 x 7.75% = CHF 542.50 a month, computed on gross pay before social deductions.
 
 Social deductions: AHV/IV/EO 5.3% = CHF 371 and ALV 1.1% = CHF 77 (below the CHF 12,350 monthly ceiling). The BVG and UVG employee contributions depend on her fund and insurer and are left out here.
 
@@ -208,7 +208,7 @@ expected:
 ## Ask the client first
 
 1. Each employee's age, annual salary (with 13th salary and bonuses) and weekly hours. These set BVG entry and the savings credit band, the UVG non-occupational cover and the ALV ceiling.
-2. Nationality and permit (B, C, L, G), canton of residence, marital status, the spouse's job and permit, number of children and church membership. These decide whether tax is taken at source and which code and canton apply.
+2. Nationality and permit (B, C, L, G), canton of residence, precise marital status (including legal and actual separation), the spouse's job and permit, children and other persons needing support in the household, who mainly maintains them, and church membership. These decide whether tax is taken at source and which code and canton apply.
 3. Which compensation fund, UVG insurer, pension fund and family allowance fund the company uses, and their rates and rules.
 4. Whether anyone works abroad, lives abroad or is posted to Switzerland (A1 certificate), and whether anyone is past reference age.
 5. Annual payroll total: above CHF 200,000 means monthly AHV payments.
