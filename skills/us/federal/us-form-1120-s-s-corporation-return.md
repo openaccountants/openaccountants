@@ -207,7 +207,7 @@ The following are **observed 2025-instruction references**, retained for the ori
 
 The same dated source lists the waiver mail address as Ogden Submission Processing Center, Attn: Form 1120 e-file Waiver Request, Mail Stop 1057, Ogden, UT 84201; fax **877-477-0575**, e-Help **866-255-0654**. A delivery service has a distinct street address in that source. No current submission outcome is supplied from these historical references alone.
 
-An authorized president, vice president, treasurer, assistant treasurer, chief accounting officer or other authorized officer signs/dates. A receiver/trustee/assignee signs instead where applicable; required court authorization accompanies specified receiver/bankruptcy-trustee returns. An uncompensated employee/preparer does not fill the paid-preparer area. A paid preparer signs, supplies required preparer information/PTIN and gives the corporation a copy.
+An authorized president, vice president, treasurer, assistant treasurer, chief accounting officer or other authorized officer signs/dates. A receiver/trustee/assignee signs instead where applicable; required court authorization accompanies specified receiver/bankruptcy-trustee returns. A corporate employee completing the return leaves the paid-preparer area blank; so does another preparer who does not charge the corporation. A paid outside preparer signs, supplies required preparer information/PTIN and gives the corporation a copy.
 
 ### Penalty conditions
 
