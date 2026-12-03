@@ -1,13 +1,13 @@
 ---
 name: at-company-formation
-description: "Company formation and entity choice in Austria for tax year 2026. Which legal form to pick (sole trader, OG, KG, GmbH, FlexCo, AG), the registrations in order (articles, capital, Firmenbuch, trade licence, tax office, SVS), minimum capital and minimum corporate tax, bookkeeping and filing thresholds. Source-cited draft pending local-accountant review."
+description: "Company formation and entity choice in Austria for tax year 2026. Which legal form to pick (sole trader, OG, KG, GmbH, FlexCo, AG), the registrations in order (articles, capital, Firmenbuch, trade licence, tax office, SVS), minimum capital and minimum corporate tax, bookkeeping and filing thresholds. No sole-trader liability/capital, AG initial-payment, foreign-VAT election or fee/timeline outcome is supplied. Source-cited draft pending local-accountant review."
 jurisdiction: AT
 tax_year: 2026
-last_updated: 2026-12-01
+last_updated: 2026-12-03
 drafted_by: OpenAccountants
 approved_by: pending
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
-version: 1.1
+version: 1.2
 tier: 2
 type: filing-howto
 domain: formation
@@ -23,13 +23,13 @@ How to start a business in Austria: which legal form to pick (sole trader, OG, K
 
 Austria offers individual and company forms. The main ones:
 
-- **Einzelunternehmen (sole trader).** One person runs the business. The original unlimited-private-liability/no-minimum-capital statements remain **SOURCE-HELD** here: the linked official start-up page returned no readable text, so do not choose a form in reliance on those unquoted assertions. Check this point with one of our partner accountants. Entry in the commercial register (Firmenbuch) is only compulsory above the turnover limits in the register table below. Profit is taxed as the owner's income (see `at-income-tax`).
+- **Einzelunternehmen (sole trader).** This Guide supplies no personal-liability or minimum-capital determination, and makes no legal-form recommendation based on those unproved assertions. Record the proposed activity and ownership facts; the separately supported register and income-tax topics below do not establish that missing comparison. Entry in the commercial register (Firmenbuch) is only compulsory above the turnover limits in the register table below. Profit is taxed as the owner's income (see `at-income-tax`).
 - **Offene Gesellschaft (OG).** At least two partners, both liable without limit and personally with their private assets. The OG only comes into existence with its entry in the Firmenbuch ([USP Lexikon: OG](https://www.usp.gv.at/services/suchen-und-finden/lexikon/offene-gesellschaft-og.html)).
 - **Kommanditgesellschaft (KG).** At least two partners. The general partner (Komplementär) is liable without limit; the limited partner (Kommanditist) only up to the registered liability amount (Haftsumme). The KG only comes into existence with its entry in the Firmenbuch ([USP Lexikon: KG](https://www.usp.gv.at/services/suchen-und-finden/lexikon/kommanditgesellschaft-kg.html)).
 - **Gesellschaft bürgerlichen Rechts (GesbR).** A contract between partners, formed without formalities. It has no legal personality and cannot be entered in the Firmenbuch ([oesterreich.gv.at: Personengesellschaft](https://www.oesterreich.gv.at/de/lexicon/P/Seite.991428)). Above the register turnover limits it must be entered as an OG or KG, except for liberal professions and farmers ([USP: Firmenbuch](https://www.usp.gv.at/themen/betrieb-und-umwelt/laufender-betrieb/firmenbuch.html)).
 - **GmbH (Gesellschaft mit beschränkter Haftung).** A legal person with its own legal personality. Its share capital is made up of the partners' contributions. It comes into existence with its entry in the Firmenbuch, and in principle only the company is liable for its debts ([USP Lexikon: GmbH](https://www.usp.gv.at/services/suchen-und-finden/lexikon/gesellschaft-mit-beschraenkter-haftung-gmbh.html)). The minimum capital is in the table below. Section 10 GmbHG gives the actual payment test: at least one-quarter of each cash contribution and at least EUR 70; if less than EUR 70 is payable in cash on that contribution, pay it in full. Cash payments must total at least EUR 5,000; lower cash amounts permitted under § 6a Abs 2–4 must be paid in full. Property credited as an in-kind contribution must be transferred in full. This is not a universal requirement to pay half of any larger agreed capital. Have the notary settle an in-kind formation under its actual conditions.
 - **FlexCo / FlexKapG (Flexible Kapitalgesellschaft).** A corporation introduced on 1 January 2024. The BMF describes it as "grundsätzlich mit einer Gesellschaft mit beschränkter Haftung vergleichbar", with special features: it may issue enterprise-value shares (Unternehmenswert-Anteile, UWA), normally without votes but subject to the consent/participation exceptions in § 9 Abs 5 FlexKapGG up to the share of capital in the FlexCo table below, kept in a share register (Anteilsbuch); it may, under certain conditions, acquire its own shares; and shares can be transferred by a private deed drawn up by a notary or lawyer instead of a notarial act. The managing directors can be authorised to raise capital (authorised capital), and conditional capital increases are allowed ([USP: Kapitalerhöhung bei GmbH & FlexKapG](https://www.usp.gv.at/aktuelles/newsreihen/Gesellschaftsrecht-f-r-Arbeitgeber/gesellschaftsrecht-fuer-arbeitgeber-teil-10.html)). The former capital hold is resolved by § 1 Abs 2 FlexKapGG applying the GmbH rules unless displaced: minimum total capital is EUR 10,000. Individual ordinary contributions can be as low as EUR 1 (§ 3); UWA contributions can be as low as one cent and must be paid immediately in full (§ 9 Abs 2). The applicable GmbHG § 10 cash-payment conditions still matter; do not use a blanket 'cash half'. As an unlimited-tax-liability domestic corporation, the FlexCo also has the minimum corporate-tax rule below.
-- **AG (Aktiengesellschaft).** Stock corporation for larger enterprises and listing. Its minimum capital is in the table below. Its actual initial-payment/in-kind conditions remain nonusable here. Check this point with one of our partner accountants.
+- **AG (Aktiengesellschaft).** Stock corporation for larger enterprises and listing. Its minimum capital is in the table below. This Guide supplies only its statutory capital and minimum-tax references: no initial paid-in amount, cash/in-kind execution or AG formation/filing method is supplied.
 - **GmbH & Co KG.** A KG in which no natural person is liable without limit, usually with a GmbH as the general partner. For accounting and disclosure it is treated like a corporation (see the bookkeeping and disclosure tables below).
 
 **Minimum capital and minimum corporate tax (GmbH, FlexCo and AG)**
@@ -60,7 +60,7 @@ The corporate rate and the dividend withholding are two separate charges. A comb
 ## Ask the client first
 
 - Will the business carry on an activity under the Gewerbeordnung, and is it a free or a regulated trade? This decides the trade licence, the need for a trade-law managing director and SVS cover under the GSVG.
-- How many founders, and do they want to limit liability? One person: sole trader, one-person GmbH or one-person FlexCo (eGründung possible). Several: OG, KG, GmbH or FlexCo.
+- How many founders, and what liability protection do they require? Record the actual proposed sole-trader, OG/KG, GmbH or FlexCo route and founder facts. Qualifying one-person GmbH/FlexCo eGründung conditions are below; this Guide does not decide the omitted sole-trader liability/capital comparison.
 - Do the founders plan to give staff or investors non-voting shares? That points to the FlexCo and its enterprise-value shares.
 - What turnover is expected in the first years? It decides bookkeeping, Firmenbuch entry for a sole trader and the VAT small business exemption.
 - What are each founder's nationality, residence and right to operate in Austria? Third-country founders need the applicable residence authorisation. For a sole trader without Austrian residence, check the trade-law manager requirement and its EEA/Swiss nationality-and-residence exception; the two tests are separate.
@@ -120,7 +120,7 @@ The order below follows the USP pages. A company needs its Firmenbuch entry befo
 | --- | --- | --- |---|
 | Small business limit (Kleinunternehmergrenze), relevant annual consideration, previous and current year | EUR 55,000 | Since 2025; historical 2024 limit EUR 35,000. Legal form alone does not settle eligibility. Austrian-seat businesses apply the domestic conditions below; another EU seat requires an application and further conditions | https://www.usp.gv.at/themen/steuern-finanzen/umsatzsteuer-ueberblick/weitere-informationen-zur-umsatzsteuer/weitere-steuertatbestaende-und-befreiungen/kleinunternehmen.html |
 
-For an Austrian economic-activity seat, the competent BMF/USP guidance applies the exemption without application from the first turnover if the prior/current-year conditions are met and it is not waived. Count relevant domestic taxable B2B/B2C supplies, including intra-EU supplies/transfers; use the full agreed consideration without deducting hypothetical VAT. Inbound acquisitions/reverse-charge purchases are not turnover for this test; auxiliary transactions/business disposal and the listed exempt supply categories are excluded. In the crossing year, no more than 10% excess can remain exempt to year-end; a greater excess makes the crossing transaction and later supplies taxable. The following year is ineligible after an excess. No input deduction under the exemption. Another EU seat and special excluded transactions require the actual detailed conditions in `at-vat-return`; no automatic foreign-founder exemption is inferred.
+For an Austrian economic-activity seat, the competent BMF/USP guidance applies the exemption without application from the first turnover if the prior/current-year conditions are met and it is not waived. Count relevant domestic taxable B2B/B2C supplies, including intra-EU supplies/transfers; use the full agreed consideration without deducting hypothetical VAT. Inbound acquisitions/reverse-charge purchases are not turnover for this test; auxiliary transactions/business disposal and the listed exempt supply categories are excluded. In the crossing year, no more than 10% excess can remain exempt to year-end; a greater excess makes the crossing transaction and later supplies taxable. The following year is ineligible after an excess. No input deduction under the exemption. No exemption application/election for another EU seat, special-transaction classification or foreign-founder VAT result is supplied here. Record the actual activity seat and transaction facts; use `at-vat-return` only for its supported scope. Founder nationality does not establish an exemption.
 
 ## Worked cases
 
@@ -146,12 +146,14 @@ expected:
 
 ## When to refuse or refer
 
-- Drafting the articles of association, shareholder agreements or FlexCo share classes: refer to a notary or lawyer.
-- AG, SE, cooperative, private foundation (Privatstiftung) or a branch of a foreign company: not covered here.
-- Regulated trades, operating permits (Betriebsanlagengenehmigung) and residence permits for third-country founders: refer to the trade authority or the Wirtschaftskammer.
-- Conversions and contributions of a business into a company (change of legal form): not covered.
-- Group taxation, cross-border holding structures, and the comparison of total tax on a GmbH against a sole trader for a given profit: refer to a tax adviser, using `at-corporate-income-tax` and `at-income-tax`.
-- Notary fees, court fees and formation timelines: obtain the actual route-specific quote, court assessment and timeline; no unverified fixed amount or deadline is supplied. Check this point with one of our partner accountants.
+Ordinary scope limits are actual exclusions, not partner referrals:
+
+- No sole-trader personal-liability/minimum-capital comparison, AG initial-payment procedure, or SE/cooperative/private-foundation/foreign-branch formation method is supplied. Retain the requested entity and facts; do not extend the GmbH/FlexCo method to another route.
+- Regulated-trade, operating-permit and third-country residence applications require their actual authority and documents. The general starting conditions above do not determine an individual's permit or residence result.
+- No individual total/net-tax comparison is calculated. `at-corporate-income-tax` and `at-income-tax` provide only their own supported tax scopes.
+- No notary/court cost estimate or formation timeline is supplied. Obtain the actual route-specific quote, court assessment and timing; the proved trade-registration fee rule is not a statement that all formation work is free.
+
+For bespoke shareholder/share-class or capital arrangements, complex in-kind valuation, qualified conversions/contributions of a business, or cross-border holding structures: **Check this point with one of our partner accountants.** Legally reserved execution still requires the appropriate notary or lawyer; no instrument is drafted or executed by this Guide.
 
 ## Sources
 
@@ -159,7 +161,7 @@ The table preserves the original 14 November 2026 writer reading record; it is n
 
 | Source | What was read | URL | Read on |
 |---|---|---|---|
-| USP | Read for the GmbH: EUR 10,000, half paid in cash, liability | https://www.usp.gv.at/services/suchen-und-finden/lexikon/gesellschaft-mit-beschraenkter-haftung-gmbh.html | 2026-11-14 |
+| USP | Historical GmbH source record: EUR 10,000/liability; its cash-half shorthand is superseded by the completed §10 per-contribution/aggregate test above | https://www.usp.gv.at/services/suchen-und-finden/lexikon/gesellschaft-mit-beschraenkter-haftung-gmbh.html | 2026-11-14 |
 | USP | Read for the OG: two partners, unlimited liability, comes into being on registration | https://www.usp.gv.at/services/suchen-und-finden/lexikon/offene-gesellschaft-og.html | 2026-11-14 |
 | USP | Read for the KG: general and limited partners, Haftsumme | https://www.usp.gv.at/services/suchen-und-finden/lexikon/kommanditgesellschaft-kg.html | 2026-11-14 |
 | USP | Read for the size classes, micro limits EUR 450,000 and EUR 900,000 | https://www.usp.gv.at/services/suchen-und-finden/lexikon/kapitalgesellschaft.html | 2026-11-14 |
@@ -185,7 +187,7 @@ The table preserves the original 14 November 2026 writer reading record; it is n
 | RIS | WiEReG § 6: actual 2026 exemption and nominee/other-owner exceptions; not a 2027 promise | https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20009980&Paragraf=6 | 2026-12-01 |
 | RIS | GewO § 340 and GSVG § 6 actual registration/insurance commencement conditions | https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10007517&Paragraf=340 | 2026-12-01 |
 
-Not yet confirmed: sole-trader private-liability/no-capital quotation remains an ordinary source hold. AG initial payments/in-kind formation, fees and timelines remain nonusable specialist outcomes. The former FlexCo minimum-capital gap is resolved by the statutory GmbH cross-reference; it is not still presented as unknown. Check this point with one of our partner accountants.
+Not yet confirmed: the original sole-trader liability/no-capital assertions. Those outcomes are removed, together with AG initial-payment, other-EU-seat VAT application/election, unimplemented entity/permit/residence procedures, individual net-tax comparison, costs and timelines. Their topics remain in the intake/scope boundaries, but no amount, deadline, exemption, permit or legal-form result is supplied. The failed sole-trader source has not been retried or replaced. The supported GmbH/FlexCo formation, register/trade/tax/SVS controls and original conditional minimum-tax benchmark remain; the single specialist referral above supplies no missing ordinary result.
 
 This Guide is a source-cited draft. It is not legal or tax advice. Confirm each figure on the official page before relying on it.
 
