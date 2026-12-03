@@ -1,10 +1,10 @@
 ---
 name: italy-financial-statements
-description: Use this skill when preparing, reviewing, or advising on annual financial statements (bilancio d'esercizio) for an Italian company. Trigger on phrases like "bilancio", "deposito bilancio", "Camera di Commercio", "Registro delle Imprese", "XBRL Italy", "codice civile 2423", "bilancio abbreviato", "micro imprese", "OIC", "revisione legale", "collegio sindacale", "nota integrativa", or any question about preparing and filing statutory accounts under Italian civil code. Covers OIC standards, size thresholds, required statements, formats, notes, filing deadlines, and audit requirements.
-version: 2.1
+description: Use this skill when preparing, reviewing, or advising on annual financial statements (bilancio d'esercizio) for an Italian company. Trigger on phrases like "bilancio", "deposito bilancio", "Camera di Commercio", "Registro delle Imprese", "XBRL Italy", "codice civile 2423", "bilancio abbreviato", "micro imprese", "OIC", "revisione legale", "collegio sindacale", "nota integrativa", or any question about preparing and filing statutory accounts under Italian civil code. Covers statutory size thresholds, statements, notes, approval and filing clocks, and ordinary audit triggers. OIC measurement and filing-year submission details have explicit non-usable boundaries.
+version: 2.2
 jurisdiction: IT
 tax_year: 2026
-last_updated: 2026-12-01
+last_updated: 2026-12-03
 drafted_by: OpenAccountants
 approved_by: pending
 depends_on:
@@ -22,7 +22,7 @@ How an Italian company prepares, approves and files its annual financial stateme
 
 ## Scope
 
-This skill covers the annual financial statements (bilancio d'esercizio) of an Italian S.r.l. or S.p.A. for financial years in 2026: which form the company may use (ordinary, abbreviated or micro), what each form contains, year-end adjustments, the approval and filing deadlines, the late filing fine, and when an S.r.l. must appoint a control body or auditor. Figures are the Civil Code limits in force on Normattiva.
+This skill covers the annual financial statements (bilancio d'esercizio) of an Italian S.r.l. or S.p.A. for financial years in 2026: which form the company may use (ordinary, abbreviated or micro), what each form contains, the statutory year-end adjustment rules, the approval and filing deadlines, the late filing fine, and when an S.r.l. must appoint a control body or auditor. It does not supply deferred-tax, lease or grant recognition/measurement, a complete construction-contract method, or the operational submission requirements and charges for a 2027 filing. Figures are the Civil Code limits in force on Normattiva.
 
 Who is in: companies that are not listed and report under the Civil Code and OIC principles. Who is out: consolidated accounts (D.Lgs. 127/1991), IFRS reporters (D.Lgs. 38/2005), banks, insurers and other public interest entities, and sustainability reporting. Books and registers are in `italy-bookkeeping`; corporate income tax is in `it-ires-corporate-tax`; IRAP is in `it-irap`.
 
@@ -36,8 +36,9 @@ Who is in: companies that are not listed and report under the Civil Code and OIC
 | Accounting standards | OIC national accounting principles, issued by the Organismo Italiano di Contabilità under D.Lgs. 38/2005 art. 9-bis, apply with the Civil Code. The statutory checklist below does not establish every OIC recognition or measurement condition | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-02-28;38~art9bis!vig= |
 | Approval deadline | By the date in the bylaws, not more than 120 days from year-end; up to 180 days if the bylaws allow it and the case qualifies (art. 2364). For an S.r.l., art. 2478-bis sets the same limits for presenting the accounts to the members | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2364!vig= |
 | Filing deadline | Within 30 days of approval (art. 2435; art. 2478-bis) | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2435!vig= |
-| Filing fee | The 2026 filing manual lists ordinary electronic filing rights of EUR 62.50 and stamp duty of EUR 65, with population-specific reductions and exemptions. Check the actual filing year's rules before a 2027 deposit | https://www.unioncamere.gov.it/sites/default/files/articoli/2026-05/Manuale-Operativo-Bilanci-2026_0.pdf |
-| Digital filing | Electronic processable format under D.L. 223/2006 art. 37(21-bis). The 2026 filing manual specifies XBRL taxonomy 2018-11-04 for the applicable post-2016 accounts population, with stated exemptions and additional PDF/A requirements | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2006-07-04;223~art37!vig= |
+| Digital filing | D.L. 223/2006 art. 37(21-bis) delegates the implementing electronic-format specifications. This Guide does not establish the applicable taxonomy, signer, attachment or submission process; do not generate or submit a filing from it alone | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2006-07-04;223~art37!vig= |
+
+Filing fees and stamp duty are not established for an actual submission. Their non-usable historical figures and the missing filing-year requirements are recorded under Sources.
 
 ## Ask the client first
 
@@ -51,11 +52,11 @@ Who is in: companies that are not listed and report under the Civil Code and OIC
 ## The method, step by step
 
 1. Establish the eligible reporting framework, then test the company's form under art. 2435-ter and art. 2435-bis using the first-year or two-consecutive-year rule in section "Size Thresholds": https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2435bis!vig=
-2. Prepare the balance sheet and P&L in the art. 2424 and art. 2425 layouts (abbreviated where allowed), with the year-end adjustments in section "Year-End Adjustments Checklist": https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2425!vig=
+2. Prepare the balance sheet and P&L in the art. 2424 and art. 2425 layouts (abbreviated where allowed), with only the supported statutory adjustments and the non-usable measurement boundaries in section "Year-End Adjustments Checklist": https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2425!vig=
 3. Write the nota integrativa (art. 2427, or the reduced art. 2435-bis list) and, unless exempt, the management report: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2427!vig=
 4. Give the draft to the collegio sindacale and auditor at least thirty days before the meeting, and deposit it at the seat for the fifteen days before (art. 2429): https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2429!vig=
 5. Hold the approval within 120 days of year-end, or 180 days where the bylaws allow and the case qualifies (art. 2364; art. 2478-bis): https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2478bis!vig=
-6. File the approved accounts with the Registro delle Imprese within 30 days of approval, with the required reports, minutes and applicable electronic formats. Apply the annual shareholder-list requirement to the relevant share-company population; S.r.l. accounts do not require that annual list (section "Filing Requirements"): https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2435!vig=
+6. File the approved accounts with the Registro delle Imprese within 30 days of approval, with the required reports and approval record. The filing-year electronic process, taxonomy, signatures, attachments and charges remain outside this Guide's usable method; obtain those operative instructions before submission. Apply the annual shareholder-list requirement to the relevant share-company population; S.r.l. accounts do not require that annual list (section "Filing Requirements"): https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2435!vig=
 7. For an S.r.l., check the art. 2477 limits for the last two years; if exceeded, appoint a control body or auditor at the approving meeting or within thirty days: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2477!vig=
 
 ### Rates, bands and thresholds
@@ -70,7 +71,7 @@ Who is in: companies that are not listed and report under the Civil Code and OIC
 | Approval of the accounts, from year end | 120 days (180 where the bylaws allow and the case qualifies) | 2026 | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2364!vig= |
 | Filing with the Registro delle Imprese, from approval | 30 days | 2026 | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2435!vig= |
 | Art. 2630 general statutory base, per person obliged | EUR 103 to EUR 1,032; accounts deposits increase this by one third, with the separate reduction to one third for filing within 30 days after the deadline | 2026 | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2630!vig= |
-| IRES rate (for deferred tax) | 24% | 2026 | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art77!vig= |
+| Ordinary IRES statutory rate; not a deferred-tax measurement instruction | 24% | 2026 | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art77!vig= |
 
 ### Reporting Framework
 
@@ -152,19 +153,19 @@ A micro company is a company that could use the abbreviated form (no securities 
 | # | Adjustment | Italy-specific notes |
 | --- | --- | --- |
 | 1 | Ammortamenti (Depreciation) | Systematically depreciate finite-life assets in relation to remaining useful use; explain changes in method or rates in the notes (art. 2426(2)). A tax coefficient alone does not establish that accounting estimate. OIC no. 16 remains the related national standard |
-| 2 | TFR (Trattamento di fine rapporto) | Mandatory employee severance provision. The balance sheet shows the amount calculated under art. 2120 (art. 2424-bis), not an actuarial value; actuarial measurement is an IFRS approach |
+| 2 | TFR (Trattamento di fine rapporto) | The balance sheet shows the amount calculated under art. 2120 (art. 2424-bis). This row does not supply the detailed severance calculation or an IFRS comparison |
 | 3 | Fondi rischi e oneri (Provisions) | OIC no. 31; only for losses or debts of a definite nature, certain or probable, with amount or date uncertain (art. 2424-bis) |
 | 4 | Ratei e risconti (Accruals/prepayments) | OIC no. 18; only for costs and income common to two or more years that vary with time (art. 2424-bis) |
 | 5 | Svalutazione crediti (Bad debts) | Apply amortised cost and the time factor, with expected realisable value for receivables (art. 2426(8)). Abbreviated reporters may elect expected realisable value for receivables and nominal value for debts under art. 2435-bis. OIC no. 15 remains the related national standard |
 | 6 | Rimanenze (Inventory) | Lower of eligible cost and market-derived realisable value; reverse the write-down when its grounds cease. Weighted average, FIFO or LIFO may determine fungible-goods cost; disclose an appreciable difference from current costs by category (art. 2426(9)–(10)). OIC no. 13 remains the related national standard |
-| 7 | Imposte differite (Deferred tax) | OIC no. 25; temporary differences; see the IRES and IRAP rate tables below (regional variations and sector surcharges apply) |
+| 7 | Imposte differite (Deferred tax) | Recognition and measurement are not established here. Do not book a deferred-tax asset or liability, infer recoverability, or multiply a temporary difference by the basic rates below using this Guide. The ordinary statutory note disclosure is addressed separately under art. 2427(14) |
 | 8 | Operazioni in valuta estera (FX) | Monetary items use the closing spot rate, with exchange differences in P&L and any net gain in a reserve unavailable for distribution until realised. Nonmonetary items use their acquisition-date rate (art. 2426(8-bis)). OIC no. 26 remains the related national standard |
-| 9 | Leasing (locazione finanziaria) | OIC: off-balance sheet (operating method), unlike IFRS 16; the effects of the financial method are disclosed in the notes (art. 2427 number 22) |
+| 9 | Leasing (locazione finanziaria) | Lease recognition/measurement and the former OIC operating-method/IFRS comparison are withdrawn. For the applicable notes population, art. 2427(22) requires the prescribed statement for finance leases transferring most risks and benefits: present value of outstanding instalments at effective financing rates, the year's financing cost and hypothetical asset amounts with depreciation, write-downs and reversals. This disclosure does not establish the recognition entry |
 | 10 | Rivalutazioni (Revaluations) | Start from the statutory cost/impairment rules. A specific revaluation law needs its own conditions. Separately, an eligible exceptional true-and-fair override under art. 2423(5) requires reasons/effects in the notes and the prescribed unavailable reserve; micro companies cannot use that override |
-| 11 | Contributi pubblici (Government grants) | OIC no. 16 (assets) / OIC no. 12 (income); systematic recognition |
-| 12 | Lavori in corso su ordinazione (Construction) | OIC no. 23; percentage-of-completion or completed-contract (art. 2426 number 11) |
+| 11 | Contributi pubblici (Government grants) | No grant recognition, timing or measurement method is supplied. Do not recognise an asset grant or income grant from this checklist; the necessary accounting conditions remain unverified |
+| 12 | Lavori in corso su ordinazione (Construction) | Art. 2426(11) permits work in progress on order to be recorded using contractual consideration accrued with reasonable certainty. The former general choice between percentage-of-completion and completed-contract methods is withdrawn; this statutory permission alone does not establish a complete contract-accounting method |
 
-The OIC references identify the relevant national standards. The Civil Code clauses support the statutory rules stated here; a complete check of the OIC recognition and measurement conditions remains outstanding, particularly for deferred tax, leases and grants. Do not use this checklist alone to settle those measurements.
+The retained OIC references identify related standards only. This is a statutory checklist, not a complete OIC implementation. Deferred-tax, lease, grant and construction-method entries cannot be settled with this Guide; leave those amounts unresolved until their full applicable recognition, measurement and transaction conditions are established. The statutory disclosures do not prove the missing entries.
 
 **IRES rate**
 
@@ -177,10 +178,10 @@ The OIC references identify the relevant national standards. The Civil Code clau
 
 | What | Value | Note | Source |
 | --- | --- | --- |---|
-| Source | all figures below | https://www.agenziaentrate.gov.it/portale/documents/20143/9765340/IRAP_2026_istruzioni.pdf/6cd3bc0e-e7bd-f449-c86b-03cc142c1b74?t=1772192055414 |  |
-| IRAP ordinary rate | 3.9% | "aliquota del 3,9 per cento" | https://www.agenziaentrate.gov.it/portale/documents/20143/9765340/IRAP_2026_istruzioni.pdf/6cd3bc0e-e7bd-f449-c86b-03cc142c1b74?t=1772192055414 |
+| Source | all figures below | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1997-12-15;446~art16!vig=2013-12-31 and https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2014-12-23;190~art1!vig= (comma 22), read with https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1997-12-15;446~art16!vig= |  |
+| IRAP ordinary basic rate | 3.9% | Historical art. 16 plus repeal of the 2014 reduction by L. 190/2014 art. 1(22); not a universal entity-specific or deferred-tax rate | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1997-12-15;446~art16!vig=2013-12-31 and https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2014-12-23;190~art1!vig= (comma 22), read with https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1997-12-15;446~art16!vig= |
 
-For the tax computations behind these rates, see `it-irap`. Art. 2424-bis: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2424bis!vig= and art. 2426: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2426!vig=
+These basic statutory rates do not establish an entity's actual tax charge or a reversal-period deferred-tax rate. The necessary entity, region, sector, period and accounting conditions are not supplied here. For the IRAP computation, see `it-irap`. Art. 2424-bis: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2424bis!vig= and art. 2426: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2426!vig=
 
 ### Conto Economico Format (P&L)
 
@@ -315,15 +316,15 @@ The fine applies to each person obliged to file because of their office. For **a
 
 | Item | Detail |
 | --- | --- |
-| Filing method | Online with a digital signature. The 2026 register manual describes DIRE or compatible market software; confirm the competent chamber accepts the signer and any delegation |
-| Format | XBRL for the required accounts population under D.L. 223/2006 art. 37(21-bis). The 2026 manual specifies taxonomy 2018-11-04 and identifies exemptions; minutes and required reports use PDF/A |
+| Filing method | Not established for the actual filing year. Do not submit until the competent register's current process, authorised signer and delegation requirements are established |
+| Format | No usable taxonomy or document-format instruction is supplied. Art. 37(21-bis)'s delegation is not proof of the implementing specifications or exemptions |
 | Approval deadline | Not more than 120 days from year-end; up to 180 days where the bylaws allow it for a company that prepares consolidated accounts or has particular needs linked to its structure and object. The directors must explain the delay in the management report (art. 2364) |
 | Filing deadline | 30 days after approval (art. 2435; art. 2478-bis for S.r.l.) |
 | List of shareholders | The art. 2435 annual list concerns the applicable unlisted S.p.A./share-company population. S.r.l. annual shareholder-list filing was removed by DL185/2008 art.16(12-octies), as converted by L2/2009; do not attach that list merely because an S.r.l. files accounts |
 | Effective latest filing | Count 30 days from actual approval, then apply the filing holiday rule. A late approval does not cure the separate approval breach. Calculate the dates from the actual year-end and bylaws |
 | Late filing penalty | The fine in the table above (art. 2630) |
-| Language | Italian |
-| Double format | Where XBRL is required but its taxonomy cannot adequately represent the approved accounts, add the required PDF/A accounts; this does not ordinarily replace the XBRL filing. Use the actual filing-year instructions |
+| Language | The actual submission-language requirement is not established by this Guide |
+| Double format | The former XBRL/additional PDF/A instruction is withdrawn as an operative submission method. Establish the applicable taxonomy, exemptions and any additional-document rule from the actual filing-year instructions |
 
 Art. 2364: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2364!vig= · art. 2435: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2435!vig= · art. 2429: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2429!vig= · D.L. 223/2006 art. 37: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2006-07-04;223~art37!vig= · reduced-payment conditions: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1981-11-24;689~art16!vig=
 
@@ -350,7 +351,7 @@ Art. 2364: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:19
 - **S.p.A. audit**: from 29 April 2026 the rule is in art. 2396-novies of the Civil Code, added by D.Lgs. 27 marzo 2026 n. 47, which also repealed the first paragraph of art. 2409-bis: the statutory audit of the company is carried out by a registered revisore legale or società di revisione. The remaining paragraph of art. 2409-bis still lets an S.p.A. that does not prepare consolidated accounts give the audit to the collegio sindacale, made up of registered auditors. Art. 2396-novies: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2396novies!vig= ; art. 2409-bis: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2409bis!vig=
 - **S.r.l. preparing consolidated accounts**: appointment mandatory (art. 2477(2)(a))
 - **S.r.l. controlling audited company**: appointment mandatory if it controls a company that must have a statutory audit (art. 2477(2)(b))
-- **Public interest entities**: full audit with extra oversight under D.Lgs. 39/2010 (unchecked)
+- **Public interest entities**: outside the ordinary method. No PIE-specific audit requirement or extra-oversight outcome is supplied here; use the specialist scope boundary below
 
 #### Auditor qualification
 
@@ -417,37 +418,43 @@ expected:
 - Sustainability reporting under D.Lgs. 125/2024.
 - A disputed reconstruction of a pre-2026 threshold transition year; apply the current limits to the ordinary 2026 assessment described above.
 - S.p.A. governance and control questions after the April 2026 reform (D.Lgs. 47/2026).
-- Revaluations under a special law, extraordinary transactions, going-concern doubts, or accounts not approved or filed on time.
+- Revaluations under a special law, extraordinary transactions or going-concern doubts.
+
+For those specialist execution questions: Check this point with one of our partner accountants. This Guide does not supply their accounting, audit or reporting outcome.
+
+An ordinary late approval or filing is not a specialist referral by default. Keep the actual dates and breach facts; use the supported filing clock and conditional fine method above. This Guide does not determine a cure for the approval breach or the amount on a particular penalty notice. Do not treat either outcome as resolved.
 
 ## Sources
 
-The source list records the earlier 14 November review. The statutory articles used for this correction were re-read on 1 December 2026. The IRAP instruction entry is retained as historical provenance; that document was not re-read in this pass.
+The statutory quotations relied on below were actually read on 1 December 2026; this 3 December revision reuses that completed scope without a new source request. The earlier 14 November source index alone is not proof of a later edition or unquoted operational condition.
 
 | Source | URL | Read on |
 | --- | --- | --- |
-| Civil Code art. 2396-novies. Read for the S.p.A. statutory audit rule from 29 April 2026 | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2396novies!vig= | 2026-11-14 |
-| Civil Code art. 2409-bis. Read for the remaining paragraph after D.Lgs. 47/2026 | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2409bis!vig= | 2026-11-14 |
-| Civil Code art. 2424. Read for the balance sheet layout | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2424!vig= | 2026-11-14 |
-| Civil Code art. 2425. Read for the profit and loss layout | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2425!vig= | 2026-11-14 |
-| Civil Code art. 2426. Read for valuation rules | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2426!vig= | 2026-11-14 |
-| Civil Code art. 2427. Read for the notes | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2427!vig= | 2026-11-14 |
-| Civil Code art. 2429. Read for the 30-day and 15-day steps before the meeting | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2429!vig= | 2026-11-14 |
-| Civil Code art. 2478-bis. Read for the S.r.l. approval and filing deadlines | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2478bis!vig= | 2026-11-14 |
-| D.Lgs. 125/2024 arts. 16 and 17. Read for the replaced limits (art. 16) and the start provision (art. 17) | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2024-09-06;125~art16!vig= | 2026-11-14 |
-| D.Lgs. 38/2005 art. 4. Read for who may or must use IFRS | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-02-28;38~art4!vig= | 2026-11-14 |
-| D.L. 223/2006 art. 37. Read for the XBRL filing duty (art. 37(21-bis)) | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2006-07-04;223~art37!vig= | 2026-11-14 |
-| TUIR art. 77. Read for the 24% IRES rate | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art77!vig= | 2026-11-14 |
-| IRAP 2026 instructions. Read for the 3.9% ordinary IRAP rate | https://www.agenziaentrate.gov.it/portale/documents/20143/9765340/IRAP_2026_istruzioni.pdf/6cd3bc0e-e7bd-f449-c86b-03cc142c1b74?t=1772192055414 | 2026-11-14 |
-| Civil Code art. 2435-ter. Read for the micro limits | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2435ter!vig= | 2026-11-14 |
-| D.Lgs. 139/2015 art. 12. Read for the start of the 2016 rules | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2015-08-18;139~art12 | 2026-11-14 |
-| Civil Code art. 2364. Read for the 120 and 180-day approval limits | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2364!vig= | 2026-11-14 |
-| Civil Code art. 2435. Read for the provisions named (Civil Code art. 2435) | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2435!vig= | 2026-11-14 |
-| Civil Code art. 2435-bis. Read for the abbreviated limits and the two-of-three rule | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2435bis!vig= | 2026-11-14 |
-| Civil Code art. 2630. Read for the EUR 103 to EUR 1,032 fine | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2630!vig= | 2026-11-14 |
-| Civil Code art. 2477. Read for the S.r.l. control body limits | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2477!vig= | 2026-11-14 |
-| D.Lgs. 38/2005 art. 9-bis. Read for the OIC as the body that issues the national accounting principles | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-02-28;38~art9bis!vig=2026-06-30 | 2026-11-14 |
+| Civil Code art. 2396-novies. Read for the S.p.A. statutory audit rule from 29 April 2026 | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2396novies!vig= | 2026-12-01 |
+| Civil Code art. 2409-bis. Read for the remaining paragraph after D.Lgs. 47/2026 | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2409bis!vig= | 2026-12-01 |
+| Civil Code art. 2424. Read for the balance sheet layout | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2424!vig= | 2026-12-01 |
+| Civil Code art. 2425. Read for the profit and loss layout | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2425!vig= | 2026-12-01 |
+| Civil Code art. 2426. Read for valuation rules | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2426!vig= | 2026-12-01 |
+| Civil Code art. 2427. Read for the notes | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2427!vig= | 2026-12-01 |
+| Civil Code art. 2429. Read for the 30-day and 15-day steps before the meeting | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2429!vig= | 2026-12-01 |
+| Civil Code art. 2478-bis. Read for the S.r.l. approval and filing deadlines | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2478bis!vig= | 2026-12-01 |
+| D.Lgs. 125/2024 arts. 16 and 17. Read for the replaced limits (art. 16) and the start provision (art. 17) | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2024-09-06;125~art16!vig= | 2026-12-01 |
+| D.Lgs. 38/2005 art. 4. Read for who may or must use IFRS | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-02-28;38~art4!vig= | 2026-12-01 |
+| D.L. 223/2006 art. 37. Read for the XBRL filing duty (art. 37(21-bis)) | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2006-07-04;223~art37!vig= | 2026-12-01 |
+| TUIR art. 77. Read for the 24% IRES rate | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art77!vig= | 2026-12-01 |
+| IRAP article 16: current text and historical 2013 wording, read with L. 190/2014 article 1 comma 22 repealing the 2014 reduction. These three scopes jointly support the ordinary basic rate | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1997-12-15;446~art16!vig= and https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1997-12-15;446~art16!vig=2013-12-31 and https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2014-12-23;190~art1!vig= | 2026-12-01 |
+| Civil Code art. 2435-ter. Read for the micro limits | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2435ter!vig= | 2026-12-01 |
+| D.Lgs. 139/2015 art. 12. Read for the start of the 2016 rules | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2015-08-18;139~art12 | 2026-12-01 |
+| Civil Code art. 2364. Read for the 120 and 180-day approval limits | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2364!vig= | 2026-12-01 |
+| Civil Code art. 2435. Read for the provisions named (Civil Code art. 2435) | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2435!vig= | 2026-12-01 |
+| Civil Code art. 2435-bis. Read for the abbreviated limits and the two-of-three rule | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2435bis!vig= | 2026-12-01 |
+| Civil Code art. 2630. Read for the EUR 103 to EUR 1,032 fine | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2630!vig= | 2026-12-01 |
+| Civil Code art. 2477. Read for the S.r.l. control body limits | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2477!vig= | 2026-12-01 |
+| D.Lgs. 38/2005 art. 9-bis. Read for the OIC as the body that issues the national accounting principles | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-02-28;38~art9bis!vig=2026-06-30 | 2026-12-01 |
 
-Not yet confirmed: full OIC recognition and measurement conditions beyond the quoted statutory rules, especially deferred tax, leases and grants; any changed operational requirements or fees for filings made in 2027; and disputed reconstruction of earlier threshold transition years. The standards' issuer is a primary source; its reproduction restrictions do not mean it is an unofficial host. No assumption that most companies use a calendar year is needed for the statutory day-count method.
+Not yet confirmed, and not usable for the affected entries or submission: full OIC recognition/measurement for deferred tax (OIC 25), leases (the former operating-method/IFRS 16 comparison), grants (OIC 16/12) and a complete construction-contract method (OIC 23); operational filing-year format, signer, language, attachments, taxonomy and fees; and disputed earlier threshold transitions. No affected accounting amount or operational filing result is supplied.
+
+The prior review recorded 2026 manual data of taxonomy 2018-11-04, filing rights EUR 62.50 and stamp duty EUR 65. Those exact historical figures are preserved only as non-usable review history, not as instructions for a 2027 deposit or a charge to pay. Complete operational quotations are not retained in this assessment. The issuer's reproduction restriction remains binding; no alternative OIC copy was read. No assumption that most companies use a calendar year is needed for the statutory day-count method.
 
 ## Disclaimer
 
