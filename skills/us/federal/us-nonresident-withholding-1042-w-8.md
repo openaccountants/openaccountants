@@ -45,15 +45,15 @@ This method does not determine residence, employee status, entity classification
 
 ## The method, step by step
 
-### Rates and documented populations
+### Rates, bands and thresholds
 
-| Item | Rule | Conditions / source |
+| Item | Rate, amount or deadline | Conditions / source |
 | --- | --- | --- |
 | Ordinary taxable US-source FDAP | 30% of taxable gross | Actual 1441/1442 population and exceptions, not every foreign payment; [1441](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap3-subchapA-sec1441.htm), [1442](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap3-subchapA-sec1442.htm), [2026 Pub 515](https://www.irs.gov/pub/irs-pdf/p515.pdf) |
-| Specified taxable noncompensatory scholarship | 14% | Full degree/nondegree/F/J/M/Q/grantor conditions below, not every scholarship; same 1441/Pub 515 |
-| Treaty reduction | No country rate supplied | Actual treaty entitlement, documentation and effective procedure required; Pub 515/W-8BEN instructions |
+| Specified taxable noncompensatory scholarship | 14% | Full degree/nondegree/F/J/M/Q/grantor conditions below, not every scholarship; [1441](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap3-subchapA-sec1441.htm) / [Pub 515](https://www.irs.gov/pub/irs-pdf/p515.pdf) |
+| Treaty reduction | No country rate supplied | Actual treaty entitlement, documentation and effective procedure required; [Pub 515](https://www.irs.gov/pub/irs-pdf/p515.pdf) / [W-8BEN instructions](https://www.irs.gov/pub/irs-pdf/iw8ben.pdf) |
 | Deposit threshold at quarter-month end | At least USD 2000 undeposited | 3 business days; complete monthly/December carryover conditions below; [1042 instructions](https://www.irs.gov/pub/irs-pdf/i1042.pdf) |
-| Monthly deposit threshold | At least USD 200 but less than USD 2000 | 15 days after month end, subject to the carryover/December rules; same |
+| Monthly deposit threshold | At least USD 200 but less than USD 2000 | 15 days after month end, subject to the carryover/December rules; [1042 instructions](https://www.irs.gov/pub/irs-pdf/i1042.pdf) |
 | General 2026 filing/furnishing date | 15 March 2027 | Separate return/recipient obligations and holiday rule; [2026 Form 1042-S instructions](https://www.irs.gov/pub/irs-pdf/i1042s.pdf) |
 
 ### 1. Associate the payment with reliable documentation
@@ -197,12 +197,12 @@ The 13 November 2026 records are prior research records, not proof that every op
 
 | Source / actual scope | URL | Read on / actual edition |
 | --- | --- | --- |
-| Pub 515: selected chapter 3 payer/document/source/ECI/portfolio/scholarship/other-system/deposit/reporting conditions | https://www.irs.gov/pub/irs-pdf/p515.pdf | 2026-12-03; for use in 2026, dated 10 March 2026 |
-| W-8BEN: selected purpose/use/validity/change/TIN/treaty/signature/retention conditions | https://www.irs.gov/pub/irs-pdf/iw8ben.pdf | 2026-12-03; October 2021 revision |
-| 1042: general filing/deposit/carry/year-end/electronic/reconciliation conditions, as 2026 Pub 515 references | https://www.irs.gov/pub/irs-pdf/i1042.pdf | 2026-12-03; actual 2025 edition |
-| 1042-S: selected 2026 reportable/nonreportable populations, filing/furnishing/e-file/rate/account/correction conditions | https://www.irs.gov/pub/irs-pdf/i1042s.pdf | 2026-12-03; actual 2026 instructions, dated 10 November 2025 |
-| 1441: individual/foreign-partnership population, rates and exceptions | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap3-subchapA-sec1441.htm | 2026-12-03 ; 2024 Code edition |
-| 1442: foreign-corporation population, incorporated exceptions and special populations | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap3-subchapA-sec1442.htm | 2026-12-03 ; 2024 Code edition |
-| 1471: bounded chapter 4 system context, not a complete FATCA execution method | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap4-sec1471.htm | 2026-12-03 ; 2024 Code edition |
+| Pub 515: selected clauses on chapter 3 payer/document/source/ECI/portfolio/scholarship/other-system/deposit/reporting conditions | https://www.irs.gov/pub/irs-pdf/p515.pdf | 2026-12-03; for use in 2026, dated 10 March 2026 |
+| W-8BEN: selected clauses on purpose/use/validity/change/TIN/treaty/signature/retention conditions | https://www.irs.gov/pub/irs-pdf/iw8ben.pdf | 2026-12-03; October 2021 revision |
+| 1042: selected clauses on general filing/deposit/carry/year-end/electronic/reconciliation conditions, as 2026 Pub 515 references | https://www.irs.gov/pub/irs-pdf/i1042.pdf | 2026-12-03; actual 2025 edition |
+| 1042-S: selected clauses on 2026 reportable/nonreportable populations, filing/furnishing/e-file/rate/account/correction conditions | https://www.irs.gov/pub/irs-pdf/i1042s.pdf | 2026-12-03; actual 2026 instructions, dated 10 November 2025 |
+| 1441(a)–(g): full operative clauses, including individual/foreign-partnership population, rates and exceptions | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap3-subchapA-sec1441.htm | 2026-12-03 ; 2024 Code edition |
+| 1442(a)–(c): full operative clauses on foreign-corporation population, incorporated exceptions and special populations | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap3-subchapA-sec1442.htm | 2026-12-03 ; 2024 Code edition |
+| 1471(a)–(f): operative clauses used only for bounded chapter 4 system context, not a complete FATCA execution method | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap4-sec1471.htm | 2026-12-03 ; 2024 Code edition |
 
 Not yet confirmed: complete undocumented-payee presumption implementation, service-8233 effective procedure, net-to-gross calculation, particular deposit-interest reporting-country list and complete securities qualification are not supplied. Their operative outcomes are withdrawn; this does not assert their legal absence or convert their unread conditions into client facts.
