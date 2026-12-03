@@ -7,9 +7,8 @@ category: cross-border
 tax_year: 2026
 tier: 2
 last_updated: 2026-12-03
-version: 0.7
+version: 0.8
 type: situation-rules
-status: needs_sources
 ---
 
 # Mexico cross-border (non-resident income, Title V LISR)
