@@ -128,23 +128,6 @@ The December 2024 W-7 instructions state: “If your ITIN wasn’t included on a
 
 **This Guide does not convert the return's tax year into a certified calendar expiry date.** Establish the individual's actual expired status independently before applying the renewal method. The IRS ITIN landing page read on 3 December 2026 says to renew if expired and needed for an income tax return; that reading did not establish a dated nonuse cohort or resolve the worked case's calendar conversion. No concrete expiry or renewal-eligibility result below is usable on the strength of the arithmetic alone.
 
-## When to refuse or refer
-
-### Boundary and exception table
-
-| Situation | Action |
-| --- | --- |
-| R-W7-SSN: person has/can get an SSN, or SSN application pending | Do not prepare W-7; resolve SSA eligibility/pending application first |
-| Spouse/dependent without own return or established allowable benefit | No application/renewal on that basis |
-| ITIN used only on a third party's information return | No renewal solely for that use |
-| R-W7-EXCEPT: exception claimed without return | Establish exact branch and complete evidence; no invented exception or treaty entitlement |
-| R-W7-TREATY: box a or f treaty claim | Establish actual treaty entitlement and identify the article before using the exception; no treaty eligibility is assumed |
-| R-W7-DEP: dependent residency/benefit unclear | Obtain the missing actual facts/documents; do not conclude eligibility from a passport alone |
-| Need an original document within 60 days | Consider an eligible TAC/CAA channel, rather than promising every document can be returned at once |
-| First calendar year the ITIN is assigned | No e-file using that number in that calendar year |
-| R-W7-CAA: signer wants to become an acceptance agent | Separate electronic agent application/training |
-| Deceased applicant | Use the actual deceased-applicant chart and authorized signer |
-
 ## Worked cases
 
 **Renew, or wait?** The original scenario is an applicant whose ITIN was last included on a federal return for tax year 2022, absent from the 2023, 2024 and 2025 returns, with a 2026 return that needs the number. The former 31 December 2025 expiry result is withdrawn. No actual filing dates or independent expired-status facts are supplied, so this Guide certifies neither that date nor a different expiry date and does not determine renewal eligibility for this applicant. If actual expired status is established, use the complete renewal package above; bank information-return use alone does not require renewal.
@@ -161,6 +144,23 @@ steps:
 expected:
   expiry_year: 2025
 ```
+
+## When to refuse or refer
+
+### Boundary and exception table
+
+| Situation | Action |
+| --- | --- |
+| R-W7-SSN: person has/can get an SSN, or SSN application pending | Do not prepare W-7; resolve SSA eligibility/pending application first |
+| Spouse/dependent without own return or established allowable benefit | No application/renewal on that basis |
+| ITIN used only on a third party's information return | No renewal solely for that use |
+| R-W7-EXCEPT: exception claimed without return | Establish exact branch and complete evidence; no invented exception or treaty entitlement |
+| R-W7-TREATY: box a or f treaty claim | Establish actual treaty entitlement and identify the article before using the exception; no treaty eligibility is assumed |
+| R-W7-DEP: dependent residency/benefit unclear | Obtain the missing actual facts/documents; do not conclude eligibility from a passport alone |
+| Need an original document within 60 days | Consider an eligible TAC/CAA channel, rather than promising every document can be returned at once |
+| First calendar year the ITIN is assigned | No e-file using that number in that calendar year |
+| R-W7-CAA: signer wants to become an acceptance agent | Separate electronic agent application/training |
+| Deceased applicant | Use the actual deceased-applicant chart and authorized signer |
 
 ## Completion checklist
 
