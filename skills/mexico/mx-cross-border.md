@@ -166,7 +166,7 @@ expected:
 | CFF, consolidated reform 9 April 2026 | https://www.diputados.gob.mx/LeyesBiblio/pdf/CFF.pdf | 2026-12-01:6/12,26(I)+final,64–65,76 ordinaryfine/reduced-stage clauses; donor 17-A/21 quotes reused. Not a complete 377-page read |
 | Enacted 2026 LIF 11 | https://gaceta.diputados.gob.mx/PDF/66/2025/oct/DOF07NOV2025-LeyIngresos2026.pdf | 2026-12-01 completed corporate read reused, before the later failed LIF unit; only actual retained 11 scope, not an annual-interest-override read |
 
-Excluded methods: the numeric Article 152 maximum and current Article 166 rate selection; individual treaty/certificate, special gain/market/security, pension/fund/remittance, agency/PE, 76-A submission and penalty/debt outcomes. Their topics remain in the screens and intake above, but this Guide supplies no operative calculation, election, submission or eligibility result for them. The original source gaps remain unresolved; withdrawing an outcome does not establish its law.
+Not yet confirmed: the numeric Article 152 maximum and current Article 166 rate selection. These methods are excluded, together with individual treaty/certificate, special gain/market/security, pension/fund/remittance, agency/PE, 76-A submission and penalty/debt outcomes. Their topics remain in the screens and intake above, but this Guide supplies no operative calculation, election, submission or eligibility result for them. The original source gaps remain unresolved; withdrawing an outcome does not establish its law.
 
 <!-- openaccountants-cta-block -->
 
