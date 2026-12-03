@@ -46,6 +46,22 @@ class FigureReaderReliability(unittest.TestCase):
                 with self.subTest(text=text, figure=figure):
                     self.assertFalse(rs.found(figure, rs.page_values(text)))
 
+    def test_mixed_spanish_decimal_runs_cannot_prove_suffix_rates(self):
+        for text in ['uno punto 2 cinco por ciento',
+                     'uno punto 25 cinco por ciento',
+                     'uno punto 2.5 cinco por ciento',
+                     'uno punto 2,500 cinco por ciento',
+                     '1 punto cinco por ciento',
+                     'uno punto cinco 25 por ciento',
+                     'uno punto2 cinco por ciento',
+                     'uno punto 2cinco cinco por ciento']:
+            with self.subTest(text=text):
+                self.assertEqual(rs.word_percent_values(text), set())
+                self.assertFalse(rs.found('5%', rs.page_values(text)))
+                self.assertEqual(rs.word_percent_values(text + '; veinte por ciento'), {20})
+        self.assertEqual(rs.word_percent_values('cinco por ciento'), {5})
+        self.assertEqual(rs.word_percent_values('uno punto cinco por ciento; veinte por ciento'), {1.5, 20})
+
     def test_spanish_malformed_decimal_runs_do_not_match_smaller_suffix(self):
         for text in ['menos uno punto setenta y cinco por ciento',
                      '- uno punto setenta y cinco por ciento',

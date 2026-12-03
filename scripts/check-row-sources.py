@@ -283,8 +283,9 @@ def _es_cardinal(words):
 
 # Consume the whole Spanish numeric run, even when malformed, before generic
 # integer-word matching can mistake its fractional tail for a separate rate.
+_ES_DECIMAL_TOKEN = r"(?:" + _ES_TOKEN + r"|\d[\w.,]*|(?:punto|coma)\d[\w.,]*)"
 _ES_DECIMAL_PERCENT_RE = re.compile(
-    r"(?<![\w.,-])(?P<phrase>" + _ES_TOKEN + r"(?:[\s,-]+" + _ES_TOKEN
+    r"(?<![\w.,-])(?P<phrase>" + _ES_DECIMAL_TOKEN + r"(?:[\s,-]+" + _ES_DECIMAL_TOKEN
     + r")*)(?![\w-])\s+por\s+(?P<unit>ciento\w*)", re.I)
 
 
@@ -295,12 +296,12 @@ def spanish_decimal_percent_values_and_text(text):
 
     def replace(match):
         phrase = match.group('phrase').lower()
-        if not re.search(r"\b(?:punto|coma)\b", phrase):
+        if not re.search(r"\b(?:punto|coma)(?![a-z])", phrase):
             return match.group()
         # Always hide a complete decimal run from suffix matching, including
         # malformed syntax. Never turn 'menos uno punto ...' into a positive rate.
         prefix = text[max(0, match.start() - 80):match.start()]
-        if (match.group('unit').lower() != 'ciento' or '-' in phrase
+        if (match.group('unit').lower() != 'ciento' or '-' in phrase or re.search(r'\d', phrase)
                 or re.search(r"(?:\d[\s,.-]*|[+\-\u2212]\s*|\b(?:articulo|seccion|capitulo)\s*)$", prefix)):
             return ' '
         words = phrase.split()
