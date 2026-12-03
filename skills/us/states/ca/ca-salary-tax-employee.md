@@ -51,9 +51,9 @@ This Guide provides information and computations for professional review before 
 | PIT rates, single or married/RDP filing separately (Schedule X) | 1%, 2%, 4%, 6%, 8%, 9.3%, 10.3%, 11.3%, 12.3%; the 9.3% band runs from $75,197 to $384,109 ($3,310.88 plus 9.3% of the excess over $75,197); 12.3% above $768,213. Use the schedules only when taxable income is over $100,000; at $100,000 or less use the tax table. Every filing status: `ca-income-tax` | [2026 California Tax Rate Schedules](https://www.ftb.ca.gov/forms/2026/2026-540-tax-rate-schedules.pdf) |
 | Standard deduction | $5,900 single or married/RDP filing separately; $11,800 joint, surviving spouse or head of household | [FTB Tax News, October 2026, 2026 Indexing](https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html) |
 | Personal exemption credit | $158 single, separate or head of household; $316 joint or surviving spouse. Shrinks at high incomes (levels in `ca-income-tax`) | [FTB Tax News, October 2026](https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html) |
-| Behavioral Health Services Tax | 1% of taxable income over $1,000,000, every filing status (not doubled on a joint return); credits cannot reduce it. Figures and source: `ca-income-tax` | [2026 Form 540-ES instructions](https://www.ftb.ca.gov/forms/2026/2026-540-es-instructions.pdf) |
-| PIT withholding on a bonus or stock option paid separately from regular wages (flat option) | 10.23%, with no allowances | [DE 44 (2026), printed p.18](https://edd.ca.gov/siteassets/files/pdf_pub_ctr/de44.pdf#page=26) |
-| PIT withholding on other supplemental wages paid separately (overtime, commissions, sales awards, severance, vacation pay) | 6.6%, with no allowances | [DE 44 (2026), printed p.18](https://edd.ca.gov/siteassets/files/pdf_pub_ctr/de44.pdf#page=26) |
+| Behavioral Health Services Tax | 1% of taxable income over $1,000,000. The 540-ES worksheet uses one $1,000,000 threshold for every filing status and adds the tax after the credit lines; the statute (R&TC 17043) is cited in `ca-income-tax` | [2026 Form 540-ES instructions](https://www.ftb.ca.gov/forms/2026/2026-540-es-instructions.pdf) |
+| PIT withholding on a bonus, or a stock option that is wages subject to PIT withholding, paid separately from regular wages (flat option) | 10.23%, with no allowances. Payroll mechanics: `ca-payroll` | [DE 44 (2026), printed p.18](https://edd.ca.gov/siteassets/files/pdf_pub_ctr/de44.pdf#page=26) |
+| PIT withholding on other supplemental wages paid separately (overtime, commissions, sales awards, severance, vacation pay) | 6.6%, with no allowances. Payroll mechanics: `ca-payroll` | [DE 44 (2026), printed p.18](https://edd.ca.gov/siteassets/files/pdf_pub_ctr/de44.pdf#page=26) |
 
 ### Step 1: what comes out of each paycheck
 
@@ -62,9 +62,9 @@ This Guide provides information and computations for professional review before 
 | California PIT withholding | EDD tables applied to the employee's DE 4 | California (FTB) | Form 540 or 540NR: the W-2 box 17 total is a payment against the year's tax |
 | SDI | 1.3% of SDI-subject wages, no cap | California (EDD) | Nothing to settle: it is not refunded or credited on Form 540 |
 | Federal income tax withholding | IRS tables and the federal Form W-4 | Federal | Form 1040 |
-| Social Security and Medicare (FICA) | Federal law | Federal | Form 1040 (only the additional Medicare tax is reconciled there) |
+| Social Security and Medicare (FICA) | Federal law | Federal | Form 1040 (the additional Medicare tax, and any excess Social Security withheld by two or more employers, are reconciled there) |
 
-California does not use the federal Form W-4 for PIT. Since 2020 the employee files a DE 4; without a properly completed DE 4 the employer withholds as single with zero allowances (see `ca-payroll`). An employee may claim exemption from California withholding only if they owed no federal or state income tax last year and expect to owe none this year; the exemption lasts one year.
+California does not use the federal Form W-4 for PIT. Since 2020 the employee files a DE 4; if the employee files no DE 4, the employer may keep using an existing withholding certificate on file, and with none it withholds as single with zero allowances (see `ca-payroll`). An employee may claim exemption from California withholding only if they owed no federal or state income tax last year and expect to owe none this year; the exemption is valid only for the calendar year in which it is filed, and a new DE 4 claiming exempt is due by February 15 to keep it. A military spouse claims a separate exemption on DE 4 line 4.
 
 ### Step 2: which pay is taxed by which charge
 
@@ -73,7 +73,7 @@ The EDD separates **SDI-subject wages** from **PIT wages**. They are usually the
 | Pay or deduction | SDI (1.3%) | California PIT |
 |---|---|---|
 | Salary, bonuses, commissions, overtime | Subject | Taxed |
-| Employee pre-tax deferral to a 401(k) (or SIMPLE IRA) | **Subject** | **Not taxed** while deferred: not in box 16 |
+| Employee pre-tax deferral to a 401(k) (or SIMPLE IRA) | **Subject** (401(k): unless the benefit is under an IRC 125 cafeteria plan) | **Not taxed** while deferred: not in box 16 |
 | Roth 401(k) contribution | Subject | Taxed now (already in wages) |
 | HSA contribution through payroll, inside or outside a cafeteria plan | Subject | **Taxed**: California does not recognize HSAs |
 
@@ -85,7 +85,7 @@ Sources: DE 44 printed p.14 ("Employee salary reduction contributions to a quali
 2. Subtract the larger of the standard deduction and California itemized deductions: taxable income.
 3. Tax on taxable income: the tax table at $100,000 or less, the rate schedules above. Round the schedule result to two decimals, then enter whole dollars.
 4. Subtract exemption credits and any other credits (`ca-personal-credits`).
-5. Add the 1% Behavioral Health Services Tax on taxable income over $1,000,000 (credits do not reduce it).
+5. Add the 1% Behavioral Health Services Tax on taxable income over $1,000,000 (added after credits, so credits do not reduce it; R&TC 17043 in `ca-income-tax`).
 6. Compare with California PIT withheld (all W-2s, box 17) and any estimates: the difference is the balance due or refund. SDI plays no part.
 
 **The brackets are marginal.** Each rate applies only to the slice of taxable income inside its band, so a raise that crosses into a higher band taxes only the part above the line at the higher rate. Withholding on a bonus at 10.23% is not the bonus's final tax: the bonus joins the year's wages and is taxed at whatever bands it falls into.
@@ -98,11 +98,11 @@ A nonresident owes California tax only on California-source income, which for an
 
 | Situation | Treatment |
 |---|---|
-| Two California employers in 2026 | Each withholds 1.3% SDI on all its wages; with no wage cap there is no excess SDI to recover. Each employer's PIT withholding ignores the other job, so withholding often falls short: add allowances to one DE 4 or an extra amount per period |
+| Two California employers in 2026 | Each withholds 1.3% SDI on all its wages; with no wage cap there is no excess SDI to recover. Each employer's PIT withholding ignores the other job, so withholding often falls short: claim all allowances on the DE 4 for the highest-paying job and zero on the others, or ask each employer for an extra amount per period |
 | Large bonus paid separately | Withholding may be 10.23% flat (or the aggregate method); the actual tax depends on the year's total taxable income. Check whether the year will end with a balance due |
-| Taxable income just over $1,000,000 | The 1% applies only to the excess over $1,000,000; on a joint return the threshold is not doubled |
+| Taxable income just over $1,000,000 | The 1% applies only to the excess over $1,000,000; on a joint return the threshold is not doubled (one $1,000,000 threshold on the 540-ES worksheet; R&TC 17043 in `ca-income-tax`) |
 | Employee pays into an approved Voluntary Plan instead of state SDI | The employer's Voluntary Plan terms apply instead of the 1.3% state rate; see `ca-payroll` |
-| Employee claims "exempt" on the DE 4 | Valid only with no federal or state tax liability last year and none expected this year; good for one year |
+| Employee claims "exempt" on the DE 4 | Valid only with no federal or state tax liability last year and none expected this year; valid for the calendar year filed, renewed by a new DE 4 by February 15 |
 | HSA or other benefit taxed federally differently | Use the California column of Schedule CA (540); box 16 should already include HSA payroll contributions |
 | Nonresident working some days in California | Only California-workday wages are California-source; Form 540NR |
 | Employee works for a government or exempt employer not covered by SDI | Coverage depends on the employer type; confirm with the pay stub and `ca-payroll` |
@@ -225,12 +225,13 @@ expected:
 
 | Source | URL | Read on |
 |---|---|---|
-| EDD, 2026 California Employer's Guide (DE 44). Read for the inside-front-cover 2026 rates (SDI 1.3%, no SDI taxable wage limit from January 1, 2024), printed p.14 (subject wages versus PIT wages, retirement salary reductions), printed pp.16 to 17 (DE 4 required, exemption from withholding) and printed p.18 (supplemental wages, 10.23% and 6.6%) | https://edd.ca.gov/siteassets/files/pdf_pub_ctr/de44.pdf | 2026-12-03 |
+| EDD, 2026 California Employer's Guide (DE 44). Read for the inside-front-cover 2026 rates (SDI 1.3%, no SDI taxable wage limit from January 1, 2024), printed p.14 (subject wages versus PIT wages, retirement salary reductions), printed pp.16 to 17 (DE 4 required, existing certificate or single with zero allowances, exemption valid for the calendar year and renewed by February 15) and printed p.18 (supplemental wages, 10.23% and 6.6%) | https://edd.ca.gov/siteassets/files/pdf_pub_ctr/de44.pdf | 2026-12-03 |
 | EDD, Information Sheet: Types of Payments (DE 231TP). Read for Retirement and Pension Plans B (401(k) employee contributions: SDI subject, PIT not), F (SIMPLE IRA), H (Roth: subject to both) and Health Savings Accounts A and B (subject to SDI and PIT) | https://edd.ca.gov/siteassets/files/pdf_pub_ctr/de231tp.pdf | 2026-12-03 |
-| EDD, Employee's Withholding Allowance Certificate (DE 4). Read for the purpose of the form | https://edd.ca.gov/siteassets/files/pdf_pub_ctr/de4.pdf | 2026-12-03 |
+| EDD, Employee's Withholding Allowance Certificate (DE 4). Read for line 4 (military spouse exemption) and the multiple-jobs instruction to claim all allowances on the highest-paying job and zero on the others | https://edd.ca.gov/siteassets/files/pdf_pub_ctr/de4.pdf | 2026-12-03 |
 | FTB, 2026 California Tax Rate Schedules. Read for Schedule X bands, the 12.30% top rate and the over-$100,000 rule | https://www.ftb.ca.gov/forms/2026/2026-540-tax-rate-schedules.pdf | 2026-12-03 |
 | FTB, Tax News October 2026, 2026 Indexing. Read for the 2026 standard deductions ($5,900; $11,800), exemption credits ($158; $316) and the 3.4% CCPI | https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html | 2026-12-03 |
 | FTB, 2025 Schedule CA (540) instructions. Read for employer HSA contributions (line 1h, column C) and the HSA deduction (line 13, column B: California does not conform) | https://www.ftb.ca.gov/forms/2025/2025-540-ca-instructions.html | 2026-12-03 |
-| FTB, 2026 Form 540-ES instructions. Read through `ca-income-tax` for the Behavioral Health Services Tax worksheet line | https://www.ftb.ca.gov/forms/2026/2026-540-es-instructions.pdf | 2026-11-13 |
+| FTB, 2026 Form 540-ES instructions. Read for the Behavioral Health Services Tax worksheet (taxable income minus $1,000,000, times 1%, added at line 17 after credits) | https://www.ftb.ca.gov/forms/2026/2026-540-es-instructions.pdf | 2026-12-03 |
+| FTB, 2025 California 540 Personal Income Tax Booklet. Read for SDI: "All wages are taxable for the purpose of computing SDI worker contributions. As a result, the excess SDI (or VPDI) withheld line has been removed from the personal income tax return" | https://www.ftb.ca.gov/forms/2025/2025-540-booklet.pdf | 2026-12-03 |
 
 Not yet confirmed: the 2026 Schedule CA (540) and Form 540 instructions were not published on 2026-12-03, so the HSA line references follow the 2025 instructions; DE 231TP is dated revision 1 (6-16) and is the EDD's current sheet; the exemption credit phase-out levels for 2026 are not yet published (see `ca-income-tax`).
