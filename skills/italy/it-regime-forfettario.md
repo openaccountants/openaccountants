@@ -1,10 +1,10 @@
 ---
 name: it-regime-forfettario
-description: "Italy's regime forfettario (flat-rate regime) for individuals running a business or a profession, tax year 2026, under L. 190/2014 art. 1 commi 54-89. Covers the entry and stay conditions (EUR 85,000 revenue, EUR 20,000 staff costs, the employment-income bar raised to EUR 35,000 for 2025 and 2026, the comma 57 exclusions), the same-year exit above EUR 100,000, the full table of coefficienti di redditivita by ATECO group, the 15% substitute tax and the 5% start-up rate, deduction of INPS contributions, no VAT and the invoice wording, e-invoicing, the EUR 2 stamp duty, the 35% INPS cut for artigiani and commercianti, acconti, Quadro LM, leaving the regime, and penalties. Trigger on: forfettario, forfetario, flat tax partita IVA, imposta sostitutiva 15%, 5% startup, coefficiente di redditivita, Quadro LM, superamento 100.000. Out of scope: regime ordinario (it-income-tax), employees (it-irpef-employees), INPS rates (it-inps-contributions for the gestione separata, it-inps-artigiani-commercianti for artigiani and commercianti), acconti method (it-estimated-tax), VAT returns (italy-vat-return), e-invoice XML (italy-einvoice)."
-version: 0.5
+description: "Italy's regime forfettario (flat-rate regime) for individuals running a business or a profession, tax year 2026, under L. 190/2014 art. 1 commi 54-89. Covers the entry and stay conditions (EUR 85,000 revenue, EUR 20,000 staff costs, the employment-income bar raised to EUR 35,000 for 2025 and 2026, the comma 57 exclusions), the same-year exit above EUR 100,000, the full table of coefficienti di redditivita by ATECO group, the 15% substitute tax and the 5% start-up rate, deduction of INPS contributions, ordinary domestic VAT rules, statutory e-invoicing scope, the 35% INPS option, scoped acconti, regime exit and penalties. Unverified invoice/stamp, contribution operations, form fields and future filing outcomes are explicitly not supplied. Trigger on: forfettario, forfetario, flat tax partita IVA, imposta sostitutiva 15%, 5% startup, coefficiente di redditivita, Quadro LM, superamento 100.000. Out of scope: regime ordinario (it-income-tax), employees (it-irpef-employees), INPS rates (it-inps-contributions for the gestione separata, it-inps-artigiani-commercianti for artigiani and commercianti), acconti method (it-estimated-tax), VAT returns (italy-vat-return), e-invoice XML (italy-einvoice)."
+version: 0.6
 jurisdiction: IT
 tax_year: 2026
-last_updated: 2026-12-01
+last_updated: 2026-12-03
 category: international
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
@@ -15,9 +15,9 @@ type: situation-rules
 
 The forfettario is the default regime for an individual with a VAT number whose business or professional receipts are small. Taxable income is not profit: it is receipts times a fixed coefficient for the activity, less the social contributions paid. One substitute tax at 15% (5% for qualifying start-ups) replaces IRPEF, the regional and municipal surcharges and IRAP. No VAT is charged on ordinary domestic sales; reverse-charge and exit obligations are below.
 
-For 2026 this Guide applies L. 190/2014 art. 1, commi 54–89, with the amendments identified below. Income year 2026 remains the case year; the return is filed later. Historical notes identify D.Lgs. 117/2026 and a 2027 recodification, but this Guide does not establish its operative wording, future figures or final filing rules. Those 2027 outcomes are nonusable. Check this point with one of our partner accountants.
+For 2026 this Guide applies L. 190/2014 art. 1, commi 54–89, with the amendments identified below. Income year 2026 remains the case year; the return is filed later. No future recodification wording, 2027 figures, final form fields or filing/payment timetable is supplied. The original future-law topic remains under Sources as non-usable history, not a rare referral.
 
-**Unverified operational outcomes.** The statutory eligibility and income computation below remain a calculation method. The ordinary XML/stamp-duty implementation, INPS operational application/payment instructions and the specified exit-invoice timing remain unproven here and are nonusable. The old amounts/templates are preserved for traceability, not certified execution instructions. Check this point with one of our partner accountants.
+**Scope boundary.** The supported statutory conditions and income method remain available. No prior-regime recognition/annualisation implementation, invoice XML/stamp result, reduced-INPS payment/pension-credit calculation, exit-invoice/withholding transition, ordinary IRAP exemption or VAT-adjustment implementation is supplied. Do not execute those withdrawn outputs from this Guide. Their original topics, figures and intake facts remain; ordinary missing proof is not a rare referral.
 
 Related skills, not repeated here:
 - `it-income-tax`: the regime ordinario for the self-employed, and what happens when this regime does not apply.
@@ -30,33 +30,33 @@ Related skills, not repeated here:
 
 ## Who this applies to
 
-**In scope.** Individuals (persone fisiche) who run a business (impresa), including artigiani and commercianti, or practise an art or profession (lavoro autonomo). The regime is "natural": someone already in business who meets the conditions applies it without any election. Someone starting out says in the start-of-activity form (modello AA9/12) that they expect to meet the conditions. Leaving that out does not block the regime but carries a penalty of EUR 250 to 2,000 (Agenzia, "Modalita di accesso al regime").
+**In scope.** Individuals (persone fisiche) who run a business (impresa), including artigiani and commercianti, or practise an art or profession (lavoro autonomo). The regime is "natural": someone already in business who meets the conditions applies it without any election. The start-of-activity/AA9/12 declaration procedure, omission consequences and ordinary-opt-out formalities are not determined here; no fine or safe-entry result is supplied for them.
 
-**Access-form hold.** The AA9/12 omission/opt-out EUR 250–2,000 statements retained above and in the tables have no recovered exact competent quotation here; their penalty outcome is nonusable. Check this point with one of our partner accountants.
+**Access-form boundary.** Preserve any actual AA9/12 filing/omission and ordinary-election facts. The former EUR 250–2,000 penalty output is withdrawn; its numbers remain non-usable history under Sources.
 
 **Entry conditions, tested on the PREVIOUS year (comma 54).** Both must hold:
-1. Revenue or fees, annualised, not above EUR 85,000. With several ATECO codes, add them all together (comma 55(b)). Count on the regime used that year: cash basis for professionals, accrual for an ordinary business (Redditi PF 2026, Fascicolo 3, Quadro LM, citing Circolare 32/E of 5 December 2023).
+1. Revenue or fees, annualised, not above EUR 85,000. With several ATECO codes, add them all together (comma 55(b)). The statutory annualised amount is a condition; this Guide does not implement its prior-regime measurement or annualisation methodology.
 2. Gross spending on employees, collaborators and accessory work not above EUR 20,000.
 
-**Prior-regime recognition source hold.** The exact cash/accrual and annualisation conditions for measuring a prior ordinary-regime year have not been established here. An actual transition-eligibility result depending on that recognition method is nonusable until those conditions are established. Check this point with one of our partner accountants.
+**Prior-regime boundary.** No automatic migration result or cash/accrual instruction is supplied for a prior ordinary-regime year. Establish the applicable revenue definition and annualisation method before a real entry decision that depends on them.
 
 **Exclusions (comma 57).** The regime is closed to:
 - (a) people using a special VAT regime or another flat-rate method of computing income;
-- (b) non-residents, except residents of an EU or EEA state with adequate information exchange who earn at least 75% of their total income in Italy. For VAT, do not infer treatment from income-tax residence eligibility; the EU SME franchise and establishment conditions require their own verification. That cross-border VAT outcome is nonusable here. Check this point with one of our partner accountants.;
+- (b) non-residents, except residents of an EU or EEA state with adequate information exchange who earn at least 75% of their total income in Italy. This income-tax exception supplies no EU-SME VAT franchise or establishment outcome; those outcomes are withdrawn here;
 - (c) people who sell, only or mainly, buildings, building land or new means of transport;
-- (d) people who at the same time hold a stake in a partnership, professional association or family business, or who control, directly or indirectly, an S.r.l. or an associazione in partecipazione whose activity is directly or indirectly linked to their own. A partnership stake must be disposed of by the end of the previous year. The S.r.l. test is run in the year itself and, if failed, ends the regime from the next year (Fascicolo 3, citing Circolare 9/E of 10 April 2019);
-- (d-bis) people who work mainly for a current employer, or one from the two previous tax years, or for parties linked to that employer. This does not apply to someone starting after the compulsory professional traineeship (pratica). Prevalence is tested at the end of each year and bites the next year;
-- (d-ter) people whose employment and similar income (TUIR arts. 49 and 50) in the previous year was above EUR 30,000. For the regime years 2025 and 2026 the limit is EUR 35,000 (L. 207/2024, art. 1, c. 12, as amended by L. 199/2025, art. 1, c. 27). "2025 and 2026" are the years the regime is applied, not the years tested: the law raises the comma 57(d-ter) limit for those years, and the Redditi PF 2026 instructions (Fascicolo 3, Quadro LM, for 2025 income) apply EUR 35,000 to someone entering the regime in 2025, which tests 2024 income. So for 2026, employment income received in 2025 must not exceed EUR 35,000. For 2027, the EUR 30,000 limit applies to 2026 employment income unless a new law raises it. The test does not apply if the job ended. The Agenzia adds that it still applies if, in the year the job ended, the person had pension income or income from another job (Agenzia, "Che cos'e").
+- (d) people who at the same time hold a stake in a partnership, professional association or family business, or who control, directly or indirectly, an S.r.l. or an associazione in partecipazione whose activity is directly or indirectly linked to their own. No disposal-date or control-testing administrative interpretation is supplied here;
+- (d-bis) people who work mainly for a current employer, or one from the two previous tax years, or for parties linked to that employer. This does not apply to someone starting after the compulsory professional traineeship (pratica). No additional administrative prevalence-testing date is supplied here;
+- (d-ter) people whose employment and similar income (TUIR arts. 49 and 50) in the previous year was above EUR 30,000. The actually quoted temporary provision raises the limit to EUR 35,000 for the regime years 2025 and 2026 (L. 207/2024 art.1, current completed quotation). These are the years of applying the regime; the statutory prior-year test therefore measures 2025 employment/similar income for 2026. No historical form-field reading is needed for that distinction. No 2027 threshold is determined here. The test does not apply if the job ended. No specific pension/new-job interpretation of that cessation caveat is supplied here.
 
-**Mixed-contract exception.** INPS Circolare 14/2026 identifies L. 203/2024 art. 17 as an amendment to the exclusion conditions. The mixed-contract exception has not been established here; do not automatically apply the ordinary recent-employer exclusion to an unverified mixed-contract case. Its eligibility outcome is nonusable. Check this point with one of our partner accountants.
+**Mixed-contract exception.** INPS Circolare 14/2026 identifies L. 203/2024 art. 17 as an amendment to the exclusion conditions. The mixed-contract exception is not implemented here. Obtain the actual contract facts; no qualifying/nonqualifying outcome is supplied for that branch, and the ordinary rule must not be used to resolve it by default.
 
-**Specific exclusion-timing hold.** The original partnership-disposal/S.r.l./employer-prevalence timing and ceased-job/pension/new-job guidance above requires its precise operative conditions. Do not treat those unestablished administrative interpretations as usable eligibility outcomes; the statutory comma 57 exclusions still apply. Check this point with one of our partner accountants.
+**Exclusion-timing boundary.** The original disposal/control/prevalence dates and pension/new-job interpretations are withdrawn as operative instructions. Retain the actual participation, control, activity, employment and cessation facts; the supported statutory exclusions remain, but these missing administrative branches have no supplied eligibility result.
 
 **When the regime stops (comma 71).**
 - A condition in comma 54 fails, or an exclusion in comma 57 applies: the regime ends from the FOLLOWING year.
 - Receipts in the year go above EUR 100,000: the regime ends in the SAME year. See "Leaving the regime" below.
 
-**Opting out.** A forfettario may choose ordinary IRPEF and VAT instead. The choice binds for at least three years (comma 70) and is shown in the annual VAT return.
+**Opting out.** A forfettario may choose ordinary IRPEF and VAT instead. The choice binds for at least three years and is communicated with the first annual return filed after it. After the minimum, it remains valid while the chosen ordinary treatment continues concretely (comma70); no specific form-field instruction is supplied.
 
 **Not in scope.** Companies, partnerships and professional associations (see `it-ires-corporate-tax`, `it-irap`).
 
@@ -64,24 +64,22 @@ Related skills, not repeated here:
 
 | Item | Rate or amount | Tax year | Source |
 |---|---|---|---|
-| Entry: previous-year revenue or fees, annualised, all ATECO codes together | not above EUR 85,000 | 2026 | L. 190/2014 art. 1 c. 54(a), https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2014-12-23;190~art1!vig=2026-10-22 |
-| Entry: previous-year gross staff and collaborator costs | not above EUR 20,000 | 2026 | c. 54(b), https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2014-12-23;190~art1!vig=2026-10-22 |
-| Same-year exit: receipts in the year above | EUR 100,000 | 2026 | c. 71, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2014-12-23;190~art1!vig=2026-10-22 |
-| Exclusion: previous-year employment income above (standing figure) | EUR 30,000 | standing | c. 57(d-ter), https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2014-12-23;190~art1!vig=2026-10-22 |
-| The same limit, regime years 2025 and 2026 (tested on 2024 and 2025 employment income) | EUR 35,000 | 2025, 2026 | L. 207/2024 art. 1 c. 12, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2024-12-30;207~art1 ; extended to 2026 by L. 199/2025 art. 1 c. 27, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-12-30;199~art1 |
-| Non-resident EU/EEA: share of total income earned in Italy | at least 75% | 2026 | c. 57(b), L. 190/2014: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2014-12-23;190~art1!vig=2026-10-22 |
-| Substitute tax (replaces IRPEF, regional and municipal surcharges, IRAP) | 15% | 2026 | c. 64, L. 190/2014: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2014-12-23;190~art1!vig=2026-10-22 |
-| Start-up rate, year activity starts and the next four | 5% | 2026 | c. 65, L. 190/2014: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2014-12-23;190~art1!vig=2026-10-22 |
-| INPS cut for artigiani and commercianti who opt in | 35% off the contributions due | 2026 | c. 77, L. 190/2014: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2014-12-23;190~art1!vig=2026-10-22 |
-| 2025 new-business starter seeking the INPS cut for 2026; continuing beneficiaries distinguished below | 28 February 2026; no blanket annual renewal | 2026 | c. 83, L. 190/2014: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2014-12-23;190~art1!vig=2026-10-22 |
-| Stamp duty on an invoice without VAT above EUR 77.47 | EUR 2 per invoice | 2026 | Agenzia, stamp duty on e-invoices (June 2026), https://www.agenziaentrate.gov.it/portale/documents/d/guest/l-imposta_di_bollo_sulle_fatture_elettronichegiugno2026 |
-| Penalty: start-up form silent on the regime, or opt-out not shown in the VAT return | EUR 250 to 2,000 | 2026 | Agenzia, https://www.agenziaentrate.gov.it/portale/regime-forfetario-le-regole-2020-/modalita-di-accesso-al-regime |
+| Entry: previous-year revenue or fees, annualised, all ATECO codes together | not above EUR 85,000 | 2026 | L. 190/2014 art. 1 c. 54(a), https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2014-12-23;190~art1!vig=2026-11-27 |
+| Entry: previous-year gross staff and collaborator costs | not above EUR 20,000 | 2026 | c. 54(b), https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2014-12-23;190~art1!vig=2026-11-27 |
+| Same-year exit: receipts in the year above | EUR 100,000 | 2026 | c. 71, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2014-12-23;190~art1!vig=2026-11-27 |
+| Exclusion: previous-year employment income above (standing figure) | EUR 30,000 | standing | c. 57(d-ter), https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2014-12-23;190~art1!vig=2026-11-27 |
+| The same limit, regime years 2025 and 2026 (tested on 2024 and 2025 employment income) | EUR 35,000 | 2025, 2026 | Actual current temporary provision, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2024-12-30;207~art1!vig=2026-11-27 |
+| Nonresident EU/EEA adequate-information-exchange exception: share of total income produced in Italy | at least 75% | 2026 | c. 57(b), L. 190/2014: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2014-12-23;190~art1!vig=2026-11-27 |
+| Substitute tax (replaces IRPEF, regional and municipal surcharges, IRAP) | 15% | 2026 | c. 64, L. 190/2014: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2014-12-23;190~art1!vig=2026-11-27 |
+| Start-up rate, year activity starts and the next four | 5% | 2026 | c. 65, L. 190/2014: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2014-12-23;190~art1!vig=2026-11-27 |
+| Statutory INPS option for the qualifying business population; not an actual payment/credit result | 35% | 2026 | c.77in the actual historical statutory annotation, https://www.gazzettaufficiale.it/eli/gu/2024/02/21/43/sg/pdf |
+| 2025 new-business starter seeking the INPS cut for 2026; continuing beneficiaries distinguished below | 28 February 2026; no blanket annual renewal | 2026 | INPS 14/2026 section 8, https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2026/02/Circolare_15162/Allegati/16561_Circolare-numero-14-del-09-02-2026.pdf |
 
 **Coefficienti di redditivita (L. 190/2014 allegato 4, as replaced by L. 145/2018 allegato 2).** Taxable income = receipts times the coefficient of the activity's ATECO 2007 group.
 
 | No. | Sector group | ATECO 2007 codes | Coefficient | Source |
 |---|---|---|---|---|
-| 1 | Food and beverage manufacturing | 10-11 | 40% | https://www.agenziaentrate.gov.it/portale/documents/20143/241208/allegato+4.pdf/d69be7fc-b18a-3c73-bd2e-b0f3c1970218 |
+| 1 | Food and beverage manufacturing | 10-11 | 40% | https://www.gazzettaufficiale.it/do/gazzetta/downloadPdf?dataPubblicazioneGazzetta=20250612&edizione=0&estensione=pdf&home=true&numeroGazzetta=134&numeroSupplemento=0&progressivo=0&tipoSerie=SG&tipoSupplemento=GU |
 | 2 | Wholesale and retail trade | 45; 46.2 to 46.9; 47.1 to 47.7; 47.9 | 40% | same |
 | 3 | Street trade in food and drink | 47.81 | 40% | same |
 | 4 | Street trade in other goods | 47.82-47.89 | 54% | same |
@@ -91,30 +89,26 @@ Related skills, not repeated here:
 | 8 | Professional, scientific, technical, health, education, financial and insurance services | 64-65-66; 69-70-71-72-73-74-75; 85; 86-87-88 | 78% | same |
 | 9 | Other economic activities | 01-02-03; 05-06-07-08-09; 12 to 33; 35; 36-37-38-39; 49-50-51-52-53; 58-59-60-61-62-63; 77-78-79-80-81-82; 84; 90-91-92-93; 94-95-96; 97-98; 99 | 67% | same |
 
-Source: the Gazzetta Ufficiale page of L. 145/2018 allegato 2, published by the Agenzia (https://www.agenziaentrate.gov.it/portale/documents/20143/241208/allegato+4.pdf/d69be7fc-b18a-3c73-bd2e-b0f3c1970218), and the same table in the Redditi PF 2026 instructions, Fascicolo 3, Quadro LM.
+Source: the complete printed annex table actually read on 1 December 2026 in the official GU publication of D.Lgs. 81/2025 (annex 4), linked above. Printed cells are the authority; the new ATECO label alone does not determine a coefficient.
 
-**ATECO 2025.** Under D.Lgs. 81/2025 art. 1, until new coefficients based on ATECO 2025 are approved, income is computed with the allegato 4 coefficient for the activity's ATECO 2007 code (D.Lgs. 81/2025, art. 1, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2025-06-12;81~art1!vig=2026-10-22). Quadro LM asks for both: the ATECO 2025 code in LM21 column 4, and the ATECO 2007 code and its coefficient in LM22 columns 1 and 2. To match a 2025 code to its 2007 code, the Agenzia points to ISTAT's conversion page.
+**ATECO 2025.** Under D.Lgs. 81/2025 art. 1, until new coefficients based on ATECO 2025 are approved, income is computed with the allegato 4 coefficient for the activity's ATECO 2007 code (D.Lgs. 81/2025, art. 1, https://www.gazzettaufficiale.it/do/gazzetta/downloadPdf?dataPubblicazioneGazzetta=20250612&edizione=0&estensione=pdf&home=true&numeroGazzetta=134&numeroSupplemento=0&progressivo=0&tipoSerie=SG&tipoSupplemento=GU). The actual return-field/module allocation and code-conversion procedure are not supplied here. No historical LM label is an instruction for PF 2027.
 
 ## The taxable base
 
 **Receipts, cash basis.** Revenue and fees count when received, for businesses as well as professionals (Fascicolo 3, Quadro LM). Costs are not deducted: the coefficient stands in for them.
 
-**Computation (comma 64).** The LM row numbers retained below are historical PF 2026 references for 2025 income, not certified PF 2027 fields for this Guide’s 2026 income. Actual 2026-income return fields, module allocation and credit boxes remain nonusable until the final instructions are established. Check this point with one of our partner accountants.
+**Computation (comma 64).**
 
-**Statutory computation, with the historical row crosswalk:**
-1. For each sector group: receipts x coefficient (LM22 to LM27, column 5). Activities in one group share one row, under the main activity's code. Activities in different groups each get their own row.
-2. Gross income = the sum of the rows (LM34, column 3).
-3. Less compulsory social contributions PAID in the year (LM35). This includes contributions paid for dependent family helpers in an impresa familiare, and for other family helpers where the owner did not recharge them. Any excess over the forfettario income is deducted from total IRPEF income under TUIR art. 10 (LM49).
-4. Net income (LM36).
-5. Less losses brought forward from before the regime, under the ordinary TUIR rules (comma 68; LM37).
-6. Income subject to substitute tax (LM38) x 15% or 5% = substitute tax (LM39).
-7. Reconcile only credits, withholding and acconti actually available and evidenced for the applicable return; the historical LM40/LM41/LM45/LM46/LM47 references do not establish eligibility or a refundable amount. An unestablished credit, consorzio withholding or final-box result is nonusable. Check this point with one of our partner accountants.
+No PF 2027 field/module, credit, withholding-credit, refund or final-box result is supplied. The statutory income computation below is separate from filing implementation:
 
-**Special receipts.** Copyright fees linked to the activity go in column 4 and count at 75%, or 60% if the person is under 35 (Fascicolo 3, citing TUIR art. 54-octies). Maternity allowances count in the base but not toward the EUR 85,000 and EUR 100,000 limits (code 1 in column 7). Amateur sports fees are tax-free up to EUR 15,000 but count in full toward the limits (code 2).
+1. Apply the established ATECO-group coefficient to that group's actual receipts and sum the resulting activity income.
+2. Deduct compulsory social contributions actually paid, including family-helper contributions only under the quoted dependency/no-recharge conditions. Any eligible excess follows the separate TUIR article 10 rule, not a double deduction.
+3. Apply prior pre-regime losses only where their ordinary statutory eligibility and vintage are actually established; no loss amount is invented.
+4. Apply the established 15% or qualifying 5% rate to the resulting taxable income. Actual available payments/credits require their own entitlement and evidence; this Guide supplies no unproved credit or refundable result.
 
-**Special-receipt hold.** The copyright 75%/60%, maternity and sports EUR 15,000 positions and their threshold treatment above are historical notes, not usable filing positions here until their operative conditions and applicable form are established. Check this point with one of our partner accountants.
+**Special receipts.** The former copyright, maternity and sports classification/percentage/threshold treatments are withdrawn. Obtain the receipt's actual nature; no taxable portion, limit treatment or form code is supplied. Original figures remain non-usable history under Sources.
 
-**Property.** Classification of property income and its connection with an activity must be established separately. The former blanket statement that every property owned by a forfettario is outside the regime is not a usable classification. A property outcome is nonusable here until its conditions are established. Check this point with one of our partner accountants.
+**Property.** No blanket owned-property classification or property/activity outcome is supplied. Obtain the actual property, use, income and activity facts; classify them under their complete applicable rules separately.
 
 **Forfettario income still counts** wherever another rule depends on income, for deductions, credits or benefits, including non-tax benefits (comma 75).
 
@@ -125,93 +119,72 @@ Source: the Gazzetta Ufficiale page of L. 145/2018 allegato 2, published by the 
 - (b) the new activity is in no way a mere continuation of earlier employment or self-employment. A compulsory professional traineeship does not count;
 - (c) if the person takes over someone else's business, that business's receipts in the previous year were not above EUR 85,000.
 
-The historical PF 2026 crosswalk records LM21 column 3; it is not a certified PF 2027 field. If one year's income has to be split between a "new" activity at 5% and a second activity at 15%, Quadro LM is filled in twice (two modules).
+No actual return module or field allocation for mixed-rate activities is supplied here; do not use the historical crosswalk as filing instructions.
 
-**INPS for artigiani and commercianti (commi 76 to 84).** The statutory 35% option is established below. The minimale/maternity allocation and reduced-scheme payment amounts remain unverified and nonusable here; do not infer a full pension-year credit from the 35% label. Check this point with one of our partner accountants.
+**INPS for artigiani and commercianti (commi 76 to 84).** The statutory 35% option is established below. No minimale/maternity allocation, reduced payment amount, benefit interaction or pension-month/full-year credit result is supplied. The nominal option does not compute those outcomes.
 
  Forfettari who run a business may ask INPS to compute the artigiani or commercianti contributions on the forfettario income, cut by 35% (comma 77). For 2026, beneficiaries already in the fiscal and contribution regime in 2025 continue if the 2026 tax conditions remain and they have not expressly renounced it. A 2025 new-business starter seeking the benefit for 2026 must apply by 28 February 2026. A 2026 starter must communicate promptly after the registration decision. There is no blanket annual reapplication requirement (INPS Circolare 14/2026, section 8). A late application can take effect only from the following year with a renewed timely declaration and continued eligibility (comma 83). The cut ends from the year after the regime ends, and once someone is back on the ordinary INPS regime they can never use the cut again (comma 82). The cut does not apply to professionals in the gestione separata. Contribution rates, the minimum income base and worked figures for the cut are in `it-inps-artigiani-commercianti`.
 
-**VAT (commi 58 to 60).** A forfettario charges no VAT on domestic sales, deducts no input VAT, keeps no VAT registers and files no annual VAT return. They still number and keep purchase invoices and customs documents. For purchases of goods or services subject to reverse charge under DPR 633/1972 article 17, including intra-EU purchases, comma 58(e-bis) specifically requires payment by the **16th of the second month after each calendar quarter**. Paragraph 60 retains the duty to issue/integrate the invoice and its general following-month deadline for debtor operations; do not replace the specific reverse-charge-purchase deadline with that general sentence. Classify other debtor operations under their applicable rule. The original note says a simplified invoice may be issued whatever the amount (comma 59); the current operational scope of this extension has not been established here and is included in the invoice source hold. The authority's quarterly guidance matches comma 58(e-bis). Source: [Law 190/2014 art.1(58)(e-bis), (59) and (60), current text read 29 October 2026](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2014-12-23;190~art1!vig=2026-10-29).
+**VAT (commi 58 to 60).** A forfettario charges no VAT on domestic sales, deducts no input VAT, keeps no VAT registers and files no annual VAT return. They still number and keep purchase invoices and customs documents. For purchases of goods or services subject to reverse charge under DPR 633/1972 article 17, including intra-EU purchases, comma 58(e-bis) specifically requires payment by the **16th of the second month after each calendar quarter**. Paragraph 60 retains the duty to issue/integrate the invoice and its general following-month deadline for debtor operations; do not replace the specific reverse-charge-purchase deadline with that general sentence. Classify other debtor operations under their applicable rule. No unlimited-amount simplified-invoice implementation is supplied here. The authority's quarterly guidance matches comma 58(e-bis). Source: [Law 190/2014 art.1(58)(e-bis), (59) and (60), actual operative amendment/referenced text read 1 December 2026](https://www.gazzettaufficiale.it/do/gazzetta/downloadPdf?dataPubblicazioneGazzetta=20250612&edizione=0&estensione=pdf&home=true&numeroGazzetta=134&numeroSupplemento=0&progressivo=0&tipoSerie=SG&tipoSupplemento=GU).
 
-**Invoice wording — source hold.** The original template below (RF19, N2.2, causali and BolloVirtuale) is retained for traceability, but its actual XML/wording/stamp-duty output is nonusable pending the competent instructions. It is not a verified invoice generator. Check this point with one of our partner accountants.
+**Invoice implementation boundary.** The old RF19/N2.2/causali/BolloVirtuale template and stamp-duty charging instruction are withdrawn. Do not generate an invoice, select a field/code, add stamp duty or determine its payment/exemption from this Guide. Obtain the applicable complete XML, invoice and stamp rules through `italy-einvoice` before execution. Original tokens and EUR 2 / 77.47 figures remain non-usable history under Sources. The separately proved statutory no-withholding declaration is not a certified invoice template.
 
-Historical template:
-- Tax regime field: "Regime forfettario (art.1, c.54-89, L. 190/2014)" (RF19).
-- Each line: VAT rate "0%", nature "Non soggette - altri casi" (N2.2).
-- Causale: "Operazione effettuata in regime forfettario ai sensi dell'articolo 1, commi da 54 a 89, della Legge n. 190/2014 e successive modificazioni".
-- A professional adds a second causale: "Operazione non soggetta a ritenuta alla fonte a titolo di acconto ai sensi dell'articolo 1, comma 67, Legge n. 190 del 2014 e successive modificazioni". Clients do not withhold tax from forfettario fees (comma 67).
-- For an invoice over EUR 77.47 without VAT, add EUR 2 stamp duty (BolloVirtuale "SI"), included in the invoice total.
+**E-invoicing.** The general forfettario exemption was removed, with extension from 1 January 2024 to the remaining taxpayers. This is not a command to send every healthcare invoice through SdI: D.L. 119/2018 art. 10-bis, as amended by D.Lgs. 81/2025 art. 2, bars electronic invoicing under D.Lgs. 127/2015 art. 1(3) for specified Sistema tessera sanitaria invoices. Establish the healthcare document’s applicable rule first. Those with 2021 receipts above EUR 25,000 had to start on 1 July 2022 (D.L. 36/2022, art. 18(3)). File format, routing and the quarterly stamp-duty payment are in `italy-einvoice`. The statutory amendment, not an unverified older agency page, is relied on for this population.
 
-**E-invoicing.** The general forfettario exemption was removed, with extension from 1 January 2024 to the remaining taxpayers. This is not a command to send every healthcare invoice through SdI: D.L. 119/2018 art. 10-bis, as amended by D.Lgs. 81/2025 art. 2, bars electronic invoicing under D.Lgs. 127/2015 art. 1(3) for specified Sistema tessera sanitaria invoices. Establish the healthcare document’s applicable rule first. Those with 2021 receipts above EUR 25,000 had to start on 1 July 2022 (D.L. 36/2022, art. 18(3)). File format, routing and the quarterly stamp-duty payment are in `italy-einvoice`. The Agenzia's "Semplificazioni e adempimenti" page still contains an older line saying forfettari need not e-invoice. The law and the same page's own list of duties say they must.
-
-**No bookkeeping, no withholding.** Forfettari keep no accounting books (comma 69) and the original text records an ISA reliability-index exemption. That index-duty interpretation is included in the unverified operational scope here and is nonusable until established; it must not be confused with the separate ISA-linked advance-payment population. They do not act as withholding agents, except on employee pay (D.P.R. 600/1973 arts. 23 and 24). They report in the return, in Quadro RS, the payees from whom they withheld nothing.
+**No bookkeeping, no withholding.** The quoted registration/bookkeeping exemption is subject to the retained-document obligations in comma 69, and does not establish non-tax-law book exemptions. No ISA/RS operational exemption or form-field result is supplied; this is separate from the quoted ISA-linked advance-payment population. They do not act as withholding agents, except on employee pay (D.P.R. 600/1973 arts. 23 and 24). The statutory information duty covers payee identity/tax code and amounts; no current RS field or module instruction is supplied.
 
 ## Deadlines and filing
 
-| What | When | Source |
-|---|---|---|
-| Return: Modello Redditi PF, Quadro LM section III (plus RS information, and RR for INPS), filed online | 15 April to 31 October of the year after (historical statutory window only; final 2026-income/PF 2027 deadline is nonusable here) | D.P.R. 322/1998 art. 2(1), https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1998-07-22;322~art2!vig=2026-10-22 |
-| Balance (saldo) for 2026 and first acconto for 2027 | Historical IRPEF pattern: 30 June, or within the next 30 days with a 0.40% surcharge; actual 2027 dates not certified | Agenzia, "Come si paga l'Irpef", https://www.agenziaentrate.gov.it/portale/come-si-paga-l-irpef ; comma 64 applies the IRPEF payment rules |
-| Acconti: apply the actual ISA-linked population rule, not the forfettario label alone | The qualifying population pays 50%/50%; its first-instalment ceiling EUR 103 means total not above EUR 206 is single November payment. Otherwise the general split is 40%/60% | same Agenzia page |
-| Acconto base | 100% of the previous year's tax, or of the lower tax expected | same Agenzia page |
-| INPS artigiani and commercianti contributions under the cut | contribution on the minimale (cut by 35%) and maternity on the four fixed INPS dates; the part above the minimale with the income tax balance and acconti | comma 79; INPS Circolare 35/2016; see `it-inps-artigiani-commercianti` |
-| New application for the INPS cut, distinguished from continuation | 28 February 2026 for the specified 2025 starters; 2026 starters communicate promptly after registration | comma 83 |
-| Payment channel | F24 | Agenzia payment page |
+The completed 2026 payment rules distinguish the general 40%/60% advance split from the qualifying ISA-linked 50%/50% population. At 50%, the first-instalment ceiling EUR 103 corresponds to total advance not above EUR 206 for a single November payment. The forfettario label alone does not establish the ISA-linked population. These are not a certified 2027 schedule; use `it-estimated-tax` only within its actual applicable-year rules.
 
-The forecast method, the minimum below which no acconto is due, the instalment plan and the F24 tax codes for the substitute tax are in `it-estimated-tax`. Do not repeat them from memory.
+INPS application and continuation conditions for the stated 2026 population are set out above. No reduced-scheme minimale/maternity allocation, fixed-date payment schedule, pension credit or actual amount is supplied by the nominal 35% option.
 
-**2027 caveat.** The final PF 2027 fields and filing/payment rules for 2026 income have not been established here. Do not treat 31 October 2027 as a final filing deadline: it is a Sunday; the applicable extension and new-code rules need their actual source. The historical 30 June/30 November payment pattern is not a certified 2027 schedule. These actual filing/payment outputs and 2027 regime figures are nonusable. Check this point with one of our partner accountants.
+No PF 2027 field, online-filing window, payment date/channel, extension, instalment plan or tax code is supplied for 2026 income. The original historical 15 April / 31 October, 30 June / 30 November and 0.40% data are preserved only under Sources as non-usable history. 31 October 2027 is Sunday; that calendar observation does not establish a legal extension. Obtain final applicable rules before filing or paying; ordinary future-source gaps are not a rare referral.
 
 ## Penalties and interest
 
-The base sanctions below describe the pre-2027 rules for violations from 1 September 2024; they are not final penalties for a return due in 2027. Applicable reductions, aggravations and corrective-return conditions must be applied before giving a bill. Unverified later-code outcomes are nonusable. Check this point with one of our partner accountants.
+The base sanctions below describe the pre-2027 rules for violations from 1 September 2024; they are not final penalties for a return due in 2027. Applicable reductions, aggravations and corrective-return conditions must be applied before giving a bill. The quoted no-tax omission range may be increased up to double for a person legally required to keep accounting records; no such client status is assumed. No later-code or final 2027 penalty result is supplied.
 
 | Breach | Penalty | Source |
 |---|---|---|
-| Return not filed | 120% ("centoventi per cento", in words on the page) of the tax due, minimum EUR 250; EUR 250 to 1,000 if no tax is due | D.Lgs. 471/1997 art. 1(1), https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1997-12-18;471~art1!vig=2026-10-22 |
+| Return not filed | 120% ("centoventi per cento", in words on the page) of the tax due, minimum EUR 250; EUR 250 to 1,000 if no tax is due | D.Lgs. 471/1997 art. 1(1), https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1997-12-18;471~art1!vig=2026-11-27 |
 | Income or tax understated | 70% of the extra tax, minimum EUR 150 | D.Lgs. 471/1997 art. 1(2), same URL |
-| Tax paid late or not paid | 25% of the unpaid amount; halved if paid within 90 days; within 15 days, a further cut of one fifteenth per day of delay | D.Lgs. 471/1997 art. 13(1), https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1997-12-18;471~art13!vig=2026-10-22 |
+| Tax paid late or not paid | 25% of the unpaid amount; halved if paid within 90 days; within 15 days, a further cut of one fifteenth per day of delay | D.Lgs. 471/1997 art. 13(1), https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1997-12-18;471~art13!vig=2026-11-27 |
 | False statement of the comma 54, 57 or 65 conditions, where the income assessed is more than 10% above the income declared | the minimum and maximum penalties of D.Lgs. 471/1997 go up by 10% | L. 190/2014 art. 1 c. 74 |
 | Final assessment establishes failure of a comma 54 condition or a comma 57 exclusion | the regime ends from the year after; failure of a 5% condition alone does not establish this separate regime-exit trigger | c. 74 |
-| Start-up form silent on the regime; opt-out not shown in the VAT return | EUR 250 to 2,000 | Agenzia, "Modalita di accesso al regime" |
 
-**Conditions before using the base sanctions.** Under the pre-2027 rules, an omitted return filed after 90 days but within the assessment term and before formal knowledge of controls has the special 75% rule; it is not the ordinary 120% case and the over-90-day omission reduction is unavailable. For inaccuracy, fraud increases the base from one-half to double; specified no-fraud small differences (both below 3% and EUR 30,000) or qualifying timing errors reduce it by one-third. A qualifying pre-control integrative return uses 50%, or EUR 150 without tax; no Treasury loss has its separate EUR 250 rule. Actual eligibility for these alternatives must be established, not inferred from a bank date.
+**Conditions before using the base sanctions.** Under the pre-2027 rules, an omitted return filed after 90 days but within the assessment term and before formal knowledge of controls has the special 75% rule; it is not the ordinary 120% case and the over-90-day omission reduction is unavailable. For inaccuracy, fraud increases the base by an amount ranging from one-half to twice that base; specified no-fraud small differences (both below 3% and EUR 30,000) or a timing error meeting the statutory already-taxed-positive-component condition reduce it by one-third. For that timing branch, the positive component must already have contributed to income in the assessment year or an earlier year; a generic wrong-year label is insufficient. A qualifying pre-control integrative return uses 50%, or EUR 150 without tax; no Treasury loss has its separate EUR 250 rule. Actual eligibility for these alternatives must be established, not inferred from a bank date.
 
 Interest on late payment and voluntary correction (ravvedimento operoso) follow the general rules. They are not set out here.
 
-No shorter assessment period. Comma 74 used to cut the Agenzia's assessment period by one year for a forfettario whose receipts were all e-invoiced. D.Lgs. 148/2026, art. 21(1), removed that sentence with effect from tax year 2026, so 2026 income has the ordinary assessment period. The Agenzia's "Semplificazioni e adempimenti" page still describes the old reduction; the law governs.
+No shorter assessment period. Comma 74 used to cut the Agenzia's assessment period by one year for a forfettario whose receipts were all e-invoiced. D.Lgs. 148/2026, art. 21(1), removed that sentence with effect from tax year 2026, so 2026 income has the ordinary assessment period. The old assessment-reduction sentence is not relied on as current law.
 
 ## Cross-border points
 
-- **Non-residents.** Only EU or EEA residents who earn at least 75% of their total income in Italy can use the regime (comma 57(b)). The EU SME franchise and actual establishment conditions require separate verification; no automatic VAT result follows from this income-tax exception. The unverified VAT outcome is nonusable. Check this point with one of our partner accountants.
+- **Non-residents.** The nonresident exception requires residence in an EU or EEA state that assures adequate information exchange, and at least75%of total income produced in Italy (comma57(b)); the other regime conditions still apply. No EU-SME VAT franchise or establishment result follows from this income-tax exception; no such VAT outcome is supplied.
 - **Selling abroad.** Intra-EU supplies of goods follow D.L. 331/1993 art. 41(2-bis). Services to or from non-residents follow D.P.R. 633/1972 arts. 7-ter and following. Imports and exports follow the general rules, but a forfettario cannot buy VAT-free as a habitual exporter (comma 58). Reverse-charge VAT on purchases covered by comma 58(e-bis), including intra-EU purchases, is self-charged and paid by the 16th of the second month after each calendar quarter. The general comma 60 following-month sentence does not replace that specific rule. Cross-border invoice data go to the SdI (`italy-einvoice`).
 - **Moving to Italy.** Someone using the impatriati regime must check whether it can be combined with the forfettario before choosing: see `it-impatriati`. This combination is nonusable here until its conditions are established. Check this point with one of our partner accountants.
-- **Foreign tax credits.** A historic LM40 reference does not establish an entitlement to credit foreign tax against substitute tax. This special outcome is nonusable until its actual statutory and return conditions are established. Check this point with one of our partner accountants. Treaty points remain in `it-cross-border`.
+- **Foreign tax credits.** No credit of foreign tax against substitute tax is supplied by this Guide or its historic LM40 reference. Obtain actual foreign-tax/income evidence and the complete entitlement rule before any credit. Treaty questions route to `it-cross-border`; no default credit or refund is inferred.
 
 ## Leaving the regime
 
-**Over EUR 85,000 but not over EUR 100,000 in 2026.** The 2026 income stays under the forfettario. The regime ordinario applies from 1 January 2027.
+**Over EUR 85,000 but not over EUR 100,000 in 2026.** Under the quoted 2026 rule, that threshold alone does not end the regime in the same year; the ordinary following-year cessation rule is separate. This does not certify the actual 2027 regime under unread future provisions; no automatic 1 January 2027 result is supplied here.
 
-**Over EUR 100,000 during 2026** (comma 71; Agenzia, "Conseguenze della fuoriuscita"; Circolare 32/E of 5 December 2023, cited in Fascicolo 3):
-- **VAT** is due from the invoice whose payment takes receipts over EUR 100,000, and on every invoice after it. If that invoice was issued earlier without VAT, the seller adds the VAT with a debit note. Invoices issued without VAT before that payment are not corrected. VAT registers start from that point.
-- **Income tax** is computed under the regime ordinario for the WHOLE year, from 1 January. Ordinary records must be set up. The year's income is taxed under progressive IRPEF and the surcharges (`it-income-tax`).
-- **Withholding.** For a professional, the client withholds tax from the fee whose payment crosses the limit and from later fees, not from earlier ones. The professional becomes a withholding agent on payments made after crossing.
+**Over EUR 100,000 during 2026** (comma 71). The regime ceases in the same year, so the ordinary income-tax method applies to that year rather than only the excess. The quoted statute makes VAT due starting with the operations that cause the threshold to be exceeded. This does not establish the unproved payment-date/previously-issued invoice, debit-note, later/earlier invoice, register, input-VAT or withholding transition mechanics. Those operative instructions and the ordinary-individual IRAP-zero conclusion are withdrawn; do not execute them from this Guide.
 
 **After leaving, or in the first ordinary year:**
-- Receipts already taxed under the forfettario are not taxed again, and income that was not yet taxed is caught later (comma 72). Costs incurred during the regime are not deductible later.
-- Input VAT on stock, unused services and capital goods (5 years; 10 for buildings) is adjusted in one go in the first ordinary VAT return (comma 61; Agenzia, "Conseguenze della fuoriuscita").
-- The INPS cut for artigiani and commercianti is lost for good (comma 82).
-- If they opted out, they stay in the ordinary regime for at least three years (comma 70).
-
-**VAT-adjustment source hold.** The exact stock, unused-service, capital-good and five-/ten-year adjustment conditions have not been established here. The original transition reference is preserved, but an actual VAT adjustment amount or entitlement is nonusable. Check this point with one of our partner accountants.
+- Receipts already taxed under the forfettario are not taxed again; relevant previously untaxed income is brought in under comma 72. Regime-period expenses are not deducted later. Apply the actual transition facts, not an assumed duplication.
+- Comma61 refers to a deduction adjustment in the first ordinary-year VAT return. The stock/unused-service/capital-good populations, five-/ten-year limits and full implementation are not supplied; no actual adjustment or recovery amount is established.
+- The statutory INPS option-ending/ordinary-regime consequences above remain within their quoted scope, not a reduced-payment or pension calculation.
+- An ordinary-regime option has the quoted at-least-three-year binding period. No future 2027/2028 code outcome is certified here.
 
 ## Worked examples
 
 ### Example 1: freelance consultant at 15%
 
-Giulia is a management consultant (ATECO 70.22, group 8, coefficient 78%), resident in Italy and in her eighth year of activity, so the 5% rate is over. In 2025 her fees were EUR 58,000, she had no employment income and no staff. She meets the entry test for 2026.
+Giulia is a management consultant (ATECO 70.22, group 8, coefficient 78%), resident in Italy and in her eighth year of activity, so the 5% rate is over. In 2025 her fees were EUR 58,000, she had no employment income and no staff. These facts illustrate the numerical conditions but do not establish every exclusion or any missing prior-regime measurement condition. The computation assumes the complete actual gate has separately been established.
 
-In 2026 she receives EUR 60,000 in fees. She pays EUR 9,000 into the INPS gestione separata during 2026 (her 2025 balance and 2026 acconti). Fees x 78% = EUR 46,800. Less the EUR 9,000 contributions = EUR 37,800. Substitute tax at 15% = EUR 5,670. No IRPEF, no surcharges, no IRAP, no VAT. Her clients withheld nothing, so all EUR 5,670 is paid through the return, less any acconti already paid for 2026. The original 2027 advance worksheet assumes the historical 100% base and a qualifying 50%/50% ISA-linked population: EUR 5,670 gives two amounts of EUR 2,835. The financial inputs do not establish that population. Under the general 40%/60% pattern the same base gives EUR 2,268 and EUR 3,402. Her actual 2027 instalments and the originally stated 30 June/30 November dates are nonusable until the population and 2027 rules are established. Check this point with one of our partner accountants.
+In 2026 she receives EUR 60,000 in fees. She pays EUR 9,000 into the INPS gestione separata during 2026 (her 2025 balance and 2026 acconti). Fees x 78% = EUR 46,800. Less the EUR 9,000 contributions = EUR 37,800. Substitute tax at 15% = EUR 5,670. For that qualifying activity component the substitute tax replaces IRPEF, surcharges and IRAP. No VAT result for an unclassified transaction is inferred. Her clients withheld nothing; the illustrated EUR 5,670 is before actually available acconti/credits, not a certified return balance or payment instruction. The original 2027 advance worksheet assumes the historical 100% base and a qualifying 50%/50% ISA-linked population: EUR 5,670 gives two amounts of EUR 2,835. The financial inputs do not establish that population. Under the general 40%/60% pattern the same base gives EUR 2,268 and EUR 3,402. Her actual 2027 instalments and the originally stated 30 June/30 November dates are nonusable until the population and 2027 rules are established. No actual 2027 payment amount or date is supplied.
 
 ```oa-check
 name: Forfettario consultant, coefficient 78%, EUR 60,000 fees, 15% (2026)
@@ -235,17 +208,17 @@ expected:
 
 ### Example 2: start-up at 5% that crosses EUR 100,000 in October
 
-Marco started as a freelance software developer (ATECO 62.01, group 9, coefficient 67%) in March 2024, with no activity in the three years before and no link to a former employer. 2026 is his third year, so he would pay 5%. His 2025 fees were EUR 80,000, so he entered 2026 in the regime.
+Marco started as a freelance software developer (ATECO 62.01, group 9, coefficient 67%) in March 2024, with no activity in the three years before and no link to a former employer. 2026 is his third year. His 2025 fees were EUR 80,000. The 5% worksheet assumes all remaining startup and entry/exclusion conditions were separately established; those fees alone do not prove that gate.
 
 In 2026 he receives EUR 96,000 by 30 September. On 20 October he is paid EUR 9,000 on an invoice issued in September without VAT. That takes him to EUR 105,000. In November and December he invoices and is paid a further EUR 6,000. Total 2026 receipts are EUR 111,000. He paid EUR 14,000 to the gestione separata in 2026, and his actual deductible business costs were EUR 12,000.
 
-**Example 2 VAT source hold.** The original EUR 3,300 worksheet below preserves the EUR 9,000 September-invoice/October-payment and EUR 6,000 later-receipts facts. The specific debit-note timing, treatment of earlier invoices, withholding transition, input-VAT recovery and ordinary IRAP exclusion on this exit have not been independently established from the cited guidance here. Their actual invoice/payment outputs are nonusable; the numeric block alone does not settle them. Check this point with one of our partner accountants.
+**Example 2 VAT boundary.** The EUR 3,300 output is retained only as the original non-usable arithmetic worksheet. The EUR 9,000 September-invoice/October-payment and EUR 6,000 later-receipt facts remain unchanged. No debit note, actual VAT charge, earlier-invoice treatment, register start, withholding transition, input-VAT recovery or ordinary IRAP-zero outcome is supplied.
 
 **What changes (income-tax method and original conditional VAT worksheet):**
-1. **VAT.** He issues a debit note adding VAT at 22% on the EUR 9,000 invoice, charges VAT on the EUR 6,000 that follows, and opens VAT registers. Output VAT = EUR 3,300. He now recovers input VAT on costs from that point; this example leaves input VAT aside.
-2. **Income tax.** The whole of 2026 moves to the regime ordinario. His professional income is EUR 111,000 received less EUR 12,000 costs = EUR 99,000. Less the EUR 14,000 INPS (TUIR art. 10) = EUR 85,000 taxable. Gross IRPEF at the 2026 bands (23% to EUR 28,000, 33% to EUR 50,000, 43% above) = EUR 28,750. His income is above EUR 50,000, so the self-employed detrazione in TUIR art. 13(5) is nil. Regional and municipal surcharges come on top (`it-income-tax`). As an individual he owes no IRAP (`it-irap`).
+1. **VAT.** The original assumed 22% applied to 9000 + 6000 gives 3300 arithmetically. It is not a proved VAT liability, rate/population determination, debit-note instruction or recovery result. The full block preserves this original arithmetic only.
+2. **Income tax.** The whole of 2026 moves to the regime ordinario. Using the stipulated deductible EUR 12,000 costs, the EUR 111,000 receipts give EUR 99,000. With the EUR 14,000 paid contributions eligible under TUIR art. 10 and not already deducted elsewhere, the illustrated taxable amount is EUR 85,000. This is the supplied-income worksheet, not an assertion that all personal tax facts are complete. Gross IRPEF at the 2026 bands (23% to EUR 28,000, 33% to EUR 50,000, 43% above) = EUR 28,750. His income is above EUR 50,000, so the self-employed detrazione in TUIR art. 13(5) is nil. Regional and municipal surcharges come on top (`it-income-tax`). No ordinary-individual IRAP exemption or actual IRAP amount is established here; see `it-irap` within its actual scope.
 3. **Compared with staying in.** Had he stayed in the regime, the tax would have been (111,000 x 67% - 14,000) x 5% = EUR 3,018.50. Crossing EUR 100,000 costs him the start-up rate for the whole year, not only on the receipts above the limit.
-4. **2027.** He is in the regime ordinario. His 2026 receipts are above EUR 85,000, so the 2026-law previous-year test would bar return in 2027. Actual 2027/2028 eligibility under the new code remains nonusable here until its applicable conditions are established. Check this point with one of our partner accountants.
+4. **2027.** His original 2026 receipts exceed the quoted 85,000 comparison. That arithmetic does not certify actual 2027/2028 eligibility, ordinary-regime or re-entry consequences under an unread future code; no such result is supplied.
 
 ```oa-check
 name: Forfettario start-up at 5% crossing EUR 100,000 mid-year (2026)
@@ -276,54 +249,38 @@ expected:
   forfettario_tax_if_stayed: 3018.50
 ```
 
-IRPEF bands: TUIR art. 11(1) as amended by L. 199/2025 (https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1986-12-22;917~art11!vig=2026-10-22). Detrazione: TUIR art. 13(5) (https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1986-12-22;917~art13!vig=2026-10-22). The 22% VAT rate is the standard rate. Check the rate for the actual service in `italy-vat-return`.
+IRPEF bands: TUIR art. 11(1) as amended by L. 199/2025 (https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1986-12-22;917~art11!vig=2026-11-27). Detrazione: TUIR art. 13(5) (https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1986-12-22;917~art13!vig=2026-11-27). The block's original 22% premise is not a service-rate or exit-VAT determination. Establish the actual transaction/population through `italy-vat-return`; no 3300 liability follows from the numeric block.
 
 ## Ask the client first
 
 Use the existing records first; ask only for facts that are missing.
 
-1. What were your revenue or fees in 2025 (annualised if you started mid-year), all activities together, and how much have you received so far in 2026? (Entry test, the EUR 85,000 and EUR 100,000 limits.)
+1. What were the actual revenue or fees in 2025, all activities together, the actual activity start/end dates and prior regime, and the receipts so far in 2026? Retain the source amounts and records; this Guide does not implement a missing prior-regime annualisation method. (The statutory EUR85,000and EUR100,000conditions remain.)
 2. Which activities do you carry on, under which ATECO codes? (Coefficient group; several rows if the groups differ.)
-3. Did you have a salary or pension in 2025, how much, and has that job ended? Is most of your work for a current or recent employer? (Exclusions d-bis and d-ter.)
+3. Did you have a salary or pension in 2025, how much, and has that job ended? Is most of your work for a current or recent employer, and is there a mixed-contract arrangement? Retain any pension/new-job/cessation facts without resolving the withdrawn interpretation. (Exclusions d-bis and d-ter.)
 4. Do you hold any stake in a partnership, professional association or family business, or control an S.r.l.? (Exclusion d.)
 5. When did you start, and did you do any self-employed or business work in the three years before? Is this a continuation of a former job? (5% rate.)
 6. Are you a business enrolled with INPS as artigiano or commerciante, and have you applied for the 35% cut? How much INPS did you actually pay in 2026? (Deduction and contributions.)
+7. Preserve any special receipt/property, foreign-tax, invoice/payment/exit, stock/capital-good, stamp, form or benefit evidence needed by the withdrawn branches. Obtaining the facts does not itself establish a legal result.
 
 ## Sources
 
-| Source | URL | Read on |
+No source was requested on 3 December. Completed 27 November canonical quotations are reused within their actual scope and precede the later recorded Law 190 loading error. Actual 1 December independent GU/INPS scopes remain their own bounded evidence. None is a claim that the failed AdE/MEF/INPS35/Normattiva units or unread future bodies were recovered.
+
+| Source and actual scope | URL | Read on |
 |---|---|---|
-| L. 190/2014, art. 1, commi 54-89, as in force 22 October 2026 | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2014-12-23;190~art1!vig=2026-10-22 | 2026-10-22 |
-| L. 190/2014, art. 1, as in force 2 January 2027 (commi 54-89 repealed by D.Lgs. 117/2026) | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2014-12-23;190~art1!vig=2027-01-02 | 2026-10-22 |
-| L. 207/2024, art. 1, c. 12 (EUR 35,000 employment-income limit) | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2024-12-30;207~art1 | 2026-10-22 |
-| L. 199/2025, art. 1, c. 27 (extends to 2026 the employment-income limit of L. 207/2024 art. 1 c. 12) | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-12-30;199~art1 | 2026-10-22 |
-| D.Lgs. 81/2025, art. 1 (ATECO 2007 coefficients continue) | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2025-06-12;81~art1!vig=2026-10-22 | 2026-10-22 |
-| D.Lgs. 117/2026, index (Capo XXI "Regime forfetario", from art. 232) | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-06-19;117 | 2026-10-22 |
-| L. 145/2018 allegato 2 (coefficient table), Agenzia copy | https://www.agenziaentrate.gov.it/portale/documents/20143/241208/allegato+4.pdf/d69be7fc-b18a-3c73-bd2e-b0f3c1970218 | 2026-10-22 |
-| Agenzia, Redditi PF 2026 instructions, Fascicolo 3 (Quadro LM), updated 13 May 2026 | https://www.agenziaentrate.gov.it/portale/documents/d/guest/pf3_istruzioni_2026_agg-13-05-2026 | 2026-10-22 |
-| Agenzia, Regime forfetario: Che cos'e (updated 21 July 2026) | https://www.agenziaentrate.gov.it/portale/regime-forfetario-le-regole-2020-/infogen-regime-forfetario-le-regole-2020- | 2026-10-22 |
-| Agenzia, Modalita di accesso al regime | https://www.agenziaentrate.gov.it/portale/regime-forfetario-le-regole-2020-/modalita-di-accesso-al-regime | 2026-10-22 |
-| Agenzia, Semplificazioni e adempimenti | https://www.agenziaentrate.gov.it/portale/regime-forfetario-le-regole-2020-/semplificazioni-e-adempimenti | 2026-10-22 |
-| Agenzia, Conseguenze della fuoriuscita | https://www.agenziaentrate.gov.it/portale/conseguenze-della-fuoriuscita | 2026-10-22 |
-| Agenzia, Fattura elettronica per i forfettari | https://www.agenziaentrate.gov.it/portale/fattura-elettronica-per-i-forfettari | 2026-10-22 |
-| Agenzia, stamp duty on e-invoices (June 2026) | https://www.agenziaentrate.gov.it/portale/documents/d/guest/l-imposta_di_bollo_sulle_fatture_elettronichegiugno2026 | 2026-10-22 |
-| D.Lgs. 148/2026, art. 21 (removes the one-year cut to the assessment period from tax year 2026) | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-08-07;148~art21 | 2026-10-22 |
-| D.L. 36/2022, art. 18 (e-invoicing for forfettari) | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2022-04-30;36~art18!vig=2026-10-22 | 2026-10-22 |
-| Agenzia, Come si paga l'Irpef (updated 12 March 2026) | https://www.agenziaentrate.gov.it/portale/come-si-paga-l-irpef | 2026-10-22 |
-| D.P.R. 322/1998, art. 2 (filing dates) | https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1998-07-22;322~art2!vig=2026-10-22 | 2026-10-22 |
-| D.Lgs. 471/1997, art. 1 (return penalties) | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1997-12-18;471~art1!vig=2026-10-22 | 2026-10-22 |
-| D.Lgs. 471/1997, art. 13 (late payment) | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1997-12-18;471~art13!vig=2026-10-22 | 2026-10-22 |
-| TUIR, D.P.R. 917/1986, art. 11 (2026 IRPEF bands) | https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1986-12-22;917~art11!vig=2026-10-22 | 2026-10-22 |
-| TUIR, art. 13 (detrazioni) | https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1986-12-22;917~art13!vig=2026-10-22 | 2026-10-22 |
-| Agenzia, IRPEF rates (updated 13 January 2026; 2026 middle rate in its note) | https://www.agenziaentrate.gov.it/portale/imposta-sul-reddito-delle-persone-fisiche-irpef-/aliquote-e-calcolo-dell-irpef | 2026-10-22 |
-| INPS Circolare n. 35 of 19 February 2016 (forfettari: 35% cut on the minimale and above, maternity on the fixed dates) | https://www.inps.it/bussola/VisualizzaDoc.aspx?sVirtualURL=%2FCircolari%2FCircolare+numero+35+del+19-02-2016.htm | 2026-10-23 |
-| Law190/2014 art.1(58)(e-bis), (59)–(60), reverse-charge purchases and debtor-operation duties | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2014-12-23;190~art1!vig=2026-10-29 | 2026-10-29 |
+| L190/2014art1 selected current eligibility/rate/exit clauses, completed before the later loading error | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2014-12-23;190~art1!vig=2026-11-27 | 2026-11-27 |
+| L207/2024art1 actual temporary 2025/2026 employment threshold quotation | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2024-12-30;207~art1!vig=2026-11-27 | 2026-11-27 |
+| GU annotation: only the relevant actually read Law 190 paragraphs; historical baseline qualified by later completed amendments | https://www.gazzettaufficiale.it/eli/gu/2024/02/21/43/sg/pdf | 2026-12-01 |
+| D.Lgs.81/2025 actual arts1/2/6 and complete annex4: coefficients, specified VAT purchase deadline and healthcare e-invoice scope | https://www.gazzettaufficiale.it/do/gazzetta/downloadPdf?dataPubblicazioneGazzetta=20250612&edizione=0&estensione=pdf&home=true&numeroGazzetta=134&numeroSupplemento=0&progressivo=0&tipoSerie=SG&tipoSupplemento=GU | 2026-12-01 |
+| D.Lgs148/2026art21: removal of assessment-period reduction from2026 | https://www.gazzettaufficiale.it/eli/gu/2026/08/11/185/so/30/sg/pdf | 2026-12-01 |
+| DL36/2022art18(2)/(3): actual e-invoice extension population/dates | https://www.gazzettaufficiale.it/eli/gu/2022/04/30/100/sg/pdf | 2026-12-01 |
+| INPS 14/2026 section 8: actual 2026 continuation/application/renunciation conditions only, not the unread 2016 circular | https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2026/02/Circolare_15162/Allegati/16561_Circolare-numero-14-del-09-02-2026.pdf | 2026-12-01 |
+| TUIR54: actual ordinary professional income and withholding-year bridge; no invented case facts | https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1986-12-22;917~art54!vig=2026-11-27 | 2026-11-27 |
+| TUIR10/11/13actual contribution deduction,2026bands and relief clauses | https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1986-12-22;917~art10!vig=2026-11-27 and https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1986-12-22;917~art11!vig=2026-11-27 and https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1986-12-22;917~art13!vig=2026-11-27 | 2026-11-27 |
+| Completed advance-payment population/split/first-instalment rule; not a 2027 schedule | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:2001-12-07;435~art17!vig=2026-11-27 and https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2019-10-26;124~art58!vig=2026-11-27 | 2026-11-27 |
+| Actual pre-2027 omission/inaccuracy/payment sanction clauses from completed canonical research, not a final 2027 bill | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1997-12-18;471~art1!vig=2026-11-27 and https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1997-12-18;471~art13!vig=2026-11-27 | 2026-11-27 |
 
-| Official GU annotation of Law 190/2014 commi 54–89 (historical statutory baseline, read only relevant paragraphs; later amendments and reused 27 November evidence control) | https://www.gazzettaufficiale.it/eli/gu/2024/02/21/43/sg/pdf | 2026-12-01 |
-| D.Lgs. 81/2025 art. 1 / annex 4 and art. 6 / healthcare art. 2, actual operative amendment and referenced text | https://www.gazzettaufficiale.it/do/gazzetta/downloadPdf?dataPubblicazioneGazzetta=20250612&edizione=0&estensione=pdf&home=true&numeroGazzetta=134&numeroSupplemento=0&progressivo=0&tipoSerie=SG&tipoSupplemento=GU | 2026-12-01 |
-| D.Lgs. 148/2026 art. 21, assessment-period reduction removed from 2026 | https://www.gazzettaufficiale.it/eli/gu/2026/08/11/185/so/30/sg/pdf | 2026-12-01 |
-| D.L. 36/2022 art. 18(2)–(3), general e-invoicing extension | https://www.gazzettaufficiale.it/eli/gu/2022/04/30/100/sg/pdf | 2026-12-01 |
+Not yet confirmed, and not usable: prior-regime revenue/annualisation implementation; AA9/opt-out fine; disposal/control/prevalence/pension/new-job interpretations; mixed-contract eligibility; special-receipt/property classification; reduced-INPS payments/benefit/pension credits; XML/RS/ISA/unlimited simplified-invoice implementation; stamp charge/payment/exemptions; exit invoice/VAT/withholding/ordinaryIRAP mechanics; actual VAT adjustments; foreign-tax credit; finalPF2027fields/modules/dates and future recodification outcomes. The supported statutory conditions do not supply those withdrawn results.
 
-| INPS Circolare 14/2026, section 8: continuation, new application and renunciation | https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2026/02/Circolare_15162/Allegati/16561_Circolare-numero-14-del-09-02-2026.pdf | 2026-12-01 |
-
-Not yet confirmed: (1) no Agenzia circular or FAQ read states in terms which employment-income year the EUR 35,000 limit tests; the reading above rests on the law text and the Fascicolo 3 instructions; (2) the text of D.Lgs. 117/2026 Capo XXI (Normattiva did not return the article text), so whether the 2027 regime keeps the same figures; (3) the 2027 filing and payment dates under the new consolidated codes; (4) whether the impatriati regime can be combined with the forfettario. In addition, the operational source holds and specific nonusable outcomes above remain unresolved; none is silently marked verified.
+Non-usable history, not instructions: AA9/opt-out EUR250–2000; stamp EUR2/77.47/BolloVirtuale,RF19,N2.2and prior causali; copyright75%/60%and under35,maternity threshold notes and sports15000; prior LM21columns3/4,LM22–27including columns1/2/4/5/7,LM34–41/45–47/49,RS/RRand split modules;15April/31October,30June/30November/0.40%and31October2027Sunday; five-/ten-year VAT-adjustment references. Actual2027payment/filing or future-law consequences are not supplied. Historical source locators, dates and failed-request metadata remain privately preserved; no alternative recovery was made.
