@@ -20,7 +20,7 @@ type: filing-howto
 
 How to set up a business in Italy: which legal form to pick, the steps from the deed to the Registro delle Imprese, the capital that must be paid in, the VAT number (partita IVA), the ATECO activity code, the INPS and INAIL registrations, and the duties that start once the business exists. Figures here concern 2026 formation. A company's IRES period follows the financial/management year fixed by law or its deed; the calendar year is the statutory fallback where that period is not fixed or spans two or more years (TUIR art. 76). The formation articles were read in their text in force on 1 December 2026. Current chamber instructions support the books concession-tax amounts and payment routes. This is a formation method, not a complete tax-return or foreign-founder eligibility determination.
 
-**Execution boundary.** Use the supported cash-capital, deed and registration method below. Deed-specific registration-tax classification and amounts, and the ordinary company IRAP filing deadline, are withdrawn from its executable outputs. Establish a separately supported tax calculation before paying the deed tax and a separately supported filing instruction for the actual company period before filing IRAP. No figure, exemption or deadline may be inferred from this Guide for those two purposes.
+**Execution boundary.** Use the supported cash-capital, deed and registration method below. Deed-specific registration-tax classification and amounts, and the ordinary company IRAP filing deadline, are withdrawn from its executable outputs. Establish a separately supported tax calculation before paying the deed tax and a separately supported filing instruction for the actual company period before filing IRAP. No figure, exemption or deadline may be inferred from this Guide for those two purposes. The other ordinary outcomes explicitly withheld below—an all-in price, VAT/SdI execution, beneficial-owner filing, bank timing/provider selection, a foreign tax-ID application route and INAIL coverage—also require separate completed instructions before use.
 
 
 Tax detail lives in other Guides: income tax for individuals and partners in `it-income-tax`, IRAP in `it-irap`, VAT returns in `italy-vat-return`, e-invoicing in `italy-einvoice`, and INPS contributions in `it-inps-contributions`. Where no official page prints a number, this Guide says so and gives none.
@@ -151,7 +151,7 @@ The steps below are for an S.r.l. A ditta individuale skips Steps 2 to 5: it reg
 
 #### Step 7: INPS and INAIL Registration
 
-- **INPS and INAIL Registration.** ComUnica also carries the INPS and INAIL registrations. ComUnica can carry the relevant business INPS/INAIL applications, but does not make every owner, director or worker automatically insurable in the same fund. Establish the activity, working role, cassa and existing cover first; ordinary professional and director GS conditions are addressed in `it-inps-contributions`, and Art/com conditions in `it-inps-artigiani-commercianti`. Confirm the activity-specific INAIL obligation before filing; this Guide does not determine its coverage or rates.
+- **INPS and INAIL Registration.** ComUnica also carries the INPS and INAIL registrations. ComUnica can carry the relevant business INPS/INAIL applications, but does not make every owner, director or worker automatically insurable in the same fund. Establish the activity, working role, cassa and existing cover first; ordinary professional and director GS conditions are addressed in `it-inps-contributions`, and Art/com conditions in `it-inps-artigiani-commercianti`. The activity-specific INAIL coverage and rate outcome is withheld. ComUnica routing does not establish insurance cover; complete the separate activity/worker coverage assessment before an INAIL filing.
 
 #### Step 8: Tassa di Concessione Governativa
 
@@ -208,10 +208,10 @@ This Guide gives no verified all-in notary/chamber/registration-tax/stamp-duty/P
 | Bilancio (annual accounts) | Approved by the shareholders within 120 days of the year end, or up to 180 days where the statuto allows it for the reasons in art. 2364; filed within 30 days of approval (art. 2435) | Registro delle Imprese |
 | IRES return (Modello Redditi SC) | Current art. 2(2) gives IRES the last day of the tenth month after period-end; 31 October is the unadjusted calendar-year reference, not a verified final 2027 filing date; apply the actual period and any applicable non-working-day extension before filing. | Agenzia delle Entrate / D.P.R. 322/1998 |
 | Ordinary company IRAP return | **Deadline withheld.** This Guide supplies no executable company IRAP filing date or deadline formula. Establish the applicable return instruction for the actual company period before filing; the IRES row and a cross-reference to `it-irap` do not establish this separate result. | Separate supported company IRAP filing instruction required |
-| IVA settlements and annual return | Establish the applicable settlement frequency and annual-return duties in `italy-vat-return`; this is not a complete VAT timetable | Agenzia delle Entrate |
-| E-invoices | Establish the applicable SdI obligation and exceptions in `italy-einvoice`; do not infer that every invoice follows the same route | Agenzia delle Entrate |
+| IVA settlements and annual return | Standalone VAT execution/timetable withheld here. Use a separately completed instruction in `italy-vat-return` for the actual taxpayer and period; a cross-reference supplies no filing result by itself. | Agenzia delle Entrate |
+| E-invoices | Standalone SdI execution withheld here. Use the actual applicable instruction and exceptions in `italy-einvoice`; no universal every-invoice duty is supplied by this formation method. | Agenzia delle Entrate |
 | Diritto annuale | New registration: pay with the application or within 30 days of transmission. For existing entries follow the first income-tax-advance calendar, including applicable 2026 extensions; confirm the competent chamber's schedule | Camera di Commercio; current Emilia 2026 instructions |
-| Titolare effettivo (beneficial owner register) | The original 30-day-change note is not usable as a current filing instruction: operative register/suspension conditions have not been established here. Check this point with one of our partner accountants. | Camera di Commercio |
+| Titolare effettivo (beneficial owner register) | Filing result withheld. The original 30-day-change note is historical and non-usable; no current submission, suspension/restart conclusion or deadline is supplied. Complete the actual register-status and filing instruction before submitting. | Camera di Commercio |
 | Shareholding / libro soci updates | For S.r.l., the former mandatory libro soci entry was abolished: use Registro delle Imprese publicity under art. 2470, including the 30-day deposit rule for the authenticated transfer and sole-member changes. S.p.A. book/transfer execution and alternative transfer routes need a separate check | Registro delle Imprese / notary |
 | Concession tax on books | 16 March each year (section "Registration Process", Step 8) | Agenzia delle Entrate |
 
@@ -227,7 +227,7 @@ This Guide gives no verified all-in notary/chamber/registration-tax/stamp-duty/P
 
 #### Common Banks
 
-- **Common banks.** The original illustrative list was Intesa Sanpaolo, UniCredit, BNL (BNP Paribas), Banca Sella, Qonto and Finom. Their current entity eligibility, products, prices and opening times have not been established; this is not a current recommendation or availability claim. Check this point with one of our partner accountants before using that list to select a provider.
+- **Common banks.** The original illustrative list was Intesa Sanpaolo, UniCredit, BNL (BNP Paribas), Banca Sella, Qonto and Finom. Their current entity eligibility, products, prices and opening times have not been established; this is not a current recommendation or availability claim. The names are historical labels only: no current eligibility, availability, price or provider recommendation is supplied. Obtain actual bank terms before choosing a service.
 
 ### Foreign Founder Considerations
 
@@ -237,9 +237,9 @@ This Guide gives no verified all-in notary/chamber/registration-tax/stamp-duty/P
 | Physical presence required? | Physical presence is not universally required: qualifying cash-only Italian-seat S.r.l./S.r.l.s. deeds can use statutory videoconference. Eligibility and a particular foreign power of attorney still require the notary's check |
 | Apostille requirements | Not every foreign document necessarily needs an apostille or the same translation procedure. The original blanket answer is not usable; treaty, origin, document and notary requirements must be established |
 | Foreign ownership restrictions | The original blanket 'none' is not usable: establish the founder's applicable nationality/reciprocity/treaty, residence and sector conditions separately |
-| Codice fiscale for foreigners | The original consulate/AdE route is retained as an unverified operational note, not a completed application instruction |
+| Codice fiscale for foreigners | Ordinary application route withheld. The original consulate/AdE note is historical and unverified; no channel, document list or completed submission procedure is supplied |
 
-Except for the quoted statutory video-deed exception, the foreign-founder operational answers above are **not usable** to establish eligibility, document formalities or a filing route. Check this point with one of our partner accountants.
+The particular founder's nationality/status, reciprocity/treaty eligibility and foreign-document or power-of-attorney formalities remain specific specialist questions. The statutory video-deed exception does not settle those facts. Check this point with one of our partner accountants. The ordinary foreign tax-ID application procedure is separately withdrawn: the historical consulate/AdE note supplies no usable application instruction.
 
 ### Common Mistakes and Refusals
 
@@ -316,11 +316,11 @@ expected:
 
 ## When to refuse or refer
 
-- Regulated activities (banking, insurance, investment services, professions with their own registers and funds): refer to a specialist.
-- Contributions in kind, valuations and reports on assets contributed: refer to the notary and a commercialista; this Guide does not cover the valuation rules.
+- Regulated activities (banking, insurance, investment services, professions with their own registers and funds): Check this point with one of our partner accountants.
+- Contributions in kind, valuations and reports on assets contributed: Check this point with one of our partner accountants. The required notarial/valuation execution is outside the ordinary cash-formation method.
 - For any all-in cost quote, obtain an itemised notary/chamber calculation. The deed-specific registration-tax classification and amount are withheld outputs: obtain a separately supported deed-specific tax calculation before payment.
-- Apply the company/director digital-domicile duties supported above. The beneficial-owner register's operational/suspension conditions remain non-usable here. Check this point with one of our partner accountants.
-- A foreign parent setting up a branch or subsidiary, or a founder moving to Italy: refer for tax residence and permanent establishment advice.
+- Apply the supported company/director digital-domicile duties above. The ordinary beneficial-owner filing result is withdrawn; complete the actual register-status and submission instruction separately before filing.
+- A foreign parent setting up a branch or subsidiary, or a founder moving to Italy, needs specific tax-residence/permanent-establishment analysis. Check this point with one of our partner accountants.
 
 ## Sources
 
@@ -361,7 +361,9 @@ The original 14 November source index is preserved as history, not treated as re
 | Civil Code art. 2463-bis. Read for the EUR 10,000 and EUR 1 capital rules | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2463bis!vig= | 2026-11-14 |
 | Agenzia, form AA7/10. Read for the company start-of-activity form | https://www.agenziaentrate.gov.it/portale/web/guest/schede/istanze/aa7_10/schedainfo-aa7_10 | 2026-11-14 |
 
-Not yet confirmed: the original 1 to 3 week formation/bank estimate and other legacy duration ranges; foreign-founder eligibility/documents/consular application routes; an executable all-in cost quote; particular compliant guarantee replacement; beneficial-owner register operational conditions; activity-specific INAIL coverage; and final 2027 fees/forms/calendars. These outcomes are not usable from this Guide. Check this point with one of our partner accountants.
+Not yet confirmed: particular compliant guarantee replacement, actual foreign-founder nationality/reciprocity/treaty eligibility and foreign-document formalities, specialist asset valuation, regulated activities and branch/permanent-establishment execution. These specific specialist outcomes remain non-usable. Check this point with one of our partner accountants.
+
+Withdrawn ordinary outcomes: an all-in price; the original formation/bank service-time estimates and provider-selection result; standalone VAT/SdI execution; beneficial-owner filing/status/deadline; the ordinary foreign tax-ID application procedure; and activity-specific INAIL coverage/rates. Final 2027 fees/forms/calendars also are not established. No executable price, service promise, filing instruction, coverage conclusion or provider recommendation is supplied for these branches. Use separately completed instructions for the actual entity, activity and period before executing; the historical inputs below remain scenario data only.
 
 Withdrawn ordinary outputs: deed-specific registration-tax classification/amount and the ordinary company IRAP filing deadline. No payment amount, tax-exemption decision or company IRAP return date is supplied for these branches. Their topics remain here for separate completion; no accountant-referral label establishes either missing result.
 
