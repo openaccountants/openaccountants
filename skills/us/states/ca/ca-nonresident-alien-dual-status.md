@@ -6,14 +6,16 @@ jurisdiction: US-CA
 tax_year: 2026
 last_updated: 2026-12-03
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
-tier: 2
+tier: 1
+reviewed_by: "Raz Gasparyan"
+reviewed_on: 2026-12-03
 domain: income-tax
 type: situation-rules
 ---
 
 # California return of a federal nonresident alien or dual-status filer (tax year 2026)
 
-> **Source-cited draft.** Built from the FTB's 2025 Form 540NR and Form 540 booklets (the 2026 booklets were not yet published), FTB Pub. 1031 (Guidelines for Determining Resident Status), Pub. 1001 (Supplemental Guidelines to California Adjustments), Pub. 1067 (Guidelines for Filing a Group Form 540NR), form FTB 3519 and the FTB's 2026 rate schedules and Tax News of October 2026, read on 2026-12-03. No accountant has reviewed it.
+> **Source-cited, accountant-approved.** Built from the FTB's 2025 Form 540NR and Form 540 booklets (the 2026 booklets were not yet published), FTB Pub. 1031 (Guidelines for Determining Resident Status), Pub. 1001 (Supplemental Guidelines to California Adjustments), Pub. 1067 (Guidelines for Filing a Group Form 540NR), form FTB 3519 and the FTB's 2026 rate schedules and Tax News of October 2026, read on 2026-12-03. Reviewed and approved by Raz Gasparyan on 2026-12-03.
 
 **Answer first.** California does not use the federal alien rules to decide whom it taxes. Whether a person is a California resident is decided under California's own test: presence in California for other than a temporary or transitory purpose, or domicile in California (FTB Pub. 1031). A federal nonresident alien, filing Form 1040-NR, can therefore be a full-year California resident who files **Form 540** on income from **all sources worldwide**. A person who was a California resident for part of the year, or not at all but had California-source income, files **Form 540NR**, where income from all sources still sets the tax rate. In both forms California adds back what the federal return leaves out: foreign income of a nonresident alien, and income a U.S. tax treaty excludes, unless the treaty **specifically** excludes the income from state tax; generally it does not. After a federal Form 1040-NR, the 540NR instructions limit the California filing status to single, married/RDP filing separately or qualifying surviving spouse/RDP: **not** joint, and **not** head of household. On Form 540 the same result follows from the rule that California filing status usually matches the federal one, and from the head of household bar for anyone who was a nonresident alien during the year.
 
