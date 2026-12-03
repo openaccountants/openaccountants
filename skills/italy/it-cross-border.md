@@ -1,10 +1,10 @@
 ---
 name: it-cross-border
-description: "Italy cross-border tax for tax year 2026: who is resident (TUIR art. 2 as reformed from 2024, 183 days counting part days, civil-law residence, domicile as the centre of personal and family relations, physical presence; company residence under art. 73), AIRE registration, arriving under the impatriati regime, the EUR 300,000 flat tax on foreign income and the 7% pensioners' option, leaving (exit tax under art. 166 for companies and anyone carrying on a business), non-residents with Italian income, withholding on outbound dividends, interest, royalties and fees, and the foreign tax credit (art. 165). Trigger on moving to Italy, leaving Italy, non-resident Italy, expat Italy, Italian tax residence, AIRE, exit tax Italy, imposizione in uscita, digital nomad Italy, ritenuta non residenti. Out of scope (see sibling skills) it-impatriati (full regime rules), it-income-tax, italy-payroll, it-inps-contributions, italy-transfer-pricing, italy-crypto-tax."
-version: 1.1
+description: "Italy cross-border tax for tax year 2026: who is resident (TUIR art. 2 as reformed from 2024, 183 days counting part days, civil-law residence, domicile as the centre of personal and family relations, physical presence), AIRE registration, arriving under the impatriati regime, the flat-tax framework (no actual move-cohort selection supplied) and the 7% pensioners' option, leaving (exit tax under art. 166 for companies and anyone carrying on a business), non-residents with Italian income, withholding on outbound dividends, interest, royalties and fees, and the foreign tax credit (art. 165). Trigger on moving to Italy, leaving Italy, non-resident Italy, expat Italy, Italian tax residence, AIRE, exit tax Italy, imposizione in uscita, digital nomad Italy, ritenuta non residenti. Out of scope (see sibling skills) it-impatriati (full regime rules), it-income-tax, italy-payroll, it-inps-contributions, italy-transfer-pricing, italy-crypto-tax."
+version: 1.2
 jurisdiction: IT
 tax_year: 2026
-last_updated: 2026-12-01
+last_updated: 2026-12-03
 type: situation-rules
 category: cross-border
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
@@ -16,7 +16,7 @@ domain: cross-border
 
 > **General reference only.** This skill is general tax reference material for AI-assisted work. It has not been reviewed for any specific person's facts. Do not rely on it to file, pay or take a tax position without review by a qualified Italian professional (commercialista).
 
-**Unverified ordinary decisions.** The company-residence criteria and resident-company worldwide-income statement below remain unverified; do not decide residence from them. Exact flat-tax cohort boundary dates and the ordinary return/withholding-agent compliance details expressly held below are also nonusable. The quoted individual-residence, source-income and foreign-credit rules are separate from those gaps.
+**Ordinary decisions not supplied.** This Guide does not determine company residence or its worldwide-income scope, select an actual flat-tax move cohort, decide a nonresident’s return obligation or exemption, give the final filing calendar/channel for 2026 income in 2027, or provide withholding-agent remittance/reporting compliance. Those outcomes have been withdrawn from the usable method. The supported individual-residence, source-income, conditional exit-tax and foreign-credit rules below remain separate.
 
 This skill is the hub for what changes when a person or a company crosses Italy's border. It summarises the rules and links to the detailed skills in this pack rather than repeating them. Individual IRPEF uses the calendar year; a company may have another tax period, so use its applicable period rather than assuming a calendar year. The authority is the Agenzia delle Entrate. Currency is the euro.
 
@@ -46,29 +46,21 @@ Any one test is enough. A presence count above half the year, with part days cou
 
 An Italian citizen transferring residence from an Italian municipality abroad must declare the move to the Italian consulate for the new area **within 90 days** of arrival (L. 470/1988 art. 6 comma 1). A change of address abroad is declared within 90 days as well (comma 3). The registry presumption above runs on the municipal population register, so the register entry matters. The declaration must identify the Italian-citizen family members concerned and include evidence of residence in the consular district. Under 6(9-bis), effects run from filing unless the move declaration was already made to the last Italian municipality; do not assume backdating to arrival. AIRE registration alone does not make a person non-resident: the presence, domicile and civil-law residence tests still apply.
 
-### Companies (TUIR art. 73 comma 3, from 2024)
+### Companies: residence decision not supplied
 
-**Company source hold:** the original registered-office/effective/day-to-day management and foreign-holding presumption tests below are retained as unverified working references. Do not use them to determine company residence; the operative article 73 conditions remain unverified here.
-
-A company or entity is Italian resident if, for most of the tax period, it has in Italy any of:
-
-- its **registered office** (sede legale);
-- its **place of effective management** (sede di direzione effettiva): the continuous and coordinated taking of strategic decisions about the company as a whole;
-- its **day-to-day management** (gestione ordinaria in via principale): the continuous and coordinated carrying out of current management acts.
-
-Foreign companies that control an Italian company are presumed resident (rebuttable) if they are themselves controlled from Italy or if most of their board are Italian residents (art. 73 comma 5-bis).
+No corporate residence or worldwide-income conclusion is provided here. The original registered-office, effective-management, day-to-day-management and foreign-holding-presumption topics remain outside the usable decision method. Establish the company’s actual tax status independently before applying the conditional business-exit calculation below; moving an office alone is not a residence determination.
 
 ## Rates, bands and thresholds
 
 | Item | Figure | Tax year | Source |
 |---|---|---|---|
-| IRPEF bands (residents and non-residents alike): up to EUR 28,000 | 23% | 2026 | https://www.agenziaentrate.gov.it/portale/imposta-sul-reddito-delle-persone-fisiche-irpef-/aliquote-e-calcolo-dell-irpef |
+| IRPEF bands (residents and non-residents alike): up to EUR 28,000 | 23% | 2026 | https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1986-12-22;917~art11!vig=2026-11-27 |
 | IRPEF, EUR 28,001 to 50,000 | 33% (35% in 2024 and 2025) | 2026 | same |
 | IRPEF, above EUR 50,000 | 43%; tax on the first 50,000 is EUR 13,700 | 2026 | same |
 | IRES (corporate income tax) | 24% | 2026 | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art77!vig=2026-12-01 |
 | Impatriati regime (arrivals from 2024): share of qualifying income taxed | 50% (40% with a minor child) | 2026 | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2023-12-27;209~art5!vig=2026-12-01 |
 | Impatriati yearly cap on qualifying income | EUR 600,000 | 2026 | same |
-| Flat tax on foreign income (article 24-bis); exact move-cohort boundaries held | EUR 300,000 a year, plus EUR 50,000 per qualifying family member in the current text; exact entry/cohort dates remain unverified and nonusable (historical EUR 200,000 and EUR 25,000 preserved) | 2026 | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art24bis!vig=2026-12-01 and https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-12-30;199 (art. 1 commi 25 and 26) |
+| Flat tax on foreign income (article 24-bis); exact move-cohort boundaries held | EUR 300,000/year and EUR 50,000 per qualifying family member in the quoted text; no amount is selected for an actual move without independently established cohort eligibility (historical EUR 200,000/EUR 25,000 retained) | 2026 | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art24bis!vig=2026-12-01 |
 | Pensioners' option (art. 24-ter): substitute tax on all foreign income | 7% | 2026 | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art24ter!vig=2026-12-01 |
 | Exit tax (art. 166) | No separate rate: the gain is taxed at the taxpayer's normal rate (IRES 24% for a company). For sole traders and partnerships, comma 13 applies the separate-taxation rules of TUIR art. 17 comma 1 letters g) and l) | 2026 | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art166!vig=2026-12-01 |
 | Exit tax instalments (move to an EU or listed EEA state) | 5 equal annual instalments, interest on instalments after the first | 2026 | same |
@@ -94,7 +86,7 @@ A specific treaty rate, eligibility or tie-breaker result is not established by 
 
 ## The base
 
-**Residents: worldwide income.** Under the ordinary individual IRPEF rule, residents include all possessed income and nonresidents only Italian-source income. The original corresponding resident-company/worldwide statement is unverified with the company source hold; do not infer company coverage from the individual article 3 quote. Ordinary IRPEF does not wait for remittance. Special exemption/final/substitute-tax regimes require their own conditions. The nearest thing is the art. 24-bis flat tax, which replaces tax on foreign income with a fixed yearly amount.
+**Residents: worldwide income.** Under the ordinary individual IRPEF rule, residents include all possessed income and nonresidents only Italian-source income. No resident-company worldwide-income determination is supplied; individual article 3 is not a corporate scope rule. Ordinary IRPEF does not wait for remittance. Special exemption/final/substitute-tax regimes require their own conditions. The nearest thing is the art. 24-bis flat tax, which replaces tax on foreign income with a fixed yearly amount.
 
 **Non-residents: Italian-source income only** (TUIR art. 23). The main items treated as produced in Italy:
 
@@ -113,7 +105,7 @@ Pensions, end-of-service payments and royalties paid by Italian payers are Itali
 **Inbound regimes in one paragraph each.** Full rules, codes and edge cases are in the `it-impatriati` skill.
 
 - *Impatriati (D.Lgs. 209/2023 art. 5, arrivals from 2024).* Employment and professional income produced in Italy counts at 50% (40% with a minor child resident in Italy), up to EUR 600,000 a year, for the year of the move and the next four. Conditions: not resident in the three prior years (six or seven if staying with the same employer or group), commitment to stay at least four years (or the benefit is clawed back with interest), work done in Italy for most of the year, and high qualification under D.Lgs. 108/2012 and 206/2007 (or applied AI research). Business/investment/foreign-produced income is not in the listed relief income. Any degree alone is not the statutory qualification; apply the precise definitions and group-control tests. Statutory EU-aid conditions apply where relevant; EUR 600000 is an income limit, not an independently proven aid cap. A specific unresolved aid/qualification outcome is nonusable. Check this point with one of our partner accountants.
-- *Flat tax for new residents (article 24-bis).* Current statutory amounts are EUR 300000/year and EUR 50000 for each qualifying article 433 family member; historical amounts EUR 200000/EUR 25000 and EUR 100000/EUR 25000 are retained for their cohorts. The original boundary labels 1 January 2026/10 August 2024 require the Civil Code 43 residence/commencement chain and are unverified, nonusable here. Do not select a cohort from those labels. At least 9 of 10 prior tax periods must be nonresident; foreign qualifying-holding gains in the first 5 periods remain ordinary. Each added family member independently meets eligibility. Statutory paragraph 3 provides favourable specific interpello before option; the option starts from the move period, lasts at most 15 periods, and payment is one amount by the income-tax balance date, nondeductible. Actual implementation is held if unverified. Country exclusions restore ordinary tax/foreign-credit treatment only for those countries. Main-optant revocation/loss extends to family members; a family member's payment failure does not by itself end the main option. Omitted/partial/late payment can end effects; prior years stand and revocation/loss bars a new option.
+- *Flat tax for new residents (article 24-bis).* The quoted text contains EUR 300000/year and EUR 50000 for a qualifying article 433 family member; historical figures EUR 200000/EUR 25000 and EUR 100000/EUR 25000 remain recorded. This Guide does not select which amount applies to an actual move. Historical date inputs only: 1 January 2026 and 10 August 2024. Neither date is supplied as an operative cohort boundary. At least 9 of 10 prior tax periods must be nonresident; foreign qualifying-holding gains in the first 5 periods remain ordinary. Each added family member independently meets eligibility. Statutory paragraph 3 provides favourable specific interpello before option; the option starts from the move period, lasts at most 15 periods, and payment is one amount by the income-tax balance date, nondeductible. Actual implementation is held if unverified. Country exclusions restore ordinary tax/foreign-credit treatment only for those countries. Main-optant revocation/loss extends to family members; a family member's payment failure does not by itself end the main option. Omitted/partial/late payment can end effects; prior years stand and revocation/loss bars a new option.
 - *Pensioners' option (art. 24-ter).* Foreign-pension holders who move to a town of up to 30,000 inhabitants in certain southern regions (or listed earthquake towns), and who were not resident in the five previous years and move from a country with an administrative cooperation agreement, can pay 7% on all foreign income for the move period and the next 9 periods. The option is made in the move-year return; one balance-date payment is nondeductible. Missing requirements end effects; the statutory late-payment rescue requires payment by the next period's balance deadline with penalty/interest. Revocation/loss prevents a new option. Country exclusions restore ordinary tax/credit only for those countries.
 
 **Leaving: the exit tax** (TUIR art. 166). It applies to "soggetti che esercitano imprese commerciali": companies, and also individuals and partnerships that carry on a commercial business. The charge arises when such a taxpayer moves tax residence abroad, transfers assets to an exempt foreign branch, moves a whole Italian permanent establishment abroad, transfers Italian-PE assets to the foreign head office or another foreign PE, or makes the listed foreign merger, demerger or contribution transfer. The taxable amount is the difference between the market value and the tax cost of the assets and liabilities that do not stay in an Italian permanent establishment, valued at arm's length and including goodwill. For a residence move with no remaining Italian PE, paragraph 6 first offsets losses against the last-period income without the article 84 cap, then the excess against the exit gain without that cap. A remaining PE, branch transfer or merger has its own loss-ordering/allocation branch; do not generalise the no-PE result. Suspended reserves are taxed under paragraph 5 only within its cases and to the extent not reconstructed in an Italian PE; do not automatically tax every reserve.
@@ -127,22 +119,20 @@ The separate-taxation computation for sole traders/partnerships under article 17
 | What | When | Source |
 |---|---|---|
 | AIRE declaration after moving abroad (Italian citizens) | Within 90 days of arrival, to the consulate | L. 470/1988 art. 6, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1988-10-27;470~art6!vig=2026-12-01 |
-| Individual income tax return (Redditi PF), residents and non-residents | Online between 15 April and 31 October of the following year (31 October 2027 is only the original nominal date and is a Sunday; actual 2027 holiday/code/form deadline is unverified and nonusable) | D.P.R. 322/1998 art. 2 comma 1, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1998-07-22;322~art2!vig=2026-12-01 |
-| Company return (Redditi SC), including the exit-tax period | By the last day of the tenth month after the period end (same unverified original 31 October 2027 nominal date; do not use it as final) | D.P.R. 322/1998 art. 2 comma 2, same URL |
+| Individual income tax return (Redditi PF), residents and non-residents | Filing population, exemptions, actual 2027 deadline and filing channel are not determined here | No filing instruction supplied |
+| Company return (Redditi SC), including the exit-tax period | Actual return obligation, period deadline and filing channel are not determined here | No filing instruction supplied |
 | Flat tax ruling request (art. 24-bis) | By the return deadline for the year of the move; the option then applies from that year | TUIR art. 24-bis comma 3 |
 | Flat tax and 7% pensioners' tax payment | One payment by the due date for the IRPEF balance | TUIR art. 24-bis comma 2; art. 24-ter |
 | Exit tax: when the gain is fixed | At the end of the last tax period of Italian residence (for a residence move) | TUIR art. 166 comma 7 |
-| Exit tax: payment | With the tax for that last period, or by option in five equal annual instalments if the move is to an EU state or a listed EEA state with a recovery-assistance agreement; guarantees may be required | TUIR art. 166 commi 9 to 11; specific sole-trader/partnership article 17 method remains nonusable without its own conditions |
+| Exit tax: payment | The quoted statute permits a whole-tax option for five equal annual principal instalments under its EU/listed-EEA, recovery-assistance and possible-guarantee conditions. No actual payment date, guarantee clearance or interest bill is supplied | TUIR art. 166 commi 9 to 11; specific sole-trader/partnership article 17 method remains nonusable without its own conditions |
 
-**Nonresident-return compliance hold.** The detailed filing/exemption propositions below, including final-withholding-only cases, require their own current return conditions and are retained unverified/nonusable. The quoted generic DPR322 deadline does not itself settle those obligations.
+**Non-resident returns: no filing decision supplied.** Neither a file/not-file conclusion nor a final-withholding-only exemption is determined by this Guide. The source-income and withholding-rate rules above do not establish the ordinary return obligation, its exemptions, the required form or the filing channel.
 
-**Non-resident returns.** A non-resident with Italian income that was not taxed at source by final withholding (for example rent, or employment income from a non-Italian payer) files Redditi PF on the same timetable. Final withholding (dividends, interest, fees, royalties) usually ends the obligation.
+**Historical calendar inputs only.** The original references contained 15 April, 30 June, 31 October, the nominal date 31 October 2027, the tenth month after a company period, and a 90-day late-return reference. They are retained for traceability, not as usable deadlines, channels or late-return validity instructions for 2026 income. No final 2027 filing or payment calendar is supplied.
 
 **Foreign assets (quadro RW).** The obligation includes beneficial owners. Article 4 exceptions include qualifying resident-intermediary managed/administered assets with taxed flows; foreign bank/deposit reporting is excluded when the aggregate annual maximum is ≤ EUR 15000; unchanged foreign property has its statutory reporting exception without removing IVIE payment obligations. These reporting exceptions do not automatically waive a separate asset tax. Resident individuals, non-commercial entities and simple partnerships (not companies) report foreign investments, foreign financial assets and crypto-assets each year in the RW section of the return (D.L. 167/1990 art. 4). The statutory flat-option exemption also extends to qualifying family members. Do not infer the result for excluded countries/assets or an invalid option; that specific outcome is nonusable. Check this point with one of our partner accountants.
 
-**Withholding-agent compliance hold.** The article 25 payment-time withholding rule is quoted; the specific annual report/channel/payment-over detail below has not been established here and remains unverified/nonusable.
-
-**Withholding agents.** The Italian payer withholds at the moment of payment, pays the tax over and reports the payments in its annual withholding agent return. See `italy-payroll` for the payroll side.
+**Withholding-agent compliance: no procedure supplied.** The substantive payment categories, rates, bases and exceptions above do not supply a deduction-time, tax-remittance, reporting-period, annual-return or channel instruction. Those ordinary compliance outcomes are withdrawn here. The payroll topic remains in `italy-payroll`; no companion’s complete compliance proof is inferred from that pointer.
 
 **Exit tax instalments end early** if the taxpayer moves on from the EU or EEA state to a state outside the list, sells the assets whose value made up the gain, goes bankrupt or is wound up, or makes a specified reorganisation transfer to a disqualified state, or an article 5 partnership's partners sell their interests, or misses an instalment and does not put it right within 5 months; the remaining tax is then due at the next instalment date (art. 166 comma 12).
 
@@ -219,7 +209,7 @@ expected:
 
 Facts. Alfa S.r.l., a calendar-year trading company, moves its place of effective management and registered office to Germany during 2026 and keeps no permanent establishment in Italy. At the end of its last Italian tax period, the market value of its assets and liabilities (including goodwill) is EUR 2,500,000 and their tax cost is EUR 1,300,000. It has EUR 200,000 of tax losses brought forward and no other income in the period.
 
-Residence/status condition: the example assumes a legally effective tax-residence transfer with no Italian PE. Moving an office alone is not proof of the unverified company-residence criteria. Actual option/guarantee procedure and payment/interest dates are not certified by the principal-only worksheet.
+Residence/status condition: this is a conditional principal-only worksheet, not a company-residence decision. Its application requires an independently established legally effective tax-residence transfer with no Italian PE. The stated office move is not treated as proof of that prerequisite. Actual option/guarantee clearance and payment/interest dates are not supplied.
 
 Exit gain. EUR 2,500,000 - EUR 1,300,000 = EUR 1,200,000 (art. 166 comma 3(a)).
 
@@ -227,7 +217,7 @@ Losses. No Italian permanent establishment remains, so the EUR 200,000 of losses
 
 Tax. IRES at 24% = EUR 240,000.
 
-Payment. Germany is an EU state, so Alfa can opt to pay in five equal annual instalments of EUR 48,000, with interest on the four later instalments (commi 9 and 11). The option covers the whole exit tax (comma 10). If Alfa later moves to a non-EU, non-listed state, the balance falls due at the next instalment date (comma 12). Tax-suspended reserves, IRAP and the interest amount are not computed here.
+Payment illustration. Germany is an EU state, but this worksheet does not establish that Alfa has made a valid option or met any required guarantee procedure. Conditional on the statutory option being available and validly exercised, the original five-instalment input gives five equal principal amounts of EUR 48,000; interest is due on the later instalments under commi 9 and 11, but no actual interest amount or payment calendar is supplied. The option covers the whole exit tax (comma 10). If Alfa later moves to a non-EU, non-listed state, the balance falls due at the next instalment date (comma 12). Tax-suspended reserves, IRAP and the interest amount are not computed here.
 
 ```oa-check
 name: Company exit tax on move to Germany, IRES 24%, five instalments (2026)
@@ -258,13 +248,13 @@ Read available records, residence dates, contracts and earlier returns first; as
 1. On which date did you arrive in or leave Italy, and how many days (counting part days) were you in Italy in 2026? Were you on the population register or AIRE, and for how long?
 2. Where do your spouse or partner and children live? Under the 2024 rules, assess where personal/family relations mainly develop as a whole; one family fact alone is not an automatic domicile decision.
 3. Are you an Italian citizen, and if you left, which country did you move to? (The citizenship/country-list presumption above remains nonusable pending its operative conditions.)
-4. For a move in: in how many of the last ten years were you Italian resident, will you work for the same employer or group as before, and what is your qualification? This decides impatriati, flat tax or neither.
+4. For a move in: in how many of the last ten years were you Italian resident, will you work for the same employer or group as before, and what is your qualification? These are inputs for the applicable regime assessment; the actual flat-tax cohort is not selected by this Guide.
 5. For a company or a business owner leaving: do you carry on a commercial business, will a permanent establishment stay in Italy, what are the market values and tax costs of the assets, and which state are you moving to (EU or listed EEA for instalments)?
 6. What Italian income will you have after leaving (rent, salary, dividends, gains on Italian shares), and does a treaty apply?
 
 ## Sources
 
-The original source list records 30 June 2026 versions and 14 November reads (first 22 October). Those dates preserve research provenance; they do not prove later amendments or every present claim. Current applicable source reads and reused clauses are recorded below with their own dates. Exact company/flat-cohort/compliance gaps remain unresolved.
+The original source list records 30 June 2026 versions and 14 November reads (first 22 October). Those dates preserve research provenance; they do not prove later amendments or every present claim. Current applicable source reads and reused clauses are recorded below with their own dates. Corporate residence, actual flat-tax cohort selection and ordinary filing/withholding-compliance outcomes are not supplied. Their unsupported operative statements and unrelied held-source links have been withdrawn; the source history remains in the private claims record.
 
 | Source | URL | Read on |
 | --- | --- | --- |
@@ -274,13 +264,11 @@ The original source list records 30 June 2026 versions and 14 November reads (fi
 | Read for TUIR art. 24-bis (flat tax) | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art24bis!vig=2026-06-30 | 2026-11-14 |
 | Read for TUIR art. 24-ter (pensioners' 7% option) | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art24ter!vig=2026-06-30 | 2026-11-14 |
 | Read for TUIR art. 54-octies (royalties reduced by 25% for expenses) | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art54octies!vig=2026-06-30 | 2026-11-14 |
-| Read for TUIR art. 73 (company residence) | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art73!vig=2026-06-30 | 2026-11-14 |
 | Read for TUIR art. 77 (IRES 24%) | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art77!vig=2026-06-30 | 2026-11-14 |
 | Read for TUIR art. 165 (foreign tax credit) | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art165!vig=2026-06-30 | 2026-11-14 |
 | Read for TUIR art. 166 (exit tax) | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art166!vig=2026-06-30 | 2026-11-14 |
 | Read for D.Lgs. 117/2026 (new TUIR, applies from 1 January 2027 under its art. 377), read as in force on 22 October 2026 | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-06-19;117 | 2026-11-14 |
 | Read for D.Lgs. 209/2023 art. 5 (impatriati) | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2023-12-27;209~art5!vig=2026-06-30 | 2026-11-14 |
-| Read for L. 199/2025 art. 1 commi 25 and 26 (flat tax raised to EUR 300,000) | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-12-30;199 | 2026-11-14 |
 | Read for D.P.R. 600/1973 art. 25 (fees and royalties to non-residents) | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1973-09-29;600~art25!vig=2026-06-30 | 2026-11-14 |
 | Read for D.P.R. 600/1973 art. 26 (interest) | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1973-09-29;600~art26!vig=2026-06-30 | 2026-11-14 |
 | Read for D.P.R. 600/1973 art. 26-quater (EU interest and royalties exemption) | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1973-09-29;600~art26quater!vig=2026-06-30 | 2026-11-14 |
@@ -294,7 +282,6 @@ The original source list records 30 June 2026 versions and 14 November reads (fi
 | Read for D.Lgs. 471/1997 art. 1, 13 and 14 (penalties) | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1997-12-18;471~art13!vig=2026-06-30 | 2026-11-14 |
 | Read for D.Lgs. 471/1997 art. 1, 13 and 14 (penalties) | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1997-12-18;471~art14!vig=2026-06-30 | 2026-11-14 |
 | Read for D.L. 167/1990 art. 5 (RW penalties) | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:1990-06-28;167~art5!vig=2026-06-30 | 2026-11-14 |
-| Read for Agenzia delle Entrate, IRPEF rates and the 2026 change to 33% | https://www.agenziaentrate.gov.it/portale/imposta-sul-reddito-delle-persone-fisiche-irpef-/aliquote-e-calcolo-dell-irpef | 2026-11-14 |
 
 The following specific outcomes remain unverified and nonusable. Check this point with one of our partner accountants. Not yet confirmed: the taxable part of royalties paid to non-resident companies (TUIR art. 54-octies reduces royalties by 25% for individual authors and inventors, which would give 22.5% of the gross, but we did not confirm the same base for companies); the late-payment interest rate and the interest rate on exit tax instalments (D.Lgs. 241/1997 art. 20); any AIRE non-registration penalty; and the Regulation (EC) 883/2004 text, which we could not fetch from EUR-Lex today.
 
