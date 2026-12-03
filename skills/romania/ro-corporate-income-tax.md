@@ -132,7 +132,7 @@ For the statutory comparison, adjust CIT by sponsorship and specified other cred
 
 **Micro base** (art 53). Start with revenue from any source and apply the statutory exclusions in 53 (1):
 - Stock/service-in-progress cost movements, own-built tangible/intangible assets and subsidies.
-- Provision, depreciation and impairment reversals that were non-deducted for profit tax OR were created while the company was a micro; refunds/cancellations of interest or late penalties previously non-deducted for profit tax.
+- Income from reversals of provisions or adjustments for impairment or loss of value, if the original expenses were non-deducted for profit tax OR the provisions/adjustments were created while the company was a micro; refunds/cancellations of interest or late penalties previously non-deducted for profit tax.
 - Insurer compensation for damage to own stock/tangible assets; the specified compensation-payment titles held by original entitled persons recorded with the Central Commission for Compensation Determination or their legal heirs; ECHR damages; and tax-authority bonifications.
 - FX and currency-indexed receivable/liability gains and post-invoice discounts granted.
 - Romanian dividends; EU-subsidiary dividends only under art 24 (this rule takes priority over the general foreign-income exclusion); and foreign income only within the actual treaty-state taxation gateway.
