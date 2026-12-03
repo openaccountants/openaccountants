@@ -128,6 +128,8 @@ The December 2024 W-7 instructions state: “If your ITIN wasn’t included on a
 
 **This Guide does not convert the return's tax year into a certified calendar expiry date.** Establish the individual's actual expired status independently before applying the renewal method. The IRS ITIN landing page read on 3 December 2026 says to renew if expired and needed for an income tax return; that reading did not establish a dated nonuse cohort or resolve the worked case's calendar conversion. No concrete expiry or renewal-eligibility result below is usable on the strength of the arithmetic alone.
 
+## When to refuse or refer
+
 ### Boundary and exception table
 
 | Situation | Action |
@@ -143,7 +145,7 @@ The December 2024 W-7 instructions state: “If your ITIN wasn’t included on a
 | R-W7-CAA: signer wants to become an acceptance agent | Separate electronic agent application/training |
 | Deceased applicant | Use the actual deceased-applicant chart and authorized signer |
 
-## Worked case and preserved arithmetic record
+## Worked cases
 
 **Renew, or wait?** The original scenario is an applicant whose ITIN was last included on a federal return for tax year 2022, absent from the 2023, 2024 and 2025 returns, with a 2026 return that needs the number. The former 31 December 2025 expiry result is withdrawn. No actual filing dates or independent expired-status facts are supplied, so this Guide certifies neither that date nor a different expiry date and does not determine renewal eligibility for this applicant. If actual expired status is established, use the complete renewal package above; bank information-return use alone does not require renewal.
 
@@ -177,8 +179,8 @@ Historical 13 November 2026 source/review records are retained as prior research
 
 | Source / actual scope | URL | Date read / displayed edition |
 | --- | --- | --- |
-| W-7 eligibility, SSN, application/renewal, documents/table/footnotes, reason fields, exceptions 1–5/evidence, signatures/deceased, channels, deadlines/processing/e-file/extension-estimate and attributed general expiry | https://www.irs.gov/instructions/iw7 | 3 December 2026; instructions revised December 2024; page updated 24 August 2026 |
-| AA/CAA authentication/COA/interview, agent-application boundary and 1 June 2026 Exception 1(a) agreement/EIN update | https://www.irs.gov/individuals/itin-acceptance-agent-program | 3 December 2026; page updated 30 April 2026 |
-| ITIN landing-page renewal/after-application passage; no dated nonuse cohort/calendar-expiry determination supplied by that reading | https://www.irs.gov/itin | 3 December 2026 |
+| W-7 eligibility, SSN, application/renewal, documents/table/footnotes, reason fields, exceptions 1–5/evidence, signatures/deceased, channels, deadlines/processing/e-file/extension-estimate and attributed general expiry | https://www.irs.gov/instructions/iw7 | 2026-12-03; instructions revised December 2024; page updated 24 August 2026 |
+| AA/CAA authentication/COA/interview, agent-application boundary and 1 June 2026 Exception 1(a) agreement/EIN update | https://www.irs.gov/individuals/itin-acceptance-agent-program | 2026-12-03; page updated 30 April 2026 |
+| ITIN landing-page renewal/after-application passage; no dated nonuse cohort/calendar-expiry determination supplied by that reading | https://www.irs.gov/itin | 2026-12-03 |
 
-Credit/filing-status computations, concrete calendar-expiry conversion, and underlying treaty/return eligibility are not supplied by this application Guide.
+Not yet confirmed: the worked scenario’s concrete calendar expiry. That legal outcome is withdrawn, not a usable filing result. Credit/filing-status computations and underlying treaty/return eligibility are outside this application method and require their own applicable facts and authority.
