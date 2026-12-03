@@ -16,7 +16,7 @@ version: 2.5
 type: filing-howto
 jurisdiction: GR
 tax_year: 2026
-last_updated: 2026-12-02
+last_updated: 2026-12-03
 category: international
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
@@ -27,7 +27,7 @@ domain: vat-gst
 
 Tax year: calendar 2026. Authority: AADE (Ανεξάρτητη Αρχή Δημοσίων Εσόδων). Law: the VAT Code (Κώδικας ΦΠΑ) ratified by ν. 5144/2024 (ΦΕΚ Α' 162/11.10.2024), read here in the Ministry of Finance administrative codification current to ν. 5313/2026 (in force to 18.9.2026). The old code, ν. 2859/2000, is repealed (VAT Code art. 71(5)); a reference to it in another law now means the matching article of the new code (art. 71(1)). Current fines, interest and their procedures are not determined here; see the boundary under Penalties and interest. Article numbers below are VAT Code articles unless marked TPC. Sub-points keep the Greek letters of the law (α, β, γ, δ, ε, στ, ζ, η, θ).
 
-Load this skill with eu-vat-directive (EU rules) and vat-workflow-base (the return workflow).
+Load this Guide with eu-vat-directive (EU rules) and vat-workflow-base (the return workflow).
 
 ## Who this applies to
 
@@ -37,7 +37,7 @@ Load this skill with eu-vat-directive (EU rules) and vat-workflow-base (the retu
 - **Out (small businesses).** A business with its business seat in Greece can opt for exemption if its Greek turnover in the previous and the current year does not exceed EUR 10,000 (art. 44α(1)). It then charges no VAT, writes "χωρίς φόρο προστιθέμενης αξίας-απαλλαγή μικρών επιχειρήσεων" on its invoices, and cannot deduct input VAT (art. 44α(8)). The exemption is not available to farmers in the special scheme, for new means of transport, or for occasional property supplies (art. 44α(2)). It may leave the exemption voluntarily during the year and rejoin in the next year, subject again to the eligibility conditions (art. 44α(4), 44δ).
 - **EU SME scheme.** From 1 January 2025 a business with its business seat in another member state can use the Greek exemption if its Greek turnover is not over EUR 10,000 and its Union turnover is not over EUR 100,000, in the current and previous year, after notifying its home state and getting an "EX" number (art. 44β(1)). For its qualifying exempt SME transactions, it needs no Greek VAT number and files no Greek VAT returns (art. 44ε(1)); failure to comply with home-state quarterly reporting triggers Greek registration and return obligations under art. 44ε(2). A Greek business can use the same scheme in other member states through AADE (arts. 44γ, 44στ).
 - **Out (exempt only).** A person making only exempt supplies without deduction files no return (art. 41(3)(β)), except for periods in which it makes intra-EU acquisitions or receives reverse-charge supplies (art. 43(8)).
-- **Not covered in this skill.** Farmers' flat-rate scheme (arts. 48-49), travel agents (art. 50), margin schemes (arts. 52-53), investment gold (art. 54), the lump-sum scheme (art. 47), property supplies under art. 8. Refer these.
+- **Not covered in this Guide.** Farmers' flat-rate scheme (arts. 48-49), travel agents (art. 50), margin schemes (arts. 52-53), investment gold (art. 54), the lump-sum scheme (art. 47), property supplies under art. 8. Refer these.
 
 ## Rates, bands and thresholds
 
@@ -47,7 +47,7 @@ Load this skill with eu-vat-directive (EU rules) and vat-workflow-base (the retu
 | Reduced rate, goods and services in Annex III | 13% (for example hotel stays, passenger transport, restaurants and cafés within Annex III B.9, excluding entertainment centres and the listed drinks, water supply) | 2026 | art. 26(1) and Annex III: https://minfin.gov.gr/wp-content/uploads/2026/10/Κοινοποίηση-Διοικητικής-Κωδικοποίησης-του-ν.5144-2024-γι.pdf |
 | Lower rate where Annex III says so | 6% (for example the specified books, human-use medicines, electricity/gas and theatre/cinema tickets, subject to the specific exceptions in art. 26(1)) | 2026 | art. 26(1) and Annex III: https://minfin.gov.gr/wp-content/uploads/2026/10/Κοινοποίηση-Διοικητικής-Κωδικοποίησης-του-ν.5144-2024-γι.pdf |
 | Additional Annex III rate | 4% (contract works exclusively intended to overcome or remove architectural barriers limiting disabled people’s mobility in the buildings specified in Annex III B.14) | 2026 | art. 26(1) and Annex III: https://minfin.gov.gr/wp-content/uploads/2026/10/Κοινοποίηση-Διοικητικής-Κωδικοποίησης-του-ν.5144-2024-γι.pdf |
-| Island reduction, automatic | Rates cut by 30% on the islands of the North Aegean Region, Samothrace and the Dodecanese with a population of up to 20,000 at the latest census: 24% to 17%, 13% to 9%, 6% to 4%, 4% to 3% | From 1.1.2026 (ν. 5246/2025 arts. 11 and 47(5)) | art. 26(4A), (5), (6): https://minfin.gov.gr/wp-content/uploads/2026/10/Κοινοποίηση-Διοικητικής-Κωδικοποίησης-του-ν.5144-2024-γι.pdf; ν. 5246/2025 (ΦΕΚ Α' 198/11.11.2025): https://www.aade.gr/sites/default/files/2025-11/%CE%91%CE%A0%CE%9F%CE%A3%CE%A0%CE%91%CE%A3%CE%9C%CE%91%20%CE%A6%CE%95%CE%9A%20%CE%91%20198_2025%20%CE%9D%205246_2025.pdf |
+| Island reduction, automatic | Rates cut by 30% on the islands of the North Aegean Region, Samothrace and the Dodecanese with a population of up to 20,000 at the latest census: 24% to 17%, 13% to 9%, 6% to 4%, 4% to 3% | From 1.1.2026 (ν. 5246/2025 arts. 11 and 47(5)) | art. 26(4A), (5), (6): https://minfin.gov.gr/wp-content/uploads/2026/10/Κοινοποίηση-Διοικητικής-Κωδικοποίησης-του-ν.5144-2024-γι.pdf |
 | Island reduction, by ministerial decision | Article 26(4) permits a 30% reduction for Lesvos, Kos, Samos and Chios, subject to the actual ministerial decision, certified operation of the specified reception centre/structure and transaction conditions. This Guide does not determine whether the required decision/certification is currently operative; do not infer an automatic reduction on those islands | 2026 framework | VAT Code art. 26(4): https://minfin.gov.gr/wp-content/uploads/2026/10/Κοινοποίηση-Διοικητικής-Κωδικοποίησης-του-ν.5144-2024-γι.pdf |
 | Individual island lookup | Apply the statutory regional/latest-census test or the separate decision/certification route. The earlier circular-annex list is not certified here; no island-specific eligibility outcome is supplied | 2026 | art. 26(4), (4A): https://minfin.gov.gr/wp-content/uploads/2026/10/Κοινοποίηση-Διοικητικής-Κωδικοποίησης-του-ν.5144-2024-γι.pdf |
 | Island reduction does not apply | Tobacco products and means of transport | 2026 | art. 26(4B): https://minfin.gov.gr/wp-content/uploads/2026/10/Κοινοποίηση-Διοικητικής-Κωδικοποίησης-του-ν.5144-2024-γι.pdf |
@@ -62,7 +62,6 @@ The item examples do not replace the actual Annex III classification and conditi
 
 Rounding on islands: the reduced rate is rounded to the nearest whole number, with 0.5 rounded up (art. 26(6)). So 6% x 0.7 = 4.2% gives 4%, and 4% x 0.7 = 2.8% gives 3%. The reduction covers goods that, when the tax becomes chargeable, (βα) are on those islands and are supplied by a taxable person established there, (ββ) are sold from anywhere in Greece to a taxable person or a non-taxable legal person established there, (βγ) are acquired from another member state by such a person established there, or (βδ) are imported into those islands (art. 26(4)(β), applied to the art. 26(4A) islands by art. 26(4A)). It also covers services physically performed there by a business established there (art. 26(5)). Establishment must be established for the actual transaction; this Guide does not treat an island branch address alone as sufficient. A private consumer does not meet the taxable-person/non-taxable-legal-person buyer condition of the mainland-to-island route in art. 26(4)(ββ); check the other statutory routes rather than infer a reduction from the destination alone.
 
-Earlier island lookup names, retained as inputs rather than an eligibility list: Agathonisi, Agios Efstratios, Astypalaia, Ikaria, Kalymnos, Karpathos, Kasos, Kos, Leipsoi, Leros, Lesvos, Limnos, Megisti, Nisyros, Oinousses, Patmos, Samothrace, Samos, Symi, Tilos, Fournoi, Chalki, Chios, Psara and Rhodes. The earlier assertion that Rhodes was excluded is not a determination here.
 
 ## The taxable base
 
@@ -75,7 +74,7 @@ Earlier island lookup names, retained as inputs rather than an eligibility list:
 
 ## Deadlines and filing
 
-- **Tax period.** Article 43(1) supplies the base monthly rule for double-entry businesses, but its single-entry quarterly text must not be used without the modifying decisions. The original A.1049/2025 source returned HTTP 403, and this Guide does not provide a usable start-cohort or election method. Establish the actual applicable period from the accepted AADE record/decision before using a monthly or quarterly timetable. Do not infer quarterly filing from single-entry books alone. No cohort cut-off, election window or lock-in period is determined here.
+- **Tax period.** Article 43(1) supplies the base monthly rule for double-entry businesses, but its single-entry quarterly text must not be used without the modifying decisions. This Guide does not establish a usable start-cohort or election method. Establish the actual applicable period from the accepted AADE record/decision before using a monthly or quarterly timetable. Do not infer quarterly filing from single-entry books alone. No cohort cut-off, election window or lock-in period is determined here.
 - **Return deadline (art. 43(4)).** The last working day for public services of the month after the period ends. A return is filed for each applicable period under art. 43(1), subject to the exemption and declared dormancy/suspension rules (art. 43(3), (8)). On permanent cessation with relocation of the business activity outside Greece, returns and tax are due at cessation; AADE may request an additional guarantee (art. 43(4)).
 - **Payment (art. 43(6)).** Net VAT over EUR 30 is paid by the same day as the return is due. Up to EUR 30 is carried to the next period. A negative balance is carried forward or refunded under art. 39.
 - **Two instalments (art. 43(6)).** If the tax due is over EUR 100 and the return is on time, the business may pay in two equal interest-free instalments; the second is due by the last working day of the month after the return is filed.
@@ -175,7 +174,7 @@ expected:
 
 ## Ask the client first
 
-1. Double-entry or single-entry books, actual business-start date, any pre-formation period, and accepted VAT-period elections with effective dates? The applicable period is a required input: this Guide does not settle the blocked cohort/election procedure. Do not infer monthly or quarterly status solely from an unverified assumption.
+1. Double-entry or single-entry books, actual business-start date, any pre-formation period, and accepted VAT-period elections with effective dates? The applicable period is a required input: this Guide does not settle the cohort/election procedure. Do not infer monthly or quarterly status solely from an unverified assumption.
 2. Where is the business established, and where are the goods or the services physically supplied? Establish the art. 26(4)/(4A)/(5) decision/certification, latest-census, establishment and transaction conditions; the earlier island list is not an eligibility determination.
 3. Turnover in 2025 and 2026 so far, in Greece and across the EU? This decides the small business exemption and the EU SME scheme (arts. 44α, 44β).
 4. Does it buy or sell across borders: EU goods, EU or non-EU services, sales to EU consumers? This brings in the reverse charge, recapitulative statements, Intrastat and OSS.
@@ -184,24 +183,10 @@ expected:
 
 ## Sources
 
-The earlier reading records below retain their actual dates and scope: #712 was a substantive review on 23 October 2026; #2091 reviewed only the filing-cohort/election correction on 16 November. Retained native A.1049 quotations are fragments, and its original PDF returned HTTP 403 in this assessment; no body was recovered. Seven other AADE units with unresolved individual access-history metadata were not requested. No new read or full proof is claimed for them. The VAT Code is a distinct source from the refused income-tax codification.
+The Ministry of Finance administrative codification below was read on 2 December 2026 for the cited provisions and their relevant version/commencement notes. It is expressly current through 18 September 2026. Filing-period elections, portal instructions and penalty procedures are outside the established method; the boundaries above apply.
 
-| Earlier source / recorded scope | URL | Earlier read date |
+| Source | URL | Date read |
 |---|---|---|
-| AADE A.1049/2025, arts. 1-4, read in full for the bounded monthly/cohort/election correction and Example 2 timing assumption; unchanged VAT claims below were not legally reverified in this pass | https://www.aade.gr/sites/default/files/2025-04/a1049_2025fek.pdf | 2026-11-16 |
-| VAT Code (ν. 5144/2024), Ministry of Finance administrative codification to ν. 5313/2026, arts. 2-4, 18, 19, 24, 26, 29, 33, 35-41, 43, 44 to 44ζ, 45, 56-58, 67, 71 and Annex III | https://minfin.gov.gr/wp-content/uploads/2026/10/Κοινοποίηση-Διοικητικής-Κωδικοποίησης-του-ν.5144-2024-γι.pdf | 2026-10-23 |
-| Ministry of Finance page publishing that codification (12.10.2026) | https://minfin.gov.gr/koinopoiisi-dioikitikis-kodikopoiisis-tou-n-5144-2024-gia-ton-kodika-tou-forou-prostithemenis-axias-symfona-me-tin-par-55-tou-arthr-83-tou-n-5104-2024/ | 2026-10-23 |
-| Tax Procedure Code (ν. 5104/2024), AADE codification Ε.2109/2025 (to ν. 5259/2025), arts. 52-54 and 57; not reopened on 14 Nov (aade.gr refuses scripted reads), read date kept | https://www.aade.gr/sites/default/files/2025-12/e2109_2025.pdf | 2026-10-23 |
-| ν. 5246/2025 (ΦΕΚ Α' 198/11.11.2025), art. 11 (amends VAT Code art. 26) and art. 47(5) (in force 1.1.2026), copy hosted by AADE; not reopened on 14 Nov (aade.gr refuses scripted reads), read date kept | https://www.aade.gr/sites/default/files/2025-11/%CE%91%CE%A0%CE%9F%CE%A3%CE%A0%CE%91%CE%A3%CE%9C%CE%91%20%CE%A6%CE%95%CE%9A%20%CE%91%20198_2025%20%CE%9D%205246_2025.pdf | 2026-10-23 |
-| AADE circular Ε.2113/31.12.2025 on the 30% island reduction (art. 26(4)-(5)), with the annex of islands; not reopened on 14 Nov (aade.gr refuses scripted reads), read date kept | https://www.aade.gr/sites/default/files/2026-01/e2113_2025.pdf | 2026-10-23 |
-| ν. 5301/2026 (ΦΕΚ Α' 74/15.05.2026), art. 37 (amends TPC art. 53), copy hosted by AADE; not reopened on 14 Nov (aade.gr refuses scripted reads), read date kept | https://www.aade.gr/sites/default/files/2026-05/%CE%BD%205301_2026.pdf | 2026-10-23 |
-| AADE, decision Α.1128/2025 on mandatory e-invoicing; not reopened on 14 Nov (aade.gr refuses scripted reads), read date kept | https://www.aade.gr/egkyklioi-kai-apofaseis/mydata-diataxeis/1128-15-09-2025 | 2026-10-23 |
-| AADE, decision Α.1197/2026 (second period moved to 2.11.2026); not reopened on 14 Nov (aade.gr refuses scripted reads), read date kept | https://www.aade.gr/egkyklioi-kai-apofaseis/1197-30-09-2026 | 2026-10-23 |
-| AADE press release 17.2.2026 (e-invoicing dates and fines); not reopened on 14 Nov (aade.gr refuses scripted reads), read date kept | https://www.aade.gr/deltia-typoy-anakoinoseis/deltio-typoy-17022026 | 2026-10-23 |
+| VAT Code (ν. 5144/2024), administrative codification through ν. 5313/2026: selected arts. 2–4, 14, 17–20, 24, 26, 29, 33, 35–41, 43, 44–44ζ, 45, 56–58, 67, 71 and Annex III | https://minfin.gov.gr/wp-content/uploads/2026/10/Κοινοποίηση-Διοικητικής-Κωδικοποίησης-του-ν.5144-2024-γι.pdf | 2026-12-02 |
 
-| Newly completed limited reading / access outcome | Original URL | Date |
-|---|---|---|
-| VAT Code: full selected ordinary-population, rate/island criteria, input-credit, return/payment, SME, cross-border and refund provisions and their relevant version/commencement notes; codification expressly as of 18 September 2026. No whole-document read claimed. | https://minfin.gov.gr/wp-content/uploads/2026/10/Κοινοποίηση-Διοικητικής-Κωδικοποίησης-του-ν.5144-2024-γι.pdf | 2026-12-02 |
-| A.1049/2025 original PDF: HTTP 403, no body read; exact unit stopped, no alternate retrieval. | https://www.aade.gr/sites/default/files/2025-04/a1049_2025fek.pdf | 2026-12-02 attempt only |
-
-Not yet confirmed: the actual applicable single-entry filing period and election procedure, portal/payment-reference workflow, current penalties/interest, the active decision/certification for the ministerial island route and the earlier circular-annex island list, actual Intrastat filing requirements, domestic refund procedure/timing and foreign-claim filing deadlines. This Guide supplies no operative outcome for those matters. Obtain the actual accepted period and relevant official records before using a timetable. Case 2's quarterly filing outcomes and stock credit remain conditional as stated; no start, election or November filing date has been invented.
+**Not yet confirmed:** This Guide supplies no usable start-cohort/election procedure, island-specific eligibility list, current portal workflow, penalty/interest computation or late-OSS penalty outcome. Its original case 2 remains non-usable as a filing result until the actual period and stock-credit conditions are established.
