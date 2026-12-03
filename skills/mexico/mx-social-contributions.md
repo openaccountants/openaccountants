@@ -9,7 +9,6 @@ tier: 2
 last_updated: 2026-12-03
 version: 0.7
 type: computation
-status: needs_sources
 ---
 
 # Mexico social contributions (IMSS, INFONAVIT, PTU)
