@@ -196,7 +196,7 @@ expected:
 
 Not yet confirmed: **Outcomes not supplied.** This method supplies no current notary/registry fee, payment route, practice timeline, common-form ranking, director nonresidence/work-right entitlement, bank-certificate sufficiency, complete foreign/sector application, delegated effective-activity compliance finding, CASS classification/registration/payment calendar, or actual account-deposit place/deadline/form. All applicable prerequisites remain independently required; do not infer clearance or waiver from their exclusion here. Obtain the actual competent requirements, evidence and decisions before execution, and the actual filing/deposit obligations before calculating lateness. The supported capital/registration/governance and conditional tax/social references above remain subject to those boundaries. Published consolidations are not authentic Gazette or proof of a whole current amendment chain.
 
-### Historical inputs and source topics — non-operational records only
+### Historical inputs and source topics: non-operational records only
 
 The following original numbers/topics are preserved for ancestry, not as current or historical legal findings, fee quotes, promises, exemptions or payment instructions:
 
