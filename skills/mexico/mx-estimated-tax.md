@@ -200,7 +200,7 @@ The second oa-check preserves the original MXN 83,333 input and raw MXN 1,249.99
 
 ### Required inputs
 
-- **Minimum viable inputs** -- tax regime, monthly/cumulative income and deductible expenses (with CFDI), prior payments made, retenciones received. (Minimum viable)
+- **Minimum viable inputs** -- tax regime, monthly/cumulative income and deductible expenses (with required CFDI or qualifying foreign no-PE issuer evidence), prior payments made, retenciones received. (Minimum viable)
 - **Recommended inputs** -- prior year annual return (for coefficient of utility for personas morales), loss carryforwards, PTU paid. (Recommended)
 - **Ideal inputs** -- complete monthly accounting with CFDI, prior year Declaracion Anual, SAT portal access for pre-filled data. (Ideal)
 - **Refusal policy if minimum is missing** -- SOFT WARN. Without income and expense figures, the cumulative computation cannot proceed.
@@ -262,7 +262,7 @@ This is a candidate-matching library for review, not a deterministic tax classif
 
 ## Section 8 -- Edge cases
 
-No prior-year return does not justify a guessed coefficient. [Art. 14](https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf) excludes provisional declarations in the commencement exercise and provides a second-exercise first payment covering months one, two and three using the first exercise's coefficient even if shorter than twelve months. Merger/division commencement has specific payment rules and cannot inherit an ordinary start-up exemption. Establish the actual formation/reorganisation facts; an exceptional computation is nonusable without them. Check this point with one of our partner accountants.
+No prior-year return does not justify a guessed coefficient. [Art. 14](https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf) excludes provisional declarations in the commencement exercise and provides a second-exercise first payment covering months one, two and three using the first exercise's coefficient even if shorter than twelve months. Merger/division commencement has specific payment rules and cannot inherit an ordinary start-up exemption. Establish the actual formation/reorganisation facts; no exceptional computation is supplied without those facts and the complete applicable conditions.
 
 ## Section 8 -- Edge cases
 
@@ -278,7 +278,7 @@ No positive payment balance where qualifying retentions exceed calculated cumula
 
 ## Section 8 -- Edge cases
 
-[Art. 14(b)](https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf) permits an application for a lower coefficient from the second half where the otherwise required coefficient exceeds the expected current-exercise coefficient; it requires authorisation, not a unilateral reduction. If authorised payments prove insufficient, the statutory differential recargos and supplementary return apply. The [SAT application guidance](https://www.sat.gob.mx/gobmx/Paginas/ficha_29_isr.html), citing Reglamento Art. 14, requires the application one month before the date the requested reduced provisional payment must be remitted; for several payments, one month before the first. Its acknowledgement is followed by an authorisation, information request or rejection; an acknowledgement alone is not permission. Verify the currently available submission channel and actual taxpayer documents before acting. Check this point with one of our partner accountants.
+[Art. 14(b)](https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf) permits an application for a lower coefficient from the second half where the otherwise required coefficient exceeds the expected current-exercise coefficient; it requires authorisation, not a unilateral reduction. If authorised payments prove insufficient, the statutory differential recargos and supplementary return apply. The [SAT application guidance](https://www.sat.gob.mx/gobmx/Paginas/ficha_29_isr.html), citing Reglamento Art. 14, requires the application one month before the date the requested reduced provisional payment must be remitted; for several payments, one month before the first. Its acknowledgement is followed by an authorisation, information request or rejection; an acknowledgement alone is not permission. No authenticated current submission-channel execution is supplied. Retain the actual taxpayer documents and competent authorisation before using a reduced payment.
 
 ## Section 9 -- Self-checks
 
@@ -325,7 +325,7 @@ Before delivering output, verify:
 ### Test 6 -- First year persona moral
 
 **Input:** New company, no prior annual return.
-**Expected:** Check whether this is an ordinary commencement exercise or a merger/division/special regime; use the supported Art. 14 commencement/second-exercise rules, not a guessed SAT coefficient. Exceptional facts require the partner check stated above.
+**Expected:** Check whether this is an ordinary commencement exercise or a merger/division/special regime; use the supported Art. 14 commencement/second-exercise rules, not a guessed SAT coefficient. No exceptional computation is supplied without the actual formation/reorganisation facts and complete applicable conditions.
 
 ## Prohibitions
 
