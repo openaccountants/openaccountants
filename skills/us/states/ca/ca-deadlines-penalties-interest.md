@@ -111,6 +111,7 @@ Weekend and holiday rule: "If the due date falls on a weekend or holiday, you ha
 | One-time penalty abatement, already paid in full | Request it in writing or on FTB 2918 as a claim for refund | same |
 | Reasonable cause | Pay first, then claim a refund with FTB 2917 (individuals and fiduciaries) or FTB 2924 (businesses), with the letter and supporting documents | [FTB help with penalties and fees](https://www.ftb.ca.gov/pay/penalties-and-interest/help-with-penalties-and-fees.html) |
 | Declared disaster | The FTB may postpone filing and payment dates for the affected area; use the dates in the FTB's announcement for that disaster | [FTB emergency tax postponement](https://www.ftb.ca.gov/file/when-to-file/emergency-tax-relief.html) |
+| Suspended corporation or LLC | The automatic extension is for entities "that are not suspended"; a suspended entity filing in the extension window is late | [FTB extension to file](https://www.ftb.ca.gov/file/when-to-file/extension-to-file.html) |
 | Statement of information penalty | Collected by the FTB for the Secretary of State; ask the Secretary of State, not the FTB, for a waiver | [FTB common penalties and fees](https://www.ftb.ca.gov/pay/penalties-and-interest/index.html) |
 | Estimated tax penalty | Not among the penalties the FTB lists for the one-time abatement (late filing and late payment); figured by rate and days late; see `ca-estimated-tax-540es` | [FTB one-time penalty abatement](https://www.ftb.ca.gov/pay/penalties-and-interest/one-time-penalty-abatement.html) |
 
@@ -125,7 +126,7 @@ Weekend and holiday rule: "If the due date falls on a weekend or holiday, you ha
 
 ### Case 1: individual files and pays after the extension
 
-A single filer owes $4,000 on a 2026 Form 540 and made no payments. The return was due April 15, 2027 and the extension ran to October 15, 2027. The client files and pays on December 20, 2027.
+A single filer owes $4,000 on a 2026 Form 540 and made no payments of that balance (withholding covered the estimated tax requirement, so no estimated tax penalty; otherwise see `ca-estimated-tax-540es`). The return was due April 15, 2027 and the extension ran to October 15, 2027. The client files and pays on December 20, 2027.
 
 Months or part months from April 15, 2027 to December 20, 2027: eight full months to December 15, plus a part month, so 9.
 
