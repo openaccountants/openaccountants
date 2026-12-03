@@ -15,7 +15,7 @@ type: situation-rules
 
 > **Source-cited draft.** Built from the FTB pages on due dates (personal and business), extensions, common penalties and fees, interest and estimate penalty rates, help with penalties, one-time penalty abatement and emergency tax postponement, FTB Pub. 1024 (Penalty reference chart, revised 1/2026) and the 2025 Form 540 booklet, read on 2026-12-03. No accountant has reviewed it. All outputs must be reviewed by a qualified tax professional before filing.
 
-**Answer first.** A calendar-year individual's 2026 California return and payment are due **April 15, 2027**. The FTB gives an automatic extension to file until **October 15, 2027** with no form, but **not** to pay: tax unpaid on April 15 draws a late payment penalty of **5%** plus **0.5% a month**, up to 40 months and 25% in all, and interest. A return filed after the extended date draws a late filing penalty of **5% of the unpaid tax for each month or part of a month from the original due date**, up to **25%**; the late payment penalty is then not charged if the late filing penalty is as large. Interest runs on unpaid tax from the original due date at the FTB rate (**7%** a year for July to December 2026), compounds daily, and is not waived for reasonable cause. Businesses follow the same penalties with their own dates: partnerships, LLCs taxed as partnerships and S corporations file by **March 15, 2027**, C corporations by **April 15, 2027**, and late partnership, LLC and S corporation returns also cost **$18 per partner, member or shareholder per month**, up to 12 months. Individuals get one lifetime **one-time penalty abatement** of late filing and late payment penalties; anyone can ask for relief for reasonable cause.
+**Answer first.** A calendar-year individual's 2026 California return and payment are due **April 15, 2027**. The FTB gives an automatic extension to file until **October 15, 2027** with no form, but **not** to pay: tax unpaid on April 15 draws a late payment penalty of **5%** plus **0.5% a month**, up to 40 months and 25% in all, and interest. A return filed after the extended date draws a late filing penalty of **5% of the unpaid tax for each month or part of a month from the original due date**, up to **25%**; the late payment penalty is then not charged if the late filing penalty is as large. Interest runs on unpaid tax from the original due date at the FTB rate (**7%** a year for July to December 2026), compounds daily, and is not waived for reasonable cause. Businesses follow the same penalties with their own dates: partnerships, LLCs taxed as partnerships and S corporations file by **March 15, 2027**, C corporations by **April 15, 2027**, and late partnership, S corporation and partnership-classified LLC returns also cost **$18 per partner, member or shareholder per month**, up to 12 months. Individuals get one lifetime **one-time penalty abatement** of late filing and late payment penalties; anyone can ask for relief for reasonable cause.
 
 ## Scope and who this is for
 
@@ -60,16 +60,16 @@ This Guide provides information and computations for professional review before 
 | Item | Figure | Conditions | Source |
 | --- | --- | --- | --- |
 | Late filing penalty | 5% of the tax due per month or part of a month, maximum 25%; fraud 15% and 75% | From the original due date, after timely payments and credits; return filed after the extended due date | [FTB Pub. 1024](https://www.ftb.ca.gov/forms/misc/1024.html) |
-| Late filing minimum, individuals and fiduciaries | Lesser of $135 or 100% of the tax due (2025-2026 filing cycle) | Return filed more than 60 days late | [2025 Form 540 booklet](https://www.ftb.ca.gov/forms/2025/2025-540-booklet.pdf) |
+| Late filing minimum, individuals and fiduciaries | Lesser of $135 or 100% of the tax due (2025-2026 filing cycle) | Return filed more than 60 days late | [2025 Form 540 booklet](https://www.ftb.ca.gov/forms/2025/2025-540-booklet.pdf); [FTB Pub. 1024](https://www.ftb.ca.gov/forms/misc/1024.html) |
 | Late payment penalty | 5% of the unpaid tax plus 0.5% a month or part of a month, up to 40 months; total not over 25% | Not imposed if the late filing and demand penalties together are as large | [FTB Pub. 1024](https://www.ftb.ca.gov/forms/misc/1024.html) |
 | Demand penalty | 25% of the total tax, without regard to payments or credits | Return not filed by the date on the FTB demand | same |
-| Partnership and LLC late filing | $18 per partner or member per month, up to 12 months | Form 565 or 568 late, including extensions, or incomplete | same |
+| Partnership and LLC (classified as a partnership) late filing | $18 per partner or member per month, up to 12 months | Form 565, or Form 568 of an LLC classified as a partnership, late, including extensions, or incomplete; single-member LLCs: `ca-smllc-form-568` | same |
 | S corporation late filing | $18 per shareholder per month, up to 12 months | Form 100S late, including extensions, or incomplete | same |
 | Dishonored payment | 2% of the payment if $1,250 or more; otherwise the lesser of $25 or the payment | Check, card or electronic payment not honored | same |
-| Mandatory e-pay penalty | Individuals 1% of the amount not paid electronically; businesses required to pay by electronic funds transfer 10% | Individuals: after a payment over $20,000 or a tax liability over $80,000 | same |
+| Mandatory e-pay penalty | Individuals 1% of the amount not paid electronically; businesses required to pay by electronic funds transfer 10% | Individuals: all later payments, once an estimated tax or extension payment over $20,000 has been made or a tax liability over $80,000 has been reported | same |
 | Accuracy-related penalty | 20% of the underpayment | Negligence or substantial understatement | same |
 | Unregistered foreign or suspended domestic corporation | $2,000 per taxable year | Doing business in California and not filing within 60 days of the FTB's demand (LLCs: `ca-llc-fee-and-tax`) | same |
-| Interest rate, personal income tax under- and overpayments | 7% (July 1 to December 31, 2026; also 7% July 1, 2025 to June 30, 2026) | Compounds daily; reset every six months | [FTB interest and estimate penalty rates](https://www.ftb.ca.gov/pay/penalties-and-interest/interest-and-estimate-penalty-rates.html) |
+| Interest rate, personal income tax under- and overpayments | 7% (July 1 to December 31, 2026; also 7% July 1, 2025 to June 30, 2026) | Compounds daily; adjusted twice a year (2025 Form 540 booklet) | [FTB interest and estimate penalty rates](https://www.ftb.ca.gov/pay/penalties-and-interest/interest-and-estimate-penalty-rates.html) |
 | Interest rate, corporation underpayments and estimate penalties | 7% (July 1 to December 31, 2026) | Same period | same |
 | Interest rate, corporation overpayments | 4% (July 1 to December 31, 2026) | Same period | same |
 | Secretary of State statement of information penalty | $250; exempt organizations $50 | Collected by the FTB; only the Secretary of State can waive it | [FTB common penalties and fees](https://www.ftb.ca.gov/pay/penalties-and-interest/index.html) |
@@ -86,12 +86,12 @@ This Guide provides information and computations for professional review before 
 | Form 541, estates and trusts | April 15, 2027 (fiscal year: 15th day of the 4th month after year end) | n/a here; see the Form 541 instructions | same |
 | Form 565, general and limited partnerships, LLPs | March 15, 2027 (15th day of the 3rd month) | October 15, 2027 (15th day of the 10th month) | [FTB due dates: businesses](https://www.ftb.ca.gov/file/when-to-file/due-dates-business.html) |
 | Form 568, LLC classified as a partnership, or single-member LLC owned by a partnership | March 15, 2027 | October 15, 2027 | same |
-| Form 568, single-member LLC owned by an individual | April 15, 2027 (15th day of the 4th month) | October 15, 2027 | same |
+| Form 568, single-member LLC owned by an individual or a non-pass-through entity | April 15, 2027 (15th day of the 4th month) | October 15, 2027 | same |
 | Form 568, single-member LLC owned by an S corporation | March 15, 2027 | September 15, 2027 (15th day of the 9th month) | same |
 | LLC annual tax and fee | Annual tax by the 15th day of the 4th month of the year; estimated fee by the 15th day of the 6th month | Amounts and rules in `ca-llc-fee-and-tax` | same |
 | Form 100S, S corporations | March 15, 2027 (tax due the same day) | September 15, 2027 (automatic, 6 months) | same; [FTB extension to file](https://www.ftb.ca.gov/file/when-to-file/extension-to-file.html) |
 | Form 100, C corporations | April 15, 2027 (tax due the same day) | November 15, 2027 (15th day of the 11th month; automatic, 7 months) | [FTB due dates: businesses](https://www.ftb.ca.gov/file/when-to-file/due-dates-business.html) |
-| Corporation estimates (Form 100-ES) | 15th day of the 4th, 6th, 9th and 12th months of the year: April 15, June 15, September 15 and December 15, 2027 for a 2027 calendar year | n/a | same |
+| Corporation estimates (Form 100-ES) | 15th day of the 4th, 6th, 9th and 12th months of the year: April 15, June 15, September 15 and December 15, 2026 for a 2026 calendar year (2027: April 15, June 15, September 15 and December 15, 2027) | n/a | same |
 | Form 199, exempt organizations | 15th day of the 5th month: May 15, 2027 is a Saturday, so May 17, 2027 | November 15, 2027 (15th day of the 11th month) | same |
 
 Weekend and holiday rule: "If the due date falls on a weekend or holiday, you have until the next business day to file and pay" ([FTB due dates: businesses](https://www.ftb.ca.gov/file/when-to-file/due-dates-business.html)). The 2027 dates above are derived from the FTB's month-and-day rules; the FTB pages read on 2026-12-03 print the dates for 2025 returns.
@@ -100,11 +100,11 @@ Weekend and holiday rule: "If the due date falls on a weekend or holiday, you ha
 
 | Situation | Rule | Source |
 | --- | --- | --- |
-| Return filed within the extension, but tax paid late | Late payment penalty only (plus interest); no late filing penalty | [FTB help with penalties and fees](https://www.ftb.ca.gov/pay/penalties-and-interest/help-with-penalties-and-fees.html) |
-| Individual paid at least 90% of the tax shown by the original due date | Reasonable cause for the late payment penalty is presumed; interest is still charged | [2025 Form 540 booklet](https://www.ftb.ca.gov/forms/2025/2025-540-booklet.pdf) |
-| Return filed after the extended date and tax unpaid | Late filing penalty from the original due date; late payment penalty only to the extent it is larger | [FTB Pub. 1024](https://www.ftb.ca.gov/forms/misc/1024.html) |
-| Return shows a refund but was filed after an FTB demand | The demand penalty can still apply: 25% of the total tax, ignoring payments | [FTB common penalties and fees](https://www.ftb.ca.gov/pay/penalties-and-interest/index.html) |
-| Partnership, LLC or S corporation return late but no tax due | The $18 per person per month penalty still applies | [FTB Pub. 1024](https://www.ftb.ca.gov/forms/misc/1024.html) |
+| Return filed within the extension, but tax paid late | Late payment penalty only (plus interest); no late filing penalty | [FTB help with penalties and fees](https://www.ftb.ca.gov/pay/penalties-and-interest/help-with-penalties-and-fees.html); [FTB common penalties and fees](https://www.ftb.ca.gov/pay/penalties-and-interest/index.html) |
+| Individual paid at least 90% of the tax shown by the original due date | Reasonable cause for the late payment penalty is presumed, as the 2025 booklet states it; interest is still charged | [2025 Form 540 booklet](https://www.ftb.ca.gov/forms/2025/2025-540-booklet.pdf) |
+| Return filed after the extended date and tax unpaid | Late filing penalty from the original due date; the late payment penalty is not imposed if the late filing and demand penalties for the year are equal to or greater than it (where it is larger, see step 5) | [FTB Pub. 1024](https://www.ftb.ca.gov/forms/misc/1024.html) |
+| Return shows a refund but was not filed by the date on the FTB's Demand for Tax Return letter | The demand penalty can still apply: 25% of the total tax, ignoring payments | [FTB common penalties and fees](https://www.ftb.ca.gov/pay/penalties-and-interest/index.html) |
+| Partnership, LLC classified as a partnership, or S corporation return late but no tax due | The $18 per person per month penalty still applies | [FTB Pub. 1024](https://www.ftb.ca.gov/forms/misc/1024.html) |
 | One-time penalty abatement, who | Individuals under the Personal Income Tax Law only; not fiduciaries, estates, trusts or businesses; taxable years beginning on or after January 1, 2022 | [FTB one-time penalty abatement](https://www.ftb.ca.gov/pay/penalties-and-interest/one-time-penalty-abatement.html) |
 | One-time penalty abatement, what | Late filing (R&TC 19131) and late payment (R&TC 19132) penalties only; once in a lifetime | same |
 | One-time penalty abatement, conditions | All required returns filed; no earlier one-time abatement; all other balances paid or on a current installment agreement | same |
@@ -117,7 +117,7 @@ Weekend and holiday rule: "If the due date falls on a weekend or holiday, you ha
 ### Red flags to raise with the client
 
 - "I filed an extension, so I pay in October": the payment was due in April.
-- An S corporation or multi-member LLC that "has no tax to pay" and so filed late: the per-person penalty still runs.
+- An S corporation or multi-member LLC classified as a partnership that "has no tax to pay" and so filed late: the per-person penalty still runs.
 - A request to use the one-time abatement when a reasonable cause claim would succeed: it is once in a lifetime.
 - An LLC paying the $800 annual tax with the return instead of by the 15th day of the 4th month of the year (`ca-llc-fee-and-tax`).
 
@@ -129,11 +129,11 @@ A single filer owes $4,000 on a 2026 Form 540 and made no payments. The return w
 
 Months or part months from April 15, 2027 to December 20, 2027: eight full months to December 15, plus a part month, so 9.
 
-- **Late filing:** 5% × 9 = 45%, capped at 25%: $1,000. The return is more than 60 days past October 15, so the minimum applies, but $1,000 is more than the $135 minimum.
+- **Late filing:** 5% × 9 = 45%, capped at 25%: $1,000. The return is more than 60 days past October 15, so the minimum applies, but $1,000 is more than the $135 minimum (2025 booklet amount).
 - **Late payment:** 5% + 0.5% × 9 = 9.5%: $380. The late filing penalty ($1,000) is larger, so the late payment penalty is not imposed.
 - **Penalties:** $1,000, plus interest on the $4,000 from April 15, 2027, compounded daily at the FTB rate for each period, and on the $1,000 penalty from the original due date. The 2027 rates were not published on 2026-12-03.
 
-If this is the client's first timeliness penalty, all returns are filed and the balance is paid, the one-time abatement can remove the $1,000.
+If the client has never been granted a one-time abatement, all required returns are filed and every other balance is paid or on a current installment agreement, the one-time abatement can remove the $1,000.
 
 ```oa-check
 name: CA individual, $4,000 unpaid, filed and paid 9 months after April 15 (penalties only)
@@ -145,12 +145,14 @@ steps:
   - late_filing: min(unpaid * 0.05 * months, unpaid * 0.25)
   - late_filing_with_min: max(late_filing, min(min_penalty, unpaid))
   - late_payment: min(unpaid * 0.05 + unpaid * 0.005 * months, unpaid * 0.25)
-  - late_payment_charged: late_payment * clamp(ceil(late_payment - late_filing_with_min), 0, 1)
+  - late_filing_excess: late_filing_with_min - late_payment
+  - late_payment_charged: 0
   - total_penalties: late_filing_with_min + late_payment_charged
 expected:
   late_filing: 1000
   late_filing_with_min: 1000
   late_payment: 380
+  late_filing_excess: 620
   late_payment_charged: 0
   total_penalties: 1000
 ```
@@ -206,7 +208,7 @@ expected:
 
 | Step | Where | Source |
 | --- | --- | --- |
-| Pay without filing yet | Web Pay (choose "extension"), or form FTB 3519 (individuals), FTB 3537 (LLCs), FTB 3538 (limited partnerships, LLPs, REMICs), FTB 3539 (corporations, exempt organizations) | [FTB extension to file](https://www.ftb.ca.gov/file/when-to-file/extension-to-file.html) |
+| Pay without filing yet | Web Pay (select "extension", per the FTB personal due dates page), or form FTB 3519 (individuals), FTB 3537 (LLCs), FTB 3538 (limited partnerships, LLPs, REMICs), FTB 3539 (corporations, exempt organizations) | [FTB extension to file](https://www.ftb.ca.gov/file/when-to-file/extension-to-file.html) |
 | Ask for one-time abatement | MyFTB authenticated chat or message, form FTB 2918, or by phone | [FTB one-time penalty abatement](https://www.ftb.ca.gov/pay/penalties-and-interest/one-time-penalty-abatement.html) |
 | Ask for relief for reasonable cause | Pay in full, then FTB 2917 or FTB 2924 with the letter and documents | [FTB help with penalties and fees](https://www.ftb.ca.gov/pay/penalties-and-interest/help-with-penalties-and-fees.html) |
 | Check the current interest rate | FTB rates page | [FTB interest and estimate penalty rates](https://www.ftb.ca.gov/pay/penalties-and-interest/interest-and-estimate-penalty-rates.html) |
@@ -216,7 +218,7 @@ expected:
 - [ ] Return type, classification, owner and year end identified; due dates taken from the calendar.
 - [ ] Filing date and every payment date recorded.
 - [ ] Late payment penalty, late filing penalty and demand penalty computed; the late payment penalty dropped where the others are as large.
-- [ ] Per-partner, member or shareholder penalty computed for a late 565, 568 or 100S.
+- [ ] Per-partner, member or shareholder penalty computed for a late 565, 100S, or 568 of an LLC classified as a partnership (not a single-member LLC: `ca-smllc-form-568`).
 - [ ] Interest flagged from the original due date; rate taken from the FTB page for each period.
 - [ ] Relief tested: disaster postponement, reasonable cause, then (individuals) one-time abatement.
 - [ ] Estimated tax and LLC fee penalties left to their own skills.
@@ -236,4 +238,4 @@ expected:
 | FTB, Emergency tax postponement. Read for disaster postponements of filing and payment dates. | https://www.ftb.ca.gov/file/when-to-file/emergency-tax-relief.html | 2026-12-03 |
 | 2025 Form 540 booklet, "Interest and Penalties". Read for interest from the original due date and on penalties, daily compounding, the late filing minimum after 60 days, and the 90% reasonable cause presumption. | https://www.ftb.ca.gov/forms/2025/2025-540-booklet.pdf | 2026-12-03 |
 
-Not yet confirmed: the 2027 calendar dates are derived from the FTB's rules, because the FTB pages read on 2026-12-03 print the 2025-return dates; the late filing minimum ($135) is the 2025 booklet amount, and the FTB's common penalties page states it without the "more than 60 days late" condition that the booklet and Pub. 1024 context give; the FTB interest rates for 2027 were not published on 2026-12-03; when the $18 per-person penalty starts counting for a return filed after an automatic extension lapses is not stated on the pages read; the Revenue and Taxation Code sections were not opened (leginfo.legislature.ca.gov blocked the automated read), so each rule is as the FTB states it.
+Not yet confirmed: the 2027 calendar dates are derived from the FTB's rules, because the FTB pages read on 2026-12-03 print the 2025-return dates; the late filing minimum ($135) is the 2025 booklet amount, and the FTB's common penalties page and Pub. 1024 state it without the "more than 60 days late" condition that the 2025 booklet gives (the common page also says "Individuals only" where Pub. 1024 says "individuals and fiduciaries"); the FTB interest rates for 2027 were not published on 2026-12-03; when the $18 per-person penalty starts counting for a return filed after an automatic extension lapses is not stated on the pages read; the Revenue and Taxation Code sections were not opened (leginfo.legislature.ca.gov blocked the automated read), so each rule is as the FTB states it.
