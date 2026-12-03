@@ -256,13 +256,13 @@ These retained 2025/2026 records are **not an operative historical tax method, c
 | Original narrative / tests | Preserved input and non-operational arithmetic record |
 |---|---|
 | Example 1 / Test 1, 2025 | Employee gross ALL 90,000/month, old 60,001–200,000 band, deduction 30,000, base 60,000; arithmetic PIT 7,800, contributions 10,080 (11.2%), net 72,120; old floor 40,000 / ceiling 176,416. No historical assessment certified. |
-| Example 2 / Test 2, 2025 | Gross 250,000; old 200,001+ band and 22,100 +23% of excess50,000 =33,600 (11,500 excess tax); social 16,759.52 at 9.5% of176,416; health 4,250 at 1.7%; total 21,009.52. Historical ceiling/branch outcome remains non-usable. |
-| Example 3 / Test 3, 2025 | Business credits 9,500,000 / expenses 3,200,000 / profit 6,300,000; original no-disguised-employment premise and tax 0/until 31December2029. Its old contribution illustration used50,000/100,000,23%/3.4%,11,500/3,400; those numbers are retained as the old record, not validated as2025 parameters. |
-| Example 4 / Test 4, 2025 | Business20,000,000 / expenses 3,000,000 / profit 17,000,000; no employment income/children stipulated. Old deduction360,000, base 16,640,000;14,000,000×15%=2,100,000;2,640,000×23%=607,200; total 2,707,200. Historical deductibility/classification/eligibility not certified. |
-| Example 5 / Test 5, 2025 payment | Dividend500,000, original DIVIDENT2024 reference;8%=40,000, net460,000 arithmetic. No historical withholding/entitlement conclusion. |
-| Example 6 / Test 6, 2025 | Monthly rent60,000; old15%=9,000, net51,000; old allowable-rental-cost question remains an archived issue, not permission for a deduction. |
-| Example 7 / Test 7, 2025 | Self-employed4,000,000,100% one client; old classification/zero-rate denial and 4,000,000 taxable assumption were not proved. Preserve2,040,000×13%=265,200 and 1,960,000×23%=450,800, total 716,000 as non-usable old arithmetic only; do not invent expenses or a personal deduction to repair this historical case. |
-| Test 8, original2025 context | Annual employment3,000,000; old265,200 +23%×(3,000,000−2,040,000)=486,000 remains non-operational arithmetic, not an annual assessed amount. |
+| Example 2 / Test 2, 2025 | Gross 250,000; old 200,001+ band and 22,100 +23% of excess 50,000 =33,600 (11,500 excess tax); social 16,759.52 at 9.5% of 176,416; health 4,250 at 1.7%; total 21,009.52. Historical ceiling/branch outcome remains non-usable. |
+| Example 3 / Test 3, 2025 | Business credits 9,500,000 / expenses 3,200,000 / profit 6,300,000; original no-disguised-employment premise and tax 0/until 31 December 2029. Its old contribution illustration used 50,000/100,000,23%/3.4%,11,500/3,400; those numbers are retained as the old record, not validated as 2025 parameters. |
+| Example 4 / Test 4, 2025 | Business 20,000,000 / expenses 3,000,000 / profit 17,000,000; no employment income/children stipulated. Old deduction 360,000, base 16,640,000;14,000,000×15%=2,100,000;2,640,000×23%=607,200; total 2,707,200. Historical deductibility/classification/eligibility not certified. |
+| Example 5 / Test 5, 2025 payment | Dividend 500,000, original DIVIDENT 2024 reference;8%=40,000, net 460,000 arithmetic. No historical withholding/entitlement conclusion. |
+| Example 6 / Test 6, 2025 | Monthly rent 60,000; old 15%=9,000, net 51,000; old allowable-rental-cost question remains an archived issue, not permission for a deduction. |
+| Example 7 / Test 7, 2025 | Self-employed 4,000,000,100% one client; old classification/zero-rate denial and 4,000,000 taxable assumption were not proved. Preserve 2,040,000×13%=265,200 and 1,960,000×23%=450,800, total 716,000 as non-usable old arithmetic only; do not invent expenses or a personal deduction to repair this historical case. |
+| Test 8, original 2025 context | Annual employment 3,000,000; old 265,200 +23%×(3,000,000−2,040,000)=265,200+220,800=486,000 remains non-operational arithmetic, not an annual assessed amount. |
 
 Exact original bank/input records:
 
