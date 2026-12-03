@@ -252,4 +252,4 @@ Actual selected reads **3 December 2026**. The original 13 November review is hi
 | Section1362 (d)(3) | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapS-partI-sec1362.htm | Code2024; 2026-12-03 |
 | Section6651 (a)–(h) | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleF-chap68-subchapA-partI-sec6651.htm | Code2024; 2026-12-03 |
 
-Not supplied: entity/election eligibility, shareholder tax/loss limits, actual special-finance/waiver/carryover qualification, current form-schema/mailing execution, LIFO amount or 2027 interest. No unproved automatic result survives for those topics; their input/destination boundaries remain above.
+Not yet confirmed: entity/election eligibility, shareholder tax/loss limits, actual special-finance/waiver/carryover qualification, current form-schema/mailing execution, LIFO amount or 2027 interest. No unproved automatic result survives for those topics; their input/destination boundaries remain above.
