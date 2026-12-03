@@ -433,14 +433,16 @@ _AL_NUMBER_WORDS = (
     'trilion trilionë trilione gjysmë gjysme pikë pike presje minus plus '
     'negativ negative e USD EUR GBP CHF'
 ).split()
-_AL_COMPOUND_WORD = r'[^\W\d_]*(?:qind|dhjet[eë]|mij[eë])'
-_AL_NUMBER_TOKEN = (r'(?:[+\-/$€£%]*\d[\d.,/%]*|[+/$€£%]|(?:'
+_AL_COMPOUND_WORD = (r'(?:[^\W\d_]*(?:qind|dhjet[eë]|mij[eë])|'
+                     r'(?:nj[eë]zet|dyzet|(?:tri|pes[eë]|gjasht[eë]|shtat[eë]|tet[eë]|n[eë]nt[eë])'
+                     r'dhjet[eë])[^\W\d_]+)')
+_AL_NUMBER_TOKEN = (r'(?:[+\-−/$€£%]*\d[\d.,/%]*|[+\-−,/$€£%]|(?:'
                     + '|'.join(re.escape(w) for w in sorted(set(_AL_NUMBER_WORDS), key=len, reverse=True)
                                if not re.fullmatch(_AL_COMPOUND_WORD, w))
                     + '|' + _AL_COMPOUND_WORD + r')\b)')
 _AL_MONEY_RUN_RE = re.compile(
-    r'(?<![\w.,/+\-$€£%])(?P<phrase>' + _AL_NUMBER_TOKEN
-    + r'(?:[\s-]+' + _AL_NUMBER_TOKEN + r')*)\s+lek(?:ë|e)?\b(?!%)', re.I)
+    r'(?<![\w.,/+\-−$€£%])(?P<phrase>' + _AL_NUMBER_TOKEN
+    + r'(?:\s+' + _AL_NUMBER_TOKEN + r')*)\s+lek(?:ë|e)?\b(?!%)', re.I)
 
 
 def albanian_money_values_and_text(text):
