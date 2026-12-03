@@ -1,10 +1,10 @@
 ---
 name: ch-ahv-iv
-description: "Swiss AHV/IV/EO social contributions of the self-employed and of non-employed persons for 2026. Covers who counts as self-employed, the full rate of 10.0% (AHV 8.1%, IV 1.4%, EO 0.5%) from CHF 60,500, the full sliding scale from CHF 10,100 (5.371%) and the minimum contribution of CHF 530, how the contribution income is found (tax assessment, add-back of own contributions, interest on own capital, rounding), provisional (Akonto) and final contributions, the allowance past reference age, 5% late interest, non-employed contributions by wealth (CHF 530 to 26,500), voluntary BVG and the pillar 3a limits for 2026 (CHF 7,258 / 20% up to CHF 36,288). Trigger on: AHV Selbständige, AHV/IV/EO self-employed, sinkende Beitragsskala, Akontobeiträge, Beitragsverfügung, Nichterwerbstätige AHV, Säule 3a Selbständige. Out of scope: ch-payroll (employees), ch-federal-income-tax and ch-cantonal-tax (the tax return), ch-cross-border (which country insures)."
+description: "Swiss AHV/IV/EO social contributions of the self-employed and of non-employed persons for 2026. Covers who counts as self-employed, the full rate of 10.0% (AHV 8.1%, IV 1.4%, EO 0.5%) from CHF 60,500, the full sliding scale from CHF 10,100 (5.371%) and the minimum contribution of CHF 530, how the contribution income is found (tax assessment, capital-interest adjustment, statutory contribution gross-up and table rounding), provisional (Akonto) and final contributions, the allowance past reference age, 5% late interest, non-employed contributions by wealth (CHF 530 to 26,500), voluntary BVG and the pillar 3a limits for 2026 (CHF 7,258 / 20% up to CHF 36,288). Trigger on: AHV Selbständige, AHV/IV/EO self-employed, sinkende Beitragsskala, Akontobeiträge, Beitragsverfügung, Nichterwerbstätige AHV, Säule 3a Selbständige. Out of scope: ch-payroll (employees), ch-federal-income-tax and ch-cantonal-tax (the tax return), ch-cross-border (which country insures)."
 version: 2.4
 jurisdiction: CH
 tax_year: 2026
-last_updated: 2026-12-02
+last_updated: 2026-12-03
 category: international
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
@@ -14,7 +14,7 @@ type: computation
 
 # Switzerland: AHV/IV/EO contributions of the self-employed (2026)
 
-This skill covers the old-age and survivors' insurance (AHV), disability insurance (IV) and income compensation (EO) contributions that self-employed people pay on their own earnings, and the contributions of people with no earned income. It links to the pack's other skills rather than repeating them:
+This Guide covers the old-age and survivors' insurance (AHV), disability insurance (IV) and income compensation (EO) contributions that self-employed people pay on their own earnings, and the contributions of people with no earned income. It links to the pack's other Guides rather than repeating them:
 
 - `ch-payroll`: contributions on wages (10.6%, split 5.3% each between employee and employer), ALV, BVG for employees, tax at source.
 - `ch-federal-income-tax` and `ch-cantonal-tax`: the tax return, where own AHV/IV/EO and pillar 3a contributions are deducted.
@@ -30,7 +30,7 @@ A self-employed person is not insured against unemployment, is not compulsorily 
 
 **When contributions start and end.** From 1 January after the 17th birthday, and until the activity ends. Contributions continue past reference age on income above an allowance (see below). Reference age is 65 for men and women born from 1964; for women born in 1960 or earlier it is 64, for 1961 it is 64 years 3 months, for 1962 64 years 6 months, and for 1963 64 years 9 months (AHVG, AHV 21 transition; sheet 2.02, no. 4). Someone who stops work before reference age pays as a non-employed person ([sheet 2.02](https://www.ahv-iv.ch/p/2.02.d), no. 3 and 4; AHVG art. 3).
 
-**Non-employed.** People resident in Switzerland with no earned income pay from 1 January after their 20th birthday to the end of the month in which they reach reference age: early retirees, people living on wealth, students, the long-term unemployed and others (AHVG art. 3 para. 1bis; [sheet 2.03](https://www.ahv-iv.ch/p/2.03.d)). A non-employed spouse pays nothing if the working spouse pays at least CHF 1,060 (twice the minimum) in the year (AHVG art. 3 para. 3). People who are not fully employed all year (under nine months or under 50% of normal hours) pay as non-employed if their contributions on earnings, with the employer's share, are less than half of what they would owe as non-employed; earnings contributions must in any event reach the minimum. They may request credit for contributions already paid on earnings (AHVV art. 28bis; sheet 2.03, no. 9). Students through the year they turn 25, recipients of minimum income/public social assistance and persons financially supported by third parties fall within AHVG art. 10(2)'s minimum-contribution categories; do not apply the wealth table universally.
+**Non-employed.** People resident in Switzerland with no earned income pay from 1 January after their 20th birthday to the end of the month in which they reach reference age: early retirees, people living on wealth, students, the long-term unemployed and others (AHVG art. 3 para. 1bis; [sheet 2.03](https://www.ahv-iv.ch/p/2.03.d)). A non-employed spouse or registered partner has contributions deemed paid when the other partner is AHV-insured, counts as employed and pays at least CHF 1,060 on earned income in the year, including the employer share. The full double minimum is required even if the non-employed partner is liable for only part of the year. The rule also covers unpaid work in the partner’s business and the calendar years of marriage, dissolution or death; it can apply while the working partner draws or defers a pension, but not when that partner is outside Swiss social-security coverage (AHVG art. 3 paras. 3–4; [WSN 2026, nos. 2071–2074](https://sozialversicherungen.admin.ch/de/d/6954/download?version=21)). People who are not fully employed all year (under nine months or under 50% of normal hours) pay as non-employed if their contributions on earnings, with the employer's share, are less than half of what they would owe as non-employed; earnings contributions must in any event reach the minimum. They may request credit for contributions already paid on earnings (AHVV art. 28bis; sheet 2.03, no. 9). Students through the year they turn 25, recipients of minimum income/public social assistance and persons financially supported by third parties fall within AHVG art. 10(2)'s minimum-contribution categories; do not apply the wealth table universally.
 
 **Not covered here:** employees (`ch-payroll`), owner-managers of an AG or GmbH (route wages and the actual fund classification to `ch-payroll`; this Guide does not determine employee status from ownership alone), and the contribution rules of agriculture.
 
@@ -42,7 +42,7 @@ A self-employed person is not insured against unemployment, is not compulsorily 
 | Full rate applies from | Income of CHF 60,500 | 2026 | [sheet 2.02, no. 6](https://www.ahv-iv.ch/p/2.02.d); [AHVV art. 21](https://www.fedlex.admin.ch/eli/cc/63/1185_1183_1185/de) |
 | Sliding scale (sinkende Beitragsskala) | CHF 10,100 to under 60,500, total rate 5.371% to 9.321% (full table below) | 2026 | [sheet 2.02, no. 6](https://www.ahv-iv.ch/p/2.02.d); [AHVV art. 21](https://www.fedlex.admin.ch/eli/cc/63/1185_1183_1185/de) |
 | Minimum contribution | CHF 530 a year in total (AHV part CHF 435) on income under CHF 10,100 | 2026 | [sheet 2.02, no. 6](https://www.ahv-iv.ch/p/2.02.d); [AHVG art. 8 para. 2](https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de) |
-| Minimum already paid on wages | Then only the lowest scale rate, 5.371%, on self-employed income under CHF 10,100 (on request) | 2026 | [sheet 2.02, no. 6](https://www.ahv-iv.ch/p/2.02.d) |
+| Minimum already paid on wages | On proof that the minimum was paid on wages from the same year, request the lowest scale rate, 5.371%, on self-employed income under CHF 10,100 | 2026 | [sheet 2.02, no. 6](https://www.ahv-iv.ch/p/2.02.d) |
 | Small side income | Up to CHF 2,500 a year from a side activity: contributions only on request | 2026 | [AHVV art. 19](https://www.fedlex.admin.ch/eli/cc/63/1185_1183_1185/de) |
 | Rounding | Income rounded down to the next CHF 100; own capital rounded up to the next CHF 1,000 | 2026 | [AHVG art. 8 para. 1](https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de); [AHVV art. 18 para. 2](https://www.fedlex.admin.ch/eli/cc/63/1185_1183_1185/de) |
 | Interest on own capital in the business, deducted from income | 1.0% for 2025; 1.5% for 2024; 2.0% for 2023; the completed notice does not establish a 2026 rate | 2025 | [BSV Mitteilung Nr. 504, 19.1.2026](https://sozialversicherungen.admin.ch/de/d/21883/download); [sheet 2.02, no. 7](https://www.ahv-iv.ch/p/2.02.d) |
@@ -94,14 +94,13 @@ The rate in a band applies to the whole income, not just the slice inside the ba
 
 **Who sets it.** The cantonal tax office reports the net income from self-employment, taken from the final federal tax assessment, and the own capital invested in the business, from the cantonal assessment. The fund is bound by these figures (AHVG art. 9 para. 3; AHVV art. 23). Deductions (costs, depreciation, provisions, business losses of the year and the year before, the owner's own BVG contributions up to the usual employer share) follow the federal tax rules (AHVG art. 9 para. 2; AHVV art. 18).
 
-**Step by step, for one contribution year:**
+**Step by step, for a full contribution year with no reference-age transition:**
 
-1. Start from the net income from self-employment in the tax assessment for the business year that closed in the contribution year (AHVV art. 22 para. 2). If the business year differs from the calendar year, income is not split between contribution years, except that where no accounts close during a contribution year, the business-year income is allocated by its duration. Income is not annualised (AHVV art. 22 para. 3 to 5).
-2. Add back the own AHV/IV/EO contributions that were deducted for tax. The fund grosses the reported income up to 100% using the applicable rate (AHVG art. 9 para. 4; [sheet 2.02](https://www.ahv-iv.ch/p/2.02.d), no. 9).
-3. Deduct interest on the own capital invested in the business at the end of the business year, rounded up to the next CHF 1,000, at the rate for that year (AHVG art. 9 para. 2 let. f; AHVV art. 18 para. 2). The rate is the yearly average yield of CHF bonds of private Swiss borrowers (SNB statistics), rounded to the nearest half percent. For 2025 it is 1% (BSV Mitteilung Nr. 504). The completed BSV notice establishes the 2025 rate only; a 2026 figure is not established here. Do not use the assumed 1% in example 2 for an actual 2026 assessment.
-4. Past reference age, deduct the CHF 16,800 allowance unless waived (AHVV art. 6quater).
-5. Round down to the next CHF 100 (AHVG art. 8 para. 1).
-6. Apply the rate for the band the income falls in, or the CHF 530 minimum below CHF 10,100. Past reference age, income under CHF 10,100 after the allowance is charged at the lowest rate (5.371%), but never more than the CHF 530 minimum (AHVV art. 21 para. 2; sheet 2.02, no. 17).
+1. Start from the tax-reported net income for the business year that closed in the contribution year. A different business year is not split between contribution years, except where no accounts close in a contribution year, when allocation follows the business-year duration. Do not annualise income (AHVV art. 22 paras. 2–5).
+2. **Before gross-up**, deduct interest on business own capital, rounded up to the next CHF 1,000, using the rate for that year. The capital value is at the business-year end; for a shorter business year, use interest for the earning duration. The annual rate is the SNB average yield of CHF bonds of private Swiss borrowers, rounded to the nearest half percent (AHVG art. 9 para. 2 let. f; AHVV art. 18; [WSN 2026, nos. 1172–1176](https://sozialversicherungen.admin.ch/de/d/6954/download?version=21)). BSV notice 504 establishes 1% for 2025 only. Example 2's assumed 1% is not an established 2026 rate.
+3. Deduct any applicable post-reference-age allowance, unless waived, to obtain **adjusted net income**. Gross this up as `adjusted net × 100 / (100 − contribution rate applicable to the adjusted net)`. Use the rate on that net amount, not the band reached after gross-up; do not simply add back the cash contribution deducted for tax (AHVG art. 9 para. 4; WSN nos. 1169–1170.5). Before reference age, adjusted net income below the scale's lower limit instead has the CHF 530 minimum added. No percentage gross-up applies where the tax authority clearly, expressly and unconditionally confirms that no deduction was or will be taken; no contributions are added back for secondary self-employment income not exceeding CHF 2,500 (WSN nos. 1170.1, 1170.5 and 1171.2).
+4. Round the resulting contribution income **down** to the next CHF 100. Read the annual or monthly contribution from the [official contribution tables](https://sozialversicherungen.admin.ch/de/d/6139/download?version=13): annual amounts are rounded to remain divisible by 12. The table covers contribution income up to CHF 174,400; above it calculate the annual 10% directly (AHVG art. 8; WSN nos. 1177–1179; table usage notes).
+5. Below CHF 10,100 contribution income, the ordinary full-year minimum is CHF 530. If that minimum was already paid on wages from the same year, prove it and request the lowest scale rate, 5.371%, instead. The small secondary-income exception remains applicable. A shorter Swiss-insurance period requires a proportionate minimum; merely stopping self-employment during an otherwise fully insured year does not (AHVG art. 8 para. 2; AHVV art. 19; WSN nos. 1180–1182). Past reference age, income below CHF 10,100 after the allowance instead uses 5.371%, capped at CHF 530 (AHVV art. 21 para. 2). In the year reference age is reached, the fund must split the gross-up calculations; the single calculation above is insufficient (WSN no. 1170.2).
 
 **Not part of the business-income base:** EO maternity, paternity and service allowances and IV, ALV and military daily allowances. The fund normally deducts 5.3% from these directly, so they must be shown separately from business income in the tax return ([sheet 2.02](https://www.ahv-iv.ch/p/2.02.d), no. 18).
 
@@ -143,23 +142,23 @@ Contributions count as paid when they reach the fund's account, not when the pay
 
 ## Cross-border points
 
-- **Which country insures.** Route the actual applicable-country decision to `ch-cross-border`. AHVG art. 153a incorporates the specified EU coordination acts for its stated Swiss/EU and EFTA populations in the versions binding under the relevant agreements; it does not determine an individual's coverage merely from nationality. The posting explanation below is limited to the cited Swiss–EU memo. No separate EFTA posting outcome or individual foreign-coverage determination is supplied here.
-- **Posting.** For Swiss or EU nationals within the memo's Swiss–EU scope, a self-employed person temporarily carrying on a similar activity in an EU state can remain insured in Switzerland for normally up to 24 months. Significant business activity in Switzerland beforehand and prior Swiss coverage are required; two months is the memo's indicative prior-coverage period, not an absolute statutory test. Apply to the Swiss compensation fund, which issues A1 only if the conditions are met ([BSV posting memo](https://www.bsv.admin.ch/dam/de/sd-web/nj5pRW599A3W/entsendungsmerkblatt-ch-eu.pdf)).
+- **Which country insures.** Route the actual applicable-country decision to `ch-cross-border`. AHVG art. 153a incorporates the specified EU coordination acts for its stated Swiss/EU and EFTA populations in the versions binding under the relevant agreements; nationality alone does not determine individual coverage. This Guide supplies no posting-duration or prior-coverage eligibility test and no individual foreign-coverage outcome.
+- **A1 application.** Apply through the Swiss compensation fund's application. It issues A1 if the posting conditions are met; applying alone does not establish continued Swiss coverage ([BSV posting memo](https://www.bsv.admin.ch/dam/de/sd-web/nj5pRW599A3W/entsendungsmerkblatt-ch-eu.pdf)).
 - **Non-treaty countries.** Income of a Swiss resident as owner or partner of a business or permanent establishment in a state without a social security agreement is exempt from Swiss contributions (AHVV art. 6ter let. a). Article 6ter separately excludes foreign earned income received by Swiss-resident persons taxed on expenditure (let. c); its wording does not restrict that separate branch to non-treaty states.
 - **Double burden.** A person covered by a foreign state pension scheme can ask to be exempted where Swiss cover would be an unreasonable double burden (AHVV art. 3).
 
 ## Worked examples
 
-### Example 1: designer with CHF 45,000 on the sliding scale
+### Example 1: designer with CHF 41,800 tax-reported net income
 
 A self-employed graphic designer, aged 38, closes her 2026 accounts on 31 December. Her 2026 tax assessment shows net income from self-employment of CHF 41,800, after she deducted CHF 3,200 of own AHV/IV/EO contributions. She has no own capital in the business.
 
-The fund adds back the CHF 3,200: 41,800 + 3,200 = CHF 45,000. Rounded down to the next CHF 100 it stays CHF 45,000. The law's method, grossing the reported income up to 100% at the band's rate (AHVG art. 9 para. 4), gives the same result here: 41,800 x 100 / (100 - 7.222) = CHF 45,053.79, rounded down to CHF 45,000. It falls in the band CHF 43,000 to under 45,500, so the total rate is 7.222%. Her 2026 contributions are 45,000 x 7.222% = CHF 3,249.90, plus the fund's administration cost of up to 5% of that.
+The accounting reconciliation is still 41,800 + 3,200 = CHF 45,000; that is **not** the statutory contribution base. With no capital interest or age allowance, adjusted net income is CHF 41,800. Its band rate is 6.976%, so the WSN method gives 41,800 × 100 / (100 − 6.976) = CHF 44,934.6405…, rounded down to **CHF 44,900**. This final base lies in the 7.222% band. The official contribution table gives **CHF 270.20 monthly, CHF 3,242.40 annually**, plus the fund's administration cost of up to 5% of the contributions. Use the table's annual rounding, rather than treating the raw percentage product as the final bill ([WSN nos. 1170 and 1177–1179](https://sozialversicherungen.admin.ch/de/d/6954/download?version=21); [official table, CHF 44,900 row](https://sozialversicherungen.admin.ch/de/d/6139/download?version=13)).
 
-Her Akontobeiträge for 2026 were set on the CHF 40,000 of her last decision: 40,000 x 6.728% = CHF 2,691.20 a year, CHF 672.80 a quarter, each paid by the 10th day after the quarter. The final decision bills the difference, CHF 558.70, payable within 30 days of the invoice. The Akonto reached about 83% of the final amount, so the 25% shortfall rule does not apply and no interest runs if she pays the invoice on time.
+Her Akontobeiträge were set on CHF 40,000 from the last decision, whose band rate is 6.728%. The official table gives CHF 224.20 monthly, **CHF 2,690.40 annually or CHF 672.60 quarterly**, each paid by the 10th day after the quarter. On this table-based illustration the balance is **CHF 552**, payable within 30 days of the invoice. The Akonto is 83.0% of the final amount, above the 75% shortfall boundary, so that interest trigger does not apply; timely receipt of all payments remains required. These amounts exclude fund administration costs. The added rate and monthly amounts below are published lookup constants for the calculated base and original Akonto income; all original case inputs remain.
 
 ```oa-check
-name: Self-employed CHF 45,000, 2026 sliding scale, Akonto and balance
+name: Self-employed CHF 41,800 net, 2026 gross-up and official table amounts
 inputs:
   assessed_net_income: 41800
   own_contributions_deducted: 3200
@@ -168,33 +167,40 @@ inputs:
   akonto_income: 40000
   rate_38000_to_40500_pct: 6.728
   shortfall_limit_pct: 75
+  grossup_rate_on_adjusted_net_pct: 6.976
+  official_monthly_at_44900: 270.20
+  official_monthly_at_40000: 224.20
 steps:
   - income_before_contributions: assessed_net_income + own_contributions_deducted
-  - contribution_income: floor(income_before_contributions / 100) * 100
-  - grossed_up_at_band_rate: floor(assessed_net_income * 100 / (100 - rate_43000_to_45500_pct) / 100) * 100
-  - final_contributions: contribution_income * rate_43000_to_45500_pct / 100
-  - akonto_year: akonto_income * rate_38000_to_40500_pct / 100
+  - grossed_up_at_band_rate: floor(assessed_net_income * 100 / (100 - grossup_rate_on_adjusted_net_pct) / 100) * 100
+  - contribution_income: grossed_up_at_band_rate
+  - unrounded_final_rate_product: contribution_income * rate_43000_to_45500_pct / 100
+  - final_contributions: official_monthly_at_44900 * 12
+  - unrounded_akonto_rate_product: akonto_income * rate_38000_to_40500_pct / 100
+  - akonto_year: official_monthly_at_40000 * 12
   - akonto_quarter: akonto_year / 4
   - balance_due: final_contributions - akonto_year
   - akonto_share_pct: round(akonto_year / final_contributions * 100, 1)
   - above_shortfall_limit_by: akonto_share_pct - shortfall_limit_pct
 expected:
   income_before_contributions: 45000.00
-  contribution_income: 45000.00
-  grossed_up_at_band_rate: 45000.00
-  final_contributions: 3249.90
-  akonto_year: 2691.20
-  akonto_quarter: 672.80
-  balance_due: 558.70
-  akonto_share_pct: 82.8
-  above_shortfall_limit_by: 7.8
+  contribution_income: 44900.00
+  grossed_up_at_band_rate: 44900.00
+  unrounded_final_rate_product: 3242.678
+  final_contributions: 3242.40
+  unrounded_akonto_rate_product: 2691.20
+  akonto_year: 2690.40
+  akonto_quarter: 672.60
+  balance_due: 552.00
+  akonto_share_pct: 83.0
+  above_shortfall_limit_by: 8.0
 ```
 
 ### Example 2: consultant with CHF 120,000, full rate, own capital and pillar 3a
 
 A self-employed consultant, aged 50, has no BVG pension fund. His 2026 profit before his own AHV/IV/EO contributions is CHF 120,000. He has CHF 150,000 of own capital in the business at 31 December 2026.
 
-This is a conditional worksheet, not an established 2026 contribution assessment. The edge case is the interest deduction. The earlier 23 October review expected the 2026 rate in January 2027. No completed source here establishes that rate, so this example preserves the explicit assumption that it equals the 2025 rate of 1%; replace it with the actual BSV figure before use. Interest: 150,000 x 1% = CHF 1,500. Contribution income: 120,000 - 1,500 = CHF 118,500, above CHF 60,500, so the full 10% applies: CHF 11,850 (AHV 8.1% = 9,598.50, IV 1.4% = 1,659, EO 0.5% = 592.50). The administration cost is up to 5% more, at most CHF 592.50.
+This is a conditional worksheet, not an established 2026 contribution assessment. The edge case is the interest deduction. No completed source here establishes that rate, so this example preserves the explicit assumption that it equals the 2025 rate of 1%; replace it with the actual BSV figure before use. The starting CHF 120,000 is expressly before own contributions, not a tax-reported net amount to gross up again. Interest: 150,000 x 1% = CHF 1,500. Contribution income: 120,000 - 1,500 = CHF 118,500, above CHF 60,500, so the full 10% applies: CHF 11,850 (AHV 8.1% = 9,598.50, IV 1.4% = 1,659, EO 0.5% = 592.50). The administration cost is up to 5% more, at most CHF 592.50.
 
 Pillar 3a: we assume his Akonto deducted for tax in 2026 equals the final CHF 11,850. His earned income for 3a is the profit after own AHV contributions: 120,000 - 11,850 = CHF 108,150. Without a pension fund the limit is 20%: CHF 21,630, which is under the CHF 36,288 cap. He would need earned income of CHF 181,440 to reach the cap. The interest on own capital is an AHV-only deduction and does not change the 3a figure.
 
@@ -239,7 +245,7 @@ expected:
 ## Ask the client first
 
 1. Has the compensation fund accepted you as self-employed for this activity, and which fund (cantonal or professional)?
-2. Your net income from self-employment for the year, the own AHV/IV/EO contributions you deducted, and the own capital in the business at 31 December.
+2. Your net income from self-employment for the year, the own AHV/IV/EO contributions you deducted, and the own capital at the required business-year end.
 3. Your Akonto for the year and whether the income has changed a lot since the last decision.
 4. Your age, and whether you also have a salary from an employer.
 5. Are you in a BVG pension fund (yours, your profession's or the substitute institution)? This sets the 3a limit.
@@ -247,10 +253,12 @@ expected:
 
 ## Sources
 
-Historical dates below record earlier selected reads, not whole-instrument certification. On 2 December 2026 the linked 2026 leaflets 2.02/2.03 and section 3 of 2.01, BSV notice 504, the relevant 2026 column of the BSV pension figures, ESTV circular 18a sections 5.1 and 5.3–5.6, and the Swiss–EU posting memo's applicable scope were read. The cited Fedlex pages were read in their rendered official form: AHVG/AHVV selected contribution provisions, including fund affiliation and the full/part-year non-employed method, in the 1 January 2026 edition, IVG art. 3, IVV art. 1bis in the current 1 June 2025 edition, EOG art. 27, BVG arts. 4/8/44 and BVV 3 arts. 7/7a/7b. The distinct EOV art. 36/38/42/47 was subsequently read in its 1 June 2026 edition for the actual EO rate/scale and collection exceptions; the EDI administration-ceiling ordinance arts. 1–3 was read in its current in-force 1 January 2012 edition for the 5% ceiling. AHVG art. 153a was read for its precise incorporation/population statement, not as a full reading of the agreements or incorporated EU acts. Separately selected 1 January 2027 AHVG art. 8 and AHVV arts. 21/28 do not change the 2026 calculation. Other historical source rows are not newly dated. The BSV figures URL now displays 2026/2027 and ©2027; only its explicit 2026 column is used.
+Historical dates below record earlier selected reads, not whole-instrument certification. On 3 December 2026 the current WSN 2026 version 21, nos. 1169–1182 and 2071–2075, and the official contribution table version 13 (valid from 2025, with the same relevant 2026 bands) were read for gross-up order, exceptions, spouse conditions and official annual rounding. This is not a reading of the judgments cited in WSN footnotes. On 2 December 2026 the linked 2026 leaflets 2.02/2.03 and section 3 of 2.01, BSV notice 504, the relevant 2026 column of the BSV pension figures, ESTV circular 18a sections 5.1 and 5.3–5.6, and the Swiss–EU posting memo's applicable scope were read. The cited Fedlex pages were read in their rendered official form: AHVG/AHVV selected contribution provisions, including fund affiliation and the full/part-year non-employed method, in the 1 January 2026 edition, IVG art. 3, IVV art. 1bis in the current 1 June 2025 edition, EOG art. 27, BVG arts. 4/8/44 and BVV 3 arts. 7/7a/7b. The distinct EOV art. 36/38/42/47 was subsequently read in its 1 June 2026 edition for the actual EO rate/scale and collection exceptions; the EDI administration-ceiling ordinance arts. 1–3 was read in its current in-force 1 January 2012 edition for the 5% ceiling. AHVG art. 153a was read for its precise incorporation/population statement, not as a full reading of the agreements or incorporated EU acts. Separately selected 1 January 2027 AHVG art. 8 and AHVV arts. 21/28 do not change the 2026 calculation. Other historical source rows are not newly dated. The BSV figures URL now displays 2026/2027 and ©2027; only its explicit 2026 column is used.
 
 | Source | URL | Recorded read date |
 |---|---|---|
+| BSV WSN, Stand 1 January 2026, version 21, nos. 1169–1182 and 2071–2075 | https://sozialversicherungen.admin.ch/de/d/6954/download?version=21 | 2026-12-03 |
+| BSV contribution tables, version 13, valid from 1 January 2025; usage notes, bands and CHF 40,000 / 44,900 rows | https://sozialversicherungen.admin.ch/de/d/6139/download?version=13 | 2026-12-03 |
 | Informationsstelle AHV/IV, Merkblatt 2.02 Beiträge der Selbstständigerwerbenden an die AHV, die IV und die EO, Stand 1. Januar 2026: read for the 10.0% total rate, the 2026 sliding scale (no. 6) and the CHF 530 minimum | https://www.ahv-iv.ch/p/2.02.d | 2026-11-14 |
 | Informationsstelle AHV/IV, Merkblatt 2.03 Beiträge der Nichterwerbstätigen an die AHV, die IV und die EO, Stand 1. Januar 2026: read for the rules and figures this Guide cites from it | https://www.ahv-iv.ch/p/2.03.d | 2026-10-23 |
 | Informationsstelle AHV/IV, Merkblatt 2.01 Lohnbeiträge an die AHV, IV und EO, Stand 1. Januar 2026: read for the rules and figures this Guide cites from it | https://www.ahv-iv.ch/p/2.01.d | 2026-10-23 |
