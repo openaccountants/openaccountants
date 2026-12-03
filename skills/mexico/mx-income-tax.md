@@ -1,10 +1,10 @@
 ---
 name: mx-income-tax
-description: Use this skill whenever asked about Mexican individual income tax (ISR) for self-employed individuals (personas físicas con actividades empresariales y profesionales). Trigger on phrases like "how much tax do I pay in Mexico", "ISR", "Declaración Anual", "pagos provisionales", "actividades profesionales", "honorarios", "RESICO", "deducciones personales", "deducciones autorizadas", "retenciones", "RFC", "income tax return Mexico", "SAT", "CFDI honorarios", "comprobante fiscal", or any question about filing or computing income tax for a self-employed or freelance client in Mexico. This skill covers the Declaración Anual PF (Personas Físicas), pagos provisionales (monthly estimated payments), progressive ISR brackets, deducciones autorizadas and personales, retenciones on professional CFDI, and the RESICO regime. ALWAYS read this skill before touching any Mexican income tax work.
-version: "2.5"
+description: Use this skill whenever asked about Mexican individual income tax (ISR) for self-employed individuals (personas físicas con actividades empresariales y profesionales). Trigger on phrases like "how much tax do I pay in Mexico", "ISR", "Declaración Anual", "pagos provisionales", "actividades profesionales", "honorarios", "RESICO", "deducciones personales", "deducciones autorizadas", "retenciones", "RFC", "income tax return Mexico", "SAT", "CFDI honorarios", "comprobante fiscal", or any question about filing or computing income tax for a self-employed or freelance client in Mexico. This Guide covers the general-regime taxable-base and credit framework, supported expense conditions, professional-fee withholding and eligible RESICO monthly payments. It does not supply a verified dated general-regime tariff or a filing-ready general-regime tax amount. Personal deductions are limited by the explicit boundaries below. ALWAYS read this skill before touching any Mexican income tax work.
+version: "2.6"
 jurisdiction: MX
 tax_year: 2026
-last_updated: 2026-12-01
+last_updated: 2026-12-03
 type: computation
 review_status: pending_review
 trust_label: Built by Michael Cutajar and the OpenAccountants team
@@ -14,7 +14,7 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 
 # MX Income Tax
 
-> **Tax year 2026, with historical 2025 cases retained. Source hold:** both dated annual tariff tables below preserve the existing figures and historical review record, but this update has no retained exact official tariff quotations. The cited Anexo 8 route is stopped after its recorded timeout; no archive or mirror was used in this update. Do not use either table or its affected final tax results for a filing until that source gap is resolved. The ordinary cash, withholding, expense and RESICO method below has separate quoted statutory support. RESICO’s statutory annual table is not the default 2026 liability calculation: RMF 2026 rule 3.13.7 makes its monthly payments definitive and relieves the corresponding annual return.
+> **Tax year 2026, with historical 2025 cases retained.** This Guide supplies the supported cash-income, expense, withholding and eligible RESICO monthly method. It does not supply verified 2025/2026 general-regime tariffs, indexed funeral/retirement or relative-income allowances, tuition relief, own-IMSS enrolment/deduction, or penalty calculations. Those outcomes are withdrawn from its usable method. Affected case figures and working papers below are arithmetic records only, not filing results or regime recommendations. RMF 2026 rule 3.13.7 makes eligible RESICO monthly payments definitive and relieves the corresponding annual return; the statutory annual illustration is separate.
 
 Tax year: the calendar year. Currency: Mexican peso (MXN). The Servicio de Administración Tributaria (SAT) administers ISR and IVA.
 
@@ -30,41 +30,13 @@ Self-employed individuals (personas físicas con actividades empresariales y pro
 
 ### ISR Annual Brackets 2026 (Personas Físicas: Régimen General)
 
-**ISR Annual Brackets 2026: preserved figures, SOURCE-HELD and nonusable for filing.** Historical attribution: RMF 2026 Anexo 8, C.II, Arts. 97/152, DOF 28-12-2025. Prior reviews do not replace the missing exact table quotation.
-
-| Lower Limit (MXN) | Upper Limit (MXN) | Fixed Fee | Rate on Excess | Source |
-| --- | --- | --- | --- | --- |
-| 0.01 | 10,135.11 | 0 | 1.92% | [RMF 2026 Anexo 8, C.II (SAT)](https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/anexos/Anexo-8-RMF-2026_DOF-28122025.pdf) |
-| 10,135.12 | 86,022.11 | 194.59 | 6.40% | same |
-| 86,022.12 | 151,176.19 | 5,051.37 | 10.88% | same |
-| 151,176.20 | 175,735.66 | 12,140.13 | 16.00% | same |
-| 175,735.67 | 210,403.69 | 16,069.64 | 17.92% | same |
-| 210,403.70 | 424,353.97 | 22,282.14 | 21.36% | same |
-| 424,353.98 | 668,840.14 | 67,981.92 | 23.52% | same |
-| 668,840.15 | 1,276,925.98 | 125,485.07 | 30.00% | same |
-| 1,276,925.99 | 1,702,567.97 | 307,910.81 | 32.00% | same |
-| 1,702,567.98 | 5,107,703.92 | 444,116.23 | 34.00% | same |
-| 5,107,703.93 | and over | 1,601,862.46 | 35.00% | same |
+No 2026 tariff is supplied. The previous eleven-band schedule is withdrawn from the usable calculation because its dated operative quotation is unavailable. Do not select a 2026 band, compute a general-regime filing amount or recommend a regime using this Guide's historical coefficients.
 
 ### ISR Annual Brackets 2025 (Personas Físicas: Régimen General)
 
-**ISR Annual Brackets 2025: historical figures for 2025 returns filed in April 2026, SOURCE-HELD and nonusable for filing.** Retained prior attribution: RMF 2025 Anexo 8, reproduced in RMF 2026 Anexo 8 C.I. This update did not re-read the stopped table.
+No 2025 tariff is supplied. The previous eleven-band schedule is likewise withdrawn. The 2025 case and worksheet inputs remain historical arithmetic records, not an approved tariff or tax balance.
 
-| Lower Limit (MXN) | Upper Limit (MXN) | Fixed Fee | Rate on Excess | Source |
-| --- | --- | --- | --- | --- |
-| 0.01 | 8,952.49 | 0 | 1.92% | [RMF 2026 Anexo 8, C.I (SAT)](https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/anexos/Anexo-8-RMF-2026_DOF-28122025.pdf) |
-| 8,952.50 | 75,984.55 | 171.88 | 6.40% | same |
-| 75,984.56 | 133,536.07 | 4,461.94 | 10.88% | same |
-| 133,536.08 | 155,229.80 | 10,723.55 | 16.00% | same |
-| 155,229.81 | 185,852.57 | 14,194.54 | 17.92% | same |
-| 185,852.58 | 374,837.88 | 19,682.13 | 21.36% | same |
-| 374,837.89 | 590,795.99 | 60,049.40 | 23.52% | same |
-| 590,796.00 | 1,127,926.84 | 110,842.74 | 30.00% | same |
-| 1,127,926.85 | 1,503,902.46 | 271,981.99 | 32.00% | same |
-| 1,503,902.47 | 4,511,707.37 | 392,294.17 | 34.00% | same |
-| 4,511,707.38 | and over | 1,414,947.85 | 35.00% | same |
-
-- **ISR calculation formula**: ISR = Fixed Fee + (taxable income after deductions − Lower Limit) × Rate
+- **General calculation framework:** once the applicable dated tariff is independently established, use its fixed fee plus the excess of the supported taxable base over its lower limit multiplied by its rate. This Guide does not furnish those tariff inputs.
 
 LISR Art. 152 provides the cumulative-inflation trigger of more than 10% and next-year commencement; that clause alone does not establish a particular year's published tariff. For general professional income, Art. 106 uses cumulative January-to-payment-month receipts, deductions, paid PTU and eligible prior losses, then the corresponding cumulative tariff built from Art. 96; credit prior provisional payments and eligible withheld ISR. Do not apply a single standalone monthly salary table to the whole cumulative base. The missing dated tariff proof also prevents a filing-ready monthly amount here.
 
@@ -76,7 +48,7 @@ RESICO eligibility/monthly table: LISR Art. 113-E; statutory annual table: Art. 
 
 | Annual Income (MXN) | RESICO Rate | Source |
 | --- | --- | --- |
-| Up to 300,000 | 1.00% | [LISR Art. 113-F, DOF 12-11-2021](https://dof.gob.mx/nota_detalle.php?codigo=5635286&fecha=12/11/2021) |
+| Up to 300,000 | 1.00% | [LISR Art. 113-F](https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf) |
 | Over 300,000.00 up to 600,000.00 | 1.10% | same |
 | Over 600,000.00 up to 1,000,000.00 | 1.50% | same |
 | Over 1,000,000.00 up to 2,500,000.00 | 2.00% | same |
@@ -148,7 +120,7 @@ Narrations below are classification prompts, not proof of income or deduction. G
 | E-11 | `SEGURO VEHICULO EMPRESARIAL` | Vehicle insurance, deductible (proportion) | Business use proportion |
 | E-12 | `PAGO PROVISIONAL ISR SAT` / `LINEA DE CAPTURA` | Pago provisional: NOT deductible | ISR advance payment; not an expense |
 | E-13 | `PAGO IVA SAT` | IVA payment: NOT deductible | Separate tax |
-| E-14 | `IMSS VOLUNTARIO` | Source-held: no automatic personal deduction | Identify actual scheme/contribution and operative eligibility; employer quotas are a different rule |
+| E-14 | `IMSS VOLUNTARIO` | Record the payment; no own-IMSS deduction supplied | Neither enrolment liability nor deductibility of this payment is determined here; employer quotas are a different rule |
 | E-15 | `CAPACITACION` / `CURSOS` / `DIPLOMADO` | Training, deductible | Require CFDI; professional development |
 | E-16 | `PAPELERIA` / `MATERIAL OFICINA` | Office supplies, deductible | Require CFDI; small amounts deductible with CFDI |
 | E-17 | `COMISION BANCARIA` / `CUOTA ANUAL TARJETA` | Bank commissions, deductible | Require bank CFDI; professional account fees |
@@ -161,21 +133,21 @@ Narrations below are classification prompts, not proof of income or deduction. G
 | --- | --- | --- |
 | DP-01 | Gastos médicos, dentales, hospitalarios | Ordinary overall cap applies; qualified title, eligible taxpayer/spouse/concubine/direct-line relative, statutory relative-income condition and permitted noncash payment required |
 | DP-02 | Primas de seguros de gastos médicos | Overall cap; beneficiary taxpayer/spouse/concubine/direct-line relatives (Art. 151 VI) |
-| DP-03 | Gastos funerarios | Art. 151 II prints one annual geographic minimum salary for eligible relatives; current indexed application/amount SOURCE-HELD, not a current minimum-wage entitlement |
+| DP-03 | Gastos funerarios | No funeral allowance calculation is supplied. The indexed sublimit and relative-income dependency are not established here; retain payment and beneficiary facts without claiming a deduction |
 | DP-04 | Donativos (donations to authorized entities) | Nononerous authorised donations: 7% of prior-year taxable income before personal deductions; government portion 4% within that 7%, also within overall cap; related-party reversal condition |
 | DP-05 | Crédito hipotecario interest | Real interest actually paid (interest above statutory inflation adjustment), qualifying home/system loan with total credit not above 750,000 UDI; lender certificate, overall cap. Not a 750,000-UDI deduction |
-| DP-06 | Colegiaturas (education) | Historical claimed annual caps retained: preescolar MXN 14,200; primaria MXN 12,900; secundaria MXN 19,900; profesional técnico MXN 17,100; bachillerato MXN 24,500; higher-level rule when changing levels. SOURCE-HELD: exact benefit/eligibility quotation absent, cited SAT article returned 403. Do not claim a deduction from these figures |
-| DP-07 | Aportaciones complementarias / voluntarias de retiro (AFORE, planes personales) | Art. 151 V: up to 10% of year's taxable income and printed five annual geographic minimum salaries; outside overall cap. Current indexed subcap/amount SOURCE-HELD. Qualified permanence/authorised retirement plan required |
+| DP-06 | Colegiaturas (education) | No tuition benefit, level-specific cap or higher-level rule is supplied. Record education costs separately; do not deduct them using this Guide |
+| DP-07 | Aportaciones complementarias / voluntarias de retiro (AFORE, planes personales) | Art. 151 V contains a 10%-of-taxable-income limit and a separate indexed subcap; no final retirement allowance is calculated here because that subcap is not established. The qualified-plan conditions below remain relevant; this item is outside the overall cap |
 
 - **Total deducciones personales cap:** lower of 15% of total income including exempt income or five times annual UMA (Art. 151). Retirement V is excluded. Qualifying incapacity/disability medical expenses have a separate express exception: public-system certificate, relevant disability/incapacity threshold of at least 50% where specified, and CFDI linking the expense to that condition. Ordinary medical and insurance expenses are not uncapped. No peso UMA value is supplied here.
-- Art. 151 I/II requires actual calendar-year payment to Mexican-resident providers and deducting only the unrecovered portion. Medical professional qualification, eligible relative and relative-income conditions must be established. The current indexed application of the statute's minimum-wage references is not established in this update: do not finalise an affected medical-relative, funeral or retirement allowance.
-- Retirement accounts must meet the Art. 151 V permanence and authorisation conditions for use at age 65 or qualifying invalidity/incapacity; an early withdrawal is taxable under its stated rule. The separate tuition benefit is not established by Art. 151; it remains nonusable here. Check this point with one of our partner accountants.
+- Art. 151 I/II requires actual calendar-year payment to Mexican-resident providers and deducting only the unrecovered portion. Medical professional qualification, eligible relative and relative-income conditions must be established. This Guide supplies neither the current indexed relative-income threshold nor a funeral or retirement subcap. It therefore supplies no final allowance for those affected items. The general overall cap does not fill that dependency.
+- Retirement accounts must meet the Art. 151 V permanence and authorisation conditions for use at age 65 or qualifying invalidity/incapacity; an early withdrawal is taxable under its stated rule. No separate tuition benefit is applied by this Guide. Recording an education payment does not approve a deduction.
 
 Statutory anchors for the limits above: the MXN 175,000 car cap is LISR Art. 36 fr. II; the MXN 2,000 cash-payment limit is Art. 27 fr. III; the 8.5% restaurant deduction follows from Art. 28 fr. XX, which makes 91.5% of restaurant consumption non-deductible; the 50 km viáticos exclusion band and the MXN 750.00 / MXN 1,500.00 daily travel-meal caps are Art. 28 fr. V; the overall cap on deducciones personales (lower of 5 UMA a year or 15% of total income) and the 7% donations limit are Art. 151.
 
 ### IMSS / ISSSTE Social Security
 
-**Source hold:** this update has not established the full compulsory/voluntary enrolment rules for the individual's actual IMSS/ISSSTE status or a personal deduction for their own voluntary IMSS payment. Do not assume every autónomo has no mandatory liability or deduct E-14 automatically. LISR Art. 103 VI separately allows employer IMSS quotas; it does not prove the individual's voluntary-payment entitlement. Identify employment, employer, scheme and payment facts. The affected own-enrolment/deduction outcome is nonusable. Check this point with one of our partner accountants.
+No compulsory/voluntary enrolment determination or personal deduction for the individual's own IMSS/ISSSTE payment is supplied. Do not infer either that every autónomo has no mandatory liability or that E-14 is deductible. Record the actual scheme, employment/employer status and payment; this Guide stops before deciding those outcomes. LISR Art. 103 VI separately permits employer IMSS quotas, which does not establish an individual's own voluntary-payment entitlement.
 
 ### Tier 1 rules (apply without exception)
 
@@ -245,11 +217,11 @@ The existing domains below are starting points, not proof that their menus, pre-
 - Mi Portal SAT: portalsat.plataforma.sat.gob.mx
 - CFDI validation: verificacfdi.facturaelectronica.sat.gob.mx
 - Exchange rates (SAT): sat.gob.mx/consultas/18038/consulta-de-tipo-de-cambio
-- RESICO enrollment: sat.gob.mx → "Trámites" → "RFC y obligaciones"
+- RESICO enrollment: obtain the actual RFC registration/status record; no menu route or enrolment procedure is supplied here.
 
 ## Penalties and interest
 
-No filing-ready penalty, recargo or interest amount/method is established here. Preserve the missed-return/payment dates, actual balances and notices; do not guess a percentage or portal correction route. This specific outcome is nonusable. Check this point with one of our partner accountants.
+Penalty, recargo and interest computations and correction procedures are outside this Guide's usable method. Record missed-return/payment dates, actual balances and notices for separate assessment. No rate, charge, payment amount or correction route is supplied.
 
 ### Red Flag Thresholds
 
@@ -259,7 +231,7 @@ No filing-ready penalty, recargo or interest amount/method is established here. 
 | --- | --- |
 | Relevant RESICO income > MXN 3,500,000 | Apply actual prior/current-year limit, following-month exit, proper general/letting section and compliance/re-entry conditions |
 | No CFDI emitted for services | Establish actual invoice obligation for all relevant receipts, not only PJ clients |
-| No pagos provisionales | Multa and recargos, verify monthly obligations met |
+| No pagos provisionales | Reconcile the actual monthly obligation, filing/payment record and notices; no sanction amount or correction procedure is determined here |
 | Cash income without CFDI | Investigate missing income/invoice evidence; cash is not automatically tax-exempt or universally nondeductible to the payer |
 | One client paid more than 50% of prior-year professional income and the work is done at that client's premises | Fees are treated as wages (asimilados) under LISR Art. 94 fr. IV ("más del 50% del total de los ingresos"); check before invoicing the year |
 
@@ -271,7 +243,7 @@ No filing-ready penalty, recargo or interest amount/method is established here. 
 
 ## Worked examples
 
-Both original `oa-check` blocks and all six hypothetical cases/inputs/years remain. The blocks prove arithmetic only. Example1 and the general-regime results in cases3–6 are conditional arithmetic on the SOURCE-HELD printed tariffs, not filing-ready tax. Example2 and case6's RESICO annual product illustrate statutory113-F, not an automatic2026 final amount after RMF3.13.7. No actual monthly receipt profile is supplied. Expense, personal-benefit and credit eligibility must also be established; original bank names and people are illustrative.
+Both original `oa-check` blocks and all six hypothetical cases, financial inputs and years are retained. The blocks test arithmetic only. General-regime coefficients and outputs in examples 1 and 3–6 are historical, unverified worksheet inputs/results: they are not supplied as operative tax bands, liabilities, refunds or savings. No general-regime filing amount or comparison may be taken from them. Example 2 and case 6's statutory Art. 113-F annual products do not determine actual 2026 definitive monthly liability without the monthly receipt profile. Recording an expense or benefit input does not establish eligibility.
 
 ### Worked example 1: Banamex / Citibanamex (Monterrey, Architect, Régimen General)
 
@@ -287,11 +259,11 @@ Gross income: MXN 800,000
 Total deductions: MXN 300,000 (including subcontractor)
 Taxable: MXN 500,000
 
-ISR (2026 tariff): MXN 67,981.92 + (MXN 500,000 − MXN 424,353.98) × 23.52%
+Original unverified coefficient arithmetic, not 2026 ISR due: MXN 67,981.92 + (MXN 500,000 − MXN 424,353.98) × 23.52%
 = MXN 67,981.92 + MXN 75,646.02 × 23.52%
 = MXN 67,981.92 + MXN 17,791.94 = **MXN 85,773.86**
 
-(On the 2025 tariff the same income gave MXN 89,487.53; the 2026 update lowers it by MXN 3,713.67.)
+(The original comparison recorded MXN 89,487.53 for 2025 and a 2026 difference of MXN 3,713.67. Both numbers remain arithmetic records only; no year-on-year tax reduction or saving is established.)
 
 Flag: preserve the MXN120,000 subcontractor payment, but obtain the engineer's invoice to Ricardo, actual payment and applicable withholding evidence; Ricardo does not issue a second fee invoice to himself. If the facts instead establish employment, assess payroll/IMSS separately; no blanket independent-contractor conclusion is made.
 
@@ -395,6 +367,8 @@ Less deducciones:     MXN  85,220
 Taxable income:       MXN 434,780
 ```
 
+The following original coefficient/credit worksheet is arithmetic only. Its bracket, tax and balance labels do not establish an operative 2025 tariff, actual liability or refund. No payment amount may be taken from it.
+
 ```
 Bracket: MXN 374,837.89 – MXN 590,795.99
 Fixed fee:         MXN 60,049.40
@@ -422,7 +396,7 @@ Total gross: MXN700,000 (given monetary inputs)
 Deducciones: MXN95,000
 Taxable: MXN 605,000
 
-ISR (2025 annual tariff, RMF 2025 Anexo 8, for the 2025 return filed in April 2026; the 2026 tariff row for this income is 424,353.98-668,840.14 at 23.52%): MXN 110,842.74 + (MXN 605,000 − MXN 590,796) × 30% = MXN 110,842.74 + MXN 4,261.20 = **MXN 115,103.94**
+Original unverified comparison record for the 2025 return described as filed in April 2026: its separate 2026 note recorded 424,353.98-668,840.14 at 23.52%. Neither is an approved tariff or filing amount: MXN 110,842.74 + (MXN 605,000 − MXN 590,796) × 30% = MXN 110,842.74 + MXN 4,261.20 = **MXN 115,103.94**
 
 Foreign tax credit: no amount is computed from these conflicting facts. Apply Art.5's actual foreign-source/tax-paid/gross-inclusion/document/per-country ceiling conditions and distinct FX rule; payer country alone is insufficient.
 
@@ -439,10 +413,10 @@ Deductions: consulting room rent MXN 36,000, medical equipment depreciation MXN 
 
 Taxable: MXN 480,000 − MXN 86,400 = MXN 393,600
 
-ISR (2025 annual tariff, RMF 2025 Anexo 8, for the 2025 return filed in April 2026): MXN 60,049.40 + (MXN 393,600 − MXN 374,837.89) × 23.52%
+Original coefficient arithmetic for the 2025 return described as filed in April 2026, not an approved tariff or ISR liability: MXN 60,049.40 + (MXN 393,600 − MXN 374,837.89) × 23.52%
 = MXN 60,049.40 + MXN 18,762.11 × 23.52% = MXN 60,049.40 + MXN 4,412.85 = **MXN 64,462.25**
 
-Deducciones personales inputs retained: own medical MXN12,000 + child's tuition MXN8,900 =MXN20,900. Tuition authority/eligibility remains SOURCE-HELD and medical conditions must be met, so no actual deduction is granted. Conditional arithmetic only, if the full20,900 were properly allowable: base393,600−20,900=372,700 crosses into the printed21.36% band. Tax=19,682.13+(372,700−185,852.58)×21.36%=59,592.74; saving64,462.25−59,592.74=**MXN4,869.51**, not20,900×23.52%=4,915.68. Both tariff and benefit holds prevent filing use. Qualified physician IVA exemption must be assessed separately; do not automatically add16%IVA.
+Personal-payment inputs retained: own medical MXN12,000 + child's tuition MXN8,900 =MXN20,900. This Guide does not grant the tuition benefit or approve the medical deduction. The original worksheet arithmetic subtracts20,900 from393,600 to give372,700 and uses its unverified21.36% coefficient:19,682.13+(372,700−185,852.58)×21.36%=59,592.74; difference64,462.25−59,592.74=**MXN4,869.51**, not20,900×23.52%=4,915.68. These numbers establish neither an allowable deduction nor tax or tax saving and must not be used for filing. Qualified physician IVA exemption must be assessed separately; do not automatically add16%IVA.
 
 #### Worked example 6: Nu México / Hey Banco (CDMX, Freelance Designer)
 
@@ -463,11 +437,13 @@ Statutory113-F annual illustration: MXN150,000 ×1%=**MXN1,500**. Actual definit
 
 vs. Régimen General:
 Deductions ~MXN 20,000; taxable MXN 130,000
-Conditional printed2025tariff, correct band MXN75,984.56–133,536.07 at10.88%: MXN 4,461.94 + (MXN 130,000 − MXN 75,984.56) × 10.88% = MXN 4,461.94 + MXN 5,876.88 = MXN 10,338.82 − retención MXN 6,000 = MXN 4,338.82
+Historical unverified 2025 coefficient arithmetic only, not a tariff selection or payable balance: MXN75,984.56–133,536.07 at10.88%: MXN 4,461.94 + (MXN 130,000 − MXN 75,984.56) × 10.88% = MXN 4,461.94 + MXN 5,876.88 = MXN 10,338.82 − retención MXN 6,000 = MXN 4,338.82
 
-These conditional illustrations do not establish an actual regime recommendation or2026saving. Verify full eligibility/election and actual monthly receipts before comparing. If properly in RESICO, the PJ client's1.25%withholding on60,000 isMXN750, credited under the monthly rule; otherwise the stated general-regime professional withholding isMXN6,000.
+The general-regime worksheet is not a usable liability calculation. These arithmetic illustrations establish no actual regime recommendation or2026saving. Verify full eligibility/election and actual monthly receipts before comparing. If properly in RESICO, the PJ client's1.25%withholding on60,000 isMXN750, credited under the monthly rule; otherwise the stated general-regime professional withholding isMXN6,000.
 
 ### Excel working paper template
+
+This original FY2025 template is retained as a historical input/arithmetic layout only. Its tariff, personal-benefit and balance fields are not an approved filing computation. Do not populate Section D from this Guide's unverified case coefficients, deduct tuition/own IMSS or infer indexed personal allowances from its labels. Supported expense and credit reconciliation may be used separately.
 
 ```
 MEXICAN ISR WORKING PAPER (PERSONA FÍSICA: ACTIVIDADES PROFESIONALES)
@@ -597,7 +573,7 @@ Before computing Mexican ISR, collect:
 3. **Retenciones comprobantes**: withholding certificates from PJ clients (10% ISR under Art. 106; 1.25% under Art. 113-J for RESICO payees)
 4. **Pagos provisionales made**: monthly ISR payments (línea de captura / recibos from SAT)
 5. **Deducciones autorizadas**: documented expenses with CFDI de proveedores
-6. **Deducciones personales**: actual medical/insurance/mortgage/retirement and proposed tuition/IMSS payments with documents; apply eligibility/caps and the explicit source holds before claiming.
+6. **Deducciones personales**: document medical/insurance/mortgage/retirement payments and proposed tuition/IMSS separately; this Guide supplies no tuition/own-IMSS deduction or affected indexed allowance. Apply only the independently supported remaining conditions and caps.
 7. **Bank statements**: 12 months of the fiscal year
 8. **RFC**: client's Registro Federal de Contribuyentes
 9. **Declaración anual prior year** (if available), to verify prior pagos provisionales and carryforward losses
@@ -613,7 +589,7 @@ Before computing Mexican ISR, collect:
 | IVA included in income figures | Establish actual supply/rate/settlement; do not assume16% or ignoreretentions |
 | Retention rate unclear (PJ client) | Obtain actual regime/CFDI/payment evidence; do not invent10%credit |
 | Deducción autorizada without CFDI | Obtain qualifyingdomestic orforeign evidence and all conditions; do not automaticallyreject a statutoryexception |
-| Pago provisional amount unknown | Reconstruct cumulativegeneral oractualmonthlyRESICO calculation and verified credits; no inventedpaidamount |
+| Pago provisional amount unknown | Reconcile the cumulative general base and actual credits, but do not compute its tax without an independently established applicable tariff; eligible RESICO uses actual monthly receipts. Never invent payments |
 | Foreign client income (no RFC) | Residentincome scope applies; verifyactualsource/payment/withholding/FX; no payertypepresumption |
 
 ### Refusal Catalogue
@@ -637,13 +613,13 @@ Before computing Mexican ISR, collect:
 ### Onboarding fallback
 
 **RESICO vs. Régimen General:**
-> “Confirm the actual RFC regime, prior/current-year receipts, exclusions, election and any exit reason. BelowMXN3,500,000 alone does not establish eligibility. Then compare the correct cumulative general method with actual definitive RESICO monthly receipts/credits.”
+> “Confirm the actual RFC regime, prior/current-year receipts, exclusions, election and any exit reason. BelowMXN3,500,000 alone does not establish eligibility. A general-regime liability comparison also needs an independently established applicable tariff, not supplied here. Eligible RESICO uses actual definitive monthly receipts/credits.”
 
 **Missing CFDI:**
 > “Provide the supplier's qualifying CFDI/XML or applicable foreign-supplier document, payment and business-purpose evidence. A bank statement alone is insufficient; the >MXN2,000 payment-method condition is separate from invoice requirements, and fuel is stricter.”
 
 **No pagos provisionales:**
-> “Provide actual monthly filings, receipts and notices. Reconcile the general provisional method or definitive RESICO monthly method before assessing a missed balance. Penalties/recargos and a specific correction route remain nonusable here. Check this point with one of our partner accountants.”
+> “Provide actual monthly filings, receipts and notices. Reconcile the general provisional method or definitive RESICO monthly method before assessing a missed balance. No penalty/recargo calculation or correction procedure is supplied here.”
 
 **Foreign income:**
 > “Provide the original currency, dates, acquisition/conversion evidence, gross fees, retentions and platform settlements. Use actual CFF20 rules, not an assumed receipt-day spot rate; source and foreign-credit entitlement require separate facts.”
@@ -659,22 +635,7 @@ Current-update actual scopes (1December2026 unless explicitly reused):
 | Applicable LIVA/RLIVA and LISR restaurant/car/fuel quotations reused once from completed mexico-iva proof; actual source dates retained | https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf | 2026-11-27 |
 | CFF20 acquisition/priorBanxicoDOF FX quotation reused from completed mexico-iva IVA39 | https://dgesui.ses.sep.gob.mx/sites/default/files/2026-05/CFF.pdf | 2026-11-27 |
 
-Historical source/read assertions below are preserved for provenance. They are not new reads or substitutes for missing exact dated-tariff/tuition quotations. The stopped Anexo8 was not requested; the SAT tuitionarticle below newly returned403 and was not retried. Prior actual PR90929Oct/3Nov and PR184314Nov reviews were reused only within their completed scope, not as a current-head legal PASS.
-
-| Source | URL | Read on |
-|---|---|---|
-| SAT, RMF 2026 Anexo 8, read for the 2026 annual tariff (C.II), the 2025 annual tariff (C.I) and the 2026 monthly retention tariff (B.V), row by row | https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/anexos/Anexo-8-RMF-2026_DOF-28122025.pdf | 2026-11-14 |
-| DOF 12-11-2021, reform decree adding RESICO, read for LISR Arts. 113-E (MXN 3,500,000 and the monthly table), 113-F (annual table) and 113-J (1.25% retention by personas morales) | https://dof.gob.mx/nota_detalle.php?codigo=5635286&fecha=12/11/2021 | 2026-11-14 |
-| DOF 11-12-2013, decree issuing the LISR, second part, read for Art. 106 (10% retention on fees paid by personas morales) | https://dof.gob.mx/nota_detalle.php?codigo=5325373&fecha=11/12/2013 | 2026-11-14 |
-| DOF 04-12-2006, Reglamento de la Ley del IVA, read for Art. 3 fr. I (retention of two thirds of the IVA transferred) | https://dof.gob.mx/nota_detalle.php?codigo=4939297&fecha=04/12/2006 | 2026-11-14 |
-| SAT, Resolución Miscelánea Fiscal 2026, Anexo 8 (DOF 28-12-2025): annual tariffs for 2025 (C.I) and 2026 (C.II), monthly Art. 96 tariff for 2026 (B.V); sat.gob.mx timed out, read from the Internet Archive copy | https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/anexos/Anexo-8-RMF-2026_DOF-28122025.pdf | 2026-10-29 |
-| SAT, Resolución Miscelánea Fiscal 2025, Anexo 8 (ISR tariffs for 2025, incl. the annual tariff for LISR Art. 152) | http://omawww.sat.gob.mx/normatividad_RMF_RGCE/Paginas/documentos2025/rmf/anexos/Anexo8_RMF2025-30122024.pdf | 2026-10-28 |
-| Ley del Impuesto Sobre la Renta, consolidated (Cámara de Diputados, last reform DOF 01-04-2024), Arts. 5, 27, 28, 34, 36, 94, 106, 113-E, 113-F, 113-J, 150, 151 (still last reformed DOF 01-04-2024 in the October 2026 copy) | https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf | 2026-10-29 |
-| Ley del Impuesto al Valor Agregado, consolidated (Cámara de Diputados), 16% general rate | https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf | 2026-10-28 |
-| Reglamento de la Ley del Impuesto al Valor Agregado, Art. 3 fr. I (2/3 IVA retention by personas morales on fees from personas físicas) | https://www.diputados.gob.mx/LeyesBiblio/regley/Reg_LIVA_250914.pdf | 2026-11-02 |
-| SAT, "¡Deduce la colegiatura de tus hijos!" (annual colegiaturas deduction caps by education level) | https://www.gob.mx/sat/articulos/deduce-la-colegiatura-de-tus-hijos?idiom=es | 2026-11-02 |
-
-**Not yet confirmed:** exact 2026/2025 tariff quotations; current indexed application/amount of the printed minimum-wage sublimits and relative-income threshold; tuition benefit/conditions; own-IMSS/ISSSTE liability and voluntary-payment deduction. Affected final outcomes are nonusable, not implicitly approved. Check this point with one of our partner accountants. No penalty computation, specific treaty result, final 2027 form release, bank UI/pre-filled proposal timing or missing holiday-extension calendar is established. The original 40% foreign assertion and case 4 monetary 60% implication conflict; 17.50 is merely its hypothetical input. Actual statutory RESICO exit/definitive-monthly and moral-versus-individual withholding distinctions are now stated above.
+The dates above identify completed selected readings, not a whole-instrument review. **Not yet confirmed:** the withdrawn tariff/benefit/social-security/penalty outcomes below are not part of this Guide's usable method. The previous historical source index is not evidence for the withdrawn tariff, tuition or own-IMSS outcomes. No general-regime dated tariff, indexed personal sublimit, tuition benefit, own-enrolment/deduction outcome or penalty calculation is supplied by this Guide. Specific treaty outcomes, legacy RIF computations, final 2027 form releases and holiday-extension calendars also remain outside its usable computation. Case 4 retains the original conflicting 40% description and monetary inputs implying 60%, and its hypothetical 17.50 conversion input; they do not establish actual foreign-source credit allocation.
 
 <!-- openaccountants-cta-block -->
 
