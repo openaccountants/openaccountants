@@ -208,8 +208,8 @@ The second oa-check preserves the original MXN 83,333 input and raw MXN 1,249.99
 ### Refusal catalogue
 
 - **R-MX-ET-1 -- Corporate estimated tax (personas morales general)** -- Trigger: client is a persona moral using coefficient of utility. Message: "Route the corporate computation to mx-corporate-income-tax. Establish the statutory usable return/coefficient and special-period facts under Art. 14; Tier 2 is a workflow label, not a legal condition."
-- **R-MX-ET-2 -- Cross-border PE issues** -- Trigger: client has establecimiento permanente questions. Message: "Permanent establishment issues are outside this skill. Check this point with one of our partner accountants."
-- **R-MX-ET-3 -- Treaty credit timing** -- Trigger: cross-border income with treaty interactions. Message: "Treaty credit allocation in provisional payments is outside this skill. Check this point with one of our partner accountants."
+- **R-MX-ET-2 -- Cross-border PE issues** -- Trigger: an actual disputed fixed-place or dependent-agent establishment determination. Message: "This Guide does not determine that establishment or attribution dispute. Check this point with one of our partner accountants."
+- **R-MX-ET-3 -- Treaty credit timing** -- Trigger: a specific disputed dual-country charge or conflicting treaty-credit timing. Message: "This Guide supplies no treaty-credit computation or ordinary credit-timing instruction. The specific dual-country allocation dispute needs specialist determination. Check this point with one of our partner accountants."
 
 ## Section 3 -- Payment pattern library
 
