@@ -15,6 +15,54 @@ def row(figure):
 
 
 class FigureReaderReliability(unittest.TestCase):
+    def test_albanian_printed_money_scales(self):
+        for text, value in [
+                ('me të ardhura bruto deri 14 milionë lekë në vit', 14_000_000),
+                ('1 milion lek', 1_000_000), ('27 milione leke', 27_000_000),
+                ('2 miliardë lekë', 2_000_000_000), ('3 miliard lekë', 3_000_000_000),
+                ('4 miliarde leke', 4_000_000_000), ('125 milionë lekë', 125_000_000),
+                ('14\nMILIONË\u00a0LEKË', 14_000_000)]:
+            with self.subTest(text=text):
+                self.assertEqual(rs.albanian_money_values_and_text(text)[0], {value})
+                self.assertEqual(rs.check_text(row(f'{value:,}'), lambda _: text), (1, [], []))
+                for wrong in [value - 1, value + 1, value * 10]:
+                    self.assertFalse(rs.found(f'{wrong:,}', rs.page_values(text)))
+
+    def test_albanian_scale_coefficients_do_not_become_bare_rates(self):
+        text = '14 milionë lekë'
+        self.assertFalse(rs.found('14%', rs.page_values(text)))
+        self.assertTrue(rs.found('14%', rs.page_values(text + '; norma 14%')))
+        self.assertFalse(rs.found('14,000,000', rs.page_values('14 miliardë lekë')))
+
+    def test_albanian_money_rejects_complete_malformed_runs(self):
+        for text in [
+                '0 milionë lekë', '014 milionë lekë', '14.5 milionë lekë',
+                '14,5 milionë lekë', '1,000 milionë lekë', '1.000 milionë lekë',
+                '-14 milionë lekë', '+14 milionë lekë', 'minus 14 milionë lekë',
+                'negativ 14 milionë lekë', 'një 14 milionë lekë', 'dy 14 milionë lekë',
+                'njëqind 14 milionë lekë', 'dyqind 14 milionë lekë',
+                'shtatëqind e 14 milionë lekë', '1 14 milionë lekë',
+                '1 miliard 14 milionë lekë', '14 milionë 5 lekë',
+                '14 milionë milionë lekë', 'një miliard e 14 milionë lekë',
+                '14 bilionë lekë', '14 trilionë lekë', '14-milionë lekë',
+                '14 / 14 milionë lekë', '1/14 milionë lekë',
+                '14% milionë lekë', '14 milionë% lekë',
+                '$14 milionë lekë', '€14 milionë lekë', '$ 14 milionë lekë',
+                'USD 14 milionë lekë', '14 milionë dollarë', '14 milionë lekë%',
+                '14 milionë njerëz', '14 milionë', '14 milionë lekë5',
+                '14 milionë lekësh', 'x14 milionë lekë', '14 milionëlekë',
+                '1٤ milionë lekë', '9' * 5000 + ' milionë lekë', 'qind ' * 12 + 'invalid']:
+            with self.subTest(text=text):
+                self.assertEqual(rs.albanian_money_values_and_text(text)[0], set())
+                self.assertFalse(rs.found('14,000,000', rs.page_values(text)))
+
+    def test_albanian_invalid_run_does_not_hide_independent_following_money(self):
+        text = '1 miliard 14 milionë lekë; por 7 milionë lekë dhe norma 3.4%'
+        values = rs.page_values(text)
+        self.assertFalse(rs.found('14,000,000', values))
+        self.assertTrue(rs.found('7,000,000', values))
+        self.assertTrue(rs.found('3.4%', values))
+
     def test_french_decimal_comma_is_one_rate_not_a_suffix(self):
         for english, french in [('7.87%', '7,87%'), ('4.72%', '4,72%'), ('21.59%', '21,59%'),
                                 ('8.64%', '8,64%'), ('12.95%', '12,95%'), ('1.29%', '1,29%')]:
