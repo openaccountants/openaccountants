@@ -6,14 +6,16 @@ jurisdiction: US-CA
 tax_year: 2026
 last_updated: 2026-12-03
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
-tier: 2
+tier: 1
+reviewed_by: "Raz Gasparyan"
+reviewed_on: 2026-12-03
 domain: income-tax
 type: situation-rules
 ---
 
 # How California taxes a salary (tax year 2026)
 
-> **Source-cited draft.** Built from the EDD's 2026 California Employer's Guide (DE 44), Information Sheet DE 231TP (Types of Payments) and the DE 4, the FTB's 2026 California Tax Rate Schedules, the FTB Tax News of October 2026 (2026 indexing) and the 2025 Schedule CA (540) instructions, read on 2026-12-03. No accountant has reviewed it.
+> **Source-cited, accountant-approved.** Built from the EDD's 2026 California Employer's Guide (DE 44), Information Sheet DE 231TP (Types of Payments) and the DE 4, the FTB's 2026 California Tax Rate Schedules, the FTB Tax News of October 2026 (2026 indexing) and the 2025 Schedule CA (540) instructions, read on 2026-12-03. Reviewed and approved by Raz Gasparyan on 2026-12-03.
 
 **Answer first.** A California employee's pay carries two California charges. **Personal income tax (PIT):** the employer withholds it from each paycheck under the EDD tables and the employee's DE 4, and the final tax is settled on Form 540 at nine rates from **1% to 12.3%**, after a 2026 standard deduction of **$5,900** (single) or **$11,800** (joint or head of household) and a **$158** personal exemption credit ($316 joint). A further **1% Behavioral Health Services Tax** (still widely called the "mental health tax") applies to taxable income over **$1,000,000**, the same threshold for every filing status. **State Disability Insurance (SDI):** **1.3%** of all SDI-subject wages in 2026, with **no wage cap**, withheld by the employer and not refunded on the return. Pre-tax 401(k) deferrals lower California taxable wages but are still subject to SDI; HSA contributions through payroll are taxed by California even though they are not federally. Federal income tax and FICA come out too, and are covered in the federal skills.
 
