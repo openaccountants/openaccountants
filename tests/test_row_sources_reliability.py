@@ -40,6 +40,11 @@ class FigureReaderReliability(unittest.TestCase):
                 '14,5 milionë lekë', '1,000 milionë lekë', '1.000 milionë lekë',
                 '-14 milionë lekë', '+14 milionë lekë', 'minus 14 milionë lekë',
                 '- 14 milionë lekë', '−14 milionë lekë', '1 , 14 milionë lekë',
+                '1 . 14 milionë lekë', '1- 14 milionë lekë',
+                '1. 14 milionë lekë', '1, 14 milionë lekë',
+                '1+ 14 milionë lekë', '1− 14 milionë lekë',
+                '1 -14 milionë lekë', '1 .14 milionë lekë',
+                '1,14 milionë lekë', '1-14 milionë lekë',
                 'njëzetepesë 14 milionë lekë',
                 'negativ 14 milionë lekë', 'një 14 milionë lekë', 'dy 14 milionë lekë',
                 'njëqind 14 milionë lekë', 'dyqind 14 milionë lekë',
@@ -67,12 +72,15 @@ class FigureReaderReliability(unittest.TestCase):
 
     def test_albanian_boundary_contexts_preserve_independent_amounts(self):
         for prefix in ['deri ', 'gjithsej ', 'për ', 'njoftimi: ', 'njoftimi — ',
-                       'njoftimi, ', '1 , njoftimi: ', 'njëzetepesë raste; ']:
+                       'njoftimi, ', 'njoftimi. ',
+                       '1 , njoftimi: ', '1 . njoftimi: ', '1- njoftimi: ',
+                       '1. shuma: ', 'njëzetepesë raste; ']:
             with self.subTest(prefix=prefix):
                 text = prefix + '14 milionë lekë'
                 self.assertEqual(rs.albanian_money_values_and_text(text)[0], {14_000_000})
         for invalid in ['- 14 milionë lekë', '−14 milionë lekë',
-                        '1 , 14 milionë lekë', 'njëzetepesë 14 milionë lekë']:
+                        '1 , 14 milionë lekë', 'njëzetepesë 14 milionë lekë',
+                        '1 . 14 milionë lekë', '1- 14 milionë lekë']:
             with self.subTest(invalid=invalid):
                 text = invalid + '; por 7 milionë lekë dhe norma 3.4%'
                 self.assertEqual(rs.albanian_money_values_and_text(text)[0], {7_000_000})

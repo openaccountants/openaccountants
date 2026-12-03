@@ -436,12 +436,16 @@ _AL_NUMBER_WORDS = (
 _AL_COMPOUND_WORD = (r'(?:[^\W\d_]*(?:qind|dhjet[eë]|mij[eë])|'
                      r'(?:nj[eë]zet|dyzet|(?:tri|pes[eë]|gjasht[eë]|shtat[eë]|tet[eë]|n[eë]nt[eë])'
                      r'dhjet[eë])[^\W\d_]+)')
-_AL_NUMBER_TOKEN = (r'(?:[+\-−/$€£%]*\d[\d.,/%]*|[+\-−,/$€£%]|(?:'
+_AL_NUMERIC_PUNCT = r'+\-−.,/%$€£'
+# The same punctuation is consumed before, within and after numeric tokens,
+# and as standalone tokens: whitespace cannot restart a malformed number.
+_AL_NUMBER_TOKEN = (r'(?:[' + _AL_NUMERIC_PUNCT + r']*\d[\d' + _AL_NUMERIC_PUNCT
+                    + r']*|[' + _AL_NUMERIC_PUNCT + r']|(?:'
                     + '|'.join(re.escape(w) for w in sorted(set(_AL_NUMBER_WORDS), key=len, reverse=True)
                                if not re.fullmatch(_AL_COMPOUND_WORD, w))
                     + '|' + _AL_COMPOUND_WORD + r')\b)')
 _AL_MONEY_RUN_RE = re.compile(
-    r'(?<![\w.,/+\-−$€£%])(?P<phrase>' + _AL_NUMBER_TOKEN
+    r'(?<![\w' + _AL_NUMERIC_PUNCT + r'])(?P<phrase>' + _AL_NUMBER_TOKEN
     + r'(?:\s+' + _AL_NUMBER_TOKEN + r')*)\s+lek(?:ë|e)?\b(?!%)', re.I)
 
 
