@@ -6,14 +6,16 @@ jurisdiction: US-CA
 tax_year: 2026
 last_updated: 2026-12-03
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
-tier: 2
+tier: 1
+reviewed_by: "Raz Gasparyan"
+reviewed_on: 2026-12-03
 domain: income-tax
 type: filing-howto
 ---
 
 # California partnership return: Form 565, multi-member Form 568 and Schedule K-1 (tax year 2026)
 
-> **Source-cited draft.** Built from the FTB's 2025 Form 565 and Form 568 booklets (both revised 03/2026), the 2025 Form 565 and Form 568, FTB 3832, FTB 3537 and FTB 3538, the 2025 Form 592 and 592-PTE instructions, FTB Pub. 1017 (revised 02/2026) and FTB Pub. 3556, read on 2026-12-03. The FTB had not published the 2026 Form 565 or 568 booklets on that date, so form sides, lines and columns below follow the 2025 layout. No accountant has reviewed it.
+> **Source-cited, accountant-approved.** Built from the FTB's 2025 Form 565 and Form 568 booklets (both revised 03/2026), the 2025 Form 565 and Form 568, FTB 3832, FTB 3537 and FTB 3538, the 2025 Form 592 and 592-PTE instructions, FTB Pub. 1017 (revised 02/2026) and FTB Pub. 3556, read on 2026-12-03. The FTB had not published the 2026 Form 565 or 568 booklets on that date, so form sides, lines and columns below follow the 2025 layout. Reviewed and approved by Raz Gasparyan on 2026-12-03.
 
 **Answer first.** A partnership that does business in California or has California-source income files **Form 565** (general partnerships, LPs, LLPs, REMICs); an LLC classified as a partnership files **Form 568** instead. For calendar 2026 both are due **March 15, 2027**, with an automatic **seven-month** extension to **October 15, 2027** that does not extend payment. Start from the federal Form 1065: Schedule K (565 or 568) shows federal amounts in column (b), California law adjustments in column (c) and California worldwide amounts in column (d), and each partner's California Schedule K-1 adds column (e), the California-source (apportioned) share that a nonresident partner reports. An LP or LLP pays the **$800** annual tax with the return; a general partnership pays none. A multi-member LLC must get **FTB 3832** signed by each nonresident member or pay that member's tax itself on **Schedule T** (12.3% for an individual in the 2025 Schedule T table, the same as the 2026 top individual rate; the 2026 table is not yet issued) by the original due date. Late or incomplete returns cost **$18 per partner per month**, up to 12 months, with no small-partnership exception.
 

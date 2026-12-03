@@ -29,7 +29,7 @@ Calendar tax year for individuals. Income tax authority: the Franchise Tax Board
 | IT-IND, health coverage penalty | ca-form-3853-coverage | checked against the law |
 | IT-CORP, LLC annual tax and fee (the `covered_by` owner) | ca-llc-fee-and-tax | checked against the law (partial) |
 | IT-CORP, single-member LLC Form 568 filing | ca-smllc-form-568 | checked against the law |
-| IT-CORP, partnership return (Form 565, multi-member Form 568, California Schedule K-1) | ca-partnership-return-565-568 | checked against the law (partial) |
+| IT-CORP, partnership return (Form 565, multi-member Form 568, California Schedule K-1) | ca-partnership-return-565-568 | accountant-reviewed (partial) |
 | IT-CORP, pass-through entity elective tax | ca-pte-elective-tax | checked against the law |
 | VAT / sales and use tax | california-sales-tax | checked against the law |
 | SC and PR, payroll withholding, SDI and unemployment insurance | ca-payroll | checked against the law |
