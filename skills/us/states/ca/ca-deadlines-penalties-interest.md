@@ -6,14 +6,16 @@ jurisdiction: US-CA
 tax_year: 2026
 last_updated: 2026-12-03
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
-tier: 2
+tier: 1
+reviewed_by: "Raz Gasparyan"
+reviewed_on: 2026-12-03
 domain: income-tax
 type: situation-rules
 ---
 
 # California deadlines, penalties and interest (FTB) – tax year 2026
 
-> **Source-cited draft.** Built from the FTB pages on due dates (personal and business), extensions, common penalties and fees, interest and estimate penalty rates, help with penalties, one-time penalty abatement and emergency tax postponement, FTB Pub. 1024 (Penalty reference chart, revised 1/2026) and the 2025 Form 540 booklet, read on 2026-12-03. No accountant has reviewed it. All outputs must be reviewed by a qualified tax professional before filing.
+> **Source-cited, accountant-approved.** Built from the FTB pages on due dates (personal and business), extensions, common penalties and fees, interest and estimate penalty rates, help with penalties, one-time penalty abatement and emergency tax postponement, FTB Pub. 1024 (Penalty reference chart, revised 1/2026) and the 2025 Form 540 booklet, read on 2026-12-03. Reviewed and approved by Raz Gasparyan on 2026-12-03. All outputs must be reviewed by a qualified tax professional before filing.
 
 **Answer first.** A calendar-year individual's 2026 California return and payment are due **April 15, 2027**. The FTB gives an automatic extension to file until **October 15, 2027** with no form, but **not** to pay: tax unpaid on April 15 draws a late payment penalty of **5%** plus **0.5% a month**, up to 40 months and 25% in all, and interest. A return filed after the extended date draws a late filing penalty of **5% of the unpaid tax for each month or part of a month from the original due date**, up to **25%**; the late payment penalty is then not charged if the late filing penalty is as large. Interest runs on unpaid tax from the original due date at the FTB rate (**7%** a year for July to December 2026), compounds daily, and is not waived for reasonable cause. Businesses follow the same penalties with their own dates: partnerships, LLCs taxed as partnerships and S corporations file by **March 15, 2027**, C corporations by **April 15, 2027**, and late partnership, S corporation and partnership-classified LLC returns also cost **$18 per partner, member or shareholder per month**, up to 12 months. Individuals get one lifetime **one-time penalty abatement** of late filing and late payment penalties; anyone can ask for relief for reasonable cause.
 
