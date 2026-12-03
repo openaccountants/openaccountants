@@ -1,7 +1,7 @@
 ---
 name: at-svs-contributions
 description: "Austrian social insurance for the self-employed, tax year 2026, collected by the SVS: pension (18.5% GSVG, 20% FSVG), health (6.8%), accident insurance (EUR 12.95 a month) and the Selbständigenvorsorge (1.53%), for trade licence holders (Gewerbetreibende), Neue Selbständige and FSVG freelancers. Covers the 2026 minimum base (EUR 551.10 a month) and maximum base (EUR 8,085 a month, EUR 97,020 a year), the provisional base for new businesses and from year four (factor 1.181), the Nachbemessung, quarterly due dates, the Versicherungsgrenze and the small business exemption (EUR 6,613.20 income, EUR 55,000 turnover), the health contribution credit, ASVG overlap and deductibility. Trigger on: SVS, GSVG, FSVG, Beitragsvorschreibung, Nachbemessung, Neue Selbständige, Kleinunternehmer SVS, Selbständigenvorsorge. Out of scope: employees and employers (at-payroll-and-social-insurance), income tax (at-income-tax), farmers under the BSVG, A1 cases (at-cross-border)."
-version: 2.7
+version: 2.8
 jurisdiction: AT
 tax_year: 2026
 last_updated: 2026-12-03
@@ -127,23 +127,24 @@ The quarterly charge is due at the end of the second month of the quarter (GSVG 
 
 **Example 1. New trade licence holder, first year, minimum base.** Original facts: a sole trader starts a trade in **January 2026**, with no GSVG insurance in the last **120 months** and no **2023** base. The § 25a minimum-base route supplies the **EUR 551.10** reference once her actual insured population and contribution periods are established. If the qualifying insurance begins in 2026, the new-entrant minimum-health-base rule covers calendar years **2026 and 2027**; this does not prove that the 2027 monetary minimum equals the quoted 2026 amount.
 
-For independently established complete 2026 contribution months in the stated branches, published pension **EUR 101.95**, health **EUR 37.48**, accident **EUR 12.95** and rounded 1.53% Vorsorge **EUR 8.43** give **EUR 160.81** for one month and **EUR 482.43** for three months. These are published-component reference sums, not a new general rounding rule. The original block's “quarterly” label means three such months; January trade commencement does not establish January liability, three Q1 contribution months or a Q1 invoice. Pension is subject to final reassessment; qualifying new-entrant health uses the fixed minimum-base rule.
+For independently established complete 2026 contribution months in the stated branches, published pension **EUR 101.95**, health **EUR 37.48**, accident **EUR 12.95** and rounded 1.53% Vorsorge **EUR 8.43** give **EUR 160.81** for one month and **EUR 482.43** for three months. These are published-component reference sums, not a new general rounding rule. January trade commencement does not establish January liability, three Q1 contribution months or a Q1 invoice. Pension is subject to final reassessment; qualifying new-entrant health uses the fixed minimum-base rule.
+
+**Non-operational original arithmetic record.** The full original-main block below is retained verbatim, not offered as a contribution assessment. Its **health 37.47** is the old percentage-product result, not the published **37.48** health charge and not an assessed rounding rule. Its “monthly_total” and “quarterly” labels are frozen arithmetic, not an invoice or evidence of any contribution months. Use the supported published-component reference calculation above only within its stated conditions.
 
 ```oa-check
 name: Austria new Gewerbetreibender on the 2026 minimum base, monthly and quarterly SVS charge
 inputs:
   min_base: 551.10
   accident: 12.95
-  published_min_health: 37.48
 steps:
-  - pension: round(min_base * 0.185, 2)
-  - health: published_min_health
-  - vorsorge: round(min_base * 0.0153, 2)
+  - pension: min_base * 0.185
+  - health: min_base * 0.068
+  - vorsorge: min_base * 0.0153
   - monthly_total: pension + health + accident + vorsorge
   - quarterly: monthly_total * 3
 expected:
   pension: 101.95
-  health: 37.48
+  health: 37.47
   vorsorge: 8.43
   monthly_total: 160.81
   quarterly: 482.43
@@ -151,12 +152,14 @@ expected:
 
 **Example 2. Established consultant, provisional base and Nachbemessung.** All original inputs remain: a Neuer Selbständiger insured for all twelve months of **2023**, combined relevant bases **EUR 40,000**, **2026 profit EUR 50,000**, accident **EUR 12.95**. The official factor gives 40,000 × 1.181 ÷ 12 = **EUR 3,936.67** provisional monthly base.
 
-The percentage preview below gives **EUR 1,069.16 monthly**, **EUR 3,207.48 quarterly** and raw annual pension/health arithmetic **EUR 11,951.73**. Those are not evidence of actual prescribed amounts: component/period rounding can differ, and final base must add back **actual prescribed contributions**, including other relevant components. Obtain the SVS statement before final contributions/back-payment. The former final-base **61,951.73**, back-payment **3,722.06** and instalment **930.51** remain withdrawn preview outputs, not assessed amounts.
+The supported percentage reference arithmetic gives **EUR 1,069.16 monthly**, **EUR 3,207.48 for three months** and raw annual pension/health arithmetic **EUR 11,951.73**. Those are not evidence of actual prescribed amounts: component/period rounding can differ, and final base must add back **actual prescribed contributions**, including other relevant components. Obtain the SVS statement before final contributions/back-payment. The original final-base **61,951.73**, back-payment **3,722.06** and instalment **930.51** survive in the frozen block solely as arithmetic records; their use as actual final-base, back-payment or payable-instalment outcomes remains withdrawn.
 
-The original **“instalment_2027”** label cannot be inferred merely from earning 2026 income. Section 35 Abs 3 uses the year after actual final-base determination; assessment timing and continued insurance matter. No assessment date or 2027 schedule is invented. The actual final prescribed bill, back-payment, instalment amount and automatic 2027 schedule are not supplied by this example. Obtain the prescribed component/period amounts, actual final-determination date, insured periods and applicable notice before making those separate calculations. The preview does not establish twelve contribution months in 2026.
+The original **“instalment_2027”** label cannot be inferred merely from earning 2026 income. Section 35 Abs 3 uses the year after actual final-base determination; assessment timing and continued insurance matter. No assessment date or 2027 schedule is invented. The actual final prescribed bill, back-payment, instalment amount and automatic 2027 schedule are not supplied by this example. Obtain the prescribed component/period amounts, actual final-determination date, insured periods and applicable notice before making those separate calculations. The reference arithmetic does not establish twelve contribution months in 2026.
+
+**Non-operational original arithmetic record.** The full original-main block below is retained verbatim, including its “charged_ph_year”, “final_base_year”, “final_ph_year”, “back_payment” and “instalment_2027” labels. They record the old arithmetic only. They are not actual prescribed contributions, an assessed final base, a back-payment, a payable instalment or a 2027 due date; do not use those labelled outputs for filing, billing or payment.
 
 ```oa-check
-name: Austria Neuer Selbstaendiger, original 2023 and 2026 inputs, percentage preview only
+name: Austria Neuer Selbstaendiger, 2026 provisional base from 2023 and Nachbemessung
 inputs:
   base_2023: 40000
   months_2023: 12
@@ -164,14 +167,24 @@ inputs:
   accident: 12.95
 steps:
   - prov_base: round(base_2023 * 1.181 / months_2023, 2)
-  - monthly_percentage_preview: prov_base * (0.185 + 0.068 + 0.0153) + accident
-  - quarterly_percentage_preview: monthly_percentage_preview * 3
-  - raw_ph_year_preview: prov_base * (0.185 + 0.068) * 12
+  - pension: prov_base * 0.185
+  - health: prov_base * 0.068
+  - vorsorge: prov_base * 0.0153
+  - monthly_total: pension + health + accident + vorsorge
+  - quarterly: monthly_total * 3
+  - charged_ph_year: (pension + health) * 12
+  - final_base_year: min(profit_2026 + charged_ph_year, 97020)
+  - final_ph_year: final_base_year * 0.253
+  - back_payment: final_ph_year - charged_ph_year
+  - instalment_2027: back_payment / 4
 expected:
   prov_base: 3936.67
-  monthly_percentage_preview: 1069.16
-  quarterly_percentage_preview: 3207.48
-  raw_ph_year_preview: 11951.73
+  monthly_total: 1069.16
+  quarterly: 3207.48
+  charged_ph_year: 11951.73
+  final_base_year: 61951.73
+  back_payment: 3722.06
+  instalment_2027: 930.51
 ```
 
 ## Ask the client first
