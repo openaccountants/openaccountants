@@ -10,7 +10,7 @@ covered_by:
   PR: ca-payroll
   XB: ca-residency-leaving-california
 partial:
-  IT-IND: "2026 CalEITC, YCTC and FYTC amounts, blind and senior exemption credits, exemption-credit phase-out and AMT amounts not yet published by the FTB (due late December 2026); 2025 amounts shown"
+  IT-IND: "2026 blind and senior exemption credits, exemption-credit and itemized-limitation AGI levels, AMT amounts, excess business loss limit, renter's credit amounts and the renter's credit income limits for separate, head of household and surviving spouse filers, and CalEITC, YCTC and FYTC amounts not yet published by the FTB; 2025 amounts shown"
   IT-CORP: "LLC annual tax and fee only (with Form 568 and the PTE elective tax); no Form 100 or 100S corporation franchise tax skill"
   TP: "no transfer pricing or combined-report skill"
 ---
