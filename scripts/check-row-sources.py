@@ -21,6 +21,7 @@ Writes a markdown report to $GITHUB_STEP_SUMMARY when set.
 import html
 import io
 import json
+import math
 import os
 import re
 import subprocess
@@ -80,6 +81,58 @@ def _value(s):
 # A space, no-break space or thin space between digit groups ("1 234,56").
 # A space, no-break space, thin space or apostrophe between digit groups ("1 234,56", Swiss "80'000").
 GROUP_SPACE_RE = re.compile(r"(?<=\d)[ \u00a0\u202f\u2009'\u2019](?=\d{3}\b)")
+
+_LEK_GROUP_SPACE = r"[ \u00a0\u202f\u2009]"
+_WRAPPED_LEK_LEFT = re.compile(
+    r"(?P<prose>.*?)\bderi" + _LEK_GROUP_SPACE + r"në"
+    + _LEK_GROUP_SPACE + r"(?P<head>.*)", re.I)
+_WRAPPED_LEK_RIGHT = re.compile(
+    r"(?P<tail>[0-9]+(?:" + _LEK_GROUP_SPACE + r"[0-9]+)*)"
+    + _LEK_GROUP_SPACE + r"lek(?:ë)?" + _LEK_GROUP_SPACE + r"(?P<prose>.+)", re.I)
+
+
+def wrapped_lek_money_values(text):
+    """One grouped integer wrapped within a continuous Albanian money phrase.
+
+    Require prose around 'deri në ... lekë', one unindented continuation and
+    no column/list clues. This bounded lexical guard is not universal PDF
+    paragraph/cell provenance. Never rewrite text or join other numeric lines.
+    """
+    values = set()
+    lines = text.split("\n")
+    for left, right in zip(lines, lines[1:]):
+        left = left.removesuffix("\r").lstrip(" \u00a0\u202f\u2009")
+        right = right.removesuffix("\r")
+        if (any(c in left + right for c in "\t\r\f\v\u2028\u2029|:")
+                or re.search(_LEK_GROUP_SPACE + r"{2,}", left + right)):
+            continue
+        first = _WRAPPED_LEK_LEFT.fullmatch(left)
+        last = _WRAPPED_LEK_RIGHT.fullmatch(right)
+        if not first or not last:
+            continue
+        before, after = first['prose'], last['prose']
+        if (not re.match(r"[^\W\d_]", before) or not re.match(r"[^\W\d_]", after)
+                or re.search(r"[\d+\-\u2212]", before)
+                or len(re.findall(r"[^\W\d_]{2,}", before)) < 2
+                or len(re.findall(r"[^\W\d_]{2,}", after)) < 2):
+            continue
+        head, tail = first['head'], last['tail']
+        if not re.fullmatch(r"[1-9][0-9]{0,2}(?:" + _LEK_GROUP_SPACE + r"[0-9]{3})+", head):
+            continue
+        groups = re.split(_LEK_GROUP_SPACE, head) + re.split(_LEK_GROUP_SPACE, tail)
+        if any(len(group) != 3 for group in groups[1:]):
+            continue
+        digits = ''.join(groups)
+        if len(digits) > len(str(2**53 - 1)):
+            continue
+        value = int(digits)
+        number = float(value)
+        # The caller rounds to six decimals. Reject integers whose float spacing
+        # can swallow that resolution, as well as non-exact integer conversions.
+        if not math.isfinite(number) or int(number) != value or math.ulp(number) >= 1e-6:
+            continue
+        values.add(value)
+    return values
 
 
 # Laws often write a rate in words ("twenty per cent", "centoventi per cento",
@@ -419,7 +472,9 @@ def page_values(page_text):
     """Every number on the page, read the English way (1,234.56) and the European way
     (1.234,56, 1 234,56, 2,25 %), so a page that writes figures with a decimal comma is
     not reported as a miss."""
+    wrapped_values = wrapped_lek_money_values(page_text)
     vals, page_text = korean_values_and_text(page_text)
+    vals |= wrapped_values
     page_text = re.sub(r"\.{2,}", " ", page_text)  # dot leaders: "250,400.....3,916.09"
     found_nums = NUM_RE.findall(page_text) + NUM_RE.findall(GROUP_SPACE_RE.sub("", page_text))
     for m in found_nums:
