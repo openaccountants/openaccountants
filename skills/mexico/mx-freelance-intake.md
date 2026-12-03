@@ -147,11 +147,14 @@ For ordinary monthly taxable activity, reconcile output IVA actually collected, 
 
 **Insurance output boundary:** the previous research did not retain complete operative quotations for Modalidad 40/PTI eligibility, coverage, contribution bases, ceilings, payment periods or deadlines. Those outcomes are withdrawn, not offered as source-held rules or partner referrals. Gather the actual scheme, affiliation, assessment and receipt documents without deciding enrolment, coverage, a contribution or its due date. A separately quoted UMA value does not supply an insurance ceiling.
 
-| Insurance fact | Information to record / supported separate rule | Official source |
+Record without making a legal determination:
+
+- **Modalidad 40 continuation:** prior affiliation, exit dates, contribution history, actual request/resolution and coverage documents. No continuation eligibility, exercise window or coverage outcome is supplied.
+- **Modalidad 40 base/payment:** actual assessment, registered/chosen base, covered period, stated due date and linked payment. No floor, ceiling, rate, contribution or payment-timing rule is supplied.
+- **Independent worker/PTI:** actual scheme, occupation/income information submitted, affiliation, resolution and assessed payment periods. No assessment method or available payment-period election is supplied.
+
+| Insurance fact | Supported separate rule | Official source |
 |---|---|---|
-| Modalidad 40 continuation | Record prior affiliation, exit dates, contribution history, the actual request/resolution and coverage documents. No continuation eligibility, exercise window or coverage outcome is supplied. | Intake record only; no legal eligibility or coverage assertion |
-| Modalidad 40 base/payment | Record the actual assessment, registered/chosen base, covered period, stated due date and linked payment. No floor, ceiling, rate, contribution or payment-timing rule is supplied. | Intake record only; no contribution or deadline assertion |
-| Independent worker/PTI | Record actual scheme, occupation/income information submitted, affiliation, resolution and assessed payment periods. No assessment method or available payment-period election is supplied. | Intake record only; no assessment or election assertion |
 | UMA reference, effective **1 February 2026** | **MXN 117.31 daily; 3,566.22 monthly; 42,794.64 annually.** January and historical 2025 evidence need the applicable earlier values, not retrospective use of this announcement. | INEGI 2026 announcement: https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/uma/uma2026.pdf; historical series: https://www.inegi.org.mx/temas/uma/ |
 | Has employees | Separate employer payroll, insurance and payment calendar; obtain scheme/component-specific assessments and receipts. Employer IMSS paid is an AEP deduction under art. 103 VI, subject to conditions. | LISR arts. 103 VI, 105: https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf |
 | Own voluntary IMSS/private insurance | Record own-insurance scheme, payer, component, period and receipts. This Guide neither allows nor denies an own voluntary IMSS deduction and supplies no retirement classification for it. Qualifying private medical insurance separately has art. 151 VI beneficiary conditions and the annual global cap; it does not reduce RESICO ISR. | LISR arts. 113-E, 151 VI: https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf |
