@@ -6,14 +6,16 @@ jurisdiction: US-CA
 tax_year: 2026
 last_updated: 2026-12-03
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
-tier: 2
+tier: 1
+reviewed_by: "Raz Gasparyan"
+reviewed_on: 2026-12-03
 domain: income-tax
 type: rates-card
 ---
 
 # California personal income tax figures, tax year 2026
 
-> **Source-cited draft.** Built from the 2026 California Tax Rate Schedules, the 2026 Form 540-ES instructions, the 2025 Form 540 and its booklet, the 2025 Schedule CA (540), Schedule P (540) and form FTB 3885A instructions, FTB Pub. 1001 (2025), the FTB renter's credit and CalEITC pages, and California Revenue and Taxation Code (R&TC) sections 17024.5, 17041 and 17043, read on 2026-11-13; and FTB Tax News, October 2026 (2026 indexing), read on 2026-12-03. No accountant has reviewed it. All outputs must be reviewed by a qualified tax professional before filing.
+> **Source-cited, accountant-approved.** Built from the 2026 California Tax Rate Schedules, the 2026 Form 540-ES instructions, the 2025 Form 540 and its booklet, the 2025 Schedule CA (540), Schedule P (540) and form FTB 3885A instructions, FTB Pub. 1001 (2025), the FTB renter's credit and CalEITC pages, and California Revenue and Taxation Code (R&TC) sections 17024.5, 17041 and 17043, read on 2026-11-13; and FTB Tax News, October 2026 (2026 indexing), read on 2026-12-03. Reviewed and approved by Raz Gasparyan on 2026-12-03. All outputs must be reviewed by a qualified tax professional before filing.
 
 **Answer first.** California taxes a resident's whole taxable income at nine rates from 1% to 12.3%. For 2026 the 12.3% rate starts above **$768,213** for a single filer (Schedule X), **$1,536,426** for a joint return (Schedule Y) and **$1,044,771** for head of household (Schedule Z). A separate 1% Behavioral Health Services Tax applies to taxable income over **$1,000,000** for every filing status, so the top rate is 13.3%. Taxable income of $100,000 or less uses the FTB tax table instead of the schedules. For 2026 the standard deduction is **$5,900** (single or separate) or **$11,800** (joint, surviving spouse or head of household), the personal exemption credit **$158** ($316 joint) and the dependent exemption credit **$491** ([FTB Tax News, October 2026](https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html)). The FTB says the complete 2026 tax rates and exemption amounts will be on its website in late December 2026, and the excess business loss thresholds once finalized: until then the blind and senior credits, exemption-credit phase-out, itemized limitation, AMT, excess business loss, renter's credit amount, CalEITC, YCTC and FYTC rows carry the 2025 amount and say so.
 
