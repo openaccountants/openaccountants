@@ -239,7 +239,7 @@ Earlier 23 October/recorded 14 November dates were historical review/source-inde
 | [Instruction 23, through 16/8 July 2026](https://www.issh.gov.al/wp-content/uploads/2026/08/UDHEZIM-NR.-23-DATE-09.12.2014-PER-MBLEDHJEN-E-KONTRIBUTEVE-TE-DETYRUESHME-TE-SIGURIMEVE-SHOQERORE-DHE-SHENDETESORE-i-perditesuar.pdf) | Full selected calculation/registration/timing/payment/multiple-activity/medical/day-base provisions/model notes | 2026-12-03 |
 | [Procedure 9920, through 79/2025](https://tatime.gov.al/wp-content/uploads/2026/10/Ligj-Nr-9920-Dt-2008.05.19-perditesuar-1.pdf) | Specified full 113–116/76; newly selected 74/114/1141/117/118/119, retaining populations/exceptions | 2026-11-27; 2026-12-03 for new clauses |
 
-**Specific non-usable outcomes:** hourly wage/conversion, exactly 87-hour branch, current-quarter interest, live form/schema/prefill/district execution, official rounding and actual foreign/treaty insurance/payment outcomes. No universal annual balance-pay date or universal absence of employer annual return. These withdrawals do not remove ordinary domestic construction/statutory duties/input records.
+Not yet confirmed (specific outcomes withdrawn and non-usable here): hourly wage/conversion, exactly 87-hour branch, current-quarter interest, live form/schema/prefill/district execution, official rounding and actual foreign/treaty insurance/payment outcomes. No universal annual balance-pay date or universal absence of employer annual return. These withdrawals do not remove ordinary domestic construction/statutory duties/input records.
 
 > Contributed by OpenAccountants.
 
