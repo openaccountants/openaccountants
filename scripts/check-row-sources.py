@@ -6,6 +6,7 @@ the link of the row above), every dollar-style amount and every percentage in th
 must appear on one of the pages linked in that row. Pages are fetched with curl;
 PDFs go through pdftotext, Excel files are read from their XML. A page that cannot be
 read (blocked, empty, image only) is reported as UNREADABLE, never as a miss.
+Either a missing figure or an unreadable row fails the check.
 
 Worked-case arithmetic is not checked here: check-examples.py recomputes it.
 A figure the page does not print but that follows from it (half of a joint threshold,
@@ -867,13 +868,14 @@ def changed_files():
 
 def main(argv):
     files = changed_files() if "--changed-only" in argv else [a for a in argv if not a.startswith("--")]
-    lines, total_miss = ["## Row-by-row figure check", ""], 0
+    lines, total_miss, total_unreadable = ["## Row-by-row figure check", ""], 0, 0
     for f in files:
         text = open(f, encoding="utf-8", errors="replace").read()
         if re.search(r"(?m)^reviewed_by:", text.split("\n---", 1)[0]):
             continue
         n, misses, unreadable = check_text(text)
         total_miss += len(misses)
+        total_unreadable += len(unreadable)
         lines.append(f"**{f}**: {n} rows checked, {len(misses)} figure(s) not found on the linked page, "
                      f"{len(unreadable)} row(s) whose page could not be read")
         for fig, urls, row in misses:
@@ -885,12 +887,13 @@ def main(argv):
         lines.append("No changed skill files.")
     lines.append(f"Total misses: {total_miss}. A miss is a figure that is not on the page its row links to: "
                  "fix the figure or the link, or write the figure the way the page writes it.")
+    lines.append(f"Total unreadable rows: {total_unreadable}. Unreadable evidence must be resolved before publication.")
     report = "\n".join(lines)
     print(report)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as fh:
             fh.write(report + "\n")
-    return 1 if total_miss else 0
+    return 1 if total_miss or total_unreadable else 0
 
 
 if __name__ == "__main__":
