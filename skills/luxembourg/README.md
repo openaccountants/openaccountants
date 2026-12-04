@@ -26,6 +26,8 @@ luxembourg-tax-optimization (self-employed versus SARL planning) belongs to the 
 
 luxembourg-bookkeeping (who must keep which books, the standard chart of accounts (PCN), VAT and car entries, retention, the annual accounts layouts, RCS / eCDF filing and ASBL accounting) is an accounting-pack skill in the bookkeeping domain. It computes no tax and is not counted here.
 
+luxembourg-business-grants (government aid for small businesses in 2026: start-up aid, SME investment and de minimis aids, SME Packages, Fit 4, training co-financing, State loans, and the tax treatment of a grant) is an extra skill outside the seven tax domains and is not counted here.
+
 ## Official sources
 
 - LIR, consolidated text at 1 January 2026 (ACD), read 2026-10-22: https://impotsdirects.public.lu/fr/legislation/LIR.html
@@ -52,3 +54,8 @@ luxembourg-bookkeeping (who must keep which books, the standard chart of account
 - Guichet.lu, filing annual accounts with the RCS, read 2026-12-04: https://guichet.public.lu/fr/entreprises/gestion-juridique-comptabilite/registre-commerce/depots-publications/depot-comptes-annuels.html
 - ACD, circular L.G.-A n° 63 of 15 September 2017 on accounting obligations in tax matters, read 2026-12-04: https://impotsdirects.public.lu/dam-assets/fr/legislation/circulaires/LGA6315092017.pdf
 - Law of 7 August 2023 on ASBL and foundations (Mémorial A n° 592), read 2026-12-04: https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2023/08/07/a592/jo/fr/pdfa/eli-etat-leg-loi-2023-08-07-a592-jo-fr-pdfa.pdf
+- Law of 9 August 2018 on aid for micro, small, medium and large enterprises, consolidated text applicable from 15 September 2026, read 2026-12-04: https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2018/08/09/a882/consolide/20260915/fr/html/eli-etat-leg-loi-2018-08-09-a882-consolide-20260915-fr-html.html
+- Law of 5 July 2023 on aid for first-time business creation (Mémorial A 360), read 2026-12-04: https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2023/07/05/a360/jo/fr/html/eli-etat-leg-loi-2023-07-05-a360-jo-fr-html.html
+- Law of 20 December 2019 setting up a de minimis aid scheme (Mémorial A 877), read 2026-12-04: https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2019/12/20/a877/jo/fr/html/eli-etat-leg-loi-2019-12-20-a877-jo-fr-html.html
+- Guichet.lu, business financing and aid (SME regime, SME Packages, Fit 4, first-time business creation, training), read 2026-12-04: https://guichet.public.lu/fr/entreprises/financement-aides.html
+- ACD, forms 113 (depreciable assets) and 800 (investment tax credit), 2025 editions, read 2026-12-04: https://impotsdirects.public.lu/dam-assets/fr/formulaires/entreprises_annexes/2025/113fd-2025.pdf
