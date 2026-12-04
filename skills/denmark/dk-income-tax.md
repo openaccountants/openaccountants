@@ -36,7 +36,7 @@ The 2026 personal-tax reform is enacted by Law 482 of 22 May 2024: mellemskat re
 | AM-bidrag age rule under Law 96/2025 | 0% through 31 December in the year of the 17th birthday; 8% from the year of the 18th birthday | 2026 | https://www.retsinformation.dk/api/pdf/247917 |
 | Bundskat (PSL § 6) | 12.01% | 2026 | https://svmn.dk/tal-og-metode/satser/satser-og-beloebsgraenser-i-lovgivningen/personskatteloven |
 | Reduced bundskat for the no-municipal/no-PSL § 8 c population (including qualifying Christiansø residents) | 4.01% | 2026 | https://svmn.dk/tal-og-metode/satser/satser-og-beloebsgraenser-i-lovgivningen/personskatteloven |
-| Personfradrag (PSL § 10), ordinary full-resident rule | DKK 54,100 (2025: DKK 51,600) | 2026 | https://svmn.dk/tal-og-metode/satser/satser-og-beloebsgraenser-i-lovgivningen/personskatteloven |
+| Personfradrag (PSL § 10), ordinary full-resident rule | DKK 54,100 (2025: DKK 51,600) | 2026 | https://svmn.dk/tal-og-metode/satser/regulering-af-beloebsgraenser/beloebsgraenser-i-skattelovgivningen-der-reguleres-efter-personskattelovens-20-2025-2026 |
 | Mellemskat (PSL § 7), rate | 7.5% | 2026 | https://svmn.dk/tal-og-metode/satser/satser-og-beloebsgraenser-i-lovgivningen/personskatteloven |
 | Mellemskat threshold (personal income after AM-bidrag, plus capital income over the amount below) | DKK 641,200 | 2026 | https://skat.dk/hjaelp/bundskat-mellemskat-topskat-og-toptopskat |
 | Positive-capital exclusion, individual / qualifying full-year spouse calculation | DKK 55,000 / DKK 110,000 | 2026 | https://svmn.dk/tal-og-metode/satser/satser-og-beloebsgraenser-i-lovgivningen/personskatteloven |
@@ -46,14 +46,16 @@ The 2026 personal-tax reform is enacted by Law 482 of 22 May 2024: mellemskat re
 | Kirkeskat, average for Folkekirken members | 0.867% | 2026 | https://svmn.dk/tal-og-metode/satser/statistik-i-kommunerne/kommuneskatter-gennemsnitsprocenten-i-2026 |
 | Skatteloft I, personal income (PSL § 19, stk. 1) | 44.57% | 2026 | https://svmn.dk/tal-og-metode/satser/satser-og-beloebsgraenser-i-lovgivningen/personskatteloven |
 | Skatteloft II, positive net capital income (PSL § 19, stk. 2) | 42.0% | 2026 | https://svmn.dk/tal-og-metode/satser/satser-og-beloebsgraenser-i-lovgivningen/personskatteloven |
-| Municipal rate above which skatteloft I cuts mellemskat (44.57 − 12.01 − 7.5) | 25.06% | 2026 | https://info.skat.dk/data.aspx?oid=1948928 |
-| Share income (aktieindkomst, PSL § 8 a) | 27% up to DKK 79,400, 42% above (2025: DKK 67,500) | 2026 | https://skat.dk/en-us/individuals/shares-and-securities/buying-and-selling-shares-and-securities |
-| Share income threshold, married couple living together at year end | DKK 158,800 | 2026 | https://svmn.dk/tal-og-metode/satser/satser-og-beloebsgraenser-i-lovgivningen/personskatteloven |
+| Skatteloft I, personal-income ceiling in the ceiling guidance | 44.57% | 2026 | https://info.skat.dk/data.aspx?oid=1948928 |
+| Municipal rate above which skatteloft I cuts mellemskat (44.57 − 12.01 − 7.5) | 25.06% (computed: 44.57% − 12.01% − 7.5%) | 2026 | https://info.skat.dk/data.aspx?oid=1948928; https://svmn.dk/tal-og-metode/satser/satser-og-beloebsgraenser-i-lovgivningen/personskatteloven |
+| Share income (aktieindkomst, PSL § 8 a) | 27% up to DKK 79,400, 42% above (2025: DKK 67,500) | 2026 | https://skat.dk/en-us/individuals/shares-and-securities/buying-and-selling-shares-and-securities; https://svmn.dk/tal-og-metode/satser/regulering-af-beloebsgraenser/beloebsgraenser-i-skattelovgivningen-der-reguleres-efter-personskattelovens-20-2025-2026 |
+| Share income threshold, married couple living together at year end | DKK 158,800 | 2026 | https://skat.dk/en-us/individuals/shares-and-securities/buying-and-selling-shares-and-securities |
 | Compensation for reduced tax value of negative net capital income (PSL § 11) | 8% on up to DKK 50,000 | 2026 | https://svmn.dk/tal-og-metode/satser/satser-og-beloebsgraenser-i-lovgivningen/personskatteloven |
 | Beskæftigelsesfradrag on the qualified LL § 9 J base below | 12.75%, max DKK 63,300 (full at DKK 496,471) | 2026 | https://skat.dk/borger/fradrag/arbejdsrelaterede-fradrag/beskaeftigelses-og-jobfradrag |
 | Jobfradrag on that same qualified base | 4.5% of income over DKK 235,200, max DKK 3,100 (full at DKK 304,089) | 2026 | https://skat.dk/borger/fradrag/arbejdsrelaterede-fradrag/beskaeftigelses-og-jobfradrag |
 | Senior beskæftigelsesfradrag, each of the 5 income years before the pension-age year | 8.5%, max DKK 37,000 | 2026 | https://skat.dk/borger/fradrag/arbejdsrelaterede-fradrag/beskaeftigelses-og-jobfradrag |
-| Single-parent beskæftigelsesfradrag, entitlement AND receipt of extra child allowance | One quarter of 11.5% for each qualifying quarter; max DKK 50,600 (full-year reference base DKK 440,000) | 2026 | https://skat.dk/borger/fradrag/arbejdsrelaterede-fradrag/beskaeftigelses-og-jobfradrag |
+| Single-parent beskæftigelsesfradrag, entitlement AND receipt of extra child allowance | One quarter of 11.5% for each qualifying quarter; max DKK 50,600 | 2026 | https://skat.dk/borger/fradrag/arbejdsrelaterede-fradrag/beskaeftigelses-og-jobfradrag |
+| Single-parent full-year reference base; same quarterly conditions, not an eligibility award | DKK 440,000 (computed: DKK 50,600 ÷ 11.5%) | 2026 | https://skat.dk/borger/fradrag/arbejdsrelaterede-fradrag/beskaeftigelses-og-jobfradrag |
 | Virksomhedsskat on profit kept in VSO | 22% (provisional) | 2026 | https://skat.dk/en-us/businesses/own-business/tax-on-own-business |
 | Working spouse allocation, only under the full KSL § 25 A conditions below | up to 50% of adjusted profit, max DKK 295,900 | 2026 | https://info.skat.dk/data.aspx?oid=1976883 |
 | Minor assets, immediate deduction | DKK 36,000 or less (2025: DKK 34,400) | 2026 | https://skat.dk/en-us/businesses/own-business/deduction-for-business-expenses |
