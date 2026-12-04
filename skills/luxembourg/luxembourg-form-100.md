@@ -45,7 +45,7 @@ One form serves residents and non-residents. The form says so on page 1: it is "
 - Net income above EUR 1,500 bears the withholding tax on investment income or on directors' fees (tantièmes).
 - A married couple with one resident and one non-resident spouse asks for joint taxation, partners ask for joint taxation, or spouses ask for individual taxation (pure or with reallocation).
 - The person has investment, rental or certain pension income that bears the dependency insurance contribution.
-- The person has only income that bears no withholding (for example only business profit) and taxable income is above the threshold. The règlement grand-ducal of 13 March 1970 (art. 2) lifts the filing duty only when taxable income is below the tax-free minimum of class 1. The ACD page still prints EUR 12,438 and was last updated on 28 October 2024. Take the current tax-free minimum from the scale in [luxembourg-income-tax](luxembourg-income-tax.md); see "Not yet confirmed".
+- The person has only income that bears no withholding (for example only business profit) and taxable income is above the threshold. The règlement grand-ducal of 13 March 1970 (art. 2) lifts the filing duty only when taxable income is below the tax-free minimum of class 1. For 2025 the scale in art. 118 LIR taxes income below EUR 13,230 at 0%. The ACD page still prints EUR 12,438 and was last updated on 28 October 2024, before the 2025 scale; the law wins. See "Not yet confirmed".
 - The ACD asks for a return. Anyone asked individually must file, whatever the income (règlement grand-ducal of 13 March 1970, art. 3).
 
 **Residents who may file.** A person with no duty to file can file on request, for example a person who pays interest on a loan for the home or for a rented property, or who receives dividends. The ACD does not take into account a voluntary return filed after 31 December of the following year.
@@ -66,6 +66,7 @@ These are the amounts printed on the 2025 form, or stated by the ACD for 2025, t
 |---|---|---|---|
 | Filing deadline (page 1) | Filled in and signed by 31 December 2026 for income of 2025 | 2025 | https://impotsdirects.public.lu/dam-assets/fr/formulaires/pers_physiques/2025/100f-2025.pdf |
 | Duty to file, taxable income | Above EUR 100,000 with one tax card; above EUR 36,000 (classes 1, 2) or EUR 30,000 (class 1a) with an additional tax card | 2025 | https://impotsdirects.public.lu/fr/az/i/impot_assiet_revenu.html |
+| Duty to file, only income without withholding | Taxable income of EUR 13,230 or more: the 0% band of the scale (art. 118 LIR), which the 1970 regulation uses as the limit. The ACD page still prints EUR 12,438 | 2025 | https://impotsdirects.public.lu/dam-assets/fr/legislation/LIR/texte-coordonn-en-vigueur-au-1er-janvier-2025.pdf |
 | Duty to file, other income | More than EUR 600 of net income without withholding next to salary or pension; more than EUR 1,500 of net income under the withholding on investment income or on directors' fees | 2025 | https://impotsdirects.public.lu/fr/az/i/impot_assiet_revenu.html |
 | Salary: flat costs of earning income (frais d'obtention), boxes 743 to 746 | Minimum EUR 540 per employee, higher in case of disability | 2025 | https://impotsdirects.public.lu/dam-assets/fr/formulaires/pers_physiques/2025/100f-2025.pdf |
 | Salary: commuting (frais de déplacement), boxes 747 to 750 | EUR 99 per distance unit when the distance is more than 4 and not more than 30 units; the first 4 units do not count; at most EUR 2,574 | 2025 | https://impotsdirects.public.lu/dam-assets/fr/formulaires/pers_physiques/2025/100f-2025.pdf |
@@ -74,20 +75,22 @@ These are the amounts printed on the 2025 form, or stated by the ACD for 2025, t
 | Investment income: flat costs, boxes 927 to 930 | Minimum EUR 25; EUR 50 for spouses or partners taxed jointly; only when no actual costs are claimed | 2025 | https://impotsdirects.public.lu/dam-assets/fr/formulaires/pers_physiques/2025/100f-2025.pdf |
 | Investment income: exempt slice (art. 115, no 15 LIR), boxes 931 to 934 | At most EUR 1,500, doubled for spouses or partners taxed jointly; never more than the income | 2025 | https://impotsdirects.public.lu/dam-assets/fr/formulaires/pers_physiques/2025/100f-2025.pdf |
 | Dividends, boxes 901 to 906 | Enter the gross amount less the 50% exemption | 2025 | https://impotsdirects.public.lu/dam-assets/fr/formulaires/pers_physiques/2025/100f-2025.pdf |
-| Interest on the owner-occupied home, page 10, by the date the home became available | After 31/12/2023: full deduction. Between 31/12/2019 and 1/1/2024: ceiling EUR 4,000. Between 31/12/2014 and 1/1/2020: EUR 3,000. Before 1/1/2015: EUR 2,000. Each ceiling is raised by its own amount for the spouse, the partner and each child in the household | 2025 | https://impotsdirects.public.lu/dam-assets/fr/formulaires/pers_physiques/2025/100f-2025.pdf |
-| Maintenance paid to a divorced spouse, boxes 1303 to 1309 | At most EUR 24,000 per divorced spouse | 2025 | https://impotsdirects.public.lu/dam-assets/fr/formulaires/pers_physiques/2025/100f-2025.pdf |
+| Interest on the owner-occupied home, page 10, by the date the home became available | After 31/12/2023: full deduction. Between 31/12/2019 and 1/1/2024: ceiling EUR 4,000. Between 31/12/2014 and 1/1/2020: EUR 3,000. Before 1/1/2015: EUR 2,000. The ceiling counts once more for the spouse, for the partner and for every child who was part of the household | 2025 | https://impotsdirects.public.lu/dam-assets/fr/formulaires/pers_physiques/2025/100f-2025.pdf |
+| Maintenance paid to a divorced spouse (art. 109bis LIR), boxes 1303 to 1309 | At most EUR 24,000 a year per divorced spouse | 2025 | https://impotsdirects.public.lu/dam-assets/fr/formulaires/pers_physiques/2025/100f-2025.pdf |
 | Insurance premiums and consumer loan interest together, boxes 1470 and 1471 | Ceiling EUR 672, raised by EUR 672 for the spouse or partner taxed jointly and for each child with a child tax reduction | 2025 | https://impotsdirects.public.lu/fr/az/c/cotis_prim.html |
 | Private pension (prévoyance-vieillesse, art. 111bis and 111ter LIR), boxes 1527 and 1528 | Ceiling EUR 3,200 for the taxpayer and EUR 3,200 for the spouse or partner. The ACD states EUR 4,500 from tax year 2026 | 2025 | https://impotsdirects.public.lu/fr/az/p/prevoyance_vieillesse.html |
 | Home savings (épargne-logement), boxes 1551 and 1552 | Ceiling EUR 672, or EUR 1,344 when the subscriber is aged 18 to 40 at the start of the tax year; raised for the spouse or partner taxed jointly and each child | 2025 | https://impotsdirects.public.lu/fr/az/c/cotis-epargne-logement.html |
-| Flat minimum for special expenses, box 1554 | EUR 480 a year; doubled for spouses and partners taxed jointly who each have a salary | 2025 | https://impotsdirects.public.lu/dam-assets/fr/formulaires/pers_physiques/2025/100f-2025.pdf |
+| Flat minimum for special expenses, box 1554 | EUR 480 a year; doubled for spouses and partners taxed jointly who each have a salary. Art. 113(2) LIR reduces the second EUR 480 when the lower salary, after costs of earning income and compulsory contributions, is below EUR 480 | 2025 | https://impotsdirects.public.lu/dam-assets/fr/formulaires/pers_physiques/2025/100f-2025.pdf |
 | Employee's own contributions to an employer pension scheme, boxes 1605 to 1608 | Ceiling EUR 1,200 | 2025 | https://impotsdirects.public.lu/dam-assets/fr/formulaires/pers_physiques/2025/100f-2025.pdf |
 | Donations (libéralités), boxes 1611 to 1634 | Yearly total at least EUR 120; not above EUR 1,000,000; not above 20% of total net income; the excess can be carried to the two following tax years | 2025 | https://impotsdirects.public.lu/dam-assets/fr/formulaires/pers_physiques/2025/100f-2025.pdf |
 | Household help, care for dependence, childcare: flat abatement, boxes 1715 to 1723 | EUR 5,400 a year; never more than the actual costs, nor EUR 450 a month; granted once even when several kinds of cost are present | 2025 | https://impotsdirects.public.lu/fr/az/a/abat_forf_dom.html |
 | Children not in the household, boxes 1724 to 1741 | Actual costs, at most EUR 5,424 per child a year from tax year 2025 | 2025 | https://impotsdirects.public.lu/fr/az/a/abat-enf-hors-menage.html |
-| Child bonus (bonification d'impôt pour enfant), box 1828 | Not granted above an adjusted taxable income of EUR 76,600, unless the children counted are more than 5 | 2025 | https://impotsdirects.public.lu/dam-assets/fr/formulaires/pers_physiques/2025/100f-2025.pdf |
+| Child bonus (bonification d'impôt pour enfant), box 1828 | Not granted above an adjusted taxable income of EUR 76,600, unless the children counted are more than 5. Between EUR 67,400 and EUR 76,600 it is one tenth of the gap between EUR 76,600 and that income (art. 123bis(3) LIR) | 2025 | https://impotsdirects.public.lu/dam-assets/fr/formulaires/pers_physiques/2025/100f-2025.pdf |
 | Non-resident treated like a resident, box 402 | At least 90% of world income taxable in Luxembourg (up to 50 treaty-exempt working days count as Luxembourg income), or net income not taxable in Luxembourg below EUR 13,000, or for residents of Belgium more than 50% of the household's professional income taxable in Luxembourg | 2025 | https://impotsdirects.public.lu/dam-assets/fr/formulaires/pers_physiques/2025/100f-2025.pdf |
 | Split of common advances and of reallocated income, boxes 320 to 323 | 50% each when the boxes are left empty; each pair must add up to 100 | 2025 | https://impotsdirects.public.lu/dam-assets/fr/formulaires/pers_physiques/2025/100f-2025.pdf |
 | Late filing supplement | Up to 10% of the tax | 2025 | https://impotsdirects.public.lu/fr/az/p/prelev.html |
+
+The amounts printed on the form match the income tax law (LIR) in force for 2025: EUR 540, 300 and 25 (art. 107(1)); EUR 99 and 2,574 (art. 105bis(3)); EUR 1,500 (art. 115 no 15); EUR 24,000 (art. 109bis(2)); EUR 1,344 and 672 for home savings (art. 111(5)); EUR 3,200 (art. 111bis(7) and 111ter); EUR 1,200 (art. 110 no 3); EUR 480 (art. 113); 20% and EUR 1,000,000 for donations (art. 109(1) no 3); EUR 5,424 (art. 127bis); EUR 76,600 (art. 123bis); EUR 600 and 1,500 for the duty to file (art. 153(1)). The EUR 672 ceiling for premiums and consumer loan interest, the EUR 120 minimum for donations, the EUR 5,400 abatement and the own-home interest ceilings are set by grand-ducal regulations; they are taken from the 2025 form and the ACD pages on each row.
 
 ## The base
 
@@ -116,7 +119,7 @@ These are the amounts printed on the 2025 form, or stated by the ACD for 2025, t
 | 19 | RD | Tax withheld at source; foreign tax; DAC 6 question | 1901 to 1921 |
 | 20 | Revenu imposable 2025 | Summary of net income, special expenses, taxable income; signatures | 2001 to 2038 |
 
-Every household fills pages 1, 3 (residents) or 4 (non-residents) and 20. Page 2 is for households with children. The other pages are filled only when the household has that income or expense.
+Every household fills page 1, the civil status part of page 3 and page 20. Residents use the rest of page 3 for their options; non-residents use page 4. Page 2 is for households with children. The other pages are filled only when the household has that income or expense.
 
 ### Pages 1 to 4: the household
 
@@ -166,7 +169,7 @@ Points the form itself makes on these pages:
 - **Owner-occupied home.** The rental value is set at 0% of the unit value. Line F deducts the interest, within the ceiling that depends on the date the home became available. Section L2 lists each loan (lender, purpose, debt at 31/12/2025, interest paid net of subsidies) in boxes 1033 to 1047, and the home's address and availability date in 1048 to 1051 (home A) and 1052 to 1055 (home B). Since tax year 2023 the rental value follows actual availability, not actual occupation.
 - **Property bought or sold.** Section D2 on page 11 (boxes 1139 to 1173) lists every purchase and sale: date of the notarial deed, kind of property, location, area, the other party and the price. A sale also needs modèle 700.
 - **Extraordinary income, page 12.** The filer names the income (1201 to 1212) and places the amount on the line of the rule that applies: spreading under art. 132(1) in 1215, 1216; half the global rate under art. 132(2) in 1217, 1218; a quarter of the global rate under art. 132(3) in 1219, 1220; art. 133 in 1221, 1222. These amounts stay included in total net income.
-- **Extra-professional abatement, page 8.** Tick 860 to ask for the abatement of art. 129b(2)(c) LIR and give the date the pension started in 861. The form grants it when one spouse or partner has business, professional or salary income and the other has drawn a pension for less than 36 months at the start of the tax year.
+- **Extra-professional abatement, page 8.** Tick 860 to ask for the abatement of art. 129b(2)(c) LIR and give the date the pension started in 861. The form's condition: one of the two earns business, farming, professional or salary income, and the other's pension or annuity began less than 36 months before the tax year started.
 - **Dependency contribution.** Pages 8, 9, 10 and 11 each end with a line for the income that bears the dependency insurance contribution (862, 863; 939, 940; 1056, 1057; 1137, 1138).
 
 **Business annexes, by name only.** Trading profit: modèle 110 (declaration of trading profit and municipal business tax). Liberal profession on the receipts and expenses method: modèle 152 (operating expenses paid), plus a statement of receipts. Balance sheet method: the unabridged balance sheet and profit and loss account. Investment tax credit: modèle 800. Credit for hiring unemployed people: modèle 805. Intellectual property exemption: annex 760. What goes into the profit itself (deductible costs, depreciation, the self-employed credits) is in [luxembourg-income-tax](luxembourg-income-tax.md).
@@ -180,12 +183,13 @@ Only expenses that are neither business expenses nor costs of earning income, an
 | Item | Boxes | Rule |
 |---|---|---|
 | A.1 Annuities and permanent charges owed under a specific obligation | 1301, 1302 | Details of each payee in 1310 to 1339 |
-| A.2 Maintenance paid to a divorced spouse: divorce by mutual consent | 1303, 1304 | At most EUR 24,000 per divorced spouse |
+| A.2 Maintenance paid to a divorced spouse: divorce by mutual consent | 1303, 1304 | At most EUR 24,000 a year per divorced spouse (art. 109bis(2) LIR; the ceiling covers all three cases) |
 | A.2 Set by a court, divorce pronounced after 31/12/1997 | 1305, 1306 | Same ceiling |
-| A.2 Set by a court, divorce pronounced before 1/1/1998 | 1308, 1309, with tick box 1307 | Tick 1307: a joint request of the payer and the recipient is attached |
+| A.2 Set by a court, divorce pronounced before 1/1/1998 | 1308, 1309, with tick box 1307 | Same ceiling. Tick 1307: a joint request of the payer and the recipient is attached. The request counts for one tax year and cannot be withdrawn (art. 109bis(1) no 3 LIR) |
 | B.a Interest on consumer loans (car, furniture and similar) | Rows 1401 to 1435 | Interest on built property does not go here; it goes on page 10 |
-| B.b Premiums for life, death, accident, disability, health and liability insurance with approved insurers based in an EU member state; contributions to recognised mutual societies | Rows 1436 to 1467; totals 1468, 1469 | Not deductible: damage, theft, fire, glass breakage, comprehensive car cover |
-| Ceiling for B.a and B.b together | 1470 (ceiling), 1471 (amount allowed) | The filer enters the lower of the total and the ceiling |
+| B.b Premiums for life, death, accident, disability, health and liability insurance with approved insurers based in an EU member state; contributions to recognised mutual societies | Rows 1436 to 1467 | Not deductible: damage, theft, fire, glass breakage, comprehensive car cover |
+| Total of B.a and B.b | 1468 (taxpayer), 1469 (spouse or partner) | The PDF adds the interest column and the premium column of each person into one total |
+| Ceiling for B.a and B.b together | 1470 (ceiling), 1471 (amount allowed) | The filer enters the lower of the two totals added together and the ceiling |
 | Single premium for decreasing term death cover securing a loan | Tick 1472, 1473 (professional equipment) or 1474, 1475 (own home); number of children 1476, 1477 | Raises the ceiling; each child's increase is used by one adult only |
 | C Voluntary or continued health and pension insurance contributions, purchase of insurance periods | 1501, 1502 | No ceiling printed on the form |
 | D Private pension, art. 111bis contracts | Rows 1503 to 1512; totals 1513, 1514 | Contract start and end dates on each row |
@@ -254,7 +258,7 @@ The DAC 6 question asks whether the taxpayer used a reportable cross-border arra
 
 Boxes 2001 to 2032 repeat the net total of each income page. Boxes 2033 to 2036 are total net income. Box 2037 is the special expenses from box 1639. Box 2038 is taxable income (revenu imposable): the PDF computes it as 2033 plus 2034 less 1639.
 
-The part "Réservé à l'Administration" shows what the ACD applies after box 2038: the abatements for extraordinary charges (art. 127 and 127bis LIR), the extra-professional abatement (art. 129b), the special property abatements (art. 129e, 129f), the adjusted taxable income (art. 126), extraordinary income at a special rate, the income taxed on the scale and the single-parent tax credit. The filer leaves this part empty.
+The part "Réservé à l'Administration" shows what the ACD applies after box 2038: the abatements for extraordinary charges (art. 127 and 127bis LIR), the abatement of art. 153(5) LIR, the extra-professional abatement (art. 129b), the special property abatements (art. 129e, 129f), the adjusted taxable income (art. 126), extraordinary income at a special rate, the income taxed on the scale and the single-parent tax credit. The filer leaves this part empty.
 
 The form has no box for income tax advances already paid. Sign and date at the bottom. An unsigned return counts as not filed. Both spouses or partners sign when a joint request or a choice of method is made.
 
@@ -262,7 +266,7 @@ The form has no box for income tax advances already paid. Sign and date at the b
 
 **Deadline.** The return for income of 2025 is due by 31 December 2026. The forms have been online since 7 April 2026. The rule since tax year 2022 is 31 December of the year after the tax year.
 
-**No extension.** The ACD resident FAQ (question 1.3) says an extension beyond 31 December is not possible and that a missing document does not justify one: attach last year's document, or file without it and note that it will follow. The ACD page "Dépôt / Remise" still invites a reasoned extension request to the tax office; see "Not yet confirmed".
+**No extension.** The ACD resident FAQ (question 1.3) says an extension of the deadline for the income tax return beyond 31 December is not possible, and that a missing document does not justify one: attach last year's document, or file without it and note that it will follow.
 
 **Three ways to file.**
 
@@ -443,12 +447,13 @@ expected:
 | Source | URL | Read on |
 |---|---|---|
 | ACD, modèle 100 F for tax year 2025, blank fillable PDF. Read for every box on its 20 pages, and for the notes and calculation rules built into the PDF (boxes 935 to 938, 1471, 1527, 1528, 1551 to 1554, 1633, 1634, 1639, 2038) | https://impotsdirects.public.lu/dam-assets/fr/formulaires/pers_physiques/2025/100f-2025.pdf | 2026-12-04 |
+| Loi modifiée du 4 décembre 1967 concernant l'impôt sur le revenu (LIR), ACD coordinated text in force at 1 January 2025. Read for art. 105bis(3), 107(1), 109(1) no 3, 109bis, 110 no 3, 111(5), 111bis(7), 111ter, 113, 115 no 15, 118, 123bis, 127bis and 153(1) | https://impotsdirects.public.lu/dam-assets/fr/legislation/LIR/texte-coordonn-en-vigueur-au-1er-janvier-2025.pdf | 2026-12-04 |
 | ACD, forms for individuals. Read for the list of forms and annexes (100 F, 100 D, 101, 102, 104, 110, 152, 180, 190/210, 195, 200, 700) and the filing channels | https://impotsdirects.public.lu/fr/formulaires/pers_physiques.html | 2026-12-04 |
 | ACD, Imposition par voie d'assiette (page last updated 28/10/2024). Read for who must file and who files on request, residents and non-residents | https://impotsdirects.public.lu/fr/az/i/impot_assiet_revenu.html | 2026-12-04 |
 | ACD, FAQ for residents. Read for questions 1.1, 1.3, 1.4, 1.8 and 1.9: filing duty table, deadline, no extension, channels, ceiling example of 672 per person | https://impotsdirects.public.lu/fr/support/foire-aux-questions/faq-fr/residents.html | 2026-12-04 |
 | Règlement grand-ducal of 13 March 1970 implementing art. 116 LIR. Read for art. 1 to 3, 7 and 8 | https://data.legilux.public.lu/filestore/eli/etat/leg/rgd/1970/03/13/n2/jo/fr/html/eli-etat-leg-rgd-1970-03-13-n2-jo-fr-html.html | 2026-12-04 |
 | ACD, news of 12 March 2026. Read for the date the 2025 forms went online, the deadline and the pre-filled simple return | https://impotsdirects.public.lu/fr/archive/Actualites/actu12032026.html | 2026-12-04 |
-| ACD, Dépôt / Remise. Read for the deadline rule and the extension sentence | https://impotsdirects.public.lu/fr/az/d/delais/depot.html | 2026-12-04 |
+| ACD, Dépôt / Remise (page last updated 18/11/2024). Read for the deadline rule since tax year 2022 | https://impotsdirects.public.lu/fr/az/d/delais/depot.html | 2026-12-04 |
 | ACD, Pièces justificatives obligatoires, Modèle 100. Read for the four compulsory attachments | https://impotsdirects.public.lu/fr/az/p/pieces-justificatives-obligatoires-modele-100.html | 2026-12-04 |
 | ACD, electronic exchanges, Déclaration des personnes physiques. Read for the MyGuichet procedure, the agent mandate, the PDF alternative and the XML schema | https://impotsdirects.public.lu/fr/echanges_electroniques/decl_pph.html | 2026-12-04 |
 | Guichet.lu, Déclaration pour l'impôt sur le revenu pour personnes physiques (last changed 07.04.2026). Read for the assistant, exclusions, prerequisites, mandate, signatures, attachments and consent | https://guichet.public.lu/fr/citoyens/fiscalite/declaration-impot-decompte/activite-professionnelle/declaration-revenus/declaration-impot-electronique.html | 2026-12-04 |
@@ -467,13 +472,11 @@ Topic outline adapted from the Luxembourg skills by BravoLisa (CC BY 4.0, https:
 Not yet confirmed:
 
 - **The 2026 form.** Form 100 for tax year 2026 is not published. Box numbers, pages and printed amounts for 2026 are not confirmed; the only 2026 change read on an official page is the private pension ceiling (EUR 4,500 from tax year 2026).
-- **Filing threshold for people with no withheld income.** The ACD page prints EUR 12,438 and predates the 2025 scale; the 1970 regulation refers to the tax-free minimum of class 1. The figure that applies to 2025 was not read in a single official sentence.
-- **Extension of the deadline.** The ACD FAQ says no extension beyond 31 December is possible; the ACD page "Dépôt / Remise" mentions a reasoned extension request. Which one a tax office applies to a Form 100 was not confirmed.
+- **Filing threshold for people with no withheld income.** EUR 13,230 is the 0% band of the 2025 scale (art. 118 LIR) read together with art. 2 of the 1970 regulation. The regulation was read in its original journal text, not a consolidated one, and the ACD page still prints EUR 12,438. No single official sentence states EUR 13,230 as the filing limit for 2025.
 - **Tax credit for the self-employed on the paper form.** Page 18 has no request box. Whether the ACD grants it from the profit on page 5 or 6 without any request was not read on an official page.
 - **Certificate lines.** Which line of the salary certificate (modèle 160) feeds boxes 701 and 1601, and which contribution components (for example dependency insurance) are left out of 1601 to 1604, were not confirmed here; use [luxembourg-social-contributions](luxembourg-social-contributions.md) and the certificate's own notes.
 - **Own-home interest sign.** That the interest in boxes 1021 to 1024 is typed as a negative amount is the reading of the PDF total (it sums the lines of page 10); the ACD does not state it in words.
 - **MyGuichet behaviour.** The upload size limit, the exact compulsory uploads per branch, how the assistant caps amounts, which civil status entries it expects in a year of change, and which address (day of filing or 31 December) is the "current" address are not stated on an official page.
 - **Minimum-wage credit (CISSM) claimed after the year** and **benefit certificates with no place of work in the XML file:** no official procedure was found.
-- **Divorce maintenance ceiling on older divorces.** The form prints EUR 24,000 for all three cases; the ACD topic page was not reconciled with it.
 
 > Contributed by OpenAccountants.
