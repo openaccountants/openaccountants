@@ -15,7 +15,7 @@ description: >
 version: "1.12"
 jurisdiction: FI
 tax_year: 2026
-last_updated: 2026-12-02
+last_updated: 2026-12-04
 depends_on:
   - income-tax-workflow-base
 category: international
@@ -56,7 +56,7 @@ Keep earned and capital categories separately. Wages, taxable benefits, pensions
 | Pension deduction | Full maximum EUR 11,080 (computed: annual national pension × 1.173 rounded up to next EUR 10), capped at pension; taper below | [Income Tax Act, section 100](https://www.finlex.fi/fi/lainsaadanto/1992/1535); [Kela 2026 full pension EUR 787.07/month](https://www.kela.fi/ajankohtaista/muutoksia-kelan-etuuksiin-vuonna-2026) |
 | Pension supplement tax | 5.85% of pension after pension deduction above EUR 60,000 | [Income Tax Act, section 124(4)](https://www.finlex.fi/fi/lainsaadanto/1992/1535) |
 | Health care | 1.10% of established health-care base plus 0.39% of the eligible positive care-base/daily-base difference; pure pension/benefit base can therefore bear 1.49%; apply the mixed-base and §14(2) exclusion rules below | [Health Insurance Act, chapter 18 sections 14–20](https://www.finlex.fi/fi/lainsaadanto/2004/1224); [2026 decree](https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2025/1026) |
-| Daily allowance | 0.88% of qualifying wage/work base if annual wage/work income at least EUR 17,255; liability starts the month after the 16th birthday and continues through the month of the 68th birthday; self-employed add a 0.23% supplement on YEL confirmed income, so a sole YEL base at or above EUR 17,255 bears 1.11%, and below it 0.23% only; see the [YEL skill](fi-yel-social.md) | [Health Insurance Act, chapter 18 sections 5, 15, 23–24](https://www.finlex.fi/fi/lainsaadanto/2004/1224); [2026 decree](https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2025/1026) |
+| Daily allowance | 0.88% of qualifying wage/work base if annual wage/work income at least EUR 17,255; liability starts the month after the 16th birthday and continues through the month of the 68th birthday; self-employed add a 0.23% supplement on YEL confirmed income, so a sole YEL base at or above EUR 17,255 bears 1.11%, and below it 0.23% only; see the [YEL skill](fi-yel-social.md) | [Health Insurance Act, chapter 18 sections 5, 15, 23–24](https://www.finlex.fi/fi/lainsaadanto/2004/1224); [2026 decree](https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2025/1026); [Vero: 2026 insured-party daily allowance table](https://www.vero.fi/en/businesses-and-corporations/taxes-and-charges/being-an-employer/social-insurance-contributions/) |
 | Broadcasting tax | Covered mainland residents reaching 18 in the year: 2.5% above EUR 15,150 of the larger of net earned+capital income or confirmed YEL+MYEL income, capped at EUR 160 | [Broadcasting Tax Act, sections 1–2](https://www.finlex.fi/fi/lainsaadanto/2012/484) |
 | Ordinary household credit | 40% qualifying registered-company labour charge including VAT, or 15% qualifying directly paid wages plus listed employer contributions; 40% also for ordinary household, care and nursing work bought from a section 22 non-profit; EUR 150 own liability; ordinary-work maximum EUR 2,100/person | [Income Tax Act, sections 127a–127c, 127f](https://www.finlex.fi/fi/lainsaadanto/1992/1535) |
 | Oil-heating replacement | 60% qualifying contractor labour, or 30% wages plus listed employer contributions; combined household-credit ceiling EUR 3,500/person, of which other work at most EUR 2,100 | [Income Tax Act, section 127f](https://www.finlex.fi/fi/lainsaadanto/1992/1535) |
