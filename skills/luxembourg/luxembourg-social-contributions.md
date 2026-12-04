@@ -1,10 +1,10 @@
 ---
 name: luxembourg-social-contributions
 description: "Luxembourg social security contributions (cotisations sociales) for tax year 2026, collected by the CCSS: employee and employer shares for sickness (2.80% + 0.25% cash surcharge each side), pension (8.50% each side, 17% in total from 1 January 2026), dependency (1.40%, employee only, no ceiling, after a quarter-SSM abatement), accident (0.65% times the bonus-malus factor), Mutualité des employeurs classes 1 to 4, occupational health 0.14% and family benefits 1.70% (public sector only); the SSM floor and 5x SSM ceiling for 1 January and 1 June 2026; self-employed contributions on professional income with the provisional SSM base; entry, exit and wage declarations, the monthly account statement and 10-day payment, 0.6% monthly late interest and fines. Trigger on: CCSS cotisations 2026, Luxembourg social security rates, independant cotisations, MDE classe, maximum cotisable, dependance abattement. Out of scope: luxembourg-payroll (wage tax withholding), luxembourg-income-tax, lu-cross-border, lu-corporate-tax."
-version: 0.5
+version: 0.6
 jurisdiction: LU
 tax_year: 2026
-last_updated: 2026-11-14
+last_updated: 2026-12-04
 depends_on:
   - social-contributions-workflow-base
 category: international
@@ -193,6 +193,6 @@ expected:
 | Code de la sécurité sociale, consolidated at 1 January 2026 (arts. 1, 29, 32, 352, 376, 377, 378, 445; RGD of 8 February 2016 on bonus-malus) | https://data.legilux.public.lu/filestore/eli/etat/leg/code/securite_sociale/20260101/fr/pdf/eli-etat-leg-code-securite_sociale-20260101-fr-pdf.pdf | 2026-10-27 |
 | Guichet.lu, entry declaration and late fine. Read for the entry declaration fine. | https://guichet.public.lu/fr/entreprises/ressources-humaines/securite-sociale/declaration-entree.html | 2026-10-27 |
 
-Not yet confirmed: the State's own pension share and the text of the pension reform law of 18 December 2025 (Legilux not readable today; the 17% total is from the CCSS); the amount the CCSS actually charges for a late exit or missing wage declaration within the art. 445 CSS cap of EUR 2,500; a calendar deadline date for the monthly wage declaration beyond the 10-day return of the wage list; the reference period the AAA uses to set the bonus-malus factor (the old version's 1 April Y-2 to 31 March Y-1 came from secondary sources; the AAA page was down on 27 October 2026); bank statement descriptions for CCSS debits (old version's pattern table, not from an official source).
+Not yet confirmed: the State's own pension share and the text of the pension reform law of 19 December 2025 (Legilux not readable today; the 17% total is from the CCSS); the amount the CCSS actually charges for a late exit or missing wage declaration within the art. 445 CSS cap of EUR 2,500; a calendar deadline date for the monthly wage declaration beyond the 10-day return of the wage list; the reference period the AAA uses to set the bonus-malus factor (the old version's 1 April Y-2 to 31 March Y-1 came from secondary sources; the AAA page was down on 27 October 2026); bank statement descriptions for CCSS debits (old version's pattern table, not from an official source).
 
 > Contributed by OpenAccountants.
