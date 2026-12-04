@@ -24,6 +24,8 @@ Calendar tax year. Direct taxes (income tax, corporate income tax, municipal bus
 
 luxembourg-tax-optimization (self-employed versus SARL planning) belongs to the Accounting packs milestone and is not counted here.
 
+luxembourg-form-100 (the personal income tax return, Form 100, box by box for tax year 2025, the return due by 31 December 2026) is an extra filing skill next to luxembourg-income-tax and is not counted in the table above. It is redone each year when the ACD publishes the new form.
+
 ## Official sources
 
 - LIR, consolidated text at 1 January 2026 (ACD), read 2026-10-22: https://impotsdirects.public.lu/fr/legislation/LIR.html
@@ -40,3 +42,10 @@ luxembourg-tax-optimization (self-employed versus SARL planning) belongs to the 
 - ACD, depreciation circulars L.I.R. n° 32/2 (building components) and 34/1 (immediate write-off), read 2026-10-23: https://impotsdirects.public.lu/fr/legislation/circulaires.html
 - ACD, annual adjustment forms 163 R / 163 NR, read 2026-10-23: https://impotsdirects.public.lu/fr/formulaires/decompte_annuel.html
 - AED (pfi.public.lu), VAT franchise from 1 January 2025 and national VAT rates, read 2026-10-23: https://pfi.public.lu/fr/professionnel/tva/sme.html
+- ACD, Form 100 F for tax year 2025 (blank fillable PDF, 20 pages), read 2026-12-04: https://impotsdirects.public.lu/dam-assets/fr/formulaires/pers_physiques/2025/100f-2025.pdf
+- ACD, forms for individuals (Form 100, mandate 101 and annexes), read 2026-12-04: https://impotsdirects.public.lu/fr/formulaires/pers_physiques.html
+- ACD, who must file a Form 100 (imposition par voie d'assiette), read 2026-12-04: https://impotsdirects.public.lu/fr/az/i/impot_assiet_revenu.html
+- ACD, compulsory attachments to Form 100, read 2026-12-04: https://impotsdirects.public.lu/fr/az/p/pieces-justificatives-obligatoires-modele-100.html
+- ACD, FAQ for residents (filing duty, deadline, channels), read 2026-12-04: https://impotsdirects.public.lu/fr/support/foire-aux-questions/faq-fr/residents.html
+- Guichet.lu, income tax return for individuals through the MyGuichet assistant, read 2026-12-04: https://guichet.public.lu/fr/citoyens/fiscalite/declaration-impot-decompte/activite-professionnelle/declaration-revenus/declaration-impot-electronique.html
+- Règlement grand-ducal of 13 March 1970 implementing art. 116 LIR (duty to file), read 2026-12-04: https://data.legilux.public.lu/filestore/eli/etat/leg/rgd/1970/03/13/n2/jo/fr/html/eli-etat-leg-rgd-1970-03-13-n2-jo-fr-html.html
