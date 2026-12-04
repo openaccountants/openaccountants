@@ -233,6 +233,13 @@ _HALF_PERCENT_RE = re.compile(
 _SCALED_NUMBER_RE = re.compile(
     r"(?<![\w.,])(?P<number>(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)"
     r"\s+(?P<scale>million|billion)\b", re.IGNORECASE)
+# German statutes use a decimal comma and the plural "Millionen". Keep the
+# complete coefficient so "12,5 Millionen" never supplies a five-million suffix.
+_GERMAN_MILLIONS_RE = re.compile(
+    r"(?<![\w.,+\-\u2212])(?P<number>\d[\d., \u00a0\u202f\u2009'\u2019]*?)\s+Millionen\b",
+    re.IGNORECASE)
+_GERMAN_MILLION_COEFFICIENT_RE = re.compile(
+    r"(?:\d{1,3}(?:\.\d{3})+|\d{1,3}(?:[ \u00a0\u202f\u2009'\u2019]\d{3})+|\d+)(?:,\d+)?")
 # Consume the complete number-word run before looking it up: an unsupported
 # "one thousand fifteen million" must never match its "fifteen million" suffix.
 _MONEY_CARDINALS = {re.sub(r'[\s-]+', ' ', w): n for n in range(1, 1000) for w in _en(n)}
@@ -492,6 +499,13 @@ def page_values(page_text):
     for m in _SCALED_NUMBER_RE.finditer(page_text):
         multiplier = 1_000_000 if m.group('scale').lower() == 'million' else 1_000_000_000
         vals.add(round(float(Decimal(m.group('number').replace(',', '')) * multiplier), 6))
+    for m in _GERMAN_MILLIONS_RE.finditer(page_text):
+        number = m.group('number').strip()
+        if (not _GERMAN_MILLION_COEFFICIENT_RE.fullmatch(number)
+                or re.search(r"[+\-\u2212][ \u00a0\u202f\u2009]*$", page_text[:m.start()])):
+            continue
+        number = GROUP_SPACE_RE.sub('', number).replace('.', '').replace(',', '.')
+        vals.add(round(float(Decimal(number) * 1_000_000), 6))
     return vals
 
 

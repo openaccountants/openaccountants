@@ -15,6 +15,38 @@ def row(figure):
 
 
 class FigureReaderReliability(unittest.TestCase):
+    def test_german_million_amounts_match_the_complete_amount(self):
+        for text, amount in [('50 Millionen Euro', 50_000_000),
+                             ('750 Millionen Euro', 750_000_000),
+                             ('12,5 Millionen', 12_500_000),
+                             ('1 Million Euro', 1_000_000)]:
+            with self.subTest(source=text):
+                self.assertEqual(rs.check_text(row(f'{amount:,}'), lambda _: text), (1, [], []))
+                self.assertEqual(len(rs.check_text(row(f'{amount + 1:,}'), lambda _: text)[1]), 1)
+
+    def test_german_decimal_millions_do_not_match_a_suffix_or_wrong_scale(self):
+        values = rs.page_values('12,5 Millionen Euro')
+        for wrong in ['5,000,000', '125,000,000', '1,250,000', '12,500,001']:
+            with self.subTest(wrong=wrong):
+                self.assertFalse(rs.found(wrong, values))
+
+    def test_german_grouped_coefficients_do_not_match_the_last_group(self):
+        for separator in [' ', '\u00a0', '\u202f', '\u2009', '.', "'", '\u2019']:
+            for coefficient, whole, suffix in [('1' + separator + '234,5', 1_234_500_000, 234_500_000),
+                                                ('1' + separator + '750', 1_750_000_000, 750_000_000)]:
+                with self.subTest(coefficient=coefficient):
+                    text = coefficient + ' Millionen Euro'
+                    self.assertEqual(rs.check_text(row(f'{whole:,}'), lambda _: text), (1, [], []))
+                    self.assertFalse(rs.found(f'{suffix:,}', rs.page_values(text)))
+
+    def test_german_millions_do_not_recover_malformed_or_signed_coefficients(self):
+        for text in ['12,5,0 Millionen', '12.5 Millionen', '1 23,5 Millionen',
+                     '1.234 567,5 Millionen', '-12,5 Millionen', '−12,5 Millionen',
+                     '- 12,5 Millionen', '−\u00a012,5 Millionen', '12,5 Millionenzahl']:
+            with self.subTest(source=text):
+                for wrong in ['5,000,000', '12,500,000', '23,500,000', '234,500,000', '567,500,000']:
+                    self.assertFalse(rs.found(wrong, rs.page_values(text)))
+
     def test_french_decimal_comma_is_one_rate_not_a_suffix(self):
         for english, french in [('7.87%', '7,87%'), ('4.72%', '4,72%'), ('21.59%', '21,59%'),
                                 ('8.64%', '8,64%'), ('12.95%', '12,95%'), ('1.29%', '1,29%')]:
