@@ -41,7 +41,7 @@
 | [Latvia](latvia/) | Ready for an accountant | 10 | 10 |
 | [Liechtenstein](liechtenstein/) | Needs writing | 8 | 8 |
 | [Lithuania](lithuania/) | Ready for an accountant | 9 | 9 |
-| [Luxembourg](luxembourg/) | Ready for an accountant | 8 | 8 |
+| [Luxembourg](luxembourg/) | Ready for an accountant | 10 | 10 |
 | [Malta](malta/) | Needs writing | 30 | 30 |
 | [Moldova](moldova/) | Needs writing | 13 | 13 |
 | [Monaco](monaco/) | Ready for an accountant | 8 | 8 |
@@ -197,7 +197,7 @@
 | [Oman](oman/) | Needs writing | 6 | 6 |
 | [Qatar](qatar/) | Ready for an accountant | 8 | 8 |
 | [Saudi Arabia](saudi-arabia/) | Needs writing | 12 | 12 |
-| [United Arab Emirates](uae/) | Needs writing | 8 | 7 |
+| [United Arab Emirates](uae/) | Needs writing | 8 | 8 |
 
 ## Africa
 
