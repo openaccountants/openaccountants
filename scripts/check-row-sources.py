@@ -321,7 +321,7 @@ def word_money_values(page_text):
 _HALF_FINANCIAL_BASE_RE = re.compile(
     r'\s+of\s+(?:(?:a|an|the|such|that|those|these|any|each|its|their|your)\s+)?'
     r'(?:(?:social[\s-]+security\s+)?benefits?|'
-    r'(?:(?:modified\s+)?adjusted\s+gross\s+|gross\s+|taxable\s+)?income|excess|AGI|tax)'
+    r'(?:(?:modified\s+)?adjusted\s+gross\s+|gross\s+|taxable\s+)?income|excess|AGI|tax)\b'
     r'(?=\s*(?:$|[.,;:)\]]|(?:received|described|paid|withheld|due|for|from|during|in|on|of|that|which)\b))',
     re.I)
 

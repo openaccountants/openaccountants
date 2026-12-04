@@ -69,6 +69,12 @@ class FigureReaderReliability(unittest.TestCase):
                 self.assertFalse(rs.found('50%', rs.page_values(text)))
                 self.assertEqual(len(rs.check_text(row('50%'), lambda _: text)[1]), 1)
 
+    def test_half_fraction_financial_base_requires_a_complete_token(self):
+        for text in ['one-half of a taxon', 'one-half of benefitsreceived',
+                     'one-half of incomein litres']:
+            with self.subTest(source=text):
+                self.assertFalse(rs.found('50%', rs.page_values(text)))
+
     def test_explicit_half_percent_cannot_be_rescaled_as_bare_ratio(self):
         for text in ['one-half per cent of the benefits', 'one half percent of the benefits',
                      '0.5%', '0.5 %', '0.5 percent', '0.5 per cent', '0,5 %']:
