@@ -241,3 +241,5 @@ Report the actual 2026 net/taxable benefits on Form 1040 or 1040-SR lines 6a/6b,
 | 26 U.S.C. 219, 2024 Code: (b)(1)/(5), (g)(2), (g)(3)(A), (g)(7). Cap/indexing, phase-out reduction/rounding/minimum, IRA modified AGI and uncovered-spouse width; underlying eligibility not determined here | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partVII-sec219.htm | 2026-12-04 |
 | IRS Pub. 915 for 2026 returns, printed 13 November 2026: selected ordinary benefit/reporting/repayment/election paragraphs and full Worksheets 1–4 | https://www.irs.gov/pub/irs-pdf/p915.pdf | 2026-12-04 |
 | IRS Pub. 590-A (2025): complete blank Appendix B Worksheets 1–3 plus actual What's New for 2026 contribution/phase-out parameters. Use those updated amounts with the statutory mechanism, not the printed 2025 coefficients | https://www.irs.gov/publications/p590a | 2026-12-04 |
+
+Not yet confirmed: client-specific eligibility and facts are not established by this Guide. It supplies no actual Roth qualification, treaty entitlement, senior/other-deduction award or separate filing/payment deadline.
