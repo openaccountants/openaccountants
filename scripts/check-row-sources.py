@@ -803,6 +803,108 @@ def fisconet_text(doc_id):
         return ""
 
 
+RETS_HOST_RE = re.compile(r"^https://www\.retsinformation\.dk(?:/|$)")
+RETS_LTA_RE = re.compile(r"^https://www\.retsinformation\.dk/eli/lta/([0-9]{4})/([0-9]+)(?:#[^\s]*)?$")
+RETS_MAIN_RE = re.compile(r"/static/js/main\.[0-9a-f]+\.js")
+RETS_JS_MESSAGE = "you need to enable javascript to run this app"
+RETS_DENIAL_RE = re.compile(r"access denied|request rejected|verifying your browser|captcha|just a moment", re.I)
+
+
+class RetsHTML(HTMLParser):
+    """Visible text and the observed app's head markers; attributes are not evidence."""
+    def __init__(self):
+        super().__init__()
+        self.in_head = self.in_title = False
+        self.skipped = 0
+        self.bases, self.titles, self.main_scripts, self.text = [], [], [], []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "head":
+            self.in_head = True
+        if self.in_head:
+            if tag == "base":
+                self.bases.append(attrs.get("href"))
+            if tag == "title":
+                self.in_title = True
+            src = attrs.get("src")
+            if tag == "script" and isinstance(src, str) and RETS_MAIN_RE.fullmatch(src):
+                self.main_scripts.append(src)
+        if tag in ("script", "style"):
+            self.skipped += 1
+
+    def handle_endtag(self, tag):
+        if tag == "head":
+            self.in_head = False
+        if tag == "title":
+            self.in_title = False
+        if tag in ("script", "style") and self.skipped:
+            self.skipped -= 1
+
+    def handle_data(self, data):
+        if self.in_title:
+            self.titles.append(data)
+        if not self.skipped:
+            self.text.append(data)
+
+
+def retsinformation_text(url, raw):
+    """Read the observed canonical-lta UI contract, never an alternate after denial."""
+    route = RETS_LTA_RE.fullmatch(url)
+    page = RetsHTML()
+    page.feed(raw.decode("utf-8", "replace"))
+    if (not route or page.bases != ["/"] or len(page.main_scripts) != 1
+            or "".join(page.titles).strip() != "Retsinformation"
+            or RETS_DENIAL_RE.search(" ".join(page.text))
+            or " ".join(" ".join(page.text).split()) !=
+               "Retsinformation You need to enable JavaScript to run this app."):
+        return ""
+    # Publisher main.7ed0f344.js (4 Dec 2026): POST api/document/ + canonical ELI,
+    # non-raw mode. No redirects or alternate endpoint after a failed request.
+    endpoint = "https://www.retsinformation.dk/api/document/eli/lta/" + "/".join(route.groups())
+    try:
+        response = subprocess.run([
+            "curl", "-s", "-m", "45", "-A", "Mozilla/5.0 (OpenAccountants figure check)",
+            "-H", "Accept: application/json", "-H", "Content-Type: application/json",
+            "--data", '{"isRawHtml":false}', "-w", "\n%{http_code}", endpoint,
+        ], capture_output=True)
+        if response.returncode or not response.stdout[-3:].startswith(b"2"):
+            return ""
+        records = json.loads(response.stdout[:-4])
+        if not isinstance(records, list) or len(records) != 1 or not isinstance(records[0], dict):
+            return ""
+        document = records[0]
+        if type(document.get("id")) is not int or document["id"] <= 0:
+            return ""
+        items = document.get("metadata")
+        if not isinstance(items, list):
+            return ""
+        metadata = {}
+        for item in items:
+            if (not isinstance(item, dict) or not isinstance(item.get("displayName"), str)
+                    or not isinstance(item.get("displayValue"), str) or item["displayName"] in metadata):
+                return ""
+            metadata[item["displayName"]] = item["displayValue"]
+        # These are actual publisher identity fields, not digits parsed from a title.
+        if (metadata.get("Forskriftens nummer") != route[2]
+                or metadata.get("År for udstedelse") != route[1]
+                or metadata.get("Offentliggjort i (publiceringsmedie)") != "Lovtidende A"
+                or not document.get("accessionNumber")
+                or metadata.get("Accession") != document["accessionNumber"]):
+            return ""
+        native = document.get("documentHtml")
+        if not isinstance(native, str):
+            return ""
+        body = RetsHTML()
+        body.feed(native)
+        text = " ".join(body.text)
+        if body.main_scripts or RETS_JS_MESSAGE in text.lower() or RETS_DENIAL_RE.search(text):
+            return ""
+        return text if len(text.strip()) >= 400 else ""
+    except (ValueError, TypeError, OSError, subprocess.SubprocessError):
+        return ""
+
+
 def fetch(url):
     """Return page text, or None when the page cannot be read."""
     if url in _cache:
@@ -815,8 +917,14 @@ def fetch(url):
     headers = []
     if "boe.es/datosabiertos/" in url:  # the BOE open-data API answers 400 without it
         headers = ["-H", "Accept: application/xml"]
-    r = subprocess.run(["curl", "-sL", "-m", "45", "-A", "Mozilla/5.0 (OpenAccountants figure check)",
-                        *headers, "-w", "\n%{http_code}", url], capture_output=True)
+    try:
+        r = subprocess.run(["curl", "-s" if RETS_HOST_RE.match(url) else "-sL", "-m", "45", "-A", "Mozilla/5.0 (OpenAccountants figure check)",
+                            *headers, "-w", "\n%{http_code}", url], capture_output=True)
+    except (OSError, subprocess.SubprocessError):
+        if not RETS_HOST_RE.match(url):
+            raise
+        _cache[url] = None
+        return None
     raw, code = r.stdout[:-4], r.stdout[-3:].decode("ascii", "replace")
     # Wettenbank serves its Anubis browser check with HTTP 200 and enough text
     # to pass the length check. Its figures are not evidence from the statute.
@@ -825,7 +933,14 @@ def fetch(url):
         and b"anubis" in raw.lower())
     radware_check = (re.search(rb"(?is)<title\b[^>]*>\s*Radware Page\s*</title>", raw)
                      and b"verifying your browser before proceeding" in raw.lower())
-    text = read_bytes(raw) if code.startswith("2") and not (browser_check or radware_check) else ""
+    rets_shell = RETS_HOST_RE.match(url) and (
+        RETS_LTA_RE.fullmatch(url) or RETS_JS_MESSAGE.encode() in raw.lower()
+        or re.search(rb"(?is)<title\b[^>]*>\s*Retsinformation\s*</title>", raw))
+    if rets_shell:
+        text = (retsinformation_text(url, raw)
+                if not r.returncode and code.startswith("2") and not (browser_check or radware_check) else "")
+    else:
+        text = read_bytes(raw) if code.startswith("2") and not (browser_check or radware_check) else ""
     _cache[url] = text if len(text) >= 400 else None
     return _cache[url]
 
