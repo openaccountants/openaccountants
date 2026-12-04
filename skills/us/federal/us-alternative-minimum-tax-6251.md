@@ -218,15 +218,15 @@ The original source index recorded 13 November 2026 for the six original links. 
 
 | Source and actual selected scope | URL | Completed scoped read |
 | --- | --- | --- |
-| Rev. Proc. 2025-32: 4.10 AMT parameters, 4.11 conflicting child-cap paragraph, 4.03 individual capital ceilings; 4.14(1) basic deduction and 4.01 Table 3 numeric Case 1 band only | https://www.irs.gov/pub/irs-drop/rp-25-32.pdf | 2026-12-04 |
-| Public Law 119-21, section 70107 and its effective clause only: sunset removal, inflation change and 50% substitution | https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm | 2026-12-04 |
-| 26 U.S.C. 55, 2024 edition: selected individual rates, capital-gain maximum, regular-tax comparison and exemption provisions with amendment/effective context | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapA-partVI-sec55.htm | 2026-12-04 |
-| 26 U.S.C. 56, 2024 edition: selected adjustments, ISO and housing-interest/alternative-NOL context; no current research-expense entitlement determined | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapA-partVI-sec56.htm | 2026-12-04 |
-| 26 U.S.C. 422, 2024 edition: operative qualification, holding/disposition, actual-gain and annual limitation conditions plus selected effective notes | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapD-partII-sec422.htm | 2026-12-04 |
-| Form 6251, actual 2025 model, both pages | https://www.irs.gov/pub/irs-pdf/f6251.pdf | 2026-12-04 |
-| Form 6251 instructions, actual 2025 edition: pages 1–4, 9–10 and 13–14 only | https://www.irs.gov/pub/irs-pdf/i6251.pdf | 2026-12-04 |
-| 26 U.S.C. 53, 2024 edition: individual credit, cumulative amount, exclusion-only recomputation/current cap, selected effective notes | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapA-partIV-subpartG.htm | 2026-12-04 |
-| Form 8801 instructions, actual 2025 edition: pages 1 and 4 only; their prior-year parameters are not transplanted into 2026 | https://www.irs.gov/pub/irs-pdf/i8801.pdf | 2026-12-04 |
-| Form 8801, actual 2026 edition, Parts I–III: prior-2025 recomputation/current-2026 credit and carryforward | https://www.irs.gov/pub/irs-pdf/f8801.pdf | 2026-12-04 |
+| Read for Rev. Proc. 2025-32: 4.10 AMT parameters, 4.11 conflicting child-cap paragraph, 4.03 individual capital ceilings; 4.14(1) basic deduction and 4.01 Table 3 numeric Case 1 band only | https://www.irs.gov/pub/irs-drop/rp-25-32.pdf | 2026-12-04 |
+| Read for Public Law 119-21, section 70107 and its effective clause only: sunset removal, inflation change and 50% substitution | https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm | 2026-12-04 |
+| Read for 26 U.S.C. 55, 2024 edition: selected individual rates, capital-gain maximum, regular-tax comparison and exemption provisions with amendment/effective context | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapA-partVI-sec55.htm | 2026-12-04 |
+| Read for 26 U.S.C. 56, 2024 edition: selected adjustments, ISO and housing-interest/alternative-NOL context; no current research-expense entitlement determined | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapA-partVI-sec56.htm | 2026-12-04 |
+| Read for 26 U.S.C. 422, 2024 edition: operative qualification, holding/disposition, actual-gain and annual limitation conditions plus selected effective notes | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapD-partII-sec422.htm | 2026-12-04 |
+| Read for Form 6251, actual 2025 model, both pages | https://www.irs.gov/pub/irs-pdf/f6251.pdf | 2026-12-04 |
+| Read for Form 6251 instructions, actual 2025 edition: pages 1–4, 9–10 and 13–14 only | https://www.irs.gov/pub/irs-pdf/i6251.pdf | 2026-12-04 |
+| Read for 26 U.S.C. 53, 2024 edition: individual credit, cumulative amount, exclusion-only recomputation/current cap, selected effective notes | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapA-partIV-subpartG.htm | 2026-12-04 |
+| Read for Form 8801 instructions, actual 2025 edition: pages 1 and 4 only; their prior-year parameters are not transplanted into 2026 | https://www.irs.gov/pub/irs-pdf/i8801.pdf | 2026-12-04 |
+| Read for Form 8801, actual 2026 edition, Parts I–III: prior-2025 recomputation/current-2026 credit and carryforward | https://www.irs.gov/pub/irs-pdf/f8801.pdf | 2026-12-04 |
 
 Not yet confirmed: actual 2026 Form 6251 field/filing availability, the applicable return/payment calendar, and any unexamined amendment/eligibility chain outside the selected scopes. No absence conclusion is inferred from this reading. Missing actual ISO, AMT source-workpaper, foreign-credit or prior-credit facts leave the corresponding final result non-usable; the supplied conditional arithmetic does not establish them.
