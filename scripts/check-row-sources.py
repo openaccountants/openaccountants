@@ -315,11 +315,23 @@ def word_money_values(page_text):
     return vals
 
 
+# A fraction coefficient must name a supported financial base, not an arbitrary
+# noun that might be a unit quantity. A complete base ends at punctuation/end or
+# a supported relative/prepositional continuation; 'benefit units' is not one.
+_HALF_FINANCIAL_BASE_RE = re.compile(
+    r'\s+of\s+(?:(?:a|an|the|such|that|those|these|any|each|its|their|your)\s+)?'
+    r'(?:(?:social[\s-]+security\s+)?benefits?|'
+    r'(?:(?:modified\s+)?adjusted\s+gross\s+|gross\s+|taxable\s+)?income|excess|AGI|tax)'
+    r'(?=\s*(?:$|[.,;:)\]]|(?:received|described|paid|withheld|due|for|from|during|in|on|of|that|which)\b))',
+    re.I)
+
+
 def half_fraction_percent_values(page_text):
-    """Literal 'one-half of <base>' ratios, usable only for percentage claims.
+    """Literal 'one-half of <financial base>', only for percentage claims.
 
     Reuse the complete English number-word run to reject a smaller suffix in
-    unsupported compounds. This is not a general fraction/arithmetic evaluator.
+    unsupported compounds. Unsupported objects remain misses; there is no
+    arbitrary-unit inference or general fraction/arithmetic evaluation.
     """
     import unicodedata
     vals = set()
@@ -338,14 +350,7 @@ def half_fraction_percent_values(page_text):
                 or re.search(r'(?:\d[\w.,]*[\s.,+\-\u2212]*|[+/\-\u2212]\s*)$', prefix)
                 or re.search(r'\b' + _MONEY_TOKEN + r'\s+of\s+(?:(?:a|an|the)\s+)?$', prefix, re.I)):
             continue
-        obj = re.match(r'\s+of\s+(?:(?:a|an|the)\s+)?([^\W\d_]+)\b',
-                       page_text[match.end():], re.I)
-        if not obj:
-            continue
-        first = obj[1].lower()
-        if (first in _MONEY_NUMBER_WORDS
-                or first in {'per', 'percent', 'percentage', 'cent', 'centum',
-                             'dollar', 'dollars', 'pound', 'pounds', 'euro', 'euros'}):
+        if not _HALF_FINANCIAL_BASE_RE.match(page_text, match.end()):
             continue
         vals.add(50.0)
     return vals

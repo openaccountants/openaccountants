@@ -25,6 +25,8 @@ class FigureReaderReliability(unittest.TestCase):
             self.assertEqual(rs.check_text(guide_row, lambda _: source), (1, [], []))
         for text in ['one-half of the benefits', 'one half of the excess',
                      'The allowance is one\u00a0half of such income.',
+                     'one-half of a benefit', 'one-half of the income',
+                     'one-half of AGI', 'one-half of tax',
                      'For the 2026 period the allowance is one-half of the benefits.',
                      'Section 86 provides one-half of the benefits.',
                      'The amount is, plus one-half of the benefits; 24% applies separately.']:
@@ -53,6 +55,19 @@ class FigureReaderReliability(unittest.TestCase):
                 self.assertFalse(rs.found('50%', rs.page_values(text)))
         self.assertEqual(rs.check_text(row('25%'), lambda _: 'one-half of the benefits; 25% separately'),
                          (1, [], []))
+
+    def test_half_fraction_unit_quantities_are_not_percentage_evidence(self):
+        for text in ['one-half of a basis point', 'one-half of basis points',
+                     'one-half of a BASIS POINT', 'one-half of the basis-points',
+                     'one-half of a USD', 'one-half of an EUR',
+                     'one-half of USDs', 'one-half of eur',
+                     'one-half of a CHF', 'one-half of rupees',
+                     'one-half of cents', 'one-half of percentages',
+                     'one-half of a peso', 'one-half of a litre', 'one-half of a bp',
+                     'one-half of a benefit unit', 'one-half of income litres']:
+            with self.subTest(source=text):
+                self.assertFalse(rs.found('50%', rs.page_values(text)))
+                self.assertEqual(len(rs.check_text(row('50%'), lambda _: text)[1]), 1)
 
     def test_explicit_half_percent_cannot_be_rescaled_as_bare_ratio(self):
         for text in ['one-half per cent of the benefits', 'one half percent of the benefits',
