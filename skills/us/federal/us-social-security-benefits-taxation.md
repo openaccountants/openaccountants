@@ -81,8 +81,8 @@ Use this branch only where benefits, taxable compensation, an eligible tradition
 | --- | --- | --- | --- |
 | Covered joint-return / qualifying-surviving-spouse group shown in the IRS update | USD 129,000 | USD 149,000 | USD 20,000 |
 | Covered single / head-of-household group | USD 81,000 | USD 91,000 | USD 10,000 |
-| Covered separate-filer group, subject to the worksheet's actual cohabitation/category conditions | zero | USD 10,000 | USD 10,000 |
-| Not covered, but spouse covered, in the actual married population in the IRS update | USD 242,000 | USD 252,000 | USD 10,000 |
+| Separate-filer group with applicable own/spouse coverage, subject to the worksheet's actual cohabitation/category conditions | zero | USD 10,000 | USD 10,000 |
+| Joint return: taxpayer not covered, but spouse covered | USD 242,000 | USD 252,000 | USD 10,000 |
 
 For this branch the independently established separate/apart-all-year category follows Appendix B's single-category instruction. Do not infer this from missing facts. The uncovered-spouse width is USD 10,000, not the USD 20,000 joint width. [2026 parameters](https://www.irs.gov/publications/p590a); [219(g)(2), (7)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partVII-sec219.htm).
 
