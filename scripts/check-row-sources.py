@@ -39,7 +39,13 @@ IDENT_RE = re.compile(
     r"form|line|schedule|pub\.?|publication|notice|rev\. ?proc\.?|rev\. ?rul\.?|act|chapter|ch\.|p\.l\.|"
     r"public law|regulation|reg\.|no\.)\s*[\d.\-:()a-z]+"
 )
-FIG_RE = re.compile(r"\$\s?\d[\d,]*(?:\.\d+)?|\b\d{1,3}(?:,\d{3})+(?:\.\d+)?\b|(?<![\w.,])\d+(?:[.,]\d+)?\s?%")
+# A word suffix must not force a grouped decimal back to its integer prefix.
+# Reject a continuation of the numeric run, but retain ordinary prose punctuation.
+FIG_RE = re.compile(
+    r"\$\s?\d[\d,]*(?:\.\d+)?|"
+    r"(?<![\w.,])\d{1,3}(?:,\d{3})+(?:\.\d+)?(?!\d|[.,]\d)|"
+    r"(?<![\w.,])\d+(?:[.,]\d+)?\s?%"
+)
 NUM_RE = re.compile(r"\d[\d.,]*\d|\d")
 
 
