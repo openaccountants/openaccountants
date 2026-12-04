@@ -15,6 +15,73 @@ def row(figure):
 
 
 class FigureReaderReliability(unittest.TestCase):
+    def test_spanish_decimal_word_percentages(self):
+        samples = [('uno punto setenta y cinco por ciento', '1.75%'),
+                   ('cero punto seiscientos veinticinco por ciento', '0.625%'),
+                   ('uno punto ciento veinticinco por ciento', '1.125%'),
+                   ('cero punto setenta por ciento', '0.70%'),
+                   ('cero punto veinticinco por ciento', '0.25%'),
+                   ('uno punto cero cinco por ciento', '1.05%'),
+                   ('cero punto trescientos setenta y cinco por ciento', '0.375%'),
+                   ('cero coma veinticinco por ciento', '0.25%'),
+                   ('La cuota: UNO PUNTO CERO CINCO POR CIENTO.', '1.05%'),
+                   ('uno punto cero cero cinco por ciento', '1.005%'),
+                   ('y uno punto setenta y cinco por ciento', '1.75%')]
+        for text, figure in samples:
+            with self.subTest(text=text):
+                self.assertEqual(rs.check_text(row(figure), lambda _: text), (1, [], []))
+                value = rs._value(figure)
+                self.assertEqual(rs.word_percent_values(text), {value})
+                self.assertFalse(rs.found(f'{value + 0.001}%', rs.page_values(text)))
+        self.assertEqual(rs.word_percent_values('veinticinco por ciento'), {25})
+        self.assertEqual(rs.word_percent_values('uno punto cinco por ciento; veinte por ciento'), {1.5, 20})
+
+    def test_spanish_decimal_word_percentages_do_not_match_suffixes(self):
+        for text, suffixes in [
+                ('uno punto setenta y cinco por ciento', ['75%', '5%']),
+                ('cero punto seiscientos veinticinco por ciento', ['625%', '25%']),
+                ('uno punto ciento veinticinco por ciento', ['125%', '25%']),
+                ('cero punto trescientos setenta y cinco por ciento', ['375%', '75%'])]:
+            for figure in suffixes:
+                with self.subTest(text=text, figure=figure):
+                    self.assertFalse(rs.found(figure, rs.page_values(text)))
+
+    def test_mixed_spanish_decimal_runs_cannot_prove_suffix_rates(self):
+        for text in ['uno punto 2 cinco por ciento',
+                     'uno punto 25 cinco por ciento',
+                     'uno punto 2.5 cinco por ciento',
+                     'uno punto 2,500 cinco por ciento',
+                     '1 punto cinco por ciento',
+                     'uno punto cinco 25 por ciento',
+                     'uno punto2 cinco por ciento',
+                     'uno punto 2cinco cinco por ciento']:
+            with self.subTest(text=text):
+                self.assertEqual(rs.word_percent_values(text), set())
+                self.assertFalse(rs.found('5%', rs.page_values(text)))
+                self.assertEqual(rs.word_percent_values(text + '; veinte por ciento'), {20})
+        self.assertEqual(rs.word_percent_values('cinco por ciento'), {5})
+        self.assertEqual(rs.word_percent_values('uno punto cinco por ciento; veinte por ciento'), {1.5, 20})
+
+    def test_spanish_malformed_decimal_runs_do_not_match_smaller_suffix(self):
+        for text in ['menos uno punto setenta y cinco por ciento',
+                     '- uno punto setenta y cinco por ciento',
+                     '−uno punto setenta y cinco por ciento',
+                     '+ uno punto setenta y cinco por ciento',
+                     'uno punto cero cero cero cero cero cero uno por ciento',
+                     'mil uno punto setenta y cinco por ciento',
+                     'cero uno punto setenta y cinco por ciento',
+                     'uno punto punto setenta y cinco por ciento',
+                     'uno punto cinco cinco por ciento',
+                     'uno punto veinticinco mil por ciento',
+                     'uno punto veinticinco millones por ciento',
+                     'uno punto setenta y por ciento',
+                     'uno-punto-setenta y cinco por ciento',
+                     'artículo uno punto setenta y cinco por ciento',
+                     '1 uno punto setenta y cinco por ciento',
+                     'uno punto cinco por cientos', 'uno punto cinco por cientox']:
+            with self.subTest(text=text):
+                self.assertEqual(rs.word_percent_values(text), set())
+
     def test_statutory_half_fraction_matches_only_percentage_tokens(self):
         source = ('The sum of the modified adjusted gross income of the taxpayer, '
                   'plus one-half of the social security benefits received during the taxable year, '
@@ -89,9 +156,23 @@ class FigureReaderReliability(unittest.TestCase):
         self.assertFalse(rs.found('5.2%', rs.page_values('0.052%')))
         self.assertTrue(rs.found('5.2%', rs.page_values('0.052')))
 
+    def test_real_spanish_decimal_percent_keeps_explicit_rate_provenance(self):
+        for text, value, correct, wrong in [
+                ('cero coma cinco por ciento', 0.5, '0.5%', '50%'),
+                ('catorce coma trescientos quince por ciento', 14.315, '14.315%', '1431.5%')]:
+            with self.subTest(source=text):
+                self.assertEqual(rs.word_percent_values(text), {value})
+                values = rs.page_values(text)
+                self.assertIn(value, values)
+                self.assertNotIn(value, values.ratio_values)
+                self.assertTrue(rs.found(correct, values))
+                self.assertFalse(rs.found(wrong, values))
+                self.assertEqual(rs.check_text(row(correct), lambda _: text), (1, [], []))
+                self.assertEqual(len(rs.check_text(row(wrong), lambda _: text)[1]), 1)
+
     def test_explicit_spanish_hook_rate_provenance_contract(self):
-        # Contract only: the separate Spanish parser branch is not on this base.
-        # Its owner verified these exact strings/normalizer outputs offline.
+        # Hook-contract coverage isolates explicit normalized rate values.
+        # The real Spanish parser is tested separately above.
         for text, value, correct, wrong in [
                 ('cero coma cinco por ciento', 0.5, '0.5%', '50%'),
                 ('catorce coma trescientos quince por ciento', 14.315, '14.315%', '1431.5%')]:
