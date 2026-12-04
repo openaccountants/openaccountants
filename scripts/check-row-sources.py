@@ -271,7 +271,7 @@ def _zh_number(s):
 
 def word_percent_values(page_text):
     """Rates the page writes in words, as numbers (20 for "twenty per cent")."""
-    vals = set()
+    vals, page_text = spanish_decimal_percent_values_and_text(page_text)
     for m in _WORD_RE.finditer(_strip_accents(page_text)):
         vals.add(float(_WORD_VALUES[m.group(1).lower()]))
     for m in _HALF_PERCENT_RE.finditer(page_text):
@@ -315,6 +315,63 @@ def word_money_values(page_text):
     return vals
 
 
+# A fraction coefficient must name a supported financial base, not an arbitrary
+# noun that might be a unit quantity. A complete base ends at punctuation/end or
+# a supported relative/prepositional continuation; 'benefit units' is not one.
+_HALF_FINANCIAL_BASE_RE = re.compile(
+    r'\s+of\s+(?:(?:a|an|the|such|that|those|these|any|each|its|their|your)\s+)?'
+    r'(?:(?:social[\s-]+security\s+)?benefits?|'
+    r'(?:(?:modified\s+)?adjusted\s+gross\s+|gross\s+|taxable\s+)?income|excess|AGI|tax)\b'
+    r'(?=\s*(?:$|[.,;:)\]]|(?:received|described|paid|withheld|due|for|from|during|in|on|of|that|which)\b))',
+    re.I)
+
+
+def half_fraction_percent_values(page_text):
+    """Literal 'one-half of <financial base>', only for percentage claims.
+
+    Reuse the complete English number-word run to reject a smaller suffix in
+    unsupported compounds. Unsupported objects remain misses; there is no
+    arbitrary-unit inference or general fraction/arithmetic evaluation.
+    """
+    import unicodedata
+    vals = set()
+    for match in _WORD_MONEY_RE.finditer(page_text):
+        prefix = page_text[max(0, match.start() - 80):match.start()]
+        phrase = match['phrase']
+        # A clause's ', plus one-half of ...' is an additive term, not a
+        # malformed compound cardinal. Do not strip arbitrary numeric prefixes.
+        if re.search(r'[,;:]\s*$', prefix):
+            phrase = re.sub(r'^plus\s+', '', phrase, flags=re.I)
+        if not re.fullmatch(r'one(?:[ \u00a0\u202f\u2009]+|-)half', phrase, re.I):
+            continue
+        last = prefix.rstrip()[-1:]
+        if (_WORD_MONEY_IDENTIFIER_RE.search(prefix)
+                or (last and unicodedata.category(last) == 'Sc')
+                or re.search(r'(?:\d[\w.,]*[\s.,+\-\u2212]*|[+/\-\u2212]\s*)$', prefix)
+                or re.search(r'\b' + _MONEY_TOKEN + r'\s+of\s+(?:(?:a|an|the)\s+)?$', prefix, re.I)):
+            continue
+        if not _HALF_FINANCIAL_BASE_RE.match(page_text, match.end()):
+            continue
+        vals.add(50.0)
+    return vals
+
+
+class PageValues(set):
+    """Keep the narrow evidence needed for fraction and decimal-ratio matching.
+
+    Ordinary values retain the existing untyped literal contract. A new word
+    fraction never enters that set, and an explicitly labelled percentage is
+    not also evidence of a bare decimal ratio one hundred times as large.
+    """
+    def __init__(self, values=(), *, ratio_values=(), fraction_percents=()):
+        super().__init__(values)
+        self.ratio_values = set(ratio_values)
+        self.fraction_percents = set(fraction_percents)
+
+
+_NUMERIC_PERCENT_SUFFIX_RE = re.compile(r'\s*(?:%|' + PERCENT_WORDS + r'\b)', re.I)
+
+
 
 # Spanish statutory money amounts: consume the whole cardinal before the unit,
 # including unsupported tokens, so a malformed compound cannot match a suffix.
@@ -339,6 +396,50 @@ def _es_cardinal(words):
         if words[0] != "cien" and tail and tail < 100:
             return h + tail
     return None
+
+
+# Consume the whole Spanish numeric run, even when malformed, before generic
+# integer-word matching can mistake its fractional tail for a separate rate.
+_ES_DECIMAL_TOKEN = r"(?:" + _ES_TOKEN + r"|\d[\w.,]*|(?:punto|coma)\d[\w.,]*)"
+_ES_DECIMAL_PERCENT_RE = re.compile(
+    r"(?<![\w.,-])(?P<phrase>" + _ES_DECIMAL_TOKEN + r"(?:[\s,-]+" + _ES_DECIMAL_TOKEN
+    + r")*)(?![\w-])\s+por\s+(?P<unit>ciento\w*)", re.I)
+
+
+def spanish_decimal_percent_values_and_text(text):
+    """Literal Spanish word decimals, retaining leading fractional zeroes."""
+    values = set()
+    text = _strip_accents(text)
+
+    def replace(match):
+        phrase = match.group('phrase').lower()
+        if not re.search(r"\b(?:punto|coma)(?![a-z])", phrase):
+            return match.group()
+        # Always hide a complete decimal run from suffix matching, including
+        # malformed syntax. Never turn 'menos uno punto ...' into a positive rate.
+        prefix = text[max(0, match.start() - 80):match.start()]
+        if (match.group('unit').lower() != 'ciento' or '-' in phrase or re.search(r'\d', phrase)
+                or re.search(r"(?:\d[\s,.-]*|[+\-\u2212]\s*|\b(?:articulo|seccion|capitulo)\s*)$", prefix)):
+            return ' '
+        words = phrase.split()
+        if words and words[0] == 'y':
+            words = words[1:]
+        separators = [i for i, word in enumerate(words) if word in ('punto', 'coma')]
+        if len(separators) != 1:
+            return ' '
+        i = separators[0]
+        whole, fraction = _es_cardinal(words[:i]), words[i + 1:]
+        zeros = 0
+        while fraction and fraction[0] == 'cero':
+            zeros += 1
+            fraction = fraction[1:]
+        tail = _es_cardinal(fraction) if fraction else 0
+        places = zeros + (len(str(tail)) if fraction else 0)
+        if whole is not None and tail is not None and 1 <= places <= 6:
+            values.add(round(float(Decimal(whole) + Decimal(tail) / 10**places), 6))
+        return ' '
+
+    return values, _ES_DECIMAL_PERCENT_RE.sub(replace, text)
 
 
 def spanish_money_values(text):
@@ -483,30 +584,35 @@ def page_values(page_text):
     vals, page_text = korean_values_and_text(page_text)
     vals |= wrapped_values
     page_text = re.sub(r"\.{2,}", " ", page_text)  # dot leaders: "250,400.....3,916.09"
-    found_nums = NUM_RE.findall(page_text) + NUM_RE.findall(GROUP_SPACE_RE.sub("", page_text))
-    for m in found_nums:
-        v = _value(m)
-        if v is not None:
-            vals.add(round(v, 6))
-        try:
-            vals.add(round(float(m.replace(".", "").replace(",", ".")), 6))
-        except ValueError:
-            pass
+    ratio_values = set(vals)
+    for text in (page_text, GROUP_SPACE_RE.sub("", page_text)):
+        for match in NUM_RE.finditer(text):
+            number = match.group()
+            parsed = set()
+            v = _value(number)
+            if v is not None:
+                parsed.add(round(v, 6))
+            try:
+                parsed.add(round(float(number.replace(".", "").replace(",", ".")), 6))
+            except ValueError:
+                pass
+            vals |= parsed
+            if not _NUMERIC_PERCENT_SUFFIX_RE.match(text, match.end()):
+                ratio_values |= parsed
     vals |= word_percent_values(page_text)
-    vals |= word_money_values(page_text)
-    vals |= spanish_money_values(page_text)
-    vals |= spaced_cent_values(page_text)
+    other_values = word_money_values(page_text) | spanish_money_values(page_text) | spaced_cent_values(page_text)
     for m in _SCALED_NUMBER_RE.finditer(page_text):
         multiplier = 1_000_000 if m.group('scale').lower() == 'million' else 1_000_000_000
-        vals.add(round(float(Decimal(m.group('number').replace(',', '')) * multiplier), 6))
+        other_values.add(round(float(Decimal(m.group('number').replace(',', '')) * multiplier), 6))
     for m in _GERMAN_MILLIONS_RE.finditer(page_text):
         number = m.group('number').strip()
         if (not _GERMAN_MILLION_COEFFICIENT_RE.fullmatch(number)
                 or re.search(r"[+\-\u2212][ \u00a0\u202f\u2009]*$", page_text[:m.start()])):
             continue
         number = GROUP_SPACE_RE.sub('', number).replace('.', '').replace(',', '.')
-        vals.add(round(float(Decimal(number) * 1_000_000), 6))
-    return vals
+        other_values.add(round(float(Decimal(number) * 1_000_000), 6))
+    return PageValues(vals | other_values, ratio_values=ratio_values | other_values,
+                      fraction_percents=half_fraction_percent_values(page_text))
 
 
 def found(fig, vals):
@@ -515,8 +621,12 @@ def found(fig, vals):
         return True
     if round(v, 6) in vals:
         return True
-    if fig.endswith("%") and round(v / 100, 6) in vals:  # 5.2% written 0.052 (rate sheets)
-        return True
+    if fig.endswith("%"):
+        if round(v, 6) in getattr(vals, 'fraction_percents', ()):
+            return True
+        # 5.2% written as a bare 0.052 (rate sheets), not an explicit 0.052%.
+        if round(v / 100, 6) in getattr(vals, 'ratio_values', vals):
+            return True
     return False
 
 
@@ -676,7 +786,10 @@ def check_text(text, fetcher=fetch):
         if not readable:
             unreadable.append((urls, row))
             continue
-        vals = set().union(*(page_values(p) for p in readable))
+        evidence = [page_values(p) for p in readable]
+        vals = PageValues(set().union(*evidence),
+                          ratio_values=set().union(*(p.ratio_values for p in evidence)),
+                          fraction_percents=set().union(*(p.fraction_percents for p in evidence)))
         derived = bool(re.search(r"(?i)\b(derived|computed)\b|in words on the page", row))
         for f in figs:
             if _value(f) == 0 or derived:
