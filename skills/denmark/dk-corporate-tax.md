@@ -229,29 +229,29 @@ The dates below are the completed selected readings used here, not a certificati
 
 | Source and actual scope | URL | Read on |
 |---|---|---|
-| SEL984: selected ordinary population/base, rate/rounding, finance, losses/group, instalment/payment, CFC/exit provisions | https://www.retsinformation.dk/eli/lta/2026/984 | 2026-12-04 |
-| SEL indexed rates: actual 2026/2027 table | https://svmn.dk/tal-og-metode/satser/satser-og-beloebsgraenser-i-lovgivningen/selskabsskatteloven | 2026-12-04 |
-| AL1222: ordinary equipment/building/R&D and incorporated clauses | https://www.retsinformation.dk/eli/lta/2025/1222/xml | 2026-12-04 |
-| AL2026 indexed table | https://svmn.dk/tal-og-metode/satser/satser-og-beloebsgraenser-i-lovgivningen/afskrivningsloven | 2026-12-04 |
-| Law1000: actual AL software-basis/LL wage-deduction changes and application | https://www.retsinformation.dk/eli/lta/2026/1000#P3 | 2026-12-04 |
-| LL1500: selected arm's-length, R&D, credit and foreign-tax-credit clauses; future annotations applied separately | https://www.retsinformation.dk/eli/lta/2025/1500 | 2026-12-04 |
-| Law1691: selected corporate/dividend/credit amendments and actual application dates | https://www.retsinformation.dk/eli/lta/2024/1691 | 2026-12-04 |
-| ABL849: corporate share categories, exemption/loss and valuation/election rules | https://www.retsinformation.dk/eli/lta/2026/849 | 2026-12-04 |
-| SKL12: actual ordinary filing/extension/penalty provisions, with later amendment below | https://www.retsinformation.dk/eli/lta/2024/12 | 2026-12-04 |
-| Law16: doubled ordinary filing additions and commencement | https://www.retsinformation.dk/eli/lta/2025/16 | 2026-12-04 |
-| Current ordinary §73 guidance | https://info.skat.dk/data.aspx?oid=2284578 | 2026-12-04 |
-| KSL460: selected65/65C/65D, as corrected by actual amenders | https://www.retsinformation.dk/eli/lta/2024/460 | 2026-12-04 |
+| SEL984 §§ 1–2, 2 C, 8, 11–13, 17–17 A, 22–24, 26–32 and 35: selected ordinary clauses and full stated conditions | https://www.retsinformation.dk/eli/lta/2026/984 | 2026-12-04 |
+| SEL §§ 11 B–11 C, 12, 17–17 A, 23 and 29 A: actual 2026/2027 indexed-rate columns | https://svmn.dk/tal-og-metode/satser/satser-og-beloebsgraenser-i-lovgivningen/selskabsskatteloven | 2026-12-04 |
+| AL1222 §§ 1–3, 5–6, 14–17 and 46, including stated lettered subsections: ordinary equipment/building/R&D clauses | https://www.retsinformation.dk/eli/lta/2025/1222/xml | 2026-12-04 |
+| AL §§ 6, 17 and 46: actual 2026/2027 small-asset, building and enhanced-cost ceiling table | https://svmn.dk/tal-og-metode/satser/satser-og-beloebsgraenser-i-lovgivningen/afskrivningsloven | 2026-12-04 |
+| Law1000 § 3, § 2(4) and § 12: actual AL software-basis/LL wage-deduction changes and application | https://www.retsinformation.dk/eli/lta/2026/1000#P3 | 2026-12-04 |
+| LL1500 §§ 2, 8 B, 8 N, 8 X and 33(1)/(7): selected arm's-length, R&D, credit and foreign-tax-credit clauses; future notes applied separately | https://www.retsinformation.dk/eli/lta/2025/1500 | 2026-12-04 |
+| Law1691 §§ 5–6 and 9: selected dividend/credit amendment clauses and actual application dates | https://www.retsinformation.dk/eli/lta/2024/1691 | 2026-12-04 |
+| ABL849 §§ 4 A–4 C, 6, 8–10 and 23: corporate share categories, exemption/loss and valuation/election clauses | https://www.retsinformation.dk/eli/lta/2026/849 | 2026-12-04 |
+| SKL12 §§ 2, 4–5, 10–14 and 73–74: ordinary filing/extension/penalty clauses, with actual amendments below | https://www.retsinformation.dk/eli/lta/2024/12 | 2026-12-04 |
+| Law16 §§ 2 and 4: doubled ordinary filing additions and commencement | https://www.retsinformation.dk/eli/lta/2025/16 | 2026-12-04 |
+| Ordinary SKL § 73 guidance A.C.2.1.4.3.1: trigger, per-company calculation, extension/relief and appeal clauses | https://info.skat.dk/data.aspx?oid=2284578 | 2026-12-04 |
+| KSL460 §§ 65, 65 C and 65 D: selected ordinary withholding clauses, corrected by actual amenders | https://www.retsinformation.dk/eli/lta/2024/460 | 2026-12-04 |
 | Law750: payer/intermediary amendment §4 and application §7 | https://www.retsinformation.dk/eli/lta/2025/750#P4 | 2026-12-04 |
-| Opkrævningsloven1040: selected7/16c, with actual amendments/commencement below | https://www.retsinformation.dk/eli/lta/2024/1040 | 2026-12-04 |
-| Law1694: interest increment and commencement delegation | https://www.retsinformation.dk/eli/lta/2024/1694#P1 | 2026-12-04 |
-| Law1783: actual corporate-payment/tax-account amendments and transition | https://www.retsinformation.dk/eli/lta/2025/1783#P5 | 2026-12-04 |
-| BEK1793: actual commencement on1January2026 | https://www.retsinformation.dk/eli/lta/2025/1793 | 2026-12-04 |
-| 2026 collection-interest basis, SKM2025.720.SKTST | https://info.skat.dk/data.aspx?oid=2459995 | 2026-12-04 |
-| Historical2025 annual adjustments, SKM2025.718.SKTST | https://info.skat.dk/data.aspx?oid=2459998 | 2026-12-04 |
-| General cost/application rule, limited dated §6 scope | https://www.retsinformation.dk/eli/retsinfo/1988/18210 | 2026-12-04 |
-| Ordinary DIAS filing/group/assessment guidance | https://skat.dk/en-us/businesses/companies-and-foundations/companies-and-foundations/tax-return-for-companies-and-foundations | 2026-12-04 |
-| Actual voluntary/ordinary corporate-payment guidance | https://skat.dk/erhverv/selskaber-fonde-og-foreninger/selskaber-og-fonde/betal-acontoskat-og-selskabsskat | 2026-12-04 |
-| GloBE limited statutory1–3/4(15)/71 scope and commencement | https://www.retsinformation.dk/eli/lta/2025/1089 | 2026-12-04 |
-| GloBE selected overview/population guidance; no execution method | https://skat.dk/erhverv/selskaber-fonde-og-foreninger/selskaber-og-fonde/global-minimumsskat-for-store-koncerner-globe | 2026-12-04 |
+| Opkrævningsloven1040 §§ 7 and 16 c: selected ordinary interest clauses, with actual amendments/commencement below | https://www.retsinformation.dk/eli/lta/2024/1040 | 2026-12-04 |
+| Law1694 § 1(6) and § 18: interest increment and commencement delegation | https://www.retsinformation.dk/eli/lta/2024/1694#P1 | 2026-12-04 |
+| Law1783 §§ 2–3, 5–6: actual corporate-payment/tax-account amendment and transition clauses | https://www.retsinformation.dk/eli/lta/2025/1783#P5 | 2026-12-04 |
+| BEK1793 §§ 1–3: actual commencement on 1 January 2026 | https://www.retsinformation.dk/eli/lta/2025/1793 | 2026-12-04 |
+| SKM2025.720.SKTST: full operative Opkrævningsloven § 7(2) basis-rate clause for 2026 | https://info.skat.dk/data.aspx?oid=2459995 | 2026-12-04 |
+| SKM2025.718.SKTST: full operative SEL § 29 B(8–11) annual-rate clauses for 2025 only | https://info.skat.dk/data.aspx?oid=2459998 | 2026-12-04 |
+| Statsskatteloven § 6(a) and income-application paragraph: limited dated general-cost clauses | https://www.retsinformation.dk/eli/retsinfo/1988/18210 | 2026-12-04 |
+| Read for ordinary DIAS filing through receipt, draft/refiling, basic registration and group/assessment/payment procedure | https://skat.dk/en-us/businesses/companies-and-foundations/companies-and-foundations/tax-return-for-companies-and-foundations | 2026-12-04 |
+| Read for actual ordinary/voluntary payment periods, declaration-before-payment, delta-entry and correction restrictions | https://skat.dk/erhverv/selskaber-fonde-og-foreninger/selskaber-og-fonde/betal-acontoskat-og-selskabsskat | 2026-12-04 |
+| GloBE §§ 1–3, 4(15) and 71: limited population/minimum-rate and commencement clauses | https://www.retsinformation.dk/eli/lta/2025/1089 | 2026-12-04 |
+| Read for GloBE overview and ordinary population screen only; no GIR/XML execution method | https://skat.dk/erhverv/selskaber-fonde-og-foreninger/selskaber-og-fonde/global-minimumsskat-for-store-koncerner-globe | 2026-12-04 |
 
-**Boundaries.** This Guide does not supply a numerical 2026 annual settlement adjustment, a universal annual late-loss-register charge, a particular foreign recipient's Directive/treaty exemption or refund execution, or a special GloBE filing/computation. It makes no claim that an unquoted notice or future form is unavailable. R&D's 2026 percentages and the collection-interest commencement above are supported within their stated qualifying scopes.
+**Not yet confirmed / not supplied here.** This Guide does not supply a numerical 2026 annual settlement adjustment, a universal annual late-loss-register charge, a particular foreign recipient's Directive/treaty exemption or refund execution, or a special GloBE filing/computation. It makes no claim that an unquoted notice or future form is unavailable. R&D's 2026 percentages and the collection-interest commencement above are supported within their stated qualifying scopes.
