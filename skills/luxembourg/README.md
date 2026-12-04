@@ -24,6 +24,8 @@ Calendar tax year. Direct taxes (income tax, corporate income tax, municipal bus
 
 luxembourg-tax-optimization (self-employed versus SARL planning) belongs to the Accounting packs milestone and is not counted here.
 
+luxembourg-business-grants (government aid for small businesses in 2026: start-up aid, SME investment and de minimis aids, SME Packages, Fit 4, training co-financing, State loans, and the tax treatment of a grant) is an extra skill outside the seven tax domains and is not counted here.
+
 ## Official sources
 
 - LIR, consolidated text at 1 January 2026 (ACD), read 2026-10-22: https://impotsdirects.public.lu/fr/legislation/LIR.html
@@ -40,3 +42,8 @@ luxembourg-tax-optimization (self-employed versus SARL planning) belongs to the 
 - ACD, depreciation circulars L.I.R. n° 32/2 (building components) and 34/1 (immediate write-off), read 2026-10-23: https://impotsdirects.public.lu/fr/legislation/circulaires.html
 - ACD, annual adjustment forms 163 R / 163 NR, read 2026-10-23: https://impotsdirects.public.lu/fr/formulaires/decompte_annuel.html
 - AED (pfi.public.lu), VAT franchise from 1 January 2025 and national VAT rates, read 2026-10-23: https://pfi.public.lu/fr/professionnel/tva/sme.html
+- Law of 9 August 2018 on aid for micro, small, medium and large enterprises, consolidated text applicable from 15 September 2026, read 2026-12-04: https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2018/08/09/a882/consolide/20260915/fr/html/eli-etat-leg-loi-2018-08-09-a882-consolide-20260915-fr-html.html
+- Law of 5 July 2023 on aid for first-time business creation (Mémorial A 360), read 2026-12-04: https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2023/07/05/a360/jo/fr/html/eli-etat-leg-loi-2023-07-05-a360-jo-fr-html.html
+- Law of 20 December 2019 setting up a de minimis aid scheme (Mémorial A 877), read 2026-12-04: https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2019/12/20/a877/jo/fr/html/eli-etat-leg-loi-2019-12-20-a877-jo-fr-html.html
+- Guichet.lu, business financing and aid (SME regime, SME Packages, Fit 4, first-time business creation, training), read 2026-12-04: https://guichet.public.lu/fr/entreprises/financement-aides.html
+- ACD, forms 113 (depreciable assets) and 800 (investment tax credit), 2025 editions, read 2026-12-04: https://impotsdirects.public.lu/dam-assets/fr/formulaires/entreprises_annexes/2025/113fd-2025.pdf
