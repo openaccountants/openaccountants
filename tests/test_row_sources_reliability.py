@@ -171,8 +171,8 @@ class FigureReaderReliability(unittest.TestCase):
                 self.assertEqual(len(rs.check_text(row(wrong), lambda _: text)[1]), 1)
 
     def test_explicit_spanish_hook_rate_provenance_contract(self):
-        # Contract only: the separate Spanish parser branch is not on this base.
-        # Its owner verified these exact strings/normalizer outputs offline.
+        # Hook-contract coverage isolates explicit normalized rate values.
+        # The real Spanish parser is tested separately above.
         for text, value, correct, wrong in [
                 ('cero coma cinco por ciento', 0.5, '0.5%', '50%'),
                 ('catorce coma trescientos quince por ciento', 14.315, '14.315%', '1431.5%')]:
