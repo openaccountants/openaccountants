@@ -24,6 +24,8 @@ Calendar tax year. Direct taxes (income tax, corporate income tax, municipal bus
 
 luxembourg-tax-optimization (self-employed versus SARL planning) belongs to the Accounting packs milestone and is not counted here.
 
+luxembourg-bookkeeping (who must keep which books, the standard chart of accounts (PCN), VAT and car entries, retention, the annual accounts layouts, RCS / eCDF filing and ASBL accounting) is an accounting-pack skill in the bookkeeping domain. It computes no tax and is not counted here.
+
 ## Official sources
 
 - LIR, consolidated text at 1 January 2026 (ACD), read 2026-10-22: https://impotsdirects.public.lu/fr/legislation/LIR.html
@@ -40,3 +42,13 @@ luxembourg-tax-optimization (self-employed versus SARL planning) belongs to the 
 - ACD, depreciation circulars L.I.R. n° 32/2 (building components) and 34/1 (immediate write-off), read 2026-10-23: https://impotsdirects.public.lu/fr/legislation/circulaires.html
 - ACD, annual adjustment forms 163 R / 163 NR, read 2026-10-23: https://impotsdirects.public.lu/fr/formulaires/decompte_annuel.html
 - AED (pfi.public.lu), VAT franchise from 1 January 2025 and national VAT rates, read 2026-10-23: https://pfi.public.lu/fr/professionnel/tva/sme.html
+- Code de commerce, consolidated version at 3 August 2026 (Legilux), arts. 8 to 16, read 2026-12-04: https://data.legilux.public.lu/filestore/eli/etat/leg/code/commerce/20260803/fr/pdf/eli-etat-leg-code-commerce-20260803-fr-pdf.pdf
+- Law of 19 December 2002 on the RCS, accounting and annual accounts, coordinated text published by LBR, read 2026-12-04: https://lbrcontent.public.lu/dam-assets/code-legal/legislation/rcs/fr/rcs-loi-19-12-2002-2025.pdf
+- Grand-Ducal regulation of 25 October 2024 raising the size limits in arts. 35 and 47 of the 2002 law (Mémorial A n° 448), read 2026-12-04: https://data.legilux.public.lu/filestore/eli/etat/leg/rgd/2024/10/25/a448/jo/fr/pdfa/eli-etat-leg-rgd-2024-10-25-a448-jo-fr-pdfa.pdf
+- Grand-Ducal regulation of 12 September 2019 fixing the standard chart of accounts (Mémorial A n° 631), read 2026-12-04: https://data.legilux.public.lu/filestore/eli/etat/leg/rgd/2019/09/12/a631/jo/fr/pdfa/eli-etat-leg-rgd-2019-09-12-a631-jo-fr-pdfa.pdf
+- Grand-Ducal regulation of 18 December 2015 on the balance sheet and profit and loss layouts (Mémorial A n° 258), read 2026-12-04: https://data.legilux.public.lu/filestore/eli/etat/leg/memorial/2015/a258/fr/pdf/eli-etat-leg-memorial-2015-a258-fr-pdf.pdf
+- Law of 10 August 1915 on commercial companies, consolidated version at 2 June 2026 (Legilux), read 2026-12-04: https://data.legilux.public.lu/filestore/eli/etat/leg/loi/1915/08/10/n1/consolide/20260602/fr/pdf/eli-etat-leg-loi-1915-08-10-n1-consolide-20260602-fr-pdf.pdf
+- LBR, RCS tariffs (filing fee and late filing surcharges), read 2026-12-04: https://lbrcontent.public.lu/dam-assets/informations/fr/tarifs-rcs.pdf
+- Guichet.lu, filing annual accounts with the RCS, read 2026-12-04: https://guichet.public.lu/fr/entreprises/gestion-juridique-comptabilite/registre-commerce/depots-publications/depot-comptes-annuels.html
+- ACD, circular L.G.-A n° 63 of 15 September 2017 on accounting obligations in tax matters, read 2026-12-04: https://impotsdirects.public.lu/dam-assets/fr/legislation/circulaires/LGA6315092017.pdf
+- Law of 7 August 2023 on ASBL and foundations (Mémorial A n° 592), read 2026-12-04: https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2023/08/07/a592/jo/fr/pdfa/eli-etat-leg-loi-2023-08-07-a592-jo-fr-pdfa.pdf
