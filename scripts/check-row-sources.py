@@ -21,6 +21,7 @@ Writes a markdown report to $GITHUB_STEP_SUMMARY when set.
 import html
 import io
 import json
+import math
 import os
 import re
 import subprocess
@@ -37,7 +38,7 @@ IDENT_RE = re.compile(
     r"form|line|schedule|pub\.?|publication|notice|rev\. ?proc\.?|rev\. ?rul\.?|act|chapter|ch\.|p\.l\.|"
     r"public law|regulation|reg\.|no\.)\s*[\d.\-:()a-z]+"
 )
-FIG_RE = re.compile(r"\$\s?\d[\d,]*(?:\.\d+)?|\b\d{1,3}(?:,\d{3})+(?:\.\d+)?\b|\b\d+(?:\.\d+)?\s?%")
+FIG_RE = re.compile(r"\$\s?\d[\d,]*(?:\.\d+)?|\b\d{1,3}(?:,\d{3})+(?:\.\d+)?\b|(?<![\w.,])\d+(?:[.,]\d+)?\s?%")
 NUM_RE = re.compile(r"\d[\d.,]*\d|\d")
 
 
@@ -68,7 +69,9 @@ def figures(row):
 
 
 def _value(s):
-    s = s.replace("$", "").replace(",", "").replace("%", "").strip()
+    percent = s.rstrip().endswith("%")
+    s = s.replace("$", "").replace("%", "").strip()
+    s = s.replace(",", ".") if percent else s.replace(",", "")
     try:
         return float(s)
     except ValueError:
@@ -78,6 +81,58 @@ def _value(s):
 # A space, no-break space or thin space between digit groups ("1 234,56").
 # A space, no-break space, thin space or apostrophe between digit groups ("1 234,56", Swiss "80'000").
 GROUP_SPACE_RE = re.compile(r"(?<=\d)[ \u00a0\u202f\u2009'\u2019](?=\d{3}\b)")
+
+_LEK_GROUP_SPACE = r"[ \u00a0\u202f\u2009]"
+_WRAPPED_LEK_LEFT = re.compile(
+    r"(?P<prose>.*?)\bderi" + _LEK_GROUP_SPACE + r"në"
+    + _LEK_GROUP_SPACE + r"(?P<head>.*)", re.I)
+_WRAPPED_LEK_RIGHT = re.compile(
+    r"(?P<tail>[0-9]+(?:" + _LEK_GROUP_SPACE + r"[0-9]+)*)"
+    + _LEK_GROUP_SPACE + r"lek(?:ë)?" + _LEK_GROUP_SPACE + r"(?P<prose>.+)", re.I)
+
+
+def wrapped_lek_money_values(text):
+    """One grouped integer wrapped within a continuous Albanian money phrase.
+
+    Require prose around 'deri në ... lekë', one unindented continuation and
+    no column/list clues. This bounded lexical guard is not universal PDF
+    paragraph/cell provenance. Never rewrite text or join other numeric lines.
+    """
+    values = set()
+    lines = text.split("\n")
+    for left, right in zip(lines, lines[1:]):
+        left = left.removesuffix("\r").lstrip(" \u00a0\u202f\u2009")
+        right = right.removesuffix("\r")
+        if (any(c in left + right for c in "\t\r\f\v\u2028\u2029|:")
+                or re.search(_LEK_GROUP_SPACE + r"{2,}", left + right)):
+            continue
+        first = _WRAPPED_LEK_LEFT.fullmatch(left)
+        last = _WRAPPED_LEK_RIGHT.fullmatch(right)
+        if not first or not last:
+            continue
+        before, after = first['prose'], last['prose']
+        if (not re.match(r"[^\W\d_]", before) or not re.match(r"[^\W\d_]", after)
+                or re.search(r"[\d+\-\u2212]", before)
+                or len(re.findall(r"[^\W\d_]{2,}", before)) < 2
+                or len(re.findall(r"[^\W\d_]{2,}", after)) < 2):
+            continue
+        head, tail = first['head'], last['tail']
+        if not re.fullmatch(r"[1-9][0-9]{0,2}(?:" + _LEK_GROUP_SPACE + r"[0-9]{3})+", head):
+            continue
+        groups = re.split(_LEK_GROUP_SPACE, head) + re.split(_LEK_GROUP_SPACE, tail)
+        if any(len(group) != 3 for group in groups[1:]):
+            continue
+        digits = ''.join(groups)
+        if len(digits) > len(str(2**53 - 1)):
+            continue
+        value = int(digits)
+        number = float(value)
+        # The caller rounds to six decimals. Reject integers whose float spacing
+        # can swallow that resolution, as well as non-exact integer conversions.
+        if not math.isfinite(number) or int(number) != value or math.ulp(number) >= 1e-6:
+            continue
+        values.add(value)
+    return values
 
 
 # Laws often write a rate in words ("twenty per cent", "centoventi per cento",
@@ -178,6 +233,13 @@ _HALF_PERCENT_RE = re.compile(
 _SCALED_NUMBER_RE = re.compile(
     r"(?<![\w.,])(?P<number>(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)"
     r"\s+(?P<scale>million|billion)\b", re.IGNORECASE)
+# German statutes use a decimal comma and the plural "Millionen". Keep the
+# complete coefficient so "12,5 Millionen" never supplies a five-million suffix.
+_GERMAN_MILLIONS_RE = re.compile(
+    r"(?<![\w.,+\-\u2212])(?P<number>\d[\d., \u00a0\u202f\u2009'\u2019]*?)\s+Millionen\b",
+    re.IGNORECASE)
+_GERMAN_MILLION_COEFFICIENT_RE = re.compile(
+    r"(?:\d{1,3}(?:\.\d{3})+|\d{1,3}(?:[ \u00a0\u202f\u2009'\u2019]\d{3})+|\d+)(?:,\d+)?")
 # Consume the complete number-word run before looking it up: an unsupported
 # "one thousand fifteen million" must never match its "fifteen million" suffix.
 _MONEY_CARDINALS = {re.sub(r'[\s-]+', ' ', w): n for n in range(1, 1000) for w in _en(n)}
@@ -252,6 +314,92 @@ def word_money_values(page_text):
             vals.add(whole * (1_000_000 if scale == 'million' else 1_000_000_000))
     return vals
 
+
+
+# Spanish statutory money amounts: consume the whole cardinal before the unit,
+# including unsupported tokens, so a malformed compound cannot match a suffix.
+_ES_UNITS = dict(zip("cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciseis diecisiete dieciocho diecinueve".split(), range(20)))
+_ES_UNITS.update({"un": 1})
+_ES_SMALL = {w: n for n in range(1, 100) for w in _es(n)} | _ES_UNITS
+_ES_HUNDREDS = dict(zip("cien ciento doscientos trescientos cuatrocientos quinientos seiscientos setecientos ochocientos novecientos".split(), [100, 100, 200, 300, 400, 500, 600, 700, 800, 900]))
+_ES_NUMBER_WORDS = set(" ".join(_ES_SMALL).split()) | set(_ES_HUNDREDS) | set("mil millon millones billon billones trillon trillones coma punto menos negativo cero medio media y".split())
+_ES_TOKEN = "(?:" + "|".join(sorted(_ES_NUMBER_WORDS, key=len, reverse=True)) + ")"
+_ES_MONEY_RE = re.compile(r"(?<![\w.,-])(?P<phrase>" + _ES_TOKEN + r"(?:[\s,-]+" + _ES_TOKEN + r")*)(?![\w-])\s+(?:de\s+)?euros?\b", re.I)
+
+
+def _es_cardinal(words):
+    phrase = " ".join(words)
+    if phrase in _ES_SMALL:
+        return _ES_SMALL[phrase]
+    if words and words[0] in _ES_HUNDREDS:
+        h = _ES_HUNDREDS[words[0]]
+        if len(words) == 1:
+            return h if words[0] != "ciento" else None
+        tail = _ES_SMALL.get(" ".join(words[1:]))
+        if words[0] != "cien" and tail and tail < 100:
+            return h + tail
+    return None
+
+
+def spanish_money_values(text):
+    values = set()
+    text = _strip_accents(text).lower()
+    for match in _ES_MONEY_RE.finditer(text):
+        prefix = text[max(0, match.start() - 80):match.start()]
+        if re.search(r"(?:\d[\s,.-]*|\b(?:articulo|seccion|capitulo)\s*)$", prefix):
+            continue
+        words = re.sub(r"[\s,]+", " ", match.group("phrase")).split()
+        total, last = 0, 10**12
+        valid = True
+        for scale, multiplier in (("millon", 1_000_000), ("millones", 1_000_000), ("mil", 1000)):
+            if scale not in words:
+                continue
+            i = words.index(scale)
+            n = _es_cardinal(words[:i]) if i else (1 if scale in ("millon", "mil") else None)
+            if n is None or n <= 0 or multiplier >= last or (scale == "millon" and n != 1) or (scale == "millones" and n < 2):
+                valid = False
+                break
+            total += n * multiplier
+            last, words = multiplier, words[i + 1:]
+        if words:
+            tail = _es_cardinal(words)
+            if tail is None or tail >= last:
+                valid = False
+            else:
+                total += tail
+        if valid and total > 0:
+            values.add(total)
+    return values
+
+
+def spaced_cent_values(text):
+    """PDF form constants such as '7 455 70', never joined across lines/columns.
+
+    Consume and validate the entire run. Adjacent constants on a form line are
+    accepted only when every group has an unambiguous thousands/cents shape.
+    """
+    values = set()
+    for match in re.finditer(r"(?<![\d.,])\d+(?:[ \u00a0\u202f\u2009]\d+)+(?![\d.,])", text):
+        groups = re.split(r"[ \u00a0\u202f\u2009]", match.group())
+        parsed = set()
+        i = 0
+        while i < len(groups):
+            whole = groups[i]
+            if not 1 <= len(whole) <= 3 or (whole.startswith("0") and whole != "0"):
+                break
+            i += 1
+            thousands = 0
+            while i < len(groups) and len(groups[i]) == 3:
+                whole += groups[i]
+                thousands += 1
+                i += 1
+            if i == len(groups) or len(groups[i]) != 2 or (not thousands and whole != "0"):
+                break
+            parsed.add(float(whole + "." + groups[i]))
+            i += 1
+        else:
+            values |= parsed
+    return values
 
 # Consume entire Korean Arabic-number compounds, including unsupported units,
 # before parsing. A malformed "1경5억원" must not fall back to "5억원".
@@ -331,7 +479,9 @@ def page_values(page_text):
     """Every number on the page, read the English way (1,234.56) and the European way
     (1.234,56, 1 234,56, 2,25 %), so a page that writes figures with a decimal comma is
     not reported as a miss."""
+    wrapped_values = wrapped_lek_money_values(page_text)
     vals, page_text = korean_values_and_text(page_text)
+    vals |= wrapped_values
     page_text = re.sub(r"\.{2,}", " ", page_text)  # dot leaders: "250,400.....3,916.09"
     found_nums = NUM_RE.findall(page_text) + NUM_RE.findall(GROUP_SPACE_RE.sub("", page_text))
     for m in found_nums:
@@ -344,9 +494,18 @@ def page_values(page_text):
             pass
     vals |= word_percent_values(page_text)
     vals |= word_money_values(page_text)
+    vals |= spanish_money_values(page_text)
+    vals |= spaced_cent_values(page_text)
     for m in _SCALED_NUMBER_RE.finditer(page_text):
         multiplier = 1_000_000 if m.group('scale').lower() == 'million' else 1_000_000_000
         vals.add(round(float(Decimal(m.group('number').replace(',', '')) * multiplier), 6))
+    for m in _GERMAN_MILLIONS_RE.finditer(page_text):
+        number = m.group('number').strip()
+        if (not _GERMAN_MILLION_COEFFICIENT_RE.fullmatch(number)
+                or re.search(r"[+\-\u2212][ \u00a0\u202f\u2009]*$", page_text[:m.start()])):
+            continue
+        number = GROUP_SPACE_RE.sub('', number).replace('.', '').replace(',', '.')
+        vals.add(round(float(Decimal(number) * 1_000_000), 6))
     return vals
 
 
@@ -497,7 +656,9 @@ def fetch(url):
     browser_check = (re.search(
         rb"(?is)<title\b[^>]*>\s*Even geduld\s*-\s*Wettenbank\s*</title>", raw)
         and b"anubis" in raw.lower())
-    text = read_bytes(raw) if code.startswith("2") and not browser_check else ""
+    radware_check = (re.search(rb"(?is)<title\b[^>]*>\s*Radware Page\s*</title>", raw)
+                     and b"verifying your browser before proceeding" in raw.lower())
+    text = read_bytes(raw) if code.startswith("2") and not (browser_check or radware_check) else ""
     _cache[url] = text if len(text) >= 400 else None
     return _cache[url]
 
