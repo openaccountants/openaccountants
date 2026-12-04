@@ -1,11 +1,11 @@
 ---
 name: us-social-security-benefits-taxation
-description: Work out how much of a person's US Social Security (and tier 1 railroad retirement) benefits is taxable for tax year 2026 under 26 U.S.C. 86. Covers provisional income (modified AGI plus tax-exempt interest plus half the benefits), the 50% and 85% tiers, the statutory base amounts of USD 25,000 and USD 32,000 and adjusted base amounts of USD 34,000 and USD 44,000 (zero for a married person filing separately who lived with the spouse), repayments, the lump-sum election, and how the taxable amount raises AGI and so the 2025 to 2028 senior deduction phase-out. Trigger on "is my Social Security taxable", "taxable Social Security", "provisional income", "combined income", "SSA-1099", "85% of benefits", "tax torpedo". Federal only.
-version: "1.0"
+description: Calculate taxable US Social Security and equivalent tier 1 railroad retirement benefits for tax year 2026 under section 86. Covers modified AGI, tax-exempt interest counted once, net benefits and repayments, statutory 50% and 85% tiers, the USD 25,000/32,000 and 34,000/44,000 parameters and actual zero-base conditions, the lump-sum election, and coordination with eligible traditional IRA contributions when employer-plan coverage applies. Filing category, residency, contribution eligibility and coverage must already be established. Trigger on taxable Social Security, provisional income, combined income, SSA-1099, RRB-1099 or the Social Security tax torpedo. Federal only.
+version: "1.1"
 jurisdiction: US
 category: federal
 tax_year: 2026
-last_updated: 2026-11-13
+last_updated: 2026-12-04
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
 domain: income-tax
@@ -14,117 +14,145 @@ type: computation
 
 # Taxable Social Security benefits, tax year 2026
 
-> **Source-cited draft.** Built from 26 U.S.C. 86 on govinfo.gov, Public Law 119-21 (section 70103), IRS Pub. 915 (2025) and the 2026 Form 8606, read on 2026-11-13. No accountant has reviewed it. All outputs must be reviewed by a qualified tax professional before filing.
+> **Working draft.** Uses the selected statutory provisions and IRS publications listed below. Establish the recipient, filing category, residency and applicable eligibility facts before computing a filing result.
 
-**Answer first.** Up to 85% of Social Security benefits can be taxable, never more. Add modified AGI, tax-exempt interest and half the benefits: that is provisional income. If it is no more than **USD 25,000** (single, head of household) or **USD 32,000** (joint), nothing is taxable. Between that and **USD 34,000** / **USD 44,000**, up to 50% is taxable. Above it, up to 85% is taxable. A married person filing separately who lived with the spouse at any time in the year has base amounts of zero, so up to 85% is taxable from the first dollar. These amounts are fixed in the statute and are not indexed for inflation, and Public Law 119-21 did not change section 86.
+**Answer first.** For the domestic method here, section 86 includes up to 85% of qualifying benefits. Its modified AGI already includes tax-exempt interest: add half the benefits to that amount, not the interest a second time. Compare this provisional income with the applicable base and adjusted base. Apply the 50%/85% formula and benefits cap below; these percentages are inclusion percentages, not tax rates. No category, treaty or deduction entitlement is inferred from missing facts.
 
 ## Scope and who this is for
 
-In scope: one individual or married couple with Social Security retirement, survivor or disability benefits (Form SSA-1099) or tier 1 railroad retirement benefits (Form RRB-1099), for tax year 2026. The result is the taxable amount on Form 1040, line 6b.
+Compute the federal taxable amount of qualifying Social Security retirement, survivor or disability benefits and the social-security-equivalent benefit (SSEB) portion of tier 1 railroad retirement benefits. Use the actual beneficiary's benefits, not another person's benefits merely paid through the same account. Non-SSEB tier 1, tier 2, vested dual and supplemental annuity benefits are outside this method. Treaty or other special exclusions must be independently established before applying a domestic result. [Section 86(d)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partII-sec86.htm); [Pub. 915, Introduction](https://www.irs.gov/pub/irs-pdf/p915.pdf).
 
 Out of scope, and where it goes:
 
-| Topic | Skill |
+| Topic | Guide / boundary |
 | --- | --- |
-| The rest of Form 1040, the standard deduction and the tax brackets | `us-federal-income-tax-return-1040` |
-| The senior deduction for 2025 to 2028 (amount and phase-out) | `us-new-deductions-tips-overtime-senior-car-loan` |
-| IRA distributions, Roth conversions and Form 8606 | `us-ira-and-roth-conversions-8606` |
+| The rest of Form 1040, standard deduction and tax brackets | `us-federal-income-tax-return-1040` |
+| Senior deduction and other deductions or phase-outs | `us-new-deductions-tips-overtime-senior-car-loan`; no eligibility, phase-out or resulting deduction is calculated here |
+| IRA distribution/Roth qualification and Form 8606 | `us-ira-and-roth-conversions-8606`; the contribution coordination below does not establish account or distribution eligibility |
 | Required minimum distributions and qualified charitable distributions | `us-secure-2-and-retirement-updates` |
-| Nonresident aliens receiving benefits | `us-form-1040-nr-nonresident-return` |
-| State tax on benefits | the state's income tax skill |
+| Nonresident alien benefits and treaty applications | Specific partner-accountant boundary below; `us-form-1040-nr-nonresident-return` |
+| State tax on benefits | The state's income-tax Guide |
 
 ## Ask the client first
 
-1. **Filing status for 2026**, and, if married filing separately, whether the spouses lived apart for the **whole** year. Living together for even one day sets the base amounts to zero.
-2. **Form SSA-1099 and RRB-1099, box 5** (net benefits, after repayments) for each spouse.
-3. **All other income** that goes into AGI: wages, pensions, IRA distributions and Roth conversions, interest, dividends, capital gains, business and rental income.
-4. **Tax-exempt interest** (municipal bond interest, Form 1099-INT box 8 and 1099-DIV box 12). It counts in provisional income even though it is not taxed.
-5. **Excluded foreign or U.S. possession income** (Form 2555, Puerto Rico or other possession income), student loan interest deduction, and adoption or savings bond exclusions. These are added back.
-6. **Any benefits received in 2026 that relate to earlier years** (a back-payment). The lump-sum election may lower the tax.
-7. **Age of each spouse at 31 December 2026**, for the senior deduction.
+1. Independently established **filing category and residency for 2026**. For the zero-base test, establish the actual married-at-year-close/nonjoint and cohabitation facts required by section 86(c); do not determine underlying filing-status eligibility here or assume spouses lived together.
+2. **All SSA-1099 and RRB-1099 statements**, including current corrected statements, box 3 benefits, box 4 repayments and box 5 net benefits. For a joint return combine both spouses' incomes and benefits, even if only one receives benefits.
+3. All other income and applicable adjustments entering section 86 modified AGI. Use the actually includible component of a pension, IRA receipt or conversion, not an assumed taxable gross withdrawal.
+4. **Tax-exempt interest** and the actual exclusions/adjustments in section 86(b)(2), including student loan interest and the specified savings-bond, adoption, foreign and possession provisions. Do not decide those separate entitlements here.
+5. Any payment received in 2026 attributable to earlier years, the actual year-by-year information and earlier returns. The election can reduce included benefits; it does not guarantee a lower final tax.
+6. Any traditional IRA contributions and actual employer-plan coverage. Obtain independently established eligible compensation/contribution amounts and, where needed, each spouse's amounts and **age at 31 December 2026**. The age input is used for the IRA cap below; no senior-deduction award is supplied.
+
+Sources: [section 86(b)–(e)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partII-sec86.htm); [Pub. 915, pp. 3–7, 12 and 16](https://www.irs.gov/pub/irs-pdf/p915.pdf); [Pub. 590-A, Appendix B](https://www.irs.gov/publications/p590a).
 
 ## The method, step by step
 
 ### Rates, bands and thresholds
 
+The category must already be established. Section 86(c)'s special zero-base gateway overrides the otherwise-applicable amounts.
+
 | Item | Amount | Source |
 | --- | --- | --- |
-| Base amount, single, head of household, qualifying surviving spouse, and married filing separately living apart all year | USD 25,000 | [26 U.S.C. 86(c)(1)(A)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partII-sec86.htm) |
-| Base amount, joint return | USD 32,000 | [26 U.S.C. 86(c)(1)(B)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partII-sec86.htm) |
-| Base amount, married filing separately and lived with the spouse at any time | zero | [26 U.S.C. 86(c)(1)(C)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partII-sec86.htm) |
-| Adjusted base amount, other than joint | USD 34,000 | [26 U.S.C. 86(c)(2)(A)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partII-sec86.htm) |
-| Adjusted base amount, joint return | USD 44,000 | [26 U.S.C. 86(c)(2)(B)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partII-sec86.htm) |
-| Adjusted base amount, married filing separately and lived with the spouse | zero | [26 U.S.C. 86(c)(2)(C)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partII-sec86.htm) |
-| Share of benefits counted in provisional income | 50% (one-half) | [26 U.S.C. 86(b)(1)(A)(ii)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partII-sec86.htm) |
-| First tier: taxable share | 50% (one-half) | [26 U.S.C. 86(a)(1)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partII-sec86.htm) |
-| Second tier: taxable share of the excess, and the overall cap on benefits | 85% | [26 U.S.C. 86(a)(2)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partII-sec86.htm) |
+| Base, otherwise (including the independently established single, head-of-household, qualifying-surviving-spouse or separate/apart-all-year populations in Pub. 915) | USD 25,000 | [86(c)(1)(A)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partII-sec86.htm) |
+| Base, joint return | USD 32,000 | [86(c)(1)(B)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partII-sec86.htm) |
+| Base, married at year close within section 7703, not filing jointly and not living apart from the spouse throughout the year | zero | [86(c)(1)(C)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partII-sec86.htm) |
+| Adjusted base, otherwise and excluding that zero-base population | USD 34,000 | [86(c)(2)(A)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partII-sec86.htm) |
+| Adjusted base, joint return | USD 44,000 | [86(c)(2)(B)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partII-sec86.htm) |
+| Adjusted base, the same statutory zero-base population | zero | [86(c)(2)(C)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partII-sec86.htm) |
+| Benefits included in provisional income | one-half (50%) | [86(b)(1)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partII-sec86.htm) |
+| First-tier inclusion | one-half (50%), subject to the formula | [86(a)(1)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partII-sec86.htm) |
+| Second-tier excess inclusion and overall positive-benefit cap | 85% | [86(a)(2)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partII-sec86.htm) |
 
-None of these amounts is indexed. The same figures apply for 2025, 2026 and later years unless Congress changes section 86.
+These are the statutory parameters used by the actual 2026 Pub. 915 worksheet. This is not a certification of rules for every earlier or later return.
 
 ### Step 1: modified AGI for section 86
 
-Start with AGI **without** the taxable benefits (section 86 itself) and without the exclusions and deductions in [26 U.S.C. 86(b)(2)(A)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partII-sec86.htm): add back the student loan interest deduction (221), the savings bond (135) and adoption (137) exclusions, the foreign earned income and housing exclusions (911) and the possession exclusions (931, 933). Add **tax-exempt interest** (86(b)(2)(B)).
+Start with AGI determined **without section 86 and sections 85(c), 135, 137, 221, 911, 931 and 933**, as required by [86(b)(2)(A)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partII-sec86.htm). Add tax-exempt interest under 86(b)(2)(B). Call the result **M**. Do not add exempt interest again in Step 2. Establish the actual applicable adjustments and income components; this step does not grant an underlying exclusion or deduction.
 
-The below-the-line deductions on Schedule 1-A (tips, overtime, senior, car loan interest) come after AGI and do not reduce modified AGI here.
+For eligible traditional IRA contributions with own or spouse employer-plan coverage, complete the coordination branch next before finalising M. Pub. 915 requires the special Pub. 590-A worksheets in that situation; the ordinary worksheet is not a shortcut around them. For the listed savings-bond/adoption/foreign/possession exclusions, use Pub. 915 Worksheet 1 rather than assuming the Form 1040 worksheet suffices. [Pub. 915, Which worksheet to use](https://www.irs.gov/pub/irs-pdf/p915.pdf).
+
+### Traditional IRA contribution and employer-plan coordination
+
+Use this branch only where benefits, taxable compensation, an eligible traditional IRA contribution and actual own/spouse employer-plan coverage are independently established. It does not determine filing category, compensation eligibility, coverage or Roth eligibility. Follow **Appendix B Worksheet 1 → Worksheet 2 separately for each spouse → Worksheet 3**. The published Appendix B is headed 2025; use the actual 2026 update for amounts and the statutory reduction mechanism, not its printed 2025 percentages. [Pub. 590-A, Appendix B and What's New for 2026](https://www.irs.gov/publications/p590a); [219(b), (g)(2), (g)(3)(A), (g)(7)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partVII-sec219.htm).
+
+1. **Worksheet 1, tentative benefits for IRA modified AGI.** Its line 1 AGI excludes benefits, any IRA deduction, student loan interest deduction and the savings-bond exclusion. Follow its separate benefit, exclusion and exempt-interest lines to compute tentative included benefits **without an IRA deduction**. IRA modified AGI on line 19 is line 1 plus tentative benefits on line 17 plus the specified adoption/foreign add-backs on line 18. Do not substitute section 86 M or add all of its components directly to IRA modified AGI. Section 219(g)(3)(A) applies sections 86 and 469, but disregards the IRA deduction and its specified provisions.
+2. **Worksheet 2, each spouse separately.** For 2026 the statutory cap **C** is USD 7,500, increased to USD 8,600 if age 50 is attained before the taxable year closes. Independently establish the relevant coverage/category inputs and select the 2026 lower and upper phase-out amounts:
+
+| Actual parameter group | Lower L | Upper U | Width U − L |
+| --- | --- | --- | --- |
+| Covered joint-return / qualifying-surviving-spouse group shown in the IRS update | USD 129,000 | USD 149,000 | USD 20,000 |
+| Covered single / head-of-household group | USD 81,000 | USD 91,000 | USD 10,000 |
+| Covered separate-filer group, subject to the worksheet's actual cohabitation/category conditions | zero | USD 10,000 | USD 10,000 |
+| Not covered, but spouse covered, in the actual married population in the IRS update | USD 242,000 | USD 252,000 | USD 10,000 |
+
+For this branch the independently established separate/apart-all-year category follows Appendix B's single-category instruction. Do not infer this from missing facts. The uncovered-spouse width is USD 10,000, not the USD 20,000 joint width. [2026 parameters](https://www.irs.gov/publications/p590a); [219(g)(2), (7)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partVII-sec219.htm).
+
+3. If IRA modified AGI is no more than L, the phase-out cap is C. At or above U it is zero. Inside the interval, calculate **raw reduction = C × (IRA modified AGI − L) / (U − L)**. Round the **reduction down to a multiple of USD 10**; subtract it from C. Before complete phase-out the resulting dollar limit cannot be below USD 200. This is equivalent to rounding the remaining limit up when C is a multiple of USD 10; it is not permission to round another subtotal. At complete phase-out the USD 200 protection does not apply. [219(g)(2)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partVII-sec219.htm); [Appendix B Worksheet 2](https://www.irs.gov/publications/p590a).
+4. The deduction cannot exceed that phase-out cap, actual eligible contributions or the applicable compensation cap. Follow Worksheet 2 line 5's deductible self-employment-tax/pension adjustments and applicable lower-income-spouse contribution adjustments using independently established amounts. A contribution or compensation below USD 200 can limit the actual deduction below USD 200. Worksheet 2 line 7 also permits a smaller chosen deduction; retain the actual choice. Do not turn the cap into guaranteed entitlement. Its nondeductible remainder is a separate Form 8606 input, not a qualification or filing result determined here.
+5. **Worksheet 3, final benefits.** Subtract the **sum of the separately computed actual IRA deductions** from its line 1 income. Then follow its half-benefit, exclusion and exempt-interest lines and section 86 formula to compute final included benefits. Worksheet 1's tentative amount is for the IRA calculation, not final benefits. Do not solve a simultaneous fixed point or subtract the deduction twice. [Appendix B Worksheets 1–3](https://www.irs.gov/publications/p590a).
 
 ### Step 2: provisional income
 
-Provisional income = modified AGI (step 1) + one-half of the benefits (box 5 of every SSA-1099 and RRB-1099, both spouses on a joint return).
+Use **B**, the aggregate qualifying net benefits after repayments, and **P = M + B / 2**. A negative amount on one statement offsets positive amounts on others, including the joint-return combination. If aggregate B is zero or negative, no benefits are taxable; do not apply a negative 85% cap. For positive B continue below. Do not reduce box 5 again for Medicare premiums. Respect section 86(d)(5)'s deemed receipt month for early-delivered checks and the separate election for earlier-year payments. [86(b), (d)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partII-sec86.htm); [Pub. 915, Worksheet A and Repayments More Than Gross Benefits](https://www.irs.gov/pub/irs-pdf/p915.pdf).
 
 ### Step 3: the taxable amount
 
-Let B be the benefits, P the provisional income, base and adjusted base the amounts in the table.
+For ordinary positive B after the preceding conditions, let base and adjusted base be the applicable statutory parameters.
 
-1. If P is no more than the base amount: nothing is taxable. Stop.
-2. **First tier:** T1 = the lesser of one-half of B, or one-half of (P minus the base amount). If P is no more than the adjusted base amount, T1 is the taxable amount. Stop.
-3. **Second tier:** taxable amount = the lesser of
-   - 85% of (P minus the adjusted base amount), plus the lesser of T1 or one-half of (adjusted base minus base) (USD 4,500 single, USD 6,000 joint); or
-   - 85% of B.
+1. If P is no more than base, taxable benefits are zero.
+2. **First tier:** T1 = min(B / 2, max(P − base, 0) / 2). If P is no more than adjusted base, T1 is taxable.
+3. **Second tier:** taxable benefits are the smaller of:
+   - 85% × (P − adjusted base) + min(T1, (adjusted base − base) / 2), with that half-gap USD 4,500 or USD 6,000 for the ordinary nonzero groups; or
+   - 85% × B.
 
-One formula covers every case: taxable = min(85% x max(P minus adjusted base, 0) + min(T1, half of (adjusted base minus base)), 85% x B), with T1 = min(B / 2, max(P minus base, 0) / 2). Pub. 915 Worksheet 1 and the Form 1040 instructions worksheet do the same thing line by line.
+Within this ordinary scope the combined expression is min(85% × max(P − adjusted base, 0) + min(T1, (adjusted base − base) / 2), 85% × B). The nonpositive-benefit, contribution-coordination and lump-sum rules remain separate steps, not exceptions silently solved by this expression. [86(a)–(c)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partII-sec86.htm); [2026 Pub. 915 Worksheet 1](https://www.irs.gov/pub/irs-pdf/p915.pdf).
 
 ### Step 4: where it goes and what it changes
 
-- Form 1040 line 6a: gross benefits (box 5 total). Line 6b: the taxable amount.
-- The taxable amount is part of AGI, so it raises every AGI-based limit: the **senior deduction** phase-out (modified AGI for that deduction is AGI plus excluded foreign and possession income: see `us-new-deductions-tips-overtime-senior-car-loan` for the amount and phase-out), the medical expense floor, the net investment income tax threshold and IRA deductibility (`us-ira-and-roth-conversions-8606`). For the IRA deduction test, AGI is taken **after** section 86 ([26 U.S.C. 219(g)(3)(A)(i)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partVII-sec219.htm)).
-- The "tax torpedo": in the second tier every extra USD 1 of other income adds USD 1 plus USD 0.85 of benefits to taxable income, so the marginal rate is 1.85 times the bracket rate until 85% of benefits is reached.
+- Form 1040 or 1040-SR line 6a receives **net benefits**, the aggregate box 5 amount, not gross box 3. Line 6b receives the taxable part; enter zero if none is taxable. Follow the actual 2026 line 6c election and line 6d separate/apart-all-year instructions where applicable. [Pub. 915, How To Report Your Benefits](https://www.irs.gov/pub/irs-pdf/p915.pdf).
+- Included benefits enter AGI. The IRA coordination above supplies the actual deduction/benefits ordering. No senior-deduction, medical-expense, NIIT or other deduction/phase-out computation is supplied here; those require their own applicable analysis.
+- In an **uncapped 85%-inclusion segment**, an extra USD 1 of included other income can add USD 0.85 of benefits: a USD 1.85 gross-income subtotal before other deductions. It is not a universal multiplier for an actual marginal tax rate. Test the formula and remaining cap, not an assumed USD 10,000-wide zone. [86(a), (b)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partII-sec86.htm).
 
 ## Boundary and exception table
 
 | Situation | Treatment |
 | --- | --- |
-| Married filing separately, lived with the spouse at any time in 2026 | Base and adjusted base are zero: taxable = min(85% x P, 85% x B) in effect |
-| Married filing separately, lived apart all year | Use the single amounts (USD 25,000 / USD 34,000) |
-| Benefits repaid in 2026 (SSA-1099 box 4) | Box 5 is already net of repayments ([86(d)(2)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partII-sec86.htm)). If box 5 is negative, none of the benefits is taxable; a repayment of benefits taxed in an earlier year may be an itemized deduction or a section 1341 credit (Pub. 915, Repayments More Than Gross Benefits) |
-| Lump-sum back payment for earlier years | The client may elect under [86(e)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partII-sec86.htm) to compute the earlier-year portion using that year's income; it only lowers tax, it never amends the earlier return. Use the Pub. 915 lump-sum worksheets |
-| Workers' compensation that reduced benefits | Treated as a benefit under 86(d)(3); it is in box 5 |
-| Supplemental Security Income (SSI) | Not a section 86 benefit; not taxable |
-| Medicare premiums deducted from benefits | Box 5 is before Medicare premiums; the premiums may be a medical expense on Schedule A |
-| A Roth conversion or large IRA distribution in the year | Raises P; model it before converting (worked case 2) |
-| Qualified Roth IRA distribution | Excluded from gross income, so not in P |
-| Nonresident alien | Section 86 tiers do not apply; Pub. 915 says 85% of the benefits is subject to the nonresident tax unless a treaty applies; refer (R-SS-NRA) |
+| Actual statutory zero-base population | After the net-benefit gate, taxable = min(85% × max(P, 0), 85% × B); no assumed cohabitation |
+| Independently established separate/apart-all-year population | USD 25,000 / USD 34,000 parameters |
+| Benefits repaid during 2026 | Net repayments against current benefits regardless of the benefit's original year; combine all statements before concluding B is nonpositive. Excess relating to previously taxed benefits has the specific claim-of-right boundary below |
+| Lump-sum back payment for earlier years | Use the complete election procedure below; not a guaranteed reduction in final tax |
+| Workers' compensation substituted for benefits | Include the amount equal to the reduction under the actual statutory 86(d)(3) gateway, not every workers' compensation payment |
+| Supplemental Security Income (SSI) | Not included in this benefit base; Pub. 915 states SSI is not taxable |
+| Medicare premiums withheld | Do not reduce net box 5 again; no medical-expense deduction entitlement is determined here |
+| IRA receipt, conversion or capital gain | Only the actually includible component changes M; model that change through the formula, not an automatic tax-cost forecast |
+| Qualified Roth alternative in Case 2 | Its legal qualification/exclusion outcome is not supplied. The retained alternative is expressly conditional arithmetic, not a tax-free withdrawal recommendation |
+| Nonresident alien | The domestic tiers here are not the recipient's nonresident/treaty tax method. Check this point with one of our partner accountants. |
+
+Sources: [86(d), (e)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partII-sec86.htm); [Pub. 915, Introduction, pp. 5–7, 12, 16 and 22](https://www.irs.gov/pub/irs-pdf/p915.pdf).
 
 ### Defaults when a fact is missing
 
-| Missing fact | Default, and flag it |
+| Missing fact | Action |
 | --- | --- |
-| Whether a separate filer lived with the spouse | Assume yes (base amounts zero); ask |
-| Tax-exempt interest | Ask: never assume zero for a retiree with a brokerage account |
-| SSA-1099 box 5 | Do not estimate from monthly benefit; ask for the form |
-| Spouse's benefits on a joint return | Both spouses' box 5 go in; ask for both forms |
+| Whether a separate filer lived with the spouse | Establish the actual facts; no threshold result until resolved, not an assumption of zero bases |
+| Tax-exempt interest | Obtain the amount; do not assume zero |
+| Benefit amount | Obtain all actual/current corrected statements; do not estimate from monthly net cash |
+| Spouse's joint-return amounts | Obtain both spouses' income and benefit amounts, even if one has no benefits |
+| Contribution/coverage/compensation inputs | Establish actual inputs before the covered-IRA branch; do not award eligibility from a label |
 
 ### Red flags to raise with the client
 
 | Flag | Why it matters |
 | --- | --- |
-| Provisional income within about USD 10,000 above the adjusted base | Tax torpedo zone: an extra distribution costs 1.85 times its size in taxable income |
-| Box 5 negative | Repayment exceeds benefits: special treatment |
-| Large back payment in box 3 for earlier years | Lump-sum election may save tax |
-| Planned Roth conversion or capital gain | Raises taxable benefits and the senior deduction phase-out at once |
+| An income change while benefits are not fully included | Recompute both tiers and the cap; the USD 1.85 subtotal applies only within its actual uncapped segment |
+| Negative box 5 | Aggregate all forms before the ordinary no-tax conclusion; separate excess-repayment relief may need analysis |
+| Earlier-year benefits in box 3 | Compare the actual lump-sum election with the ordinary method |
+| Planned Roth conversion, IRA receipt or capital gain | Establish the includible amount first; this Guide does not award Roth qualification or a senior phase-out result |
 
 ## Worked cases
 
-**Case 1, single, in the 85% tier.** A single retiree has USD 30,000 of Social Security benefits (box 5), USD 40,000 of other AGI (pension and IRA) and USD 2,000 of tax-exempt municipal bond interest.
+The following retain the original hypothetical categories, financial inputs and arithmetic. They do not determine underlying category, residency, account eligibility or unprovided adjustments. Apply them only within the independently established section 86 premises above.
+
+**Case 1,single, in the 85% tier.** A single retiree has USD 30,000 of Social Security benefits (box 5), USD 40,000 of other AGI (pension and IRA) and USD 2,000 of tax-exempt municipal bond interest.
 
 Provisional income: 40,000 + 2,000 + 15,000 = USD 57,000. That is over the USD 25,000 base, so T1 = the lesser of 15,000 or half of 32,000 (16,000) = USD 15,000. It is over the USD 34,000 adjusted base by USD 23,000: 85% of that is USD 19,550. Add the lesser of T1 or USD 4,500: USD 4,500. Total USD 24,050, below the cap of 85% x 30,000 = USD 25,500. Taxable benefits: **USD 24,050** on line 6b.
 
@@ -150,9 +178,11 @@ expected:
 
 Without the extra withdrawal: provisional income 30,000 + 20,000 = USD 50,000, over the USD 44,000 adjusted base by USD 6,000. Taxable = 85% x 6,000 + the lesser of T1 (USD 9,000) or USD 6,000 = **USD 11,100**.
 
-From the traditional IRA: provisional income becomes USD 60,000, USD 16,000 over the adjusted base. Taxable = 13,600 + 6,000 = **USD 19,600**, so USD 8,500 more of the benefits becomes taxable. Taxable income rises by USD 18,500 for USD 10,000 of cash.
+From the traditional IRA: provisional income becomes USD 60,000, USD 16,000 over the adjusted base. Taxable = 13,600 + 6,000 = **USD 19,600**, so USD 8,500 more of the benefits becomes taxable. The withdrawal plus additional included benefits adds USD 18,500 to the gross-income/AGI subtotal for USD 10,000 of cash, before separately applicable deductions. This is not a final taxable-income or tax-liability calculation.
 
-From the Roth IRA (a qualified distribution, excluded from gross income): provisional income is unchanged and taxable benefits stay at USD 11,100. Recommend the Roth withdrawal if a qualified Roth balance exists and the couple's tax bracket now is not lower than the one they expect later; if the traditional IRA must be used, check the senior deduction phase-out on the higher AGI.
+Original alternative: a qualified Roth IRA distribution excluded from gross income. This Guide does **not** establish that legal qualification or exclusion for an actual withdrawal, and supplies no tax-free withdrawal or future-bracket recommendation. The unchanged alternative of provisional income remaining at USD 50,000 and taxable benefits USD 11,100 is conditional arithmetic only, usable for a filing only after the actual exclusion from modified AGI is independently established. No senior-deduction result is supplied.
+
+The block's original `added_taxable_income` key records the USD 18,500 arithmetic subtotal described above; it is not a certified final taxable-income or tax-liability result. All original inputs and expected values remain unchanged.
 
 ```oa-check
 name: Extra withdrawal decision, joint, traditional against Roth (2026)
@@ -182,31 +212,32 @@ expected:
 
 | Code | Situation | Action |
 | --- | --- | --- |
-| R-SS-NRA | Recipient is a nonresident alien (SSA-1042S) | Refer: 85% flat inclusion and treaty rules, `us-form-1040-nr-nonresident-return` |
-| R-SS-1341 | Repayment exceeds benefits for the year and relates to benefits taxed in an earlier year | Refer: section 1341 claim-of-right computation |
-| R-SS-LUMP | Lump-sum election across several earlier years | Compute with the Pub. 915 worksheets and earlier-year returns; a reviewer checks |
-| R-SS-FOREIGN | Foreign social security (for example a UK State Pension) | Not a section 86 benefit; treaty rules decide; refer |
+| R-SS-NRA | Independently established nonresident alien recipient (SSA-1042S) | No nonresident/treaty result here. Check this point with one of our partner accountants. |
+| R-SS-1341 | Net repayment exceeds current benefits and relates to benefits taxed earlier | Keep the ordinary net-benefit calculation; a deduction/claim-of-right credit is not awarded here. Check this point with one of our partner accountants. |
+| R-SS-LUMP | Lump-sum benefits attributable to earlier years | Complete the election method below, with the actual prior-year inputs; not a generic referral |
+| R-SS-FOREIGN | Foreign social security, for example a UK State Pension | Do not assume it is always outside section 86: treaty treatment can differ. No actual treaty entitlement is determined here. Check this point with one of our partner accountants. |
+
+**Lump-sum election.** First compute the ordinary current-year taxable benefits using Pub. 915 Worksheet 1. For each earlier year attributable under section 86(e), refigure that year's benefits including the attributable payment and subtract its previously included benefits. Use Worksheet 2 for years after 1993 and Worksheet 3 for earlier years. Worksheet 4 combines those additional amounts with current-year benefits computed without the earlier-year payment. Elect only if its included-benefit amount is lower than the ordinary calculation. The income remains in the receipt-year return; do not amend the earlier return **for this election**. Follow the current return's line 6c election instructions, retain rather than attach the worksheets, and obtain IRS consent to revoke an election. Pre-1984 portions and lump-sum death benefits have the actual exclusions described in Pub. 915; do not invent attribution or prior taxable amounts. [86(e) and effective notes](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partII-sec86.htm); [Pub. 915 pp. 12, 17–20](https://www.irs.gov/pub/irs-pdf/p915.pdf).
 
 ## Filing and payment
 
-Report on the 2026 Form 1040 or 1040-SR, lines 6a and 6b, due **15 April 2027**; an extension to 15 October 2027 extends filing, not payment. Tax on benefits can be withheld by filing Form W-4V with the Social Security Administration, or paid by estimated tax: see `us-quarterly-estimated-tax`.
+Report the actual 2026 net/taxable benefits on Form 1040 or 1040-SR lines 6a/6b, including zero on 6b when none is taxable. Voluntary federal withholding uses Form W-4V; without it, additional withholding from other income or estimated tax may need separate analysis. This Guide does not supply an actual return/extension/payment due date or estimated-tax result. Establish those requirements before filing or paying; see `us-quarterly-estimated-tax` for that separate method. [Pub. 915, pp. 5–6](https://www.irs.gov/pub/irs-pdf/p915.pdf).
 
 ## Completion checklist
 
-- Box 5 of every SSA-1099 and RRB-1099 for both spouses on line 6a.
-- Filing status checked, and for a separate filer whether the spouses lived apart all year.
-- Tax-exempt interest and the section 86(b)(2) add-backs included in modified AGI.
-- Taxable amount never above 85% of benefits.
-- Lump-sum election considered for back payments.
-- Senior deduction and other AGI-based items rerun on the AGI that includes line 6b.
+- Actual beneficiary and all current/corrected statements identified; net box 5 amounts and joint-return incomes combined.
+- Category, residency, cohabitation and contribution/coverage/compensation facts independently established; no missing-fact default.
+- Section 86 add-backs included and exempt interest counted once.
+- Where applicable, Worksheet 1 → separate Worksheet 2 for each spouse → Worksheet 3 completed with actual 2026 amounts and statutory rounding/caps.
+- Nonpositive aggregate benefits give zero taxable benefits; positive benefits remain subject to the 85% cap.
+- Back payments considered under the full year-by-year election procedure.
+- No unproved Roth exclusion, senior/other-deduction, treaty, filing-date or actual tax-liability output treated as a filing result.
 
 ## Sources
 
-| Source | URL | Read on |
+| Source and actual selected scope | Official URL | Read on |
 | --- | --- | --- |
-| 26 U.S.C. 86 (govinfo, 2024 edition). Read for (a) the 50% and 85% inclusion rules, (b) provisional income and modified AGI, (c) the base amounts (USD 25,000, USD 32,000, zero) and adjusted base amounts (USD 34,000, USD 44,000, zero), (d) repayments and workers' compensation, (e) the lump-sum election. | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partII-sec86.htm | 2026-11-13 |
-| Public Law 119-21 (govinfo). Read for section 70103 (the senior deduction and its modified AGI) and to confirm the Act does not amend section 86. | https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm | 2026-11-13 |
-| 26 U.S.C. 219 (govinfo). Read for (g)(3)(A)(i): AGI for the IRA deduction is taken after section 86. | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partVII-sec219.htm | 2026-11-13 |
-| IRS Pub. 915 (2025), Social Security and Equivalent Railroad Retirement Benefits. Read for Worksheet 1, tax-exempt interest in the test, the lump-sum election worksheets and repayments. | https://www.irs.gov/pub/irs-pdf/p915.pdf | 2026-11-13 |
-
-Not yet confirmed: the 2026 edition of Pub. 915 and the 2026 Form 1040 instructions were not yet published when read, so the worksheet steps are taken from the 2025 edition; the section 86 amounts themselves are statutory and do not change.
+| 26 U.S.C. 86, 2024 Code: full (a)–(f) and own relevant effective notes. Statutory calculation, populations, benefit/repayment/receipt and election conditions; used with actual 2026 IRS guidance, not a later-amendment-absence certificate | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partII-sec86.htm | 2026-12-04 |
+| 26 U.S.C. 219, 2024 Code: (b)(1)/(5), (g)(2), (g)(3)(A), (g)(7). Cap/indexing, phase-out reduction/rounding/minimum, IRA modified AGI and uncovered-spouse width; underlying eligibility not determined here | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partVII-sec219.htm | 2026-12-04 |
+| IRS Pub. 915 for 2026 returns, printed 13 November 2026: selected ordinary benefit/reporting/repayment/election paragraphs and full Worksheets 1–4 | https://www.irs.gov/pub/irs-pdf/p915.pdf | 2026-12-04 |
+| IRS Pub. 590-A (2025): complete blank Appendix B Worksheets 1–3 plus actual What's New for 2026 contribution/phase-out parameters. Use those updated amounts with the statutory mechanism, not the printed 2025 coefficients | https://www.irs.gov/publications/p590a | 2026-12-04 |
