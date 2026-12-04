@@ -11,18 +11,19 @@
 4. `lu-corporate-tax.md`
 5. `lu-cross-border.md`
 6. `lu-transfer-pricing.md`
-7. `luxembourg-income-tax.md`
-8. `luxembourg-payroll.md`
-9. `luxembourg-social-contributions.md`
-10. `luxembourg-tax-optimization.md`
-11. `luxembourg-vat-return.md`
-12. `eu-vat-base.md`
-13. `eu-vat-directive.md`
-14. `payroll-workflow-base.md`
-15. `transfer-pricing-workflow-base.md`
-16. `workflow-base.md`
-17. `income-tax-workflow-base.md`
-18. `social-contributions-workflow-base.md`
+7. `luxembourg-business-grants.md`
+8. `luxembourg-income-tax.md`
+9. `luxembourg-payroll.md`
+10. `luxembourg-social-contributions.md`
+11. `luxembourg-tax-optimization.md`
+12. `luxembourg-vat-return.md`
+13. `eu-vat-base.md`
+14. `eu-vat-directive.md`
+15. `payroll-workflow-base.md`
+16. `transfer-pricing-workflow-base.md`
+17. `workflow-base.md`
+18. `income-tax-workflow-base.md`
+19. `social-contributions-workflow-base.md`
 
 ## How to use
 
