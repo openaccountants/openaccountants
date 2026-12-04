@@ -24,6 +24,8 @@ Calendar tax year. Direct taxes (income tax, corporate income tax, municipal bus
 
 luxembourg-tax-optimization (self-employed versus SARL planning) belongs to the Accounting packs milestone and is not counted here.
 
+luxembourg-self-employed-profit (how a sole trader or liberal professional computes the business profit and reports it: profit method, expenses, home office, car, depreciation, losses, Forms 110, 112, 113 and 152, municipal business tax) is an extra skill beside luxembourg-income-tax and is not counted in the table above.
+
 ## Official sources
 
 - LIR, consolidated text at 1 January 2026 (ACD), read 2026-10-22: https://impotsdirects.public.lu/fr/legislation/LIR.html
@@ -40,3 +42,10 @@ luxembourg-tax-optimization (self-employed versus SARL planning) belongs to the 
 - ACD, depreciation circulars L.I.R. n° 32/2 (building components) and 34/1 (immediate write-off), read 2026-10-23: https://impotsdirects.public.lu/fr/legislation/circulaires.html
 - ACD, annual adjustment forms 163 R / 163 NR, read 2026-10-23: https://impotsdirects.public.lu/fr/formulaires/decompte_annuel.html
 - AED (pfi.public.lu), VAT franchise from 1 January 2025 and national VAT rates, read 2026-10-23: https://pfi.public.lu/fr/professionnel/tva/sme.html
+- ACD circular L.I.R. n° 18/5 (simplified profit method), read 2026-12-04: https://impotsdirects.public.lu/dam-assets/fr/legislation/legi21/2021-12-06-LIR-18-5-du-6122021.pdf
+- ACD circular L.G.-A n° 63 (bookkeeping duty, EUR 100,000), read 2026-12-04: https://impotsdirects.public.lu/dam-assets/fr/legislation/circulaires/LGA6315092017.pdf
+- Règlement grand-ducal of 3 December 1969 (simplified profit method, art. 18(3) LIR), read 2026-12-04: https://data.legilux.public.lu/filestore/eli/etat/leg/rgd/1969/12/03/n1/jo/fr/html/eli-etat-leg-rgd-1969-12-03-n1-jo-fr-html.html
+- Règlement grand-ducal of 21 December 2012 (commuting flat deduction of the self-employed, EUR 99 per unit, cap EUR 2,574), read 2026-12-04: https://data.legilux.public.lu/filestore/eli/etat/leg/rgd/2012/12/21/n1/jo/fr/html/eli-etat-leg-rgd-2012-12-21-n1-jo-fr-html.html
+- ACD, Form 110 for 2025 (commercial profit and municipal business tax return; Forms 112, 113 and 152 are linked in the skill), read 2026-12-04: https://impotsdirects.public.lu/dam-assets/fr/formulaires/pers_physiques/2025/110f-25-100.pdf
+- ACD, municipal business tax computation and table of communal rates 2016 to 2026, read 2026-12-04: https://impotsdirects.public.lu/fr/az/c/calc_comm.html
+- ACD circular I.C.C. n° 31 (losses and social contributions for municipal business tax), read 2026-12-04: https://impotsdirects.public.lu/dam-assets/fr/legislation/legi21/2021-08-11-ICC-31-du-1082021.pdf
