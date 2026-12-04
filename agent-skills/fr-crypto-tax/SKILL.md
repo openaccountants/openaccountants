@@ -7,12 +7,12 @@ metadata:
   openaccountants_url: "https://www.openaccountants.com/skills/fr-crypto-tax"
   jurisdiction: "FR"
   tax_year: "2026"
-  last_updated: "2026-11-14"
+  last_updated: "2026-11-30"
 ---
 
 # Crypto-asset tax in France (actifs numériques)
 
-How France taxes an individual on digital assets: the flat tax on occasional disposals, the option for the progressive scale, the exemption for small yearly proceeds, what counts as a disposal, the habitual and professional cases, mining and staking, foreign account declarations, and the gain formula. Figures are for tax year 2026, meaning disposals made in 2025 and declared in 2026, and disposals made in 2026. The rates, the exemption and the micro-BNC allowance come from the tax administration's own page, modified 17 July 2026. BOI-RPPM-PVBMC-30-10 and -30-20 are in force since 2 September 2019. BOI-RPPM-PVBMC-30-30, in force since 23 April 2024, still prints an older combined rate because it was not rewritten for the 2026 social levy rise, so every rate here comes from impots.gouv.fr.
+How France taxes an individual on digital assets: the flat tax on occasional disposals, the option for the progressive scale, the exemption for small yearly proceeds, what counts as a disposal, the habitual and professional cases, mining and staking, foreign account declarations, and the gain formula. Figures are for tax year 2026, meaning disposals made in 2025 and declared in 2026, and disposals made in 2026. The selected evidence below preserves the actual 29 and 31 October readings. The tax administration's page, modified 17 July 2026, was checked again on 30 November for the private-disposal rate/category and the limited mining/staking classification it actually states. The micro-BNC allowance is not an automatic entitlement for every receipt. BOI-RPPM-PVBMC-30-10 and -30-20 are in force since 2 September 2019. BOI-RPPM-PVBMC-30-30, in force since 23 April 2024, still prints an older combined rate because it was not rewritten for the 2026 social levy rise, so every rate here comes from impots.gouv.fr.
 
 > Based on work by Romain Simon (@romainsimon), licensed under MIT. Adapted for the OpenAccountants format.
 
@@ -34,18 +34,18 @@ Three regimes. The first question in any crypto engagement is which the client i
 - Did you pay for anything with crypto, swap crypto for a physical item, or take cash on top of a swap? Each is a taxable disposal clients rarely report.
 - Do you have every platform and wallet export back to your first purchase, including swaps you never cashed out? Without them the acquisition price cannot be built.
 - Do you hold an account with a platform established outside France, including one opened and closed this year? A separate declaration, with its own fines.
-- Did you receive coins from mining, staking, a gift or an inheritance? Mining and staking are BNC income at receipt; a gift or inheritance has its own acquisition value.
+- Did you receive coins from mining, staking, a gift or an inheritance? Identify the activity, terms, availability date and supported euro valuation. The agency classifies mining/staking profits as BNC; the precise timing and later-sale basis are held in Section 8. A gift or inheritance has the separate Section 4 acquisition-value rule.
 
 ## The method, step by step
 
-1. **Place the client in one of the three regimes in Section 2.** Habitual buying for resale as a commercial activity within Code de commerce, art. L. 110-1 is BIC. Conditions analogous to a professional activity are BNC. Everything else in private wealth management is CGI, art. 150 VH bis, at https://bofip.impots.gouv.fr/bofip/11967-PGP.html If BIC or BNC, stop: Sections 4 to 7 do not apply.
+1. **Place the client in one of the three regimes in Scope.** Habitual buying for resale as a commercial activity within Code de commerce, art. L. 110-1 is BIC. Conditions analogous to a professional activity are BNC. Everything else in private wealth management is CGI, art. 150 VH bis, at https://bofip.impots.gouv.fr/bofip/11967-PGP.html If BIC or BNC, stop: Sections 4 to 7 do not apply.
 2. **List every operation of the year for the whole foyer fiscal and mark each taxable or not,** using Section 3. Sales for money, payments for goods or services and exchanges with a soulte are taxable. Exchanges between digital assets without a soulte are not, and are not declared. Then add up the statutory III-A disposal prices with the evidenced-fee/soulte treatment and express contrary agency wording in Section 6, and test the exemption in Section 6: at or under the limit the year is exempt and only the prices are filed; over it, every taxable disposal is taxed. Same page as step 1.
 3. **Build the running portfolio record and compute each disposal with the formula in Section 4,** then add the year's gains and losses to one net figure. Use the supported 1 January 2019 opening record in Section 4 for older holdings; for a portfolio first acquired after 2018 start with its first acquisition. Apply subsequent additions, less fractions of initial capital already used and soultes received. The portfolio value is taken at each taxable disposal across every platform and wallet of the foyer fiscal. See https://bofip.impots.gouv.fr/bofip/11968-PGP.html
-4. **Choose the rate.** The flat rate in Section 5 applies by default. Model the progressive scale on the client's numbers, and if it wins tick box 3CN on the déclaration n° 2042-C before the deadline. It is irrevocable afterwards and separate from the option for investment income. The box is on https://www.impots.gouv.fr/particulier/questions/comment-declarer-les-plus-ou-moins-values-sur-cessions-dactifs-numeriques and the conditions are on https://bofip.impots.gouv.fr/bofip/11969-PGP.html
-5. **File** annexe n° 2086, one line per taxable disposal, total carried to box 3AN or 3BN of the déclaration n° 2042-C. See https://www.impots.gouv.fr/particulier/questions/comment-declarer-les-plus-ou-moins-values-sur-cessions-dactifs-numeriques
+4. **Choose the rate.** The ordinary flat rate and personal-affiliation conditions in Section 5 apply. Model the progressive scale on the client's numbers. For the published 2026 filing route, the election uses box 3CN on the déclaration n° 2042-C before the deadline; final 2027 form instructions remain held in Section 9. It is irrevocable afterwards and separate from the option for investment income. The box is on https://www.impots.gouv.fr/particulier/questions/comment-declarer-les-plus-ou-moins-values-sur-cessions-dactifs-numeriques and the conditions are on https://bofip.impots.gouv.fr/bofip/11969-PGP.html
+5. **Use the dated filing route in Section 9.** The published 2026 route uses annexe n° 2086, one line per taxable disposal, total carried to box 3AN or 3BN of the déclaration n° 2042-C; do not treat that as confirmation of final 2027 forms. See https://www.impots.gouv.fr/particulier/questions/comment-declarer-les-plus-ou-moins-values-sur-cessions-dactifs-numeriques
 6. **Declare the foreign accounts, portfolios and assets within the applicable dated scope** in Section 9. For the historical account filing route use imprimé n° 3916-3916 bis or the online annex; check the reserved 2027 procedure before extending that route to the enlarged population. Fines and their statutory unit are in Section 9.
 
-## France: Crypto-Asset Taxation (Particuliers) v2.0
+## France: Crypto-Asset Taxation (Particuliers) v2.1
 
 ## Section 1: Quick Reference
 
@@ -53,11 +53,11 @@ Three regimes. The first question in any crypto engagement is which the client i
 | --- | --- |
 | Country | France |
 | Tax | Income tax plus social levies on gains from disposing of digital assets |
-| Currency | EUR. Another currency is converted at the exchange rate on the day of the operation |
+| Currency | EUR. Preserve the original currency, dates, rate evidence and euro working. A final FX conversion method is non-usable here until the applicable valuation/conversion rule is established. Check this point with one of our partner accountants. |
 | Tax year | Calendar year, over the whole foyer fiscal |
 | Primary legislation | CGI, art. 150 VH bis. Rate and scale option in CGI, art. 200 C. Foreign accounts in CGI, art. 1649 bis C |
-| What a digital asset is | For 2025 disposals: the historical CoMoFi art. L. 54-10-1 definition. For 2026 disposals: the MiCA scope in current CGI art. 150 VH bis, I; see the dated source note below. Unique/nonfungible assets follow art. 150 VH ter and are outside the computation here |
-| Key forms | Annexe n° 2086 (per disposal), déclaration n° 2042-C (boxes 3AN, 3BN, 3CN), imprimé n° 3916-3916 bis (foreign accounts) |
+| What a digital asset is | For 2025 disposals: the historical CoMoFi art. L. 54-10-1 definition. The quoted current MiCA wording is in force from 1 July 2026; do not silently apply that terminology to the whole year. The separate art. 150 VH ter rule applies to disposals from 1 January 2026. An unresolved asset classification for a January–June 2026 transaction is non-usable here until its operative version is established. Check this point with one of our partner accountants. |
+| Key forms | Published 2026 filing references: annexe n° 2086, déclaration n° 2042-C (3AN, 3BN, 3CN), imprimé n° 3916-3916 bis. These references do not establish final 2027 forms for 2026 transactions; see Section 9 |
 | Exemption and default rate | See the tables in Section 6 and Section 5 |
 | Tax authority | Direction générale des Finances publiques |
 | Verified by | Pending. A French expert-comptable or avocat fiscaliste must sign off |
@@ -136,9 +136,11 @@ Koinly, CoinTracking, Waltio and Cryptio are commercial products, not official o
 | Income tax part | 12.8% | "12,8 % d'impôt" https://www.impots.gouv.fr/particulier/questions/comment-declarer-les-plus-ou-moins-values-sur-cessions-dactifs-numeriques |
 | Social levies part | 18.6% | "18,6 % de prélèvements sociaux" https://www.impots.gouv.fr/particulier/questions/comment-declarer-les-plus-ou-moins-values-sur-cessions-dactifs-numeriques |
 
-The total rate above is the one the administration itself prints, whatever the number of transactions. It is charged on the net gain for the year, after this year's crypto losses (Section 7). Do not add the two parts together yourself elsewhere: BOI-RPPM-PVBMC-30-30 still prints an older combined figure.
+The total rate above is the ordinary private-disposal rate the administration itself prints, whatever the number of transactions. It is charged on the net gain for the year after eligible same-year losses (Section 7), subject to the individual's social-affiliation and exemption conditions. It is not a professional BIC/BNC contribution rate. BOI-RPPM-PVBMC-30-30's older combined figure is not substituted for this current rate.
 
-**Which income years the rate above covers.** An occasional crypto gain bears the social levies on revenus du patrimoine, not those on produits de placement. The rise in the contribution sociale généralisée brought in by the social security financing law for 2026 applies to revenus du patrimoine from the income of 2025 declared in 2026, and only from 1 January 2026 to produits de placement such as dividends and interest. So the total above is the rate for a disposal made in 2025 and declared in 2026, and for a disposal made in 2026. A lower social levy figure quoted for investment income of 2025 belongs to produits de placement and must not be carried across to a crypto gain. Basis: loi n° 2025-1403, art. 12, and CSS, art. L136-8. See https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2026/pdf_som/nouveautes.pdf
+**Which income years the rate above covers.** An occasional crypto gain bears the social levies on revenus du patrimoine, not those on produits de placement. The rise in the contribution sociale généralisée brought in by the social security financing law for 2026 applies to revenus du patrimoine from the income of 2025 declared in 2026, and only from 1 January 2026 to produits de placement such as dividends and interest. So the total above is the rate for a disposal made in 2025 and declared in 2026, and for a disposal made in 2026. A lower social levy figure quoted for investment income of 2025 belongs to produits de placement and must not be carried across to a crypto gain. The category dependency is CSS art. L136-6, I(e): income-taxable capital gains/profits enter revenus du patrimoine, excluding income already charged under the listed activity/placement provisions. The completed French capital/social proof supplies that clause, L136-8 I(2)'s rate and loi n° 2025-1403 art. 12 II's actual commencement. See https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051218166/2026-05-15 and https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000053265270/2026-10-29.
+
+**Personal affiliation exception.** French tax residence alone does not establish every social levy. The completed French proof distinguishes persons covered by the EEA/Swiss coordination rules and outside the French compulsory scheme; the competent guidance states that qualifying foreign-affiliated residents escape CSG/CRDS while solidarity remains due. This Guide does not determine an individual's coordination entitlement from a country label. A final personal levy rate in such a case is non-usable until affiliation, applicable legislation and the income category are established. Check this point with one of our partner accountants.
 
 ### Option barème (since revenus 2023)
 
@@ -179,51 +181,53 @@ The total rate above is the one the administration itself prints, whatever the n
 
 ## Section 8: Staking, Mining, Airdrops
 
-Mining and staking are NOT capital gains. They are taxed on the nature of the activity, and the administration puts both in non-commercial profits.
+The agency classifies profits from mining and staking activities as non-commercial profits (BNC). That classification does not supply every protocol's recognition date, receipt valuation or later-sale basis, and does not make the private-disposal flat rate a professional contribution rate.
 
 | Activity | Category | Note |
 | --- | --- | --- |
 | Source | all figures below | https://www.impots.gouv.fr/particulier/questions/comment-declarer-les-plus-ou-moins-values-sur-cessions-dactifs-numeriques |
 | Mining (minage) | BNC | "Les bénéfices issus des activités de minage ou de staking sont imposés dans la catégorie des bénéfices non commerciaux (BNC)" |
 | Staking | BNC | Same sentence |
-| Micro-BNC allowance, printed for the professional-conditions case in Section 2 | 34% | "un abattement de 34 % (régime micro‑BNC)" |
+| Micro-BNC allowance, printed for the professional-conditions case in Scope | 34% | "un abattement de 34 % (régime micro‑BNC)" |
 | Actual expenses instead, same case | Déclaration contrôlée | "soit la déduction des frais réels" |
-| Habitual buying to resell, as a commercial activity | BIC | Section 2 |
-| Professional-like conditions | BNC | Section 2 |
+| Habitual buying to resell, as a commercial activity | BIC | Scope |
+| Professional-like conditions | BNC | Scope |
 
 - **Why BNC and not BIC for mining.** The doctrine applies the non-commercial category, by exception, where the gains are not a capital return on an investment but the consideration for taking part in the creation or operation of the virtual unit-of-account system. See https://bofip.impots.gouv.fr/bofip/11967-PGP.html The earlier version of this Guide put mining in BIC. That is wrong.
-- **These receipts are taxed on the progressive scale** plus social levies, not at the flat rate in Section 5. Value them in euro at each receipt date. A later sale of a mined or staked coin is a separate event, under Section 4.
-- **Airdrops: no position here.** No page read here states how an airdrop is taxed on receipt, or whether a task performed changes that. Do not state a rule.
+- **Recognition and later disposal.** Ordinary BNC receipts use amounts actually received unless the CGI art. 93 A election applies; remuneration in kind for professional acts is also relevant (https://bofip.impots.gouv.fr/bofip/4650-PGP.html). Record the receipt/availability facts and euro valuation evidence. The agency's category sentence does not establish a universal recognition date or valuation method for each staking/mining arrangement. Nor does it automatically award a receipt-value private-portfolio basis on later sale: professional/private asset allocation and the applicable later-disposal regime must first be established. Those final receipt valuations, timing and basis-transition outcomes are non-usable here. Check this point with one of our partner accountants.
+- **Airdrops and other unestablished rewards.** No completed operative proof here settles the receipt, valuation and disposal treatment of every airdrop, hard fork, lending or liquidity-pool reward. Those outcomes are non-usable here. Check this point with one of our partner accountants.
 
-**Where the allowance above comes from.** The page prints it for the professional-conditions case, in the sentence before the one that puts mining and staking in non-commercial profits. It does not say in terms that a miner or a staker takes the same allowance. Micro-BNC is the ordinary regime for small non-commercial receipts, so it will usually be open to them, but that last step is an inference and not the page's words.
+**Where the allowance above comes from.** The page prints it for the professional-conditions case, in the sentence before the one that puts mining and staking in non-commercial profits. It does not say in terms that a miner or a staker takes the same allowance. The printed 34% and turnover ceiling do not by themselves prove an individual miner's or staker's eligibility, every exclusion, minimum deduction or professional social regime. An automatic 34% deduction or final micro-BNC liability for those receipts is non-usable here. Check this point with one of our partner accountants.
 
 **The micro-BNC regime has a ceiling**
 
 | Item | Value | Note |
 | --- | --- | --- |
-| Source | all figures below | https://entreprendre.service-public.fr/vosdroits/F23267 |
-| Receipts ceiling for the micro-BNC regime, income received in 2026, tested on 2025 or on 2024, so the regime is lost only where both years are over | EUR 83,600 | "Activité libérale (BNC) … n’a pas dépassé 83 600 €" https://entreprendre.service-public.fr/vosdroits/F23267 |
+| Source | all figures below | https://entreprendre.service-public.gouv.fr/vosdroits/F23267 |
+| Receipts ceiling for the micro-BNC regime, income received in 2026, tested on 2025 or on 2024, so the regime is lost only where both years are over | EUR 83,600 | "Activité libérale (BNC) … n’a pas dépassé 83 600 €" https://entreprendre.service-public.gouv.fr/vosdroits/F23267 |
 
 ## Section 9: Form 2086 (Mandatory Disclosure)
+
+**Dated forms.** The published filing references below describe the 2026 return route used for 2025 income. The underlying annual annex obligation remains in the quoted statute. Final 2027 forms, boxes, deadlines and implementation for 2026 transactions, including the enlarged foreign-asset population,are non-usable filing instructions here until actually published and established. Check this point with one of our partner accountants.
 
 - **What goes where.** Online, fill annexe n° 2086 at step 3 under "Déclarations annexes"; the total carries itself into box 3AN for a gain or 3BN for a loss. On paper, enter it in box 3AN of the déclaration n° 2042-C, or 3BN for a loss, and attach the annexe. See https://www.impots.gouv.fr/particulier/questions/comment-declarer-les-plus-ou-moins-values-sur-cessions-dactifs-numeriques
 - **One line per taxable disposal.** Each line carries the disposal price with any costs and any soulte received or paid, the acquisition price split into acquisition prices and fractions of initial capital, soultes received on earlier exchanges, the portfolio value at the moment of the disposal, and that disposal's gain or loss. The annexe then shows the year's gains and losses added together. Basis: CGI, ann. III, art. 41 duovicies J. See https://bofip.impots.gouv.fr/bofip/11969-PGP.html
 - **Exempt year, reduced filing.** Where Section 6 exempts the year, only the price of each disposal, with its costs and any soulte, goes on the annexe. Sursis exchanges are not declared at all. Through a partnership, the interposed person files its own annexe plus the split between partners, and the individual reports only their share and that person's identity.
 - **Foreign accounts and portfolios must be declared.** The 2025 version of CGI art. 1649 bis C already covers digital-asset portfolios opened, held, used or closed with an enterprise, legal person, institution or organisation established abroad. The current text from 1 July 2026 uses MiCA crypto-asset portfolios and also expressly covers unique/nonfungible crypto-assets held or used abroad. Do not reduce that statutory population to a platform-account label or apply it to every self-custody wallet without checking the statutory foreign-provider or asset limb. The administration’s 2026 filing instructions use the online procedure or imprimé n° 3916-3916 bis; the specific 2027 procedure for the enlarged population is not yet confirmed here.
 
-**Fines for an undeclared foreign digital-asset account or portfolio**
+**Current statutory fines and historical account wording**
 
-The table retains the BOFiP account wording for historical returns. Current CGI art. 1736, X, from 1 July 2026, applies EUR 750 per undeclared portfolio or unique/nonfungible crypto-asset and EUR 125 per omission or inaccuracy, within EUR 10,000 per declaration. It doubles those two amounts to EUR 1,500 and EUR 250 if the specified foreign assets or portfolios exceed EUR 50,000 at any moment in the year. Use that current statutory unit, not a universal per-platform count; exact enlarged-population filing mechanics remain reserved.
+The older BOFiP uses account wording for historical returns; the table below now uses the quoted current statutory unit. Current CGI art. 1736, X, from 1 July 2026, applies EUR 750 per undeclared portfolio or unique/nonfungible crypto-asset and EUR 125 per omission or inaccuracy, within EUR 10,000 per declaration. It doubles those two amounts to EUR 1,500 and EUR 250 if the specified foreign assets or portfolios exceed EUR 50,000 at any moment in the year. Use that current statutory unit, not a universal per-platform count; exact enlarged-population filing mechanics remain reserved.
 
 | Case | Fine | Note |
 | --- | --- | --- |
-| Source | all figures below | https://bofip.impots.gouv.fr/bofip/11969-PGP.html |
-| Per account not declared | EUR 750 | "amende de 750 € par compte non déclaré" |
-| Per omission or inaccuracy | EUR 125 | "125 € par omission ou inexactitude" |
-| Cap per declaration | EUR 10,000 | "dans la limite de 10 000 € par déclaration" |
-| Accounts worth more than this at any moment in the year: fines double | EUR 50,000 | "est supérieure à 50 000 € à un moment quelconque de l'année" |
-| Then, per account not declared | EUR 1,500 | "1 500 € par compte non déclaré (au lieu de 750 €)" |
-| Then, per omission or inaccuracy | EUR 250 | "250 € par omission ou inexactitude (au lieu de 125 €)" |
+| Source | current statutory units and amounts below | https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054373979/2026-10-29 |
+| Per undeclared portfolio or unique/nonfungible asset | EUR 750 | "750 € par portefeuille ou par crypto-actif unique et non fongible non déclarés" https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054373979/2026-10-29 |
+| Per omission or inaccuracy | EUR 125 | "125 € par omission ou inexactitude" https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054373979/2026-10-29 |
+| Cap per declaration | EUR 10,000 | "dans la limite de 10 000 € par déclaration" https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054373979/2026-10-29 |
+| Specified foreign portfolios/assets worth more than this at any moment in the reporting year: the two amounts double | EUR 50,000 | "est supérieure à 50 000 € à un moment quelconque de l'année concernée" https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054373979/2026-10-29 |
+| Then, per undeclared statutory unit | EUR 1,500 | "respectivement portés à 1 500 € et 250 €" https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054373979/2026-10-29 |
+| Then, per omission or inaccuracy | EUR 250 | "respectivement portés à 1 500 € et 250 €" https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054373979/2026-10-29 |
 
 The doubling test is market value at any moment in the year, not value at 31 December and not the gain.
 
@@ -235,21 +239,21 @@ The client must be able to rebuild the whole portfolio history: the formula in S
 - Proof of the date and price of every acquisition, including gifts and inheritances and the value used for the droits de mutation à titre gratuit.
 - Crypto-to-crypto exchanges, untaxed though they are, because they move the acquisition price and the portfolio value, and wallet-to-wallet transfers, showing a movement was not a disposal.
 - A portfolio valuation at each taxable disposal, covering every holding of the foyer fiscal on every platform, server and offline device.
-- Mining and staking receipts valued in euro at each receipt date, and the exchange rate used for anything not in euro.
+- Mining/staking receipt and availability dates, terms, valuations and currency evidence, without treating the documentation request as proof of the held recognition/basis outcome.
 
-No page read for this Guide prints a retention period. The earlier version stated one. It has been removed rather than guessed at.
+A final legal retention or destruction date is non-usable here until the applicable record-keeping and assessment rules are established. Preserve the evidence meanwhile. Check this point with one of our partner accountants.
 
 ## Section 11: Conservative Defaults
 
 | Ambiguity | Default |
 | --- | --- |
-| Activity classification unclear | Establish the Section 2 facts before choosing the regime. Use CGI art. 150 VH bis only for qualifying private wealth management; do not presume that an unclear activity is occasional |
+| Activity classification unclear | Establish the Scope facts before choosing the regime. Use CGI art. 150 VH bis only for qualifying private wealth management; do not presume that an unclear activity is occasional |
 | Flat rate or scale unclear | The flat rate in Section 5: the scale option is irrevocable after the deadline |
 | Stablecoin to stablecoin, no soulte | Apply the dated definition in Sections 1 and 3 to both assets or rights. Only an exchange between qualifying units without soulte gets the Section 3 sursis; a stablecoin label alone does not establish either unit's statutory scope |
 | A fee paid in crypto | Treat the sale and its fees as one operation, as the doctrine allows |
 | Whether a foreign account, portfolio or unique/nonfungible asset must be declared | Apply the actual dated Section 9 population: foreign-provider portfolios and, under the current text, unique/nonfungible crypto-assets held or used abroad. The current Section 9 fine is per undeclared portfolio or unique/nonfungible asset, not automatically per platform account. Establish those facts before deciding the obligation; the specific enlarged-population 2027 form procedure remains reserved |
 | Acquisition price cannot be evidenced | Treat only the unsupported acquisition amounts as nil, retain the documented acquisition price of the household portfolio, and apply Section 4. The whole price before selling costs is gain only if the remaining total acquisition price is zero. Keep looking for the missing evidence |
-| Airdrop received | No official page read here sets a rule. Refer |
+| Airdrop received | Final receipt/valuation/disposal treatment is non-usable here. Check this point with one of our partner accountants. |
 
 ## Section 12: Key Legal References
 
@@ -265,13 +269,13 @@ No page read for this Guide prints a retention period. The earlier version state
 | Statutes: the regime, then the scale option | loi n° 2018-1317, art. 41; loi n° 2021-1900, art. 79 |
 | Doctrine: scope, tax base, charge and filing | BOI-RPPM-PVBMC-30-10, -30-20, -30-30 |
 | Social levies on revenus du patrimoine, and the rate rise | CSS, art. L136-8; loi n° 2025-1403, art. 12 |
-| Doctrine: mining and staking in non-commercial profits | BOI-BNC-CHAMP-10-10-20-40 |
+| Mining/staking classification; ordinary BNC receipts | DGFiP private-disposal page; BOI-BNC-BASE-20-20. Protocol timing, valuation and later-sale transition held in Section 8 |
 
 ## Worked cases
 
 ### Worked examples that recompute
 
-**Example 1: the existing doctrine portfolio example, at the default rate.** For a qualifying private disposal, acquisition cost EUR 1,000, portfolio value EUR 1,200 and gross proceeds EUR 450 with no fees give capital used EUR 375 and gain EUR 75. The annual proceeds exceed EUR 305. At the stated 31.4% default rate the derived tax is EUR 23.55, assuming no other disposals, losses or scale election. The gain inputs and formula are the existing BOFiP11968 example; the tax is computed from the current agency rate.
+**Example 1: the existing doctrine portfolio example, at the default rate.** For a qualifying private disposal, acquisition cost EUR 1,000, portfolio value EUR 1,200 and gross proceeds EUR 450 with no fees give capital used EUR 375 and gain EUR 75. The annual proceeds exceed EUR 305. At the stated 31.4% default rate the derived tax is EUR 23.55, assuming no other disposals, losses or scale election. The gain inputs and formula are the existing BOFiP11968 example; the tax is a conditional computation at the ordinary current agency rate, not a determination of an individual's affiliation exemption.
 
 ```oa-check
 name: FR crypto pooled gain, existing doctrine example
@@ -316,27 +320,37 @@ expected:
 - The acquisition history cannot be rebuilt. The doctrine treats unsupported acquisitions as made for a nil value; it does not erase other documented acquisition cost in the household portfolio. Apply Section 4 with the supported remaining total, deduct evidenced selling costs as stated there, and refer where the missing history prevents a reliable calculation.
 - Airdrops, hard forks, lending rewards, liquidity pool rewards and other DeFi positions: no complete treatment is supplied here. For unique/nonfungible crypto-assets, CGI art. 150 VH ter expressly routes gains to the regime of the underlying assets or rights, with art. 150 VI for the listed precious objects; it applies to disposals from 1 January 2026 (loi n° 2026-534, art. 91, II). Those underlying-asset computations remain outside this Guide, while the foreign-declaration scope in Section 9 still needs checking.
 - The client is not tax-resident in France within CGI, art. 4 B, or moved in or out during the year. Residence and any treaty come first.
-- Digital assets held through a company, or a partnership with a commercial object: professional gains regime. Tokens that are financial instruments within CoMoFi, art. L. 211-1 are outside the digital-asset definition.
-- Past years not declared, or any question turning on a figure this Guide does not print, such as a retention period or a professional-activity test.
+- An IS-taxed company or a partnership with a professional object does not use this private-disposal method. A qualifying non-IS civil interposed entity is different: apply the Scope and Section 9 partner/allocation rules. The historical CoMoFi definition excludes tokens meeting the financial-instrument characteristics in art. L. 211-1; apply the actual dated definition to a later transaction.
+- Past years not declared, or an unestablished residence/treaty, professional regime, unique/nonfungible underlying-asset computation, fee conflict outside the stated statutory interpretation, FX, retention or future-form outcome: the specific final answer is non-usable here. Check this point with one of our partner accountants.
+- The supported private-disposal classification, pooled-cost method, dated rate, threshold, same-year losses and annual statutory annex method remain usable within their stated conditions; a specialist hold is not a reason to ignore a real filing deadline.
 
 ## Sources
 
+Selected official readings are listed by their true original dates. The completed French-only 31 October source/calculation review and its exact quotations are reused for unchanged rules. Source titles, form identifiers and article numbers are not extra tax figures.
 
+| Official source URL | Actual selected read dates |
+|---|---|
+| https://bofip.impots.gouv.fr/bofip/11967-PGP.html | 2026-10-29 |
+| https://bofip.impots.gouv.fr/bofip/11968-PGP.html | 2026-10-29; 2026-10-31 |
+| https://www.impots.gouv.fr/particulier/questions/comment-declarer-les-plus-ou-moins-values-sur-cessions-dactifs-numeriques | 2026-10-29; 2026-10-31 |
+| https://bofip.impots.gouv.fr/bofip/11969-PGP.html | 2026-10-29 |
+| https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006069577/LEGISCTA000037943229/2026-10-29 | 2026-10-31; 2026-10-29 |
+| https://www.legifrance.gouv.fr/loda/id/LEGIARTI000054312191/2026-06-27 | 2026-10-29 |
+| https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006069577/LEGISCTA000006162758/2025-12-31 | 2026-10-31 |
+| https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054339286/2026-10-29 | 2026-10-31 |
+| https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054336623/2026-10-29 | 2026-10-29 |
+| https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000053265270/2026-10-29 | 2026-10-29 |
+| https://entreprendre.service-public.gouv.fr/vosdroits/F23267 | 2026-10-29 |
+| https://bofip.impots.gouv.fr/bofip/4650-PGP.html | 2026-10-29 |
+| https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054373979/2026-10-29 | 2026-10-31 |
+| https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051218166/2026-05-15 | 2026-10-29 |
+| https://www.service-public.gouv.fr/particuliers/vosdroits/F2329 | 2026-10-29 |
 
-| Source and what was read | Official URL | Read on |
-|---|---|---|
-| PRINCIPALES NOUVEAUTÉS: read for 12.8%, EUR 2,000, EUR 1,000, EUR 100 and the conditions next to them | https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2026/pdf_som/nouveautes.pdf | 2026-11-14 |
-| Régime fiscal de la micro-entreprise: read for Receipts ceiling for the micro-BNC regime, income received in 2026, tested on 20 | https://entreprendre.service-public.fr/vosdroits/F23267 | 2026-11-14 |
-| Comment déclarer les plus ou moins values sur cessions d’actifs numériques : read for Total flat rate on an occasional disposal; Social levies part; Income tax part | https://www.impots.gouv.fr/particulier/questions/comment-declarer-les-plus-ou-moins-values-sur-cessions-dactifs-numeriques | 2026-11-14 |
-| RPPM - Plus-values sur biens meubles et taxe forfaitaire sur les objets précieux - Cession: read for Those three added up, under the limit, so exempt; Four disposals of the same size, added up, over the limit; Their gain, taxed in full; Three disposals, each of; Their gain, not taxed | https://bofip.impots.gouv.fr/bofip/11967-PGP.html | 2026-11-14 |
-| RPPM - Plus-values sur biens meubles et taxe forfaitaire sur les objets précieux - Cession: read for January: acquisition price, the client held nothing before; March: portfolio value before the disposal; March: disposal price; March: fraction of the acquisition price used against this disposal; March: the gain | https://bofip.impots.gouv.fr/bofip/11968-PGP.html | 2026-11-14 |
-| RPPM - Plus-values sur biens meubles et taxe forfaitaire sur les objets précieux - Cession: read for 12.8%, EUR 50,000, EUR 10,000, EUR 1,500, EUR 305 and the conditions next to them | https://bofip.impots.gouv.fr/bofip/11969-PGP.html | 2026-11-14 |
+The private-disposal agency page above was checked again on 30 November: its stated category/rate, BNC mining/staking sentence and published filing route remain the same. This does not make that sentence proof of every protocol's receipt timing, basis or professional contributions, and does not establish a final 2027 form. The completed current French capital/social proof is reused for the actual levy population, rates, affiliation conditions and effective-year clauses; the historical source dates remain visible.
 
-- Source checks on 29 October 2026: the four preceding official pages were read in their selected operative scopes. Current [CGI art. 150 VH bis and 150 VH ter](https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006069577/LEGISCTA000037943229/2026-10-29), the [2025 version](https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006069577/LEGISCTA000037943229/2025-12-31), and [loi n° 2026-534 art. 91](https://www.legifrance.gouv.fr/loda/id/LEGIARTI000054312191/2026-06-27) distinguish the dated definitions. Article 91, II, applies its 2° and 3° gain changes to disposals from 1 January 2026; the ordinance terminology text is in force from 1 July 2026. The unchanged pooled formula is not an asset-specific FIFO method.
-- The foreign-reporting wording was checked in [CGI art. 1649 bis C, 2025 version](https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006069577/LEGISCTA000006162758/2025-12-31) and its [current version](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054339286/2026-10-29); the current fine unit is in [CGI art. 1736, X](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054373979/2026-10-29). Direct HTTP requests were blocked; the rendered official provisions were actually read in a normal browser. The earlier BOFiP is retained for its historical wording, not substituted for a later statute.
+The current MiCA wording quoted in CGI art. 150 VH bis is in force from 1 July 2026. The saved loi n° 2026-534 art. 91 II clause applies its 2°/3° changes to disposals from 1 January 2026, including the separate underlying-asset route in art. 150 VH ter. No unsupported blanket January application of July terminology is made. Historical foreign-account guidance is not substituted for the current portfolio/unique-asset statute or current fine unit.
 
-- Selected repair reads, 31 October 2026: BOI-RPPM-PVBMC-30-20 I-B-4 supplies the pre-2019 opening transition; current CGI art. 150 VH bis II-B/III-A supplies the fee-adjusted threshold incorporation, with the agency's gross wording expressly retained in Section 6. The dated foreign population/fine sources above also govern the conservative defaults. These were selected retained official-source reads, not a fresh acquisition or whole-body reading claim.
-- Not yet confirmed: the specific 2027 return/form implementation for the enlarged foreign-portfolio and unique/nonfungible-asset population, and a complete professional-asset versus private-asset basis transition for mining/staking receipts. This Guide does not award a receipt-value basis automatically in every later disposal. The other expressly reserved tokens and professional computations remain reserved.
+Not yet confirmed: the exact January–June 2026 classification of an asset where the operative version has not been established; mining/staking timing, valuation and professional/private basis transition; complete personal micro-BNC entitlement; foreign-affiliation application; reserved rewards/underlying-asset outcomes; FX/retention; and final 2027 filing implementation. These specific final outcomes are non-usable here. Check this point with one of our partner accountants. Previously restricted direct routes were not reopened or worked around.
 
 > **Disclaimer:** This Guide is for informational purposes only and does not constitute tax advice. All positions must be reviewed and signed off by a qualified expert-comptable or avocat fiscaliste before filing.
 
@@ -344,4 +358,4 @@ expected:
 
 ## Today's figures and who stands behind this skill
 
-This file is an AI skill (tax rules your AI follows) from OpenAccountants, copied on 2026-11-14. Rates, thresholds and deadlines change. For the current version of this skill, its official sources and the named accountant (if any) who stands behind it, call `get_skill` with slug `fr-crypto-tax` on the OpenAccountants connector (https://www.openaccountants.com/connect), or read https://www.openaccountants.com/skills/fr-crypto-tax. If neither is available, confirm every figure against the official source pages cited above before relying on it.
+This file is an AI skill (tax rules your AI follows) from OpenAccountants, copied on 2026-11-30. Rates, thresholds and deadlines change. For the current version of this skill, its official sources and the named accountant (if any) who stands behind it, call `get_skill` with slug `fr-crypto-tax` on the OpenAccountants connector (https://www.openaccountants.com/connect), or read https://www.openaccountants.com/skills/fr-crypto-tax. If neither is available, confirm every figure against the official source pages cited above before relying on it.
