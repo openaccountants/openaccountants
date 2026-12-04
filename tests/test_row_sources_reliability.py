@@ -15,6 +15,114 @@ def row(figure):
 
 
 class FigureReaderReliability(unittest.TestCase):
+    def test_albanian_printed_money_scales(self):
+        for text, value in [
+                ('me të ardhura bruto deri 14 milionë lekë në vit', 14_000_000),
+                ('1 milion lek', 1_000_000), ('27 milione leke', 27_000_000),
+                ('2 miliardë lekë', 2_000_000_000), ('3 miliard lekë', 3_000_000_000),
+                ('4 miliarde leke', 4_000_000_000), ('125 milionë lekë', 125_000_000),
+                ('14\nMILIONË\u00a0LEKË', 14_000_000)]:
+            with self.subTest(text=text):
+                self.assertEqual(rs.albanian_money_values_and_text(text)[0], {value})
+                self.assertEqual(rs.check_text(row(f'{value:,}'), lambda _: text), (1, [], []))
+                for wrong in [value - 1, value + 1, value * 10]:
+                    self.assertFalse(rs.found(f'{wrong:,}', rs.page_values(text)))
+
+    def test_albanian_scale_coefficients_do_not_become_bare_rates(self):
+        text = '14 milionë lekë'
+        self.assertFalse(rs.found('14%', rs.page_values(text)))
+        self.assertTrue(rs.found('14%', rs.page_values(text + '; norma 14%')))
+        self.assertFalse(rs.found('14,000,000', rs.page_values('14 miliardë lekë')))
+
+    def test_albanian_money_rejects_complete_malformed_runs(self):
+        for text in [
+                '0 milionë lekë', '014 milionë lekë', '14.5 milionë lekë',
+                '14,5 milionë lekë', '1,000 milionë lekë', '1.000 milionë lekë',
+                '-14 milionë lekë', '+14 milionë lekë', 'minus 14 milionë lekë',
+                '- 14 milionë lekë', '−14 milionë lekë', '1 , 14 milionë lekë',
+                '1 . 14 milionë lekë', '1- 14 milionë lekë',
+                '1. 14 milionë lekë', '1, 14 milionë lekë',
+                '1+ 14 milionë lekë', '1− 14 milionë lekë',
+                '1 -14 milionë lekë', '1 .14 milionë lekë',
+                '1,14 milionë lekë', '1-14 milionë lekë',
+                'njëzetepesë 14 milionë lekë',
+                'negativ 14 milionë lekë', 'një 14 milionë lekë', 'dy 14 milionë lekë',
+                'njëqind 14 milionë lekë', 'dyqind 14 milionë lekë',
+                'shtatëqind e 14 milionë lekë', '1 14 milionë lekë',
+                '1 miliard 14 milionë lekë', '14 milionë 5 lekë',
+                '14 milionë milionë lekë', 'një miliard e 14 milionë lekë',
+                '14 bilionë lekë', '14 trilionë lekë', '14-milionë lekë',
+                '14 / 14 milionë lekë', '1/14 milionë lekë',
+                '14% milionë lekë', '14 milionë% lekë',
+                '$14 milionë lekë', '€14 milionë lekë', '$ 14 milionë lekë',
+                'USD 14 milionë lekë', '14 milionë dollarë', '14 milionë lekë%',
+                '14 milionë njerëz', '14 milionë', '14 milionë lekë5',
+                '14 milionë lekësh', 'x14 milionë lekë', '14 milionëlekë',
+                '1٤ milionë lekë', '9' * 5000 + ' milionë lekë', 'qind ' * 12 + 'invalid']:
+            with self.subTest(text=text):
+                self.assertEqual(rs.albanian_money_values_and_text(text)[0], set())
+                self.assertFalse(rs.found('14,000,000', rs.page_values(text)))
+
+    def test_albanian_invalid_run_does_not_hide_independent_following_money(self):
+        text = '1 miliard 14 milionë lekë; por 7 milionë lekë dhe norma 3.4%'
+        values = rs.page_values(text)
+        self.assertFalse(rs.found('14,000,000', values))
+        self.assertTrue(rs.found('7,000,000', values))
+        self.assertTrue(rs.found('3.4%', values))
+
+    def test_albanian_boundary_contexts_preserve_independent_amounts(self):
+        for prefix in ['deri ', 'gjithsej ', 'për ', 'njoftimi: ', 'njoftimi — ',
+                       'njoftimi, ', 'njoftimi. ',
+                       '1 , njoftimi: ', '1 . njoftimi: ', '1- njoftimi: ',
+                       '1. shuma: ', 'njëzetepesë raste; ']:
+            with self.subTest(prefix=prefix):
+                text = prefix + '14 milionë lekë'
+                self.assertEqual(rs.albanian_money_values_and_text(text)[0], {14_000_000})
+        for invalid in ['- 14 milionë lekë', '−14 milionë lekë',
+                        '1 , 14 milionë lekë', 'njëzetepesë 14 milionë lekë',
+                        '1 . 14 milionë lekë', '1- 14 milionë lekë']:
+            with self.subTest(invalid=invalid):
+                text = invalid + '; por 7 milionë lekë dhe norma 3.4%'
+                self.assertEqual(rs.albanian_money_values_and_text(text)[0], {7_000_000})
+                self.assertTrue(rs.found('3.4%', rs.page_values(text)))
+
+    def test_albanian_digit_word_runs_cannot_restart_at_a_coefficient(self):
+        for prefix in ['1e3', '1e', '1USD', '1E+3', '1e-3', '1EUR',
+                       '1abc', '1_000', 'njëqindepesë', 'njeqindepese',
+                       'dyqindenjë', 'treqindepesë']:
+            with self.subTest(prefix=prefix):
+                text = prefix + ' 14 milionë lekë'
+                self.assertEqual(rs.albanian_money_values_and_text(text)[0], set())
+                self.assertFalse(rs.found('14,000,000', rs.page_values(text)))
+                following = rs.page_values(text + '; por 7 milionë lekë dhe norma 3.4%')
+                self.assertFalse(rs.found('14,000,000', following))
+                self.assertTrue(rs.found('7,000,000', following))
+                self.assertTrue(rs.found('3.4%', following))
+
+    def test_albanian_numeric_prefixes_do_not_hide_separate_narrative(self):
+        for prefix in ['deri ', '1e3 raste; deri ', '1e njoftimi: ',
+                       '1USD pagesë; deri ', 'njëqindepesë raste; ',
+                       'njeqindepese raste; ', '2026 njoftimi: ']:
+            with self.subTest(prefix=prefix):
+                text = prefix + '14 milionë lekë'
+                self.assertEqual(rs.albanian_money_values_and_text(text)[0], {14_000_000})
+                self.assertTrue(rs.found('14,000,000', rs.page_values(text)))
+
+    def test_albanian_money_preserves_current_rate_provenance(self):
+        text = ('14 milionë lekë; tasa cero coma cinco por ciento; '
+                '12,5 Millionen Euro')
+        values = rs.page_values(text)
+        self.assertIsInstance(values, rs.PageValues)
+        for figure in ['14,000,000', '12,500,000', '0.5%']:
+            self.assertTrue(rs.found(figure, values))
+        for wrong in ['14%', '50%', '1431.5%']:
+            self.assertFalse(rs.found(wrong, values))
+        self.assertNotIn(0.5, values.ratio_values)
+        values = rs.page_values(text + '; one-half of the benefits')
+        self.assertTrue(rs.found('50%', values))
+        self.assertFalse(rs.found('$50', values))
+        self.assertFalse(rs.found('5000%', values))
+
     def test_spanish_decimal_word_percentages(self):
         samples = [('uno punto setenta y cinco por ciento', '1.75%'),
                    ('cero punto seiscientos veinticinco por ciento', '0.625%'),

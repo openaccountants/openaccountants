@@ -576,13 +576,69 @@ def korean_values_and_text(page_text):
     return vals, _KO_MONEY_RE.sub(money, page_text)
 
 
+_AL_SCALES = {'milion': 1_000_000, 'milione': 1_000_000,
+              'miliard': 1_000_000_000, 'miliarde': 1_000_000_000}
+# Unsupported number words/scales are consumed, not parsed: a compound must
+# never supply a smaller, apparently valid Arabic-coefficient suffix.
+_AL_NUMBER_WORDS = (
+    'zero një nje dy tre katër kater pesë pese gjashtë gjashte shtatë shtate '
+    'tetë tete nëntë nente dhjetë dhjete njëmbëdhjetë njembedhjete '
+    'dymbëdhjetë dymbedhjete trembëdhjetë trembedhjete katërmbëdhjetë '
+    'katermbedhjete pesëmbëdhjetë pesembedhjete gjashtëmbëdhjetë '
+    'gjashtembedhjete shtatëmbëdhjetë shtatembedhjete '
+    'tetëmbëdhjetë tetembedhjete nëntëmbëdhjetë nentembedhjete '
+    'njëzet njezet tridhjetë tridhjete dyzet pesëdhjetë pesedhjete '
+    'gjashtëdhjetë gjashtedhjete shtatëdhjetë shtatedhjete tetëdhjetë '
+    'tetedhjete nëntëdhjetë nentedhjete qind njëqind njeqind mijë mije '
+    'milion milionë milione miliard miliardë miliarde bilion bilionë bilione '
+    'trilion trilionë trilione gjysmë gjysme pikë pike presje minus plus '
+    'negativ negative e USD EUR GBP CHF'
+).split()
+_AL_COMPOUND_WORD = (r'(?:[^\W\d_]*(?:qind|dhjet[eë]|mij[eë])|'
+                     r'(?:(?:nj[eë]|dy|tre|kat[eë]r|pes[eë]|gjasht[eë]|shtat[eë]|tet[eë]|n[eë]nt[eë])?'
+                     r'qind|nj[eë]zet|dyzet|(?:tri|pes[eë]|gjasht[eë]|shtat[eë]|tet[eë]|n[eë]nt[eë])'
+                     r'dhjet[eë])[^\W\d_]+)')
+_AL_NUMERIC_PUNCT = r'+\-−.,/%$€£'
+# The same punctuation is consumed before, within and after numeric tokens,
+# and as standalone tokens: whitespace cannot restart a malformed number.
+# Digit-start alphanumeric tokens are consumed too, solely for rejection.
+_AL_NUMBER_TOKEN = (r'(?:[' + _AL_NUMERIC_PUNCT + r']*\d[\w' + _AL_NUMERIC_PUNCT
+                    + r']*|[' + _AL_NUMERIC_PUNCT + r']|(?:'
+                    + '|'.join(re.escape(w) for w in sorted(set(_AL_NUMBER_WORDS), key=len, reverse=True)
+                               if not re.fullmatch(_AL_COMPOUND_WORD, w))
+                    + '|' + _AL_COMPOUND_WORD + r')\b)')
+_AL_MONEY_RUN_RE = re.compile(
+    r'(?<![\w' + _AL_NUMERIC_PUNCT + r'])(?P<phrase>' + _AL_NUMBER_TOKEN
+    + r'(?:\s+' + _AL_NUMBER_TOKEN + r')*)\s+lek(?:ë|e)?\b(?!%)', re.I)
+
+
+def albanian_money_values_and_text(text):
+    """Integer Arabic coefficient + million/billion + explicit Albanian lek unit."""
+    values = set()
+
+    def money(match):
+        phrase = _strip_accents(match.group('phrase')).lower()
+        if not re.search(r'\b(?:milion\w*|miliard\w*|bilion\w*|trilion\w*)\b', phrase):
+            return match.group()  # Ordinary unscaled lek figures keep their existing handling.
+        valid = re.fullmatch(r'([1-9][0-9]*)\s+(milion|milione|miliard|miliarde)', phrase)
+        if valid:
+            try:
+                values.add(int(valid[1]) * _AL_SCALES[valid[2]])
+            except ValueError:
+                pass  # An oversized coefficient must fail closed, not abort source checking.
+        return ' '  # Hide the complete run, including invalid compounds and bare coefficients.
+
+    return values, _AL_MONEY_RUN_RE.sub(money, text)
+
+
 def page_values(page_text):
     """Every number on the page, read the English way (1,234.56) and the European way
     (1.234,56, 1 234,56, 2,25 %), so a page that writes figures with a decimal comma is
     not reported as a miss."""
     wrapped_values = wrapped_lek_money_values(page_text)
-    vals, page_text = korean_values_and_text(page_text)
-    vals |= wrapped_values
+    vals, page_text = albanian_money_values_and_text(page_text)
+    korean, page_text = korean_values_and_text(page_text)
+    vals |= wrapped_values | korean
     page_text = re.sub(r"\.{2,}", " ", page_text)  # dot leaders: "250,400.....3,916.09"
     ratio_values = set(vals)
     for text in (page_text, GROUP_SPACE_RE.sub("", page_text)):
