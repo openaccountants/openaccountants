@@ -1,10 +1,10 @@
 ---
 name: us-ca-return-assembly
 description: Final assembly of the 2026 federal and California return package for a full-year California resident sole proprietor or single-member LLC owner. Runs the skills in dependency order (bookkeeping, Schedule C and SE, retirement, health insurance, QBI, federal assembly, federal estimates, 1099-NEC, California Form 540, Form 568, California estimates, form FTB 3853), then checks that each figure lands where the next form expects it, that federal and California agree where they must and differ only where California law says so, and produces three files for a credentialed reviewer (master workbook, reviewer brief, taxpayer action list). Trigger after us-ca-freelance-intake on "assemble the return", "finish my federal and California return", "reviewer package", "complete return package California".
-version: "1.0"
+version: "1.1"
 jurisdiction: US-CA
 tax_year: 2026
-last_updated: 2026-11-13
+last_updated: 2026-12-03
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 1
 reviewed_by: "Raz Gasparyan"

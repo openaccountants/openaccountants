@@ -1,10 +1,10 @@
 ---
 name: ca-form-3853-coverage
 description: California's individual health coverage mandate and the Individual Shared Responsibility Penalty on form FTB 3853 for California residents, tax year 2026 returns. Month by month test of minimum essential coverage for each household member, the exemption codes A to N (short coverage gap of 3 months or less, unaffordable coverage, income below the filing threshold, health care sharing ministry, part-year resident and others), the penalty as the larger of a flat dollar amount ($950 per adult, $475 per child, capped at $2,850 in 2025) or 2.5% of household income over the filing threshold, capped at the state average bronze premium, and where it lands on Form 540 line 92. Uses the 2025 FTB 3853 amounts for the 2025-2026 filing cycle until the 2026 instructions are published. Trigger on "California health insurance penalty", "FTB 3853", "California individual mandate", "Covered California penalty", "no health insurance California tax", "line 92".
-version: "1.0"
+version: "1.1"
 jurisdiction: US-CA
 tax_year: 2026
-last_updated: 2026-11-13
+last_updated: 2026-12-03
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 1
 reviewed_by: "Raz Gasparyan"
