@@ -121,6 +121,8 @@ Instruction 11,3.2 applies 115/3 to invoices issued from 1 January 2024. The doc
 
 Apply the actual failure, population and tax base, not an automatic sum of these branches. Sources are selected Procedure Code provisions printed through 79/2025.
 
+**General penalty qualifications** (Procedure 111). Administrative fines may be removed in extraordinary circumstances where noncompliance was caused by natural disaster or other extraordinary circumstances such as the taxpayer's death/serious illness, or where the taxpayer followed the tax administration's written guidance. For central-government/local-self-government units, no administrative penalty applies where late declaration results from retrospective legislation/subordinate legislation or a final court judgment. Administrative penalties related to a tax liability cannot exceed 100% of that tax liability. Apply the actual statutory population/link to tax; this does not establish automatic remission or a universal cap on principal tax, interest or every fixed fee. [Procedure 111](https://tatime.gov.al/wp-content/uploads/2026/10/Ligj-Nr-9920-Dt-2008.05.19-perditesuar-1.pdf)
+
 | Failure | Penalty | Source |
 | --- | --- | --- |
 | Treaty documentation not filed on time | ALL 10,000 per month late, for up to 24 months | Law 9920/2008 art. 115/3(2) |
@@ -138,7 +140,7 @@ A withholding agent is liable for the tax it should have withheld as if it were 
 
 ## Cross-border points
 
-- **Arriving:** use all 8 tests and the separate artist commencement boundary. No blanket absence of an arrival rule or default artist residence is supplied.
+- **Arriving:** apply all tests in article 8 and the separate artist commencement boundary. No blanket absence of an arrival rule or default artist residence is supplied.
 - **Leaving individuals:**61(4) requires income up to residence change; Instruction 26,61.5 prints 31 July 2024 departure/January–July 2024 income, not a new client year/deadline. Later Albanian-source income can remain taxable. No blanket no-private-exit-tax claim, property/share collection procedure or special departure filing date is supplied.
 - **Business assets:**47 covers domestic-head-office transfers to a foreign PE only where Albania loses the taxing right, and residence moves except assets remaining effectively connected to an Albanian PE. Base is market minus tax value; inbound assets take market value.13(2) bridges trader/self-employed business income to Chapter IV. Instruction 26 corporate 15% is subject to actual standard corporate regime; no individual exit rate, assessed bill or deferral/instalment presence/absence outcome is supplied.
 - **Employees abroad:** Instruction 26,4.9 requires a resident employer to report the foreign-work employee on payroll; where the actual treaty assigns employment income exclusively elsewhere, no employment tax is computed through that payroll. Otherwise source/payroll rules apply.
@@ -154,7 +156,7 @@ Drini SHPK, an Albanian resident company, pays in 2026 a royalty of ALL 2,000,00
 
 **Conditional worksheet, not an actual relief/payment determination.** Establish 58 payer/payee/category scope, including a nonresident entity without an Albanian PE and no applicable exemption. For the original Italy cap establish 4 treaty entitlement,12 definition/source, no connected-PE/fixed-base displacement and that the full royalty is within 12(6) non-excess amount. Preserve 10 dividend ownership/connection conditions, applicable-law qualifications and the complete Instruction 11 notification/document/year-certificate/BO/translation/payment/model/timing gates above. None of those missing facts is supplied by the unchanged block or a certificate alone.
 
-IF these conditions hold, domestic royalty 15%=300,000; printed treaty 5%=100,000, saving 200,000. Dividend domestic 8%=80,000 is below the original treaty 10% cap, giving a conditional 180,000 total, due by 20th of the month after actual payment. The 2026 payment notification deadline is 31 December 2027. IF four months are chargeable under 115/3 and Instruction 11 initial-upload/cure/reset, late-document arithmetic is 40,000; no actual late filing/penalty assessment is asserted. Do not invent a current modification or certify its absence from an unexamined link.
+IF these conditions hold, domestic royalty 15%=300,000; printed treaty 5%=100,000, saving 200,000. Dividend domestic 8%=80,000 is below the original treaty 10% cap, giving a conditional 180,000 total, due by 20th of the month after actual payment. The 2026 payment notification deadline is 31 December 2027. IF four months are chargeable under 115/3 and Instruction 11 initial-upload/cure/reset, late-document arithmetic is 40,000; no actual late filing/penalty assessment is asserted. Any actual penalty is also subject to the applicable article 111 qualifications above. Do not invent a current modification or certify its absence from an unexamined link.
 
 ```oa-check
 name: Albanian payer, royalty and 5% dividend to Italian company, 2026
@@ -235,4 +237,4 @@ Earlier 23 October/14 November records were historical research/citation checks,
 | Current GDT list heading/Italy in-force-effective row only | https://tatime.gov.al/legjislacioni/marreveshje-nderkombetare/ | 2026-12-03 |
 | GDT representative appointment/registration guidance | https://tatime.gov.al/entitete/?artikull=perfaqesuesi-tatimor | 2026-12-03 |
 
-Not yet confirmed: artist commencement/residence outcomes; actual domestic refund deadline/model/execution; special part-year filing date; property/share collection steps; individual business-exit rate/payment; actual quarterly interest rate; and other-country treaty/application facts. These outcomes are not supplied. Ordinary treaty notification is supported above; no prior-approval requirement or live e-filing state is invented. Source-specific historical limitations remain privately recorded without whole-host bans or recovery.
+Not yet confirmed: artist commencement/residence outcomes; actual domestic refund deadline/model/execution; special part-year filing date; property/share collection steps; individual business-exit rate/payment; actual quarterly interest rate; and other-country treaty/application facts. These outcomes are not supplied. Ordinary treaty notification is supported above; no prior-approval requirement or live e-filing state is invented.
