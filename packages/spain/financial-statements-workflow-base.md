@@ -1,17 +1,17 @@
 ---
 name: financial-statements-workflow-base
 description: "Shared 2026 financial-statement preparation method: confirm the actual framework and period, review trial balance/source support, propose adjustments, prepare every required statement and note, reconcile comparatives/equity/cash, and hand off approval/filing tasks. Includes bounded IFRS and 2026-applicable Australian standard examples, not worldwide GAAP, tax rates, audit exemptions or filing dates."
-version: 1.1
+version: 1.2
 category: foundation
 jurisdiction: GLOBAL
-last_updated: 2026-11-14
+last_updated: 2026-11-30
 tax_year: 2026
 type: cross-country-method
 tier: 2
 domain: financial-statements
 ---
 
-# Financial Statements Workflow Base Skill v1.1
+# Financial Statements Workflow Base Skill v1.2
 
 > **General reference only.** This skill is general tax/accounting reference material for AI-assisted workflows. It has not been reviewed for any specific person's facts, documents, elections, deadlines, residency, filing status, or local procedures. Do not rely on it to file, pay, amend, or take a tax position without review by a qualified professional in the relevant jurisdiction.
 
@@ -21,7 +21,7 @@ domain: financial-statements
 
 **This file must always be loaded with a country-specific financial statements skill** that provides the reporting framework, P&L and balance sheet formats, notes requirements, and filing rules (e.g., `uk-financial-statements`, `au-financial-statements`, `de-financial-statements`). Without actual applicable country/entity/framework rules, Claude must not call an accounts pack complete or compliant. Evidence inventory, TB diagnostics and clearly provisional schedules can continue while the exact missing rules are identified; a missing catalogue companion does not justify invented policies or a refusal of all useful preparation.
 
-**This file is the contract.** When a country financial statements skill says it conforms to v1.1 of this base, it means: it fills the country slots specified in Section 5, it produces outputs in the format specified in Section 3, its outputs can be validated by the self-checks in Section 4, and it participates in the workflow in Section 1.
+**This file is the contract.** When a country financial statements skill says it conforms to v1.2 of this base, it means: it fills the country slots specified in Section 5, it produces outputs in the format specified in Section 3, its outputs can be validated by the self-checks in Section 4, and it participates in the workflow in Section 1.
 
 ---
 
@@ -62,7 +62,7 @@ Present the framework determination to the user:
 >
 > Is this correct? If anything needs adjusting, tell me before I begin reviewing the trial balance."
 
-Wait for confirmation.
+Resolve missing or conflicting facts before applying a framework-dependent conclusion. Reuse an already authorised, evidenced determination; ask for confirmation only where it is needed.
 
 ### Step 3 : Trial balance review
 
@@ -72,7 +72,7 @@ The user will provide a trial balance : either from the bookkeeping workflow out
 - **Account completeness.** Check that the trial balance contains accounts for all the categories expected by the country skill's chart of accounts: revenue, cost of sales (if applicable), operating expenses, fixed assets, current assets, current liabilities, long-term liabilities, equity. Flag any missing category.
 - **Suspense accounts.** Identify each unsupported counterpart, origin and evidence needed. Do not clear it by inventing income/expense or a balancing plug. Keep the exception draft; a material unresolved item prevents a compliant final pack.
 - **Period consistency.** Verify that the trial balance period matches the reporting period established in Step 2. If the trial balance covers a different period, stop and clarify with the user.
-- **Nominal code validity.** Every account code in the trial balance should exist in the country skill's chart of accounts. Flag any unrecognized codes.
+- **Nominal code validity.** Map every actual account code to the applicable reporting categories. Distinguish a mandatory local chart from an illustrative template; a valid entity-specific code is not an error merely because absent from the template. Investigate unmapped balances.
 - **Brought-forward balances.** If comparative figures are available, verify that the opening balances on the current trial balance match the closing balances from the prior period. Flag any discrepancies.
 - **Obvious anomalies.** Credit balances on normally-debit accounts (e.g., a credit balance on a fixed asset account could indicate over-depreciation or disposal). Debit balances on normally-credit accounts (e.g., a debit balance on a creditor could indicate an overpayment). Unusually large or small balances relative to comparatives. Accounts with no movement in the period that previously had activity.
 
@@ -86,7 +86,7 @@ Review the trial balance and the user's supporting information for year-end adju
 
 **Accrued income.** Establish actual earned performance and receivable/contract-asset criteria, not merely the intention to invoice. Under IFRS contracts apply the satisfied-performance analysis and actual presentation; current classification is not automatic. [IFRS 15 overview](https://www.ifrs.org/issued-standards/list-of-standards/ifrs-15-revenue-from-contracts-with-customers/).
 
-**Prepayments.** Expenses paid before the year-end that relate to periods after the year-end. Common examples: insurance premiums, rent paid in advance, subscription fees. For each: debit prepayments (current asset), credit the expense account. Compute the portion relating to the post-year-end period.
+**Prepayments.** Establish an actual unconsumed right/resource and the supplied/consumed period for insurance premiums, rent in advance and subscription fees. If the supported future-period amount was already expensed, propose debit prepayment and credit expense; do not defer it twice if already recorded as an asset. Use time apportionment only when it represents consumption, and classify the asset under the actual framework rather than automatically as current. [AASB 101 paras 27–28 and 66, 2026-applicable illustration](https://standards.aasb.gov.au/aasb-101-dec-2022-0).
 
 **Deferred income.** Identify a receipt/invoice that is not yet earned under the actual framework and its contract liability/presentation. If revenue was already credited incorrectly, propose its reversal to the appropriate liability; do not debit revenue twice when the receipt was correctly deferred from the start. [IFRS 15](https://www.ifrs.org/issued-standards/list-of-standards/ifrs-15-revenue-from-contracts-with-customers/).
 
@@ -101,13 +101,13 @@ Review the trial balance and the user's supporting information for year-end adju
 - *Legal provisions.* Obtain legal evidence and apply the actual present-obligation, probable-outflow and reliable-measurement conditions; distinguish recognised provision, disclosed contingency and remote case. Do not equate being sued with an automatically recognised loss. [IAS 37](https://www.ifrs.org/issued-standards/list-of-standards/ias-37-provisions-contingent-liabilities-and-contingent-assets/).
 - *Restoration/dilapidation.* Establish when the present obligation arises, measurement/discounting and related asset/expense treatment. Do not spread every obligation evenly over a lease term; asset recognition may include restoration cost. [IAS 37](https://www.ifrs.org/issued-standards/list-of-standards/ias-37-provisions-contingent-liabilities-and-contingent-assets/), [IAS 16 cost overview](https://www.ifrs.org/issued-standards/list-of-standards/ias-16-property-plant-and-equipment/).
 
-**Inventory adjustments.** If the entity holds inventory: verify the closing inventory value per the count or valuation. Post any write-down from cost to net realizable value. Debit cost of sales, credit inventory.
+**Inventory adjustments.** Verify quantities, supported cost and actual measurement rules. Under IAS 2, recognise the required cost-to-NRV write-down as an expense in the period it occurs, reducing inventory or its allowance without duplicating an existing write-down. Choose the expense line under the applicable presentation; cost of sales is not a universal account label. [IAS 2](https://www.ifrs.org/issued-standards/list-of-standards/ias-2-inventories/).
 
 **Foreign currency.** Confirm functional/presentation currencies, monetary versus non-monetary measurement and actual exchangeability/rate. Apply the correct transaction, closing or fair-value-date rate and P&L/OCI treatment, including applicable foreign-operation/hedge exceptions; not every exchange effect belongs in P&L. [AASB 121 paras 20 to 34](https://standards.aasb.gov.au/aasb-121-oct-2023).
 
 **Tax provision.** Compute the current tax charge for the period:
 
-- Apply the country skill's corporate tax rate to the taxable profit (which may differ from accounting profit due to disallowable expenses and capital allowances).
+- Establish whose income tax is recognised by this reporting entity and the actual tax regime. Use the country method for the entity's taxable profit and applicable rates; do not impose corporate tax or an owner's personal tax on every legal form.
 - Obtain a complete actual current-tax computation, losses/credits and applicable enacted/substantively enacted rules. A missing tax method is an unresolved provision, not permission to post headline rate times accounting profit. Separate the tax charge from instalments/withholding/payment settlements and prior-period amounts. [IAS 12 overview](https://www.ifrs.org/issued-standards/list-of-standards/ias-12-income-taxes/).
 - Determine actual tax recognition/allocation and settlement accounts from the relevant framework and tax working paper. Do not automatically put every tax movement in P&L or treat prepaid current tax as a new expense; establish the actual payable/receivable and presentation.
 - If applicable, compute deferred tax from the actual temporary difference between carrying amount and tax base, losses/credits, recognition/recoverability conditions and exceptions. Timing differences alone are not the whole balance-sheet model. Obtain the actual P&L/OCI/equity allocation and relevant Pillar Two exception; no deferred-tax figure is invented here. [IAS 12 overview](https://www.ifrs.org/issued-standards/list-of-standards/ias-12-income-taxes/).
@@ -130,10 +130,10 @@ From the adjusted trial balance (trial balance + year-end adjustments), prepare 
 - Extract all cost of sales accounts (if the format uses gross profit).
 - Compute gross profit (revenue − cost of sales) if applicable.
 - Extract all operating expense accounts and group per the country skill's categories.
-- Compute operating profit (gross profit − operating expenses).
+- Compute the applicable operating subtotal from all mapped operating income and expenses. Gross profit minus operating expenses is the illustration only when those categories exhaust that subtotal.
 - Include other income and expenses (interest, foreign exchange gains/losses, exceptional items) per the country skill's format.
 - Compute profit before tax.
-- Deduct the tax charge (from Step 4).
+- Deduct the income-tax expense, or include the benefit, actually allocated to P&L in Step 4. Reconcile current/deferred tax and keep OCI/direct-equity allocations outside this subtotal. [AASB 112 paras 58 and 61A, 2026-applicable illustration](https://standards.aasb.gov.au/aasb-112-sep-2023).
 - Compute profit after tax.
 
 If the country skill specifies a single-step format (all revenue minus all expenses in one step), follow that instead of the multi-step format above.
@@ -147,11 +147,11 @@ Include required comparative figures and any supported restatement/reclassificat
 From the adjusted trial balance, prepare the balance sheet in the format specified by the country skill:
 
 **Assets:**
-- Non-current assets (fixed assets at cost less accumulated depreciation, intangible assets, investments).
-- Current assets (inventory, trade debtors/receivables, prepayments, accrued income, bank and cash).
+- Measure property, plant and equipment, intangibles and investments under their actual model, including applicable accumulated depreciation/amortisation and impairment; do not assume every asset uses historical cost.
+- Classify inventory, trade debtors/receivables, prepayments, accrued income, bank/cash and other assets under the applicable operating-cycle, realisation and restriction tests; account names do not make them automatically current. Use liquidity presentation when the framework requires or permits it. [AASB 101 paras 60 and 66–68, 2026-applicable illustration](https://standards.aasb.gov.au/aasb-101-dec-2022-0).
 
 **Liabilities:**
-- Current liabilities (trade creditors/payables, tax payable, social security payable, accrued expenses, deferred income, short-term portion of long-term debt).
+- Classify trade creditors/payables, tax/social security payable, accrued expenses, deferred income and debt using the actual framework, operating cycle and settlement rights; identify the supported current portion rather than relying on the account name. [AASB 101 paras 69–76B](https://standards.aasb.gov.au/aasb-101-dec-2022-0).
 - Non-current liabilities as actually classified under the applicable framework, including relevant loans, deferred tax and provisions; maturity beyond a simple month count is not the only test.
 
 **Equity:**
@@ -167,9 +167,9 @@ Include required comparative figures and any supported restatement/reclassificat
 
 ### Step 7 : Prepare notes to accounts
 
-Prepare the notes in the order and format specified by the country skill. Universal note categories that most frameworks require:
+Prepare notes under the actual framework, adopted version and entity-specific requirements. The following thirteen categories are review prompts, not a universal minimum or a substitute for the full disclosure checklist. Include each only to the extent required or useful without obscuring material information; do not infer disclosure exemptions from this list.
 
-1. **Accounting policies.** Actual basis of preparation, going-concern assessment/material uncertainty, revenue recognition policy, depreciation policy, inventory valuation policy, foreign currency policy, and any other significant policies. Use the policies appropriate to the framework identified in Step 2.
+1. **Accounting policies.** Actual basis of preparation, going-concern assessment/material uncertainty, revenue recognition policy, depreciation policy, inventory valuation policy, foreign currency policy, and the other policy information required by the framework (under the cited AASB 101, material accounting policy information). Use the policies appropriate to the framework identified in Step 2. [AASB 101 para 117, bounded 2026 illustration](https://standards.aasb.gov.au/aasb-101-dec-2022-0).
 
 2. **Turnover / revenue.** Breakdown by activity or geographical market if material.
 
@@ -201,7 +201,7 @@ The country skill specifies which notes are mandatory for the entity's size clas
 
 Produce a filing checklist:
 
-- **Director / owner approval.** The statements must be approved by the directors (or owner for sole traders) before filing. Note the approval requirement.
+- **Authorisation and signatures.** Identify the actual legally authorised body/person, required approval, signing and filing sequence from the country rules. Do not infer that every entity uses a company board or that sole-owner approval alone meets local requirements. Record the actual authorisation-for-issue date separately from preparation and filing.
 - **Filing with the registrar.** If the jurisdiction requires filing accounts with a company registrar, list the filing requirements (which version of accounts: full, abbreviated, abridged), the filing portal, and the deadline.
 - **Filing with the tax authority.** If the accounts accompany the tax return, note the tax filing deadline and any format requirements.
 - **Audit requirement.** If the entity exceeds audit thresholds or is otherwise required to be audited, note this. If the entity qualifies for audit exemption, note the exemption and its conditions.
@@ -217,7 +217,7 @@ This section provides shared adjustment questions and explicitly bounded standar
 
 ### Accrued expenses and accrued income
 
-**Recognition test:** Has an expense been incurred (or income earned) before the year-end for which no invoice has been received (or issued)? Estimate the amount from the contract, prior period patterns, or the user's estimate. Flag estimates for the reviewer. Accruals are typically reversed in the following period : note this but do not post the reversal.
+**Recognition test:** Has an expense been incurred (or income earned) before the year-end for which no invoice has been received (or issued)? Support the amount from the actual contract, service/performance and other relevant evidence; prior patterns and user estimates need corroboration. Flag estimation uncertainty. Determine whether a next-period reversal is needed under the actual posting process; propose it separately and avoid duplicating the later invoice.
 
 ### Prepayments and deferred income
 
@@ -231,11 +231,11 @@ This section provides shared adjustment questions and explicitly bounded standar
 - *Reducing balance:* apply the supported rate to the appropriate carrying amount for each actual availability period, including additions/disposals. Respect residual value, actual method and period; opening carrying amount alone cannot depreciate an asset first acquired during the year. The rate is an entity estimate/policy, not automatically a tax rate.
 - *Units of production:* (Cost − Residual value) × (Units produced this period ÷ Total estimated units) = Period charge, within the actual depreciable amount and supported production estimate. Missing/zero estimated total units is unresolved, not a valid divisor.
 
-**First/disposal year:** under the cited AASB 116 compilation, start when available for use and cease at the applicable held-for-sale/derecognition point. Determine actual dates/policy and significant components; tax half/full-year conventions are a separate tax matter. Residual value, life and method need review, not a universal country rate. [AASB 116 paras 48 to 62A](https://standards.aasb.gov.au/aasb-116-dec-2022).
+**First/disposal year:** under the cited AASB 116 compilation, start when available for use and cease at the applicable held-for-sale/derecognition point. Determine actual dates/policy and significant components; tax half/full-year conventions are a separate tax matter. Under this compilation, review residual value/life and method at least at each financial year-end; account for a qualifying revision as an estimate change. These are not universal country rates. [AASB 116 paras 48 to 62A](https://standards.aasb.gov.au/aasb-116-dec-2022).
 
 ### Provisions
 
-**Recognition test (per IAS 37 / local GAAP equivalent):**
+**Recognition test when IAS 37 applies (establish any different local-GAAP rule separately):**
 1. Present obligation (legal or constructive) arising from a past event.
 2. Probable outflow of economic resources to settle.
 3. Reliable estimate of the amount.
@@ -246,7 +246,7 @@ Within the applicable IAS 37 model, establish all recognition conditions and act
 
 **Valuation rule, IAS 2 application:** compare supported cost with NRV, meaning estimated selling price less completion and necessary selling costs. Determine actual inventory scope, permitted cost method, quantities/condition and allocation. The lower-of-cost/NRV rule is not an unqualified worldwide local-GAAP claim. [IAS 2 overview](https://www.ifrs.org/issued-standards/list-of-standards/ias-2-inventories/).
 
-**Write-down:** If NRV < cost, write down to NRV. Debit cost of sales, credit inventory.
+**Write-down:** Under IAS 2, if supported NRV is below cost, recognise the required write-down as an expense in that period and reduce inventory or its allowance. Reconcile existing adjustments to avoid duplication; the applicable presentation determines the expense line, not an automatic cost-of-sales label.
 
 ### Foreign currency revaluation
 
@@ -268,11 +268,11 @@ Retain all six workpaper groups below for a full financial-statements engagement
 
 ### Output 1 : Income statement (P&L)
 
-Format per the country skill's specification. See Step 5 for the universal structure. Include comparative figures if required. Show all subtotals and groupings per the country skill's format.
+Format per the country skill's specification. See Step 5 for the illustrative structure, subject to actual presentation rules. Include comparative figures if required. Show all subtotals and groupings per the country skill's format.
 
 ### Output 2 : Balance sheet
 
-Format per the country skill's specification. See Step 6 for the universal structure. Include comparative figures if required. Show the accounting equation verification at the bottom.
+Format per the country skill's specification. See Step 6 for the illustrative structure, subject to actual classification/measurement rules. Include comparative figures if required. Show the accounting equation verification at the bottom.
 
 ### Required complete-set components within Outputs 1 and 2
 
@@ -282,11 +282,11 @@ For a 2026 reporting period, identify whether IAS 1 remains applicable or IFRS 1
 
 ### Output 3 : Notes to accounts
 
-Format and content per Step 7 and the country skill's requirements. Each note numbered sequentially. Cross-referenced to the line items on the income statement and balance sheet.
+Format and content per Step 7 and the country skill's requirements. Each note numbered sequentially. Cross-referenced to the relevant line items across the complete required statement set, including cash flows/equity where applicable.
 
 ### Output 4 : Year-end adjustment schedule
 
-Every adjustment posted in Step 4, in tabular format:
+Every adjustment proposed in Step 4, in tabular format, with its approval/posting status:
 
 | # | Adjustment Type | Description | Debit Account | Credit Account | Proposed debit/credit and evidence | Rationale |
 |---|---|---|---|---|---|---|
@@ -297,7 +297,7 @@ Total debits must equal total credits across all adjustments.
 
 ### Output 5 : Filing checklist
 
-Per Step 8. Includes director approval, registrar filing, tax authority filing, audit status, and publication requirements. Each item with a deadline and status (pending/complete).
+Per Step 8. Includes actual authorisation/signatures, registrar filing, tax authority filing, audit status and publication requirements. Each applicable item has its sourced deadline and status; an inapplicable item says why. An unknown deadline remains unresolved, never invented.
 
 ### Output 6 : Reviewer brief
 
@@ -314,7 +314,7 @@ Per Step 8. Includes director approval, registrar filing, tax authority filing, 
 - Net profit / (loss): [amount] ([change from prior year])
 - Total assets: [amount]
 - Net assets: [amount]
-- Year-end adjustments posted: [count]
+- Year-end adjustments: [proposed/approved/posted counts and status]
 - Total value of adjustments: [amount]
 
 ## High-priority items (review first)
@@ -361,7 +361,7 @@ Run all fourteen applicable checks. Fix failures before describing the set as fi
 
 **Check 2 : Adjustment schedule balances.** Total debits across all year-end adjustments equal total credits. Every adjustment is a valid double entry.
 
-**Check 3 : Income statement foots.** Revenue minus cost of sales equals gross profit (if multi-step). Gross profit minus operating expenses equals operating profit. All subtotals are arithmetically correct. The tax charge deducted matches the tax provision posted in Step 4.
+**Check 3 : Income statement foots.** Revenue minus cost of sales equals gross profit when that format applies. Reconcile the operating subtotal to all mapped operating income and expenses under Step 5, including any other operating items. All subtotals are arithmetically correct. The tax expense/benefit matches the current/deferred tax actually allocated to P&L in Step 4; reconcile OCI/direct-equity tax and settlement balances separately.
 
 **Check 4 : Balance sheet balances.** Total assets equal total liabilities plus total equity. Not approximately : exactly. A full-precision ledger difference is an unresolved error; reconcile any permitted presentation rounding explicitly rather than confusing display rounding with an unexplained posting plug.
 
@@ -391,7 +391,7 @@ Run all fourteen applicable checks. Fix failures before describing the set as fi
 
 ### Failure handling
 
-Fix and re-run all fourteen after a failure. If the same item fails twice, stop finalisation and report the exact failure, attempted fixes and missing evidence. Preserve an exception draft without filing or misrepresenting it as a complete compliant set.
+Fix the failure and re-run the affected checks and their dependencies, retaining still-applicable completed checks so that all fourteen are covered before finalisation. If the same item fails twice, stop finalisation and report the exact failure, attempted fixes and missing evidence. Preserve an exception draft without filing or misrepresenting it as a complete compliant set.
 
 ---
 
@@ -406,15 +406,17 @@ Every country-specific financial statements skill loaded alongside this workflow
 3. **Balance sheet format** : vertical or horizontal, order of liquidity, current/non-current split, net current assets subtotal, local terminology.
 4. **Chart of accounts mapping** : how trial balance codes map to income statement and balance sheet line items and groupings.
 5. **Notes requirements by size** : for each classification (micro, small, medium, large): mandatory notes, content/format, and exemptions.
-6. **Depreciation schedule** : permitted methods under local GAAP, typical useful lives and rates, first-year and disposal-year treatment.
-7. **Tax provision rules** : corporate tax rate, computation method (adjustments for disallowable items, capital allowances), deferred tax requirements and method.
+6. **Depreciation schedule** : permitted methods under local GAAP, supported entity-specific useful lives/residual values and methods, first-year and disposal-year treatment; example lives/rates are not statutory defaults.
+7. **Tax provision rules** : the reporting entity's actual income-tax regime/rates, computation method (including actual disallowances/allowances), recognition and P&L/OCI/equity allocation, deferred tax requirements and exceptions; separate owner taxes.
 8. **Filing requirements** : where to file (registrar, tax authority, both), deadline rules, form of accounts required, penalties for late filing.
 9. **Audit thresholds** : criteria for mandatory audit and available exemptions.
 10. **Directors' report requirements** : whether required, contents, size exemptions.
 11. **Going concern disclosure requirements** : local GAAP requirements including the look-forward period.
 12. **Currency and number format** : base currency, ISO code, separators, rounding rules for presentation.
 
-### Optional slots
+### Conditional slots
+
+Industry and consolidation requirements are mandatory when the entity's facts/framework trigger them; this heading does not grant an exemption. Integration notes remain optional.
 
 13. **Industry-specific formats** : modified formats for specific industries (financial institutions, insurance companies, charities) that differ from the standard commercial format.
 
@@ -428,7 +430,7 @@ Every country-specific financial statements skill loaded alongside this workflow
 
 ### Validation status
 
-This file is v1.1 of `financial-statements-workflow-base`, updated in November 2026 from the original draft as part of the Open Accountants skill architecture in May 2026. It follows the structural pattern established by `bookkeeping-workflow-base` v1.0.
+This file is v1.2 of `financial-statements-workflow-base`, updated in November 2026 from the original draft as part of the Open Accountants skill architecture in May 2026. It follows the structural pattern established by `bookkeeping-workflow-base` v1.0.
 
 ### Design decisions
 
@@ -442,13 +444,15 @@ This file is v1.1 of `financial-statements-workflow-base`, updated in November 2
 
 ### Known gaps
 
-1. Consolidated financial statements are not specified. A future `consolidation-workflow-base` may extend this.
+1. Consolidated financial statements are not specified here. Establish the actual requirement and apply the relevant method now; required consolidation cannot be omitted from a claimed complete set.
 2. Required cash flow statements must be included now in a claimed complete set; actual classification/IAS 7 or local-framework detail requires its applicable method, not silent omission.
 3. Include a separate statement of changes in equity where required; a balance-sheet note does not automatically replace it.
 4. Management accounts and interim reporting are not in scope : statutory year-end accounts only.
 5. IFRS-specific requirements (IFRS 16, IFRS 9, etc.) are delegated to the country skill's framework specification.
 
 ### Change log
+
+- **v1.2 (30 November 2026):** Qualifies asset/liability classification, prepayments, inventory expense presentation, P&L tax allocation, disclosure prompts and authorisation; preserves the eight steps, six workpaper groups, fourteen checks, all country slots and both original worked cases.
 
 - **v1.0 (May 2026):** Initial release. Establishes the universal financial statements workflow, adjustment type reference, six-output specification, 14 self-checks, and country skill contract.
 
@@ -461,7 +465,7 @@ This skill and its outputs are provided for informational and computational purp
 
 ## When to refuse or refer
 
-Hold final compliance/filing claims where the actual framework/adoption, material opening balance/recognition, mandatory statement/disclosure, tax provision or authorisation is unresolved. Keep the TB diagnostic, proposed journals and precise exception schedule usable. Consolidation, leases, credit loss, complex revenue, valuation, going concern and special/regulatory regimes require the relevant actual framework method; a short overview is not a full implementation. A user confirmation does not authorise a false statement of compliance or removal of a required liability/disclosure.
+Hold final compliance/filing claims where the actual framework/adoption, material opening balance/recognition, mandatory statement/disclosure, tax provision or authorisation is unresolved. Keep the TB diagnostic, proposed journals and precise exception schedule usable. Consolidation, leases, credit loss, complex revenue, valuation, going concern and special/regulatory regimes require the relevant actual framework method; a short overview is not a full implementation. A user confirmation does not authorise a false statement of compliance or removal of a required liability/disclosure. **NON-USABLE HOLD:** where the actual required specialist application remains unresolved, do not use that output for final accounts or filing. Check this point with one of our partner accountants. The evidence review and supported routine preparation continue.
 
 ## Worked cases
 
@@ -512,20 +516,29 @@ expected:
 
 ## Sources
 
-| Official standard-setter source | What was actually read for | Read on |
+| Official standard-setter source | What was actually read for | Original read / exact-quote check |
 |---|---|---|
-| https://www.ifrs.org/issued-standards/list-of-standards/ias-1-presentation-of-financial-statements/ | Read for About overview's complete-set components/comparatives and no compliance claim without all requirements; not the entire standard | 2026-11-14 |
-| https://www.ifrs.org/issued-standards/list-of-standards/ifrs-18-presentation-and-disclosure-in-financial-statements/ | Read for About overview's 2027 effective date, permitted early adoption and IAS 1 replacement; no automatic 2026 adoption | 2026-11-14 |
-| https://standards.aasb.gov.au/aasb-116-dec-2022 | Read for operative-period header, IAS 16 comparison and paras 43 to 62A, including component/expense allocation, availability, residual/life/method reviews and cessation. This compilation applies to periods beginning January 2023 before January 2027; older 2021 compilation was excluded | 2026-11-14 |
-| https://standards.aasb.gov.au/aasb-121-oct-2023 | Read for operative-period header and paras 20 to 34, initial/closing/fair-value-date measurement, P&L/OCI and net-investment/hedge exceptions; this compilation applies to periods beginning January 2025 before January 2027 | 2026-11-14 |
-| https://www.ifrs.org/issued-standards/list-of-standards/ias-37-provisions-contingent-liabilities-and-contingent-assets/ | Read for About overview's obligation/provision/contingency, measurement and future-loss distinction; not all specialist application paragraphs | 2026-11-14 |
-| https://www.ifrs.org/issued-standards/list-of-standards/ias-38-intangible-assets/ | Read for About overview's recognition, research/development distinction and finite/indefinite-life amortisation/impairment | 2026-11-14 |
-| https://www.ifrs.org/issued-standards/list-of-standards/ifrs-9-financial-instruments/ | Read for About and impairment-history sections establishing the financial-instrument/expected-credit-loss task; no model, probability or allowance amount certified | 2026-11-14 |
-| https://www.ifrs.org/issued-standards/list-of-standards/ias-8-basis-of-preparation-of-financial-statements/ | Read for About overview's policy/error retrospective versus estimate prospective distinction; actual adopted version and transitional rules still govern | 2026-11-14 |
-| https://www.ifrs.org/issued-standards/list-of-standards/ias-10-events-after-the-reporting-period/ | Read for About overview's authorisation-for-issue window, adjusting conditions and material non-adjusting disclosure | 2026-11-14 |
-| https://www.ifrs.org/issued-standards/list-of-standards/ias-2-inventories/ | Read for About overview's actual cost/NRV definition, measurement and sold-inventory expense recognition | 2026-11-14 |
-| https://www.ifrs.org/issued-standards/list-of-standards/ias-16-property-plant-and-equipment/ | Read for About overview's recognition and restoration/attributable cost categories, not a depreciation-rate table | 2026-11-14 |
-| https://www.ifrs.org/issued-standards/list-of-standards/ifrs-15-revenue-from-contracts-with-customers/ | Read for About overview's performance/control recognition boundary, not every contract-asset/warranty application | 2026-11-14 |
-| https://www.ifrs.org/issued-standards/list-of-standards/ias-12-income-taxes/ | Read for About overview's actual current tax and temporary-difference/unused-loss-credit model; not all allocation, recognition-exception or Pillar Two detail | 2026-11-14 |
+| https://www.ifrs.org/issued-standards/list-of-standards/ias-1-presentation-of-financial-statements/ | Read for About overview's complete-set components/comparatives and no compliance claim without all requirements; not the entire standard | 2026-11-14 / 2026-11-30 |
+| https://www.ifrs.org/issued-standards/list-of-standards/ifrs-18-presentation-and-disclosure-in-financial-statements/ | Read for About overview's 2027 effective date, permitted early adoption and IAS 1 replacement; no automatic 2026 adoption | 2026-11-14 / 2026-11-30 |
+| https://standards.aasb.gov.au/aasb-116-dec-2022 | Read for operative-period header, IAS 16 comparison and paras 43 to 62A, including component/expense allocation, availability, residual/life/method reviews and cessation. This compilation applies to periods beginning January 2023 before January 2027; older 2021 compilation was excluded | 2026-11-14 / 2026-11-30 |
+| https://standards.aasb.gov.au/aasb-121-oct-2023 | Read for operative-period header and paras 20 to 34, initial/closing/fair-value-date measurement, P&L/OCI and net-investment/hedge exceptions; this compilation applies to periods beginning January 2025 before January 2027 | 2026-11-14 / 2026-11-30 |
+| https://www.ifrs.org/issued-standards/list-of-standards/ias-37-provisions-contingent-liabilities-and-contingent-assets/ | Read for About overview's obligation/provision/contingency, measurement and future-loss distinction; not all specialist application paragraphs | 2026-11-14 / 2026-11-30 |
+| https://www.ifrs.org/issued-standards/list-of-standards/ias-38-intangible-assets/ | Read for About overview's recognition, research/development distinction and finite/indefinite-life amortisation/impairment | 2026-11-14 / 2026-11-30 |
+| https://www.ifrs.org/issued-standards/list-of-standards/ifrs-9-financial-instruments/ | Read for About and impairment-history sections establishing the financial-instrument/expected-credit-loss task; no model, probability or allowance amount certified | 2026-11-14 / 2026-11-30 |
+| https://www.ifrs.org/issued-standards/list-of-standards/ias-8-basis-of-preparation-of-financial-statements/ | Read for About overview's policy/error retrospective versus estimate prospective distinction; actual adopted version and transitional rules still govern | 2026-11-14 / 2026-11-30 |
+| https://www.ifrs.org/issued-standards/list-of-standards/ias-10-events-after-the-reporting-period/ | Read for About overview's authorisation-for-issue window, adjusting conditions and material non-adjusting disclosure | 2026-11-14 / 2026-11-30 |
+| https://www.ifrs.org/issued-standards/list-of-standards/ias-2-inventories/ | Read for About overview's actual cost/NRV definition, measurement and sold-inventory expense recognition | 2026-11-14 / 2026-11-30 |
+| https://www.ifrs.org/issued-standards/list-of-standards/ias-16-property-plant-and-equipment/ | Read for About overview's recognition and restoration/attributable cost categories, not a depreciation-rate table | 2026-11-14 / 2026-11-30 |
+| https://www.ifrs.org/issued-standards/list-of-standards/ifrs-15-revenue-from-contracts-with-customers/ | Read for About overview's performance/control recognition boundary, not every contract-asset/warranty application | 2026-11-14 / 2026-11-30 |
+| https://www.ifrs.org/issued-standards/list-of-standards/ias-12-income-taxes/ | Read for About overview's actual current tax and temporary-difference/unused-loss-credit model; not all allocation, recognition-exception or Pillar Two detail | 2026-11-14 / 2026-11-30 |
+
+The original 14 November source-read record is retained above. On 30 November the cited scoped passages were checked for the supporting quotations; this is not a claim to have reviewed every paragraph of every standard. The following additional operative passages support the corrected boundaries.
+
+| Official standard-setter source | Scoped read and operative period | Read on |
+|---|---|---|
+| https://standards.aasb.gov.au/aasb-101-dec-2022-0 | Header; paras 27–28, 60, 66–76B and 117: accrual recognition, classification and material policy disclosure; periods beginning 1 January 2024 before 1 January 2027 | 2026-11-30 |
+| https://standards.aasb.gov.au/aasb-112-sep-2023 | Header and paras 57–61A: actual P&L/OCI/direct-equity tax allocation; periods beginning 1 January 2023 before 1 January 2027, ending on/after 30 September 2023 | 2026-11-30 |
+| https://standards.aasb.gov.au/aasb-15-dec-2022-0 | Header and paras 31/105: same performance/control and receivable/contract presentation boundary, corroborating IFRS 15; this compilation applies to periods beginning 1 July 2026 before 1 January 2027 | 2026-11-30 |
+| https://standards.aasb.gov.au/aasb-137-jan-2026-0 | Header, IAS 37 comparison, paras 14/36/42/45/63: same ordinary provision recognition/measurement boundary; this compilation applies to periods beginning 1 July 2026 before 1 January 2027, not every national 2026 entity | 2026-11-30 |
 
 Not yet confirmed: each entity's actual local framework/version/early adoption, size/group/audit eligibility, nominal mapping, full notes and filing rules, functional/presentation currency, tax base/rates/loss-credit recoverability and P&L/OCI/equity tax allocation, Pillar Two exception detail, actual going-concern evidence, leases, impairment/credit-loss model and valuations. Full cash-flow classification, consolidation and specialist-standard implementation need their applicable methods. No blanket depreciation life/rate, impairment percentage, headline accounting-profit tax provision, ownership-date proration or exemption is certified here. All original adjustment families, six workpaper groups, fourteen checks, notes categories and country slots remain; missing required statements are no longer deferred to a hypothetical future version.
