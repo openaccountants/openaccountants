@@ -15,6 +15,136 @@ def row(figure):
 
 
 class FigureReaderReliability(unittest.TestCase):
+    def test_statutory_half_fraction_matches_only_percentage_tokens(self):
+        source = ('The sum of the modified adjusted gross income of the taxpayer, '
+                  'plus one-half of the social security benefits received during the taxable year, '
+                  'exceeds the base amount.')
+        for label in ['Benefits included in provisional income', 'First-tier inclusion']:
+            guide_row = f'| {label} | one-half (50%), subject to the formula | [law]({URL}) |'
+            self.assertEqual(rs.figures(guide_row), ['50%'])
+            self.assertEqual(rs.check_text(guide_row, lambda _: source), (1, [], []))
+        for text in ['one-half of the benefits', 'one half of the excess',
+                     'The allowance is one\u00a0half of such income.',
+                     'one-half of a benefit', 'one-half of the income',
+                     'one-half of AGI', 'one-half of tax',
+                     'For the 2026 period the allowance is one-half of the benefits.',
+                     'Section 86 provides one-half of the benefits.',
+                     'The amount is, plus one-half of the benefits; 24% applies separately.']:
+            with self.subTest(source=text):
+                values = rs.page_values(text)
+                self.assertTrue(rs.found('50%', values))
+                for wrong in ['$50', '$0.5', '50,000', '49%', '51%', '0.5%', '5000%']:
+                    self.assertFalse(rs.found(wrong, values), (text, wrong))
+
+    def test_half_fraction_rejects_complete_malformed_or_composed_runs(self):
+        for text in ['one-third of the benefits', 'two halves of the benefits',
+                     'two and one-half of the benefits', 'twenty-one-half of the benefits',
+                     'one--half of the benefits', 'one, half of the benefits',
+                     'one-half-half of the benefits', '-one-half of the benefits',
+                     '\u2212one-half of the benefits', '- one-half of the benefits',
+                     'negative one-half of the benefits', '2 one-half of the benefits',
+                     '1 , one-half of the benefits', '1 . one-half of the benefits',
+                     '1- one-half of the benefits', 'one 2 half of the benefits',
+                     'one / one-half of the benefits', '1e one-half of the benefits',
+                     '\u00a3one-half of the benefits', '$ one-half of the benefits',
+                     'one-half dollar', 'one-half of a dollar',
+                     'one-half of 1%', 'one-half of one percent',
+                     'one-half of a percent', 'one-half of one-half of the benefits',
+                     'someone-half of the benefits', 'one-halfway of the benefits']:
+            with self.subTest(source=text):
+                self.assertFalse(rs.found('50%', rs.page_values(text)))
+        self.assertEqual(rs.check_text(row('25%'), lambda _: 'one-half of the benefits; 25% separately'),
+                         (1, [], []))
+
+    def test_half_fraction_unit_quantities_are_not_percentage_evidence(self):
+        for text in ['one-half of a basis point', 'one-half of basis points',
+                     'one-half of a BASIS POINT', 'one-half of the basis-points',
+                     'one-half of a USD', 'one-half of an EUR',
+                     'one-half of USDs', 'one-half of eur',
+                     'one-half of a CHF', 'one-half of rupees',
+                     'one-half of cents', 'one-half of percentages',
+                     'one-half of a peso', 'one-half of a litre', 'one-half of a bp',
+                     'one-half of a benefit unit', 'one-half of income litres']:
+            with self.subTest(source=text):
+                self.assertFalse(rs.found('50%', rs.page_values(text)))
+                self.assertEqual(len(rs.check_text(row('50%'), lambda _: text)[1]), 1)
+
+    def test_half_fraction_financial_base_requires_a_complete_token(self):
+        for text in ['one-half of a taxon', 'one-half of benefitsreceived',
+                     'one-half of incomein litres']:
+            with self.subTest(source=text):
+                self.assertFalse(rs.found('50%', rs.page_values(text)))
+
+    def test_explicit_half_percent_cannot_be_rescaled_as_bare_ratio(self):
+        for text in ['one-half per cent of the benefits', 'one half percent of the benefits',
+                     '0.5%', '0.5 %', '0.5 percent', '0.5 per cent', '0,5 %']:
+            with self.subTest(source=text):
+                values = rs.page_values(text)
+                self.assertTrue(rs.found('0.5%', values))
+                self.assertFalse(rs.found('50%', values))
+                self.assertEqual(len(rs.check_text(row('50%'), lambda _: text)[1]), 1)
+        for text in ['5%', '5 percent', 'fifty per cent']:
+            with self.subTest(source=text):
+                self.assertFalse(rs.found('500%' if text.startswith('5') else '5000%', rs.page_values(text)))
+        self.assertFalse(rs.found('5.2%', rs.page_values('0.052%')))
+        self.assertTrue(rs.found('5.2%', rs.page_values('0.052')))
+
+    def test_explicit_spanish_hook_rate_provenance_contract(self):
+        # Contract only: the separate Spanish parser branch is not on this base.
+        # Its owner verified these exact strings/normalizer outputs offline.
+        for text, value, correct, wrong in [
+                ('cero coma cinco por ciento', 0.5, '0.5%', '50%'),
+                ('catorce coma trescientos quince por ciento', 14.315, '14.315%', '1431.5%')]:
+            with self.subTest(source=text), mock.patch.object(rs, 'word_percent_values', return_value={value}):
+                self.assertEqual(rs.check_text(row(correct), lambda _: text), (1, [], []))
+                self.assertEqual(len(rs.check_text(row(wrong), lambda _: text)[1]), 1)
+
+    def test_half_percent_provenance_preserves_bare_ratios_and_independent_occurrences(self):
+        for source, figure in [('Rate sheet ratio: 0.5', '50%'), ('Rate sheet ratio: 0.052', '5.2%'),
+                               ('0.5% applies here; the separate ratio is 0.5.', '50%'),
+                               ('one-half of the benefits; an independent rate is 24%', '24%')]:
+            with self.subTest(source=source):
+                self.assertEqual(rs.check_text(row(figure), lambda _: source), (1, [], []))
+        combined = f'| Rate | 50% | [first]({URL}) [second]({URL}/second) |'
+        self.assertEqual(rs.check_text(combined, lambda u: '0.5%' if u == URL else '0.5'), (1, [], []))
+        self.assertEqual(len(rs.check_text(combined, lambda _: '0.5 percent')[1]), 1)
+
+    def test_fraction_evidence_does_not_replace_unreadable_or_unlinked_evidence(self):
+        self.assertEqual(rs.check_text(row('50%'), lambda _: None), (1, [], [([URL], row('50%'))]))
+        self.assertEqual(len(rs.check_text(row('50%'), lambda _: 'The unrelated rate is 24%.')[1]), 1)
+
+    def test_german_million_amounts_match_the_complete_amount(self):
+        for text, amount in [('50 Millionen Euro', 50_000_000),
+                             ('750 Millionen Euro', 750_000_000),
+                             ('12,5 Millionen', 12_500_000),
+                             ('1 Million Euro', 1_000_000)]:
+            with self.subTest(source=text):
+                self.assertEqual(rs.check_text(row(f'{amount:,}'), lambda _: text), (1, [], []))
+                self.assertEqual(len(rs.check_text(row(f'{amount + 1:,}'), lambda _: text)[1]), 1)
+
+    def test_german_decimal_millions_do_not_match_a_suffix_or_wrong_scale(self):
+        values = rs.page_values('12,5 Millionen Euro')
+        for wrong in ['5,000,000', '125,000,000', '1,250,000', '12,500,001']:
+            with self.subTest(wrong=wrong):
+                self.assertFalse(rs.found(wrong, values))
+
+    def test_german_grouped_coefficients_do_not_match_the_last_group(self):
+        for separator in [' ', '\u00a0', '\u202f', '\u2009', '.', "'", '\u2019']:
+            for coefficient, whole, suffix in [('1' + separator + '234,5', 1_234_500_000, 234_500_000),
+                                                ('1' + separator + '750', 1_750_000_000, 750_000_000)]:
+                with self.subTest(coefficient=coefficient):
+                    text = coefficient + ' Millionen Euro'
+                    self.assertEqual(rs.check_text(row(f'{whole:,}'), lambda _: text), (1, [], []))
+                    self.assertFalse(rs.found(f'{suffix:,}', rs.page_values(text)))
+
+    def test_german_millions_do_not_recover_malformed_or_signed_coefficients(self):
+        for text in ['12,5,0 Millionen', '12.5 Millionen', '1 23,5 Millionen',
+                     '1.234 567,5 Millionen', '-12,5 Millionen', '−12,5 Millionen',
+                     '- 12,5 Millionen', '−\u00a012,5 Millionen', '12,5 Millionenzahl']:
+            with self.subTest(source=text):
+                for wrong in ['5,000,000', '12,500,000', '23,500,000', '234,500,000', '567,500,000']:
+                    self.assertFalse(rs.found(wrong, rs.page_values(text)))
+
     def test_french_decimal_comma_is_one_rate_not_a_suffix(self):
         for english, french in [('7.87%', '7,87%'), ('4.72%', '4,72%'), ('21.59%', '21,59%'),
                                 ('8.64%', '8,64%'), ('12.95%', '12,95%'), ('1.29%', '1,29%')]:
