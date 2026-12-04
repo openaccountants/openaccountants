@@ -1,0 +1,283 @@
+---
+name: luxembourg-business-grants
+description: "Government support for small businesses in Luxembourg in 2026 and how a grant is treated for tax. Covers the start-up aid for first-time founders (aide à la primo-création, EUR 2,000 a month for six months), SME investment aid, aid for outside advice and national fairs, the de minimis aids for equipment (investissements divers), SME Packages, Fit 4 programmes and Fit 4 Start, training co-financing, apprenticeship aid, State loans (SNCI) and guarantees, the rule that the application comes before the first order, de minimis ceilings, repayment, and the effect of a grant on depreciation, the investment tax credit and VAT. Trigger on: Luxembourg grant, subsidy, aide à l'investissement, régime PME, aides de minimis, subvention en capital, SME Packages, Fit 4, cofinancement formation, Beihilfe, Investitionsbeihilfe, Erstgründung, KMU. Out of scope: computing income tax (luxembourg-income-tax), company tax (lu-corporate-tax), VAT returns (luxembourg-vat-return), payroll (luxembourg-payroll), research and innovation aid, energy and environment aid, agriculture."
+version: 0.1
+jurisdiction: LU
+tax_year: 2026
+last_updated: 2026-12-04
+category: international
+tier: 2
+domain: tax
+job: business-grants-eligibility
+type: situation-rules
+depends_on:
+  - luxembourg-income-tax
+  - lu-corporate-tax
+  - luxembourg-vat-return
+---
+
+# Luxembourg business grants and their tax treatment (2026) v0.1
+
+> **General reference only.** This skill is general tax/accounting reference material for AI-assisted workflows. It has not been reviewed for any specific person's facts, documents, elections, deadlines, residency, filing status, or local procedures. Do not rely on it to file, pay, amend, or take a tax position without review by a qualified professional in the relevant jurisdiction.
+
+**Quick reference.** Tax year 2026. Currency: euro. Almost every aid needs a business permit (autorisation d'établissement) and an application filed **before** the first binding order. The SME aid law was amended with effect from 15 September 2026; the figures below are the law as it stands from that date. A grant for an asset is deducted from the asset's cost before depreciation and before the investment tax credit. An aid is granted by a ministerial decision, within the yearly budget; meeting the conditions is not a right to the money.
+
+**Required inputs.** The six facts under "Ask the client first". Without the application date, the order date and the size of the business, do not give an amount.
+
+## Who this applies to
+
+A business established in Luxembourg that holds a business permit under the law of 2 September 2011 and plans to start up, buy equipment, take outside advice, train staff or borrow. The general SME aid regime is the amended law of 9 August 2018 ([consolidated text from 15 September 2026](https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2018/08/09/a882/consolide/20260915/fr/html/eli-etat-leg-loi-2018-08-09-a882-consolide-20260915-fr-html.html), art. 1). The minister in charge of SMEs grants the aid; in practice the Ministry of the Economy, Direction générale Aides d'État et financement aux entreprises.
+
+**Size classes** (law of 9 August 2018, art. 2, points 17 to 19; the business is counted together with linked and partner businesses as one "single economic entity"):
+
+| Class | Staff | Annual turnover or balance sheet total |
+|---|---|---|
+| Micro | fewer than 10 | not above EUR 2 million |
+| Small | fewer than 50 | not above EUR 10 million |
+| Medium | fewer than 250 | turnover not above EUR 50 million, or balance sheet not above EUR 43 million |
+
+**Who is out** (annex to the law of 9 August 2018, in force from 15 September 2026):
+
+| Excluded from every aid in that law | Excluded, except for the new-technology aid of art. 10(2)(d) |
+|---|---|
+| Shopping centres; cable distributors; solariums; film production; show organisers; shops selling mainly tobacco or e-cigarettes; fuel retailers; property developers, building managers, estate agents; buildings that can serve as housing; and point 9, quoted here in French because its reading is not settled: "les professions libérales, hormis les architectes et les ingénieurs, les entreprises comptables, les experts comptables et de conseil, et les fiduciaires" | Transport auxiliaries; training centres; wellness centres; security firms; taxi and chauffeur-driven car hire firms |
+
+Also out: a business in difficulty (more than half of subscribed capital lost, insolvency proceedings, or unrepaid rescue aid), with exceptions for natural-disaster aid, aid for young enterprises and the State business performance programmes; an employer convicted at least twice in four years for undeclared work or for employing people without residence rights, for three years from the judgment ([Guichet.lu, general conditions](https://guichet.public.lu/fr/entreprises/financement-aides/regime-pme/aides-generales-pme/conditions-generales.html); law of 9 August 2018, art. 18(5)).
+
+The **start-up aid** has its own, narrower rules: micro-enterprises newly created in the craft and commerce sectors only, with its own exclusion list ([law of 5 July 2023](https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2023/07/05/a360/jo/fr/html/eli-etat-leg-loi-2023-07-05-a360-jo-fr-html.html), art. 1 and annex). A liberal profession is not in those two sectors.
+
+This skill owns eligibility, amounts, timing and the tax effect of a grant. [luxembourg-income-tax](luxembourg-income-tax.md) owns the sole trader's profit and depreciation computation, [lu-corporate-tax](lu-corporate-tax.md) the company's tax and the investment tax credit, [luxembourg-vat-return](luxembourg-vat-return.md) VAT, [luxembourg-payroll](luxembourg-payroll.md) and [luxembourg-social-contributions](luxembourg-social-contributions.md) the cost of staff.
+
+## Rates, bands and thresholds
+
+Each row is a ceiling ("the aid intensity does not exceed"), not a promise. "Before start" means the application is filed before the start of works as defined under "Deadlines and filing".
+
+### Start-up aid for first-time founders (aide à la primo-création d'entreprise)
+
+| Item | 2026 figure and conditions | Source |
+|---|---|---|
+| Amount | EUR 2,000 a month for at most six months; at most EUR 12,000 per single undertaking. One flat capital grant per single undertaking. | Law of 5 July 2023, art. 5: https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2023/07/05/a360/jo/fr/html/eli-etat-leg-loi-2023-07-05-a360-jo-fr-html.html |
+| Who | A micro-enterprise in craft or commerce that has held its business permit for six months at most. | Law of 5 July 2023, arts. 1 and 3(4): https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2023/07/05/a360/jo/fr/html/eli-etat-leg-loi-2023-07-05-a360-jo-fr-html.html |
+| Each founder (the sole trader, or every partner) | Has not held a business permit, in own name or as partner, in the last ten years, and has not run a business abroad in that time; holds no more than 25% of another company; receives no old-age or invalidity pension, salary or other professional income, unemployment benefit, social inclusion income or other replacement income, in Luxembourg or abroad. | Law of 5 July 2023, art. 3(4)(a) to (c): https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2023/07/05/a360/jo/fr/html/eli-etat-leg-loi-2023-07-05-a360-jo-fr-html.html |
+| Two further conditions | The manager has followed a business management course run or recognised by the professional chamber (a university degree in business management or a master craftsman's certificate replaces it); the business has its own premises that are not used as housing. | Law of 5 July 2023, art. 4: https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2023/07/05/a360/jo/fr/html/eli-etat-leg-loi-2023-07-05-a360-jo-fr-html.html |
+| Decision | Within one month of a complete application; no decision in that time counts as acceptance. | Law of 5 July 2023, art. 7: https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2023/07/05/a360/jo/fr/html/eli-etat-leg-loi-2023-07-05-a360-jo-fr-html.html |
+| Open in 2026 | The application service is online on Guichet.lu today, and the law of 22 July 2026 refers to this law as in force (art. 10(2)(e) of the SME aid law). | https://guichet.public.lu/fr/entreprises/financement-aides/primo-creation-entreprise/aide-primo-creation-entreprise.html |
+
+### General SME aids (law of 9 August 2018, as amended from 15 September 2026)
+
+| Aid | Ceiling and conditions | Source |
+|---|---|---|
+| Investment aid (art. 4) | 20% of eligible costs for micro and small enterprises, 10% for medium. For setting up an establishment, extending one, diversifying into new products, or a fundamental change of the production process, or buying the assets of an establishment that has closed or would have closed. Replacement investment is not eligible here. Before start. | https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2018/08/09/a882/consolide/20260915/fr/html/eli-etat-leg-loi-2018-08-09-a882-consolide-20260915-fr-html.html |
+| Aid for advisory services (art. 5) | 50% of the cost of outside advisers for micro, small and medium enterprises. One-off projects only: not a continuous or periodic activity, and not ordinary running costs such as tax, financial or legal advice or advertising. Training costs are not eligible. Before start. | https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2018/08/09/a882/consolide/20260915/fr/html/eli-etat-leg-loi-2018-08-09-a882-consolide-20260915-fr-html.html |
+| National fairs (art. 6) | 50% of the cost of renting, setting up and running a stand, for micro, small and medium enterprises. Before start. | https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2018/08/09/a882/consolide/20260915/fr/html/eli-etat-leg-loi-2018-08-09-a882-consolide-20260915-fr-html.html |
+| Minimum aid (art. 1(3)) | No aid below EUR 1,000 gross for a micro or small enterprise, or below EUR 5,000 for a medium or large one. The State business performance programmes are exempt from this floor. | https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2018/08/09/a882/consolide/20260915/fr/html/eli-etat-leg-loi-2018-08-09-a882-consolide-20260915-fr-html.html |
+| What counts as equipment (art. 2, points 1 and 2) | Machines and equipment for business use only, worth EUR 750 or more per item, not for rental. Vehicles and rolling-stock accessories, skips, containers and bimodal equipment are out. Intangible assets: business use only, EUR 750 or more per item. | https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2018/08/09/a882/consolide/20260915/fr/html/eli-etat-leg-loi-2018-08-09-a882-consolide-20260915-fr-html.html |
+| Form (art. 11) | Capital grant, recoverable advance, guarantee or interest subsidy; a loan is also possible for arts. 4, 5, 6 and 10(2)(a). | https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2018/08/09/a882/consolide/20260915/fr/html/eli-etat-leg-loi-2018-08-09-a882-consolide-20260915-fr-html.html |
+
+### De minimis aids for miscellaneous investments (law of 9 August 2018, art. 10)
+
+These are granted under EU Regulation 2023/2831 and count towards the de minimis ceiling.
+
+| Category (art. 10(2)) | Micro and small | Medium | Large | Conditions | Source |
+|---|---|---|---|---|---|
+| (a) Modernising tangible assets | 20% | 10% | 10% | Before start. | https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2018/08/09/a882/consolide/20260915/fr/html/eli-etat-leg-loi-2018-08-09-a882-consolide-20260915-fr-html.html |
+| (b) Replacing tangible assets | 20% | 10% | 10% | The one aid that may be asked for after the purchase: at most two applications per calendar year per business, each for an investment of at most EUR 100,000, filed at the latest one year after the expense was paid. | https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2018/08/09/a882/consolide/20260915/fr/html/eli-etat-leg-loi-2018-08-09-a882-consolide-20260915-fr-html.html |
+| (c) Food hygiene assets; (d) assets for adopting new technology that improves processes, products, services or customer relations | 30% | 20% | 20% | Before start. | https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2018/08/09/a882/consolide/20260915/fr/html/eli-etat-leg-loi-2018-08-09-a882-consolide-20260915-fr-html.html |
+| (e) First investment of a newly created business, as defined in the law of 5 July 2023 | 30% | none | none | Before start. | https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2018/08/09/a882/consolide/20260915/fr/html/eli-etat-leg-loi-2018-08-09-a882-consolide-20260915-fr-html.html |
+| (f) Tangible assets that improve environmental and climate impact | 50% | 40% | 30% | Investment above EUR 25,000; aid at most EUR 50,000 per project; certified by an approved independent expert; no fossil-fuel assets, photovoltaic installations or charging points. Before start. | https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2018/08/09/a882/consolide/20260915/fr/html/eli-etat-leg-loi-2018-08-09-a882-consolide-20260915-fr-html.html |
+| (g) State business performance programmes | 70% | 70% | none | Project between EUR 3,000 and EUR 25,000 excluding VAT. One application per programme in three calendar years; two for a programme with an environmental impact or one that puts a digital tool in place. | https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2018/08/09/a882/consolide/20260915/fr/html/eli-etat-leg-loi-2018-08-09-a882-consolide-20260915-fr-html.html |
+
+### SME Packages and Fit 4
+
+| Scheme | Amount and conditions | Source |
+|---|---|---|
+| SME Packages: Digital, AI, Cybersecurity, Service, Sustainability | Grant of 70% of eligible costs for a project between EUR 3,000 and EUR 25,000 excluding VAT. For an SME with a business permit from the Ministry of the Economy and its registered office in Luxembourg. A pre-analysis is compulsory: House of Entrepreneurship (Chamber of Commerce), eHandwierk (Chambre des Métiers) for craft businesses, House of Sustainability for the Sustainability package, Luxembourg House of Cybersecurity for the Cybersecurity package. The business picks its own provider. The grant is paid after the package is in place and the provider's final invoice is paid. Pages last changed 11 March 2025; the same range and rate are in art. 10(2)(g) and 10(3)(e) of the law from 15 September 2026. | https://guichet.public.lu/fr/entreprises/financement-aides/regime-sme-packages/soutien-pme/sme-packages-digital.html |
+| Fit 4 AI, Cybersecurity, Digital, Performance (diagnosis by a consultant) | Capital grant of at most 70% of the consultant's fee for a small enterprise, 60% medium, 50% large. | https://guichet.public.lu/fr/entreprises/financement-aides/regime-fit-4/fit-4-programmes.html |
+| Fit 4 Sustainability | At most 80% small, 70% medium, 60% large. | https://guichet.public.lu/fr/entreprises/financement-aides/regime-fit-4/fit-4-programmes.html |
+| Fit 4, all programmes | Aid per project above EUR 1,000 and at most EUR 100,000. Business permit in force, registered office in Luxembourg, an economic activity as main activity. The consultant must be on the Luxinnovation list for that programme. Only the consultant's fee counts; travel and side costs do not. The application goes in through Luxinnovation before any binding commitment: the quote must not be signed first. Decision within two months of a complete file; mission done within six months. De minimis aid (legal basis: Regulation 2023/2831 and the law of 20 December 2019). Carrying out the recommendations is not covered. Page last changed 12 October 2026. | https://guichet.public.lu/fr/entreprises/financement-aides/regime-fit-4/fit-4-programmes.html |
+| Fit 4 Start (accelerator for digital, health and space technology start-ups) | Grant of up to EUR 150,000 without equity, in three parts: EUR 50,000, EUR 80,000, EUR 20,000, each with conditions. Selection by call and jury; a company, if already formed, is at most five years old at the opening of the call and is a small enterprise; team of at least two. Page last changed 15 January 2026. | https://guichet.public.lu/fr/entreprises/financement-aides/regime-fit-4/fit-4-start.html |
+
+### Training and apprenticeship
+
+| Scheme | Amount and conditions | Source |
+|---|---|---|
+| Co-financing of in-company training | 15%, taxable, of the yearly amount invested in training employees who are affiliated to Luxembourg social security and hold an employment contract. 35% for the salary cost of participants who, at the start of the plan, have no recognised diploma and under ten years' service, or are over 45. The investment counted is capped at 20% of payroll for 1 to 9 employees, 3% for 10 to 249, 2% above 249. EUR 500 towards the cost of preparing the file. Training that the law makes compulsory for a regulated profession is not eligible. Consultant fees are not eligible. Granted by the Ministry of Education; the file goes to INFPC. | https://guichet.public.lu/fr/entreprises/financement-aides/aides-emploi-recrutement-formation/formation-professionnelle-continue/fpc-entreprise.html |
+| Apprenticeship promotion aid | 27% of the gross apprenticeship allowance paid to an apprentice on a DAP, TRF or DT track, 40% for a CCP apprentice, plus refund of the employer's social charges on the allowance. The business must be authorised to train apprentices. Paid by the Employment Fund; request through ADEM. Guichet page last changed 1 February 2022; its deadline example covers the 2025/2026 apprenticeship year. | https://guichet.public.lu/fr/entreprises/financement-aides/aides-emploi-recrutement-formation/formation-professionnelle-continue/aides-primes-promotion-apprentissage.html |
+
+### De minimis ceilings
+
+| Rule | Figure | Source |
+|---|---|---|
+| EU ceiling | EUR 300,000 of de minimis aid per single undertaking, per Member State, over three years, counted on a rolling basis. Applies until 31 December 2030. | Regulation (EU) 2023/2831, art. 3(2), recital 11 (rolling basis) and art. 8: https://publications.europa.eu/resource/cellar/75417f3b-9aec-11ee-b164-01aa75ed71a1.0010.03/DOC_1 |
+| Luxembourg de minimis law of 2019 | EUR 200,000 per single undertaking over three fiscal years (EUR 100,000 for road freight for hire). The start-up aid may be combined with other de minimis aid up to this ceiling. | Law of 20 December 2019, art. 3(1); law of 5 July 2023, art. 8: https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2019/12/20/a877/jo/fr/html/eli-etat-leg-loi-2019-12-20-a877-jo-fr-html.html |
+| Single undertaking | Businesses linked by a majority of voting rights, the right to appoint most of the board, a dominant influence by contract or articles, or control by shareholder agreement count as one. | Law of 20 December 2019, art. 2(2): https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2019/12/20/a877/jo/fr/html/eli-etat-leg-loi-2019-12-20-a877-jo-fr-html.html |
+| Declaration | Every de minimis application carries a sworn statement of other de minimis aid received. | Law of 9 August 2018, art. 15(3)(n): https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2018/08/09/a882/consolide/20260915/fr/html/eli-etat-leg-loi-2018-08-09-a882-consolide-20260915-fr-html.html |
+
+### State loans and guarantees
+
+| Body | What the official page says today | Source |
+|---|---|---|
+| SNCI (Société Nationale de Crédit et d'Investissement) | Public development bank set up by the law of 2 August 1977. Four credit programmes: proStart (new business), proDevelop (modernisation or expansion), proInnovate, proTransfer (takeover). For a business with a business permit or another legal authorisation. It never finances 100% of a project and co-finances with commercial banks; loans run 5 to 15 years at fixed rates, with no file fees or commissions; about 95% of loans are applied for through an approved commercial bank. No amounts or rates are given here: see "Not yet confirmed". | https://www.snci.lu/comment-soumettre-votre-demande/ |
+| Mutualité des P.M.E. | Cooperative that stands surety for investment loans and issues guarantees for SMEs. Guichet page last changed 30 March 2026. | https://guichet.public.lu/fr/entreprises/organismes/organismes_entreprises/mutualite-pme.html |
+
+## The base
+
+**Aid base.** The percentage applies to eligible costs only. Aid intensity is "the gross amount of the aid expressed as a percentage of eligible costs, before tax or other charges" (law of 9 August 2018, art. 2, point 14). For the investment aid the assets must be used only in the aided establishment, be depreciable, be bought at market terms from an unrelated third party and sit in the balance sheet (art. 4(4)). SME Packages amounts are stated excluding VAT.
+
+**Cumulation.** Aid on different identifiable costs can be added. Aid on the same costs can be added only up to the highest intensity or amount that applies. The art. 10 de minimis aids can be added to other de minimis aid, even past an intensity, as long as everything is de minimis and stays under the EU ceiling (law of 9 August 2018, art. 17).
+
+**Income tax: a grant for an asset.** The grant comes off the cost. On form 113 (depreciable assets, annex to the income tax return) column 6 is the price without VAT, column 7 "Subventions reçues", and column 8, the value to depreciate, is column 6 minus column 7 ([ACD form 113, 2025 edition](https://impotsdirects.public.lu/dam-assets/fr/formulaires/entreprises_annexes/2025/113fd-2025.pdf)). So a grant is not taxed in one go: it lowers depreciation over the asset's life.
+
+**Investment tax credit (LIR art. 152bis).** The base of the credit is reduced in the same way: "Le prix d'acquisition, le prix de revient et les dépenses d'exploitation sont réduits à due concurrence des subventions éventuellement accordées" ([ACD form 800, 2025 edition](https://impotsdirects.public.lu/dam-assets/fr/formulaires/entreprises_annexes/2025/800f-25-100.pdf), notes 1 and 3). The credit itself is computed in [lu-corporate-tax](lu-corporate-tax.md) and [luxembourg-income-tax](luxembourg-income-tax.md).
+
+**Buildings.** A subsidy granted for buying a building reduces its acquisition price ([Circulaire L.I.R. n° 106/2 of 30 May 2022](https://impotsdirects.public.lu/dam-assets/fr/legislation/legi22/lir-106-2-du-3052022.pdf)).
+
+**Income tax: a grant not tied to an asset.** The training co-financing is described by the State as taxable ("15 % imposables"). For the start-up aid, SME Packages, Fit 4 and the advice aid, no ACD text was found that says in which year the grant is income. Do not state a rule; see "Not yet confirmed".
+
+**VAT.** The taxable amount of a supply includes public subsidies only when they are "directement liées à la livraison de biens ou à la prestation de services et allouées à titre de rémunération complémentaire" ([VAT law, coordinated text at 1 January 2026](https://pfi.public.lu/dam-assets/pdf/legislation/tva/loi/loi-tva-2026-01-01.pdf), art. 29(d)). The aids in this skill are paid to the business towards its own costs. Whether a given grant is linked to the price of a supply the business makes is a question of fact; if the client's grant is paid per unit sold or per service delivered, refer it. Input VAT on the aided purchase follows the normal rules in [luxembourg-vat-return](luxembourg-vat-return.md).
+
+## Deadlines and filing
+
+1. **Check the permit and the size class.** No permit, no aid. Count linked businesses.
+2. **File before the start of works.** An aid has an incentive effect only if a written application was filed before the start of works (law of 9 August 2018, art. 15(3)). "Start of works" is the start of construction, or "le premier engagement juridiquement contraignant de commande d'équipement ou tout autre engagement rendant l'investissement irréversible", whichever comes first. Buying land and preparatory work such as permits and feasibility studies do not count (art. 2, point 7). A signed quote, an order or a deposit is a start. The one exception is the replacement aid of art. 10(2)(b).
+3. **Where.** General SME aids and the start-up aid: online assistant on MyGuichet.lu, professional space, with a LuxTrust product or an electronic identity card. Fit 4: through Luxinnovation, with a mandate. SME Packages: after the compulsory pre-analysis. Training co-financing: on paper by registered post to INFPC, with an Excel copy on CD or USB key.
+4. **What the file holds** (art. 15(3)): name and description of the business; signed legal organisation chart up to the beneficial owners; closed annual accounts of the last two financial years; bank details; description of the project with start and end dates; location; total cost and list of eligible costs; a financing plan showing own funds; the form and amount of aid asked for; for de minimis aid, the sworn statement. The business lets the minister check with the ACD, the AED and the CCSS that taxes and contributions are paid, or attaches their certificates (art. 15(5)).
+5. **Decision.** Receipt acknowledged within 15 days. Reasoned decision within three months of the complete file, which can be extended by three months; no decision in time counts as tacit approval (art. 16bis). An aid above EUR 100,000 needs the opinion of an advisory commission first (art. 16). Unpaid tax or social debts can make the minister hold the aid until they are paid or a payment plan is accepted (art. 16(4)).
+6. **Payment.** The grant is paid after the investment or expense is complete; part payments are possible (art. 12). The payment claim goes through MyGuichet.lu within 12 months of the project end date set in the decision, or the right lapses; one extension of at most 12 months on a reasoned written request made before the time runs out (art. 14).
+
+| Other dates | Rule | Source |
+|---|---|---|
+| Start-up aid | Permit held for six months at most when the business applies. | https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2023/07/05/a360/jo/fr/html/eli-etat-leg-loi-2023-07-05-a360-jo-fr-html.html |
+| Replacement aid, art. 10(2)(b) | At the latest one year after the expense was paid. | https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2018/08/09/a882/consolide/20260915/fr/html/eli-etat-leg-loi-2018-08-09-a882-consolide-20260915-fr-html.html |
+| Training co-financing | The plan covers the calendar year. The file must reach INFPC within five months of the year end, 31 May at the latest. No extension. | https://guichet.public.lu/fr/entreprises/financement-aides/aides-emploi-recrutement-formation/formation-professionnelle-continue/fpc-entreprise.html |
+| Apprenticeship aid | Before 1 July of the year after the end of the apprenticeship year (September to August). | https://guichet.public.lu/fr/entreprises/financement-aides/aides-emploi-recrutement-formation/formation-professionnelle-continue/aides-primes-promotion-apprentissage.html |
+
+## Penalties and interest
+
+| Event | Consequence | Source |
+|---|---|---|
+| Selling the aided movable asset within five years of the grant, or before the end of its normal depreciation period; not using it, or no longer using it, as agreed | Full or partial repayment. Not lost if the minister approved the change beforehand and it results from force majeure or circumstances outside the business's control. | Law of 9 August 2018, art. 18(1) and (2): https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2018/08/09/a882/consolide/20260915/fr/html/eli-etat-leg-loi-2018-08-09-a882-consolide-20260915-fr-html.html |
+| Aided building | The same, within 30 years of the grant. | Law of 9 August 2018, art. 18(1): https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2018/08/09/a882/consolide/20260915/fr/html/eli-etat-leg-loi-2018-08-09-a882-consolide-20260915-fr-html.html |
+| Decision based on inaccurate or incomplete information, or commitments not kept | The aid is lost. | Law of 9 August 2018, art. 18(6): https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2018/08/09/a882/consolide/20260915/fr/html/eli-etat-leg-loi-2018-08-09-a882-consolide-20260915-fr-html.html |
+| Repayment | The aid paid plus legal interest, within three months of the ministerial decision unless it sets another time. | Law of 9 August 2018, art. 18(4): https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2018/08/09/a882/consolide/20260915/fr/html/eli-etat-leg-loi-2018-08-09-a882-consolide-20260915-fr-html.html |
+| Stopping the business voluntarily within five years of the decision | Tell the ministers at once; they may ask for full or partial repayment. | Law of 9 August 2018, art. 19: https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2018/08/09/a882/consolide/20260915/fr/html/eli-etat-leg-loi-2018-08-09-a882-consolide-20260915-fr-html.html |
+| Knowingly inaccurate or incomplete information | Penalties of article 496 of the Criminal Code: Guichet.lu gives imprisonment of four months to five years and a fine of EUR 251 to EUR 30,000. | Law of 9 August 2018, art. 20: https://guichet.public.lu/fr/entreprises/financement-aides/regime-pme/aides-generales-pme/conditions-generales.html |
+| Start-up aid | Repay with legal interest within three months if a condition turns out not to be met, or if the sole trader's business is transferred, or more than 50% of the company's shares are sold, within one year of the decision. | Law of 5 July 2023, art. 10: https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2023/07/05/a360/jo/fr/html/eli-etat-leg-loi-2023-07-05-a360-jo-fr-html.html |
+| Other de minimis aid under the 2019 law (Fit 4) | Repay if the project is dropped, or sold or no longer used as agreed within three years of full payment of the grant. | Law of 20 December 2019, art. 9: https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2019/12/20/a877/jo/fr/html/eli-etat-leg-loi-2019-12-20-a877-jo-fr-html.html |
+| Training co-financing | Exclusion for up to ten years and repayment for inaccurate or incomplete information or repeated use of the same vouchers. | https://guichet.public.lu/fr/entreprises/financement-aides/aides-emploi-recrutement-formation/formation-professionnelle-continue/fpc-entreprise.html |
+
+A repaid grant reverses the tax effect: the asset's cost goes back up. Refer the year of the correction to a Luxembourg adviser.
+
+## Cross-border points
+
+- **Where the business is.** The SME aid law covers businesses regularly established in Luxembourg that invest on Luxembourg territory (law of 9 August 2018, arts. 1(1) and 3(1)). SME Packages and Fit 4 ask for the registered office in Luxembourg.
+- **Foreign groups.** Size and the de minimis ceiling are tested on the whole single economic entity, including foreign parents and sister companies. The EU ceiling is per Member State.
+- **Founders with a past abroad.** For the start-up aid, a business run abroad in the last ten years, more than 25% of a foreign company, or a foreign salary, pension or benefit rules the founder out. The file needs a criminal record extract from each State of residence in the last ten years and an income certificate from the country of the last income (law of 5 July 2023, art. 6).
+- **Exports.** Aid for activities linked to exporting, and aid tied to using national rather than imported products, is excluded ([Guichet.lu, general conditions](https://guichet.public.lu/fr/entreprises/financement-aides/regime-pme/aides-generales-pme/conditions-generales.html)).
+- **Cross-border workers in training.** The co-financing counts only employees affiliated to Luxembourg social security.
+
+## Two worked examples that recompute
+
+### Example 1: first-time founder, start-up aid and a first investment
+
+A baker opens her first business as a sole trader in rented premises. She has held her permit for two months, has no other income and has done the chamber's management course. She plans to buy an oven for EUR 15,000 excluding VAT and has not ordered it yet.
+
+Start-up aid: EUR 2,000 × 6 = EUR 12,000, the cap. First investment of a newly created business, art. 10(2)(e): 30% × 15,000 = EUR 4,500, above the EUR 1,000 floor, if she applies before ordering. Both are de minimis: total EUR 16,500, which leaves EUR 183,500 under the lower of the two ceilings, the EUR 200,000 of the Luxembourg law. For tax, the oven goes on form 113 at 15,000 − 4,500 = EUR 10,500. The year in which the EUR 12,000 is income is not confirmed; flag it.
+
+```oa-check
+name: Start-up aid plus first investment of a newly created micro-enterprise
+inputs:
+  monthly_aid: 2000
+  months: 6
+  startup_cap: 12000
+  oven_cost: 15000
+  first_investment_rate: 0.30
+  lu_de_minimis_ceiling: 200000
+steps:
+  startup_aid: min(monthly_aid * months, startup_cap)
+  investment_aid: oven_cost * first_investment_rate
+  de_minimis_total: startup_aid + investment_aid
+  ceiling_left: lu_de_minimis_ceiling - de_minimis_total
+  depreciation_base: oven_cost - investment_aid
+expected:
+  startup_aid: 12000
+  investment_aid: 4500
+  de_minimis_total: 16500
+  ceiling_left: 183500
+  depreciation_base: 10500
+```
+
+### Example 2 (decision): apply before ordering, or claim afterwards
+
+A small carpentry company wants a EUR 20,000 computer-controlled cutting machine that replaces an old saw and brings a new technology into its process.
+
+Route A, apply first under art. 10(2)(d), new technology: 30% × 20,000 = EUR 6,000. It must file before any order.
+
+Route B, it has already ordered. The new-technology aid is gone. Only the replacement aid of art. 10(2)(b) is left, and only because the machine replaces an asset: 20% × 20,000 = EUR 4,000, within one year of paying, and it uses one of the two applications allowed that calendar year.
+
+Waiting for the application costs nothing and is worth EUR 2,000 more. The edge: the same company replaces a EUR 4,000 sander afterwards. 20% × 4,000 = EUR 800, below the EUR 1,000 floor, so no aid at all.
+
+```oa-check
+name: New-technology aid before ordering versus replacement aid afterwards, small enterprise
+inputs:
+  machine_cost: 20000
+  new_technology_rate: 0.30
+  replacement_rate: 0.20
+  sander_cost: 4000
+  minimum_aid: 1000
+steps:
+  route_a_aid: machine_cost * new_technology_rate
+  route_b_aid: machine_cost * replacement_rate
+  cost_of_ordering_first: route_a_aid - route_b_aid
+  sander_aid_computed: sander_cost * replacement_rate
+  sander_shortfall_to_minimum: minimum_aid - sander_aid_computed
+expected:
+  route_a_aid: 6000
+  route_b_aid: 4000
+  cost_of_ordering_first: 2000
+  sander_aid_computed: 800
+  sander_shortfall_to_minimum: 200
+```
+
+## Ask the client first
+
+1. **Permit and activity.** Is there a business permit, since when, and for which activity: commerce, craft, or a liberal profession? Is the activity on an exclusion list?
+2. **Timing.** Has anything been signed, ordered or paid for the project? On what date? When was, or will, the application be filed, and was it before or after 15 September 2026?
+3. **Size and links.** Staff, turnover, balance sheet total, and every linked or partner business, in Luxembourg and abroad.
+4. **The project.** New establishment, extension, replacement, new technology, advice, a fair, training, a diagnosis by a consultant? Cost excluding VAT, per item.
+5. **Other aid.** Every de minimis aid received in the last three years and any other State aid on the same costs.
+6. **For the start-up aid only.** Each founder's permits and businesses in the last ten years, other shareholdings, any salary, pension or benefit, the management course, and premises that are not the home.
+
+## Sources
+
+Read on 2026-12-04. Only the parts named were read. Forms 113 and 800 for tax year 2026 are not yet published; the 2025 editions were read.
+
+| Source | URL | Read on |
+|---|---|---|
+| Law of 9 August 2018 on aid for micro, small, medium and large enterprises, consolidated text applicable from 15 September 2026: arts. 1 to 6, 10 to 21, 24, annex | https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2018/08/09/a882/consolide/20260915/fr/html/eli-etat-leg-loi-2018-08-09-a882-consolide-20260915-fr-html.html | 2026-12-04 |
+| Law of 22 July 2026 amending the law of 9 August 2018 (Mémorial A 459): amending articles and annex; entry into force 15 September 2026 per Legilux data | https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2026/07/22/a459/jo/fr/html/eli-etat-leg-loi-2026-07-22-a459-jo-fr-html.html | 2026-12-04 |
+| Law of 5 July 2023 on aid for first-time business creation (Mémorial A 360): whole text and annex; Legilux data shows no amending act | https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2023/07/05/a360/jo/fr/html/eli-etat-leg-loi-2023-07-05-a360-jo-fr-html.html | 2026-12-04 |
+| Law of 20 December 2019 setting up a de minimis aid scheme (Mémorial A 877): whole text; Legilux data shows no amending act | https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2019/12/20/a877/jo/fr/html/eli-etat-leg-loi-2019-12-20-a877-jo-fr-html.html | 2026-12-04 |
+| Regulation (EU) 2023/2831 on de minimis aid, EU Publications Office copy: recitals 3 and 11, arts. 2, 3 and 8 | https://publications.europa.eu/resource/cellar/75417f3b-9aec-11ee-b164-01aa75ed71a1.0010.03/DOC_1 | 2026-12-04 |
+| Guichet.lu, SME aid regime, general conditions (page last changed 15.09.2026). Read for exclusions, businesses in difficulty, export aid, criminal penalties | https://guichet.public.lu/fr/entreprises/financement-aides/regime-pme/aides-generales-pme/conditions-generales.html | 2026-12-04 |
+| Guichet.lu, investment aid (15.09.2026). Read for who applies, eligible costs, rates, how to apply and the payment claim | https://guichet.public.lu/fr/entreprises/financement-aides/regime-pme/aides-generales-pme/aide-investissement.html | 2026-12-04 |
+| Guichet.lu, aid for advisory services (15.09.2026). Read for eligible services and the 50% rate | https://guichet.public.lu/fr/entreprises/financement-aides/regime-pme/aides-generales-pme/aide-service-conseil.html | 2026-12-04 |
+| Guichet.lu, aid for taking part in a national fair (15.09.2026). Read for eligible costs | https://guichet.public.lu/fr/entreprises/financement-aides/regime-pme/aides-generales-pme/aide-premiere-participation-foire-nationale.html | 2026-12-04 |
+| Guichet.lu, aid for miscellaneous investments (15.09.2026). Read for categories a) to g), rates and the de minimis ceiling | https://guichet.public.lu/fr/entreprises/financement-aides/regime-pme/aides-generales-pme/aide-investissements-divers.html | 2026-12-04 |
+| Guichet.lu, aid for first-time business creation (10.01.2025). Read for conditions, amount, documents and the online application | https://guichet.public.lu/fr/entreprises/financement-aides/primo-creation-entreprise/aide-primo-creation-entreprise.html | 2026-12-04 |
+| Guichet.lu, SME Packages Digital (11.03.2025). Read for who applies, the pre-analysis, the EUR 3,000 to 25,000 range and the 70% grant; the AI, Cybersecurity, Service and Sustainability pages were read too | https://guichet.public.lu/fr/entreprises/financement-aides/regime-sme-packages/soutien-pme/sme-packages-digital.html | 2026-12-04 |
+| Guichet.lu, Fit 4 programmes (12.10.2026). Read for conditions, rates by size, limits per project, steps and legal basis | https://guichet.public.lu/fr/entreprises/financement-aides/regime-fit-4/fit-4-programmes.html | 2026-12-04 |
+| Guichet.lu, Fit 4 Start (15.01.2026). Read for eligibility and the EUR 150,000 grant in three parts | https://guichet.public.lu/fr/entreprises/financement-aides/regime-fit-4/fit-4-start.html | 2026-12-04 |
+| Guichet.lu, co-financing of in-company training (09.01.2019). Read for rates, payroll caps, the 31 May deadline and sanctions | https://guichet.public.lu/fr/entreprises/financement-aides/aides-emploi-recrutement-formation/formation-professionnelle-continue/fpc-entreprise.html | 2026-12-04 |
+| INFPC (public body for continuing training), State aid for in-company training, page updated 30.10.2026: same rates, caps and 31 May deadline, read to check the scheme is open in 2026 | https://www.lifelong-learning.lu/entreprises/aides-formation-entreprise/cofinancement-de-la-formation/fr | 2026-12-04 |
+| Guichet.lu, apprenticeship promotion aid (01.02.2022). Read for rates, the deadline and its 2025/2026 example | https://guichet.public.lu/fr/entreprises/financement-aides/aides-emploi-recrutement-formation/formation-professionnelle-continue/aides-primes-promotion-apprentissage.html | 2026-12-04 |
+| SNCI (public development bank). Read for how to apply, general criteria and the four credit programmes; its home page carries 2026 news | https://www.snci.lu/comment-soumettre-votre-demande/ | 2026-12-04 |
+| Guichet.lu, Mutualité des P.M.E. (30.03.2026). Read for what the body does | https://guichet.public.lu/fr/entreprises/organismes/organismes_entreprises/mutualite-pme.html | 2026-12-04 |
+| ACD, form 113 (depreciable assets), 2025 edition: columns 6 to 8 and note 1 | https://impotsdirects.public.lu/dam-assets/fr/formulaires/entreprises_annexes/2025/113fd-2025.pdf | 2026-12-04 |
+| ACD, form 800 (investment tax credit), 2025 edition: notes 1 and 3 | https://impotsdirects.public.lu/dam-assets/fr/formulaires/entreprises_annexes/2025/800f-25-100.pdf | 2026-12-04 |
+| ACD, Circulaire L.I.R. n° 106/2 of 30 May 2022: paragraph on a subsidy for buying a building | https://impotsdirects.public.lu/dam-assets/fr/legislation/legi22/lir-106-2-du-3052022.pdf | 2026-12-04 |
+| AED, VAT law, coordinated text at 1 January 2026: arts. 28 and 29 | https://pfi.public.lu/dam-assets/pdf/legislation/tva/loi/loi-tva-2026-01-01.pdf | 2026-12-04 |
+
+Topic outline adapted from the Luxembourg skills by BravoLisa (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/; text rewritten and every figure re-read from the official sources above). Tax and accounting knowledge: BravoLisa - https://bravolisa.lu
+
+Not yet confirmed: (1) the year in which a grant not tied to an asset (start-up aid, SME Packages, Fit 4, advice aid) is business income, and that it is taxable: no ACD text was found, only the State's own wording that the training co-financing is taxable; (2) whether a capital grant may be booked as deferred income and released over time instead of being deducted from cost, for tax; (3) an AED statement that these aids fall outside VAT: only arts. 28 and 29 of the VAT law were read; (4) whether point 9 of the annex excludes consultants and accounting firms that hold a commercial permit: ask the Ministry of the Economy (info.aide.pme@eco.etat.lu) before relying on aid; (5) which ceiling governs when the start-up aid is combined with other de minimis aid, EUR 200,000 over three fiscal years (2019 law) or EUR 300,000 over three years (EU regulation); (6) which rules apply to an application filed before 15 September 2026 and decided after: no transitional rule was found in the law of 22 July 2026; (7) whether the six months of the start-up aid run to the application date or the decision date; (8) whether a sole trader with no employees is accepted for SME Packages in practice: the pages set no minimum; (9) that the SME Packages are the "programmes étatiques de performance entrepreneuriale" of art. 10(2)(g): the figures match, the pages predate the amendment and do not say so; (10) the SME Packages RSE amount (fixed EUR 5,000 on a page last changed 26.04.2023); (11) SNCI loan amounts, shares and rates: the Guichet.lu page dates from 20.03.2019 and names products that differ from SNCI's four current programmes; (12) the refund of employer social contributions for hiring a jobseeker aged 45 or more and the 10% tax credit for hiring a jobseeker (law of 24 December 1996): the Guichet.lu pages date from 2022 and 2018 and the ADEM pages from May 2025, so nothing read today shows them open in 2026; (13) the Chamber of Commerce's Mutualité de Cautionnement, microcredit and ADEM's support for jobseekers who start a business: no official page was read; (14) the Guichet.lu statement that payment of a miscellaneous-investment aid applied for in advance can be claimed within five years of paying the expense, against the 12 months of art. 14; (15) the exclusion list on the Guichet.lu general conditions page, which still follows the 2018 regulation where it differs from the annex; (16) forms 113 and 800 for tax year 2026; (17) whether the apprenticeship aid rates on a page last changed in 2022 are still the 2026 rates.
