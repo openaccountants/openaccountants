@@ -86,6 +86,28 @@ class FigureReaderReliability(unittest.TestCase):
                 self.assertEqual(rs.albanian_money_values_and_text(text)[0], {7_000_000})
                 self.assertTrue(rs.found('3.4%', rs.page_values(text)))
 
+    def test_albanian_digit_word_runs_cannot_restart_at_a_coefficient(self):
+        for prefix in ['1e3', '1e', '1USD', '1E+3', '1e-3', '1EUR',
+                       '1abc', '1_000', 'njëqindepesë', 'njeqindepese',
+                       'dyqindenjë', 'treqindepesë']:
+            with self.subTest(prefix=prefix):
+                text = prefix + ' 14 milionë lekë'
+                self.assertEqual(rs.albanian_money_values_and_text(text)[0], set())
+                self.assertFalse(rs.found('14,000,000', rs.page_values(text)))
+                following = rs.page_values(text + '; por 7 milionë lekë dhe norma 3.4%')
+                self.assertFalse(rs.found('14,000,000', following))
+                self.assertTrue(rs.found('7,000,000', following))
+                self.assertTrue(rs.found('3.4%', following))
+
+    def test_albanian_numeric_prefixes_do_not_hide_separate_narrative(self):
+        for prefix in ['deri ', '1e3 raste; deri ', '1e njoftimi: ',
+                       '1USD pagesë; deri ', 'njëqindepesë raste; ',
+                       'njeqindepese raste; ', '2026 njoftimi: ']:
+            with self.subTest(prefix=prefix):
+                text = prefix + '14 milionë lekë'
+                self.assertEqual(rs.albanian_money_values_and_text(text)[0], {14_000_000})
+                self.assertTrue(rs.found('14,000,000', rs.page_values(text)))
+
     def test_albanian_money_preserves_current_rate_provenance(self):
         text = ('14 milionë lekë; tasa cero coma cinco por ciento; '
                 '12,5 Millionen Euro')
