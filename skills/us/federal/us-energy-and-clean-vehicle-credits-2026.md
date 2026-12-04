@@ -228,22 +228,22 @@ The admitted instructions require Form 8936 with a separate Schedule A per vehic
 
 | Source | URL | Read on |
 | --- | --- | --- |
-| PL 119-21: selected70501–70508 cutoff and qualification amendments;70513 context only, no full business method | https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm | 2026-12-04 |
-| IRS FS-2025-05, August2025: actual Q1–Q7 and qualification disclaimer | https://www.irs.gov/newsroom/faqs-for-modification-of-sections-25c-25d-25e-30c-30d-45l-45w-and-179d-under-public-law-119-21-139-stat-72-july-4-2025-commonly-known-as-the-one-big-beautiful-bill-obbb | 2026-12-04 |
-| IRS clean vehicle credits: acquisition/possession/report gateway | https://www.irs.gov/clean-vehicle-tax-credits | 2026-12-04 |
-| Code30D,2024edition, together with70502: personal qualification/amount/MAGI/MSRP/transfer | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapA-partIV-subpartB-sec30D.htm | 2026-12-04 |
-| Code25E,2024edition, together with70501: used vehicle/buyer/amount/transfer | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25E.htm | 2026-12-04 |
-| Instructions8936,2025edition/14October2025: actual personal conditions and tax limits | https://www.irs.gov/pub/irs-pdf/i8936.pdf | 2026-12-04 |
-| Form8936,2025model: personal tax-capacity ordering | https://www.irs.gov/pub/irs-pdf/f8936.pdf | 2026-12-04 |
-| ScheduleA(Form8936),2025model/21August2025: actual personal vehicle/transfer questions | https://www.irs.gov/pub/irs-pdf/f8936sa.pdf | 2026-12-04 |
-| Reg1.30D-5,1April2025edition: full ordinary new-vehicle transfer conditions and liability exception | https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol1/xhtml/CFR-2025-title26-vol1-sec1-30D-5.html | 2026-12-04 |
-| Reg1.25E-3,1April2025edition: full ordinary used-vehicle transfer conditions and liability exception | https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol1/xhtml/CFR-2025-title26-vol1-sec1-25E-3.html | 2026-12-04 |
-| Code25C,2024edition: historical conditions/effective notes, not an unamended current cutoff certificate | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25C.htm | 2026-12-04 |
-| Current25C(h)/(i)/relevant notes; publisher states throughPL119-124/15October2026, including execution/redesignation explanation | https://uscode.house.gov/us/usc/119-124/t26/s25C/ | 2026-12-04 |
-| Code25D,2024edition plus70506: originating costs, qualification and carry | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25D.htm | 2026-12-04 |
-| Instructions5695,2025edition/22January2026: actual qualified costs, model tax-capacity worksheet and line16carry | https://www.irs.gov/pub/irs-pdf/i5695.pdf | 2026-12-04 |
-| IRS FS-2025-01,January2025: bounded25Cno-carry/25Dcarry/tax-limit FAQ; predatesPLcutoffs | https://www.irs.gov/pub/taxpros/fs-2025-01.pdf | 2026-12-04 |
-| Code30C,2024edition plus70504: personal property/item/tax-capacity conditions | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapA-partIV-subpartB-sec30C.htm | 2026-12-04 |
-| Instructions8911,RevDecember2025/25November2025: personal property, actual instructed tract procedure and tax limits | https://www.irs.gov/pub/irs-pdf/i8911.pdf | 2026-12-04 |
+| Read for PL 119-21: selected70501–70508 cutoff and qualification amendments;70513 context only, no full business method | https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm | 2026-12-04 |
+| Read for IRS FS-2025-05, August2025: actual Q1–Q7 and qualification disclaimer | https://www.irs.gov/newsroom/faqs-for-modification-of-sections-25c-25d-25e-30c-30d-45l-45w-and-179d-under-public-law-119-21-139-stat-72-july-4-2025-commonly-known-as-the-one-big-beautiful-bill-obbb | 2026-12-04 |
+| Read for IRS clean vehicle credits: acquisition/possession/report gateway | https://www.irs.gov/clean-vehicle-tax-credits | 2026-12-04 |
+| Read for Code30D,2024edition, together with70502: personal qualification/amount/MAGI/MSRP/transfer | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapA-partIV-subpartB-sec30D.htm | 2026-12-04 |
+| Read for Code25E,2024edition, together with70501: used vehicle/buyer/amount/transfer | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25E.htm | 2026-12-04 |
+| Read for Instructions8936,2025edition/14October2025: actual personal conditions and tax limits | https://www.irs.gov/pub/irs-pdf/i8936.pdf | 2026-12-04 |
+| Read for Form8936,2025model: personal tax-capacity ordering | https://www.irs.gov/pub/irs-pdf/f8936.pdf | 2026-12-04 |
+| Read for ScheduleA(Form8936),2025model/21August2025: actual personal vehicle/transfer questions | https://www.irs.gov/pub/irs-pdf/f8936sa.pdf | 2026-12-04 |
+| Read for Reg1.30D-5,1April2025edition: full ordinary new-vehicle transfer conditions and liability exception | https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol1/xhtml/CFR-2025-title26-vol1-sec1-30D-5.html | 2026-12-04 |
+| Read for Reg1.25E-3,1April2025edition: full ordinary used-vehicle transfer conditions and liability exception | https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol1/xhtml/CFR-2025-title26-vol1-sec1-25E-3.html | 2026-12-04 |
+| Read for Code25C,2024edition: historical conditions/effective notes, not an unamended current cutoff certificate | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25C.htm | 2026-12-04 |
+| Read for Current25C(h)/(i)/relevant notes; publisher states throughPL119-124/15October2026, including execution/redesignation explanation | https://uscode.house.gov/us/usc/119-124/t26/s25C/ | 2026-12-04 |
+| Read for Code25D,2024edition plus70506: originating costs, qualification and carry | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25D.htm | 2026-12-04 |
+| Read for Instructions5695,2025edition/22January2026: actual qualified costs, model tax-capacity worksheet and line16carry | https://www.irs.gov/pub/irs-pdf/i5695.pdf | 2026-12-04 |
+| Read for IRS FS-2025-01,January2025: bounded25Cno-carry/25Dcarry/tax-limit FAQ; predatesPLcutoffs | https://www.irs.gov/pub/taxpros/fs-2025-01.pdf | 2026-12-04 |
+| Read for Code30C,2024edition plus70504: personal property/item/tax-capacity conditions | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapA-partIV-subpartB-sec30C.htm | 2026-12-04 |
+| Read for Instructions8911,RevDecember2025/25November2025: personal property, actual instructed tract procedure and tax limits | https://www.irs.gov/pub/irs-pdf/i8911.pdf | 2026-12-04 |
 
 Not yet confirmed: actual 2026 field/schema and portal availability, any actual vehicle/VIN, taxpayer category, residence, dealer/election/report, qualified expenditure, tax-capacity or eligible-tract result. The cited editions and selected amendments support the stated method; this is not a certification that every later amendment is absent. Census and IRS tract datasets are lookup destinations described by the admitted instructions, not datasets read here or an actual address determination. Business energy-credit outcomes and the withdrawn unproved return date are not supplied.
