@@ -24,6 +24,8 @@ Calendar tax year. Direct taxes (income tax, corporate income tax, municipal bus
 
 luxembourg-tax-optimization (self-employed versus SARL planning) belongs to the Accounting packs milestone and is not counted here.
 
+lu-company-formation (starting and closing a small business: legal form, business permit, RCS, RBE, CCSS, VAT and ACD registrations) is an extra skill outside the seven tax domains and is not counted here.
+
 ## Official sources
 
 - LIR, consolidated text at 1 January 2026 (ACD), read 2026-10-22: https://impotsdirects.public.lu/fr/legislation/LIR.html
@@ -40,3 +42,8 @@ luxembourg-tax-optimization (self-employed versus SARL planning) belongs to the 
 - ACD, depreciation circulars L.I.R. n° 32/2 (building components) and 34/1 (immediate write-off), read 2026-10-23: https://impotsdirects.public.lu/fr/legislation/circulaires.html
 - ACD, annual adjustment forms 163 R / 163 NR, read 2026-10-23: https://impotsdirects.public.lu/fr/formulaires/decompte_annuel.html
 - AED (pfi.public.lu), VAT franchise from 1 January 2025 and national VAT rates, read 2026-10-23: https://pfi.public.lu/fr/professionnel/tva/sme.html
+- Law of 2 September 2011 on the business permit (droit d'établissement), Legilux consolidation applicable 20 November 2026, read 2026-12-04: https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2011/09/02/n1/consolide/20261120/fr/html/eli-etat-leg-loi-2011-09-02-n1-consolide-20261120-fr-html.html
+- Law of 10 August 1915 on commercial companies, Legilux consolidation applicable 2 June 2026, read 2026-12-04: https://data.legilux.public.lu/filestore/eli/etat/leg/loi/1915/08/10/n1/consolide/20260602/fr/html/eli-etat-leg-loi-1915-08-10-n1-consolide-20260602-fr-html.html
+- Law of 19 December 2002 on the trade and companies register (RCS), Legilux consolidation applicable 23 December 2025, read 2026-12-04: https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2002/12/19/n1/consolide/20251223/fr/html/eli-etat-leg-loi-2002-12-19-n1-consolide-20251223-fr-html.html
+- LBR, RCS tariffs, version 16.0, read 2026-12-04: https://lbrcontent.public.lu/dam-assets/informations/fr/tarifs-rcs.pdf
+- Guichet.lu, business permit (autorisation d'établissement), read 2026-12-04: https://guichet.public.lu/fr/entreprises/creation-developpement/autorisation-etablissement/autorisation-honorabilite/autorisation-etablissement.html
