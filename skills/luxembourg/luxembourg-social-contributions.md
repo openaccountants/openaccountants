@@ -16,7 +16,7 @@ type: computation
 
 # Luxembourg social security contributions (2026)
 
-## Luxembourg Social Security Contributions (Cotisations Sociales) Skill v0.5
+## Luxembourg Social Security Contributions (Cotisations Sociales) Skill v0.6
 
 What matters for 2026:
 
