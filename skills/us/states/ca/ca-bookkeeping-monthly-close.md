@@ -20,8 +20,8 @@ depends_on:
   - bookkeeping-workflow-base
 category: bookkeeping
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
-reviewed_by: "Raz Gasparyan"
-reviewed_on: 2026-12-03
+reviewed_by: "DeFiAccountant21"
+reviewed_on: 2026-11-03
 tier: 1
 domain: bookkeeping
 ---
