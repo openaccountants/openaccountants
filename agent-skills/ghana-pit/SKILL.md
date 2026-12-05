@@ -7,10 +7,10 @@ metadata:
   openaccountants_url: "https://www.openaccountants.com/skills/ghana-pit"
   jurisdiction: "GH"
   tax_year: "2026"
-  last_updated: "2026-11-14"
+  last_updated: "2026-11-26"
 ---
 
-# Ghana Personal Income Tax v1.2
+# Ghana Personal Income Tax v1.3
 
 > **General reference only.** This skill is general tax/accounting reference material for AI-assisted workflows. It has not been reviewed for any specific person's facts, documents, elections, deadlines, residency, filing status, or local procedures. Do not rely on it to file, pay, amend, or take a tax position without review by a qualified professional in the relevant jurisdiction.
 
@@ -82,7 +82,7 @@ Reliefs are renewed every year; an employee only gets one with a current relief 
 1. Work out income from each source separately: employment, business, investment ([GRA](https://gra.gov.gh/domestic-tax/personal-income-tax/)).
 2. Employment income includes salary, wages, leave pay, fees, commissions, gratuities, overtime, bonuses, and benefits in cash or in kind. It excludes final withholding payments, reimbursed business expenses, equal-terms medical cover and redundancy pay.
 3. Business income includes service fees, trading stock proceeds, gains on business assets and business gifts. Deduct business expenses, capital allowances and unrelieved losses of the previous five years ([Act 1094 s.3](https://gra.gov.gh/wp-content/uploads/2023/04/INCOME-TAX-AMENDMENT-ACT-2023-ACT-1094.pdf)).
-4. Investment income includes dividends, interest, annuities, rent, royalties, gains on investment assets, investment gifts and lottery winnings. Final withholding payments are left out.
+4. Investment income includes dividends, interest, annuities, rent, royalties, gains on investment assets and investment gifts (winnings from lottery were removed from the investment income calculation in s.6(2)(a) by [Act 1134](https://repository.parliament.gh/handle/123456789/4550) s.1, gazetted 2 April 2025). Final withholding payments are left out.
 5. From employment income deduct SSNIT at 5.5% of basic salary, provident fund up to 16.5% of basic salary, mortgage interest on one home, and worthwhile-cause donations ([GRA PAYE](https://gra.gov.gh/domestic-tax/tax-types/paye/)).
 6. Deduct personal reliefs. Apply the bands to arrive at tax, then credit tax withheld, instalments, and foreign tax credit.
 
@@ -194,6 +194,7 @@ Where facts are unclear, keep these defaults and flag them: unclear allowance, t
 | GRA PAYE page, archived copy of 7 Jun 2026 on web.archive.org (band table for 2024 rates), page read in full | https://web.archive.org/web/20260607073723/https://gra.gov.gh/domestic-tax/tax-types/paye/ | 2026-11-01 |
 | Income Tax Act, 2015 (Act 896), OCR of scan; ss 33, 101, 102, 112, 121, 124, 125 read | https://gra.gov.gh/wp-content/uploads/2020/09/INCOME-TAX-ACT-2015-ACT-896.pdf | 2026-11-01 |
 | Income Tax (Amendment) Act, 2023 (Act 1094), whole act | https://gra.gov.gh/wp-content/uploads/2023/04/INCOME-TAX-AMENDMENT-ACT-2023-ACT-1094.pdf | 2026-11-01 |
+| Income Tax (Amendment) Act, 2025 (Act 1134), whole act (s.1 deletes winnings from lottery from s.6(2)(a) investment income) | https://repository.parliament.gh/handle/123456789/4550 | 2026-11-26 |
 | Revenue Administration Act, 2016 (Act 915); ss 27 to 30, 46, 47, 70 to 73 read | https://gra.gov.gh/wp-content/uploads/2023/01/Revenue-Administration-Act-2016-.pdf | 2026-11-01 |
 | GRA, Personal Income Tax page, page read in full | https://gra.gov.gh/domestic-tax/personal-income-tax/ | 2026-11-01 |
 | GRA, Personal Tax Relief page, page read in full | https://gra.gov.gh/domestic-tax/personal-tax-relief/ | 2026-11-01 |
@@ -210,4 +211,4 @@ Not yet confirmed: (1) The full text of Act 1178 was not on an official site ope
 
 ## Today's figures and who stands behind this skill
 
-This file is an AI skill (tax rules your AI follows) from OpenAccountants, copied on 2026-11-14. Rates, thresholds and deadlines change. For the current version of this skill, its official sources and the named accountant (if any) who stands behind it, call `get_skill` with slug `ghana-pit` on the OpenAccountants connector (https://www.openaccountants.com/connect), or read https://www.openaccountants.com/skills/ghana-pit. If neither is available, confirm every figure against the official source pages cited above before relying on it.
+This file is an AI skill (tax rules your AI follows) from OpenAccountants, copied on 2026-11-26. Rates, thresholds and deadlines change. For the current version of this skill, its official sources and the named accountant (if any) who stands behind it, call `get_skill` with slug `ghana-pit` on the OpenAccountants connector (https://www.openaccountants.com/connect), or read https://www.openaccountants.com/skills/ghana-pit. If neither is available, confirm every figure against the official source pages cited above before relying on it.
