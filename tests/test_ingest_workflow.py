@@ -67,7 +67,10 @@ class GitFixture:
 
 @unittest.skipUnless(shutil.which("git") and shutil.which("bash"), "requires git and bash")
 class IngestWorkflowTests(GitFixture, unittest.TestCase):
-    def run_workflow(self, api_failure=False, event="push", stale_event_head=False):
+    def run_workflow(self, api_failure=False, event="push", stale_event_head=False,
+                     only_path="", since_override=None):
+        old = (datetime.now(timezone.utc) - timedelta(days=30)).isoformat()
+        self.commit({"skills/mt/recovery.md": "unchanged"}, date=old)
         self.commit({"skills/mt/example.md": "old", "skills/mt/removed.md": "old",
                      "skills/mt/old-name.md": "old"})
         since = self.git("rev-parse", "HEAD")
@@ -79,7 +82,7 @@ class IngestWorkflowTests(GitFixture, unittest.TestCase):
         script = workflow["jobs"]["ring"]["steps"][-1]["run"]
         harness = Path(self.temp.name) / "network-boundary.py"
         harness.write_text('''
-import importlib.util,json,sys
+import importlib.util,json,os,sys
 spec=importlib.util.spec_from_file_location("runner",sys.argv[1])
 module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
 def post(url,body,secret):
@@ -90,16 +93,22 @@ def post(url,body,secret):
         return {"outcomes":[{"path":path,"status":"match"} for path in body["paths"]]}
     raise AssertionError("Unexpected network destination")
 module.post=post
-module.read_work_list=lambda: {}
-module.save_work_list=lambda pending,head: None
+def work_list(*args):
+    if os.environ.get("EXPECT_SCOPED") == "1":
+        raise AssertionError("Scoped recovery must not access the shared work list")
+    return {}
+module.read_work_list=work_list
+module.save_work_list=work_list
 raise SystemExit(module.main(sys.argv[2:]))
 ''')
         # Execute the YAML Bash unchanged. Replace only the Python HTTP boundary;
         # collection still uses the real runner and a real repository.
         shim = "python3() { " + shlex.quote(sys.executable) + " " + shlex.quote(str(harness)) + ' "$@"; }\n'
         env = {**os.environ, "PLATFORM_INGEST_SECRET": "synthetic-test-value",
-               "SINCE_SHA": "unreadable-commit" if api_failure else since,
+               "SINCE_SHA": since_override if since_override is not None else ("unreadable-commit" if api_failure else since),
                "HEAD_SHA": since if stale_event_head else head, "DELIVERY_EVENT": event,
+               "ONLY_PATH": only_path,
+               "EXPECT_SCOPED": "1" if event == "workflow_dispatch" and only_path else "0",
                "PAYLOAD": json.dumps([{"id": head, "author": {"name": "Writer"}}])}
         return subprocess.run([shutil.which("bash"), "--noprofile", "--norc"],
                               input=shim + script, cwd=self.repo, env=env,
@@ -138,6 +147,54 @@ raise SystemExit(module.main(sys.argv[2:]))
                   for line in result.stderr.splitlines() if line.startswith("CAPTURED_BODY=")]
         self.assertEqual(bodies[0]["headSha"], self.git("rev-parse", "HEAD"))
 
+    def test_manual_single_path_recovers_only_the_unchanged_target(self):
+        result = self.run_workflow(event="workflow_dispatch", since_override="",
+                                   only_path="skills/mt/recovery.md")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        bodies = [json.loads(line.removeprefix("CAPTURED_BODY="))
+                  for line in result.stderr.splitlines() if line.startswith("CAPTURED_BODY=")]
+        self.assertEqual(len(bodies), 1)
+        self.assertEqual(bodies[0]["paths"], ["skills/mt/recovery.md"])
+        self.assertEqual(bodies[0]["headSha"], self.git("rev-parse", "HEAD"))
+
+    def test_manual_recovery_requires_since_when_no_path_is_given(self):
+        result = self.run_workflow(event="workflow_dispatch", since_override="")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertNotIn("CAPTURED_BODY=", result.stderr)
+
+    def test_manual_since_keeps_the_normal_range_delivery(self):
+        result = self.run_workflow(event="workflow_dispatch")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        bodies = [json.loads(line.removeprefix("CAPTURED_BODY="))
+                  for line in result.stderr.splitlines() if line.startswith("CAPTURED_BODY=")]
+        self.assertEqual(bodies[0]["paths"], ["skills/mt/example.md", "skills/mt/new.md",
+                         "skills/mt/old-name.md", "skills/mt/removed.md", "skills/mt/renamed.md"])
+
+    def test_manual_recovery_rejects_both_inputs(self):
+        result = self.run_workflow(event="workflow_dispatch", only_path="skills/mt/recovery.md")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertNotIn("CAPTURED_BODY=", result.stderr)
+
+    def test_manual_path_is_quoted_and_cannot_execute_shell_input(self):
+        result = self.run_workflow(event="workflow_dispatch", since_override="",
+                                   only_path="skills/mt/recovery.md;$(touch SHOULD_NOT_EXIST)")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertNotIn("CAPTURED_BODY=", result.stderr)
+        self.assertFalse((self.repo / "SHOULD_NOT_EXIST").exists())
+
+    def assert_nonmanual_path_input_ignored(self, event):
+        result = self.run_workflow(event=event, only_path="skills/mt/recovery.md")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        bodies = [json.loads(line.removeprefix("CAPTURED_BODY="))
+                  for line in result.stderr.splitlines() if line.startswith("CAPTURED_BODY=")]
+        self.assertNotIn("skills/mt/recovery.md", bodies[0]["paths"])
+
+    def test_single_path_input_cannot_change_push_mode(self):
+        self.assert_nonmanual_path_input_ignored("push")
+
+    def test_single_path_input_cannot_change_schedule_mode(self):
+        self.assert_nonmanual_path_input_ignored("schedule")
+
     def test_workflow_keeps_secret_scope_and_uses_one_shared_verified_entry(self):
         doc = yaml.safe_load((ROOT / ".github/workflows/ingest-to-platform.yml").read_text())
         self.assertEqual(doc["permissions"], {"contents": "read"})
@@ -151,7 +208,12 @@ raise SystemExit(module.main(sys.argv[2:]))
         self.assertEqual(job["steps"][0]["with"]["ref"], "main")
         self.assertEqual(doc["concurrency"], {"group": "platform-skill-delivery", "queue": "max"})
         events = doc.get("on", doc.get(True))
+        self.assertEqual(events["push"]["paths"], ["skills/**"])
         self.assertEqual(events["schedule"], [{"cron": "17 6 * * *"}])
+        self.assertFalse(events["workflow_dispatch"]["inputs"]["since_sha"]["required"])
+        self.assertFalse(events["workflow_dispatch"]["inputs"]["only_path"]["required"])
+        self.assertEqual(job["steps"][-1]["env"]["ONLY_PATH"], "${{ inputs.only_path }}")
+        self.assertNotIn("${{", job["steps"][-1]["run"])
         self.assertIn('--batch-size 5', job["steps"][-1]["run"])
         self.assertIn("--send", job["steps"][-1]["run"])
         self.assertIn("--work-list", job["steps"][-1]["run"])
@@ -367,6 +429,101 @@ class DeliveryPlanTests(GitFixture, unittest.TestCase):
         self.assertEqual(delivery.author("Writer", "123+writer-name@users.noreply.github.com")["login"], "writer-name")
         self.assertEqual(delivery.author("Writer", "writer-name@users.noreply.github.com")["login"], "writer-name")
         self.assertIsNone(delivery.author("Writer", "writer@example.test")["login"])
+
+
+class SinglePathDeliveryTests(GitFixture, unittest.TestCase):
+    def setUp(self):
+        super().setUp()
+        self.path = "skills/mt/recovery.md"
+        self.old = self.commit({self.path: "old target"}, "Original Writer", "original@example.test")
+        self.head = self.commit({"skills/mt/unrelated.md": "new unrelated target"},
+                                "Other Writer", "other@example.test")
+
+    def invoke(self, args, reply=None):
+        output = io.StringIO()
+        with mock.patch.object(delivery.Path, "cwd", return_value=self.repo), \
+             mock.patch.object(delivery, "read_work_list", return_value={"skills/mt/pending.md": "failed"}) as read, \
+             mock.patch.object(delivery, "save_work_list") as save, \
+             mock.patch.object(delivery, "issue_api") as issue, \
+             mock.patch.object(delivery, "post", side_effect=reply or AssertionError("Dry run must not POST")) as post, \
+             mock.patch.dict(os.environ, {"PLATFORM_INGEST_SECRET": "synthetic-test-value"}), \
+             redirect_stdout(output):
+            result = delivery.main(args)
+        read.assert_not_called()
+        save.assert_not_called()
+        issue.assert_not_called()
+        return result, output.getvalue(), post
+
+    def test_exact_path_pins_current_head_and_never_merges_pending_or_changed_paths(self):
+        with mock.patch.object(delivery, "collect_batches", wraps=delivery.collect_batches) as collect:
+            result, output, post = self.invoke(["--only-path", self.path, "--head", self.old,
+                                                "--batch-size", "200"])
+        self.assertEqual(result, 0)
+        plan = json.loads(output)
+        self.assertTrue(plan["dry_run"])
+        self.assertEqual(plan["batches"], [{"headSha": self.head, "paths": [self.path],
+                                          "authors": [delivery.author("Original Writer", "original@example.test")]}])
+        self.assertEqual(collect.call_args.args, (self.repo, self.head, self.head, 1, [self.path]))
+        post.assert_not_called()
+
+    def test_scoped_send_retains_the_existing_acknowledgement_and_verification_path(self):
+        def reply(url, body, secret):
+            self.assertEqual(body["headSha"], self.head)
+            self.assertEqual(body["paths"], [self.path])
+            return ({"ok": True, "accepted": 1} if url == delivery.PLATFORM else
+                    {"outcomes": [{"path": self.path, "status": "match"}]})
+        result, output, post = self.invoke(["--only-path", self.path, "--send"], reply)
+        self.assertEqual(result, 0)
+        self.assertEqual([c.args[0] for c in post.call_args_list],
+                         [delivery.PLATFORM, delivery.PLATFORM + "/verify"])
+        self.assertNotIn("synthetic-test-value", output)
+
+    def test_scoped_main_advance_is_not_a_successful_queued_delivery(self):
+        refusal = urllib.error.HTTPError(delivery.PLATFORM, 503, "moved", {},
+                                         io.BytesIO(b"not confirmed as current main"))
+        self.addCleanup(refusal.close)
+        result, output, post = self.invoke(["--only-path", self.path, "--send"], refusal)
+        self.assertEqual(result, 1)
+        self.assertEqual(post.call_count, 1)
+        self.assertIn("scoped recovery was not delivered", output)
+
+    def test_invalid_missing_deleted_untracked_directory_and_symlink_targets_never_post(self):
+        deleted = "skills/mt/deleted.md"
+        self.commit({deleted: "previous"})
+        self.commit({deleted: None, "skills/mt/directory.md/child.md": "nested"})
+        (self.repo / "skills/mt/untracked.md").write_text("not committed")
+        (self.repo / "skills/mt/link.md").symlink_to("recovery.md")
+        self.git("add", "skills/mt/link.md")
+        self.git("commit", "-m", "Synthetic symlink")
+        bad = ["", "../skills/mt/recovery.md", "/skills/mt/recovery.md", "skills/mt/../recovery.md",
+               "skills//mt/recovery.md", "skills/mt/./recovery.md", "skills/mt/*.md",
+               "skills/mt/recovery.md\n", "skills/mt/recovery.md;touch-x", "skills\\mt\\recovery.md",
+               "skills/mt/README.md", "skills/mt/references.md", "skills/templates/a.md",
+               "skills/mt/missing.md", deleted, "skills/mt/untracked.md", "skills/mt/directory.md",
+               "skills/mt/link.md", "docs/not-a-guide.md"]
+        for path in bad:
+            with self.subTest(path=path), self.assertRaises(ValueError), \
+                 mock.patch.object(delivery, "post") as post, \
+                 mock.patch.object(delivery, "read_work_list") as read, \
+                 mock.patch.object(delivery.Path, "cwd", return_value=self.repo):
+                delivery.main(["--only-path", path, "--send"])
+            post.assert_not_called()
+            read.assert_not_called()
+
+    def test_incompatible_modes_and_empty_since_fail_before_any_io(self):
+        for args in (["--only-path", self.path, "--work-list"],
+                     ["--only-path", self.path, "--since", self.base],
+                     ["--only-path", self.path, "--lookback-days", "7"],
+                     ["--since", "", "--work-list", "--send"],
+                     ["--since", "   ", "--work-list", "--send"]):
+            with self.subTest(args=args), mock.patch.object(delivery, "git") as git, \
+                 mock.patch.object(delivery, "read_work_list") as read, \
+                 mock.patch.object(delivery, "post") as post, redirect_stdout(io.StringIO()), \
+                 mock.patch("sys.stderr", new_callable=io.StringIO), self.assertRaises(SystemExit):
+                delivery.main(args)
+            git.assert_not_called()
+            read.assert_not_called()
+            post.assert_not_called()
 
 
 class DeliveryVerificationTests(unittest.TestCase):

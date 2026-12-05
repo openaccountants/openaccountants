@@ -392,7 +392,7 @@ class FigureReaderReliability(unittest.TestCase):
                + b'Synthetic challenge 25%. ' * 30 + b'\n200')
         for figure in ['25%', '1,850', '$35,000']:
             with self.subTest(figure=figure), mock.patch.dict(rs._cache, {}, clear=True), \
-                    mock.patch.object(rs.subprocess, 'run', return_value=mock.Mock(stdout=raw)) as fetch:
+                    mock.patch.object(rs.subprocess, 'run', return_value=mock.Mock(stdout=raw, returncode=0)) as fetch:
                 n, misses, unavailable = rs.check_text(row(figure))
                 self.assertEqual((n, misses, len(unavailable)), (1, [], 1))
                 rs.fetch(URL)
@@ -403,7 +403,7 @@ class FigureReaderReliability(unittest.TestCase):
                     b'<title>Radware Page</title>Ordinary legal provision.']:
             raw += b'The rate is 24%. ' * 40 + b'\n200'
             with mock.patch.dict(rs._cache, {}, clear=True), \
-                    mock.patch.object(rs.subprocess, 'run', return_value=mock.Mock(stdout=raw)):
+                    mock.patch.object(rs.subprocess, 'run', return_value=mock.Mock(stdout=raw, returncode=0)):
                 n, misses, unavailable = rs.check_text(row('25%'))
                 self.assertEqual((n, len(misses), unavailable), (1, 1, []))
 
