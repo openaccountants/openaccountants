@@ -184,17 +184,17 @@ expected:
 
 | Source / actual selected scope | URL | Read on |
 |---|---|---|
-| Read for aED coordinated LTVA: selected complete ordinary articles and Annex A–C; informative edition, not entire-law/later-amender absence proof | https://pfi.public.lu/dam-assets/pdf/legislation/tva/loi/loi-tva-2026-01-01.pdf | 2026-12-05 |
-| Read for aED publication identity for the coordinated edition | https://pfi.public.lu/fr/publications/textes-de-loi/tva010126.html | 2026-12-05 |
+| Read for AED coordinated LTVA: selected complete ordinary articles and Annex A–C; informative edition, not entire-law/later-amender absence proof | https://pfi.public.lu/dam-assets/pdf/legislation/tva/loi/loi-tva-2026-01-01.pdf | 2026-12-05 |
+| Read for AED publication identity for the coordinated edition | https://pfi.public.lu/fr/publications/textes-de-loi/tva010126.html | 2026-12-05 |
 | Read for authentic law amendment: selected ordinary/SME/rate/effect clauses | https://legilux.public.lu/eli/etat/leg/loi/2024/12/20/a574/jo | 2026-12-05 |
-| Read for aED SME ordinary method and identified effect | https://pfi.public.lu/fr/professionnel/tva/sme.html | 2026-12-05 |
-| Read for aED national-rate guidance, subject to actual statute/category conditions | https://pfi.public.lu/fr/professionnel/tva/taxe-valeur-ajoutee/taux-nationaux-applicables.html | 2026-12-05 |
-| Read for aED tax-debtor guidance | https://pfi.public.lu/fr/professionnel/tva/taxe-valeur-ajoutee/debiteur-taxe.html | 2026-12-05 |
-| Read for aED returns/frequency guidance | https://pfi.public.lu/fr/professionnel/tva/en-cours-activite-economique/declarations-tva.html | 2026-12-05 |
-| Read for aED payment identification/period guidance | https://pfi.public.lu/fr/professionnel/tva/en-cours-activite-economique/au-sujet-paiement-taxe.html | 2026-12-05 |
-| Read for aED recap guidance | https://pfi.public.lu/fr/professionnel/tva/en-cours-activite-economique/etat-recapitulatif.html | 2026-12-05 |
-| Read for guichet ordinary return guidance | https://guichet.public.lu/fr/entreprises/fiscalite/impots-benefices/tva/declarations/declaration-tva.html | 2026-12-05 |
-| Read for guichet detailed recap method | https://guichet.public.lu/fr/entreprises/fiscalite/impots-benefices/tva/declarations/etats-recapitulatifs.html | 2026-12-05 |
+| Read for AED SME ordinary method and identified effect | https://pfi.public.lu/fr/professionnel/tva/sme.html | 2026-12-05 |
+| Read for AED national-rate guidance, subject to actual statute/category conditions | https://pfi.public.lu/fr/professionnel/tva/taxe-valeur-ajoutee/taux-nationaux-applicables.html | 2026-12-05 |
+| Read for AED tax-debtor guidance | https://pfi.public.lu/fr/professionnel/tva/taxe-valeur-ajoutee/debiteur-taxe.html | 2026-12-05 |
+| Read for AED returns/frequency guidance | https://pfi.public.lu/fr/professionnel/tva/en-cours-activite-economique/declarations-tva.html | 2026-12-05 |
+| Read for AED payment identification/period guidance | https://pfi.public.lu/fr/professionnel/tva/en-cours-activite-economique/au-sujet-paiement-taxe.html | 2026-12-05 |
+| Read for AED recap guidance | https://pfi.public.lu/fr/professionnel/tva/en-cours-activite-economique/etat-recapitulatif.html | 2026-12-05 |
+| Read for Guichet ordinary return guidance | https://guichet.public.lu/fr/entreprises/fiscalite/impots-benefices/tva/declarations/declaration-tva.html | 2026-12-05 |
+| Read for Guichet detailed recap method | https://guichet.public.lu/fr/entreprises/fiscalite/impots-benefices/tva/declarations/etats-recapitulatifs.html | 2026-12-05 |
 | Read for filing regulation original: selected surviving acquisition/import clauses; old chapter replaced | https://legilux.public.lu/eli/etat/leg/rgd/1992/12/23/n4/jo | 2026-12-05 |
 | Read for full selected replacement filing/data and recap clauses | https://legilux.public.lu/eli/etat/leg/rgd/2013/03/29/n1/jo | 2026-12-05 |
 | Read for filing compliance/authorisation/notice amendments | https://legilux.public.lu/eli/etat/leg/rgd/2014/12/19/n10/jo | 2026-12-05 |
