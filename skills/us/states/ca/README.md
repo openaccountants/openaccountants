@@ -33,6 +33,7 @@ Calendar tax year for individuals. Income tax authority: the Franchise Tax Board
 | VAT / sales and use tax | california-sales-tax | checked against the law |
 | VAT, crypto and digital assets (crypto sales and swaps, goods paid in crypto, NFTs, 2027 digital products) | ca-crypto-sales-tax | accountant-reviewed |
 | SC and PR, payroll withholding, SDI and unemployment insurance | ca-payroll | checked against the law |
+| IT-CORP and IT-IND, New Employment Credit (wind-down, carryover, recapture) | ca-new-employment-credit | accountant-reviewed |
 | XB, cross-border and residency | ca-residency-leaving-california | checked against the law |
 | Workflow, freelancer intake | us-ca-freelance-intake | checked against the law |
 | Workflow, federal and California assembly | us-ca-return-assembly | checked against the law |
