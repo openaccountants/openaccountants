@@ -407,7 +407,10 @@ def _es_cardinal(words):
 
 # Consume the whole Spanish numeric run, even when malformed, before generic
 # integer-word matching can mistake its fractional tail for a separate rate.
-_ES_DECIMAL_TOKEN = r"(?:" + _ES_TOKEN + r"|\d[\w.,]*|(?:punto|coma)\d[\w.,]*)"
+# The digit runs are possessive (*+): a digit run may itself hold commas, and commas
+# also separate tokens, so without it a long run of numbers (a tax table) has
+# exponentially many readings and the check never finishes.
+_ES_DECIMAL_TOKEN = r"(?:" + _ES_TOKEN + r"|\d[\w.,]*+|(?:punto|coma)\d[\w.,]*+)"
 _ES_DECIMAL_PERCENT_RE = re.compile(
     r"(?<![\w.,-])(?P<phrase>" + _ES_DECIMAL_TOKEN + r"(?:[\s,-]+" + _ES_DECIMAL_TOKEN
     + r")*)(?![\w-])\s+por\s+(?P<unit>ciento\w*)", re.I)
@@ -417,6 +420,8 @@ def spanish_decimal_percent_values_and_text(text):
     """Literal Spanish word decimals, retaining leading fractional zeroes."""
     values = set()
     text = _strip_accents(text)
+    if not re.search(r"\spor\s+ciento", text, re.I):
+        return values, text  # no Spanish percentage on the page: nothing to read
 
     def replace(match):
         phrase = match.group('phrase').lower()
