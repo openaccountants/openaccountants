@@ -268,7 +268,7 @@ For a qualifying EU/EEA destination with equivalent mutual tax-debt recovery ass
 
 **Outcome hold.** All original years, financial facts and oa-check blocks are preserved. These are conditional worksheets: the actual cost classification, car transition, reduced-rate eligibility, loss availability and minimum-tax conditions remain unverified. Correct arithmetic does not establish either final payable amount or filing date. Check this point with one of our partner accountants.
 
-These invented worksheets retain every original financial input. The full PLN 20,000 add-back in Example 1 is conditional on the expenditure actually being representation; client hospitality alone does not prove that classification. Its reported PLN 45,000 accounting depreciation is a given input, not a statutory annual depreciation calculation.
+These invented worksheets retain every original financial input. The full PLN 20,000 add-back in Example 1 is conditional on the expenditure actually being representation; client hospitality alone does not prove that classification. Its reported PLN 45,000 accounting depreciation is a given input, not a statutory annual depreciation calculation. The cap worksheet gives its stated result only if independently determined tax depreciation before the value cap also equals that PLN 45,000. If the tax schedule differs from the book charge, reconcile the difference first and then apply the cap to the qualifying tax charge (art. 15(6), 16(1)(4), 16a–16m).
 
 ### Example 1: a trading sp. z o.o. at 19%
 
