@@ -6,6 +6,7 @@ the link of the row above), every dollar-style amount and every percentage in th
 must appear on one of the pages linked in that row. Pages are fetched with curl;
 PDFs go through pdftotext, Excel files are read from their XML. A page that cannot be
 read (blocked, empty, image only) is reported as UNREADABLE, never as a miss.
+Either a missing figure or an unreadable row fails the check.
 
 Worked-case arithmetic is not checked here: check-examples.py recomputes it.
 A figure the page does not print but that follows from it (half of a joint threshold,
@@ -21,6 +22,7 @@ Writes a markdown report to $GITHUB_STEP_SUMMARY when set.
 import html
 import io
 import json
+import math
 import os
 import re
 import subprocess
@@ -37,7 +39,13 @@ IDENT_RE = re.compile(
     r"form|line|schedule|pub\.?|publication|notice|rev\. ?proc\.?|rev\. ?rul\.?|act|chapter|ch\.|p\.l\.|"
     r"public law|regulation|reg\.|no\.)\s*[\d.\-:()a-z]+"
 )
-FIG_RE = re.compile(r"\$\s?\d[\d,]*(?:\.\d+)?|\b\d{1,3}(?:,\d{3})+(?:\.\d+)?\b|\b\d+(?:\.\d+)?\s?%")
+# A word suffix must not force a grouped decimal back to its integer prefix.
+# Reject a continuation of the numeric run, but retain ordinary prose punctuation.
+FIG_RE = re.compile(
+    r"\$\s?\d[\d,]*(?:\.\d+)?|"
+    r"(?<![\w.,])\d{1,3}(?:,\d{3})+(?:\.\d+)?(?!\d|[.,]\d)|"
+    r"(?<![\w.,])\d+(?:[.,]\d+)?\s?%"
+)
 NUM_RE = re.compile(r"\d[\d.,]*\d|\d")
 
 
@@ -68,7 +76,9 @@ def figures(row):
 
 
 def _value(s):
-    s = s.replace("$", "").replace(",", "").replace("%", "").strip()
+    percent = s.rstrip().endswith("%")
+    s = s.replace("$", "").replace("%", "").strip()
+    s = s.replace(",", ".") if percent else s.replace(",", "")
     try:
         return float(s)
     except ValueError:
@@ -78,6 +88,58 @@ def _value(s):
 # A space, no-break space or thin space between digit groups ("1 234,56").
 # A space, no-break space, thin space or apostrophe between digit groups ("1 234,56", Swiss "80'000").
 GROUP_SPACE_RE = re.compile(r"(?<=\d)[ \u00a0\u202f\u2009'\u2019](?=\d{3}\b)")
+
+_LEK_GROUP_SPACE = r"[ \u00a0\u202f\u2009]"
+_WRAPPED_LEK_LEFT = re.compile(
+    r"(?P<prose>.*?)\bderi" + _LEK_GROUP_SPACE + r"në"
+    + _LEK_GROUP_SPACE + r"(?P<head>.*)", re.I)
+_WRAPPED_LEK_RIGHT = re.compile(
+    r"(?P<tail>[0-9]+(?:" + _LEK_GROUP_SPACE + r"[0-9]+)*)"
+    + _LEK_GROUP_SPACE + r"lek(?:ë)?" + _LEK_GROUP_SPACE + r"(?P<prose>.+)", re.I)
+
+
+def wrapped_lek_money_values(text):
+    """One grouped integer wrapped within a continuous Albanian money phrase.
+
+    Require prose around 'deri në ... lekë', one unindented continuation and
+    no column/list clues. This bounded lexical guard is not universal PDF
+    paragraph/cell provenance. Never rewrite text or join other numeric lines.
+    """
+    values = set()
+    lines = text.split("\n")
+    for left, right in zip(lines, lines[1:]):
+        left = left.removesuffix("\r").lstrip(" \u00a0\u202f\u2009")
+        right = right.removesuffix("\r")
+        if (any(c in left + right for c in "\t\r\f\v\u2028\u2029|:")
+                or re.search(_LEK_GROUP_SPACE + r"{2,}", left + right)):
+            continue
+        first = _WRAPPED_LEK_LEFT.fullmatch(left)
+        last = _WRAPPED_LEK_RIGHT.fullmatch(right)
+        if not first or not last:
+            continue
+        before, after = first['prose'], last['prose']
+        if (not re.match(r"[^\W\d_]", before) or not re.match(r"[^\W\d_]", after)
+                or re.search(r"[\d+\-\u2212]", before)
+                or len(re.findall(r"[^\W\d_]{2,}", before)) < 2
+                or len(re.findall(r"[^\W\d_]{2,}", after)) < 2):
+            continue
+        head, tail = first['head'], last['tail']
+        if not re.fullmatch(r"[1-9][0-9]{0,2}(?:" + _LEK_GROUP_SPACE + r"[0-9]{3})+", head):
+            continue
+        groups = re.split(_LEK_GROUP_SPACE, head) + re.split(_LEK_GROUP_SPACE, tail)
+        if any(len(group) != 3 for group in groups[1:]):
+            continue
+        digits = ''.join(groups)
+        if len(digits) > len(str(2**53 - 1)):
+            continue
+        value = int(digits)
+        number = float(value)
+        # The caller rounds to six decimals. Reject integers whose float spacing
+        # can swallow that resolution, as well as non-exact integer conversions.
+        if not math.isfinite(number) or int(number) != value or math.ulp(number) >= 1e-6:
+            continue
+        values.add(value)
+    return values
 
 
 # Laws often write a rate in words ("twenty per cent", "centoventi per cento",
@@ -178,6 +240,13 @@ _HALF_PERCENT_RE = re.compile(
 _SCALED_NUMBER_RE = re.compile(
     r"(?<![\w.,])(?P<number>(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)"
     r"\s+(?P<scale>million|billion)\b", re.IGNORECASE)
+# German statutes use a decimal comma and the plural "Millionen". Keep the
+# complete coefficient so "12,5 Millionen" never supplies a five-million suffix.
+_GERMAN_MILLIONS_RE = re.compile(
+    r"(?<![\w.,+\-\u2212])(?P<number>\d[\d., \u00a0\u202f\u2009'\u2019]*?)\s+Millionen\b",
+    re.IGNORECASE)
+_GERMAN_MILLION_COEFFICIENT_RE = re.compile(
+    r"(?:\d{1,3}(?:\.\d{3})+|\d{1,3}(?:[ \u00a0\u202f\u2009'\u2019]\d{3})+|\d+)(?:,\d+)?")
 # Consume the complete number-word run before looking it up: an unsupported
 # "one thousand fifteen million" must never match its "fifteen million" suffix.
 _MONEY_CARDINALS = {re.sub(r'[\s-]+', ' ', w): n for n in range(1, 1000) for w in _en(n)}
@@ -209,7 +278,7 @@ def _zh_number(s):
 
 def word_percent_values(page_text):
     """Rates the page writes in words, as numbers (20 for "twenty per cent")."""
-    vals = set()
+    vals, page_text = spanish_decimal_percent_values_and_text(page_text)
     for m in _WORD_RE.finditer(_strip_accents(page_text)):
         vals.add(float(_WORD_VALUES[m.group(1).lower()]))
     for m in _HALF_PERCENT_RE.finditer(page_text):
@@ -252,6 +321,202 @@ def word_money_values(page_text):
             vals.add(whole * (1_000_000 if scale == 'million' else 1_000_000_000))
     return vals
 
+
+# A fraction coefficient must name a supported financial base, not an arbitrary
+# noun that might be a unit quantity. A complete base ends at punctuation/end or
+# a supported relative/prepositional continuation; 'benefit units' is not one.
+_HALF_FINANCIAL_BASE_RE = re.compile(
+    r'\s+of\s+(?:(?:a|an|the|such|that|those|these|any|each|its|their|your)\s+)?'
+    r'(?:(?:social[\s-]+security\s+)?benefits?|'
+    r'(?:(?:modified\s+)?adjusted\s+gross\s+|gross\s+|taxable\s+)?income|excess|AGI|tax)\b'
+    r'(?=\s*(?:$|[.,;:)\]]|(?:received|described|paid|withheld|due|for|from|during|in|on|of|that|which)\b))',
+    re.I)
+
+
+def half_fraction_percent_values(page_text):
+    """Literal 'one-half of <financial base>', only for percentage claims.
+
+    Reuse the complete English number-word run to reject a smaller suffix in
+    unsupported compounds. Unsupported objects remain misses; there is no
+    arbitrary-unit inference or general fraction/arithmetic evaluation.
+    """
+    import unicodedata
+    vals = set()
+    for match in _WORD_MONEY_RE.finditer(page_text):
+        prefix = page_text[max(0, match.start() - 80):match.start()]
+        phrase = match['phrase']
+        # A clause's ', plus one-half of ...' is an additive term, not a
+        # malformed compound cardinal. Do not strip arbitrary numeric prefixes.
+        if re.search(r'[,;:]\s*$', prefix):
+            phrase = re.sub(r'^plus\s+', '', phrase, flags=re.I)
+        if not re.fullmatch(r'one(?:[ \u00a0\u202f\u2009]+|-)half', phrase, re.I):
+            continue
+        last = prefix.rstrip()[-1:]
+        if (_WORD_MONEY_IDENTIFIER_RE.search(prefix)
+                or (last and unicodedata.category(last) == 'Sc')
+                or re.search(r'(?:\d[\w.,]*[\s.,+\-\u2212]*|[+/\-\u2212]\s*)$', prefix)
+                or re.search(r'\b' + _MONEY_TOKEN + r'\s+of\s+(?:(?:a|an|the)\s+)?$', prefix, re.I)):
+            continue
+        if not _HALF_FINANCIAL_BASE_RE.match(page_text, match.end()):
+            continue
+        vals.add(50.0)
+    return vals
+
+
+class PageValues(set):
+    """Keep the narrow evidence needed for fraction and decimal-ratio matching.
+
+    Ordinary values retain the existing untyped literal contract. A new word
+    fraction never enters that set, and an explicitly labelled percentage is
+    not also evidence of a bare decimal ratio one hundred times as large.
+    """
+    def __init__(self, values=(), *, ratio_values=(), fraction_percents=()):
+        super().__init__(values)
+        self.ratio_values = set(ratio_values)
+        self.fraction_percents = set(fraction_percents)
+
+
+_NUMERIC_PERCENT_SUFFIX_RE = re.compile(r'\s*(?:%|' + PERCENT_WORDS + r'\b)', re.I)
+
+
+
+# Spanish statutory money amounts: consume the whole cardinal before the unit,
+# including unsupported tokens, so a malformed compound cannot match a suffix.
+_ES_UNITS = dict(zip("cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciseis diecisiete dieciocho diecinueve".split(), range(20)))
+_ES_UNITS.update({"un": 1})
+_ES_SMALL = {w: n for n in range(1, 100) for w in _es(n)} | _ES_UNITS
+_ES_HUNDREDS = dict(zip("cien ciento doscientos trescientos cuatrocientos quinientos seiscientos setecientos ochocientos novecientos".split(), [100, 100, 200, 300, 400, 500, 600, 700, 800, 900]))
+# Feminine hundreds agree with unidades de inversión in Mexican statutes.
+_ES_HUNDREDS.update(dict(zip(
+    "doscientas trescientas cuatrocientas quinientas seiscientas setecientas ochocientas novecientas".split(),
+    range(200, 1000, 100))))
+_ES_NUMBER_WORDS = set(" ".join(_ES_SMALL).split()) | set(_ES_HUNDREDS) | set("mil millon millones billon billones trillon trillones coma punto menos negativo cero medio media y una veintiuna veintiun".split())
+_ES_TOKEN = "(?:" + "|".join(sorted(_ES_NUMBER_WORDS, key=len, reverse=True)) + ")"
+_ES_MONEY_RE = re.compile(r"(?<!\w)(?P<phrase>" + _ES_TOKEN + r"(?:[\s,-]+" + _ES_TOKEN + r")*)(?![\w-])\s+(?:de\s+)?(?:euros?|pesos?|unidad(?:es)?\s+de\s+inversion)\b", re.I)
+
+
+def _es_cardinal(words):
+    phrase = " ".join(words)
+    if phrase in _ES_SMALL:
+        return _ES_SMALL[phrase]
+    if words and words[0] in _ES_HUNDREDS:
+        h = _ES_HUNDREDS[words[0]]
+        if len(words) == 1:
+            return h if words[0] != "ciento" else None
+        tail = _ES_SMALL.get(" ".join(words[1:]))
+        if words[0] != "cien" and tail and tail < 100:
+            return h + tail
+    return None
+
+
+# Consume the whole Spanish numeric run, even when malformed, before generic
+# integer-word matching can mistake its fractional tail for a separate rate.
+# The digit runs are possessive (*+): a digit run may itself hold commas, and commas
+# also separate tokens, so without it a long run of numbers (a tax table) has
+# exponentially many readings and the check never finishes.
+_ES_DECIMAL_TOKEN = r"(?:" + _ES_TOKEN + r"|\d[\w.,]*+|(?:punto|coma)\d[\w.,]*+)"
+_ES_DECIMAL_PERCENT_RE = re.compile(
+    r"(?<![\w.,-])(?P<phrase>" + _ES_DECIMAL_TOKEN + r"(?:[\s,-]+" + _ES_DECIMAL_TOKEN
+    + r")*)(?![\w-])\s+por\s+(?P<unit>ciento\w*)", re.I)
+
+
+def spanish_decimal_percent_values_and_text(text):
+    """Literal Spanish word decimals, retaining leading fractional zeroes."""
+    values = set()
+    text = _strip_accents(text)
+    if not re.search(r"\spor\s+ciento", text, re.I):
+        return values, text  # no Spanish percentage on the page: nothing to read
+
+    def replace(match):
+        phrase = match.group('phrase').lower()
+        if not re.search(r"\b(?:punto|coma)(?![a-z])", phrase):
+            return match.group()
+        # Always hide a complete decimal run from suffix matching, including
+        # malformed syntax. Never turn 'menos uno punto ...' into a positive rate.
+        prefix = text[max(0, match.start() - 80):match.start()]
+        if (match.group('unit').lower() != 'ciento' or '-' in phrase or re.search(r'\d', phrase)
+                or re.search(r"(?:\d[\s,.-]*|[+\-\u2212]\s*|\b(?:articulo|seccion|capitulo)\s*)$", prefix)):
+            return ' '
+        words = phrase.split()
+        if words and words[0] == 'y':
+            words = words[1:]
+        separators = [i for i, word in enumerate(words) if word in ('punto', 'coma')]
+        if len(separators) != 1:
+            return ' '
+        i = separators[0]
+        whole, fraction = _es_cardinal(words[:i]), words[i + 1:]
+        zeros = 0
+        while fraction and fraction[0] == 'cero':
+            zeros += 1
+            fraction = fraction[1:]
+        tail = _es_cardinal(fraction) if fraction else 0
+        places = zeros + (len(str(tail)) if fraction else 0)
+        if whole is not None and tail is not None and 1 <= places <= 6:
+            values.add(round(float(Decimal(whole) + Decimal(tail) / 10**places), 6))
+        return ' '
+
+    return values, _ES_DECIMAL_PERCENT_RE.sub(replace, text)
+
+
+def spanish_money_values(text):
+    values = set()
+    text = _strip_accents(text).lower()
+    for match in _ES_MONEY_RE.finditer(text):
+        prefix = text[max(0, match.start() - 80):match.start()]
+        if re.search(r"(?:\d[\s,.-]*|[+\-\u2212]\s*|\b(?:articulo|seccion|capitulo)\s*)$", prefix):
+            continue
+        words = re.sub(r"[\s,]+", " ", match.group("phrase")).split()
+        total, last = 0, 10**12
+        valid = True
+        for scale, multiplier in (("millon", 1_000_000), ("millones", 1_000_000), ("mil", 1000)):
+            if scale not in words:
+                continue
+            i = words.index(scale)
+            n = _es_cardinal(words[:i]) if i else (1 if scale in ("millon", "mil") else None)
+            if n is None or n <= 0 or multiplier >= last or (scale == "millon" and n != 1) or (scale == "millones" and n < 2):
+                valid = False
+                break
+            total += n * multiplier
+            last, words = multiplier, words[i + 1:]
+        if words:
+            tail = _es_cardinal(words)
+            if tail is None or tail >= last:
+                valid = False
+            else:
+                total += tail
+        if valid and total > 0:
+            values.add(total)
+    return values
+
+
+def spaced_cent_values(text):
+    """PDF form constants such as '7 455 70', never joined across lines/columns.
+
+    Consume and validate the entire run. Adjacent constants on a form line are
+    accepted only when every group has an unambiguous thousands/cents shape.
+    """
+    values = set()
+    for match in re.finditer(r"(?<![\d.,])\d+(?:[ \u00a0\u202f\u2009]\d+)+(?![\d.,])", text):
+        groups = re.split(r"[ \u00a0\u202f\u2009]", match.group())
+        parsed = set()
+        i = 0
+        while i < len(groups):
+            whole = groups[i]
+            if not 1 <= len(whole) <= 3 or (whole.startswith("0") and whole != "0"):
+                break
+            i += 1
+            thousands = 0
+            while i < len(groups) and len(groups[i]) == 3:
+                whole += groups[i]
+                thousands += 1
+                i += 1
+            if i == len(groups) or len(groups[i]) != 2 or (not thousands and whole != "0"):
+                break
+            parsed.add(float(whole + "." + groups[i]))
+            i += 1
+        else:
+            values |= parsed
+    return values
 
 # Consume entire Korean Arabic-number compounds, including unsupported units,
 # before parsing. A malformed "1경5억원" must not fall back to "5억원".
@@ -327,27 +592,99 @@ def korean_values_and_text(page_text):
     return vals, _KO_MONEY_RE.sub(money, page_text)
 
 
+_AL_SCALES = {'milion': 1_000_000, 'milione': 1_000_000,
+              'miliard': 1_000_000_000, 'miliarde': 1_000_000_000}
+# Unsupported number words/scales are consumed, not parsed: a compound must
+# never supply a smaller, apparently valid Arabic-coefficient suffix.
+_AL_NUMBER_WORDS = (
+    'zero një nje dy tre katër kater pesë pese gjashtë gjashte shtatë shtate '
+    'tetë tete nëntë nente dhjetë dhjete njëmbëdhjetë njembedhjete '
+    'dymbëdhjetë dymbedhjete trembëdhjetë trembedhjete katërmbëdhjetë '
+    'katermbedhjete pesëmbëdhjetë pesembedhjete gjashtëmbëdhjetë '
+    'gjashtembedhjete shtatëmbëdhjetë shtatembedhjete '
+    'tetëmbëdhjetë tetembedhjete nëntëmbëdhjetë nentembedhjete '
+    'njëzet njezet tridhjetë tridhjete dyzet pesëdhjetë pesedhjete '
+    'gjashtëdhjetë gjashtedhjete shtatëdhjetë shtatedhjete tetëdhjetë '
+    'tetedhjete nëntëdhjetë nentedhjete qind njëqind njeqind mijë mije '
+    'milion milionë milione miliard miliardë miliarde bilion bilionë bilione '
+    'trilion trilionë trilione gjysmë gjysme pikë pike presje minus plus '
+    'negativ negative e USD EUR GBP CHF'
+).split()
+_AL_COMPOUND_WORD = (r'(?:[^\W\d_]*(?:qind|dhjet[eë]|mij[eë])|'
+                     r'(?:(?:nj[eë]|dy|tre|kat[eë]r|pes[eë]|gjasht[eë]|shtat[eë]|tet[eë]|n[eë]nt[eë])?'
+                     r'qind|nj[eë]zet|dyzet|(?:tri|pes[eë]|gjasht[eë]|shtat[eë]|tet[eë]|n[eë]nt[eë])'
+                     r'dhjet[eë])[^\W\d_]+)')
+_AL_NUMERIC_PUNCT = r'+\-−.,/%$€£'
+# The same punctuation is consumed before, within and after numeric tokens,
+# and as standalone tokens: whitespace cannot restart a malformed number.
+# Digit-start alphanumeric tokens are consumed too, solely for rejection.
+_AL_NUMBER_TOKEN = (r'(?:[' + _AL_NUMERIC_PUNCT + r']*\d[\w' + _AL_NUMERIC_PUNCT
+                    + r']*|[' + _AL_NUMERIC_PUNCT + r']|(?:'
+                    + '|'.join(re.escape(w) for w in sorted(set(_AL_NUMBER_WORDS), key=len, reverse=True)
+                               if not re.fullmatch(_AL_COMPOUND_WORD, w))
+                    + '|' + _AL_COMPOUND_WORD + r')\b)')
+_AL_MONEY_RUN_RE = re.compile(
+    r'(?<![\w' + _AL_NUMERIC_PUNCT + r'])(?P<phrase>' + _AL_NUMBER_TOKEN
+    + r'(?:\s+' + _AL_NUMBER_TOKEN + r')*)\s+lek(?:ë|e)?\b(?!%)', re.I)
+
+
+def albanian_money_values_and_text(text):
+    """Integer Arabic coefficient + million/billion + explicit Albanian lek unit."""
+    values = set()
+
+    def money(match):
+        phrase = _strip_accents(match.group('phrase')).lower()
+        if not re.search(r'\b(?:milion\w*|miliard\w*|bilion\w*|trilion\w*)\b', phrase):
+            return match.group()  # Ordinary unscaled lek figures keep their existing handling.
+        valid = re.fullmatch(r'([1-9][0-9]*)\s+(milion|milione|miliard|miliarde)', phrase)
+        if valid:
+            try:
+                values.add(int(valid[1]) * _AL_SCALES[valid[2]])
+            except ValueError:
+                pass  # An oversized coefficient must fail closed, not abort source checking.
+        return ' '  # Hide the complete run, including invalid compounds and bare coefficients.
+
+    return values, _AL_MONEY_RUN_RE.sub(money, text)
+
+
 def page_values(page_text):
     """Every number on the page, read the English way (1,234.56) and the European way
     (1.234,56, 1 234,56, 2,25 %), so a page that writes figures with a decimal comma is
     not reported as a miss."""
-    vals, page_text = korean_values_and_text(page_text)
+    wrapped_values = wrapped_lek_money_values(page_text)
+    vals, page_text = albanian_money_values_and_text(page_text)
+    korean, page_text = korean_values_and_text(page_text)
+    vals |= wrapped_values | korean
     page_text = re.sub(r"\.{2,}", " ", page_text)  # dot leaders: "250,400.....3,916.09"
-    found_nums = NUM_RE.findall(page_text) + NUM_RE.findall(GROUP_SPACE_RE.sub("", page_text))
-    for m in found_nums:
-        v = _value(m)
-        if v is not None:
-            vals.add(round(v, 6))
-        try:
-            vals.add(round(float(m.replace(".", "").replace(",", ".")), 6))
-        except ValueError:
-            pass
+    ratio_values = set(vals)
+    for text in (page_text, GROUP_SPACE_RE.sub("", page_text)):
+        for match in NUM_RE.finditer(text):
+            number = match.group()
+            parsed = set()
+            v = _value(number)
+            if v is not None:
+                parsed.add(round(v, 6))
+            try:
+                parsed.add(round(float(number.replace(".", "").replace(",", ".")), 6))
+            except ValueError:
+                pass
+            vals |= parsed
+            if not _NUMERIC_PERCENT_SUFFIX_RE.match(text, match.end()):
+                ratio_values |= parsed
     vals |= word_percent_values(page_text)
-    vals |= word_money_values(page_text)
+    other_values = word_money_values(page_text) | spanish_money_values(page_text) | spaced_cent_values(page_text)
     for m in _SCALED_NUMBER_RE.finditer(page_text):
         multiplier = 1_000_000 if m.group('scale').lower() == 'million' else 1_000_000_000
-        vals.add(round(float(Decimal(m.group('number').replace(',', '')) * multiplier), 6))
-    return vals
+        other_values.add(round(float(Decimal(m.group('number').replace(',', '')) * multiplier), 6))
+    for m in _GERMAN_MILLIONS_RE.finditer(page_text):
+        number = m.group('number').strip()
+        if (not _GERMAN_MILLION_COEFFICIENT_RE.fullmatch(number)
+                or re.search(r"[+\-\u2212][ \u00a0\u202f\u2009]*$", page_text[:m.start()])):
+            continue
+        number = GROUP_SPACE_RE.sub('', number).replace('.', '').replace(',', '.')
+        other_values.add(round(float(Decimal(number) * 1_000_000), 6))
+    return PageValues(vals | other_values, ratio_values=ratio_values | other_values,
+                      fraction_percents=half_fraction_percent_values(page_text))
 
 
 def found(fig, vals):
@@ -356,8 +693,12 @@ def found(fig, vals):
         return True
     if round(v, 6) in vals:
         return True
-    if fig.endswith("%") and round(v / 100, 6) in vals:  # 5.2% written 0.052 (rate sheets)
-        return True
+    if fig.endswith("%"):
+        if round(v, 6) in getattr(vals, 'fraction_percents', ()):
+            return True
+        # 5.2% written as a bare 0.052 (rate sheets), not an explicit 0.052%.
+        if round(v / 100, 6) in getattr(vals, 'ratio_values', vals):
+            return True
     return False
 
 
@@ -477,6 +818,108 @@ def fisconet_text(doc_id):
         return ""
 
 
+RETS_HOST_RE = re.compile(r"^https://www\.retsinformation\.dk(?:/|$)")
+RETS_LTA_RE = re.compile(r"^https://www\.retsinformation\.dk/eli/lta/([0-9]{4})/([0-9]+)(?:#[^\s]*)?$")
+RETS_MAIN_RE = re.compile(r"/static/js/main\.[0-9a-f]+\.js")
+RETS_JS_MESSAGE = "you need to enable javascript to run this app"
+RETS_DENIAL_RE = re.compile(r"access denied|request rejected|verifying your browser|captcha|just a moment", re.I)
+
+
+class RetsHTML(HTMLParser):
+    """Visible text and the observed app's head markers; attributes are not evidence."""
+    def __init__(self):
+        super().__init__()
+        self.in_head = self.in_title = False
+        self.skipped = 0
+        self.bases, self.titles, self.main_scripts, self.text = [], [], [], []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "head":
+            self.in_head = True
+        if self.in_head:
+            if tag == "base":
+                self.bases.append(attrs.get("href"))
+            if tag == "title":
+                self.in_title = True
+            src = attrs.get("src")
+            if tag == "script" and isinstance(src, str) and RETS_MAIN_RE.fullmatch(src):
+                self.main_scripts.append(src)
+        if tag in ("script", "style"):
+            self.skipped += 1
+
+    def handle_endtag(self, tag):
+        if tag == "head":
+            self.in_head = False
+        if tag == "title":
+            self.in_title = False
+        if tag in ("script", "style") and self.skipped:
+            self.skipped -= 1
+
+    def handle_data(self, data):
+        if self.in_title:
+            self.titles.append(data)
+        if not self.skipped:
+            self.text.append(data)
+
+
+def retsinformation_text(url, raw):
+    """Read the observed canonical-lta UI contract, never an alternate after denial."""
+    route = RETS_LTA_RE.fullmatch(url)
+    page = RetsHTML()
+    page.feed(raw.decode("utf-8", "replace"))
+    if (not route or page.bases != ["/"] or len(page.main_scripts) != 1
+            or "".join(page.titles).strip() != "Retsinformation"
+            or RETS_DENIAL_RE.search(" ".join(page.text))
+            or " ".join(" ".join(page.text).split()) !=
+               "Retsinformation You need to enable JavaScript to run this app."):
+        return ""
+    # Publisher main.7ed0f344.js (4 Dec 2026): POST api/document/ + canonical ELI,
+    # non-raw mode. No redirects or alternate endpoint after a failed request.
+    endpoint = "https://www.retsinformation.dk/api/document/eli/lta/" + "/".join(route.groups())
+    try:
+        response = subprocess.run([
+            "curl", "-s", "-m", "45", "-A", "Mozilla/5.0 (OpenAccountants figure check)",
+            "-H", "Accept: application/json", "-H", "Content-Type: application/json",
+            "--data", '{"isRawHtml":false}', "-w", "\n%{http_code}", endpoint,
+        ], capture_output=True)
+        if response.returncode or not response.stdout[-3:].startswith(b"2"):
+            return ""
+        records = json.loads(response.stdout[:-4])
+        if not isinstance(records, list) or len(records) != 1 or not isinstance(records[0], dict):
+            return ""
+        document = records[0]
+        if type(document.get("id")) is not int or document["id"] <= 0:
+            return ""
+        items = document.get("metadata")
+        if not isinstance(items, list):
+            return ""
+        metadata = {}
+        for item in items:
+            if (not isinstance(item, dict) or not isinstance(item.get("displayName"), str)
+                    or not isinstance(item.get("displayValue"), str) or item["displayName"] in metadata):
+                return ""
+            metadata[item["displayName"]] = item["displayValue"]
+        # These are actual publisher identity fields, not digits parsed from a title.
+        if (metadata.get("Forskriftens nummer") != route[2]
+                or metadata.get("År for udstedelse") != route[1]
+                or metadata.get("Offentliggjort i (publiceringsmedie)") != "Lovtidende A"
+                or not document.get("accessionNumber")
+                or metadata.get("Accession") != document["accessionNumber"]):
+            return ""
+        native = document.get("documentHtml")
+        if not isinstance(native, str):
+            return ""
+        body = RetsHTML()
+        body.feed(native)
+        text = " ".join(body.text)
+        if body.main_scripts or RETS_JS_MESSAGE in text.lower() or RETS_DENIAL_RE.search(text):
+            return ""
+        return text if len(text.strip()) >= 400 else ""
+    except (ValueError, TypeError, OSError, subprocess.SubprocessError):
+        return ""
+
+
 def fetch(url):
     """Return page text, or None when the page cannot be read."""
     if url in _cache:
@@ -489,15 +932,30 @@ def fetch(url):
     headers = []
     if "boe.es/datosabiertos/" in url:  # the BOE open-data API answers 400 without it
         headers = ["-H", "Accept: application/xml"]
-    r = subprocess.run(["curl", "-sL", "-m", "45", "-A", "Mozilla/5.0 (OpenAccountants figure check)",
-                        *headers, "-w", "\n%{http_code}", url], capture_output=True)
+    try:
+        r = subprocess.run(["curl", "-s" if RETS_HOST_RE.match(url) else "-sL", "-m", "45", "-A", "Mozilla/5.0 (OpenAccountants figure check)",
+                            *headers, "-w", "\n%{http_code}", url], capture_output=True)
+    except (OSError, subprocess.SubprocessError):
+        if not RETS_HOST_RE.match(url):
+            raise
+        _cache[url] = None
+        return None
     raw, code = r.stdout[:-4], r.stdout[-3:].decode("ascii", "replace")
     # Wettenbank serves its Anubis browser check with HTTP 200 and enough text
     # to pass the length check. Its figures are not evidence from the statute.
     browser_check = (re.search(
         rb"(?is)<title\b[^>]*>\s*Even geduld\s*-\s*Wettenbank\s*</title>", raw)
         and b"anubis" in raw.lower())
-    text = read_bytes(raw) if code.startswith("2") and not browser_check else ""
+    radware_check = (re.search(rb"(?is)<title\b[^>]*>\s*Radware Page\s*</title>", raw)
+                     and b"verifying your browser before proceeding" in raw.lower())
+    rets_shell = RETS_HOST_RE.match(url) and (
+        RETS_LTA_RE.fullmatch(url) or RETS_JS_MESSAGE.encode() in raw.lower()
+        or re.search(rb"(?is)<title\b[^>]*>\s*Retsinformation\s*</title>", raw))
+    if rets_shell:
+        text = (retsinformation_text(url, raw)
+                if not r.returncode and code.startswith("2") and not (browser_check or radware_check) else "")
+    else:
+        text = read_bytes(raw) if code.startswith("2") and not (browser_check or radware_check) else ""
     _cache[url] = text if len(text) >= 400 else None
     return _cache[url]
 
@@ -515,7 +973,10 @@ def check_text(text, fetcher=fetch):
         if not readable:
             unreadable.append((urls, row))
             continue
-        vals = set().union(*(page_values(p) for p in readable))
+        evidence = [page_values(p) for p in readable]
+        vals = PageValues(set().union(*evidence),
+                          ratio_values=set().union(*(p.ratio_values for p in evidence)),
+                          fraction_percents=set().union(*(p.fraction_percents for p in evidence)))
         derived = bool(re.search(r"(?i)\b(derived|computed)\b|in words on the page", row))
         for f in figs:
             if _value(f) == 0 or derived:
@@ -537,13 +998,14 @@ def changed_files():
 
 def main(argv):
     files = changed_files() if "--changed-only" in argv else [a for a in argv if not a.startswith("--")]
-    lines, total_miss = ["## Row-by-row figure check", ""], 0
+    lines, total_miss, total_unreadable = ["## Row-by-row figure check", ""], 0, 0
     for f in files:
         text = open(f, encoding="utf-8", errors="replace").read()
         if re.search(r"(?m)^reviewed_by:", text.split("\n---", 1)[0]):
             continue
         n, misses, unreadable = check_text(text)
         total_miss += len(misses)
+        total_unreadable += len(unreadable)
         lines.append(f"**{f}**: {n} rows checked, {len(misses)} figure(s) not found on the linked page, "
                      f"{len(unreadable)} row(s) whose page could not be read")
         for fig, urls, row in misses:
@@ -555,12 +1017,13 @@ def main(argv):
         lines.append("No changed skill files.")
     lines.append(f"Total misses: {total_miss}. A miss is a figure that is not on the page its row links to: "
                  "fix the figure or the link, or write the figure the way the page writes it.")
+    lines.append(f"Total unreadable rows: {total_unreadable}. Unreadable evidence must be resolved before publication.")
     report = "\n".join(lines)
     print(report)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as fh:
             fh.write(report + "\n")
-    return 1 if total_miss else 0
+    return 1 if total_miss or total_unreadable else 0
 
 
 if __name__ == "__main__":
