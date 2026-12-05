@@ -63,6 +63,7 @@ Actual selected readings for this revision were completed on 4–5 December 2026
 | Researcher and key-employee scheme: minimum monthly pay for key employees (KSL § 48 E(3) no. 3), plus ATP | DKK 65,400 (DKK 78,000 in 2025) | 2026 | https://info.skat.dk/data.aspx?oid=1977289 |
 | Fee for each provisional estimate (foreløbig fastsættelse) when a month is not reported | DKK 1,400 | 2026 | https://skat.dk/erhverv/ansatte-og-loen/indberet-loen-eindkomst/saadan-indberetter-du-loen-eindkomst |
 | Interest on late A-tax and AM-bidrag (Skattekonto) | 0.95% a month (basis rate 0.1% plus 0.85 points) | 2026 | https://skat.dk/en-us/businesses/payment-and-the-tax-account-skattekontoen/payments-to-your-tax-account and https://info.skat.dk/data.aspx?oid=2459995 |
+| Published ATP-specific January–June interest rate; endpoint qualification below | 9.75% a year | 2026 | https://virk.dk/vejledning/atp/atp-arbejdsgiver/ |
 | Interest on late ATP (Samlet Betaling), 1 July–31 December only | 10.00% a year | 2026 | https://virk.dk/vejledning/samlet-betaling/sb-arbejdsgiver/ |
 | Interest on late holiday pay to FerieKonto | 1.5% per started month | 2026 | https://www.retsinformation.dk/eli/lta/2024/152 (§ 31(3)) |
 
@@ -142,8 +143,10 @@ Tax-account payments cannot be earmarked: the oldest open entries not under coll
 | Tax withheld but not paid over | The employer is liable for the amount withheld | KSL § 69(2) |
 | Failing to withhold A-tax or AM-bidrag, intentionally or through gross negligence | Fine; the statute sets no fixed amount. With intent to evade tax or other aggravating circumstances, up to 1 year 6 months in prison | KSL § 74(1) no. 1 and § 74(2) |
 | Reminder fee on an unpaid tax account balance | DKK 65; DKK 160 from 14 September 2026 | skat.dk, Payments to your tax account |
-| ATP paid late | 10.00% annual only 1 July–31 December 2026, from due date to receipt. No usable January–June charge or later rate supplied | https://virk.dk/vejledning/samlet-betaling/sb-arbejdsgiver/ |
+| ATP paid late | The ATP employer page publishes 9.75% a year for its January–June 2026 interval. The separate Samlet Betaling page publishes 10.00% for 1 July–31 December 2026. Interest runs from the payment deadline until payment is received; the endpoint qualification below controls any boundary-dependent charge | https://virk.dk/vejledning/atp/atp-arbejdsgiver/ ; https://virk.dk/vejledning/samlet-betaling/sb-arbejdsgiver/ |
 | Holiday pay paid late to FerieKonto | Interest of 1.5% per started month from the due date | Ferieloven § 31(3) |
+
+The 9.75% entry is an ATP-specific published rate reference. Its source’s exact period-end date requires clarification before a calculation that depends on that boundary; this Guide supplies no replacement endpoint, day-count convention or assessed interest amount. Keep the separate H2 Samlet rate within its stated interval.
 
 Tax-account interest is daily calculated and monthly booked on principal plus fees, without interest on interest, and is not deductible. Only after registered business cessation is that portion of a debit at most DKK 200 outside interest. This is not an annual residual-tax surcharge. OPK 8 permits discretionary special-circumstances remission within its actual population and delegates further rules in 8(5); holiday-law 31(3) has its own discretion. No actual waiver is awarded.
 
@@ -288,7 +291,7 @@ Actual selected reading dates and editions follow; these are not whole-law or li
 | Read for the points the body cites to it: eIndkomst reporting guide 8.4.1 (field 19 free car, field 20 free phone, couple's threshold DKK 4,600) | https://info.skat.dk/data.aspx?oid=2395003 | 2026-12-04 |
 | Read for Researcher and key-employee scheme: minimum monthly pay for key employees (KSL § 48 E(3) no. 3), plus ATP: Den juridiske vejledning C.F.6.1.4 (researcher scheme minimum pay DKK 65,400 for 2026) | https://info.skat.dk/data.aspx?oid=1977289 | 2026-12-04 |
 | Read for ATP, monthly paid, private employer, at least 117 hours a month: employee / employer / total: borger.dk, ATP-satser for 2026 i privat virksomhed | https://www.borger.dk/pension-og-efterloen/ATP-Livslang-pension-oversigt/atp-bidraget/atp-satser-for-privat-virksomhed | 2026-12-04 |
-| Read for Interest on late ATP (Samlet Betaling): virk.dk, ATP Livslang Pension: arbejdsgiver (conditions, quarterly deadlines, interest) | https://virk.dk/vejledning/atp/atp-arbejdsgiver/ | 2026-12-04 |
+| Read for ATP-specific published interest and its endpoint qualification: virk.dk, ATP Livslang Pension: arbejdsgiver (conditions, quarterly deadlines, interest) | https://virk.dk/vejledning/atp/atp-arbejdsgiver/ | 2026-12-04; 2026-12-05 interest only |
 | Read for FerieKonto administration fee: virk.dk, Feriepenge: arbejdsgiver (FerieKonto deadlines, DKK 4 fee) | https://virk.dk/vejledning/feriepenge/fp-arbejdsgiver/ | 2026-12-04 |
 | 2026 KSL taxcard/registration amendment and effect | https://www.retsinformation.dk/eli/lta/2025/1648 | 2026-12-04 |
 | Researcher threshold and effect | https://www.retsinformation.dk/eli/lta/2024/1691#P6 | 2026-12-04 |
@@ -300,4 +303,4 @@ Actual selected reading dates and editions follow; these are not whole-law or li
 | Actual ATP population,period/hour/reporting/fullAnnex1 and commoncollection conditions | https://www.retsinformation.dk/eli/lta/2026/976; https://www.retsinformation.dk/eli/lta/2023/1621; https://www.retsinformation.dk/eli/lta/2023/1622 | 2026-12-05 |
 | Actual2026ATPperiod/conversionrates and SamletH2interest | https://virk.dk/vejledning/atp/atp-arbejdsgiver/atp-satser/; https://virk.dk/vejledning/samlet-betaling/sb-arbejdsgiver/ | 2026-12-04 |
 
-Not yet confirmed: household-help B/no-report classification, owner-child tax exemption/parent deduction, PBL19 plan qualification, a universal statutory monthly payslip duty, a January–June 2026 ATP interest charge, individual treaty/social coverage and a valid researcher election are not supplied. Preserve those facts for independent determination before executing those specific outcomes; the ordinary qualified payroll method remains usable on its stated inputs.
+Not yet confirmed: household-help B/no-report classification, owner-child tax exemption/parent deduction, PBL19 plan qualification, a universal statutory monthly payslip duty, a boundary-dependent calculation using the published January–June 2026 ATP interest endpoint, individual treaty/social coverage and a valid researcher election are not supplied. Preserve those facts for independent determination before executing those specific outcomes; the ordinary qualified payroll method remains usable on its stated inputs.
