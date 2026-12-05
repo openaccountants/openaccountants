@@ -1,19 +1,21 @@
 ---
 name: us-ca-return-assembly
 description: Final assembly of the 2026 federal and California return package for a full-year California resident sole proprietor or single-member LLC owner. Runs the skills in dependency order (bookkeeping, Schedule C and SE, retirement, health insurance, QBI, federal assembly, federal estimates, 1099-NEC, California Form 540, Form 568, California estimates, form FTB 3853), then checks that each figure lands where the next form expects it, that federal and California agree where they must and differ only where California law says so, and produces three files for a credentialed reviewer (master workbook, reviewer brief, taxpayer action list). Trigger after us-ca-freelance-intake on "assemble the return", "finish my federal and California return", "reviewer package", "complete return package California".
-version: "1.0"
+version: "1.1"
 jurisdiction: US-CA
 tax_year: 2026
-last_updated: 2026-11-13
+last_updated: 2026-12-03
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
-tier: 2
+tier: 1
+reviewed_by: "Raz Gasparyan"
+reviewed_on: 2026-12-03
 domain: income-tax
 type: router
 ---
 
 # Federal and California return assembly for a California freelancer, tax year 2026
 
-> **Source-cited draft.** Built from the 2025 Form 540 and its booklet, the 2026 Form 540-ES instructions and the FTB extension page, read on 2026-11-13, and from the skills it routes to. No accountant has reviewed it. All outputs must be reviewed by a qualified tax professional before filing.
+> **Source-cited, accountant-approved.** Built from the 2025 Form 540 and its booklet, the 2026 Form 540-ES instructions and the FTB extension page, read on 2026-11-13, and from the skills it routes to. Reviewed and approved by Raz Gasparyan on 2026-12-03. All outputs must be reviewed by a qualified tax professional before filing.
 
 **Answer first.** This skill computes nothing new. It runs the federal and California skills in the order below, checks that every figure carries to the right line, records every refusal and judgment call, and hands a credentialed reviewer (enrolled agent, CPA or attorney) three files: a master workbook, a reviewer brief and a taxpayer action list. If an upstream skill did not run or a check fails, it says which one and carries on to the end rather than stopping to ask how to proceed.
 

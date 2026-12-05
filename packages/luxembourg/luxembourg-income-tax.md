@@ -1,10 +1,10 @@
 ---
 name: luxembourg-income-tax
 description: "Luxembourg resident personal income tax for 2026: full progressive scale, classes 1/1a/2, statutory rounding, employment-fund surcharge, self-employed credits, business costs, depreciation, compulsory contributions, Form 100, annual adjustment and advances. Trigger on impôt sur le revenu, indépendant, modèle 100, barème, classe d'impôt. Explicit holds cover employee/family credits, social-rate estimates, VAT and specialist cases."
-version: 0.7
+version: 0.8
 jurisdiction: LU
 tax_year: 2026
-last_updated: 2026-11-27
+last_updated: 2026-12-04
 depends_on:
   - income-tax-workflow-base
 category: international
@@ -114,9 +114,9 @@ BCEE/Spuerkeess, BIL, BGL, ING and Revolut/Wise formats and French/German labels
 | Annual return | 31 December of the following year: for 2026, 31 December 2027 (derived date). Also respect specific ACD correspondence deadlines | https://impotsdirects.public.lu/fr/az/d/delais/depot.html |
 | Annual adjustment | Form 163 R for resident employees/pensioners; 163 NR is the non-resident form. Taxpayers subject to assessment use Form 100. The currently published forms cover 2025 and give 31 December 2026; do not file a 2025 form as a 2026 return | https://impotsdirects.public.lu/fr/formulaires/decompte_annuel.html |
 | Quarterly advances | 10 March, 10 June, 10 September, 10 December; normally one quarter of the last assessed tax after withholding. Probable current-year tax can replace it; a substantiated request requires adjustment and ACD can adjust of its own motion | LIR art. 135; https://impotsdirects.public.lu/dam-assets/fr/legislation/LIR/texte-coordonn-en-vigueur-au-1er-janvier-2026-ver-08052026.pdf |
-| Assessment balance | End of the month following receipt of the assessment notice | https://impotsdirects.public.lu/fr/az/p/prelev.html |
+| Assessment balance | Within one month of notification of the assessment notice, the day of notification not counted; the balance is first rounded down to a whole euro (LIR art. 154(2)) | https://impotsdirects.public.lu/dam-assets/fr/legislation/LIR/texte-coordonn-en-vigueur-au-1er-janvier-2026-ver-08052026.pdf |
 
-For employee/pensioner assessment eligibility, the art. 153 tests and implementing regulations must be checked, including any small-additional-income adjustment. Do not use the old bare EUR 600 trigger or the mere fact that spouses are jointly taxed as a complete filing decision. Check this point with one of our partner accountants.
+For employee/pensioner assessment eligibility, the art. 153 tests and implementing regulations must be checked, including any small-additional-income adjustment. The EUR 600 test is in force: assessment applies when, on top of income subject to withholding, net income not subject to withholding exceeds EUR 600 in total after the abatements of arts. 128, 128bis and 130 (art. 153(1) no. 2). It is one of several tests, so do not use it, or the mere fact that spouses are jointly taxed, as a complete filing decision. Check this point with one of our partner accountants.
 
 ## Penalties and interest
 
@@ -136,7 +136,7 @@ Original 2026 inputs are unchanged. No advances or other income. These estimates
 
 ### Example 1: single self-employed consultant, class 1
 
-Age 40, single, no children. Full-year qualifying activity/compulsory affiliation; profit EUR 60,000, paid compulsory deductible CCSS components EUR 13,000, separate dependency EUR 750, no other special expenses. Dependency is not deducted. Base = 60,000 − 13,000 − 480 = 46,520 → EUR 46,500. Raw tariff = 5,646.60 + 1,590 × 32% = 6,155.40; art. 124 basic tax = 6,155. Surcharge = 430.85; CII = 300 and CI-CO2 = 108. Result = **EUR 6,177.85** (computed).
+Age 40, single, no children. Full-year qualifying activity/compulsory affiliation; profit EUR 60,000, paid compulsory deductible CCSS components EUR 13,000, separate dependency EUR 750, no other special expenses. Dependency is not deducted. Base = 60,000 − 13,000 − 480 = 46,520 → EUR 46,500. Raw tariff = 5,646.60 + 1,590 × 32% = 6,155.40; art. 124 basic tax = 6,155. Surcharge = 430.85; CII = 300 and CI-CO2 = 108. Result = **EUR 6,177.85** (computed). With no advances or withholding, the balance to pay is rounded down to EUR 6,177 (art. 154(2)).
 
 ```oa-check
 name: LU class 1 original 2026 consultant with statutory rounding
