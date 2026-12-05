@@ -1,6 +1,7 @@
 """LeyChile regressions use synthetic documents and offline transport only."""
 import importlib.util
 import http.client
+import io
 import json
 from pathlib import Path
 import subprocess
@@ -205,6 +206,36 @@ class LeyChileReader(unittest.TestCase):
                     URL.replace('12345', '012345'), URL.replace('12345', '-12345'),
                     URL.replace('www.bcn.cl', 'other.example')]:
             self.assertFalse(rs.leychile_document_text(url, encoded(document())), url)
+
+    def test_unsupported_navigation_urls_fail_closed_without_normalizing_or_redirecting(self):
+        for url in [URL.replace('/navegar?', '/navegar/?'), URL.replace('https:', 'http:')]:
+            with self.subTest(url=url):
+                rs._cache.clear()
+                text, opener, build, curl = self.flow(url=url)
+                self.assertIsNone(text)
+                self.assertEqual(rs.check_text(f'| Rate | 35% | {url} |'),
+                                 (1, [], [([url], f'| Rate | 35% | {url} |')]))
+                build.assert_not_called()
+                opener.open.assert_not_called()
+                self.assertEqual(curl.call_count, 1)
+                self.assertEqual(curl.call_args.args[0][-1], url)
+                self.assertIn('-s', curl.call_args.args[0])
+                self.assertNotIn('-sL', curl.call_args.args[0])
+
+    def test_http_error_resource_is_closed_without_reading_or_retrying_in_both_phases(self):
+        for phase in ('session', 'document'):
+            with self.subTest(phase=phase):
+                rs._cache.clear()
+                body = io.BytesIO(b'Forbidden: not native law 35%')
+                error = urllib.error.HTTPError('https://example.test', 403, 'Forbidden', {}, body)
+                self.addCleanup(error.close)
+                responses = [error] if phase == 'session' else [Response(status=204), error]
+                with mock.patch.object(body, 'read', side_effect=AssertionError('error body read')) as read:
+                    text, opener, _, _ = self.flow(responses=responses)
+                self.assertIsNone(text)
+                self.assertTrue(body.closed)
+                read.assert_not_called()
+                self.assertEqual(opener.open.call_count, 1 if phase == 'session' else 2)
 
     def test_original_failure_or_partial_transport_never_starts_anonymous_flow(self):
         for status, returncode in [(403, 0), (429, 0), (302, 0), (200, 28), (200, 56)]:

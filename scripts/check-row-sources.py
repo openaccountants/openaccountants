@@ -29,6 +29,7 @@ import os
 import re
 import subprocess
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 import zipfile
@@ -1041,7 +1042,8 @@ def retsinformation_text(url, raw):
         return ""
 
 
-LEYCHILE_URL_RE = re.compile(r"^https://www\.bcn\.cl/leychile/navegar(?:[?#]|$)")
+# Recognize unsupported navigation variants too, so shells never reach generic HTML.
+LEYCHILE_NAV_RE = re.compile(r"^https?://www\.bcn\.cl/leychile/navegar(?:[/?#]|$)", re.I)
 LEYCHILE_MAIN_RE = re.compile(r"main\.[0-9a-f]+\.bundle\.js\Z")
 LEYCHILE_LOADING = "este proceso demora demasiado"
 LEYCHILE_DENIAL_RE = re.compile(
@@ -1235,6 +1237,9 @@ def leychile_text(url, raw):
                 return ""
             raw = response.read()
         return leychile_document_text(url, raw)
+    except urllib.error.HTTPError as error:
+        error.close()  # Close the response without reading its body or retrying.
+        return ""
     except (OSError, ValueError, http.client.HTTPException):
         return ""
 
@@ -1253,7 +1258,7 @@ def fetch(url):
     if "boe.es/datosabiertos/" in url:  # the BOE open-data API answers 400 without it
         headers = ["-H", "Accept: application/xml"]
     try:
-        r = subprocess.run(["curl", "-s" if RETS_HOST_RE.match(url) or LEYCHILE_URL_RE.match(url) or nbp else "-sL", "-m", "45", "-A", "Mozilla/5.0 (OpenAccountants figure check)",
+        r = subprocess.run(["curl", "-s" if RETS_HOST_RE.match(url) or LEYCHILE_NAV_RE.match(url) or nbp else "-sL", "-m", "45", "-A", "Mozilla/5.0 (OpenAccountants figure check)",
                             *headers, "-w", "\n%{http_code}", url], capture_output=True)
     except (OSError, subprocess.SubprocessError):
         _cache[url] = None
@@ -1275,7 +1280,7 @@ def fetch(url):
     rets_shell = RETS_HOST_RE.match(url) and (
         RETS_LTA_RE.fullmatch(url) or RETS_JS_MESSAGE.encode() in raw.lower()
         or re.search(rb"(?is)<title\b[^>]*>\s*Retsinformation\s*</title>", raw))
-    if LEYCHILE_URL_RE.match(url):
+    if LEYCHILE_NAV_RE.match(url):
         text = leychile_text(url, raw) if code == "200" and not (browser_check or radware_check) else ""
     elif rets_shell:
         text = (retsinformation_text(url, raw)
