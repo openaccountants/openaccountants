@@ -1,10 +1,10 @@
 ---
 name: luxembourg-vat-return
 description: "Luxembourg VAT (TVA) for tax year 2026 in the deep-tax shape: who must charge VAT, the four rates in art. 39 of the VAT law of 12 February 1979 (17%, 14%, 8%, 3%) and the goods and services in annexes A, B and C, the small business franchise under arts. 57 to 57quater (EUR 50,000, tolerance to EUR 55,000, EU SME scheme at EUR 100,000), the filing frequency set by turnover (annual up to EUR 112,000, quarterly to EUR 620,000, monthly above), due dates (before the 15th after the period; annual-only filers before 1 March; annual recap before 1 May), reverse charge, recapitulative statements, fines under art. 77 and interest under art. 85. Trigger on: Luxembourg VAT return, TVA Luxembourg, AED, eCDF, déclaration TVA, régime de franchise, état récapitulatif. Out of scope: income tax of the owner in luxembourg-income-tax; companies in lu-corporate-tax; non-residents in lu-cross-border; funds, SOPARFI and VAT groups (refer)."
-version: 2.3
+version: 2.4
 jurisdiction: LU
 tax_year: 2026
-last_updated: 2026-11-14
+last_updated: 2026-12-04
 category: international
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
@@ -42,7 +42,7 @@ type: filing-howto
 | Annual returns only if prior-year turnover (or intra-EU acquisitions and services received) did not exceed | EUR 112,000 | 2026 | https://guichet.public.lu/fr/entreprises/fiscalite/impots-benefices/tva/declarations/declaration-tva.html |
 | Quarterly plus annual returns if above EUR 112,000 and not above | EUR 620,000 | 2026 | https://guichet.public.lu/fr/entreprises/fiscalite/impots-benefices/tva/declarations/declaration-tva.html |
 | Monthly plus annual returns if above | EUR 620,000 | 2026 | https://guichet.public.lu/fr/entreprises/fiscalite/impots-benefices/tva/declarations/declaration-tva.html |
-| Quarterly recapitulative statement for intra-EU supplies of goods if they total less than | EUR 50,000 | 2026 | https://pfi.public.lu/fr/professionnel/tva/en-cours-activite-economique/etat-recapitulatif.html |
+| Quarterly recapitulative statement for intra-EU supplies of goods if, in the quarter and in each of the four quarters before it, they have not exceeded (règlement grand-ducal of 1 December 2009 on the recapitulative statement, art. 3, as amended on 18 February 2012) | EUR 50,000 | 2026 | https://pfi.public.lu/fr/professionnel/tva/en-cours-activite-economique/etat-recapitulatif.html |
 
 ## The taxable base
 
@@ -63,7 +63,7 @@ type: filing-howto
 | Annual return for annual-only filers (turnover up to EUR 112,000), and payment | Before 1 March of the following year (art. 64(9)(a); guichet.lu). 2026: before 1 March 2027 | LTVA; guichet.lu |
 | Business that stops trading | Final return within two months of stopping (art. 64(7)) | LTVA |
 | Franchise business | No return, if it has no tax to pay and made no cross-border B2B services; tell the AED its prior-year turnover in writing before 1 March (art. 57bis(4)) | LTVA |
-| Recapitulative statement (intra-EU goods and B2B services) | Before the 25th of the month after the period when filed electronically, which is the rule (art. 64bis(3) and (4)); before the 15th only for a paper statement a regulation allows. Monthly, or quarterly for intra-EU supplies of goods under EUR 50,000 a quarter and, by choice, for services | LTVA; AED, état récapitulatif |
+| Recapitulative statement (intra-EU goods and B2B services) | Before the 25th of the month after the period when filed electronically, which is the rule (art. 64bis(3) and (4)); before the 15th only for a paper statement a regulation allows. Monthly, or quarterly for intra-EU supplies of goods that have not exceeded EUR 50,000 in the quarter or in any of the four quarters before it and, by choice, for services | LTVA; AED, état récapitulatif |
 
 Returns are filed electronically through eCDF (art. 64(8)); payment goes to the AED's central receipt office and must name the VAT number and period (AED, paiement). The AED reviews the filing frequency each year from the turnover, so the frequency can change from one year to the next. Returns filed for a period other than the one the business is registered for are not taken into account.
 
