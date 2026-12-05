@@ -28,7 +28,8 @@ import re
 import subprocess
 import sys
 import zipfile
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
+from datetime import date
 from html.parser import HTMLParser
 
 # A URL may hold balanced brackets (gibraltarlaws.gov.gi/...(01-07-24).pdf).
@@ -47,6 +48,63 @@ FIG_RE = re.compile(
     r"(?<![\w.,])\d+(?:[.,]\d+)?\s?%"
 )
 NUM_RE = re.compile(r"\d[\d.,]*\d|\d")
+# Only the observed official single-date EUR/table-A JSON route is qualified.
+NBP_EUR_RE = re.compile(
+    r"https://api\.nbp\.pl/api/exchangerates/rates/a/eur/"
+    r"(?P<date>[0-9]{4}-[0-9]{2}-[0-9]{2})/\?format=json\Z")
+NBP_FX_LABEL_RE = re.compile(r"NBP EUR/PLN (?:(?:mid|exchange) )?rate", re.I)
+NBP_DECIMAL_RE = re.compile(r"(?:0|[1-9][0-9]*)\.[0-9]+\Z")
+
+
+class NBPFXFigure(str):
+    """A whole literal FX cell, compared only with a validated NBP mid value."""
+
+
+class NBPRateText(str):
+    def __new__(cls, mid):
+        text = super().__new__(cls, f"NBP EUR/PLN mid rate: {mid}")
+        text.mid = mid
+        return text
+
+
+def nbp_rate_text(url, raw):
+    """Validate complete endpoint identity; expose no date/table metadata as figures."""
+    route = NBP_EUR_RE.fullmatch(url)
+    if not route:
+        return None
+
+    def unique_object(pairs):
+        obj = {}
+        for key, value in pairs:
+            if key in obj:
+                raise ValueError("duplicate JSON field")
+            obj[key] = value
+        return obj
+
+    def invalid_constant(value):
+        raise ValueError("nonfinite JSON number")
+
+    try:
+        day = date.fromisoformat(route['date'])
+        obj = json.loads(raw.decode('utf-8'), object_pairs_hook=unique_object,
+                         parse_float=Decimal, parse_int=Decimal,
+                         parse_constant=invalid_constant)
+        if (not isinstance(obj, dict) or set(obj) != {'table', 'currency', 'code', 'rates'}
+                or obj['table'] != 'A' or obj['currency'] != 'euro' or obj['code'] != 'EUR'
+                or not isinstance(obj['rates'], list) or len(obj['rates']) != 1):
+            return None
+        rate = obj['rates'][0]
+        if (not isinstance(rate, dict) or set(rate) != {'no', 'effectiveDate', 'mid'}
+                or rate['effectiveDate'] != day.isoformat()
+                or not isinstance(rate['no'], str)
+                or not re.fullmatch(r'(?!000)[0-9]{3}/A/NBP/' + str(day.year), rate['no'])):
+            return None
+        mid = rate['mid']
+        if not isinstance(mid, Decimal) or not math.isfinite(mid) or mid <= 0:
+            return None
+        return NBPRateText(mid)
+    except (ValueError, TypeError, OverflowError, InvalidOperation, RecursionError):
+        return None
 
 
 def table_rows(text):
@@ -68,11 +126,19 @@ def table_rows(text):
 
 
 def figures(row):
-    """Dollar amounts with a thousands separator or a $ sign, and percentages, minus identifiers."""
+    """Grouped money/percentages, plus a literal official NBP EUR/PLN rate cell."""
     t = re.sub(r"\]\([^)]*\)", "]", row)
     t = LINK_RE.sub("", t)
     t = IDENT_RE.sub("", t)
-    return [f.strip() for f in FIG_RE.findall(t)]
+    result = [f.strip() for f in FIG_RE.findall(t)]
+    cells = row.strip().strip('|').split('|')
+    urls = LINK_RE.findall(row)
+    # Explicit operand row: one official endpoint, exact currency-pair label,
+    # and one complete value cell. Malformed values must fail, not disappear.
+    if (len(cells) >= 3 and NBP_FX_LABEL_RE.fullmatch(cells[0].strip())
+            and len(urls) == 1 and NBP_EUR_RE.fullmatch(urls[0])):
+        result.append(NBPFXFigure(cells[1].strip()))
+    return result
 
 
 def _value(s):
@@ -369,11 +435,13 @@ class PageValues(set):
     Ordinary values retain the existing untyped literal contract. A new word
     fraction never enters that set, and an explicitly labelled percentage is
     not also evidence of a bare decimal ratio one hundred times as large.
+    Verified NBP mid values use a separate exact-decimal FX channel.
     """
-    def __init__(self, values=(), *, ratio_values=(), fraction_percents=()):
+    def __init__(self, values=(), *, ratio_values=(), fraction_percents=(), fx_rates=()):
         super().__init__(values)
         self.ratio_values = set(ratio_values)
         self.fraction_percents = set(fraction_percents)
+        self.fx_rates = set(fx_rates)
 
 
 _NUMERIC_PERCENT_SUFFIX_RE = re.compile(r'\s*(?:%|' + PERCENT_WORDS + r'\b)', re.I)
@@ -647,10 +715,57 @@ def albanian_money_values_and_text(text):
     return values, _AL_MONEY_RUN_RE.sub(money, text)
 
 
+_DK_SPACE = r'[ \u00a0\u202f\u2009]'
+_DK_NUMERIC_PUNCT = r'+\-−.,/%$€£'
+# Consume the complete numeric/scale/currency run, including invalid compounds,
+# so neither a suffix amount nor its unscaled coefficient becomes evidence.
+_DK_NUMBER_TOKEN = (
+    r'(?:[' + _DK_NUMERIC_PUNCT + r']*[0-9][\w' + _DK_NUMERIC_PUNCT + r']*|'
+    r'[' + _DK_NUMERIC_PUNCT + r']|(?:mio|mia)\.(?!\w)|'
+    r'(?:million|millioner|milliard|milliarder|tusind|minus|plus|DKK|EUR|USD|GBP|CHF|NOK|SEK)\b)')
+_DK_MONEY_RUN_RE = re.compile(
+    r'(?<![\w' + _DK_NUMERIC_PUNCT + r'])(?P<phrase>' + _DK_NUMBER_TOKEN
+    + r'(?:\s+' + _DK_NUMBER_TOKEN + r')*)\s+kr\.(?![\w%])', re.I)
+_DK_COEFFICIENT = (r'(?:0|[1-9][0-9]*|[1-9][0-9]{0,2}(?:\.[0-9]{3})+|'
+                   r'[1-9][0-9]{0,2}(?:' + _DK_SPACE + r'[0-9]{3})+)(?:,[0-9]+)?')
+_DK_MILLION_RE = re.compile(
+    r'(?:DKK' + _DK_SPACE + r'+)?(?P<number>' + _DK_COEFFICIENT + r')\s+mio\.', re.I)
+
+
+def danish_money_values_and_text(text):
+    """Bound Danish 'mio. kr.' only; mask coefficients before other normalizers."""
+    values = set()
+
+    def money(match):
+        phrase = match.group('phrase')
+        if not re.search(r'\bmio\.', phrase, re.I):
+            return match.group()  # No expansion of other scales or unscaled krone amounts.
+        valid = _DK_MILLION_RE.fullmatch(phrase)
+        if valid and not any(c in phrase for c in '\t\f\v\u2028\u2029'):
+            number = re.sub(_DK_SPACE, '', valid['number']).replace('.', '').replace(',', '.')
+            try:
+                parts = Decimal(number).as_tuple()
+                amount = Decimal((parts.sign, parts.digits, parts.exponent + 6))
+                value = round(float(amount), 6)
+                # Match the reader's numeric precision without rounding a source
+                # into another amount or admitting unsafe large-integer neighbours.
+                if (math.isfinite(value) and amount <= 2**53 - 1
+                        and Decimal(str(value)) == amount):
+                    values.add(value)
+            except (ValueError, OverflowError, InvalidOperation):
+                pass
+        return ' '
+
+    return values, _DK_MONEY_RUN_RE.sub(money, text)
+
+
 def page_values(page_text):
     """Every number on the page, read the English way (1,234.56) and the European way
     (1.234,56, 1 234,56, 2,25 %), so a page that writes figures with a decimal comma is
     not reported as a miss."""
+    if isinstance(page_text, NBPRateText):
+        return PageValues(fx_rates=(page_text.mid,))
+    danish, page_text = danish_money_values_and_text(page_text)
     wrapped_values = wrapped_lek_money_values(page_text)
     vals, page_text = albanian_money_values_and_text(page_text)
     korean, page_text = korean_values_and_text(page_text)
@@ -683,11 +798,13 @@ def page_values(page_text):
             continue
         number = GROUP_SPACE_RE.sub('', number).replace('.', '').replace(',', '.')
         other_values.add(round(float(Decimal(number) * 1_000_000), 6))
-    return PageValues(vals | other_values, ratio_values=ratio_values | other_values,
+    return PageValues(vals | other_values | danish, ratio_values=ratio_values | other_values,
                       fraction_percents=half_fraction_percent_values(page_text))
 
 
 def found(fig, vals):
+    if isinstance(fig, NBPFXFigure):
+        return bool(NBP_DECIMAL_RE.fullmatch(fig)) and Decimal(fig) in getattr(vals, 'fx_rates', ())
     v = _value(fig)
     if v is None:
         return True
@@ -924,6 +1041,7 @@ def fetch(url):
     """Return page text, or None when the page cannot be read."""
     if url in _cache:
         return _cache[url]
+    nbp = NBP_EUR_RE.fullmatch(url)
     fisco = FISCONET_RE.search(url)
     if fisco:
         text = fisconet_text(fisco.group(1))
@@ -933,14 +1051,17 @@ def fetch(url):
     if "boe.es/datosabiertos/" in url:  # the BOE open-data API answers 400 without it
         headers = ["-H", "Accept: application/xml"]
     try:
-        r = subprocess.run(["curl", "-s" if RETS_HOST_RE.match(url) else "-sL", "-m", "45", "-A", "Mozilla/5.0 (OpenAccountants figure check)",
+        r = subprocess.run(["curl", "-s" if RETS_HOST_RE.match(url) or nbp else "-sL", "-m", "45", "-A", "Mozilla/5.0 (OpenAccountants figure check)",
                             *headers, "-w", "\n%{http_code}", url], capture_output=True)
     except (OSError, subprocess.SubprocessError):
-        if not RETS_HOST_RE.match(url):
+        if not (RETS_HOST_RE.match(url) or nbp):
             raise
         _cache[url] = None
         return None
     raw, code = r.stdout[:-4], r.stdout[-3:].decode("ascii", "replace")
+    if nbp:
+        _cache[url] = nbp_rate_text(url, raw) if not r.returncode and code == '200' else None
+        return _cache[url]
     # Wettenbank serves its Anubis browser check with HTTP 200 and enough text
     # to pass the length check. Its figures are not evidence from the statute.
     browser_check = (re.search(
@@ -976,10 +1097,11 @@ def check_text(text, fetcher=fetch):
         evidence = [page_values(p) for p in readable]
         vals = PageValues(set().union(*evidence),
                           ratio_values=set().union(*(p.ratio_values for p in evidence)),
-                          fraction_percents=set().union(*(p.fraction_percents for p in evidence)))
+                          fraction_percents=set().union(*(p.fraction_percents for p in evidence)),
+                          fx_rates=set().union(*(p.fx_rates for p in evidence)))
         derived = bool(re.search(r"(?i)\b(derived|computed)\b|in words on the page", row))
         for f in figs:
-            if _value(f) == 0 or derived:
+            if (_value(f) == 0 and not isinstance(f, NBPFXFigure)) or derived:
                 continue
             if not found(f, vals):
                 if len(readable) < len(pages):
