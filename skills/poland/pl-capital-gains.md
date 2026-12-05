@@ -43,7 +43,7 @@ This skill covers the flat 19% taxes on an individual's savings, investments, cr
 | Private sale of other things (for example a car) within six months from the end of the month of purchase | taxed on the scale with other income | 2026 | same, art. 10 ust. 1 pkt 8 lit. d |
 | Housing relief: time to spend the sale proceeds on own housing | the year of sale and the next three years | 2026 | same, art. 21 ust. 1 pkt 131 |
 | Loss carry-forward, securities and shares | 5 years; at most 50% of the loss a year, or one deduction up to PLN 5,000,000 | 2026 | same, art. 9 ust. 3, 6 |
-| Solidarity levy (danina solidarnościowa) | 4% of income above PLN 1,000,000, art. 30b income included | 2026 | same, art. 30h ust. 1-2 |
+| Solidarity levy (danina solidarnościowa) | 4% of the excess above PLN 1,000,000 of the specified art. 30h ust. 2 income basket after its permitted deductions; not all capital income | 2026 | [PIT Act art. 30h ust. 1–2](https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf) |
 | Late payment interest | 200% of the NBP lombard rate + 2 percentage points, at least 8%; calculate separately when the rate changes | Actual overdue period | https://api.sejm.gov.pl/eli/acts/DU/2026/622/text.pdf (arts. 56 and 56c); historical notice only: https://api.sejm.gov.pl/eli/acts/MP/2026/269/text.pdf |
 
 ## The taxable base
@@ -64,7 +64,14 @@ Art. 22 ust. 6f increases qualifying acquisition/building costs annually from th
 
 For private other things within the six-month gateway, art. 24 ust. 6 uses sale revenue less acquisition cost and improvements, not gross proceeds as income. Apply the business/withdrawal exceptions above before treating a former business asset as an ordinary private car sale.
 
-**Housing relief (art. 21 ust. 1 pkt 131).** Exempt income is income x (eligible housing expenditure / sale revenue), with eligible expenditure counted only up to that revenue. Spend from the sale date through the end of the third year after the sale year on the listed own-housing purposes in the EU, EEA or Switzerland. Qualifying acquisition and ownership must be completed within the statutory period; development land must acquire its required designation within it, and renovation/conversion must meet the own-property conditions in ust. 25a–26. Recreational property is excluded. Foreign expenditure also needs the legal tax-information-exchange basis in ust. 27.
+**Housing relief (art. 21 ust. 1 pkt 131).** Exempt income is income x (eligible housing expenditure / sale revenue), with eligible expenditure counted only up to that revenue. Spend from the sale date through the end of the third year after the sale year on eligible own-housing purposes in the EU, EEA or Switzerland. Art. 21 ust. 25 lists:
+- acquisition of a residential building/part/share or a separately owned residential flat/share, with associated land or perpetual-usufruct rights;
+- acquisition of the specified cooperative ownership right to a residential flat or a single-family home in a housing cooperative, including shares in those rights;
+- qualifying building land, including construction in progress, or other land converted to residential-building land within the relief period;
+- construction, extension, upward extension, rebuilding or renovation of one's own residential building/part or flat, and extension, rebuilding or adaptation of one's own non-residential building/part, premises or room for residential use;
+- the value of qualifying residential buildings/flats, cooperative housing rights or building land/associated land received in an exchange under ust. 25 pkt 3.
+
+For works under ust. 25 pkt 1 lit. d–e, “own” means owned/co-owned property or the specified cooperative flat/single-family-home right or a share in it. Ust. 26 also covers acquisition of that required ownership/right within the relief period where not previously held. Acquisition under ust. 25 pkt 1 lit. a–c and the required land designation must meet the statutory deadline (ust. 25a–26). Recreational property is excluded. Foreign expenditure also needs the legal tax-information-exchange basis in ust. 27.
 
 Loan repayment requires the taxpayer's qualifying loan taken before receipt of the sale revenue, including the listed refinancing chain, with an eligible EU/EEA/Swiss bank or credit union. Mixed-purpose loans and interest are apportioned under ust. 29. Ust. 30 prevents the specified reuse of other income-tax relief; ust. 30a expressly permits the qualifying loan on the property being sold, including the corresponding acquisition expenditure already recognised in the sale-income calculation. Do not turn a general double-use warning into a denial of that express rule. Failure to fulfil the declared conditions requires a corrected return, tax and interest under art. 30e ust. 7.
 
@@ -77,14 +84,16 @@ Loan repayment requires the taxpayer's qualifying loan taken before receipt of t
 | PIT-8C from covered brokers and other information providers for 2026 | to the tax office by 1 February 2027; taxpayer by 1 March 2027. The statutory January/February month-ends fall on Sundays; apply the separate early-cessation rule where relevant | PIT Act art. 39 ust. 3, art. 42g; Tax Ordinance art. 12 § 5; holiday Act Dz.U. 2025 poz. 296 |
 | PIT-38 for 2026 (securities, shares, funds, crypto, foreign dividends and interest) and payment | 15 February to 30 April 2027 | art. 45 ust. 1, 1a pkt 1, ust. 4 pkt 2 |
 | PIT-39 for 2026 (property sold within five years), including a sale fully covered by the housing relief, and payment | 15 February to 30 April 2027 | art. 30e ust. 4, art. 45 ust. 1a pkt 3, ust. 4 pkt 4 |
-| Solidarity levy (DSF-1) and payment | 30 April 2027 | art. 30h ust. 4 |
+| Solidarity levy (DSF-1) and payment | 30 April 2027; use the return-deadline window below | [PIT Act art. 30h ust. 3–4](https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf) |
 | Withholding on Polish interest and dividends | at payment, by the payer | art. 41 ust. 4 |
+
+**Solidarity levy: income basket and reporting window.** Art. 30h ust. 2 includes income taxed under art. 27 ust. 1, 9 and 9a, art. 30b, art. 30c and art. 30f, reduced by the art. 26 ust. 1 pkt 2/2a and art. 30c ust. 2 pkt 2 contributions actually deducted from those incomes, and the specified art. 30f ust. 5 deductions. Art. 30a dividends/interest and art. 30e property income are excluded. Under ust. 3, use income/deductions shown in the specified annual returns whose filing deadlines fall after the previous calendar year's DSF deadline and no later than the current year's deadline. The art. 34 ust. 7 annual payer calculation counts only where its tax is the tax due. The levy is 4% of the resulting excess above PLN 1,000,000, rather than 4% of all receipts.
 
 The Ministry describes electronic and paper filing options. Its current property page lists the e-US mobile app and e-Deklaracje; do not assume PIT-39 has the same Twój e-PIT workflow as PIT-38. The current share/fund pages also list Twój e-PIT. Spouses cannot file PIT-38 or PIT-39 jointly; each reports their established ownership share, presumed equal where contrary evidence is absent (arts. 6 and 8). Art. 30b ust. 5 and art. 30e ust. 5 keep these incomes outside the scale joint-filing calculation.
 
 ## Penalties and interest
 
-- **Late payment interest.** Use 200% of the NBP lombard rate plus 2 percentage points, at least 8%, with the rate changing on the lombard change date. Split overdue days across actual rate periods; no frozen March percentage is a current or future payment-period input. The 50% reduction requires a legally effective correction within 6 months and payment within 7 days of that correction, subject to the specified alternative-settlement and audit/checking exclusions (Tax Ordinance arts. 56–56d).
+- **Late payment interest.** Use 200% of the NBP lombard rate plus 2 percentage points, at least 8%, with the rate changing on the lombard change date. Split overdue days across actual rate periods; no frozen March percentage is a current or future payment-period input. The 50% rate requires a legally effective correction filed no later than 6 months from the filing deadline, and payment within 7 days of that correction. Alternative settlement by overpayment/refund credit, set-off or transfer of property/rights under art. 66 requires an application within 7 days of the correction. Excluded are corrections filed after service of an audit-intention notice (or after tax-audit completion where no notice is required), after service of customs/fiscal-audit authorisation, or as a result of checking activities (Tax Ordinance art. 56a).
 - **Housing relief not used.** Tax on the part that was claimed exempt, plus interest from the day after the original payment deadline (art. 30e ust. 7).
 - **Fiscal Penal Code.** Evasion by non-disclosure or missing return, or false-return conduct, has amount-dependent criminal or petty-offence treatment where it endangers tax (arts. 54 and 56). Art. 56 § 4 separately addresses late or improperly electronic returns. Correction and voluntary disclosure have separate gateways: art. 16a requires a legally effective relevant correction, timely payment and no disqualifying preparatory proceedings. Art. 16 requires material disclosure, payment/forfeiture and timely notification before the specified official knowledge/investigation. Directing execution, ordering through another person's dependence and targeted instigation are separate § 6 exclusions. The group-organiser/director exclusion in pkt 3 has an exception only for notification with all group/association members. Simply acting before an authority action does not guarantee immunity.
 
@@ -135,7 +144,7 @@ expected:
 
 Anna bought crypto in 2025 for PLN 8,000 and sold nothing that year, so she reported PLN 8,000 of unused costs. In 2026 she buys more for PLN 20,000 and sells crypto for PLN 50,000. Income: 50,000 - 20,000 - 8,000 = PLN 22,000, tax PLN 4,180 on her PIT-38.
 
-She also sells a flat bought in 2023 for PLN 500,000. The five years end on 31 December 2028, so the 2026 sale is within the taxable period. The price is PLN 720,000; agent and notary fees are PLN 20,000, leaving revenue of PLN 700,000. Indexed acquisition cost is 500,000 x 1.033 x 1.04 = PLN 537,160. Income is therefore PLN 162,840. By 2029 she spends PLN 420,000 on a new home meeting the relief conditions above. Exempt income is 162,840 x 420,000 / 700,000 = PLN 97,704; the taxable PLN 65,136 gives PLN 12,376 tax after whole-złoty rounding, due with PIT-39 by 30 April 2027.
+She also sells a flat bought in 2023 for PLN 500,000. The five years end on 31 December 2028, so the 2026 sale is within the taxable period. The price is PLN 720,000; agent and notary fees are PLN 20,000, leaving revenue of PLN 700,000. Indexed acquisition cost is 500,000 x 1.033 x 1.04 = PLN 537,160. Income is therefore PLN 162,840. By 2029 she spends PLN 420,000 on a new home meeting the listed own-housing-purpose, title and deadline conditions above. Exempt income is 162,840 x 420,000 / 700,000 = PLN 97,704; the taxable PLN 65,136 gives PLN 12,376 tax after whole-złoty rounding, due with PIT-39 by 30 April 2027.
 
 
 ```oa-check
@@ -176,7 +185,7 @@ expected:
 3. Losses on securities from 2021-2025 already used, and crypto costs carried from 2025.
 4. For property: the year of purchase or building (or of inheritance), the price, sale costs and improvements; was it used in a business?
 5. Do they plan to spend the proceeds on a home, or repay a housing loan, by the end of 2029?
-6. Total 2026 income above PLN 1,000,000 across scale, flat-tax and capital income (solidarity levy)?
+6. Does the art. 30h ust. 2 basket (art. 27 ust. 1/9/9a, 30b, 30c and 30f), after its specified contributions/deductions, exceed PLN 1,000,000 in the applicable return-deadline window? Exclude art. 30a dividends/interest and art. 30e property income.
 
 ## Sources
 
