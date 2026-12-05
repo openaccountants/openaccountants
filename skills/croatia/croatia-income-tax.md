@@ -262,5 +262,6 @@ expected:
 | ZUP NN 47/2009, arts. 80–81 deadline counting/roll | https://narodne-novine.nn.hr/clanci/sluzbeni/2009_04_47_1065.html | 2026-12-05 |
 | VAT Act, publisher consolidation including NN 48/26, stated effect 9 May 2026; art. 90 threshold only incorporated into this PIT method | https://porezna-uprava.gov.hr/Propisi/Propis/zakon-o-porezu-na-dodanu-vrijednost/1651 | 2026-12-05 |
 
+Not yet confirmed: this Guide supplies no actual 2026 tax-arrears interest percentage or property-specific 2026 tourist-letting charge. Apply the actual rate/local decision before calculating those outcomes, as required in the substantive methods above.
 
 > Contributed by OpenAccountants.
