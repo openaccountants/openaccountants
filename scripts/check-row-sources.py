@@ -20,6 +20,8 @@ Usage:
 Writes a markdown report to $GITHUB_STEP_SUMMARY when set.
 """
 import html
+import http.client
+import http.cookiejar
 import io
 import json
 import math
@@ -27,6 +29,9 @@ import os
 import re
 import subprocess
 import sys
+import urllib.error
+import urllib.parse
+import urllib.request
 import zipfile
 from decimal import Decimal, InvalidOperation
 from datetime import date
@@ -1037,6 +1042,208 @@ def retsinformation_text(url, raw):
         return ""
 
 
+# Recognize unsupported navigation variants too, so shells never reach generic HTML.
+LEYCHILE_NAV_RE = re.compile(r"^https?://www\.bcn\.cl/leychile/navegar(?:[/?#]|$)", re.I)
+LEYCHILE_MAIN_RE = re.compile(r"main\.[0-9a-f]+\.bundle\.js\Z")
+LEYCHILE_LOADING = "este proceso demora demasiado"
+LEYCHILE_DENIAL_RE = re.compile(
+    r"access denied|request rejected|verifying your browser|just a moment|"
+    r"sesion_web_requerida|complete the captcha|verify you are human", re.I)
+
+
+class LeyChileHTML(HTMLParser):
+    """Body text only: attributes, head metadata and executable code are not law."""
+    VOID = set("area base br col embed hr img input link meta param source track wbr".split())
+
+    def __init__(self):
+        super().__init__()
+        self.text, self.bases, self.titles, self.main_scripts, self.stack = [], [], [], [], []
+        self.skipped = self.in_title = self.app_roots = self.loaders = self.scripts = 0
+        self.valid = True
+
+    def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        if tag not in self.VOID:
+            self.stack.append(tag)
+        if tag in ("head", "script", "style", "noscript"):
+            self.skipped += 1
+        if tag == "title":
+            self.in_title += 1
+        if tag == "base":
+            self.bases.append(values.get("href"))
+        if tag in ("base", "script") and len(values) != len(attrs):
+            self.valid = False
+        if tag == "script":
+            self.scripts += 1
+            if LEYCHILE_MAIN_RE.fullmatch(values.get("src", "")):
+                self.main_scripts.append(values["src"])
+        self.app_roots += tag == "app-root"
+        self.loaders += values.get("id") == "_load_"
+
+    def handle_endtag(self, tag):
+        if tag not in self.VOID:
+            if not self.stack or self.stack.pop() != tag:
+                self.valid = False
+        if tag in ("head", "script", "style", "noscript") and self.skipped:
+            self.skipped -= 1
+        if tag == "title" and self.in_title:
+            self.in_title -= 1
+
+    def handle_data(self, data):
+        if self.in_title:
+            self.titles.append(data)
+        if not self.skipped:
+            self.text.append(data)
+
+
+def leychile_route(url):
+    """Only whole-norma requests; never discard an explicit version or selector."""
+    try:
+        parsed = urllib.parse.urlsplit(url)
+        pairs = urllib.parse.parse_qsl(parsed.query, keep_blank_values=True, strict_parsing=True)
+        query = dict(pairs)
+        if (parsed.scheme != "https" or parsed.netloc != "www.bcn.cl"
+                or parsed.path != "/leychile/navegar" or parsed.fragment
+                or len(query) != len(pairs) or set(query) - {"idNorma", "idVersion"}
+                or not re.fullmatch(r"[1-9][0-9]*", query.get("idNorma", ""))):
+            return None
+        version = query.get("idVersion", "")
+        if version:
+            if date.fromisoformat(version).isoformat() != version:
+                return None
+        return query["idNorma"], version
+    except (ValueError, TypeError):
+        return None
+
+
+def leychile_document_text(url, raw):
+    """Validate actual norma/vigencia fields; expose only ordered native t/h content."""
+    route = leychile_route(url)
+    if not route:
+        return ""
+
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError("duplicate field")
+            result[key] = value
+        return result
+
+    def invalid(value):
+        raise ValueError("nonfinite JSON")
+
+    try:
+        document = json.loads(raw.decode("utf-8-sig"), object_pairs_hook=unique,
+                              parse_constant=invalid)
+        if not isinstance(document, dict) or set(document) & {"error", "codigo", "message"}:
+            return ""
+        metadata = document["metadatos"]
+        if not isinstance(metadata, dict) or metadata.get("id_norma") != route[0]:
+            return ""
+        vigencia = metadata["vigencia"]
+        start, end = vigencia["inicio_vigencia"], vigencia["fin_vigencia"]
+        if (not isinstance(start, str) or not isinstance(end, str)
+                or date.fromisoformat(start).isoformat() != start):
+            return ""
+        if end and (date.fromisoformat(end).isoformat() != end or end < start):
+            return ""
+        selected = metadata["tipo_version"]
+        versions = metadata["vigencias"]
+        if (not isinstance(versions, list) or selected not in ("0", "1", "2", "7")
+                or sum(isinstance(v, dict) and v.get("desde") == start
+                       and v.get("hasta") == end and v.get("tipo_version") == selected
+                       for v in versions) != 1):
+            return ""
+        if route[1]:
+            if route[1] < start or end and route[1] > end:
+                return ""
+        elif selected != "2":
+            return ""  # Do not silently select a historical or deferred version.
+        nodes = document["html"]
+        if not isinstance(nodes, list) or not nodes:
+            return ""
+        pieces, seen = [], set()
+
+        def visit(items, depth=0):
+            if depth > 64:
+                raise ValueError("excessive depth")
+            for item in items:
+                if (not isinstance(item, dict) or type(item.get("i")) is not int
+                        or item["i"] < 0 or item["i"] in seen
+                        or not isinstance(item.get("t"), str)):
+                    raise ValueError("invalid native node")
+                seen.add(item["i"])
+                if len(seen) > 10000:
+                    raise ValueError("excessive nodes")
+                page = LeyChileHTML()
+                page.feed(item["t"])
+                page.close()
+                if not page.valid or page.stack or page.scripts or page.app_roots:
+                    raise ValueError("non-native or incomplete HTML")
+                pieces.extend(page.text)
+                children = item.get("h", [])
+                if not isinstance(children, list):
+                    raise ValueError("invalid children")
+                visit(children, depth + 1)
+
+        visit(nodes)
+        text = " ".join(pieces)
+        if (len(text.strip()) < 400 or LEYCHILE_LOADING in text.lower()
+                or LEYCHILE_DENIAL_RE.search(text)
+                or not re.search(r"\bart[ií]culo\s+(?:[0-9]+|[úu]nico)\b", text, re.I)):
+            return ""
+        return text
+    except (ValueError, TypeError, KeyError, AttributeError, RecursionError):
+        return ""
+
+
+class LeyChileNoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
+def leychile_text(url, raw):
+    """Observed public UI flow (5 Dec 2026); no login, challenge or 403 retry branch."""
+    route = leychile_route(url)
+    page = LeyChileHTML()
+    page.feed(raw.decode("utf-8", "replace"))
+    page.close()
+    visible = " ".join(page.text)
+    if (not route or not page.valid or page.stack or page.bases != ["/leychile/"]
+            or "".join(page.titles).strip() != "Ley Chile - Biblioteca del Congreso Nacional"
+            or len(page.main_scripts) != 1 or page.app_roots != 1 or page.loaders != 1
+            or LEYCHILE_LOADING not in visible.lower() or LEYCHILE_DENIAL_RE.search(visible)):
+        return ""
+    # Actual main.c4b25b054edd3e859958.bundle.js getNorma caller/defaults.
+    base = "https://nuevo.leychile.cl/servicios/Navegar/"
+    params = [("idNorma", route[0]), ("idVersion", route[1]), ("idLey", ""),
+              ("tipoVersion", ""), ("cve", ""), ("agrupa_partes", "1"), ("r", "")]
+    headers = {"User-Agent": "Mozilla/5.0 (OpenAccountants figure check)",
+               "Accept": "application/json, text/plain, */*",
+               "Origin": "https://www.bcn.cl", "Referer": url}
+    try:
+        # This jar is isolated in RAM. Never import, inspect, log or persist its values.
+        opener = urllib.request.build_opener(
+            LeyChileNoRedirect(), urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+        request = urllib.request.Request(base + "sesion-web", method="POST", headers=headers)
+        with opener.open(request, timeout=45) as response:
+            if response.status != 204 or response.read():
+                return ""
+        request = urllib.request.Request(base + "get_norma_json?" + urllib.parse.urlencode(params),
+                                         headers=headers)
+        with opener.open(request, timeout=45) as response:
+            if response.status != 200:
+                return ""
+            raw = response.read()
+        return leychile_document_text(url, raw)
+    except urllib.error.HTTPError as error:
+        error.close()  # Close the response without reading its body or retrying.
+        return ""
+    except (OSError, ValueError, http.client.HTTPException):
+        return ""
+
+
 def fetch(url):
     """Return page text, or None when the page cannot be read."""
     if url in _cache:
@@ -1051,11 +1258,12 @@ def fetch(url):
     if "boe.es/datosabiertos/" in url:  # the BOE open-data API answers 400 without it
         headers = ["-H", "Accept: application/xml"]
     try:
-        r = subprocess.run(["curl", "-s" if RETS_HOST_RE.match(url) or nbp else "-sL", "-m", "45", "-A", "Mozilla/5.0 (OpenAccountants figure check)",
+        r = subprocess.run(["curl", "-s" if RETS_HOST_RE.match(url) or LEYCHILE_NAV_RE.match(url) or nbp else "-sL", "-m", "45", "-A", "Mozilla/5.0 (OpenAccountants figure check)",
                             *headers, "-w", "\n%{http_code}", url], capture_output=True)
     except (OSError, subprocess.SubprocessError):
-        if not (RETS_HOST_RE.match(url) or nbp):
-            raise
+        _cache[url] = None
+        return None
+    if r.returncode:
         _cache[url] = None
         return None
     raw, code = r.stdout[:-4], r.stdout[-3:].decode("ascii", "replace")
@@ -1072,7 +1280,9 @@ def fetch(url):
     rets_shell = RETS_HOST_RE.match(url) and (
         RETS_LTA_RE.fullmatch(url) or RETS_JS_MESSAGE.encode() in raw.lower()
         or re.search(rb"(?is)<title\b[^>]*>\s*Retsinformation\s*</title>", raw))
-    if rets_shell:
+    if LEYCHILE_NAV_RE.match(url):
+        text = leychile_text(url, raw) if code == "200" and not (browser_check or radware_check) else ""
+    elif rets_shell:
         text = (retsinformation_text(url, raw)
                 if not r.returncode and code.startswith("2") and not (browser_check or radware_check) else "")
     else:
