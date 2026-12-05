@@ -10,7 +10,7 @@ covered_by:
   PR: ca-payroll
   XB: ca-residency-leaving-california
 partial:
-  IT-IND: "2026 standard deduction, exemption credits and credit amounts not yet published by the FTB; 2025 amounts shown"
+  IT-IND: "2026 blind and senior exemption credits, exemption-credit and itemized-limitation AGI levels, AMT amounts, excess business loss limit, renter's credit amounts and the renter's credit income limits for separate, head of household and surviving spouse filers, and CalEITC, YCTC and FYTC amounts not yet published by the FTB; 2025 amounts shown"
   IT-CORP: "LLC annual tax and fee only (with Form 568 and the PTE elective tax); no Form 100 or 100S corporation franchise tax skill"
   TP: "no transfer pricing or combined-report skill"
 ---
@@ -24,7 +24,7 @@ Calendar tax year for individuals. Income tax authority: the Franchise Tax Board
 | Domain | Skill | Status |
 |---|---|---|
 | IT-IND, individual income tax (method, the `covered_by` owner) | ca-540-individual-return | checked against the law (partial) |
-| IT-IND, individual income tax (figures card, linked from the method) | ca-income-tax | checked against the law (partial) |
+| IT-IND, individual income tax (figures card, linked from the method) | ca-income-tax | accountant-reviewed (partial) |
 | IT-IND, estimated tax | ca-estimated-tax-540es | checked against the law |
 | IT-IND, health coverage penalty | ca-form-3853-coverage | checked against the law |
 | IT-CORP, LLC annual tax and fee (the `covered_by` owner) | ca-llc-fee-and-tax | checked against the law (partial) |
@@ -45,6 +45,7 @@ Out of scope for this pack: property tax (county level); corporate franchise tax
 ## Official sources
 
 - 2026 California Tax Rate Schedules: https://www.ftb.ca.gov/forms/2026/2026-540-tax-rate-schedules.pdf (read 2026-11-13)
+- FTB Tax News, October 2026 (2026 indexing: standard deduction, exemption credits, renter's credit limits): https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html (read 2026-12-03)
 - 2026 Instructions for Form 540-ES: https://www.ftb.ca.gov/forms/2026/2026-540-es-instructions.pdf (read 2026-11-13)
 - 2025 California 540 Personal Income Tax Booklet: https://www.ftb.ca.gov/forms/2025/2025-540-booklet.pdf (read 2026-11-13)
 - 2025 Schedule CA (540) instructions: https://www.ftb.ca.gov/forms/2025/2025-540-ca-instructions.html (read 2026-11-13)
