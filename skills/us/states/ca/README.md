@@ -28,6 +28,7 @@ Calendar tax year for individuals. Income tax authority: the Franchise Tax Board
 | IT-IND, estimated tax | ca-estimated-tax-540es | checked against the law |
 | IT-IND, how a salary is taxed (employee: PIT brackets, SDI, Behavioral Health Services Tax, withholding) | ca-salary-tax-employee | accountant-reviewed |
 | IT-IND, health coverage penalty | ca-form-3853-coverage | checked against the law |
+| IT-IND, personal credits (dependent care, joint custody, dependent parent, senior head of household, adoption, renter's) | ca-personal-credits | accountant-reviewed (partial) |
 | IT-CORP, LLC annual tax and fee (the `covered_by` owner) | ca-llc-fee-and-tax | checked against the law (partial) |
 | IT-CORP, single-member LLC Form 568 filing | ca-smllc-form-568 | checked against the law |
 | IT-CORP, partnership return (Form 565, multi-member Form 568, California Schedule K-1) | ca-partnership-return-565-568 | accountant-reviewed (partial) |
