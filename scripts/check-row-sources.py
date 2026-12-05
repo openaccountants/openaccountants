@@ -715,12 +715,57 @@ def albanian_money_values_and_text(text):
     return values, _AL_MONEY_RUN_RE.sub(money, text)
 
 
+_DK_SPACE = r'[ \u00a0\u202f\u2009]'
+_DK_NUMERIC_PUNCT = r'+\-−.,/%$€£'
+# Consume the complete numeric/scale/currency run, including invalid compounds,
+# so neither a suffix amount nor its unscaled coefficient becomes evidence.
+_DK_NUMBER_TOKEN = (
+    r'(?:[' + _DK_NUMERIC_PUNCT + r']*[0-9][\w' + _DK_NUMERIC_PUNCT + r']*|'
+    r'[' + _DK_NUMERIC_PUNCT + r']|(?:mio|mia)\.(?!\w)|'
+    r'(?:million|millioner|milliard|milliarder|tusind|minus|plus|DKK|EUR|USD|GBP|CHF|NOK|SEK)\b)')
+_DK_MONEY_RUN_RE = re.compile(
+    r'(?<![\w' + _DK_NUMERIC_PUNCT + r'])(?P<phrase>' + _DK_NUMBER_TOKEN
+    + r'(?:\s+' + _DK_NUMBER_TOKEN + r')*)\s+kr\.(?![\w%])', re.I)
+_DK_COEFFICIENT = (r'(?:0|[1-9][0-9]*|[1-9][0-9]{0,2}(?:\.[0-9]{3})+|'
+                   r'[1-9][0-9]{0,2}(?:' + _DK_SPACE + r'[0-9]{3})+)(?:,[0-9]+)?')
+_DK_MILLION_RE = re.compile(
+    r'(?:DKK' + _DK_SPACE + r'+)?(?P<number>' + _DK_COEFFICIENT + r')\s+mio\.', re.I)
+
+
+def danish_money_values_and_text(text):
+    """Bound Danish 'mio. kr.' only; mask coefficients before other normalizers."""
+    values = set()
+
+    def money(match):
+        phrase = match.group('phrase')
+        if not re.search(r'\bmio\.', phrase, re.I):
+            return match.group()  # No expansion of other scales or unscaled krone amounts.
+        valid = _DK_MILLION_RE.fullmatch(phrase)
+        if valid and not any(c in phrase for c in '\t\f\v\u2028\u2029'):
+            number = re.sub(_DK_SPACE, '', valid['number']).replace('.', '').replace(',', '.')
+            try:
+                parts = Decimal(number).as_tuple()
+                amount = Decimal((parts.sign, parts.digits, parts.exponent + 6))
+                value = round(float(amount), 6)
+                # Match the reader's numeric precision without rounding a source
+                # into another amount or admitting unsafe large-integer neighbours.
+                if (math.isfinite(value) and amount <= 2**53 - 1
+                        and Decimal(str(value)) == amount):
+                    values.add(value)
+            except (ValueError, OverflowError, InvalidOperation):
+                pass
+        return ' '
+
+    return values, _DK_MONEY_RUN_RE.sub(money, text)
+
+
 def page_values(page_text):
     """Every number on the page, read the English way (1,234.56) and the European way
     (1.234,56, 1 234,56, 2,25 %), so a page that writes figures with a decimal comma is
     not reported as a miss."""
     if isinstance(page_text, NBPRateText):
         return PageValues(fx_rates=(page_text.mid,))
+    danish, page_text = danish_money_values_and_text(page_text)
     wrapped_values = wrapped_lek_money_values(page_text)
     vals, page_text = albanian_money_values_and_text(page_text)
     korean, page_text = korean_values_and_text(page_text)
@@ -753,7 +798,7 @@ def page_values(page_text):
             continue
         number = GROUP_SPACE_RE.sub('', number).replace('.', '').replace(',', '.')
         other_values.add(round(float(Decimal(number) * 1_000_000), 6))
-    return PageValues(vals | other_values, ratio_values=ratio_values | other_values,
+    return PageValues(vals | other_values | danish, ratio_values=ratio_values | other_values,
                       fraction_percents=half_fraction_percent_values(page_text))
 
 
