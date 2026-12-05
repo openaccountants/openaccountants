@@ -386,9 +386,13 @@ _ES_UNITS = dict(zip("cero uno dos tres cuatro cinco seis siete ocho nueve diez 
 _ES_UNITS.update({"un": 1})
 _ES_SMALL = {w: n for n in range(1, 100) for w in _es(n)} | _ES_UNITS
 _ES_HUNDREDS = dict(zip("cien ciento doscientos trescientos cuatrocientos quinientos seiscientos setecientos ochocientos novecientos".split(), [100, 100, 200, 300, 400, 500, 600, 700, 800, 900]))
-_ES_NUMBER_WORDS = set(" ".join(_ES_SMALL).split()) | set(_ES_HUNDREDS) | set("mil millon millones billon billones trillon trillones coma punto menos negativo cero medio media y".split())
+# Feminine hundreds agree with unidades de inversión in Mexican statutes.
+_ES_HUNDREDS.update(dict(zip(
+    "doscientas trescientas cuatrocientas quinientas seiscientas setecientas ochocientas novecientas".split(),
+    range(200, 1000, 100))))
+_ES_NUMBER_WORDS = set(" ".join(_ES_SMALL).split()) | set(_ES_HUNDREDS) | set("mil millon millones billon billones trillon trillones coma punto menos negativo cero medio media y una veintiuna veintiun".split())
 _ES_TOKEN = "(?:" + "|".join(sorted(_ES_NUMBER_WORDS, key=len, reverse=True)) + ")"
-_ES_MONEY_RE = re.compile(r"(?<![\w.,-])(?P<phrase>" + _ES_TOKEN + r"(?:[\s,-]+" + _ES_TOKEN + r")*)(?![\w-])\s+(?:de\s+)?euros?\b", re.I)
+_ES_MONEY_RE = re.compile(r"(?<!\w)(?P<phrase>" + _ES_TOKEN + r"(?:[\s,-]+" + _ES_TOKEN + r")*)(?![\w-])\s+(?:de\s+)?(?:euros?|pesos?|unidad(?:es)?\s+de\s+inversion)\b", re.I)
 
 
 def _es_cardinal(words):
@@ -407,7 +411,10 @@ def _es_cardinal(words):
 
 # Consume the whole Spanish numeric run, even when malformed, before generic
 # integer-word matching can mistake its fractional tail for a separate rate.
-_ES_DECIMAL_TOKEN = r"(?:" + _ES_TOKEN + r"|\d[\w.,]*|(?:punto|coma)\d[\w.,]*)"
+# The digit runs are possessive (*+): a digit run may itself hold commas, and commas
+# also separate tokens, so without it a long run of numbers (a tax table) has
+# exponentially many readings and the check never finishes.
+_ES_DECIMAL_TOKEN = r"(?:" + _ES_TOKEN + r"|\d[\w.,]*+|(?:punto|coma)\d[\w.,]*+)"
 _ES_DECIMAL_PERCENT_RE = re.compile(
     r"(?<![\w.,-])(?P<phrase>" + _ES_DECIMAL_TOKEN + r"(?:[\s,-]+" + _ES_DECIMAL_TOKEN
     + r")*)(?![\w-])\s+por\s+(?P<unit>ciento\w*)", re.I)
@@ -417,6 +424,8 @@ def spanish_decimal_percent_values_and_text(text):
     """Literal Spanish word decimals, retaining leading fractional zeroes."""
     values = set()
     text = _strip_accents(text)
+    if not re.search(r"\spor\s+ciento", text, re.I):
+        return values, text  # no Spanish percentage on the page: nothing to read
 
     def replace(match):
         phrase = match.group('phrase').lower()
@@ -454,7 +463,7 @@ def spanish_money_values(text):
     text = _strip_accents(text).lower()
     for match in _ES_MONEY_RE.finditer(text):
         prefix = text[max(0, match.start() - 80):match.start()]
-        if re.search(r"(?:\d[\s,.-]*|\b(?:articulo|seccion|capitulo)\s*)$", prefix):
+        if re.search(r"(?:\d[\s,.-]*|[+\-\u2212]\s*|\b(?:articulo|seccion|capitulo)\s*)$", prefix):
             continue
         words = re.sub(r"[\s,]+", " ", match.group("phrase")).split()
         total, last = 0, 10**12
