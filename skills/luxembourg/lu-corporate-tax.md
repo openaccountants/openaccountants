@@ -235,7 +235,7 @@ The company also requires a separate wealth-tax computation at 1 January and its
 
 Kirchberg Design SARL is in Luxembourg City. In 2026 its profit before losses is EUR 220,000. It has a EUR 30,000 tax loss from its 2022 financial year, well within the 17-year limit. Its net wealth (unit value) on 1 January 2026 is EUR 800,000.
 
-The following preserves the original financial facts and arithmetic **as a conditional worksheet**. Actual use additionally requires a usable IRC loss under 114 and, independently, an equal EUR 30,000 usable ICC loss under §9bis; the original IRC loss fact does not prove that separate ledger. Confirm actual wealth valuation/exemptions, prior-year tax-credit imputations and any reserve before determining a final charge. None of those missing facts is assumed zero.
+The following preserves the original financial facts and arithmetic **as a conditional worksheet**. Actual use first requires the stated EUR 220,000 profit to be reconciled to the IRC tax base before losses; it is not assumed to be tax-adjusted merely from an accounting-profit figure. It also requires a usable IRC loss under 114 and, independently, an equal EUR 30,000 usable ICC loss under §9bis; the original IRC loss fact does not prove that separate ledger. Confirm actual wealth valuation/exemptions, prior-year tax-credit imputations and any reserve before determining a final charge. None of those missing facts is assumed zero.
 
 - Taxable income after the loss: 220,000 - 30,000 = EUR 190,000. This falls between EUR 175,000 and EUR 200,000.
 - IRC: 24,500 + 30% x (190,000 - 175,000) = 24,500 + 4,500 = EUR 29,000. That is 15.26% of income, between the 14% and 16% rates.
