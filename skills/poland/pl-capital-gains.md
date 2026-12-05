@@ -36,13 +36,13 @@ This skill covers the flat 19% taxes on an individual's savings, investments, cr
 | Item | Rate or amount | Year | Source |
 |---|---|---|---|
 | Ordinary interest, bond discount, deposit income, dividends and specified non-redemption fund distributions | 19%; gross/no-cost rule subject to the statutory exceptions below | 2026 | https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf (art. 30a ust. 1 pkt 1-5, ust. 6) |
-| Issuer redemption of a bond carrying periodic benefits | 19% of the defined income, not automatically its gross redemption proceeds | 2026 | same, art. 30a ust. 1 pkt 2a; art. 24 ust. 24 |
-| Gains on securities, derivatives, shares, cooperative shares, contributions in kind, fund units | 19% of income (revenue minus costs) | 2026 | same, art. 30b ust. 1-2 |
-| Gains on crypto-assets (waluty wirtualne) | 19% of income | 2026 | same, art. 30b ust. 1a-1b |
-| Private sale of property or property rights within five years from the end of the year of purchase or building | 19% of income | 2026 | same, art. 10 ust. 1 pkt 8, art. 30e ust. 1 |
-| Private sale of other things (for example a car) within six months from the end of the month of purchase | taxed on the scale with other income | 2026 | same, art. 10 ust. 1 pkt 8 lit. d |
-| Housing relief: time to spend the sale proceeds on own housing | the year of sale and the next three years | 2026 | same, art. 21 ust. 1 pkt 131 |
-| Loss carry-forward, securities and shares | 5 years; at most 50% of the loss a year, or one deduction up to PLN 5,000,000 | 2026 | same, art. 9 ust. 3, 6 |
+| Issuer redemption of a bond carrying periodic benefits | 19% of the defined income, not automatically its gross redemption proceeds | 2026 | https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf (art. 30a ust. 1 pkt 2a; art. 24 ust. 24) |
+| Gains on securities, derivatives, shares, cooperative shares, contributions in kind, fund units | 19% of income (revenue minus costs) | 2026 | https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf (art. 30b ust. 1-2) |
+| Gains on crypto-assets (waluty wirtualne) | 19% of income | 2026 | https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf (art. 30b ust. 1a-1b) |
+| Private sale of property or property rights within five years from the end of the year of purchase or building | 19% of income | 2026 | https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf (art. 10 ust. 1 pkt 8, art. 30e ust. 1) |
+| Private sale of other things (for example a car) within six months from the end of the month of purchase | taxed on the scale with other income | 2026 | https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf (art. 10 ust. 1 pkt 8 lit. d) |
+| Housing relief: time to spend the sale proceeds on own housing | the year of sale and the next three years | 2026 | https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf (art. 21 ust. 1 pkt 131) |
+| Loss carry-forward, securities and shares | 5 years; at most 50% of the loss a year, or one deduction up to PLN 5,000,000 | 2026 | https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf (art. 9 ust. 3, 6) |
 | Solidarity levy (danina solidarnościowa) | 4% of the excess above PLN 1,000,000 of the specified art. 30h ust. 2 income basket after its permitted deductions; not all capital income | 2026 | [PIT Act art. 30h ust. 1–2](https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf) |
 | Late payment interest | 200% of the NBP lombard rate + 2 percentage points, at least 8%; calculate separately when the rate changes | Actual overdue period | https://api.sejm.gov.pl/eli/acts/DU/2026/622/text.pdf (arts. 56 and 56c); historical notice only: https://api.sejm.gov.pl/eli/acts/MP/2026/269/text.pdf |
 
