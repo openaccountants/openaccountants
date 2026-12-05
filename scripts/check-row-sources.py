@@ -392,7 +392,7 @@ _ES_HUNDREDS.update(dict(zip(
     range(200, 1000, 100))))
 _ES_NUMBER_WORDS = set(" ".join(_ES_SMALL).split()) | set(_ES_HUNDREDS) | set("mil millon millones billon billones trillon trillones coma punto menos negativo cero medio media y una veintiuna veintiun".split())
 _ES_TOKEN = "(?:" + "|".join(sorted(_ES_NUMBER_WORDS, key=len, reverse=True)) + ")"
-_ES_MONEY_RE = re.compile(r"(?<![\w.,-])(?P<phrase>" + _ES_TOKEN + r"(?:[\s,-]+" + _ES_TOKEN + r")*)(?![\w-])\s+(?:de\s+)?(?:euros?|pesos?|unidad(?:es)?\s+de\s+inversion)\b", re.I)
+_ES_MONEY_RE = re.compile(r"(?<!\w)(?P<phrase>" + _ES_TOKEN + r"(?:[\s,-]+" + _ES_TOKEN + r")*)(?![\w-])\s+(?:de\s+)?(?:euros?|pesos?|unidad(?:es)?\s+de\s+inversion)\b", re.I)
 
 
 def _es_cardinal(words):

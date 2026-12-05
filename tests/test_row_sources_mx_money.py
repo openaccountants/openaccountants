@@ -18,6 +18,8 @@ class MexicanMoney(unittest.TestCase):
             ("setecientas\ncincuenta mil unidades de inversión", 750_000),
             ("doscientas unidades de inversión", 200),
             ("un peso", 1),
+            (",tres mil pesos", 3000),
+            (".tres mil pesos", 3000),
             ("un millón de pesos", 1_000_000),
             ("tres millones quinientos mil euros", 3_500_000),
         ]:
@@ -56,6 +58,10 @@ class MexicanMoney(unittest.TestCase):
             "− tres mil pesos",
             "- tres mil pesos",
             "+ tres mil pesos",
+            "-tres mil pesos",
+            "-veinte mil pesos",
+            "x-tres mil pesos",
+            "5.tres mil pesos",
         ]:
             with self.subTest(text=text):
                 self.assertEqual(rs.spanish_money_values(text), set())
