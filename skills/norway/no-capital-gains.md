@@ -1,10 +1,10 @@
 ---
 name: no-capital-gains
 description: "Norway capital gains tax: applicable ordinary and regional rates, shield deduction (skjermingsfradrag) on shares, shareholder model, exit tax. Trigger on: \"Norway CGT\", \"capital gains Norway\", \"Norway 22% capital gains\", \"skjermingsfradrag\", \"shareholder model Norway\", \"sell shares Norway\", \"Norway aksjer skatt\", \"Norway exit tax shares\"."
-version: 1.1
+version: 1.2
 jurisdiction: "NO"
 tax_year: 2026
-last_updated: 2026-11-15
+last_updated: 2026-12-05
 category: international
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
@@ -102,7 +102,7 @@ Check the Shareholder's tax report against transaction records. Incorrect acquis
 
 For other assets use the asset's relevant return card and its current help text; retain a schedule linking each total to transactions. Do not invent legacy box numbers. Report foreign dividends gross and document any separately claimed foreign-tax credit. [Foreign](https://www.skatteetaten.no/en/person/to-from-norway/assets/income-wealth/report/)
 
-The ordinary individual deadline and the sole-proprietor deadline are in the table. If the return is not submitted by the deadline, it is treated as submitted with the pre-filled information. Corrections require re-submission, including after a corrected provider report arrives. Previous-year self-amendments are generally available for the last three years; check the current amendment/appeal route for the affected year. Retain the submission acknowledgement and compare the resulting assessment. [Return](https://www.skatteetaten.no/en/person/taxes/tax-return/tax-return-person/)
+The ordinary individual deadline and the sole-proprietor deadline are in the table. If the return is not submitted by the deadline, it is treated as submitted with the pre-filled information. Corrections require re-submission, including after a corrected provider report arrives. A self-amendment must reach the tax authorities no later than three years after the return’s filing deadline. It is unavailable for a tax basis already set by the authorities or an area where they have notified that the assessment is under control; check the affected year’s amendment/appeal route in those cases. [Tax Administration Act § 9-4(1)–(2)](https://lovdata.no/dokument/NL/lov/2016-05-27-14). Retain the submission acknowledgement and compare the resulting assessment. [Return](https://www.skatteetaten.no/en/person/taxes/tax-return/tax-return-person/)
 
 ## Worked cases
 
@@ -340,6 +340,7 @@ expected:
 
 | Actual scope read | Official URL | Read on |
 |---|---|---|
+| Tax Administration Act § 9-4(1)–(2): income-tax self-amendment gateway and deadline | https://lovdata.no/dokument/NL/lov/2016-05-27-14 | 2026-12-05 |
 | Read for scope, input value/continuity, per-share annual and unused shield, disposal cap/expiry; exclude its stale exit-tax footer | https://www.skatteetaten.no/en/person/taxes/get-the-taxes-right/shares-and-securities/about-shares-and-securities/the-shareholder-model/ | 2026-11-15 |
 | Read for crypto realisations, 22% capital treatment, documentary expenses, fraud and bankruptcy | https://www.skatteetaten.no/en/person/taxes/get-the-taxes-right/shares-and-securities/about-shares-and-securities/digital-currency/tax-regulations-virtual-currency/ | 2026-11-15 |
 | Read for general share uplift/rates, Tax Decision § 3-2 regional owner-income rates, Tax Act § 2-36(5) local-tax exclusion and general/regional ordinary rates | https://www.skatteetaten.no/en/rates/factor-for-upward-adjustment-of-gainloss-or-dividend-on-shares/ ; https://lovdata.no/dokument/STV/forskrift/2025-12-18-2747 ; https://lovdata.no/dokument/NL/lov/1999-03-26-14/* ; https://www.skatteetaten.no/satser/alminnelig-inntekt/ | 2026-11-15 |
