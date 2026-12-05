@@ -1,7 +1,7 @@
 # OpenAccountants — GitHub Skills Repository
 
 <!-- The counts sentence below is restamped from the `counts` block of index.json by scripts/build-index.py on every default build; do not edit its figures by hand. The README stats block carries the platform-wide totals. -->
-> Open-source AI skills (tax rules your AI follows) for AI agents. 2,558 AI skills across 290 jurisdictions in this repository, 129 of them accountant-reviewed and signed off by named Partners (CPAs/CAs/EAs). Live counts: the `counts` block of `index.json`.
+> Open-source AI skills (tax rules your AI follows) for AI agents. 2,562 AI skills across 290 jurisdictions in this repository, 129 of them accountant-reviewed and signed off by named Partners (CPAs/CAs/EAs). Live counts: the `counts` block of `index.json`.
 
 ## What this repo is
 
@@ -134,7 +134,7 @@ https://www.openaccountants.com
 
 ========================================================================
 
-## Skill inventory (2500 distinct MCP names)
+## Skill inventory (2504 distinct MCP names)
 
 Use the first field as the exact get_skill slug. A source path or filename is not an MCP identity.
 
@@ -1395,8 +1395,12 @@ Use the first field as the exact get_skill slug. A source path or filename is no
 - lu-corporate-tax | LU | tier 2 | reviewed_by -
 - lu-cross-border | LU | tier 2 | reviewed_by -
 - lu-transfer-pricing | LU | tier 2 | reviewed_by -
+- luxembourg-bookkeeping | LU | tier 2 | reviewed_by -
+- luxembourg-business-grants | LU | tier 2 | reviewed_by -
+- luxembourg-form-100 | LU | tier 2 | reviewed_by -
 - luxembourg-income-tax | LU | tier 2 | reviewed_by -
 - luxembourg-payroll | LU | tier 2 | reviewed_by -
+- luxembourg-self-employed-profit | LU | tier 2 | reviewed_by -
 - luxembourg-social-contributions | LU | tier 2 | reviewed_by -
 - luxembourg-tax-optimization | LU | tier 2 | reviewed_by -
 - luxembourg-vat-return | LU | tier 2 | reviewed_by -
