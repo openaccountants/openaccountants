@@ -35,6 +35,7 @@ Calendar tax year for individuals. Income tax authority: the Franchise Tax Board
 | SC and PR, payroll withholding, SDI and unemployment insurance | ca-payroll | checked against the law |
 | IT-CORP and IT-IND, New Employment Credit (wind-down, carryover, recapture) | ca-new-employment-credit | accountant-reviewed |
 | XB, cross-border and residency | ca-residency-leaving-california | checked against the law |
+| XB, federal nonresident alien or dual-status filer (California return after a 1040-NR, treaties, filing status) | ca-nonresident-alien-dual-status | accountant-reviewed |
 | Workflow, freelancer intake | us-ca-freelance-intake | checked against the law |
 | Workflow, federal and California assembly | us-ca-return-assembly | checked against the law |
 | IT-IND, crypto and digital assets (California differences: no capital gains rate, personal theft losses) | ca-crypto-income-tax | accountant-reviewed |
