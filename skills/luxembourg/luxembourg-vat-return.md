@@ -184,34 +184,34 @@ expected:
 
 | Source / actual selected scope | URL | Read on |
 |---|---|---|
-| AED coordinated LTVA: selected complete ordinary articles and Annex A–C; informative edition, not entire-law/later-amender absence proof | https://pfi.public.lu/dam-assets/pdf/legislation/tva/loi/loi-tva-2026-01-01.pdf | 2026-12-05 |
-| AED publication identity for the coordinated edition | https://pfi.public.lu/fr/publications/textes-de-loi/tva010126.html | 2026-12-05 |
-| Authentic law amendment: selected ordinary/SME/rate/effect clauses | https://legilux.public.lu/eli/etat/leg/loi/2024/12/20/a574/jo | 2026-12-05 |
-| AED SME ordinary method and identified effect | https://pfi.public.lu/fr/professionnel/tva/sme.html | 2026-12-05 |
-| AED national-rate guidance, subject to actual statute/category conditions | https://pfi.public.lu/fr/professionnel/tva/taxe-valeur-ajoutee/taux-nationaux-applicables.html | 2026-12-05 |
-| AED tax-debtor guidance | https://pfi.public.lu/fr/professionnel/tva/taxe-valeur-ajoutee/debiteur-taxe.html | 2026-12-05 |
-| AED returns/frequency guidance | https://pfi.public.lu/fr/professionnel/tva/en-cours-activite-economique/declarations-tva.html | 2026-12-05 |
-| AED payment identification/period guidance | https://pfi.public.lu/fr/professionnel/tva/en-cours-activite-economique/au-sujet-paiement-taxe.html | 2026-12-05 |
-| AED recap guidance | https://pfi.public.lu/fr/professionnel/tva/en-cours-activite-economique/etat-recapitulatif.html | 2026-12-05 |
-| Guichet ordinary return guidance | https://guichet.public.lu/fr/entreprises/fiscalite/impots-benefices/tva/declarations/declaration-tva.html | 2026-12-05 |
-| Guichet detailed recap method | https://guichet.public.lu/fr/entreprises/fiscalite/impots-benefices/tva/declarations/etats-recapitulatifs.html | 2026-12-05 |
-| Filing regulation original: selected surviving acquisition/import clauses; old chapter replaced | https://legilux.public.lu/eli/etat/leg/rgd/1992/12/23/n4/jo | 2026-12-05 |
-| Full selected replacement filing/data and recap clauses | https://legilux.public.lu/eli/etat/leg/rgd/2013/03/29/n1/jo | 2026-12-05 |
-| Filing compliance/authorisation/notice amendments | https://legilux.public.lu/eli/etat/leg/rgd/2014/12/19/n10/jo | 2026-12-05 |
-| Electronic-system wording amendment | https://legilux.public.lu/eli/etat/leg/rgd/2015/11/01/n3/jo | 2026-12-05 |
-| Paper exceptions repeal and effect | https://legilux.public.lu/eli/etat/leg/rgd/2019/10/26/a729/jo | 2026-12-05 |
-| SME filing-reference, obsolete franchise-rule repeal, publication-definition amendment and effect | https://legilux.public.lu/eli/etat/leg/rgd/2024/12/20/a575/jo | 2026-12-05 |
-| Original recap ordinary population/content/correction clauses | https://legilux.public.lu/eli/etat/leg/rgd/2009/12/01/n3/jo | 2026-12-05 |
-| Recap quarterly-limit amendment | https://legilux.public.lu/eli/etat/leg/rgd/2012/02/18/n2/jo | 2026-12-05 |
-| Selected recap call-off-stock and repeals/effect | https://legilux.public.lu/eli/etat/leg/rgd/2019/12/04/a818/jo | 2026-12-05 |
-| Import-deduction representation exception and effect | https://legilux.public.lu/eli/etat/leg/rgd/2009/12/01/n6/jo | 2026-12-05 |
-| Rate regulation original: selected surviving food/pharmaceutical/service conditions, read with amendments | https://legilux.public.lu/eli/etat/leg/rgd/1991/12/21/n3/jo | 2026-12-05 |
-| Publication-category amendment and effect | https://legilux.public.lu/eli/etat/leg/rgd/1993/03/24/n3/jo | 2026-12-05 |
-| Water-supply qualification | https://legilux.public.lu/eli/etat/leg/rgd/1995/12/28/n3/jo | 2026-12-05 |
-| Intermediate-category replacement and obsolete-service deletion | https://legilux.public.lu/eli/etat/leg/rgd/2007/07/09/n4/jo | 2026-12-05 |
-| Reduced energy/wood/flora definitions and intermediate-wood exception | https://legilux.public.lu/eli/etat/leg/rgd/2008/12/19/n28/jo | 2026-12-05 |
-| Children's classification limits and restaurant-condition repeal | https://legilux.public.lu/eli/etat/leg/rgd/2014/12/19/n11/jo | 2026-12-05 |
-| Electronic publications, library and hygiene conditions | https://legilux.public.lu/eli/etat/leg/rgd/2019/04/26/a278/jo | 2026-12-05 |
-| Solar definitions and effect; no independent housing execution award | https://legilux.public.lu/eli/etat/leg/rgd/2022/12/23/a656/jo | 2026-12-05 |
+| Read for aED coordinated LTVA: selected complete ordinary articles and Annex A–C; informative edition, not entire-law/later-amender absence proof | https://pfi.public.lu/dam-assets/pdf/legislation/tva/loi/loi-tva-2026-01-01.pdf | 2026-12-05 |
+| Read for aED publication identity for the coordinated edition | https://pfi.public.lu/fr/publications/textes-de-loi/tva010126.html | 2026-12-05 |
+| Read for authentic law amendment: selected ordinary/SME/rate/effect clauses | https://legilux.public.lu/eli/etat/leg/loi/2024/12/20/a574/jo | 2026-12-05 |
+| Read for aED SME ordinary method and identified effect | https://pfi.public.lu/fr/professionnel/tva/sme.html | 2026-12-05 |
+| Read for aED national-rate guidance, subject to actual statute/category conditions | https://pfi.public.lu/fr/professionnel/tva/taxe-valeur-ajoutee/taux-nationaux-applicables.html | 2026-12-05 |
+| Read for aED tax-debtor guidance | https://pfi.public.lu/fr/professionnel/tva/taxe-valeur-ajoutee/debiteur-taxe.html | 2026-12-05 |
+| Read for aED returns/frequency guidance | https://pfi.public.lu/fr/professionnel/tva/en-cours-activite-economique/declarations-tva.html | 2026-12-05 |
+| Read for aED payment identification/period guidance | https://pfi.public.lu/fr/professionnel/tva/en-cours-activite-economique/au-sujet-paiement-taxe.html | 2026-12-05 |
+| Read for aED recap guidance | https://pfi.public.lu/fr/professionnel/tva/en-cours-activite-economique/etat-recapitulatif.html | 2026-12-05 |
+| Read for guichet ordinary return guidance | https://guichet.public.lu/fr/entreprises/fiscalite/impots-benefices/tva/declarations/declaration-tva.html | 2026-12-05 |
+| Read for guichet detailed recap method | https://guichet.public.lu/fr/entreprises/fiscalite/impots-benefices/tva/declarations/etats-recapitulatifs.html | 2026-12-05 |
+| Read for filing regulation original: selected surviving acquisition/import clauses; old chapter replaced | https://legilux.public.lu/eli/etat/leg/rgd/1992/12/23/n4/jo | 2026-12-05 |
+| Read for full selected replacement filing/data and recap clauses | https://legilux.public.lu/eli/etat/leg/rgd/2013/03/29/n1/jo | 2026-12-05 |
+| Read for filing compliance/authorisation/notice amendments | https://legilux.public.lu/eli/etat/leg/rgd/2014/12/19/n10/jo | 2026-12-05 |
+| Read for electronic-system wording amendment | https://legilux.public.lu/eli/etat/leg/rgd/2015/11/01/n3/jo | 2026-12-05 |
+| Read for paper exceptions repeal and effect | https://legilux.public.lu/eli/etat/leg/rgd/2019/10/26/a729/jo | 2026-12-05 |
+| Read for sME filing-reference, obsolete franchise-rule repeal, publication-definition amendment and effect | https://legilux.public.lu/eli/etat/leg/rgd/2024/12/20/a575/jo | 2026-12-05 |
+| Read for original recap ordinary population/content/correction clauses | https://legilux.public.lu/eli/etat/leg/rgd/2009/12/01/n3/jo | 2026-12-05 |
+| Read for recap quarterly-limit amendment | https://legilux.public.lu/eli/etat/leg/rgd/2012/02/18/n2/jo | 2026-12-05 |
+| Read for selected recap call-off-stock and repeals/effect | https://legilux.public.lu/eli/etat/leg/rgd/2019/12/04/a818/jo | 2026-12-05 |
+| Read for import-deduction representation exception and effect | https://legilux.public.lu/eli/etat/leg/rgd/2009/12/01/n6/jo | 2026-12-05 |
+| Read for rate regulation original: selected surviving food/pharmaceutical/service conditions, read with amendments | https://legilux.public.lu/eli/etat/leg/rgd/1991/12/21/n3/jo | 2026-12-05 |
+| Read for publication-category amendment and effect | https://legilux.public.lu/eli/etat/leg/rgd/1993/03/24/n3/jo | 2026-12-05 |
+| Read for water-supply qualification | https://legilux.public.lu/eli/etat/leg/rgd/1995/12/28/n3/jo | 2026-12-05 |
+| Read for intermediate-category replacement and obsolete-service deletion | https://legilux.public.lu/eli/etat/leg/rgd/2007/07/09/n4/jo | 2026-12-05 |
+| Read for reduced energy/wood/flora definitions and intermediate-wood exception | https://legilux.public.lu/eli/etat/leg/rgd/2008/12/19/n28/jo | 2026-12-05 |
+| Read for children's classification limits and restaurant-condition repeal | https://legilux.public.lu/eli/etat/leg/rgd/2014/12/19/n11/jo | 2026-12-05 |
+| Read for electronic publications, library and hygiene conditions | https://legilux.public.lu/eli/etat/leg/rgd/2019/04/26/a278/jo | 2026-12-05 |
+| Read for solar definitions and effect; no independent housing execution award | https://legilux.public.lu/eli/etat/leg/rgd/2022/12/23/a656/jo | 2026-12-05 |
 
 Not yet confirmed: specialised fund/VAT-group/housing execution, a taxpayer's delegated partial-deduction ratio or capital-asset adjustment implementation, actual foreign SME eligibility, live filing/schema availability, any granted calendar extension, and an actual penalty/refund/assessment require their specific applicable conditions and evidence. The original 365-day fine workpaper is non-operational for a legal fine amount. This Guide retains the stated source editions and does not certify later-amendment absence.
