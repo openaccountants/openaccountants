@@ -28,7 +28,8 @@ import re
 import subprocess
 import sys
 import zipfile
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
+from datetime import date
 from html.parser import HTMLParser
 
 # A URL may hold balanced brackets (gibraltarlaws.gov.gi/...(01-07-24).pdf).
@@ -47,6 +48,63 @@ FIG_RE = re.compile(
     r"(?<![\w.,])\d+(?:[.,]\d+)?\s?%"
 )
 NUM_RE = re.compile(r"\d[\d.,]*\d|\d")
+# Only the observed official single-date EUR/table-A JSON route is qualified.
+NBP_EUR_RE = re.compile(
+    r"https://api\.nbp\.pl/api/exchangerates/rates/a/eur/"
+    r"(?P<date>[0-9]{4}-[0-9]{2}-[0-9]{2})/\?format=json\Z")
+NBP_FX_LABEL_RE = re.compile(r"NBP EUR/PLN (?:(?:mid|exchange) )?rate", re.I)
+NBP_DECIMAL_RE = re.compile(r"(?:0|[1-9][0-9]*)\.[0-9]+\Z")
+
+
+class NBPFXFigure(str):
+    """A whole literal FX cell, compared only with a validated NBP mid value."""
+
+
+class NBPRateText(str):
+    def __new__(cls, mid):
+        text = super().__new__(cls, f"NBP EUR/PLN mid rate: {mid}")
+        text.mid = mid
+        return text
+
+
+def nbp_rate_text(url, raw):
+    """Validate complete endpoint identity; expose no date/table metadata as figures."""
+    route = NBP_EUR_RE.fullmatch(url)
+    if not route:
+        return None
+
+    def unique_object(pairs):
+        obj = {}
+        for key, value in pairs:
+            if key in obj:
+                raise ValueError("duplicate JSON field")
+            obj[key] = value
+        return obj
+
+    def invalid_constant(value):
+        raise ValueError("nonfinite JSON number")
+
+    try:
+        day = date.fromisoformat(route['date'])
+        obj = json.loads(raw.decode('utf-8'), object_pairs_hook=unique_object,
+                         parse_float=Decimal, parse_int=Decimal,
+                         parse_constant=invalid_constant)
+        if (not isinstance(obj, dict) or set(obj) != {'table', 'currency', 'code', 'rates'}
+                or obj['table'] != 'A' or obj['currency'] != 'euro' or obj['code'] != 'EUR'
+                or not isinstance(obj['rates'], list) or len(obj['rates']) != 1):
+            return None
+        rate = obj['rates'][0]
+        if (not isinstance(rate, dict) or set(rate) != {'no', 'effectiveDate', 'mid'}
+                or rate['effectiveDate'] != day.isoformat()
+                or not isinstance(rate['no'], str)
+                or not re.fullmatch(r'(?!000)[0-9]{3}/A/NBP/' + str(day.year), rate['no'])):
+            return None
+        mid = rate['mid']
+        if not isinstance(mid, Decimal) or not math.isfinite(mid) or mid <= 0:
+            return None
+        return NBPRateText(mid)
+    except (ValueError, TypeError, OverflowError, InvalidOperation, RecursionError):
+        return None
 
 
 def table_rows(text):
@@ -68,11 +126,19 @@ def table_rows(text):
 
 
 def figures(row):
-    """Dollar amounts with a thousands separator or a $ sign, and percentages, minus identifiers."""
+    """Grouped money/percentages, plus a literal official NBP EUR/PLN rate cell."""
     t = re.sub(r"\]\([^)]*\)", "]", row)
     t = LINK_RE.sub("", t)
     t = IDENT_RE.sub("", t)
-    return [f.strip() for f in FIG_RE.findall(t)]
+    result = [f.strip() for f in FIG_RE.findall(t)]
+    cells = row.strip().strip('|').split('|')
+    urls = LINK_RE.findall(row)
+    # Explicit operand row: one official endpoint, exact currency-pair label,
+    # and one complete value cell. Malformed values must fail, not disappear.
+    if (len(cells) >= 3 and NBP_FX_LABEL_RE.fullmatch(cells[0].strip())
+            and len(urls) == 1 and NBP_EUR_RE.fullmatch(urls[0])):
+        result.append(NBPFXFigure(cells[1].strip()))
+    return result
 
 
 def _value(s):
@@ -369,11 +435,13 @@ class PageValues(set):
     Ordinary values retain the existing untyped literal contract. A new word
     fraction never enters that set, and an explicitly labelled percentage is
     not also evidence of a bare decimal ratio one hundred times as large.
+    Verified NBP mid values use a separate exact-decimal FX channel.
     """
-    def __init__(self, values=(), *, ratio_values=(), fraction_percents=()):
+    def __init__(self, values=(), *, ratio_values=(), fraction_percents=(), fx_rates=()):
         super().__init__(values)
         self.ratio_values = set(ratio_values)
         self.fraction_percents = set(fraction_percents)
+        self.fx_rates = set(fx_rates)
 
 
 _NUMERIC_PERCENT_SUFFIX_RE = re.compile(r'\s*(?:%|' + PERCENT_WORDS + r'\b)', re.I)
@@ -651,6 +719,8 @@ def page_values(page_text):
     """Every number on the page, read the English way (1,234.56) and the European way
     (1.234,56, 1 234,56, 2,25 %), so a page that writes figures with a decimal comma is
     not reported as a miss."""
+    if isinstance(page_text, NBPRateText):
+        return PageValues(fx_rates=(page_text.mid,))
     wrapped_values = wrapped_lek_money_values(page_text)
     vals, page_text = albanian_money_values_and_text(page_text)
     korean, page_text = korean_values_and_text(page_text)
@@ -688,6 +758,8 @@ def page_values(page_text):
 
 
 def found(fig, vals):
+    if isinstance(fig, NBPFXFigure):
+        return bool(NBP_DECIMAL_RE.fullmatch(fig)) and Decimal(fig) in getattr(vals, 'fx_rates', ())
     v = _value(fig)
     if v is None:
         return True
@@ -818,10 +890,113 @@ def fisconet_text(doc_id):
         return ""
 
 
+RETS_HOST_RE = re.compile(r"^https://www\.retsinformation\.dk(?:/|$)")
+RETS_LTA_RE = re.compile(r"^https://www\.retsinformation\.dk/eli/lta/([0-9]{4})/([0-9]+)(?:#[^\s]*)?$")
+RETS_MAIN_RE = re.compile(r"/static/js/main\.[0-9a-f]+\.js")
+RETS_JS_MESSAGE = "you need to enable javascript to run this app"
+RETS_DENIAL_RE = re.compile(r"access denied|request rejected|verifying your browser|captcha|just a moment", re.I)
+
+
+class RetsHTML(HTMLParser):
+    """Visible text and the observed app's head markers; attributes are not evidence."""
+    def __init__(self):
+        super().__init__()
+        self.in_head = self.in_title = False
+        self.skipped = 0
+        self.bases, self.titles, self.main_scripts, self.text = [], [], [], []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "head":
+            self.in_head = True
+        if self.in_head:
+            if tag == "base":
+                self.bases.append(attrs.get("href"))
+            if tag == "title":
+                self.in_title = True
+            src = attrs.get("src")
+            if tag == "script" and isinstance(src, str) and RETS_MAIN_RE.fullmatch(src):
+                self.main_scripts.append(src)
+        if tag in ("script", "style"):
+            self.skipped += 1
+
+    def handle_endtag(self, tag):
+        if tag == "head":
+            self.in_head = False
+        if tag == "title":
+            self.in_title = False
+        if tag in ("script", "style") and self.skipped:
+            self.skipped -= 1
+
+    def handle_data(self, data):
+        if self.in_title:
+            self.titles.append(data)
+        if not self.skipped:
+            self.text.append(data)
+
+
+def retsinformation_text(url, raw):
+    """Read the observed canonical-lta UI contract, never an alternate after denial."""
+    route = RETS_LTA_RE.fullmatch(url)
+    page = RetsHTML()
+    page.feed(raw.decode("utf-8", "replace"))
+    if (not route or page.bases != ["/"] or len(page.main_scripts) != 1
+            or "".join(page.titles).strip() != "Retsinformation"
+            or RETS_DENIAL_RE.search(" ".join(page.text))
+            or " ".join(" ".join(page.text).split()) !=
+               "Retsinformation You need to enable JavaScript to run this app."):
+        return ""
+    # Publisher main.7ed0f344.js (4 Dec 2026): POST api/document/ + canonical ELI,
+    # non-raw mode. No redirects or alternate endpoint after a failed request.
+    endpoint = "https://www.retsinformation.dk/api/document/eli/lta/" + "/".join(route.groups())
+    try:
+        response = subprocess.run([
+            "curl", "-s", "-m", "45", "-A", "Mozilla/5.0 (OpenAccountants figure check)",
+            "-H", "Accept: application/json", "-H", "Content-Type: application/json",
+            "--data", '{"isRawHtml":false}', "-w", "\n%{http_code}", endpoint,
+        ], capture_output=True)
+        if response.returncode or not response.stdout[-3:].startswith(b"2"):
+            return ""
+        records = json.loads(response.stdout[:-4])
+        if not isinstance(records, list) or len(records) != 1 or not isinstance(records[0], dict):
+            return ""
+        document = records[0]
+        if type(document.get("id")) is not int or document["id"] <= 0:
+            return ""
+        items = document.get("metadata")
+        if not isinstance(items, list):
+            return ""
+        metadata = {}
+        for item in items:
+            if (not isinstance(item, dict) or not isinstance(item.get("displayName"), str)
+                    or not isinstance(item.get("displayValue"), str) or item["displayName"] in metadata):
+                return ""
+            metadata[item["displayName"]] = item["displayValue"]
+        # These are actual publisher identity fields, not digits parsed from a title.
+        if (metadata.get("Forskriftens nummer") != route[2]
+                or metadata.get("År for udstedelse") != route[1]
+                or metadata.get("Offentliggjort i (publiceringsmedie)") != "Lovtidende A"
+                or not document.get("accessionNumber")
+                or metadata.get("Accession") != document["accessionNumber"]):
+            return ""
+        native = document.get("documentHtml")
+        if not isinstance(native, str):
+            return ""
+        body = RetsHTML()
+        body.feed(native)
+        text = " ".join(body.text)
+        if body.main_scripts or RETS_JS_MESSAGE in text.lower() or RETS_DENIAL_RE.search(text):
+            return ""
+        return text if len(text.strip()) >= 400 else ""
+    except (ValueError, TypeError, OSError, subprocess.SubprocessError):
+        return ""
+
+
 def fetch(url):
     """Return page text, or None when the page cannot be read."""
     if url in _cache:
         return _cache[url]
+    nbp = NBP_EUR_RE.fullmatch(url)
     fisco = FISCONET_RE.search(url)
     if fisco:
         text = fisconet_text(fisco.group(1))
@@ -830,9 +1005,18 @@ def fetch(url):
     headers = []
     if "boe.es/datosabiertos/" in url:  # the BOE open-data API answers 400 without it
         headers = ["-H", "Accept: application/xml"]
-    r = subprocess.run(["curl", "-sL", "-m", "45", "-A", "Mozilla/5.0 (OpenAccountants figure check)",
-                        *headers, "-w", "\n%{http_code}", url], capture_output=True)
+    try:
+        r = subprocess.run(["curl", "-s" if RETS_HOST_RE.match(url) or nbp else "-sL", "-m", "45", "-A", "Mozilla/5.0 (OpenAccountants figure check)",
+                            *headers, "-w", "\n%{http_code}", url], capture_output=True)
+    except (OSError, subprocess.SubprocessError):
+        if not (RETS_HOST_RE.match(url) or nbp):
+            raise
+        _cache[url] = None
+        return None
     raw, code = r.stdout[:-4], r.stdout[-3:].decode("ascii", "replace")
+    if nbp:
+        _cache[url] = nbp_rate_text(url, raw) if not r.returncode and code == '200' else None
+        return _cache[url]
     # Wettenbank serves its Anubis browser check with HTTP 200 and enough text
     # to pass the length check. Its figures are not evidence from the statute.
     browser_check = (re.search(
@@ -840,7 +1024,14 @@ def fetch(url):
         and b"anubis" in raw.lower())
     radware_check = (re.search(rb"(?is)<title\b[^>]*>\s*Radware Page\s*</title>", raw)
                      and b"verifying your browser before proceeding" in raw.lower())
-    text = read_bytes(raw) if code.startswith("2") and not (browser_check or radware_check) else ""
+    rets_shell = RETS_HOST_RE.match(url) and (
+        RETS_LTA_RE.fullmatch(url) or RETS_JS_MESSAGE.encode() in raw.lower()
+        or re.search(rb"(?is)<title\b[^>]*>\s*Retsinformation\s*</title>", raw))
+    if rets_shell:
+        text = (retsinformation_text(url, raw)
+                if not r.returncode and code.startswith("2") and not (browser_check or radware_check) else "")
+    else:
+        text = read_bytes(raw) if code.startswith("2") and not (browser_check or radware_check) else ""
     _cache[url] = text if len(text) >= 400 else None
     return _cache[url]
 
@@ -861,10 +1052,11 @@ def check_text(text, fetcher=fetch):
         evidence = [page_values(p) for p in readable]
         vals = PageValues(set().union(*evidence),
                           ratio_values=set().union(*(p.ratio_values for p in evidence)),
-                          fraction_percents=set().union(*(p.fraction_percents for p in evidence)))
+                          fraction_percents=set().union(*(p.fraction_percents for p in evidence)),
+                          fx_rates=set().union(*(p.fx_rates for p in evidence)))
         derived = bool(re.search(r"(?i)\b(derived|computed)\b|in words on the page", row))
         for f in figs:
-            if _value(f) == 0 or derived:
+            if (_value(f) == 0 and not isinstance(f, NBPFXFigure)) or derived:
                 continue
             if not found(f, vals):
                 if len(readable) < len(pages):
