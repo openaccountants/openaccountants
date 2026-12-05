@@ -194,3 +194,5 @@ expected:
 | Fiscal Penal Code, Dz.U. 2025 poz. 633: art. 16, 16a, 48, 54, 56 and 57; completed quotations reused | https://api.sejm.gov.pl/eli/acts/DU/2025/633/text.pdf | 2026-12-01 |
 
 The PLN 8,517,200 and PLN 851,720 Ryczałt limits are computed from the quoted NBP rate of 4.2586; do not substitute a conflicting webpage's exchange-rate label. The rates table lists main Ryczałt groups; the full activity classifications and conditions in art. 12 govern the actual rate. The worked cases use the original stated inputs, rather than determining every contribution or relief from scratch.
+
+Not yet confirmed: the automatic-acceptance procedure applicable to 2026 returns in the 2027 filing service. The specific partner-accountant referral above applies; do not rely on the superseded automatic-acceptance paragraph to leave a return unsubmitted.
