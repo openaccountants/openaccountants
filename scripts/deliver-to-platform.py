@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Plan GitHub skill delivery offline; --send also ingests and verifies each batch."""
+"""Plan delivery offline; --send ingests and verifies. --only-path isolates one Guide at HEAD."""
 
 from __future__ import annotations
 
@@ -203,6 +203,25 @@ def collect_batches(repo: Path, since: str, head: str = "HEAD", batch_size: int 
     ]
 
 
+def collect_one_path(repo: Path, path: str) -> list[dict]:
+    """Recover one current, canonical Guide; never merge the shared work list."""
+    if (not re.fullmatch(r"skills/(?:[a-z0-9_-]+/)+[a-z0-9]+(?:-[a-z0-9]+)*\.md", path)
+            or not is_skill(path)):
+        raise ValueError("--only-path requires one canonical Guide path")
+    head = git(repo, "rev-parse", "--verify", "--end-of-options", "HEAD^{commit}").strip()
+    entries = git(repo, "ls-tree", "-z", head, "--", path).rstrip("\0").split("\0")
+    metadata, separator, found_path = entries[0].partition("\t")
+    fields = metadata.split()
+    if (len(entries) != 1 or not separator or found_path != path or len(fields) != 3
+            or fields[0] not in {"100644", "100755"} or fields[1] != "blob"):
+        raise ValueError("--only-path requires an existing regular Guide at current HEAD")
+    batches = collect_batches(repo, head, head, 1, [path])
+    if (len(batches) != 1 or batches[0]["headSha"] != head
+            or batches[0]["paths"] != [path] or batches[0].get("deletedPaths")):
+        raise ValueError("Scoped delivery did not resolve exactly the requested current Guide")
+    return batches
+
+
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         return None  # Never forward the ingestion credential to a redirect.
@@ -310,17 +329,26 @@ def main(argv: list[str] | None = None) -> int:
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--since", help="Last delivered commit; excluded from the range")
     source.add_argument("--lookback-days", type=int, help="Sweep changes merged within this many days")
-    parser.add_argument("--head", default="HEAD", help="Commit to deliver, default HEAD")
-    parser.add_argument("--batch-size", type=int, default=BATCH_SIZE, help="Paths per writer batch, at most 200")
+    source.add_argument("--only-path", help="One existing canonical Guide; pins current HEAD and batch size 1, without the work list")
+    parser.add_argument("--head", default="HEAD", help="Range/sweep commit to deliver, default HEAD; ignored with --only-path")
+    parser.add_argument("--batch-size", type=int, default=BATCH_SIZE, help="Range/sweep paths per writer batch, at most 200; ignored with --only-path")
     parser.add_argument("--send", action="store_true", help="Send the complete plan and verify each batch")
     parser.add_argument("--work-list", action="store_true", help="Retain every unresolved path in the configured GitHub issue")
     args = parser.parse_args(argv)
+    if args.only_path is not None and args.work_list:
+        parser.error("--only-path cannot be combined with --work-list")
+    if args.since is not None and not args.since.strip():
+        parser.error("--since must not be empty")
     # Finish all Git reads before sending anything. An unreadable commit must
     # never cause partial delivery, and event payload file arrays are not needed.
     repo = Path.cwd()
-    since = args.since if args.since is not None else lookback_since(repo, args.head, args.lookback_days)
-    pending = read_work_list() if args.work_list else {}
-    batches = collect_batches(repo, since, args.head, args.batch_size, list(pending))
+    if args.only_path is not None:
+        batches = collect_one_path(repo, args.only_path)
+        pending = {}
+    else:
+        since = args.since if args.since is not None else lookback_since(repo, args.head, args.lookback_days)
+        pending = read_work_list() if args.work_list else {}
+        batches = collect_batches(repo, since, args.head, args.batch_size, list(pending))
     if not args.send:
         print(json.dumps({"dry_run": True, "batches": batches}, indent=2))
         return 0
@@ -344,6 +372,9 @@ def main(argv: list[str] | None = None) -> int:
             if not deliver(batch, secret, observed=observed):
                 failed += 1
         except MainAdvanced:
+            if args.only_path is not None:
+                report("Main moved on; scoped recovery was not delivered", paths=batch["paths"])
+                return 1  # No shared work-list record promises a later retry.
             # Paths stay on the work list (written ahead above); the newer push's
             # queued run reads the newer main and delivers them.
             report("Main moved on; stopping and leaving the rest to the next run",
