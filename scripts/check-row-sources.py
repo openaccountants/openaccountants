@@ -39,7 +39,13 @@ IDENT_RE = re.compile(
     r"form|line|schedule|pub\.?|publication|notice|rev\. ?proc\.?|rev\. ?rul\.?|act|chapter|ch\.|p\.l\.|"
     r"public law|regulation|reg\.|no\.)\s*[\d.\-:()a-z]+"
 )
-FIG_RE = re.compile(r"\$\s?\d[\d,]*(?:\.\d+)?|\b\d{1,3}(?:,\d{3})+(?:\.\d+)?\b|(?<![\w.,])\d+(?:[.,]\d+)?\s?%")
+# A word suffix must not force a grouped decimal back to its integer prefix.
+# Reject a continuation of the numeric run, but retain ordinary prose punctuation.
+FIG_RE = re.compile(
+    r"\$\s?\d[\d,]*(?:\.\d+)?|"
+    r"(?<![\w.,])\d{1,3}(?:,\d{3})+(?:\.\d+)?(?!\d|[.,]\d)|"
+    r"(?<![\w.,])\d+(?:[.,]\d+)?\s?%"
+)
 NUM_RE = re.compile(r"\d[\d.,]*\d|\d")
 
 
@@ -380,9 +386,13 @@ _ES_UNITS = dict(zip("cero uno dos tres cuatro cinco seis siete ocho nueve diez 
 _ES_UNITS.update({"un": 1})
 _ES_SMALL = {w: n for n in range(1, 100) for w in _es(n)} | _ES_UNITS
 _ES_HUNDREDS = dict(zip("cien ciento doscientos trescientos cuatrocientos quinientos seiscientos setecientos ochocientos novecientos".split(), [100, 100, 200, 300, 400, 500, 600, 700, 800, 900]))
-_ES_NUMBER_WORDS = set(" ".join(_ES_SMALL).split()) | set(_ES_HUNDREDS) | set("mil millon millones billon billones trillon trillones coma punto menos negativo cero medio media y".split())
+# Feminine hundreds agree with unidades de inversión in Mexican statutes.
+_ES_HUNDREDS.update(dict(zip(
+    "doscientas trescientas cuatrocientas quinientas seiscientas setecientas ochocientas novecientas".split(),
+    range(200, 1000, 100))))
+_ES_NUMBER_WORDS = set(" ".join(_ES_SMALL).split()) | set(_ES_HUNDREDS) | set("mil millon millones billon billones trillon trillones coma punto menos negativo cero medio media y una veintiuna veintiun".split())
 _ES_TOKEN = "(?:" + "|".join(sorted(_ES_NUMBER_WORDS, key=len, reverse=True)) + ")"
-_ES_MONEY_RE = re.compile(r"(?<![\w.,-])(?P<phrase>" + _ES_TOKEN + r"(?:[\s,-]+" + _ES_TOKEN + r")*)(?![\w-])\s+(?:de\s+)?euros?\b", re.I)
+_ES_MONEY_RE = re.compile(r"(?<!\w)(?P<phrase>" + _ES_TOKEN + r"(?:[\s,-]+" + _ES_TOKEN + r")*)(?![\w-])\s+(?:de\s+)?(?:euros?|pesos?|unidad(?:es)?\s+de\s+inversion)\b", re.I)
 
 
 def _es_cardinal(words):
@@ -401,7 +411,10 @@ def _es_cardinal(words):
 
 # Consume the whole Spanish numeric run, even when malformed, before generic
 # integer-word matching can mistake its fractional tail for a separate rate.
-_ES_DECIMAL_TOKEN = r"(?:" + _ES_TOKEN + r"|\d[\w.,]*|(?:punto|coma)\d[\w.,]*)"
+# The digit runs are possessive (*+): a digit run may itself hold commas, and commas
+# also separate tokens, so without it a long run of numbers (a tax table) has
+# exponentially many readings and the check never finishes.
+_ES_DECIMAL_TOKEN = r"(?:" + _ES_TOKEN + r"|\d[\w.,]*+|(?:punto|coma)\d[\w.,]*+)"
 _ES_DECIMAL_PERCENT_RE = re.compile(
     r"(?<![\w.,-])(?P<phrase>" + _ES_DECIMAL_TOKEN + r"(?:[\s,-]+" + _ES_DECIMAL_TOKEN
     + r")*)(?![\w-])\s+por\s+(?P<unit>ciento\w*)", re.I)
@@ -411,6 +424,8 @@ def spanish_decimal_percent_values_and_text(text):
     """Literal Spanish word decimals, retaining leading fractional zeroes."""
     values = set()
     text = _strip_accents(text)
+    if not re.search(r"\spor\s+ciento", text, re.I):
+        return values, text  # no Spanish percentage on the page: nothing to read
 
     def replace(match):
         phrase = match.group('phrase').lower()
@@ -448,7 +463,7 @@ def spanish_money_values(text):
     text = _strip_accents(text).lower()
     for match in _ES_MONEY_RE.finditer(text):
         prefix = text[max(0, match.start() - 80):match.start()]
-        if re.search(r"(?:\d[\s,.-]*|\b(?:articulo|seccion|capitulo)\s*)$", prefix):
+        if re.search(r"(?:\d[\s,.-]*|[+\-\u2212]\s*|\b(?:articulo|seccion|capitulo)\s*)$", prefix):
             continue
         words = re.sub(r"[\s,]+", " ", match.group("phrase")).split()
         total, last = 0, 10**12
@@ -803,6 +818,108 @@ def fisconet_text(doc_id):
         return ""
 
 
+RETS_HOST_RE = re.compile(r"^https://www\.retsinformation\.dk(?:/|$)")
+RETS_LTA_RE = re.compile(r"^https://www\.retsinformation\.dk/eli/lta/([0-9]{4})/([0-9]+)(?:#[^\s]*)?$")
+RETS_MAIN_RE = re.compile(r"/static/js/main\.[0-9a-f]+\.js")
+RETS_JS_MESSAGE = "you need to enable javascript to run this app"
+RETS_DENIAL_RE = re.compile(r"access denied|request rejected|verifying your browser|captcha|just a moment", re.I)
+
+
+class RetsHTML(HTMLParser):
+    """Visible text and the observed app's head markers; attributes are not evidence."""
+    def __init__(self):
+        super().__init__()
+        self.in_head = self.in_title = False
+        self.skipped = 0
+        self.bases, self.titles, self.main_scripts, self.text = [], [], [], []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "head":
+            self.in_head = True
+        if self.in_head:
+            if tag == "base":
+                self.bases.append(attrs.get("href"))
+            if tag == "title":
+                self.in_title = True
+            src = attrs.get("src")
+            if tag == "script" and isinstance(src, str) and RETS_MAIN_RE.fullmatch(src):
+                self.main_scripts.append(src)
+        if tag in ("script", "style"):
+            self.skipped += 1
+
+    def handle_endtag(self, tag):
+        if tag == "head":
+            self.in_head = False
+        if tag == "title":
+            self.in_title = False
+        if tag in ("script", "style") and self.skipped:
+            self.skipped -= 1
+
+    def handle_data(self, data):
+        if self.in_title:
+            self.titles.append(data)
+        if not self.skipped:
+            self.text.append(data)
+
+
+def retsinformation_text(url, raw):
+    """Read the observed canonical-lta UI contract, never an alternate after denial."""
+    route = RETS_LTA_RE.fullmatch(url)
+    page = RetsHTML()
+    page.feed(raw.decode("utf-8", "replace"))
+    if (not route or page.bases != ["/"] or len(page.main_scripts) != 1
+            or "".join(page.titles).strip() != "Retsinformation"
+            or RETS_DENIAL_RE.search(" ".join(page.text))
+            or " ".join(" ".join(page.text).split()) !=
+               "Retsinformation You need to enable JavaScript to run this app."):
+        return ""
+    # Publisher main.7ed0f344.js (4 Dec 2026): POST api/document/ + canonical ELI,
+    # non-raw mode. No redirects or alternate endpoint after a failed request.
+    endpoint = "https://www.retsinformation.dk/api/document/eli/lta/" + "/".join(route.groups())
+    try:
+        response = subprocess.run([
+            "curl", "-s", "-m", "45", "-A", "Mozilla/5.0 (OpenAccountants figure check)",
+            "-H", "Accept: application/json", "-H", "Content-Type: application/json",
+            "--data", '{"isRawHtml":false}', "-w", "\n%{http_code}", endpoint,
+        ], capture_output=True)
+        if response.returncode or not response.stdout[-3:].startswith(b"2"):
+            return ""
+        records = json.loads(response.stdout[:-4])
+        if not isinstance(records, list) or len(records) != 1 or not isinstance(records[0], dict):
+            return ""
+        document = records[0]
+        if type(document.get("id")) is not int or document["id"] <= 0:
+            return ""
+        items = document.get("metadata")
+        if not isinstance(items, list):
+            return ""
+        metadata = {}
+        for item in items:
+            if (not isinstance(item, dict) or not isinstance(item.get("displayName"), str)
+                    or not isinstance(item.get("displayValue"), str) or item["displayName"] in metadata):
+                return ""
+            metadata[item["displayName"]] = item["displayValue"]
+        # These are actual publisher identity fields, not digits parsed from a title.
+        if (metadata.get("Forskriftens nummer") != route[2]
+                or metadata.get("År for udstedelse") != route[1]
+                or metadata.get("Offentliggjort i (publiceringsmedie)") != "Lovtidende A"
+                or not document.get("accessionNumber")
+                or metadata.get("Accession") != document["accessionNumber"]):
+            return ""
+        native = document.get("documentHtml")
+        if not isinstance(native, str):
+            return ""
+        body = RetsHTML()
+        body.feed(native)
+        text = " ".join(body.text)
+        if body.main_scripts or RETS_JS_MESSAGE in text.lower() or RETS_DENIAL_RE.search(text):
+            return ""
+        return text if len(text.strip()) >= 400 else ""
+    except (ValueError, TypeError, OSError, subprocess.SubprocessError):
+        return ""
+
+
 def fetch(url):
     """Return page text, or None when the page cannot be read."""
     if url in _cache:
@@ -815,8 +932,14 @@ def fetch(url):
     headers = []
     if "boe.es/datosabiertos/" in url:  # the BOE open-data API answers 400 without it
         headers = ["-H", "Accept: application/xml"]
-    r = subprocess.run(["curl", "-sL", "-m", "45", "-A", "Mozilla/5.0 (OpenAccountants figure check)",
-                        *headers, "-w", "\n%{http_code}", url], capture_output=True)
+    try:
+        r = subprocess.run(["curl", "-s" if RETS_HOST_RE.match(url) else "-sL", "-m", "45", "-A", "Mozilla/5.0 (OpenAccountants figure check)",
+                            *headers, "-w", "\n%{http_code}", url], capture_output=True)
+    except (OSError, subprocess.SubprocessError):
+        if not RETS_HOST_RE.match(url):
+            raise
+        _cache[url] = None
+        return None
     raw, code = r.stdout[:-4], r.stdout[-3:].decode("ascii", "replace")
     # Wettenbank serves its Anubis browser check with HTTP 200 and enough text
     # to pass the length check. Its figures are not evidence from the statute.
@@ -825,7 +948,14 @@ def fetch(url):
         and b"anubis" in raw.lower())
     radware_check = (re.search(rb"(?is)<title\b[^>]*>\s*Radware Page\s*</title>", raw)
                      and b"verifying your browser before proceeding" in raw.lower())
-    text = read_bytes(raw) if code.startswith("2") and not (browser_check or radware_check) else ""
+    rets_shell = RETS_HOST_RE.match(url) and (
+        RETS_LTA_RE.fullmatch(url) or RETS_JS_MESSAGE.encode() in raw.lower()
+        or re.search(rb"(?is)<title\b[^>]*>\s*Retsinformation\s*</title>", raw))
+    if rets_shell:
+        text = (retsinformation_text(url, raw)
+                if not r.returncode and code.startswith("2") and not (browser_check or radware_check) else "")
+    else:
+        text = read_bytes(raw) if code.startswith("2") and not (browser_check or radware_check) else ""
     _cache[url] = text if len(text) >= 400 else None
     return _cache[url]
 
