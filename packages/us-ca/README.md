@@ -108,19 +108,22 @@ This package contains **federal** tax skills (which apply to all US states) plus
 98. `us-ca-return-assembly.md`
 99. `ca-540-individual-return.md`
 100. `ca-bookkeeping-monthly-close.md`
-101. `ca-estimated-tax-540es.md`
-102. `ca-form-3853-coverage.md`
-103. `ca-formation.md`
-104. `ca-income-tax.md`
-105. `ca-llc-fee-and-tax.md`
-106. `ca-payroll.md`
-107. `ca-pte-elective-tax.md`
-108. `ca-residency-leaving-california.md`
-109. `ca-smllc-form-568.md`
-110. `california-sales-tax.md`
-111. `workflow-base.md`
-112. `cross-border-tax-workflow-base.md`
-113. `bookkeeping-workflow-base.md`
+101. `ca-crypto-income-tax.md`
+102. `ca-crypto-sales-tax.md`
+103. `ca-estimated-tax-540es.md`
+104. `ca-form-3853-coverage.md`
+105. `ca-formation.md`
+106. `ca-income-tax.md`
+107. `ca-llc-fee-and-tax.md`
+108. `ca-new-employment-credit.md`
+109. `ca-payroll.md`
+110. `ca-pte-elective-tax.md`
+111. `ca-residency-leaving-california.md`
+112. `ca-smllc-form-568.md`
+113. `california-sales-tax.md`
+114. `workflow-base.md`
+115. `cross-border-tax-workflow-base.md`
+116. `bookkeeping-workflow-base.md`
 
 ## How to use
 
