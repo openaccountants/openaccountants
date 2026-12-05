@@ -4,8 +4,8 @@ description: Ontario personal refundable credits and benefit applications, separ
 jurisdiction: CA
 tax_year: 2026
 tax_year_notes: "2026 income-year law; latest forms are 2025-2026 filing cycle. 2026 OTB/grant uses 2025 income; 2027 benefit amounts based on 2026 income are not assumed."
-last_updated: 2026-11-14
-version: "2.0"
+last_updated: 2026-11-30
+version: "2.1"
 category: international
 type: computation
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
@@ -13,7 +13,7 @@ tier: 2
 domain: income-tax
 ---
 
-# Ontario credits and Trillium Benefit: method v2.0
+# Ontario credits and Trillium Benefit: method v2.1
 
 ## Scope
 
@@ -46,7 +46,7 @@ Prepare an Ontario credit worksheet, supporting schedules and benefit applicatio
 | Seniors care at home | ON428 net allowable medical amount, 25%, maximum $1,500 before family-income reduction; ON479 63095 | Continuing law; latest form 2025 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-tc/5006-tc-25e.pdf |
 | ON428 and LIFT | Non-refundable tax calculation, not an OTB component; load on-individual-return | 2026 income | https://www.ontario.ca/laws/statute/07t11 |
 
-The law at section 103.3 was amended in April 2026: the old **$360** single-payment cutoff belongs to earlier base years. For the 2025 and later base years the current cutoff is **$500**, consistent with the current CRA Q&A. Do not follow an old PDF footer that still says $360. [Act 103.3(3), (3.0.1)](https://www.ontario.ca/laws/statute/07t11), [OTB Q&A](https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/ontario-trillium-benefit-questions-answers.html).
+For the **2026 OTB**, use the current **$500** single-payment cutoff in the CRA OTB Q&A. The 2025 return guide still prints **$360**; that stale instruction does not agree with the current programme-specific Q&A and calculation sheets. Do not use it for this benefit cycle. [OTB Q&A](https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/ontario-trillium-benefit-questions-answers.html).
 
 ### 2. Establish eligibility and select the benefit worksheet
 
@@ -58,7 +58,7 @@ Only one spouse applies for the couple's OEPTC, NOEC and senior homeowners grant
 
 ### 3. Compute OEPTC using occupancy cost, not the maximum alone
 
-For the ordinary 2026 non-senior calculation let occupancy cost be **20% of eligible rent + actual eligible property tax + $25 for a designated student residence**. Energy is the lesser of **$290** and occupancy cost minus the student-residence $25, plus **20% of qualifying public/non-profit LTC accommodation** and reserve home-energy payments. Property credit is the lesser of occupancy cost and **$73 + min(10% of occupancy cost, $944)**. The combined maximum is **$1,307**, not a guarantee to every renter. Floor negative entitlement at zero. [Non-senior couple sheet](https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/ontario-energy-property-tax-credit-oeptc-calculation-sheets/2026-ontario-energy-property-tax-credit-calculation-sheets/2026-ontario-energy-property-tax-credit-calculation-sheet-married-common-laws-no-children.html), [OEPTC Q&A](https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/ontario-energy-property-tax-credit-questions-answers.html).
+For the ordinary 2026 non-senior calculation let occupancy cost be **20% of eligible rent + actual eligible property tax + $25 for a designated student residence**. Energy is **min($290, occupancy cost − student-residence $25 + 20% of qualifying public/non-profit LTC accommodation + qualifying reserve home-energy payments)**. The $290 cap applies after adding every eligible energy input, not before adding LTC or reserve payments. Property credit is the lesser of occupancy cost and **$73 + min(10% of occupancy cost, $944)**. The combined maximum is **$1,307**, not a guarantee to every renter. Floor negative entitlement at zero. [Non-senior couple sheet](https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/ontario-energy-property-tax-credit-oeptc-calculation-sheets/2026-ontario-energy-property-tax-credit-calculation-sheets/2026-ontario-energy-property-tax-credit-calculation-sheet-married-common-laws-no-children.html), [OEPTC Q&A](https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/ontario-energy-property-tax-credit-questions-answers.html).
 
 | 2026 OEPTC condition | Figure or rule | Official source |
 |---|---|---|
@@ -74,7 +74,7 @@ For senior couples and senior sole-care parents, obtain the exact selected works
 
 #### Housing and accommodation boundaries
 
-- Eligible rent depends on a principal residence subject to municipal/school property tax, not a universal arm's-length-landlord test. Board, services and care are not automatically all rent. A private LTC/retirement-type institution that pays full property taxes can have eligible rent; a public/non-profit home uses the accommodation-cost box. Where room/board is not itemised the current guide permits up to 75% under the applicable route, not both routes on the same bill.
+- Eligible rent depends on a principal residence subject to municipal/school property tax, not a universal arm's-length-landlord test. However, exclude payments to relatives or friends who do not report them as rental income, and exclude the business/rental-use portion of rent or property tax. Board, services and care are not automatically all rent. A private LTC/retirement-type institution that pays full property taxes can have eligible rent; a public/non-profit home uses the accommodation-cost box. Where room/board is not itemised the current guide permits up to 75% under the applicable route, not both routes on the same bill.
 - Designated university/college/private-school residence is flagged at 61140 and receives the special $25 treatment; do not enter that residence's fees as ordinary rent. Other qualifying housing during the year can still be reported separately.
 - Co-tenants claim only eligible rent actually paid by or for them; spouses use the couple rules. Document the allocation and exclude services or someone else's duplicate claim. Property-tax deferral counts only when tax was actually paid. Follow the special mobile/land-lease/farm-home-one-acre rules instead of claiming all land or a guessed condo-fee allocation.
 - Reserve electricity/heating costs and qualifying public/non-profit LTC accommodation affect the energy computation; do not add the full LTC bill as property tax. Keep receipts, residence months, suppliers and any subsidised-housing tax-status confirmation. [OEPTC Q&A questions 9-15](https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/ontario-energy-property-tax-credit-questions-answers.html), [CRA housing instructions](https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html).
@@ -82,6 +82,8 @@ For senior couples and senior sole-care parents, obtain the exact selected works
 ### 4. Compute OSTC and NOEC independently
 
 For 2026 OSTC start with **$378 per adult and per qualified child**, then normally reduce by **4%** of AFNI above **$29,047 single/no-child** or **$36,309 family**. For a qualifying senior family in this benefit year, the special threshold is **$37,273**, not the ordinary family threshold; use the senior recipient rules. Shared custody requires the appropriate portion for each parent, not two full child entitlements. [Ontario programmes](https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/province-ontario.html), [senior threshold](https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/province-ontario/ostc-seniors-income-threshold-qa.html).
+
+For OEPTC/NOEC, the age-only route begins with payments after the person turns 18; the spouse/parent alternatives must satisfy their own dates. The first-of-payment-month residence and 90-day confinement rules still apply. A student residence by itself supplies a property-credit amount, not an energy payment.
 
 For NOEC start with **$189 single/no-child** or **$290 family**, reduce by **1%** above **$50,833** or **$65,356** respectively and floor at zero. The family maximum is one household amount, not per child. Require Northern Ontario residence and qualifying housing/energy costs; do not award it solely for an address. Apply the monthly, custody, incarceration and involuntary-separation rules in its Q&A. [NOEC questions 2-7](https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/northern-ontario-energy-credit-questions-answers.html).
 
@@ -99,7 +101,7 @@ CRA calculates the entitlement and sends a benefit notice separately from the ta
 
 Complete federal **T778 / line 21400** first. The normal federal annual limits are $8,000 under 7, $5,000 for other eligible children and $11,000 where the disability conditions apply, subject to the earned-income/lower-income-spouse and supporting-person rules; consume the actual allowed deduction, not the theoretical per-child caps or gross invoices. The eligible child must be under 16 at some time in the year unless the impairment/dependency exception applies. [ON479-A](https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-tca/5006-tca-25e.pdf); federal deduction eligibility remains in `ca-fed-t1-return` and [ITA63](https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-63.html).
 
-Under **Taxation Act 103.0.2**, family adjusted income adds back the child-care deduction and social-benefits repayment and applies the statutory split-income adjustment. On the latest form, add **line 23600 + line 21400 + line 23500** for the claimant/supporting persons, floor the individual adjusted amount at zero, and follow the multiple-supporting-person rules on page 1. It is not simply both spouses' line 23600. [Act 103.0.2(1)](https://www.ontario.ca/laws/statute/07t11), [ON479-A lines 1-5](https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-tca/5006-tca-25e.pdf).
+Under **Taxation Act 103.0.2**, family adjusted income adds back the child-care deduction and social-benefits repayment and has a statutory split-income adjustment. **HOLD any split-income application** until the applicable adjustment is established; do not infer it from the three ordinary form lines. Check this point with one of our partner accountants. On the latest form, add **line 23600 + line 21400 + line 23500** for the claimant/supporting persons, floor the individual adjusted amount at zero, and follow the multiple-supporting-person rules on page 1. It is not simply both spouses' line 23600. [Act 103.0.2(1)](https://www.ontario.ca/laws/statute/07t11), [ON479-A lines 1-5](https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-tca/5006-tca-25e.pdf).
 
 The statutory equivalent is 75% up to $20,000; above $20,000 to $40,000 subtract 2 percentage points for each $2,500 **or part thereof**; above $40,000 to $60,000 start at 59% and subtract 2 points for each $5,000 or part; above $60,000 start at 51% and subtract 2 points for each $3,600 or part, floored at zero. The final 1% band includes exactly $150,000. [Act 103.0.2, tax credit rate definition](https://www.ontario.ca/laws/statute/07t11). The following is the actual interval table printed on page 2 of the latest ON479-A, rather than a linear approximation.
 
@@ -149,9 +151,9 @@ Do not linearly interpolate or apply a 2021-only top-up. Multiply the actual fed
 
 ### 7. Senior homeowners grant
 
-For the **2026 grant** use age **64 or over on December 31, 2025**, Ontario residence, actual eligible 2025 tax payments and ownership/occupation, including the qualifying life-lease/fully-paid long-lease routes. One spouse applies, normally the senior; use **61070** and **61120**, not a non-existent ON-BEN Part D. It is a separate lump sum, not monthly OTB. [Act 104.1](https://www.ontario.ca/laws/statute/07t11), [grant Q&A](https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/ontario-senior-homeowners-property-tax-grant-oshptg-questions-answers.html).
+For the **2026 grant** use age **64 or over on December 31, 2025**, Ontario residence, actual eligible 2025 tax payments and ownership/occupation, including the qualifying life-lease or fully-paid lease of **10 or more years**. Apply the grant's separate confinement condition: the claimant must not be confined on December 31, 2025 and for the next 179 days. Joint ownership with a non-spouse limits the claim to the relevant tax share. One spouse applies, normally the senior; use **61070** and **61120**, not a non-existent ON-BEN Part D. It is a separate lump sum, not monthly OTB. [Act 104.1](https://www.ontario.ca/laws/statute/07t11), [grant Q&A](https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/ontario-senior-homeowners-property-tax-grant-oshptg-questions-answers.html).
 
-Grant before the small-payment rule is **min($500, eligible property tax) - 3.33% of adjusted income above $35,000 single / $45,000 couple**, floored at zero. The law specifies no grant at **$0.50 or less**, and a minimum **$25** where the computed grant is greater than $0.50 but below $25. The CRA describes no entitlement at $50,000 single/$60,000 couple; do not round 3.33% to an exact one-thirtieth and then ignore the statutory small-payment rule. Omitted claims, death, involuntary separation and joint ownership require their actual grant rules. Coordinate with OEPTC Step 5 rather than adding both maxima blindly. [Act 104.1(3),(7)-(8)](https://www.ontario.ca/laws/statute/07t11), [grant Q&A questions 1-8](https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/ontario-senior-homeowners-property-tax-grant-oshptg-questions-answers.html).
+Grant before the small-payment rule is **min($500, eligible property tax) - 3.33% of adjusted income above $35,000 single / $45,000 couple**, floored at zero. The CRA describes no entitlement at $50,000 single/$60,000 couple. **HOLD a final very-small grant or near-cutoff result:** the earlier completed Act read identified separate minimum/no-payment clauses, but the exact operative quotation is unavailable in this run. Do not treat a fractional result from the ordinary formula as the final payment or round 3.33% to one-thirtieth. Check this point with one of our partner accountants. Omitted claims, death, involuntary separation and joint ownership require their actual grant rules. Coordinate with OEPTC Step 5 rather than adding both maxima blindly. [Act 104.1(3),(7)-(8)](https://www.ontario.ca/laws/statute/07t11), [grant Q&A questions 1-8](https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/ontario-senior-homeowners-property-tax-grant-oshptg-questions-answers.html).
 
 ### 8. Seniors care at home: preserve the medical credit
 
@@ -163,7 +165,7 @@ The base is **ON428 line 58769**, the allowable medical amount after the relevan
 
 ### 9. Complete the remaining forms without confusing tax and refunds
 
-Compute ON428 under `on-individual-return`, including non-refundable credits at the Ontario lowest rate, surtax on the specified Ontario-tax base, tax reduction, LIFT and Health Premium. The old statement describing surtax as 5.05% times thresholds was wrong. LIFT belongs on **ON428-A**, not ON479-A, and its actual statutory maximum is **$875**, not $885; use the complete income/employment/AMT/bankruptcy conditions in the companion rather than a single guessed threshold. [Act 16 and 21.1](https://www.ontario.ca/laws/statute/07t11).
+Compute ON428 under `on-individual-return`, including non-refundable credits at the Ontario lowest rate, surtax on the specified Ontario-tax base, tax reduction, LIFT and Health Premium. The old statement describing surtax as 5.05% times thresholds was wrong. LIFT belongs on **ON428-A**, not ON479-A, and its actual statutory maximum is **$875**, not $885; use the complete income/employment/AMT/bankruptcy conditions in the companion rather than a single guessed threshold. The printed 2025 ON428-A independently shows the $875 maximum; it does not establish a final 2026 form layout. [2025 LIFT schedule](https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-a/5006-a-25e.pdf). [Act 16 and 21.1](https://www.ontario.ca/laws/statute/07t11).
 
 The latest ON479 includes CARE, seniors care, seniors transit, political contributions, focused flow-through share expenses and the **co-operative education credit for qualifying unincorporated businesses/partners**, not corporations only. It also includes the newer fertility-treatment credit. Use the current year's actual law/form and programme-specific receipts and worksheet; do not award an unlisted credit because a past form had it. CARE flows through 63050, seniors care through 63095, and the ON479 total to **T1 47900**. ON428 tax flows to **42800**. ON-BEN benefit payments remain separate. [CRA ON479 section](https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html), [ON479](https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-tc/5006-tc-25e.pdf).
 
@@ -181,11 +183,11 @@ The latest ON479 includes CARE, seniors care, seniors transit, political contrib
 
 ### Case 1: Sara and Marco, corrected same facts
 
-Sara, 35, and Marco, 36, lived in Toronto for all of **2025** with children aged 4 and 8. Their line 23600 amounts are $50,000/$30,000. Eligible rent is $24,000; the residence is subject to property tax. There are no owner tax, reserve, care-home or Northern Ontario costs. The federal T778 deduction actually allowed to Marco is $11,000 ($8,000 for the younger child and $3,000 for the other); there is no social-benefits repayment.
+Sara, 35, and Marco, 36, lived in Toronto for all of **2025** with children aged 4 and 8. Their line 23600 amounts are $50,000/$30,000. Eligible rent is $24,000 ($2,000 per month for 12 months), paid to the original arm's-length landlord; the residence is subject to property tax. There are no owner tax, reserve, care-home or Northern Ontario costs. The federal T778 deduction actually allowed to Marco is $11,000 ($8,000 for the younger child and $3,000 for the other); there is no social-benefits repayment.
 
 For **2026 OTB**, AFNI is assumed to be $80,000 with no further adjustments. Occupancy cost is $4,800, energy $290 and property **$73 + $480 = $553**, not the $1,017 maximum. The $843 total less 2% of $43,691 is nil. OSTC starts at 4 x $378 = $1,512, less 4% of $43,691, also nil; NOEC is nil. The old $341.22 OTB result was wrong.
 
-CARE uses a different income: $80,000 + $11,000 = **$91,000**. The statutory table rate is **33%**, so CARE is **$3,630**, not the old linear estimate of about $4,442. That amount is on the 2025 return's ON479; it is not itself an OTB payment. A 2026-income case needs that year's expense/return data and the published 2027 benefit figures separately. [OEPTC couple sheet](https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/ontario-energy-property-tax-credit-oeptc-calculation-sheets/2026-ontario-energy-property-tax-credit-calculation-sheets/2026-ontario-energy-property-tax-credit-calculation-sheet-married-common-laws-no-children.html), [OSTC](https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/province-ontario.html), [CARE table](https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-tca/5006-tca-25e.pdf).
+CARE uses a different income: $80,000 + $11,000 = **$91,000**. The statutory table rate is **33%**, so CARE is **$3,630**, not the old linear estimate of about $4,442. That amount is on the 2025 return's ON479; it is not itself an OTB payment. The illustrated CARE plus OTB total is $3,630 across two separate payment streams, not a single combined T1 refund. A 2026-income case needs that year's expense/return data and the published 2027 benefit figures separately. [OEPTC couple sheet](https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/ontario-energy-property-tax-credit-oeptc-calculation-sheets/2026-ontario-energy-property-tax-credit-calculation-sheets/2026-ontario-energy-property-tax-credit-calculation-sheet-married-common-laws-no-children.html), [OSTC](https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/province-ontario.html), [CARE table](https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-tca/5006-tca-25e.pdf).
 
 ```oa-check
 name: Sara and Marco, 2025 return and 2026 benefit cycle
@@ -218,7 +220,7 @@ expected:
 
 My Ontario client is 72 in 2026 with no spouse. The completed current Ontario medical computation gives **$4,000 at ON428 line 58769**, already after medical eligibility/thresholds. Family net income is $40,000. Seniors care starts at $1,000 and reduces by $250 to **$750**. The valid underlying federal/Ontario medical credits are retained. At $65,000 income, even a $6,000 base reaches nil; no new $1,500 credit is added on top of that ceiling.
 
-For a separate CARE client whose actual allowed T778 deduction is $5,000 and adjusted income is **$40,000**, the rate is 59%, credit $2,950. At **$40,001**, the next partial $5,000 block counts, rate 57%, credit $2,850. This shows why interpolation and the word "full" would give the wrong answer at a boundary. [Act 103.0.2 and 103.0.6](https://www.ontario.ca/laws/statute/07t11), [latest form reconciliation](https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-tca/5006-tca-25e.pdf ; https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-tc/5006-tc-25e.pdf).
+For a separate CARE client whose actual allowed T778 deduction is $5,000 and adjusted income is **$40,000**, the rate is 59%, credit $2,950. At **$40,001**, the next partial $5,000 block counts, rate 57%, credit $2,850. This shows why interpolation and the word "full" would give the wrong answer at a boundary. [Act 103.0.2 and 103.0.6](https://www.ontario.ca/laws/statute/07t11), [CARE schedule](https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-tca/5006-tca-25e.pdf), [ON479 reconciliation](https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-tc/5006-tc-25e.pdf).
 
 ```oa-check
 name: 2026 continuing-law senior credit and CARE boundary
@@ -242,6 +244,8 @@ expected:
 
 ## When to refuse or refer
 
+Every HOLD or review route below is non-usable for the affected final entitlement until the missing facts or source condition is resolved. Check this point with one of our partner accountants.
+
 Preserve these review routes, with corrected legal reasons:
 
 - **R-ON-1**: part-year/moving residents, monthly entitlement and custody changes; calculate only the periods established by evidence.
@@ -253,11 +257,13 @@ Preserve these review routes, with corrected legal reasons:
 - **R-ON-7**: disputed T778 provider/SIN, camp, child eligibility, earned-income or supporting-person facts; resolve the federal expense before CARE.
 - **R-ON-8**: attendant-care, DTC or disability-support overlap; resolve actual restrictions without falsely excluding valid simultaneous medical/seniors-care claims.
 - **R-ON-9**: designated student residence; use its special amount and any separately eligible other housing, not all residence fees as rent.
-- **R-ON-10**: expired or different-year credits. The staycation credit was limited to 2022; do not use it for 2026. Route a valid omitted prior-year claim to the actual year and adjustment process. [Act 103.0.5](https://www.ontario.ca/laws/statute/07t11).
+- **R-ON-10**: expired or different-year credits. Preserve the historical 2022 staycation topic as a different-year referral; no 2026 claim is authorized from an old form. Route a valid omitted prior-year claim to the actual year and adjustment process. [Act 103.0.5](https://www.ontario.ca/laws/statute/07t11).
 
 With missing information, withhold the final claim rather than insert a false single status, zero spouse income, maximum credit or adverse presumed medical allocation. Show a clearly labelled provisional worksheet only on explicit assumptions. Use the statutory stepped tables and actual base year. Keep evidence of receipt eligibility, tax status and applicant choice; obtain the CPA/experienced Ontario preparer's review before filing.
 
 ## Sources
+
+The completed 14 November reads and earlier corrections below are reused for unchanged rules and their stated periods. On 30 November, the ordinary e-Laws reader returned **403 Forbidden**; that host was stopped without retry or an alternate access route. Competent CRA forms, Q&As and selected calculation sheets were read for missing quotations and operative conditions. The statutory-only small-grant and split-income outcomes above remain non-usable holds. Final 2026 form layout, unverified survivor/special-entity applications and any unresolved selected-worksheet outcome also remain held. No source URL alone is counted as a completed read.
 
 - https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-63.html. Read for subsections 1-3, annual child-care amounts, earned-income ceiling, supporting-person restrictions and eligible-child definition, 2026-11-14.
 
@@ -282,4 +288,6 @@ With missing information, withhold the final claim rather than insert a false si
 | https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/ontario-senior-homeowners-property-tax-grant-oshptg-questions-answers.html | 2026-11-14 | Read for 2026 grant questions 1-8, ownership, tax paid and income reduction, cross-checked Act 104.1 minimum rules |
 | https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/province-ontario/ostc-seniors-income-threshold-qa.html | 2026-11-14 | Read for 2026 OSTC senior-family 37273 threshold and recipient/redetermination rules |
 
-Not yet confirmed: final 2026 ON479/ON479-A/ON-BEN layouts and the indexed 2027 OTB maxima/thresholds based on 2026 income. Do not substitute the 2026 benefit figures. Client-specific eligible care/child-care/medical amounts and periods require the underlying federal methods. Senior-couple and senior-sole-care OEPTC formulas are routed to the selected official calculation sheet, not supplied from memory here. Blocked/obsolete Ontario policy URLs and the old CRA OTB/deep 2022 guide URLs were not used as current evidence; current law, CRA guide and actual calculation bodies above replace them. No CPA approval is asserted by this rewrite.
+Additional focused reads on 30 November: [2025 LIFT schedule](https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-a/5006-a-25e.pdf), [CRA linked AFNI definition](https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4210/canada-groceries-essentials-benefit.html), and the quoted CRA form/Q&A/worksheet clauses in the private ledger. The 14 November dates above describe the actual earlier completed reads, not a fresh Act read.
+
+Not yet confirmed: final 2026 ON479/ON479-A/ON-BEN layouts and the indexed 2027 OTB maxima/thresholds based on 2026 income. Do not substitute the 2026 benefit figures. Client-specific eligible care/child-care/medical amounts and periods require the underlying federal methods. Senior-couple and senior-sole-care OEPTC formulas are routed to the selected official calculation sheet, not supplied from memory here. Blocked/obsolete Ontario policy URLs and the old CRA OTB/deep 2022 guide URLs were not used as current evidence; current law, CRA guide and actual calculation bodies above replace them. No new human approval is asserted by this correction.
