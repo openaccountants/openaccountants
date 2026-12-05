@@ -386,9 +386,13 @@ _ES_UNITS = dict(zip("cero uno dos tres cuatro cinco seis siete ocho nueve diez 
 _ES_UNITS.update({"un": 1})
 _ES_SMALL = {w: n for n in range(1, 100) for w in _es(n)} | _ES_UNITS
 _ES_HUNDREDS = dict(zip("cien ciento doscientos trescientos cuatrocientos quinientos seiscientos setecientos ochocientos novecientos".split(), [100, 100, 200, 300, 400, 500, 600, 700, 800, 900]))
+# Feminine hundreds agree with unidades de inversión in Mexican statutes.
+_ES_HUNDREDS.update(dict(zip(
+    "doscientas trescientas cuatrocientas quinientas seiscientas setecientas ochocientas novecientas".split(),
+    range(200, 1000, 100))))
 _ES_NUMBER_WORDS = set(" ".join(_ES_SMALL).split()) | set(_ES_HUNDREDS) | set("mil millon millones billon billones trillon trillones coma punto menos negativo cero medio media y".split())
 _ES_TOKEN = "(?:" + "|".join(sorted(_ES_NUMBER_WORDS, key=len, reverse=True)) + ")"
-_ES_MONEY_RE = re.compile(r"(?<![\w.,-])(?P<phrase>" + _ES_TOKEN + r"(?:[\s,-]+" + _ES_TOKEN + r")*)(?![\w-])\s+(?:de\s+)?euros?\b", re.I)
+_ES_MONEY_RE = re.compile(r"(?<![\w.,-])(?P<phrase>" + _ES_TOKEN + r"(?:[\s,-]+" + _ES_TOKEN + r")*)(?![\w-])\s+(?:de\s+)?(?:euros?|pesos?|unidades?\s+de\s+inversion)\b", re.I)
 
 
 def _es_cardinal(words):
