@@ -32,6 +32,7 @@ Calendar tax year for individuals. Income tax authority: the Franchise Tax Board
 | IT-CORP, single-member LLC Form 568 filing | ca-smllc-form-568 | checked against the law |
 | IT-CORP, partnership return (Form 565, multi-member Form 568, California Schedule K-1) | ca-partnership-return-565-568 | accountant-reviewed (partial) |
 | IT-CORP, pass-through entity elective tax | ca-pte-elective-tax | checked against the law |
+| IT-IND and IT-CORP, FTB deadlines, penalties and interest (individuals and businesses) | ca-deadlines-penalties-interest | accountant-reviewed (partial) |
 | VAT / sales and use tax | california-sales-tax | checked against the law |
 | VAT, crypto and digital assets (crypto sales and swaps, goods paid in crypto, NFTs, 2027 digital products) | ca-crypto-sales-tax | accountant-reviewed |
 | SC and PR, payroll withholding, SDI and unemployment insurance | ca-payroll | checked against the law |
