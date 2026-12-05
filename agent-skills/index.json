@@ -1,6 +1,6 @@
 {
  "generated_by": "scripts/build-agent-skills.py",
- "count": 2467,
+ "count": 2481,
  "publication_holds": [
   {
    "name": "za-vat-return",
@@ -3690,7 +3690,7 @@
    "path": "skills/us/states/ca/ca-540-individual-return.md",
    "trust_label": null,
    "authored_by": null,
-   "reviewed_by": null,
+   "reviewed_by": "Raz Gasparyan",
    "tax_year": 2026
   },
   {
@@ -3717,7 +3717,7 @@
    "path": "skills/us/states/ca/ca-bookkeeping-monthly-close.md",
    "trust_label": null,
    "authored_by": null,
-   "reviewed_by": "DeFiAccountant21",
+   "reviewed_by": "Raz Gasparyan",
    "tax_year": 2026
   },
   {
@@ -3739,6 +3739,24 @@
    "tax_year": 2026
   },
   {
+   "name": "ca-crypto-income-tax",
+   "jurisdiction": "US-CA",
+   "path": "skills/us/states/ca/ca-crypto-income-tax.md",
+   "trust_label": null,
+   "authored_by": null,
+   "reviewed_by": "Raz Gasparyan",
+   "tax_year": 2026
+  },
+  {
+   "name": "ca-crypto-sales-tax",
+   "jurisdiction": "US-CA",
+   "path": "skills/us/states/ca/ca-crypto-sales-tax.md",
+   "trust_label": null,
+   "authored_by": null,
+   "reviewed_by": "Raz Gasparyan",
+   "tax_year": 2026
+  },
+  {
    "name": "ca-crypto-tax",
    "jurisdiction": "CA",
    "path": "skills/canada/ca-crypto-tax.md",
@@ -3748,12 +3766,21 @@
    "tax_year": 2025
   },
   {
+   "name": "ca-deadlines-penalties-interest",
+   "jurisdiction": "US-CA",
+   "path": "skills/us/states/ca/ca-deadlines-penalties-interest.md",
+   "trust_label": null,
+   "authored_by": null,
+   "reviewed_by": "Raz Gasparyan",
+   "tax_year": 2026
+  },
+  {
    "name": "ca-estimated-tax-540es",
    "jurisdiction": "US-CA",
    "path": "skills/us/states/ca/ca-estimated-tax-540es.md",
    "trust_label": null,
    "authored_by": null,
-   "reviewed_by": null,
+   "reviewed_by": "Raz Gasparyan",
    "tax_year": 2026
   },
   {
@@ -3807,7 +3834,7 @@
    "path": "skills/us/states/ca/ca-form-3853-coverage.md",
    "trust_label": null,
    "authored_by": null,
-   "reviewed_by": null,
+   "reviewed_by": "Raz Gasparyan",
    "tax_year": 2026
   },
   {
@@ -3816,7 +3843,7 @@
    "path": "skills/us/states/ca/ca-formation.md",
    "trust_label": null,
    "authored_by": null,
-   "reviewed_by": null,
+   "reviewed_by": "Raz Gasparyan",
    "tax_year": 2026
   },
   {
@@ -3834,7 +3861,7 @@
    "path": "skills/us/states/ca/ca-income-tax.md",
    "trust_label": null,
    "authored_by": null,
-   "reviewed_by": null,
+   "reviewed_by": "Raz Gasparyan",
    "tax_year": 2026
   },
   {
@@ -3843,7 +3870,25 @@
    "path": "skills/us/states/ca/ca-llc-fee-and-tax.md",
    "trust_label": null,
    "authored_by": null,
-   "reviewed_by": null,
+   "reviewed_by": "Raz Gasparyan",
+   "tax_year": 2026
+  },
+  {
+   "name": "ca-new-employment-credit",
+   "jurisdiction": "US-CA",
+   "path": "skills/us/states/ca/ca-new-employment-credit.md",
+   "trust_label": null,
+   "authored_by": null,
+   "reviewed_by": "Raz Gasparyan",
+   "tax_year": 2026
+  },
+  {
+   "name": "ca-nonresident-alien-dual-status",
+   "jurisdiction": "US-CA",
+   "path": "skills/us/states/ca/ca-nonresident-alien-dual-status.md",
+   "trust_label": null,
+   "authored_by": null,
+   "reviewed_by": "Raz Gasparyan",
    "tax_year": 2026
   },
   {
@@ -3856,12 +3901,21 @@
    "tax_year": 2026
   },
   {
+   "name": "ca-partnership-return-565-568",
+   "jurisdiction": "US-CA",
+   "path": "skills/us/states/ca/ca-partnership-return-565-568.md",
+   "trust_label": null,
+   "authored_by": null,
+   "reviewed_by": "Raz Gasparyan",
+   "tax_year": 2026
+  },
+  {
    "name": "ca-payroll",
    "jurisdiction": "US-CA",
    "path": "skills/us/states/ca/ca-payroll.md",
    "trust_label": null,
    "authored_by": null,
-   "reviewed_by": null,
+   "reviewed_by": "Raz Gasparyan",
    "tax_year": 2026
   },
   {
@@ -3871,6 +3925,15 @@
    "trust_label": null,
    "authored_by": null,
    "reviewed_by": null,
+   "tax_year": 2026
+  },
+  {
+   "name": "ca-personal-credits",
+   "jurisdiction": "US-CA",
+   "path": "skills/us/states/ca/ca-personal-credits.md",
+   "trust_label": null,
+   "authored_by": null,
+   "reviewed_by": "Raz Gasparyan",
    "tax_year": 2026
   },
   {
@@ -3888,7 +3951,7 @@
    "path": "skills/us/states/ca/ca-pte-elective-tax.md",
    "trust_label": null,
    "authored_by": null,
-   "reviewed_by": null,
+   "reviewed_by": "Raz Gasparyan",
    "tax_year": 2026
   },
   {
@@ -3897,7 +3960,7 @@
    "path": "skills/us/states/ca/ca-residency-leaving-california.md",
    "trust_label": null,
    "authored_by": null,
-   "reviewed_by": null,
+   "reviewed_by": "Raz Gasparyan",
    "tax_year": 2026
   },
   {
@@ -3910,12 +3973,21 @@
    "tax_year": 2026
   },
   {
+   "name": "ca-salary-tax-employee",
+   "jurisdiction": "US-CA",
+   "path": "skills/us/states/ca/ca-salary-tax-employee.md",
+   "trust_label": null,
+   "authored_by": null,
+   "reviewed_by": "Raz Gasparyan",
+   "tax_year": 2026
+  },
+  {
    "name": "ca-smllc-form-568",
    "jurisdiction": "US-CA",
    "path": "skills/us/states/ca/ca-smllc-form-568.md",
    "trust_label": null,
    "authored_by": null,
-   "reviewed_by": null,
+   "reviewed_by": "Raz Gasparyan",
    "tax_year": 2026
   },
   {
@@ -3937,12 +4009,21 @@
    "tax_year": 2026
   },
   {
+   "name": "ca-voluntary-administrative-dissolution",
+   "jurisdiction": "US-CA",
+   "path": "skills/us/states/ca/ca-voluntary-administrative-dissolution.md",
+   "trust_label": null,
+   "authored_by": null,
+   "reviewed_by": "Raz Gasparyan",
+   "tax_year": 2026
+  },
+  {
    "name": "california-sales-tax",
    "jurisdiction": "US-CA",
    "path": "skills/us/states/ca/california-sales-tax.md",
    "trust_label": null,
    "authored_by": null,
-   "reviewed_by": null,
+   "reviewed_by": "Raz Gasparyan",
    "tax_year": 2026
   },
   {
@@ -7867,7 +7948,7 @@
    "trust_label": null,
    "authored_by": null,
    "reviewed_by": "Jonathan I. Ruiz",
-   "tax_year": null
+   "tax_year": 2026
   },
   {
    "name": "georgia-corporate-income-tax-returns-form-600",
@@ -12046,6 +12127,15 @@
    "tax_year": 2026
   },
   {
+   "name": "lu-company-formation",
+   "jurisdiction": "LU",
+   "path": "skills/luxembourg/lu-company-formation.md",
+   "trust_label": null,
+   "authored_by": null,
+   "reviewed_by": null,
+   "tax_year": 2026
+  },
+  {
    "name": "lu-corporate-tax",
    "jurisdiction": "LU",
    "path": "skills/luxembourg/lu-corporate-tax.md",
@@ -12073,6 +12163,33 @@
    "tax_year": 2026
   },
   {
+   "name": "luxembourg-bookkeeping",
+   "jurisdiction": "LU",
+   "path": "skills/luxembourg/luxembourg-bookkeeping.md",
+   "trust_label": null,
+   "authored_by": null,
+   "reviewed_by": null,
+   "tax_year": 2026
+  },
+  {
+   "name": "luxembourg-business-grants",
+   "jurisdiction": "LU",
+   "path": "skills/luxembourg/luxembourg-business-grants.md",
+   "trust_label": null,
+   "authored_by": null,
+   "reviewed_by": null,
+   "tax_year": 2026
+  },
+  {
+   "name": "luxembourg-form-100",
+   "jurisdiction": "LU",
+   "path": "skills/luxembourg/luxembourg-form-100.md",
+   "trust_label": null,
+   "authored_by": null,
+   "reviewed_by": null,
+   "tax_year": 2025
+  },
+  {
    "name": "luxembourg-income-tax",
    "jurisdiction": "LU",
    "path": "skills/luxembourg/luxembourg-income-tax.md",
@@ -12085,6 +12202,15 @@
    "name": "luxembourg-payroll",
    "jurisdiction": "LU",
    "path": "skills/luxembourg/luxembourg-payroll.md",
+   "trust_label": null,
+   "authored_by": null,
+   "reviewed_by": null,
+   "tax_year": 2026
+  },
+  {
+   "name": "luxembourg-self-employed-profit",
+   "jurisdiction": "LU",
+   "path": "skills/luxembourg/luxembourg-self-employed-profit.md",
    "trust_label": null,
    "authored_by": null,
    "reviewed_by": null,
@@ -20646,7 +20772,7 @@
    "path": "skills/us/states/ca/us-ca-freelance-intake.md",
    "trust_label": null,
    "authored_by": null,
-   "reviewed_by": null,
+   "reviewed_by": "Raz Gasparyan",
    "tax_year": 2026
   },
   {
@@ -20655,7 +20781,7 @@
    "path": "skills/us/states/ca/us-ca-return-assembly.md",
    "trust_label": null,
    "authored_by": null,
-   "reviewed_by": null,
+   "reviewed_by": "Raz Gasparyan",
    "tax_year": 2026
   },
   {
