@@ -58,7 +58,7 @@ Actual selected readings for this revision were completed on 4–5 December 2026
 | Free car: minimum value of the car | DKK 160,000 | 2026 | same, and https://skat.dk/erhverv/ansatte-og-loen/personalegoder-naar-du-er-arbejdsgiver/fri-bil-til-dine-medarbejdere-firmabil |
 | Free car: environmental supplement (miljøtillæg) | 7 x the annual periodic tax (700%) | 2026 | same |
 | Free car: value after 36 months from first registration | 75% of the new-car price, not below DKK 160,000 | 2026 | same |
-| Free phone (and data connection without access to the work network) | DKK 3,500 a year (DKK 3,300 in 2025); DKK 291.67 a month | 2026 | https://skat.dk/erhverv/ansatte-og-loen/personalegoder-naar-du-er-arbejdsgiver/fri-telefon-computer-og-internet-til-dine-ansatte |
+| Free phone (and data connection without access to the work network) | DKK 3,500 a year (DKK 3,300 in 2025); DKK 291.67 a month | 2026 | https://skat.dk/erhverv/ansatte-og-loen/personalegoder-naar-du-er-arbejdsgiver/fri-telefon-computer-og-internet-til-dine-ansatte ; https://info.skat.dk/data.aspx?oid=2395003 |
 | Researcher and key-employee scheme (KSL § 48 F) | A-tax 27% of cash pay, plus AM-bidrag, for at most 84 months | 2026 | https://www.retsinformation.dk/eli/lta/2024/460 |
 | Researcher and key-employee scheme: minimum monthly pay for key employees (KSL § 48 E(3) no. 3), plus ATP | DKK 65,400 (DKK 78,000 in 2025) | 2026 | https://info.skat.dk/data.aspx?oid=1977289 |
 | Fee for each provisional estimate (foreløbig fastsættelse) when a month is not reported | DKK 1,400 | 2026 | https://skat.dk/erhverv/ansatte-og-loen/indberet-loen-eindkomst/saadan-indberetter-du-loen-eindkomst |
