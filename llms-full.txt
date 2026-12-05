@@ -1,7 +1,7 @@
 # OpenAccountants — GitHub Skills Repository
 
 <!-- The counts sentence below is restamped from the `counts` block of index.json by scripts/build-index.py on every default build; do not edit its figures by hand. The README stats block carries the platform-wide totals. -->
-> Open-source AI skills (tax rules your AI follows) for AI agents. 2,558 AI skills across 290 jurisdictions in this repository, 129 of them accountant-reviewed and signed off by named Partners (CPAs/CAs/EAs). Live counts: the `counts` block of `index.json`.
+> Open-source AI skills (tax rules your AI follows) for AI agents. 2,572 AI skills across 290 jurisdictions in this repository, 139 of them accountant-reviewed and signed off by named Partners (CPAs/CAs/EAs). Live counts: the `counts` block of `index.json`.
 
 ## What this repo is
 
@@ -134,7 +134,7 @@ https://www.openaccountants.com
 
 ========================================================================
 
-## Skill inventory (2500 distinct MCP names)
+## Skill inventory (2514 distinct MCP names)
 
 Use the first field as the exact get_skill slug. A source path or filename is not an MCP identity.
 
@@ -1392,11 +1392,16 @@ Use the first field as the exact get_skill slug. A source path or filename is no
 - lt-payroll-social | LT | tier 2 | reviewed_by -
 - lt-tax-overview | LT | tier 2 | reviewed_by -
 - lt-transfer-pricing | LT | tier 2 | reviewed_by -
+- lu-company-formation | LU | tier 2 | reviewed_by -
 - lu-corporate-tax | LU | tier 2 | reviewed_by -
 - lu-cross-border | LU | tier 2 | reviewed_by -
 - lu-transfer-pricing | LU | tier 2 | reviewed_by -
+- luxembourg-bookkeeping | LU | tier 2 | reviewed_by -
+- luxembourg-business-grants | LU | tier 2 | reviewed_by -
+- luxembourg-form-100 | LU | tier 2 | reviewed_by -
 - luxembourg-income-tax | LU | tier 2 | reviewed_by -
 - luxembourg-payroll | LU | tier 2 | reviewed_by -
+- luxembourg-self-employed-profit | LU | tier 2 | reviewed_by -
 - luxembourg-social-contributions | LU | tier 2 | reviewed_by -
 - luxembourg-tax-optimization | LU | tier 2 | reviewed_by -
 - luxembourg-vat-return | LU | tier 2 | reviewed_by -
@@ -2397,16 +2402,25 @@ Use the first field as the exact get_skill slug. A source path or filename is no
 - az-payroll | US-AZ | tier 2 | reviewed_by -
 - az-sales-tax | US-AZ | tier 2 | reviewed_by -
 - ca-540-individual-return | US-CA | tier 2 | reviewed_by -
-- ca-bookkeeping-monthly-close | US-CA | tier 1 | reviewed_by DeFiAccountant21
+- ca-bookkeeping-monthly-close | US-CA | tier 1 | reviewed_by Raz Gasparyan
+- ca-crypto-income-tax | US-CA | tier 1 | reviewed_by Raz Gasparyan
+- ca-crypto-sales-tax | US-CA | tier 1 | reviewed_by Raz Gasparyan
+- ca-deadlines-penalties-interest | US-CA | tier 1 | reviewed_by Raz Gasparyan
 - ca-estimated-tax-540es | US-CA | tier 2 | reviewed_by -
 - ca-form-3853-coverage | US-CA | tier 2 | reviewed_by -
 - ca-formation | US-CA | tier 2 | reviewed_by -
-- ca-income-tax | US-CA | tier 2 | reviewed_by -
+- ca-income-tax | US-CA | tier 1 | reviewed_by Raz Gasparyan
 - ca-llc-fee-and-tax | US-CA | tier 2 | reviewed_by -
+- ca-new-employment-credit | US-CA | tier 1 | reviewed_by Raz Gasparyan
+- ca-nonresident-alien-dual-status | US-CA | tier 1 | reviewed_by Raz Gasparyan
+- ca-partnership-return-565-568 | US-CA | tier 1 | reviewed_by Raz Gasparyan
 - ca-payroll | US-CA | tier 2 | reviewed_by -
+- ca-personal-credits | US-CA | tier 1 | reviewed_by Raz Gasparyan
 - ca-pte-elective-tax | US-CA | tier 2 | reviewed_by -
 - ca-residency-leaving-california | US-CA | tier 2 | reviewed_by -
+- ca-salary-tax-employee | US-CA | tier 1 | reviewed_by Raz Gasparyan
 - ca-smllc-form-568 | US-CA | tier 2 | reviewed_by -
+- ca-voluntary-administrative-dissolution | US-CA | tier 1 | reviewed_by Raz Gasparyan
 - california-sales-tax | US-CA | tier 2 | reviewed_by -
 - us-ca-freelance-intake | US-CA | tier 2 | reviewed_by -
 - us-ca-return-assembly | US-CA | tier 2 | reviewed_by -
