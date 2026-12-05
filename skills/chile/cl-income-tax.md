@@ -247,18 +247,18 @@ expected:
 
 | Source | URL | Read on |
 |---|---|---|
-| DL824/LIR, selected arts. 3–4, 20 No. 2, 31 opening expense rules, 42/42bis, 43/47/50/52, 54–57, 65/68/69/72, 74 Nos. 1–2, 75/78/84(b)/89/91/95–97 and full107; read with the enacted transitions below | https://www.bcn.cl/leychile/navegar?idNorma=6368 | 2026-12-05 |
-| Ley21.850, published17 October2026: PIT-relevant arts. 8–9 and full transitory5/6/9; actual credit vintages and application dates, not immediate repeal | https://www.bcn.cl/leychile/navegar?idNorma=1229250 | 2026-12-05 |
-| Ley21.133, actual art. 5 and transition provisions: expense/contribution interaction, rate progression and application | https://www.bcn.cl/leychile/navegar?idNorma=1128420 | 2026-12-05 |
-| DL3.500, publisher edition1 September2026; selected20L/20O, 89/90/92 and92F–92I, not a complete current contribution-rate/benefit calculation | https://www.bcn.cl/leychile/navegar?idNorma=7147 | 2026-12-05 |
-| DL830/CódigoTributario, publisher edition1 November2026; selected3, 8 Nos. 8/10, 17, 36, 53/55, 97 Nos. 1–4/10–11 and200 | https://www.bcn.cl/leychile/navegar?idNorma=6374 | 2026-12-05 |
-| SII2026UTM/UTA/IPC table and notes; no missing future IPC treated as zero | https://www.sii.cl/valores_y_fechas/utm/utm2026.htm | 2026-12-05 |
-| SII IUSC2026: introduction and complete November/December tables, not every historical monthly table | https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2026.htm | 2026-12-05 |
-| SII Boleta de Honorarios2026: actual15.25% and progression narrative | https://www.sii.cl/destacados/boletas_honorarios/ | 2026-12-05 |
-| SII news26 December2025: actual15.25%/16%/17% narrative; statutory transition controls its historical timing | https://www.sii.cl/noticias/2025/261225noti01smn.htm | 2026-12-05 |
-| SII FAQ001.140.8398.009 updated3 August2026:2026rate/example only | https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_8398.htm | 2026-12-05 |
-| F22 AT2026 prior model, selected pages1/12/13/15, native and visual; not AT2027live fields | https://www.sii.cl/ayudas/formularios/f22_at2026.pdf | 2026-12-05 |
-| F29 V1.10 model, selected page2 native/visual; its11.5% print is not the2026honorarios rate | https://www.sii.cl/formularios/imagen/F29.pdf | 2026-12-05 |
-| SII daily penal-interest table headings and both2026periods, not a2027rate | https://www.sii.cl/valores_y_fechas/otros_valores/tasa_interes_penal_diario.html | 2026-12-05 |
+| Read for the stated scope: DL824/LIR, selected arts. 3–4, 20 No. 2, 31 opening expense rules, 42/42bis, 43/47/50/52, 54–57, 65/68/69/72, 74 Nos. 1–2, 75/78/84(b)/89/91/95–97 and full107; read with the enacted transitions below | https://www.bcn.cl/leychile/navegar?idNorma=6368 | 2026-12-05 |
+| Read for the stated scope: Ley21.850, published17 October2026: PIT-relevant arts. 8–9 and full transitory5/6/9; actual credit vintages and application dates, not immediate repeal | https://www.bcn.cl/leychile/navegar?idNorma=1229250 | 2026-12-05 |
+| Read for the stated scope: Ley21.133, actual art. 5 and transition provisions: expense/contribution interaction, rate progression and application | https://www.bcn.cl/leychile/navegar?idNorma=1128420 | 2026-12-05 |
+| Read for the stated scope: DL3.500, publisher edition1 September2026; selected20L/20O, 89/90/92 and92F–92I, not a complete current contribution-rate/benefit calculation | https://www.bcn.cl/leychile/navegar?idNorma=7147 | 2026-12-05 |
+| Read for the stated scope: DL830/CódigoTributario, publisher edition1 November2026; selected3, 8 Nos. 8/10, 17, 36, 53/55, 97 Nos. 1–4/10–11 and200 | https://www.bcn.cl/leychile/navegar?idNorma=6374 | 2026-12-05 |
+| Read for the stated scope: SII2026UTM/UTA/IPC table and notes; no missing future IPC treated as zero | https://www.sii.cl/valores_y_fechas/utm/utm2026.htm | 2026-12-05 |
+| Read for the stated scope: SII IUSC2026: introduction and complete November/December tables, not every historical monthly table | https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2026.htm | 2026-12-05 |
+| Read for the stated scope: SII Boleta de Honorarios2026: actual15.25% and progression narrative | https://www.sii.cl/destacados/boletas_honorarios/ | 2026-12-05 |
+| Read for the stated scope: SII news26 December2025: actual15.25%/16%/17% narrative; statutory transition controls its historical timing | https://www.sii.cl/noticias/2025/261225noti01smn.htm | 2026-12-05 |
+| Read for the stated scope: SII FAQ001.140.8398.009 updated3 August2026:2026rate/example only | https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_8398.htm | 2026-12-05 |
+| Read for the stated scope: F22 AT2026 prior model, selected pages1/12/13/15, native and visual; not AT2027live fields | https://www.sii.cl/ayudas/formularios/f22_at2026.pdf | 2026-12-05 |
+| Read for the stated scope: F29 V1.10 model, selected page2 native/visual; its11.5% print is not the2026honorarios rate | https://www.sii.cl/formularios/imagen/F29.pdf | 2026-12-05 |
+| Read for the stated scope: SII daily penal-interest table headings and both2026periods, not a2027rate | https://www.sii.cl/valores_y_fechas/otros_valores/tasa_interes_penal_diario.html | 2026-12-05 |
 
 **Not yet confirmed for use here:** the actual AT2027 special calendar, live F22/F29 fields, login/portal execution and future 31 December2026 UF are not supplied. UF-based amounts above remain in their statutory units until the actual required-date value is established. Art. 68 resolves the individual actual-expense book rule; the older SAC-credit transition is stated above. No automatic foreign-credit/IA calculation, arbitrary contribution opt-out, default insurance charge or unsupported individual refund is provided.
