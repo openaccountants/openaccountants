@@ -1,11 +1,11 @@
 ---
 name: norway-to-switzerland-wealth-tax-exit
 description: "Use for a Norway-to-Switzerland relocation job in income year 2026: Norwegian wealth valuation and funding, business-wealth payment deferral, domestic and treaty residence, share exit-tax regimes and elections, retained Norwegian taxing rights, company migration, and Swiss ordinary or expense-based taxation. Establish event dates, asset history, regional income-rate eligibility, municipal wealth rate, treaty conditions and the actual domestic charge before computing. The body distinguishes confirmed rules from case-specific wealth, immigration and cantonal gaps. Trigger phrases: move from Norway to Switzerland, utflyttingsskatt, exit tax Norway, Norway Switzerland tax treaty, Pauschalbesteuerung Norway."
-version: 0.3
+version: 0.4
 jurisdiction: "NO"
 category: international
 tax_year: 2026
-last_updated: 2026-11-15
+last_updated: 2026-12-05
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
 domain: cross-border
