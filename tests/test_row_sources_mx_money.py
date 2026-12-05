@@ -49,6 +49,13 @@ class MexicanMoney(unittest.TestCase):
             "tres millones quinientos mil mil pesos",
             "artículo tres millones quinientos mil pesos",
             "4 tres millones quinientos mil pesos",
+            "treinta y una mil unidades de inversión",
+            "veintiuna mil unidades de inversión",
+            "quinientas una mil unidades de inversión",
+            "veintiún mil pesos",
+            "− tres mil pesos",
+            "- tres mil pesos",
+            "+ tres mil pesos",
         ]:
             with self.subTest(text=text):
                 self.assertEqual(rs.spanish_money_values(text), set())

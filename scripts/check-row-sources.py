@@ -390,9 +390,9 @@ _ES_HUNDREDS = dict(zip("cien ciento doscientos trescientos cuatrocientos quinie
 _ES_HUNDREDS.update(dict(zip(
     "doscientas trescientas cuatrocientas quinientas seiscientas setecientas ochocientas novecientas".split(),
     range(200, 1000, 100))))
-_ES_NUMBER_WORDS = set(" ".join(_ES_SMALL).split()) | set(_ES_HUNDREDS) | set("mil millon millones billon billones trillon trillones coma punto menos negativo cero medio media y".split())
+_ES_NUMBER_WORDS = set(" ".join(_ES_SMALL).split()) | set(_ES_HUNDREDS) | set("mil millon millones billon billones trillon trillones coma punto menos negativo cero medio media y una veintiuna veintiun".split())
 _ES_TOKEN = "(?:" + "|".join(sorted(_ES_NUMBER_WORDS, key=len, reverse=True)) + ")"
-_ES_MONEY_RE = re.compile(r"(?<![\w.,-])(?P<phrase>" + _ES_TOKEN + r"(?:[\s,-]+" + _ES_TOKEN + r")*)(?![\w-])\s+(?:de\s+)?(?:euros?|pesos?|unidades?\s+de\s+inversion)\b", re.I)
+_ES_MONEY_RE = re.compile(r"(?<![\w.,-])(?P<phrase>" + _ES_TOKEN + r"(?:[\s,-]+" + _ES_TOKEN + r")*)(?![\w-])\s+(?:de\s+)?(?:euros?|pesos?|unidad(?:es)?\s+de\s+inversion)\b", re.I)
 
 
 def _es_cardinal(words):
@@ -463,7 +463,7 @@ def spanish_money_values(text):
     text = _strip_accents(text).lower()
     for match in _ES_MONEY_RE.finditer(text):
         prefix = text[max(0, match.start() - 80):match.start()]
-        if re.search(r"(?:\d[\s,.-]*|\b(?:articulo|seccion|capitulo)\s*)$", prefix):
+        if re.search(r"(?:\d[\s,.-]*|[+\-\u2212]\s*|\b(?:articulo|seccion|capitulo)\s*)$", prefix):
             continue
         words = re.sub(r"[\s,]+", " ", match.group("phrase")).split()
         total, last = 0, 10**12
