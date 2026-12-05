@@ -7,7 +7,7 @@ metadata:
   openaccountants_url: "https://www.openaccountants.com/skills/es-irpf-deductions-andalucia"
   jurisdiction: "ES"
   tax_year: "2026"
-  last_updated: "2026-11-06"
+  last_updated: "2026-11-30"
 ---
 
 # Spain: Andalucía regional IRPF credits, 2026
@@ -16,7 +16,7 @@ metadata:
 
 ## Who this applies to
 
-An ordinary IRPF resident whose community of residence for 2026 under [LIRPF art. 72](https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a72) is Andalucía. A regional credit reduces regional tax, not the income base. Before applying any row below, use [es-irpf-deductions](es-irpf-deductions.md) for the residence test, the deduction ledger, the state/regional order of credits, the national credits, deadlines, penalties and the questions to ask, and [es-income-tax](es-income-tax.md) for the bases, scales and minima. Where a row below refers to "the attributable-tax worksheet under The base", that worksheet is [es-irpf-deductions-attributable-tax](es-irpf-deductions-attributable-tax.md); national credits, the deduction ledger and any calculation "above" outside this catalogue are in [es-irpf-deductions](es-irpf-deductions.md#the-base). Basque and Navarre residents use [es-foral-income-tax](es-foral-income-tax.md); an IRNR taxpayer or an art. 93 incoming worker does not take these credits.
+An ordinary IRPF resident whose community of residence for 2026 under [LIRPF art. 72](https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a72) is Andalucía. A regional credit reduces regional tax, not the income base. Before applying any row below, use [es-irpf-deductions](es-irpf-deductions.md) for the residence test, the deduction ledger, the state/regional order of credits, the national credits, deadlines, penalties and the questions to ask, and [es-income-tax](es-income-tax.md) for the bases, scales and minima. Where a row below refers to "the attributable-tax worksheet under The base", that worksheet is [es-irpf-deductions-attributable-tax](es-irpf-deductions-attributable-tax.md); national credits, the deduction ledger and any calculation "above" outside this catalogue are in [es-irpf-deductions](es-irpf-deductions.md#the-base). Basque and Navarre residents use [es-foral-income-tax](es-foral-income-tax.md); an IRNR taxpayer or a taxpayer under the art. 93 incoming-worker regime is outside this ordinary-resident computation. This Guide does not supply a usable regional-credit determination for either special case. Check this point with one of our partner accountants.
 
 ## Rates, bands and thresholds
 
@@ -55,7 +55,7 @@ The birth/adoption/fostering credit's old income ceiling was removed with effect
 
 For domestic help, the household must be the habitual home and have the employer registered with TGSS in Andalucía. The working-parent route requires qualifying descendants and employment/business income; both spouses/registered partners must have such income when applicable. The alternative age route is at least 75. The statute permits the householder or spouse/registered partner to apply the credit. Do not combine art. 19 and art. 18.3 for the same employee. Art. 18.3 instead requires the registered household employer and documented third-party-help/assistance-minimum entitlement ([arts. 18–19](https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915#a1-10)).
 
-Investment art. 20 requires eligible SA, SL, labour-company or cooperative subscriptions on formation/capital increase; public deed naming investor/amount; no executive, management or employment role; combined ownership with spouse/relatives through the third degree no more than **40%** on any day; and a **three-year** holding period. The company needs registered/tax offices in Andalucía and genuine economic activity. Formation requires at least one full-time employee from the first fiscal year, with contract conditions maintained at least **24 months**. A capital increase must be within **three years** of incorporation and add at least one average full-time-equivalent employee in the next two fiscal years against the preceding 12-month baseline, maintained a further **24 months**. The enhanced university/research route keeps those conditions ([art. 20](https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915#a2-2)).
+Investment art. 20 requires eligible SA, SL, labour-company or cooperative subscriptions on formation/capital increase; public deed naming investor/amount; no executive, management or employment role; combined ownership with spouse/relatives through the third degree no more than **40%** on any day; and a **three-year** holding period. The company needs registered/tax offices in Andalucía and genuine economic activity; principal management of movable or immovable assets does not qualify under art. 20. Formation requires at least one full-time employee from the first fiscal year, registered in the relevant Social Security regime, with contract conditions maintained at least **24 months**. A capital increase must be within **three years** of incorporation and add at least one average full-time-equivalent employee in the next two fiscal years against the preceding 12-month baseline, maintained a further **24 months**. The enhanced university/research route keeps those conditions ([art. 20](https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915#a2-2)).
 
 Ecological donations must go to the specified Andalusian/local public environmental bodies with earmarked programmes, or qualifying registered nonprofit/patronage entities with exclusively environmental purposes. Sport relief covers qualifying membership fees rather than every sports purchase. Veterinary relief covers only the article's compulsory vaccinations/deworming/treatments and compulsory sterilisation, with a legally authorised vet's invoice and lawful acquisition. Use the acquisition-linked one-year,adoption three-year or assistance-dog holding-period method below. The precise acquisition/anniversary-day endpoint remains reserved; the whole next calendar year is not automatically eligible. Coeliac relief requires the statutory official definitive medical report from an identified public-service professional or an insurer-affiliated private professional; the family group is taxpayer, spouse/registered partner and minimum-entitled ascendants/descendants. Retain all entitlement evidence under art. 60 ([arts. 22–22 quater](https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915#a2-4); [art. 60](https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915#a6-2)).
 
@@ -67,7 +67,7 @@ For veterinary relief,keep acquisition/adoption and actual payment dates separat
 
 [BindingConsulta14-2026](https://www.juntadeandalucia.es/sites/default/files/inline-files/2026/06/Consulta%2014-26%20web.pdf) accepts the leishmaniosis preventive vaccine and an inherent necessary preoperative blood analysis for compulsory sterilisation in its stated mandatory-treatment framework. It excludes the merely recommended kennel-cough vaccine. Where a municipality paid for the operation,only the taxpayer's own eligible preoperative payment enters that taxpayer's base. This is not permission to deduct every recommended vaccine or general veterinary expense.
 
-## Worked example
+## Worked cases
 
 ### Andalucía tenant under 35: rent credit within the cap
 
@@ -85,17 +85,37 @@ expected:
   credit: 1080.00
 ```
 
+### Veterinary payments from ganancial funds: each eligible payer
+
+Use the original example of EUR **600** of eligible veterinary costs paid from ganancial funds, retaining its assumption that both spouses otherwise qualify as separate claimants. The base is EUR **300** each; at **30%**, each credit is EUR **90**, below that claimant's EUR **100** cap. Apply the actual payment-window, income and compulsory-treatment conditions before this arithmetic ([AEAT payer attribution](https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-presentacion/irpf-2025/10-cumplimentacion-irpf-deducciones-autonomicas/10_1-andalucia/10_1_16-gastos-veterinarios-derivados-adquisicion-asistencia.html)).
+
+```oa-check
+name: Andalucía veterinary costs paid from ganancial funds
+inputs:
+  eligible_ganancial_cost: 600
+  eligible_claimants: 2
+steps:
+  base_per_claimant: eligible_ganancial_cost / eligible_claimants
+  credit_per_claimant: min(base_per_claimant * 0.30, 100)
+  combined_credits: credit_per_claimant * eligible_claimants
+expected:
+  base_per_claimant: 300.00
+  credit_per_claimant: 90.00
+  combined_credits: 180.00
+```
+
 ## Sources
 
 | Source | Coverage/read scope | Read on |
 |---|---|---|
-| [Andalucía Ley 5/2021](https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915) | Arts. 2–22 quater and 60; current credit amounts, definitions, income tests and 2025-effective amendments | 2026-10-25 |
-|[Juntaassistanceguide pp10–11](https://www.juntadeandalucia.es/sites/default/files/inline-files/2026/03/Medidas%20auton%C3%B3micas%20renta2025.pdf),[bindingConsulta14-2026](https://www.juntadeandalucia.es/sites/default/files/inline-files/2026/06/Consulta%2014-26%20web.pdf),[veterinarycalculation](https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-presentacion/irpf-2025/10-cumplimentacion-irpf-deducciones-autonomicas/10_1-andalucia/10_1_16-gastos-veterinarios-derivados-adquisicion-asistencia.html) |Separateart18.3income-gate scope,rolling veterinary window,payerattribution and precisecompulsory-treatment interpretation |2026-10-27 |
+| [Andalucía Ley 5/2021](https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915) | Arts. 2–22 quater and 60; current credit amounts, definitions, income tests and 2025-effective amendments | 2026-10-28 |
+|[Juntaassistanceguide pp10–11](https://www.juntadeandalucia.es/sites/default/files/inline-files/2026/03/Medidas%20auton%C3%B3micas%20renta2025.pdf),[bindingConsulta14-2026](https://www.juntadeandalucia.es/sites/default/files/inline-files/2026/06/Consulta%2014-26%20web.pdf),[veterinarycalculation](https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-presentacion/irpf-2025/10-cumplimentacion-irpf-deducciones-autonomicas/10_1-andalucia/10_1_16-gastos-veterinarios-derivados-adquisicion-asistencia.html) |Separateart18.3income-gate scope,rolling veterinary window,payerattribution and precisecompulsory-treatment interpretation |2026-10-28 |
+| [LIRPF art. 72](https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a72) | Community-of-residence scope; full national determination remains in the companion Guides | 2026-10-28 |
 
 National law rows (LIRPF, RIRPF, LGT, Ley 49/2002) and the AEAT national guidance are in the [es-irpf-deductions Sources](es-irpf-deductions.md#sources).
 
-**Not yet confirmed:** Andalucía veterinary exact acquisition/anniversary-day endpoint. The country domain remains partial. No zero credit, automatic joint limit, expiry or unsupported amount is substituted for these gaps.
+**Not yet confirmed:** Andalucía veterinary exact acquisition/anniversary-day endpoint. The country domain remains partial. No zero credit, automatic joint limit, expiry or unsupported amount is substituted for these gaps. Where entitlement turns on inclusion of the exact acquisition day or exact anniversary day, this Guide does not supply a usable outcome. Check this point with one of our partner accountants.
 
 ## Today's figures and who stands behind this skill
 
-This file is an AI skill (tax rules your AI follows) from OpenAccountants, copied on 2026-11-06. Rates, thresholds and deadlines change. For the current version of this skill, its official sources and the named accountant (if any) who stands behind it, call `get_skill` with slug `es-irpf-deductions-andalucia` on the OpenAccountants connector (https://www.openaccountants.com/connect), or read https://www.openaccountants.com/skills/es-irpf-deductions-andalucia. If neither is available, confirm every figure against the official source pages cited above before relying on it.
+This file is an AI skill (tax rules your AI follows) from OpenAccountants, copied on 2026-11-30. Rates, thresholds and deadlines change. For the current version of this skill, its official sources and the named accountant (if any) who stands behind it, call `get_skill` with slug `es-irpf-deductions-andalucia` on the OpenAccountants connector (https://www.openaccountants.com/connect), or read https://www.openaccountants.com/skills/es-irpf-deductions-andalucia. If neither is available, confirm every figure against the official source pages cited above before relying on it.
