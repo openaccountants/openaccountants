@@ -1,10 +1,10 @@
 ---
 name: excise-tax-workflow-base
 description: "Shared 2026 preparation method for excise product classification, chargeable events, computations, duty suspension, movements, reliefs, returns and evidence. Includes bounded EU minimum-duty and UK levy examples; actual national rates, authorisations, exceptions and filing deadlines must come from the current country method. Customs duty, VAT, cannabis and warehouse licensing need their specialist methods."
-version: 0.2
+version: 0.3
 jurisdiction: GLOBAL
 tax_year: 2026
-last_updated: 2026-11-14
+last_updated: 2026-12-05
 type: cross-country-method
 category: foundation
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
@@ -20,11 +20,11 @@ Shared excise working-paper method. Country content supplies actual product cove
 
 ## Ask the client first
 
-Obtain the country/territory, product specification and tariff code, composition and strength, quantities/measurement conditions, event date, supplier/customer, movement route and purpose, authorisations, warehouse and guarantee records, duty-paid/suspended status, stock losses and any relief evidence. For packaging obtain the taxable component and recycled mass evidence; for drinks obtain added-sugar status and sugar per volume. Missing classification, date or liable-person facts stop the affected calculation.
+Read the existing client record and supplied evidence first. Establish the following facts with their sources, asking only for missing or contradictory items: country/territory, product specification and tariff code, composition and strength, quantities/measurement conditions, event date, supplier/customer, movement route and purpose, authorisations, warehouse and guarantee records, duty-paid/suspended status, stock losses and any relief evidence. For packaging obtain the taxable component and recycled mass evidence; for drinks obtain added-sugar status and sugar per volume. Missing classification, date or liable-person facts stop the affected calculation.
 
 ## Section 1 : Scope and assumptions
 
-Excise duty is a tax on the production or sale of specific goods, typically:
+Investigate the following product and activity families under the actual country's excise and related-levy rules. This is a scope checklist, not a declaration that every country taxes each item as excise:
 - Energy products (motor fuel, heating fuel, gas, coal, electricity)
 - Alcoholic beverages
 - Tobacco products
@@ -99,7 +99,7 @@ Small independent producer and low-alcohol reliefs remain a country eligibility 
 | Cigars/cigarillos | 5% of retail selling price OR EUR 12 per 1,000 items or kg | [EC tobacco](https://taxation-customs.ec.europa.eu/taxation/excise-duties/excise-duties-tobacco_en) |
 | Other smoking tobacco | 20% of retail selling price OR EUR 22/kg | [EC tobacco](https://taxation-customs.ec.europa.eu/taxation/excise-duties/excise-duties-tobacco_en) |
 
-For cigarettes apply the actual national specific-plus-ad-valorem structure and relevant base. The EU minimum is not a taxpayer's elected national rate; do not implement a pending directive proposal as enacted law. [EC tobacco](https://taxation-customs.ec.europa.eu/taxation/excise-duties/excise-duties-tobacco_en).
+For ordinary cigarettes, the specific component must also be between 7.5% and 76.5% of total tax burden, while the ad valorem component uses maximum retail selling price. Apply the actual national structure and any permitted territorial derogation, including Portugal's Azores/Madeira arrangement; the ordinary minima above are not a taxpayer's elected rate. Do not implement a pending directive proposal as enacted law. [EC tobacco](https://taxation-customs.ec.europa.eu/taxation/excise-duties/excise-duties-tobacco_en).
 
 ### 3.4 EMCS data flow
 
@@ -108,10 +108,12 @@ For cigarettes apply the actual national specific-plus-ad-valorem structure and 
 | Stage | Document |
 | --- | --- |
 | Dispatch | Validate the required eAD for suspension or eSAD for covered duty-paid movement, participant status and reference before dispatch |
-| In transit | ARC referenced on transport documents |
+| In transit | Give the accompanying person, or otherwise the transporter/carrier, the applicable administrative reference code to produce to authorities on request. Check actual accompanying-document or fallback requirements separately |
 | Receipt at destination | Match the applicable receipt report to physical quantities, shortages, rejection and evidence |
 | Closure | Record actual accepted receipt/export or lawful alternative proof and system status; no assumed automatic tax clearance |
 | Discrepancy / shortage | Establish actual loss/irregularity, evidence, competent territory, liable person and relief; do not automatically charge destination tax |
+
+The reference-code requirement above follows Directive (EU) 2020/262, Article 20(5) for suspension and Article 36(4) for covered duty-paid movements (unique simplified administrative reference code). Article 20(5) also permits authorities to request a printed eAD or other commercial document; it does not impose a blanket rule that the code must be written on transport documents. [Current Directive, reference-code context](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02020L0262-20220426), [EC EMCS process](https://taxation-customs.ec.europa.eu/taxation/excise-duties/emcs_en).
 
 ## Section 4 : Non-EU regimes (selected)
 
@@ -146,7 +148,7 @@ For cigarettes apply the actual national specific-plus-ad-valorem structure and 
 
 | Country | Status |
 | --- | --- |
-| UK | From 1 April 2026: GBP 228.82 per tonne; January to March 2026: GBP 223.69. Test finished-component, recycled-content and exemption rules; the ordinary recycled-content threshold is 30%. [HMRC PPT](https://www.gov.uk/green-taxes-and-reliefs/plastic-packaging-tax), [Finance Act 2026 s.104](https://www.legislation.gov.uk/ukpga/2026/11/section/104/2026-09-16) |
+| UK | From 1 April 2026: GBP 228.82 per tonne; January to March 2026: GBP 223.69. The charge is on the finished component's weight when it contains less than 30% recycled plastic, subject to the actual component-scope and exemption rules; do not use only non-recycled mass as the UK tax base. [HMRC PPT](https://www.gov.uk/green-taxes-and-reliefs/plastic-packaging-tax), [Finance Act 2026 s.104](https://www.legislation.gov.uk/ukpga/2026/11/section/104/2026-09-16) |
 | Spain | EUR 0.45 per kg of non-recycled plastic within the taxable non-reusable-packaging scope, not all packaging weight. Establish certified recycled content and applicable exclusions. [AEAT base and rate](https://sede.agenciatributaria.gob.es/Sede/impuestos-especiales-medioambientales/impuesto-especial-sobre-envases-plastico-reutilizables/base-imponible-tipo-impositivo-cuota-tributaria.html) |
 | Italy | Track actual plastic-tax commencement and any deferral from current Italian law; no assumed 2026 start is certified here |
 | Germany | Manufacturer cost responsibility began in 2024; first payments in 2025 used 2024 data. This is a producer levy with its own product/registration rules, not a generic packaging excise. [UBA historical commencement](https://www.umweltbundesamt.de/en/press/pressinformation/manufacturers-of-single-use-plastic-products-must) |
@@ -193,9 +195,9 @@ For cigarettes apply the actual national specific-plus-ad-valorem structure and 
 4. [ ] Duty-suspension status documented per movement
 5. [ ] Actual EMCS / local eAD/eSAD or lawful fallback records aligned with physical movements
 6. [ ] Exemption / reduced rate claims supported by evidence
-7. [ ] Small producer reliefs verified against turnover / production limits
-8. [ ] Stock reconciliation completed (opening + production + receipts − releases = closing)
-9. [ ] Losses within allowable tolerance
+7. [ ] Small producer reliefs meet all actual quantitative and qualitative conditions, including applicable independence and production/turnover tests, with evidence
+8. [ ] Stock reconciliation uses mutually exclusive quantities (opening + production + receipts − physical dispatches − evidenced losses ± supported adjustments = closing); do not count a loss in both dispatches and losses, and reconcile its actual tax treatment separately
+9. [ ] Loss quantities, evidence and actual relief/irregularity treatment established; a numerical tolerance alone does not settle fraud, authorisation or other applicable conditions
 10. [ ] Periodic return prepared with payment within deadline
 11. [ ] Bond / guarantee value adequate for risk
 12. [ ] Output flags every [T2]/[T3] item for reviewer judgement
@@ -255,9 +257,9 @@ For cigarettes apply the actual national specific-plus-ad-valorem structure and 
 
 ## Section 10 : Disclaimer
 
-This workflow base produces working papers for review by licensed excise practitioners. Excise duty involves criminal as well as civil penalties for misstatement. Every output must be reviewed and signed off by a licensed practitioner before lodgement.
+This workflow base produces working papers for an appropriately qualified reviewer for the actual country and procedure. Record the applicable civil/criminal enforcement and penalty rules in the country review; this method does not assert one worldwide penalty or licensing regime. Every output requires the responsible reviewer's sign-off before lodgement.
 
-The most up-to-date, verified version of this workflow base is maintained at [openaccountants.com](https://openaccountants.com).
+The published workflow is available at [openaccountants.com](https://openaccountants.com). Check its version, source-read scope and actual approval label; this link does not establish a completed taxpayer review.
 
 
 ## Worked cases
@@ -301,17 +303,19 @@ expected:
 
 | Source | Official URL | Read on |
 |---|---|---|
-| EC energy excise. Read for motor/heating/electricity minimum tables, uses and distinction between enacted framework and recast proposal | https://taxation-customs.ec.europa.eu/taxation/excise-duties/excise-duties-energy_en | 2026-11-14 |
-| EC alcohol excise. Read for Plato/ABV minimum units, wine/intermediate/ethyl-alcohol minima and conditional reliefs | https://taxation-customs.ec.europa.eu/taxation/excise-duties/excise-duties-alcohol_en | 2026-11-14 |
-| EC tobacco excise. Read for cigarette dual minima and euro exception, fine-cut OR test and other tobacco price bases | https://taxation-customs.ec.europa.eu/taxation/excise-duties/excise-duties-tobacco_en | 2026-11-14 |
-| EC common excise provisions. Read for chargeability, suspended versus duty-paid movements, eAD/eSAD and participant roles; not every article of the linked directives | https://taxation-customs.ec.europa.eu/taxation/excise-duties/common-excise-duty-provisions_en | 2026-11-14 |
-| HMRC goods movements. Read for UK authorisation, movement security, EMCS and pre-removal payment/accounting | https://www.gov.uk/guidance/receiving-storing-and-moving-excise-goods | 2026-11-14 |
-| HMRC Notice 197, opening and sections 1 to 3. Read for scope, NI/EU system distinction, authorisation-notice cross-reference and exceptions/fallback; not the entire notice | https://www.gov.uk/guidance/receive-goods-into-and-remove-goods-from-an-excise-warehouse-excise-notice-197 | 2026-11-14 |
-| HMRC historic alcohol bulletin. Read for actual August 2023 switch to pure-alcohol litre basis; no historic rate adopted as current | https://www.gov.uk/government/statistics/alcohol-bulletin/alcohol-bulletin-historic-duty-rates | 2026-11-14 |
-| HMRC SDIL. Read for product liability, sugar boundary, April 2025/2026 rates and chargeable-event qualifications | https://www.gov.uk/guidance/check-if-your-drink-is-liable-for-the-soft-drinks-industry-levy | 2026-11-14 |
-| HMRC PPT. Read for recycled-content threshold, charge and current rate; FA 2026 s.104 read for old/new amount and April commencement | https://www.gov.uk/green-taxes-and-reliefs/plastic-packaging-tax ; https://www.legislation.gov.uk/ukpga/2026/11/section/104/2026-09-16 | 2026-11-14 |
-| AEAT plastic base/rate. Read for non-recycled mass, recycled certification and incremental previously-taxed components | https://sede.agenciatributaria.gob.es/Sede/impuestos-especiales-medioambientales/impuesto-especial-sobre-envases-plastico-reutilizables/base-imponible-tipo-impositivo-cuota-tributaria.html | 2026-11-14 |
-| Skatteetaten sugar duty. Read for current standalone-sugar duty and commercial-product exclusions, disproving blanket abolition | https://www.skatteetaten.no/en/business-and-organisation/vat-and-duties/excise-duties/about-the-excise-duties/sugar/ | 2026-11-14 |
-| UBA December 2024 notice. Read for 2024 responsibility/2025 arrears chronology only; not current 2026 fee tables/deadlines | https://www.umweltbundesamt.de/en/press/pressinformation/manufacturers-of-single-use-plastic-products-must | 2026-11-14 |
+| EC energy excise. Read for motor/heating/electricity minimum tables, uses and distinction between enacted framework and recast proposal | https://taxation-customs.ec.europa.eu/taxation/excise-duties/excise-duties-energy_en | 2026-12-05 |
+| EC alcohol excise. Read for Plato/ABV minimum units, wine/intermediate/ethyl-alcohol minima and conditional reliefs | https://taxation-customs.ec.europa.eu/taxation/excise-duties/excise-duties-alcohol_en | 2026-12-05 |
+| EC tobacco excise. Read for cigarette dual minima and euro exception, fine-cut OR test and other tobacco price bases | https://taxation-customs.ec.europa.eu/taxation/excise-duties/excise-duties-tobacco_en | 2026-12-05 |
+| EC common excise provisions. Read for chargeability, suspended versus duty-paid movements, eAD/eSAD and participant roles; not every article of the linked directives | https://taxation-customs.ec.europa.eu/taxation/excise-duties/common-excise-duty-provisions_en | 2026-12-05 |
+| HMRC goods movements. Read for UK authorisation, movement security, EMCS and pre-removal payment/accounting | https://www.gov.uk/guidance/receiving-storing-and-moving-excise-goods | 2026-12-05 |
+| HMRC Notice 197, opening and sections 1 to 3. Read for scope, NI/EU system distinction, authorisation-notice cross-reference and exceptions/fallback; not the entire notice | https://www.gov.uk/guidance/receive-goods-into-and-remove-goods-from-an-excise-warehouse-excise-notice-197 | 2026-12-05 |
+| HMRC historic alcohol bulletin. Read for actual August 2023 switch to pure-alcohol litre basis; no historic rate adopted as current | https://www.gov.uk/government/statistics/alcohol-bulletin/alcohol-bulletin-historic-duty-rates | 2026-12-05 |
+| HMRC SDIL. Read for product liability, sugar boundary, April 2025/2026 rates and chargeable-event qualifications | https://www.gov.uk/guidance/check-if-your-drink-is-liable-for-the-soft-drinks-industry-levy | 2026-12-05 |
+| HMRC PPT. Read for recycled-content threshold, charge and current rate; FA 2026 s.104 read for old/new amount and April commencement | https://www.gov.uk/green-taxes-and-reliefs/plastic-packaging-tax ; https://www.legislation.gov.uk/ukpga/2026/11/section/104/2026-09-16 | 2026-12-05 |
+| AEAT plastic base/rate. Read for non-recycled mass, recycled certification and incremental previously-taxed components | https://sede.agenciatributaria.gob.es/Sede/impuestos-especiales-medioambientales/impuesto-especial-sobre-envases-plastico-reutilizables/base-imponible-tipo-impositivo-cuota-tributaria.html | 2026-12-05 |
+| Skatteetaten sugar duty. Read for current standalone-sugar duty and commercial-product exclusions, disproving blanket abolition | https://www.skatteetaten.no/en/business-and-organisation/vat-and-duties/excise-duties/about-the-excise-duties/sugar/ | 2026-12-05 |
+| UBA December 2024 notice. Read for 2024 responsibility/2025 arrears chronology only; not current 2026 fee tables/deadlines | https://www.umweltbundesamt.de/en/press/pressinformation/manufacturers-of-single-use-plastic-products-must | 2026-12-05 |
+| EC EMCS. Read the actual eAD/eSAD validation, code, receipt, discharge and guarantee/refund process; no client system status checked | https://taxation-customs.ec.europa.eu/taxation/excise-duties/emcs_en | 2026-12-05 |
+| Directive (EU) 2020/262. Read Article 6 and relevant Articles 14 to 28, plus the Article 36(4) reference-code paragraph for the existing movement/stock topics; not a UCC or all-country procedure audit | https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02020L0262-20220426 | 2026-12-05 |
 
 Not yet confirmed: each country's actual payable excise rates and special reductions, EU small-producer percentage ceilings and precise eligibility, tax treatment of losses/irregularities and complete EMCS receipt deadlines; 2026 tobacco/alcohol product-specific traceability dates; US, Australia, Canada, Japan, India and Brazil current charging legislation/rates/filing rules; the listed other beverage regimes; Italian plastic-tax commencement; current German fund rates and filing dates; national single-use-plastic implementation; other levy return/payment frequencies. These subjects remain in the intake and slot contract but are not certified by the bounded examples or EU minima. The original universal one-month payment rule, assumed 2026 Italian start, February 2023 UK reform, stale UK levy rates, automatic destination shortage charge and blanket warehouse requirement are not usable rules.
