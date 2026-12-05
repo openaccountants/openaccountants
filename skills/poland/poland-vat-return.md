@@ -51,7 +51,7 @@ This skill covers Polish VAT for a business registered in Poland: when to regist
 | EU SME scheme: EU-wide turnover cap | EUR 100,000 | 2026 | VAT Act art. 113a ust. 1, art. 113b ust. 1; https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf |
 | Small taxpayer: previous-year sales including VAT, statutory EUR operand | EUR 2,000,000 | 2026 | https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf (art. 2 pkt 25) |
 | NBP EUR/PLN mid rate | 4.2586 | 2025-10-01 | https://api.nbp.pl/api/exchangerates/rates/a/eur/2025-10-01/?format=json |
-| Small taxpayer: computed PLN limit, rounded to the nearest PLN 1,000 | Computed: EUR 2,000,000 × 4.2586 = PLN 8,517,200 → PLN 8,517,000 | 2026 | Computed from the statutory EUR operand and NBP rate above; rounding under art. 2 pkt 25 |
+| Small taxpayer: computed PLN limit, rounded to the nearest PLN 1,000 | Computed: EUR 2,000,000 × 4.2586 = PLN 8,517,200 → PLN 8,517,000 | 2026 | Computed from the statutory EUR operand and NBP rate above; rounding under art. 2 pkt 25; https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf; https://api.nbp.pl/api/exchangerates/rates/a/eur/2025-10-01/?format=json |
 | Split payment (MPP) compulsory: Annex 15 goods or services on an invoice with a gross total over | PLN 15,000 | 2026 | VAT Act art. 108a ust. 1a; https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf |
 | Payment between entrepreneurs must go through a payment account if one transaction is over | PLN 15,000 | 2026 | https://api.sejm.gov.pl/eli/acts/DU/2025/1480/text.pdf (Business Law art. 19) |
 | Input VAT on cars used also privately | 50% | 2026 | VAT Act art. 86a ust. 1; https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf |
