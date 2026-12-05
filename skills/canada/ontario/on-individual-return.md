@@ -1,10 +1,10 @@
 ---
 name: on-individual-return
 description: 'Ontario personal income tax on Form ON428 for an individual resident in Ontario on 31 December, for tax year 2026, with the full 2025 figures kept for 2025 returns still being filed or amended. Covers the five Ontario brackets, the basic personal amount and the main non-refundable credits at 5.05%, the Ontario surtax, the Ontario tax reduction, the LIFT credit for low earners, the dividend tax credit, and the Ontario Health Premium chart step by step. Applies to employees, the self-employed and retirees. Trigger on "Ontario tax", "ON428", "Ontario income tax", "Ontario surtax", "Ontario Health Premium", "OHP", "Ontario tax reduction", "LIFT credit", "Ontario basic personal amount", "Ontario tax brackets 2026". Out of scope: Ontario refundable credits and the Trillium Benefit (on-tax-credits), Employer Health Tax (on-eht), the federal T1 (ca-fed-t1-return), CPP and EI (ca-fed-cpp-ei), residency (ca-tax-residency), corporations and trusts.'
-version: 2.1
+version: 2.2
 jurisdiction: CA
 tax_year: 2026
-last_updated: 2026-11-08
+last_updated: 2026-11-30
 depends_on:
   - income-tax-workflow-base
 category: international
@@ -18,20 +18,20 @@ type: computation
 
 ## Who this applies to
 
-- An individual who is resident in Ontario on the last day of the tax year (31 December, or the date of death, or the date they left Canada). Ontario taxes their taxable income from line 26000 of the federal return. Taxation Act, 2007, s. 4(1), paragraphs 1 and 2.
+- An individual who is resident in Ontario on the last day of the tax year (31 December, or the date of death, or the date they left Canada). Ontario taxes their taxable income from line 26000 of the federal return. Use the province of residence determined under ca-tax-residency; departure and deceased returns require the applicable final-return rules.
 - A non-resident of Canada for the year completes ON428 if they earned employment income only in Ontario, or business income from a permanent establishment only in Ontario (CRA, Ontario tax information 2025, "Who should complete Form ON428").
-- The tax is on the same T1 return as the federal tax, and CRA administers it. The result on ON428 line 90 goes on line 42800 of the return.
-- It covers employees, the self-employed and retirees alike. The income type changes only the inputs: business income comes from ca-fed-t2125, CPP and EI amounts from ca-fed-cpp-ei.
+- The tax is on the same T1 return as the federal tax, and CRA administers it. On the 2025 form, line 90 goes on line 42800 of the return.
+- It covers employees, the self-employed and retirees alike. The income type also affects credit eligibility (in particular LIFT requires employment income): business income comes from ca-fed-t2125, CPP and EI amounts from ca-fed-cpp-ei.
 - Not covered here:
   - Someone resident in another province on 31 December. Use that province's skill. The province on 31 December decides, even if the person lived in Ontario for most of the year.
-  - Corporations and trusts. A trust pays no Ontario Health Premium (s. 24(3)) and has its own rates.
+  - Corporations and trusts. Their rates, and the historical trust Health Premium exclusion, are outside this individual calculation; do not use it for an entity.
   - Ontario refundable credits on ON479, the Ontario Trillium Benefit (OEPTC, OSTC, NOEC) and the CARE credit. See on-tax-credits.
   - Employer Health Tax. See on-eht.
-- Status Indians: Ontario says a person with a Certificate of Indian Status pays the health premium if their taxable income for the year was earned off-reserve and is more than $20,000. Refer any mix of on-reserve and off-reserve income to an accountant.
+- Status Indians: the historical off-reserve income and $20,000 premium assertion has not been independently established here. On-reserve exemptions, mixed income and premium treatment are a non-usable hold. Check this point with one of our partner accountants.
 
 ## Rates, bands and thresholds
 
-Ontario tax on taxable income (ON428 Part A). Each rate applies only to the slice inside the band.
+Ontario tax on taxable income (ON428 Part A). Each rate applies only to the slice inside the band. The 2025 return forms establish the line references below. The 2026 figures are supported separately by the CRA 2026 rate/TD1/payroll publications and Ontario’s 2026 Fall Statement; TD1 is a withholding form, not the final return. Confirm the final 2026 form and any later amendments before filing. Specialist holds below are not filing instructions.
 
 | Item | Rate or amount | Year | Source URL |
 |---|---|---|---|
@@ -46,7 +46,7 @@ Ontario tax on taxable income (ON428 Part A). Each rate applies only to the slic
 | Band 4: $150,000.01 to $220,000 (tax on lower bands $12,445.60) | 12.16% | 2025 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-c/5006-c-25e.pdf |
 | Band 5: over $220,000 (tax on lower bands $20,957.60) | 13.16% | 2025 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-c/5006-c-25e.pdf |
 | Indexation rate for Ontario amounts | 1.9% (2026), 2.8% (2025) | 2026, 2025 | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/t4127-01-26e.pdf |
-| Non-refundable credit rate (all Part B amounts, CPP and EI included) | 5.05% | 2026, 2025 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-c/5006-c-25e.pdf |
+| Non-refundable credit rate for ordinary Part B base amounts (donations calculated separately) | 5.05% | 2026, 2025 | https://budget.ontario.ca/2026/fallstatement/provisions.html |
 | Basic personal amount | $12,989 | 2026 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/td1on/td1on-26e.pdf |
 | Basic personal amount | $12,747 | 2025 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-c/5006-c-25e.pdf |
 | Spouse or common-law partner amount, and eligible dependant amount | base $12,132 less the other person's net income, maximum $11,029 | 2026 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/td1on-ws/td1on-ws-26e.pdf |
@@ -57,28 +57,27 @@ Ontario tax on taxable income (ON428 Part A). Each rate applies only to the slic
 | Pension income amount | maximum $1,762 | 2025 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-c/5006-c-25e.pdf |
 | Disability amount for self | $10,494 | 2026 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/td1on/td1on-26e.pdf |
 | Disability amount for self | $10,298 | 2025 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-c/5006-c-25e.pdf |
-| Ontario caregiver amount, per dependant | base $27,066 less the dependant's net income, maximum $6,122 | 2026 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/td1on-ws/td1on-ws-26e.pdf |
-| Ontario caregiver amount, per dependant | base $26,562 less the dependant's net income, maximum $6,008 | 2025 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-d/5006-d-25e.pdf |
+| Ontario caregiver amount, per eligible infirm adult dependant | base $27,066 less net income, maximum $6,122, then subtract the eligible-dependant amount claimed for that person | 2026 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/td1on-ws/td1on-ws-26e.pdf |
+| Ontario caregiver amount, per eligible infirm adult dependant | base $26,562 less net income, maximum $6,008, then subtract the eligible-dependant amount claimed for that person | 2025 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-d/5006-d-25e.pdf |
 | Medical expenses: part not claimable | lesser of 3% of net income and $2,885 | 2025 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-c/5006-c-25e.pdf |
-| Donations and gifts credit | 5.05% on the first $200, 11.16% on the rest | 2026, 2025 | https://www.ontario.ca/laws/statute/07t11 |
+| Donations and gifts credit, for eligible amounts claimable on federal Schedule 9 | 5.05% on the first $200, 11.16% on the rest | 2026, 2025 | https://budget.ontario.ca/2026/fallstatement/provisions.html |
 | Dividend tax credit (share of the taxable amount of dividends) | eligible 10%, other than eligible 2.9863% | 2025 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-d/5006-d-25e.pdf |
-| Dividend tax credit (share of the federal gross-up) | eligible 36.3158%; other than eligible 22.895% to 2026, 15.2283% from 2027 | 2026 | https://www.ontario.ca/laws/statute/07t11 |
 | Ontario surtax | 20% of basic Ontario tax over $5,818, plus 36% of basic Ontario tax over $7,446 | 2026 | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/t4127-01-26e.pdf |
 | Ontario surtax | 20% of basic Ontario tax over $5,710, plus 36% of basic Ontario tax over $7,307 | 2025 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-c/5006-c-25e.pdf |
-| Ontario tax reduction | basic $300, plus $554 for each dependent child born in 2008 or later (under 18 at any time in 2026, s. 20(3)) and each dependant with an impairment; reduction is twice that total minus Ontario tax | 2026 | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/t4127-01-26e.pdf |
+| Ontario tax reduction | basic $300, plus $554 per qualifying dependent child aged 18 or under and qualifying impaired dependant; twice that total minus tax, not below zero, with the remaining tax also floored at zero | 2026 | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/t4127-01-26e.pdf |
 | Ontario tax reduction | basic $294, plus $544 for each dependent child born in 2007 or later and each dependant with an impairment | 2025 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-c/5006-c-25e.pdf |
-| LIFT credit | lesser of $875 and 5.05% of employment income, less 5% of the greater of adjusted net income over $32,500 and adjusted family net income over $65,000 | 2026, 2025 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-a/5006-a-25e.pdf |
-| LIFT credit: income at which it reaches nil | individual adjusted net income $50,000, family $82,500 | 2026, 2025 | https://www.ontario.ca/page/low-income-individuals-and-families-tax-credit |
+| LIFT credit (eligibility and adjusted-income conditions below) | lesser of $875 and 5.05% of employment income, less 5% of the greater of adjusted net income over $32,500 and adjusted family net income over $65,000 | 2026, 2025 | https://budget.ontario.ca/2026/fallstatement/provisions.html |
+| LIFT credit: computed zero-credit bounds at the maximum starting credit | individual adjusted net income $50,000 = $32,500 + $875 / 5%, family $82,500 = $65,000 + $875 / 5%; can reach zero earlier | 2026, 2025 | https://budget.ontario.ca/2026/fallstatement/provisions.html |
 | Community food program donation credit for farmers | 25% of qualifying donations | 2025 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-c/5006-c-25e.pdf |
-| Ontario Health Premium | chart below; not indexed, same for 2025 and 2026 | 2026, 2025 | https://www.ontario.ca/laws/statute/07t11 |
+| Ontario Health Premium | chart below, corroborated for each year | 2026, 2025 | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/t4127-01-26e.pdf |
 
-What is indexed and what is not. Taxation Act s. 23(1) indexes the first two bracket limits, the third bracket limit except the $150,000, the credit amounts in s. 9, the surtax thresholds in s. 16 and the tax reduction amounts in s. 20(4) and (5). So $150,000 and $220,000 stay fixed and the surtax thresholds move every year. The LIFT figures (s. 21.1) and the Health Premium (s. 24) are not on the list and stay fixed.
+Use the printed amounts for the actual year, rather than indexing already-rounded amounts yourself. T4127 Tables 8.2 and 8.23 report Ontario index rates of 1.9% and 2.8%; they do not make every threshold an indexed threshold. The statutory indexing list has not been read successfully in this proof.
 
-Tax on the lower bands for 2026, computed from the CRA brackets the way ON428 line 7 shows it: $2,721.50 at $53,891, $7,652.80 at $107,785, $12,363.99 at $150,000, $20,875.99 at $220,000. The 2026 ON428 is not published yet, so check these against it when it comes out.
+Tax on the lower bands for 2026, computed from the CRA brackets the way ON428 line 7 shows it: $2,721.50 at $53,891, $7,652.80 at $107,785, $12,363.99 at $150,000, $20,875.99 at $220,000. These are derived cent-rounded amounts, not amounts read from a final 2026 ON428; check that edition before filing.
 
 ### Ontario Health Premium chart (ON428, line 89)
 
-Based on taxable income from line 26000. The 2025 ON428 prints these steps. Taxation Act s. 24(2) sets the same steps in law with no indexing, so they apply to 2026 too.
+For ordinary taxable income from line 26000. The 2025 ON428 prints these steps, and the 2026 T4127 Ontario V2 factors independently reproduce them. Split-income, bankruptcy and non-resident cases require the specialist treatment below.
 
 | Taxable income | Ontario Health Premium | Source URL |
 |---|---|---|
@@ -94,7 +93,23 @@ Based on taxable income from line 26000. The 2025 ON428 prints these steps. Taxa
 | more than $200,000, not more than $200,600 | $750 plus 25% of the amount over $200,000 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-c/5006-c-25e.pdf |
 | more than $200,600 | $900 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-c/5006-c-25e.pdf |
 
-The same steps are in the law: https://www.ontario.ca/laws/statute/07t11 (s. 24(2)).
+2026 corroboration: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/t4127-01-26e.pdf (Ontario V2).
+
+## Credit conditions and limits
+
+These figures are not automatic entitlements. For 2025 use the ON428 instructions and worksheet; for the ordinary 2026 estimate use the confirmed amounts above with the eligibility checks, and confirm the final return edition before filing.
+
+- **Spouse and eligible dependant:** the 2025 claims require the corresponding federal line 30300 or 30400 eligibility, not merely low net income. Support, relationship, household and competing/support-payment claims must be resolved first. The 2026 TD1ON separately specifies support/co-residence for the spouse claim, and the related, supported, co-resident dependant and spouse-status restrictions. Floor a negative amount at zero and cap it at the printed maximum.
+- **Caregiver:** the dependant must be an eligible infirm adult relative; the worksheet deducts the eligible-dependant amount claimed for that same person after calculating the income-tested caregiver maximum. Do not claim both full amounts. For 2025, the eligible adult is your or your spouse’s child/grandchild, or a parent, grandparent, sibling, aunt, uncle, niece or nephew resident in Canada at some time in the year; the corresponding federal line 30400 or 30450 conditions also apply. Do not impose that Canadian-residence test on every child merely by analogy.
+- **Age, pension and disability:** age is tested at year-end; age amounts cannot be negative. For 2025 pension credit use the eligible federal line 31400 amount capped at $1,762, and Ontario residence is required. The 2026 TD1ON pension amount covers qualifying pension-plan/fund payments, excludes CPP/QPP/OAS/GIS, and caps the amount at $1,796. Disability requires actual DTC eligibility/T2201, not a diagnosis alone; the base disability figure is not the complete under-18 calculation. Transfers require the applicable worksheet, ON(S2) or ON(S11), not an assumed full unused amount.
+- **Medical:** use eligible expenses, the same qualifying 12-month period as federally, no double claim or reimbursement, and the correct person's net-income threshold. The 2025 own/spouse/minor-child threshold is the lesser of 3% of your net income and $2,885. Other dependants use their own threshold and a maximum $15,551 each. Ontario exceptions to federal limits include attendant care $17,627 ($35,253 in the year of death), adapted van $8,813 and qualifying moving expenses $3,525. Do not use those 2025 caps in 2026. Ontario's 2026 Fall Statement confirms the 2026 medical threshold $2,940 and other-dependant maximum $15,846; the 2026 special attendant/van/moving limits remain non-usable pending primary confirmation. Check this point with one of our partner accountants.
+- **LIFT:** employment income means lines 10100 plus 10400; self-employment alone does not establish it. Adjusted net income is not always line 23600: add UCCB repayments (21300) and RDSP repayments included in 23200; subtract UCCB income (11700) and RDSP income included in 12500; floor at zero. Apply the same adjustments to a spouse and use both the individual and family tests. Each employed spouse can qualify separately. The 2025 instructions require Canadian residence at the beginning and Ontario residence at year-end, exclude Ontario additional minimum tax and bankruptcy, and exclude confinement on December 31, 2024 plus the first 179 days of 2025. A deceased spouse is treated as single for that schedule. The ordinary 2026 illustration assumes full-year residence, no additional minimum tax, bankruptcy or confinement; specialist/changed-year eligibility is not established by the 2025 form. Check this point with one of our partner accountants if any such issue applies. A lower initial employment-based credit can run out before the stated $50,000/$82,500 thresholds.
+
+### Narrow non-usable holds
+
+- **2026 dividends:** the prior Guide stated eligible credit 36.3158% of the federal gross-up and other-dividend credit 22.895% through 2026 / 15.2283% from 2027. Those operative-year provisions have not been successfully read in this proof, so these figures are preserved only as an unverified historical assertion, not a usable rate. Do not convert them to a percentage of taxable dividends or reuse 2025 rates for 2026. Check this point with one of our partner accountants.
+- **Under-18 disability supplement:** the 2025 worksheet, rather than the base amount alone, controls. The 2026 Fall Statement identifies a maximum supplement $6,121 reduced, not below zero, by child/attendant-care claims above $3,585; the actual child's eligibility and complete final-year worksheet remain required. Do not infer the full supplement from age alone. Check this point with one of our partner accountants.
+- **Historical entity wording:** a single-member LLC or “equivalent” is not established to be a Canadian sole proprietor by its name. Corporations, partnerships, trusts and disputed entity classification remain outside this individual computation. Check this point with one of our partner accountants.
 
 ## The taxable base
 
@@ -106,44 +121,44 @@ Ontario starts from the finished federal return: complete steps 1 to 5 of the T1
    - If a federal claim was reduced, for example for a newcomer or an emigrant, reduce the matching Ontario claim the same way.
 3. **Basic Ontario tax (lines 53 to 61).** Line 8 minus line 50, not below zero. Add Ontario tax on split income from Form T1206 (line 54). Deduct any Ontario minimum tax carryover (line 60).
 4. **Surtax (lines 63 to 68).** Take line 62 minus the tax on split income. If that is more than the first threshold, the surtax is 20% of the excess over the first threshold plus 36% of the excess over the second. Surtax is worked on Ontario tax after the non-refundable credits, but before the dividend tax credit, the tax reduction and LIFT.
-5. **Dividend tax credit (line 70).** Deduct it after the surtax.
-6. **Ontario tax reduction (lines 74 to 80).** Personal amount = basic reduction plus the per-dependant amount for each dependent child who was under 18 at any time in the year (born in 2008 or later for 2026, in 2007 or later for 2025; s. 20(3)) and each dependant with an impairment. Reduction = twice the personal amount minus line 73, not below zero. It is nil if the person was not resident in Canada at the start of the year, not resident in Ontario on 31 December, had Ontario additional tax for minimum tax purposes, or was bankrupt in the year. With a spouse or common-law partner on 31 December, only the one with the higher net income claims the dependant amounts (ON428 lines 75 and 76; s. 20(2)).
-7. **Provincial foreign tax credit (line 82)** from Form T2036, for foreign non-business income tax not fully used federally (s. 21).
+5. **Dividend tax credit (line 70).** Deduct it after the surtax. Then add any Ontario additional minimum tax at line 72 to reach line 73. Do not use the ordinary examples for TOSI, minimum-tax carryover or additional minimum tax; use T1206/T691 and the year’s Ontario worksheet with an accountant.
+6. **Ontario tax reduction (lines 74 to 80).** Personal amount = basic reduction plus the per-dependant amount for each qualifying dependent child aged 18 or younger at year-end (born in 2008 or later for 2026, in 2007 or later for 2025), and each qualifying dependant with an impairment. Reduction = twice the personal amount minus line 73, not below zero. It is nil if the person was not resident in Canada at the start of the year, not resident in Ontario on 31 December, had Ontario additional tax for minimum tax purposes, or was bankrupt in the year. With a spouse or common-law partner on 31 December, only the one with the higher net income claims the dependant amounts (2025 ON428 lines 75 and 76). The basic reduction is not reserved to that spouse. Subtract line 80 from line 73, then floor the remaining tax at zero. A qualifying child must live with you during the year and be your or your spouse’s child; exclude a child whose spouse claims the spouse amount for them or for whom Children’s Special Allowances are received. The impairment reduction requires the relevant eligible-dependant/caregiver/disability-transfer claim; a qualifying impaired child can attract both child and impairment amounts. Death/bankruptcy/part-year cases need their own form rules.
+7. **Provincial foreign tax credit (line 82)** from Form T2036, where federal non-business foreign tax credit is less than the related foreign tax paid; availability is not automatic. Complete T2036, attach it to a paper return, and refer the actual foreign-tax calculation.
 8. **LIFT credit (line 85)** from Schedule ON428-A. Start with the lesser of $875 and 5.05% of employment income (lines 10100 and 10400). Reduce it by 5% of the greater of (a) adjusted net income over $32,500 and (b) adjusted family net income over $65,000. Single people use only (a). It reduces Ontario tax but never the Health Premium, and it is non-refundable, so any part not used is lost.
-9. **Community food program donation credit for farmers (line 87)**: 25% of qualifying donations that were also claimed as charitable gifts.
-10. **Ontario Health Premium (line 89)** from the chart, on taxable income. Since 2024 the law adds split income taxed under s. 12.1 to taxable income for this test (s. 24(0.1)). No credit, reduction or LIFT reduces the premium.
+9. **Community food program donation credit for farmers (line 87)**: 25% of qualifying donations also claimed on federal Schedule 9 and Ontario line 58969. The donor must meet the Ontario year-end residence and farmer conditions; the donation must be Ontario-produced eligible agricultural products to an eligible Ontario community food program. Product processing, charity/program eligibility, spouse sharing and bankruptcy require the CRA conditions, not a blanket credit for all food gifts.
+10. **Ontario Health Premium (line 89)** from the chart, on taxable income. The historical assertion of a split-income adjustment from 2024 is not established in this proof: that calculation is a non-usable hold. Check this point with one of our partner accountants. No credit, reduction or LIFT reduces the premium. For a 2025 bankruptcy, the CRA instructions test total taxable income from all pre-, in- and post-bankruptcy returns for the calendar year, rather than testing each return separately.
 11. **Line 90** = line 88 plus line 89. Enter it on line 42800 of the return.
 
 Rounding: work each ON428 line to the cent. The surtax is worked on basic Ontario tax, not on taxable income. The premium is worked on taxable income, not on tax.
 
 ## Deadlines and filing
 
-- Ontario tax is filed on the federal T1 return to CRA, with Form ON428 (and Schedule ON428-A for LIFT). There is no separate Ontario return. Ontario's own page tells the self-employed to pay the health premium as part of the return by completing ON428.
-- 2025 return: file by April 30, 2026, or by June 15, 2026 if the person or their spouse or common-law partner is self-employed. Any balance owing was due April 30, 2026 in both cases.
-- 2026 return: the same rule applies, April 30 for most people and June 15 for the self-employed, with payment due April 30.
+- Ontario tax is filed on the federal T1 return to CRA, with Form ON428 (and Schedule ON428-A for LIFT). There is no separate Ontario return. The premium is part of the Ontario tax calculated on that return.
+- 2025 return: file by April 30, 2026, or by June 15, 2026 if the person or their spouse or common-law partner carried on a qualifying business; businesses whose expenditures were primarily tax-shelter investment costs do not get that extension. Any balance owing was due April 30, 2026 in both cases.
+- 2026 return: file by April 30, 2027, or June 15, 2027 for the qualifying business/spouse case, with payment due April 30, 2027. The tax-shelter-cost exception still applies. Death and bankruptcy returns require separate deadline checks.
 - Employers deduct Ontario tax and the Health Premium from pay (T4127, Form TD1ON). For self-employed instalments see ca-fed-instalments. For filing channels and the federal return itself see ca-fed-t1-return.
 
 ## Penalties and interest
 
 These are federal rules. CRA applies them to the whole balance owing on the T1, Ontario tax included.
 
-- Late filing with a balance owing: 5% of the balance owing, plus 1% of the balance for each full month late, up to 12 months.
-- Repeat late filing: 10% of the balance owing, plus 2% for each full month late, up to 20 months, if a late-filing penalty was charged in any of the three previous years and CRA sent a demand to file.
-- Interest: compound daily interest on any unpaid amount from the day after the due date, reassessed amounts included, at CRA's prescribed rate, which can change every three months.
+- Late filing with a balance owing: 5% of tax unpaid when filing was due, plus 1% of that amount per complete month late, up to 12 months. Do not substitute the balance at the earlier payment date.
+- Repeat late filing: 10% of the balance owing, plus 2% for each full month late, up to 20 months, only where a penalty was payable before the failure for a return for one of the three preceding years and CRA sent a demand to file for the current year. Use the statutory unpaid-at-filing-deadline base.
+- Interest: compound daily interest on any unpaid amount from the day after the due date, at the applicable prescribed rate. Reassessments and the actual interest amount require the applicable dates and rates; do not infer a rate here.
 
 ## Cross-border points
 
-- **Residence on 31 December decides.** Someone who moved into Ontario during the year pays Ontario tax for the whole year. Someone who moved out pays the new province's tax. For how residence is decided see ca-tax-residency.
+- **Residence on 31 December decides.** For moves between Canadian provinces by a continuing Canadian resident, Ontario year-end residence normally means Ontario provincial tax for the year; residence in another province normally means that province’s tax. Permanent-establishment allocation and Canadian arrival/departure are separate branches. For how residence is decided see ca-tax-residency.
 - **Newcomers and emigrants.** A person who arrived in or left Canada during the year may have to reduce some Ontario credits, the same way as the federal claims. A newcomer arriving on January 1, or an emigrant leaving on December 31, may still claim the tax reduction and LIFT if resident in Ontario on December 31 and the other conditions are met (CRA, Ontario tax information 2025). Departure tax: see leaving-canada-departure-tax.
-- **Business in more than one province.** An Ontario resident with business income from a permanent establishment outside Ontario pays Ontario tax only on the Ontario share, using the Ontario allocation factor from Form T2203 (Taxation Act s. 6(2)). The surtax and the basic tax reduction are scaled by the same factor (s. 16(4), s. 20(4)). Flag for an accountant.
-- **Non-residents with Ontario income.** A non-resident of Canada with employment income only in Ontario, or business income from a permanent establishment only in Ontario, uses ON428 (s. 4(1) para. 3). The Health Premium applies only to Ontario residents: s. 24(1) charges it on the people in paragraphs 1 and 2 of s. 4(1), not paragraph 3.
-- **Foreign tax.** Foreign non-business income tax not fully credited against federal tax may give a provincial foreign tax credit on Form T2036 (s. 21).
+- **Business in more than one province.** Retain Form T2203 as the allocation route. The historical assertions that basic tax, surtax and the basic reduction all scale by the same Ontario factor are not established here. Multi-province permanent establishments require an actual allocation calculation; non-usable hold. Check this point with one of our partner accountants.
+- **Non-residents with Ontario income.** The CRA’s 2025 instructions permit ON428 for employment income only in Ontario or a business permanent establishment only in Ontario. Do not infer entitlement to resident-only credits. The premium is described by CRA as payable by an Ontario resident; disputed residence/premium treatment is a non-usable hold. Check this point with one of our partner accountants.
+- **Foreign tax.** Foreign non-business income tax not fully credited against federal tax may give a provincial foreign tax credit on Form T2036 (CRA Ontario tax information 2025).
 
 ## Worked examples
 
 ### Example 1: 2026, single employee on a low income (tax reduction, LIFT and the Health Premium)
 
-Amira is 30, single, with no dependants, and lives in Toronto all of 2026. Her only income is employment income of $34,000. Her T4 shows base CPP contributions of $1,509.75 (line 30800) and EI premiums of $554.20 (line 31200). After the enhanced CPP deduction of $305 on line 22215, her net income (line 23600) and taxable income (line 26000) are both $33,695.
+Amira is 30, single, with no dependants, and lives in Toronto all of 2026. Her only income is employment income of $34,000. This ordinary illustration assumes no other credits, adjustments, UCCB/RDSP amounts, minimum tax, bankruptcy or confinement; all relevant residence and credit eligibility checks above are met. The 2026 result is an estimate using separately confirmed 2026 figures, not a claim to have read final 2026 ON428 line numbers. Her T4 shows base CPP contributions of $1,509.75 (line 30800) and EI premiums of $554.20 (line 31200). After the enhanced CPP deduction of $305 on line 22215, her net income (line 23600) and taxable income (line 26000) are both $33,695.
 
 - Part A: $33,695 is in band 1. $33,695 x 5.05% = $1,701.60 (line 8).
 - Part B: $12,989 + $1,509.75 + $554.20 = $15,052.95. Times 5.05% = $760.17 (line 50).
@@ -187,7 +202,7 @@ expected:
 
 ### Example 2: 2025, married high earner with surtax and donations
 
-Daniel lives in Ottawa all of 2025. He is 45 and married, and his spouse had no income in 2025. His taxable income (line 26000) is $180,000, all from employment. He paid base CPP of $3,356.10 (line 30800) and EI of $1,077.48 (line 31200), and gave $1,000 to registered charities. He has no children.
+Daniel lives in Ottawa all of 2025. He is 45 and married, and his spouse had no income in 2025. His taxable income (line 26000) is $180,000, all from employment. He paid base CPP of $3,356.10 (line 30800) and EI of $1,077.48 (line 31200), and gave $1,000 to registered charities. He has no children. This illustration assumes he supports his spouse and meets the spouse-credit conditions, the donations are eligible and claimable on Schedule 9, and there are no other credits, TOSI, minimum-tax amounts, foreign credits or adjustments. His slip amounts are given inputs, not extra deductions from the stated taxable income.
 
 - Part A: $180,000 is in band 4. ($180,000 - $150,000) x 12.16% = $3,648.00, plus $12,445.60 = $16,093.60 (line 8).
 - Part B: $12,747 basic, plus the spouse amount ($11,905 - $0 = $11,905, capped at $10,823), plus $3,356.10 and $1,077.48, makes $28,003.58. Times 5.05% = $1,414.18. Donations: $200 x 5.05% = $10.10, plus $800 x 11.16% = $89.28, total $99.38. Line 50 = $1,513.56.
@@ -230,6 +245,24 @@ expected:
   ontario_tax: 19722.34
 ```
 
+## Historical 2025 examples retained and corrected
+
+The earlier Guide's five tests retain their original inputs below. They are isolated provincial illustrations; missing employment, CPP/EI, support and other-credit facts must not be invented. The subtotals use only the 2025 basic personal amount unless stated; they are not a completed return for a sole proprietor with unprovided CPP facts. Use the method above for the actual return.
+
+| Original 2025 case inputs | Corrected calculation and usable limit |
+|---|---|
+| Low income: taxable income $18,000; net income $18,000; single, no dependants | Gross tax $909.00; BPA credit $643.72; basic tax $265.28; no surtax or premium. If the tax-reduction eligibility conditions are met, line 80 is $322.72 and the remaining tax is floored at zero: Ontario tax $0. Without established reduction eligibility, hold the final outcome. |
+| Mid-range: taxable income $75,000; net income $75,000; single | Gross tax $4,694.17; BPA credit $643.72; basic tax $4,050.45; no surtax; premium $750. BPA-only subtotal $4,800.45, before any additional substantiated credits. |
+| High income: taxable income $200,000; net income $200,000; single | Gross tax $18,525.60; BPA credit $643.72; basic tax $17,881.88; surtax $2,434.38 plus $3,806.96 = $6,241.34; premium $750. BPA-only subtotal $24,873.22, before any additional substantiated credits. |
+| Below BPA: taxable income $8,000; net income $8,000; single | Gross tax $404.00; BPA credit $643.72; basic tax floored at $0, surtax $0, premium $0; Ontario tax $0 in this isolated ordinary case. |
+| Maximum premium: taxable income $250,000 | Premium $900. This original case establishes only the premium, not total Ontario tax. |
+
+The obsolete 2025 BPA $11,865, spouse/age amounts, surtax $5,315/$6,802 and inaccurate cumulative bracket amounts in the old examples must not be used. The historical Trillium/CARE/occupancy-cost topics remain routed to on-tax-credits for their own tax and benefit years; the former estimated maxima were not established 2025 entitlements.
+
+## Working papers and original handoffs
+
+Keep the confirmed residence/year, completed T1 inputs, gross Ontario tax, separate base credits and donation credit, basic tax, minimum-tax/TOSI flags, surtax, dividend credit, reduction, T2036, LIFT, farmer credit and premium as separate lines. Reconcile the final ON428 amount to T1 line 42800; retain the worksheets, slips, receipts and eligibility support. Bank transactions alone do not establish the federal taxable income or the credit claims; use ca-fed-t2125 for business classification. Do not default an unknown year to 2025. For the historical Trillium handoff also retain property tax/rent, municipality/Northern Ontario, home energy costs, family and child-care facts; on-tax-credits controls that calculation. This Guide produces working papers; it does not authorize filing or signing a return. Obtain professional review of the actual filing.
+
 ## Ask the client first
 
 1. Which province did you live in on 31 December (or on the date you left Canada)? Were you resident in Canada on 1 January?
@@ -240,6 +273,8 @@ expected:
 6. Any business with a place of business outside Ontario, foreign tax paid, bankruptcy in the year, or minimum tax (Form T691)? Each changes the method; refer these to an accountant.
 
 ## Sources
+
+The following table preserves the original November 8 source-reference/read-date entries as historical provenance. The actual November 30 reads and remaining holds are distinguished below.
 
 | Source | URL | Read on |
 |---|---|---|
@@ -261,4 +296,6 @@ expected:
 | Ontario, Ontario Tax Reduction, read for eligibility and the spouse rule | https://www.ontario.ca/page/ontario-tax-reduction | 2026-11-08 |
 | Ontario, Health premium, read for who pays and Status card holders | https://www.ontario.ca/page/health-premium | 2026-11-08 |
 
-Not yet confirmed: the 2026 Form ON428 is not published yet, so the 2026 tax on lower bands ($2,721.50, $7,652.80, $12,363.99, $20,875.99) is computed from the CRA brackets rather than read from the form; the 2026 medical expense cap (2025: $2,885), the 2026 Ontario attendant care maximums and the 2026 under-18 disability supplement were not found on a 2026 CRA or Ontario page; the 2026 dividend tax credit as a percentage of the taxable amount is not printed anywhere yet (the law states it as a share of the federal gross-up); filing channels (NETFILE, EFILE, My Account) are left to ca-fed-t1-return; Ontario minimum tax (Worksheet ON428, Form T691) and tax on split income (Form T1206) are named but not worked here.
+Proof update, November 30, 2026: the CRA 2025 ON428, worksheet, LIFT schedule and Ontario instructions, CRA 2026 rate table/TD1ON/TD1ON-WS and the relevant T4127 factors/tables were actually read. Ontario's 2026 Fall Statement was read for the matching personal-credit and LIFT provisions: https://budget.ontario.ca/2026/fallstatement/provisions.html . The earlier source table's November 8 dates are historical provenance, not claims of a successful fresh law read. The linked Ontario statute returned 403 Forbidden and was not retried; its dependent unproved statutory indexing, 2026 dividend, 2024 split-income, trust/entity and multi-province assertions are held above. Final 2026 return lines and specialist outcomes remain subject to the stated limits; filing channels stay with ca-fed-t1-return.
+
+Not yet confirmed: final 2026 ON428 lines; the held 2026/2027 dividend provisions, 2024 split-income premium adjustment, statutory allocation/exemption issues and 2026 special medical limits described above. These holds must not be used as filing outcomes. Check this point with one of our partner accountants.
