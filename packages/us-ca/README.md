@@ -108,19 +108,28 @@ This package contains **federal** tax skills (which apply to all US states) plus
 98. `us-ca-return-assembly.md`
 99. `ca-540-individual-return.md`
 100. `ca-bookkeeping-monthly-close.md`
-101. `ca-estimated-tax-540es.md`
-102. `ca-form-3853-coverage.md`
-103. `ca-formation.md`
-104. `ca-income-tax.md`
-105. `ca-llc-fee-and-tax.md`
-106. `ca-payroll.md`
-107. `ca-pte-elective-tax.md`
-108. `ca-residency-leaving-california.md`
-109. `ca-smllc-form-568.md`
-110. `california-sales-tax.md`
-111. `workflow-base.md`
-112. `cross-border-tax-workflow-base.md`
-113. `bookkeeping-workflow-base.md`
+101. `ca-crypto-income-tax.md`
+102. `ca-crypto-sales-tax.md`
+103. `ca-deadlines-penalties-interest.md`
+104. `ca-estimated-tax-540es.md`
+105. `ca-form-3853-coverage.md`
+106. `ca-formation.md`
+107. `ca-income-tax.md`
+108. `ca-llc-fee-and-tax.md`
+109. `ca-new-employment-credit.md`
+110. `ca-nonresident-alien-dual-status.md`
+111. `ca-partnership-return-565-568.md`
+112. `ca-payroll.md`
+113. `ca-personal-credits.md`
+114. `ca-pte-elective-tax.md`
+115. `ca-residency-leaving-california.md`
+116. `ca-salary-tax-employee.md`
+117. `ca-smllc-form-568.md`
+118. `ca-voluntary-administrative-dissolution.md`
+119. `california-sales-tax.md`
+120. `workflow-base.md`
+121. `cross-border-tax-workflow-base.md`
+122. `bookkeeping-workflow-base.md`
 
 ## How to use
 

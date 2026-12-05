@@ -2,10 +2,10 @@
 name: es-irpf-deductions-galicia
 description: >
   Calculate Galicia regional credits for ordinary Spanish resident IRPF in 2026, for a taxpayer whose community of residence under LIRPF art. 72 is Galicia. Covers claim year, income measure and family relief; home works, previously empty rentals and aid; investment and research gifts. Each row gives the credit's amount, cap, income gate, sharing rule and article, with incompatibilities and any carry-forward the law allows. Use for deducciones autonómicas Galicia, regional IRPF credits, alquiler, nacimiento, family, housing and gift relief in Galicia. Load es-irpf-deductions first for the residence test, the deduction ledger, the state and regional order of credits, the attributable-tax worksheet, national credits, deadlines and penalties, and es-income-tax for the bases and scales. Split unchanged from es-irpf-deductions on 6 November 2026.
-version: 2.6
+version: 2.7
 jurisdiction: ES
 tax_year: 2026
-last_updated: 2026-11-14
+last_updated: 2026-11-30
 depends_on:
   - es-irpf-deductions
   - es-income-tax
@@ -21,7 +21,7 @@ type: rates-card
 
 ## Who this applies to
 
-An ordinary IRPF resident whose community of residence for 2026 under [LIRPF art. 72](https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a72) is Galicia. A regional credit reduces regional tax, not the income base. Before applying any row below, use [es-irpf-deductions](es-irpf-deductions.md) for the residence test, the deduction ledger, the state/regional order of credits, the national credits, deadlines, penalties and the questions to ask, and [es-income-tax](es-income-tax.md) for the bases, scales and minima. Where a row below refers to "the attributable-tax worksheet under The base", that worksheet is [es-irpf-deductions-attributable-tax](es-irpf-deductions-attributable-tax.md); national credits, the deduction ledger and any calculation "above" outside this catalogue are in [es-irpf-deductions](es-irpf-deductions.md#the-base). Basque and Navarre residents use [es-foral-income-tax](es-foral-income-tax.md); an IRNR taxpayer or an art. 93 incoming worker does not take these credits.
+An ordinary IRPF resident whose community of residence for 2026 under [LIRPF art. 72](https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a72) is Galicia. A regional credit reduces regional tax, not the income base. Before applying any row below, use [es-irpf-deductions](es-irpf-deductions.md) for the residence test, the deduction ledger, the state/regional order of credits, the national credits, deadlines, penalties and the questions to ask, and [es-income-tax](es-income-tax.md) for the bases, scales and minima. Where a row below refers to "the attributable-tax worksheet under The base", that worksheet is [es-irpf-deductions-attributable-tax](es-irpf-deductions-attributable-tax.md); national credits, the deduction ledger and any calculation "above" outside this catalogue are in [es-irpf-deductions](es-irpf-deductions.md#the-base). Basque and Navarre residents use [es-foral-income-tax](es-foral-income-tax.md); an IRNR taxpayer or a taxpayer under the art. 93 incoming-worker regime is outside this ordinary-resident computation. This Guide does not supply a usable regional-credit determination for either special case. Check this point with one of our partner accountants.
 
 ## Rates, bands and thresholds
 
@@ -125,8 +125,8 @@ Aid routes are distinct. Wildfire relief concerns specified Decreto 76/2025 aid 
 
 | Credit | Amount or calculation | Tax year | Official source |
 |---|---|---|---|
-| Ordinary new/recent company subscription | 30%, cap 6,000; qualifying enhanced investment **45%, cap 9,000** under the statutory innovation/research routes | 2026 | [Art. 5.Nueve](https://www.boe.es/buscar/act.php?id=BOE-A-2011-18161#a5) |
-| New/recent company capital, loan or personal guarantee | 30%, **combined cap 20,000**; qualifying enhanced investment **45%, cap 35,000**, subject to the separate conditions | 2026 | [Art. 5.Diez](https://www.boe.es/buscar/act.php?id=BOE-A-2011-18161#a5) |
+| Ordinary new/recent company subscription | 30%, cap 6,000; qualifying enhanced investment **45%, cap 9,000** under the statutory innovation/research routes | 2026 | [Art. 5.Nueve](https://www.boe.es/buscar/act.php?id=BOE-A-2011-18161#a5), [AEAT: explicit 45% calculation](https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/inversion-adquisicion-acciones-participaciones-sociales.html) |
+| New/recent company capital, loan or personal guarantee | 30%, **combined cap 20,000**; qualifying enhanced investment **45%, cap 35,000**, subject to the separate conditions | 2026 | [Art. 5.Diez](https://www.boe.es/buscar/act.php?id=BOE-A-2011-18161#a5), [AEAT: explicit 45% calculation](https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/inversion-adquisicion-acciones-participaciones.html) |
 | Specified expansion-market shares | 15%, **total credit cap 4,000**, divided equally between investment year and following three years; no-more-than-10% ownership and at least three-year holding | 2026 entitlement and scheduled instalments | [Art. 5.Once](https://www.boe.es/buscar/act.php?id=BOE-A-2011-18161#a5) |
 | Qualifying research/innovation money gifts | 25%, capped at **10% of regional gross tax**, not a 10%-of-income expense base | 2026 | [Art. 5.Doce](https://www.boe.es/buscar/act.php?id=BOE-A-2011-18161#a5) |
 | Qualifying agricultural entity investment/finance | 20%, combined cap 20,000; five-year investment/finance/guarantee conditions | 2026 | [Art. 5.Quince](https://www.boe.es/buscar/act.php?id=BOE-A-2011-18161#a5) |
@@ -142,11 +142,13 @@ Expansion-market relief requires a qualifying subscribed capital increase, a non
 
 Research gifts must be money to eligible Galician university-linked/public-promoted research centres or qualifying Law 49/2002 research-and-knowledge-dissemination bodies under the incorporated EU definition. Keep documentary proof; beneficiaries report donor identities and amounts to Atriga in the **first twenty days of the following year** ([art. 5.Doce](https://www.boe.es/buscar/act.php?id=BOE-A-2011-18161#a5)).
 
-## Worked example
+## Worked cases
 
 ### Galicia birth credit: event-year amount and the disability doubling
 
 Hypothetical 2026 facts: a Galician resident's combined BI minus minima is **20,000**, no more than **22,000**. Her second child is born in 2026 and she meets every other condition this Guide states for art. 5.Dos. The event-year amount for a second child at that income is **1,200**. If the child has a recognised disability of at least **33%**, the amount is doubled to **2,400** ([Galicia DL 1/2011 art. 5.Dos](https://www.boe.es/buscar/act.php?id=BOE-A-2011-18161#a5)).
+
+These are the statutory schedule amounts before any applicable rural increment or required parental sharing. Establish the qualifying municipality facts, the child's cohabitation and each parent's entitlement, then apply any rural increment and the equal-sharing rule where both parents cohabit with the child. The check below verifies the amount and disability doubling; it does not establish an unstated sole-parent entitlement.
 
 ```oa-check
 name: Galicia second-child birth, event year, with and without disability doubling
@@ -160,22 +162,74 @@ expected:
   credit_disabled_child: 2400
 ```
 
+### Empty-rental works: separate expense and credit balances
+
+Use the existing sole-claimant example: one qualifying home, EUR9,000 eligible costs and first lease in2026, with all continuing conditions met. Remaining regional quota is100 in2026,800 in2027 and450 in2028. The2027 quota covers the entire older credit and current credit, so this check requires no disputed within-type priority. It verifies the staged expense base and the separate credit register described above ([art.5.Veintidós](https://www.boe.es/buscar/act.php?id=BOE-A-2011-18161#a5)).
+
+```oa-check
+name: Galicia empty-rental works, separate expense and credit carries
+inputs:
+  eligible_cost: 9000
+  annual_base_cap: 3000
+  credit_rate: 0.15
+  quota_2026: 100
+  quota_2027: 800
+  quota_2028: 450
+steps:
+  base_2026: min(eligible_cost, annual_base_cap)
+  credit_2026: base_2026 * credit_rate
+  used_2026: min(credit_2026, quota_2026)
+  expense_after_2026: eligible_cost - base_2026
+  carry_after_2026: credit_2026 - used_2026
+  base_2027: min(expense_after_2026, annual_base_cap)
+  credit_2027: base_2027 * credit_rate
+  used_2027: min(carry_after_2026 + credit_2027, quota_2027)
+  expense_after_2027: expense_after_2026 - base_2027
+  carry_after_2027: carry_after_2026 + credit_2027 - used_2027
+  base_2028: min(expense_after_2027, annual_base_cap)
+  credit_2028: base_2028 * credit_rate
+  used_2028: min(carry_after_2027 + credit_2028, quota_2028)
+  expense_after_2028: expense_after_2027 - base_2028
+  carry_after_2028: carry_after_2027 + credit_2028 - used_2028
+  total_credit_used: used_2026 + used_2027 + used_2028
+expected:
+  credit_2026: 450
+  used_2026: 100
+  expense_after_2026: 6000
+  carry_after_2026: 350
+  credit_2027: 450
+  used_2027: 800
+  expense_after_2027: 3000
+  carry_after_2027: 0
+  credit_2028: 450
+  used_2028: 450
+  expense_after_2028: 0
+  carry_after_2028: 0
+  total_credit_used: 1350
+```
+
 ## Sources
 
 | Source | Coverage/read scope | Read on |
 |---|---|---|
-| [Galicia DL 1/2011](https://www.boe.es/buscar/act.php?id=BOE-A-2011-18161), [Ley 5/2025](https://www.boe.es/buscar/doc.php?id=BOE-A-2026-3385), [Order 26 March 2026](https://www.xunta.gal/dog/Publicados/2026/20260327/AnuncioG0597-260326-0002_gl.html) | Full art. 5 credit catalogue, current school/materials definitions and caps, old-year invoice/cash transitions distinguished, rental base/credit carries and current aid routes | 2026-10-26 |
-| [AEAT Galicia birth](https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html), [large family](https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/familia-numerosa.html), [school](https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/adquisicion-libros-texto-material-escolar.html), [empty-home works](https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/gastos-derivados-adecuacion-inmueble-vacio-vivienda.html) | Income measures, claimant disability increase, school-family/payer allocation and 2025 exceptions, per-property actual-payer limits | 2026-10-26 |
-| [AEAT Galicia ordinary subscription](https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/inversion-adquisicion-acciones-participaciones-sociales.html), [capital/financing route](https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/inversion-adquisicion-acciones-participaciones.html) | Distinct employee/management/finance conditions, 45% enhanced rates and independent enhanced category caps | 2026-10-26 |
-| [Galicia art5.Veintidós.2–7/Veintitrés](https://www.boe.es/buscar/act.php?id=BOE-A-2011-18161#a5), [exact AEAT works/base/carry ordering](https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/gastos-derivados-adecuacion-inmueble-vacio-vivienda.html), [return capture and payer allocations](https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-presentacion/irpf-2025/10-cumplimentacion-irpf-deducciones-autonomicas/10_11-galicia/10_11_20-gastos-derivados-adecuacion-inmueble-vivienda.html) | Separate expense-base and insufficient-tax-credit clocks; ordinary coexistence; smaller-first ordering between works and fixed empty-rental credits; disclosed own-statute chronological selection for supplied binding credit/base vintages, with compulsory-order and mixed-type attribution limits retained |2026-10-27 |
+| [Galicia DL 1/2011](https://www.boe.es/buscar/act.php?id=BOE-A-2011-18161), [Ley 5/2025](https://www.boe.es/buscar/doc.php?id=BOE-A-2026-3385), [Order 26 March 2026](https://www.xunta.gal/dog/Publicados/2026/20260327/AnuncioG0597-260326-0002_gl.html) | Full art. 5 credit catalogue, current school/materials definitions and caps, old-year invoice/cash transitions distinguished, rental base/credit carries and current aid routes | 2026-10-28 |
+| [AEAT Galicia birth](https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html), [large family](https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/familia-numerosa.html), [school](https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/adquisicion-libros-texto-material-escolar.html), [empty-home works](https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/gastos-derivados-adecuacion-inmueble-vacio-vivienda.html) | Income measures, claimant disability increase, school-family/payer allocation and 2025 exceptions, per-property actual-payer limits | 2026-10-28 |
+| [AEAT Galicia ordinary subscription](https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/inversion-adquisicion-acciones-participaciones-sociales.html), [capital/financing route](https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/inversion-adquisicion-acciones-participaciones.html) | Distinct employee/management/finance conditions, 45% enhanced rates and independent enhanced category caps | 2026-10-28 |
+| [Galicia art5.Veintidós.2–7/Veintitrés](https://www.boe.es/buscar/act.php?id=BOE-A-2011-18161#a5), [exact AEAT works/base/carry ordering](https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/gastos-derivados-adecuacion-inmueble-vacio-vivienda.html), [return capture and payer allocations](https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-presentacion/irpf-2025/10-cumplimentacion-irpf-deducciones-autonomicas/10_11-galicia/10_11_20-gastos-derivados-adecuacion-inmueble-vivienda.html) | Separate expense-base and insufficient-tax-credit clocks; ordinary coexistence; smaller-first ordering between works and fixed empty-rental credits; disclosed own-statute chronological selection for supplied binding credit/base vintages, with compulsory-order and mixed-type attribution limits retained |2026-10-28 |
 | [Current Galicia rental-carry provisions](https://www.boe.es/buscar/act.php?id=BOE-A-2011-18161#a5), [original introduction](https://www.boe.es/buscar/doc.php?id=BOE-A-2025-2145), [lease-year amendment/retroactivity](https://www.boe.es/buscar/doc.php?id=BOE-A-2026-3385), [AEAT fixed rental credit](https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/arrendamiento-viviendas-vacias.html) | Actual 2025/2026 carry origins; labelled chronological exercise of dated own 22.3/5/7 and 23.5 rights under binding quota/base; separate clocks and no claimed universal FIFO or explicit vintage ruling |2026-10-28 |
 
 | Source | What it supports | Checked |
 |---|---|---|
-| [Galicia art 5.Veinticinco](https://www.boe.es/buscar/act.php?id=BOE-A-2011-18161#a5), [26 March 2026 Order](https://www.xunta.gal/dog/Publicados/2026/20260327/AnuncioG0597-260326-0002_gl.html), [AEAT 10.11.24 child/payer inputs](https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-presentacion/irpf-2025/10-cumplimentacion-irpf-deducciones-autonomicas/10_11-galicia/10_11_24-adquisicion-libros-texto-material-escolar.html) | Actual payer base,105-per-child claimant cap, PE 150 within 300 material ceiling and preserved nonbinding multi-payer method; labelled per-descendant sole-payer binding calculations follow Council 085/2026, with consequential multi-payer expense allocation reserved | 2026-10-27 |
+| [Galicia art 5.Veinticinco](https://www.boe.es/buscar/act.php?id=BOE-A-2011-18161#a5), [26 March 2026 Order](https://www.xunta.gal/dog/Publicados/2026/20260327/AnuncioG0597-260326-0002_gl.html), [AEAT 10.11.24 child/payer inputs](https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-presentacion/irpf-2025/10-cumplimentacion-irpf-deducciones-autonomicas/10_11-galicia/10_11_24-adquisicion-libros-texto-material-escolar.html) | Actual payer base,105-per-child claimant cap, PE 150 within 300 material ceiling and preserved nonbinding multi-payer method; labelled per-descendant sole-payer binding calculations follow Council 085/2026, with consequential multi-payer expense allocation reserved | 2026-10-28 |
 | [Consello Consultivo opinion 085/2026,25 March 2026](https://www.knosys.es/ccgalicia/knpag?lang=GAL&x=index), [final Order](https://www.xunta.gal/dog/Publicados/2026/20260327/AnuncioG0597-260326-0002_gl.html) | Search 2026/material escolar, select 085/2026. Consideration five expressly supports a per-enrolled-descendant expense unit; consideration four objects to the 300 cap's legality. The final Order retains 300/150 without explicit per-child wording. Labelled interpretation, no annulment or duplicated parent pools |2026-10-28 |
-| [Asturias aid input](https://sede.agenciatributaria.gob.es/Sede/eu_es/ayuda/manuales-videos-folletos/manuales-ayuda-presentacion/irpf-2025/10-cumplimentacion-irpf-deducciones-autonomicas/10_3-principado-asturias/10_3_21-obtencion-ayudas-subvenciones-otorgadas-enfermos.html), [Extremadura aid](https://sede.agenciatributaria.gob.es/Sede/eu_es/ayuda/manuales-videos-folletos/manuales-ayuda-presentacion/irpf-2025/10-cumplimentacion-irpf-deducciones-autonomicas/10_10-extremadura/10_10_18-obtencion-ayudas-subvenciones-otorgadas-ela.html), [Balearic emergency aid](https://sede.agenciatributaria.gob.es/Sede/eu_es/ayuda/manuales-videos-folletos/manuales-ayuda-presentacion/irpf-2025/10-cumplimentacion-irpf-deducciones-autonomicas/10_4-illes-balears/10_4_19-determinadas-subvenciones-declaracion-zona-afectada.html), [Galicia wildfire](https://sede.agenciatributaria.gob.es/Sede/eu_es/ayuda/manuales-videos-folletos/manuales-ayuda-presentacion/irpf-2025/10-cumplimentacion-irpf-deducciones-autonomicas/10_11-galicia/10_11_22-subvenciones-incendios.html), [sport](https://sede.agenciatributaria.gob.es/Sede/eu_es/ayuda/manuales-videos-folletos/manuales-ayuda-presentacion/irpf-2025/10-cumplimentacion-irpf-deducciones-autonomicas/10_11-galicia/10_11_17_por-ayudas-subvenciones-recibidas-deportistas.html), [ALS](https://sede.agenciatributaria.gob.es/Sede/eu_es/ayuda/manuales-videos-folletos/manuales-ayuda-presentacion/irpf-2025/10-cumplimentacion-irpf-deducciones-autonomicas/10_11-galicia/10_11_23-ayudas-subvenciones-recibidas-personas-fenotipos.html), [thalidomide](https://sede.agenciatributaria.gob.es/Sede/eu_es/ayuda/manuales-videos-folletos/manuales-ayuda-presentacion/irpf-2025/10-cumplimentacion-irpf-deducciones-autonomicas/10_11-galicia/10_11_25-ayudas-recibidas-personas-afectadas-1985.html), [Valencia DA17.a](https://sede.agenciatributaria.gob.es/Sede/eu_es/ayuda/manuales-videos-folletos/manuales-ayuda-presentacion/irpf-2025/10-cumplimentacion-irpf-deducciones-autonomicas/10_15-comunitat-valenciana/10_15_27-ayudas-decreto-ley-32020.html) | Distinct included-BI/BL amount and direct-aid wording; common employment-cost allocation is not supplied by these input instructions |2026-10-27 |
+| [LIRPF art.72](https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a72) | Ordinary community-of-residence scope; full determination in national companions | 2026-10-28 |
 
 National law rows (LIRPF, RIRPF, LGT, Ley 49/2002) and the AEAT national guidance are in the [es-irpf-deductions Sources](es-irpf-deductions.md#sources).
 
+## Contextual navigation and unresolved methods
+
+- [Asturias aid input](https://sede.agenciatributaria.gob.es/Sede/eu_es/ayuda/manuales-videos-folletos/manuales-ayuda-presentacion/irpf-2025/10-cumplimentacion-irpf-deducciones-autonomicas/10_3-principado-asturias/10_3_21-obtencion-ayudas-subvenciones-otorgadas-enfermos.html), [Extremadura aid](https://sede.agenciatributaria.gob.es/Sede/eu_es/ayuda/manuales-videos-folletos/manuales-ayuda-presentacion/irpf-2025/10-cumplimentacion-irpf-deducciones-autonomicas/10_10-extremadura/10_10_18-obtencion-ayudas-subvenciones-otorgadas-ela.html), [Balearic emergency aid](https://sede.agenciatributaria.gob.es/Sede/eu_es/ayuda/manuales-videos-folletos/manuales-ayuda-presentacion/irpf-2025/10-cumplimentacion-irpf-deducciones-autonomicas/10_4-illes-balears/10_4_19-determinadas-subvenciones-declaracion-zona-afectada.html), [Galicia wildfire](https://sede.agenciatributaria.gob.es/Sede/eu_es/ayuda/manuales-videos-folletos/manuales-ayuda-presentacion/irpf-2025/10-cumplimentacion-irpf-deducciones-autonomicas/10_11-galicia/10_11_22-subvenciones-incendios.html), [sport](https://sede.agenciatributaria.gob.es/Sede/eu_es/ayuda/manuales-videos-folletos/manuales-ayuda-presentacion/irpf-2025/10-cumplimentacion-irpf-deducciones-autonomicas/10_11-galicia/10_11_17_por-ayudas-subvenciones-recibidas-deportistas.html), [ALS](https://sede.agenciatributaria.gob.es/Sede/eu_es/ayuda/manuales-videos-folletos/manuales-ayuda-presentacion/irpf-2025/10-cumplimentacion-irpf-deducciones-autonomicas/10_11-galicia/10_11_23-ayudas-subvenciones-recibidas-personas-fenotipos.html), [thalidomide](https://sede.agenciatributaria.gob.es/Sede/eu_es/ayuda/manuales-videos-folletos/manuales-ayuda-presentacion/irpf-2025/10-cumplimentacion-irpf-deducciones-autonomicas/10_11-galicia/10_11_25-ayudas-recibidas-personas-afectadas-1985.html), [Valencia DA17.a](https://sede.agenciatributaria.gob.es/Sede/eu_es/ayuda/manuales-videos-folletos/manuales-ayuda-presentacion/irpf-2025/10-cumplimentacion-irpf-deducciones-autonomicas/10_15-comunitat-valenciana/10_15_27-ayudas-decreto-ley-32020.html): retained contextual navigation; no Galicia rule or new direct-body read is inferred from this entry.
+
 **Not yet confirmed:** Galicia thalidomide common employment-cost allocation, signed-income/loss attribution beyond the supplied general-rate/BL method and historic corrections for aid credits, a controlling contrary interpretation of the school-material/PE expense unit, the Council's separate legality objection and consequential division of one child's binding expense ceiling between actual payers beyond the supplied labelled per-descendant sole-payer method and nonbinding multi-payer control, a legally compulsory different rental-credit/expense-vintage order or disputed mixed-type/equal-expiry entitlement allocation beyond the supplied labelled chronological selection, operative historic-centre designation evidence, agricultural non-cash valuation and enhanced loan/guarantee scope. The country domain remains partial. No zero credit, automatic joint limit, expiry or unsupported amount is substituted for these gaps.
+
+The unresolved outcomes listed above are not usable for a filing or valuation under this Guide. Check this point with one of our partner accountants.
