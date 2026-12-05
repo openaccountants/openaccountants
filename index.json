@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-11-29T10:53:29+00:00",
+ "generated_at": "2026-12-05T19:43:59+00:00",
  "counts": {
-  "guides": 2558,
-  "loadable_skill_names": 2500,
+  "guides": 2572,
+  "loadable_skill_names": 2514,
   "jurisdictions": 290,
-  "accountant_reviewed": 129,
+  "accountant_reviewed": 151,
   "held_skill_names": 1
  },
  "publication_holds": [
@@ -415,7 +415,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "al-cross-border",
@@ -428,7 +428,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-04"
   },
   {
    "slug": "al-transfer-pricing",
@@ -441,7 +441,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "albania-income-tax",
@@ -454,7 +454,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "albania-payroll",
@@ -467,7 +467,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "albania-social-contributions",
@@ -480,7 +480,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "albania-tax-optimization",
@@ -493,7 +493,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-16"
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "albania-vat",
@@ -584,7 +584,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-17"
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "ad-corporate-income-tax",
@@ -597,7 +597,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "ad-income-tax",
@@ -623,7 +623,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "ad-payroll-social",
@@ -649,7 +649,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-17"
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "ad-transfer-pricing",
@@ -662,7 +662,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-16"
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "andorra-igi",
@@ -675,7 +675,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "ao-company-formation",
@@ -1858,7 +1858,7 @@
    "verified_by": null,
    "reviewed_by": "Ryan Duguid",
    "tax_year": "2026",
-   "last_updated": "2026-09-12"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "au-tax-residency-2",
@@ -2040,7 +2040,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2025",
-   "last_updated": "2026-11-26"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "australia-transfer-pricing",
@@ -2105,7 +2105,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "at-corporate-income-tax",
@@ -2170,7 +2170,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "at-tax-overview",
@@ -2196,7 +2196,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "at-vat-return",
@@ -4731,7 +4731,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "ab-individual-return",
@@ -4757,7 +4757,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "ca-ab-departure-tax-t1244-security-election-defer",
@@ -4770,7 +4770,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "bc-eht",
@@ -4783,7 +4783,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "bc-individual-return",
@@ -4796,7 +4796,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-08"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "bc-pst",
@@ -4822,7 +4822,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "ca-capital-gains",
@@ -4861,7 +4861,7 @@
    "verified_by": null,
    "reviewed_by": "Nathan Wiebe",
    "tax_year": "2025",
-   "last_updated": "2026-07-13"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "ca-fed-cpp-ei",
@@ -4887,7 +4887,7 @@
    "verified_by": null,
    "reviewed_by": "Nathan Wiebe",
    "tax_year": "2025",
-   "last_updated": "2026-07-13"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "ca-fed-t1-return",
@@ -4913,7 +4913,7 @@
    "verified_by": null,
    "reviewed_by": "Nathan Wiebe",
    "tax_year": "2025",
-   "last_updated": "2026-07-13"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "ca-fed-t2125",
@@ -4926,7 +4926,7 @@
    "verified_by": null,
    "reviewed_by": "Nathan Wiebe",
    "tax_year": "2025",
-   "last_updated": "2026-07-13"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "ca-freelance-intake",
@@ -4939,7 +4939,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "ca-nonresident-cgt",
@@ -4952,7 +4952,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "ca-pension-adjustment",
@@ -4978,7 +4978,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "ca-t4-rl1-amended-cancelled",
@@ -5043,7 +5043,7 @@
    "verified_by": null,
    "reviewed_by": "Nathan Wiebe",
    "tax_year": "2025",
-   "last_updated": "2026-07-13"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "canada-gst-hst",
@@ -5095,7 +5095,7 @@
    "verified_by": null,
    "reviewed_by": "Nathan Wiebe",
    "tax_year": "2025",
-   "last_updated": "2026-07-13"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "leaving-canada-departure-tax",
@@ -5121,7 +5121,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "mb-rst",
@@ -5134,7 +5134,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "nb-individual-return",
@@ -5147,7 +5147,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "nb-tax-credits",
@@ -5160,7 +5160,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "nl-individual-return",
@@ -5173,7 +5173,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "nl-tax-credits",
@@ -5186,7 +5186,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "nt-individual-return",
@@ -5199,7 +5199,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "nt-payroll-tax",
@@ -5212,7 +5212,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "ns-individual-return",
@@ -5225,7 +5225,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "ns-tax-credits",
@@ -5238,7 +5238,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "nu-individual-return",
@@ -5251,7 +5251,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "nu-tax-credits",
@@ -5264,7 +5264,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "on-eht",
@@ -5316,7 +5316,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "pe-tax-credits",
@@ -5329,7 +5329,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "qc-corporate-tax-co17",
@@ -5342,7 +5342,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "qc-employer-contributions",
@@ -5368,7 +5368,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-08"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "qc-qst-return",
@@ -5407,7 +5407,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "sk-pst",
@@ -5420,7 +5420,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "yt-individual-return",
@@ -5433,7 +5433,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "yt-tax-credits",
@@ -5446,7 +5446,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "cv-company-formation",
@@ -6044,7 +6044,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-11"
+   "last_updated": "2026-12-05"
   },
   {
    "slug": "cl-payroll",
@@ -6772,7 +6772,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-05"
   },
   {
    "slug": "croatia-payroll",
@@ -6850,7 +6850,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-05"
   },
   {
    "slug": "hr-cross-border",
@@ -7266,7 +7266,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-05"
   },
   {
    "slug": "dk-capital-gains",
@@ -7279,7 +7279,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-05"
   },
   {
    "slug": "dk-corporate-tax",
@@ -7292,7 +7292,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-04"
   },
   {
    "slug": "dk-cross-border",
@@ -7318,7 +7318,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-04"
   },
   {
    "slug": "dk-payroll",
@@ -7331,7 +7331,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-05"
   },
   {
    "slug": "dk-social-contributions",
@@ -7357,7 +7357,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-05"
   },
   {
    "slug": "references",
@@ -7747,7 +7747,7 @@
    "verified_by": null,
    "reviewed_by": "Miguel Lantigua",
    "tax_year": "2025",
-   "last_updated": "2026-07-13"
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "dominican-republic-payroll",
@@ -9073,7 +9073,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "fi-company-formation",
@@ -9086,7 +9086,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-16"
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "fi-corporate-cross-border-tax",
@@ -9099,7 +9099,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "fi-corporate-income-tax",
@@ -9112,7 +9112,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "fi-country-by-country-reporting",
@@ -9125,7 +9125,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "fi-employer-payroll",
@@ -9138,7 +9138,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "fi-income-tax",
@@ -9151,7 +9151,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-04"
   },
   {
    "slug": "fi-individual-cross-border-residence",
@@ -9164,7 +9164,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "fi-prepayments",
@@ -9177,7 +9177,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "fi-property-transfer-tax",
@@ -9190,7 +9190,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "fi-tax-overview",
@@ -9203,7 +9203,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "fi-transfer-pricing",
@@ -9216,7 +9216,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "fi-yel-social",
@@ -9229,7 +9229,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "finland-vat-return",
@@ -9255,7 +9255,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "fr-capital-gains",
@@ -9268,7 +9268,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "fr-cfe",
@@ -9281,7 +9281,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "fr-corporate-tax",
@@ -9294,7 +9294,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "fr-cross-border",
@@ -9307,7 +9307,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "fr-crypto-tax",
@@ -9320,7 +9320,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "fr-freelance-intake",
@@ -9333,7 +9333,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "fr-income-tax",
@@ -9346,7 +9346,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "fr-personal-income-tax",
@@ -9359,7 +9359,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "fr-rental-income",
@@ -9372,7 +9372,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "fr-return-assembly",
@@ -9385,7 +9385,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "fr-social-contributions",
@@ -9398,7 +9398,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "fr-tax-audit",
@@ -9411,7 +9411,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "france-bookkeeping",
@@ -9437,7 +9437,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "france-financial-statements",
@@ -9450,7 +9450,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "france-formation",
@@ -9463,7 +9463,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "france-payroll",
@@ -9476,7 +9476,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "france-tax-optimization",
@@ -9489,7 +9489,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "france-transfer-pricing",
@@ -9502,7 +9502,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "france-vat-return",
@@ -9528,7 +9528,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "references",
@@ -10022,7 +10022,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "de-einkommensteuer-freelancer",
@@ -10061,7 +10061,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "de-freelance-intake",
@@ -10100,7 +10100,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "de-payroll-benefits",
@@ -10191,7 +10191,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "de-uk-employer-first-hire",
@@ -10204,7 +10204,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "de-vat-annual-and-special-schemes",
@@ -10243,7 +10243,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "germany-financial-statements",
@@ -10256,7 +10256,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "germany-formation",
@@ -10308,7 +10308,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "germany-transfer-pricing",
@@ -10321,7 +10321,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "germany-vat-return",
@@ -10347,7 +10347,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "references",
@@ -10841,7 +10841,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-16"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "digital-services-tax-matrix",
@@ -11348,7 +11348,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-15"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "global-ad-platforms",
@@ -11491,7 +11491,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-16"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "ias32-debt-vs-equity",
@@ -11803,7 +11803,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "amazon-seller-integration",
@@ -12050,7 +12050,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "global-router",
@@ -12284,7 +12284,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "gr-employee-contributions",
@@ -12388,7 +12388,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-16"
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "greece-einvoice",
@@ -12414,7 +12414,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-16"
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "gl-mandatory-pension",
@@ -13610,7 +13610,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-22"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "india-income-tax",
@@ -13857,7 +13857,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "ie-cgt",
@@ -13896,7 +13896,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "ie-foreign-tax-and-withholding",
@@ -13909,7 +13909,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "ie-formation",
@@ -13935,7 +13935,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "ie-income-tax-form11",
@@ -13948,7 +13948,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "ie-non-dom",
@@ -13961,7 +13961,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-01"
   },
   {
    "slug": "ie-paye-rental-nonresident",
@@ -13974,7 +13974,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "ie-payroll",
@@ -14000,7 +14000,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-01"
   },
   {
    "slug": "ie-prsi-class-s",
@@ -14013,7 +14013,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-01"
   },
   {
    "slug": "ie-prsi-cross-border",
@@ -14026,7 +14026,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "ie-return-assembly",
@@ -14039,7 +14039,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-01"
   },
   {
    "slug": "ie-transfer-pricing",
@@ -14052,7 +14052,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "ie-usc",
@@ -14065,7 +14065,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-01"
   },
   {
    "slug": "ie-vat-return",
@@ -14325,7 +14325,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "it-dichiarazione-iva-annuale",
@@ -14338,7 +14338,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "it-employer-contributions",
@@ -14364,7 +14364,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "it-impatriati",
@@ -14377,7 +14377,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "it-income-tax",
@@ -14416,7 +14416,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "it-irap",
@@ -14429,7 +14429,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "it-ires-corporate-tax",
@@ -14468,7 +14468,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "italy-bookkeeping",
@@ -14481,7 +14481,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "italy-crypto-tax",
@@ -14520,7 +14520,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "italy-formation",
@@ -14533,7 +14533,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "italy-payroll",
@@ -14546,7 +14546,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "italy-tax-optimization",
@@ -16431,7 +16431,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "lithuania-vat-return",
@@ -16444,7 +16444,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "lt-company-formation",
@@ -16538,6 +16538,19 @@
    "last_updated": "2026-11-17"
   },
   {
+   "slug": "lu-company-formation",
+   "mcp_slug": "lu-company-formation",
+   "path": "skills/luxembourg/lu-company-formation.md",
+   "name": "lu-company-formation",
+   "jurisdiction": "LU",
+   "category": "international",
+   "tier": 2,
+   "verified_by": null,
+   "reviewed_by": null,
+   "tax_year": "2026",
+   "last_updated": "2026-12-04"
+  },
+  {
    "slug": "lu-corporate-tax",
    "mcp_slug": "lu-corporate-tax",
    "path": "skills/luxembourg/lu-corporate-tax.md",
@@ -16548,7 +16561,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-05"
   },
   {
    "slug": "lu-cross-border",
@@ -16577,6 +16590,45 @@
    "last_updated": "2026-11-14"
   },
   {
+   "slug": "luxembourg-bookkeeping",
+   "mcp_slug": "luxembourg-bookkeeping",
+   "path": "skills/luxembourg/luxembourg-bookkeeping.md",
+   "name": "luxembourg-bookkeeping",
+   "jurisdiction": "LU",
+   "category": "bookkeeping",
+   "tier": 2,
+   "verified_by": null,
+   "reviewed_by": null,
+   "tax_year": "2026",
+   "last_updated": "2026-12-04"
+  },
+  {
+   "slug": "luxembourg-business-grants",
+   "mcp_slug": "luxembourg-business-grants",
+   "path": "skills/luxembourg/luxembourg-business-grants.md",
+   "name": "luxembourg-business-grants",
+   "jurisdiction": "LU",
+   "category": "international",
+   "tier": 2,
+   "verified_by": null,
+   "reviewed_by": null,
+   "tax_year": "2026",
+   "last_updated": "2026-12-04"
+  },
+  {
+   "slug": "luxembourg-form-100",
+   "mcp_slug": "luxembourg-form-100",
+   "path": "skills/luxembourg/luxembourg-form-100.md",
+   "name": "luxembourg-form-100",
+   "jurisdiction": "LU",
+   "category": "international",
+   "tier": 2,
+   "verified_by": null,
+   "reviewed_by": null,
+   "tax_year": "2025",
+   "last_updated": "2026-12-04"
+  },
+  {
    "slug": "luxembourg-income-tax",
    "mcp_slug": "luxembourg-income-tax",
    "path": "skills/luxembourg/luxembourg-income-tax.md",
@@ -16587,7 +16639,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-27"
+   "last_updated": "2026-12-04"
   },
   {
    "slug": "luxembourg-payroll",
@@ -16603,6 +16655,19 @@
    "last_updated": "2026-11-14"
   },
   {
+   "slug": "luxembourg-self-employed-profit",
+   "mcp_slug": "luxembourg-self-employed-profit",
+   "path": "skills/luxembourg/luxembourg-self-employed-profit.md",
+   "name": "luxembourg-self-employed-profit",
+   "jurisdiction": "LU",
+   "category": "international",
+   "tier": 2,
+   "verified_by": null,
+   "reviewed_by": null,
+   "tax_year": "2026",
+   "last_updated": "2026-12-04"
+  },
+  {
    "slug": "luxembourg-social-contributions",
    "mcp_slug": "luxembourg-social-contributions",
    "path": "skills/luxembourg/luxembourg-social-contributions.md",
@@ -16613,7 +16678,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-04"
   },
   {
    "slug": "luxembourg-tax-optimization",
@@ -16639,7 +16704,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-04"
   },
   {
    "slug": "mo-company-formation",
@@ -17926,7 +17991,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-01"
   },
   {
    "slug": "mexico-iva",
@@ -17978,7 +18043,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-01"
   },
   {
    "slug": "mx-cross-border",
@@ -17991,7 +18056,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "mx-estimated-tax",
@@ -18004,7 +18069,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "mx-freelance-intake",
@@ -18056,7 +18121,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "mx-return-assembly",
@@ -19291,7 +19356,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "netherlands-bookkeeping",
@@ -19343,7 +19408,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "netherlands-owner-occupied-home-tax-scheme",
@@ -19356,7 +19421,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "netherlands-tax-optimization",
@@ -19395,7 +19460,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "nl-box2-substantial-interest",
@@ -19408,7 +19473,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "nl-company-car",
@@ -19421,7 +19486,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "nl-corporate-tax",
@@ -19447,7 +19512,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "nl-deductions",
@@ -19473,7 +19538,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "nl-double-tax-relief",
@@ -19486,7 +19551,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "nl-freelance-intake",
@@ -19499,7 +19564,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "nl-income-tax-special-groups",
@@ -19512,7 +19577,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "nl-income-tax",
@@ -19538,7 +19603,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-26"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "nl-return-assembly",
@@ -19551,7 +19616,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "nl-social-contributions",
@@ -19564,7 +19629,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "nl-tax-objection",
@@ -19824,7 +19889,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-22"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "nz-payroll-notices-filing-penalties",
@@ -19876,7 +19941,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-22"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "references",
@@ -20747,7 +20812,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-15"
+   "last_updated": "2026-12-05"
   },
   {
    "slug": "no-company-formation",
@@ -20877,7 +20942,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-15"
+   "last_updated": "2026-12-05"
   },
   {
    "slug": "norway-to-switzerland-wealth-tax-exit",
@@ -21709,7 +21774,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-05"
   },
   {
    "slug": "pl-cit-corporate-tax",
@@ -21761,7 +21826,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-05"
   },
   {
    "slug": "pl-payroll",
@@ -21813,7 +21878,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-01"
   },
   {
    "slug": "pl-zus-contributions",
@@ -22424,7 +22489,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "ro-company-formation",
@@ -22450,7 +22515,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "ro-cross-border",
@@ -23958,7 +24023,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-22"
+   "last_updated": "2026-12-01"
   },
   {
    "slug": "sg-income-tax",
@@ -23971,7 +24036,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-22"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "sg-tax-residency",
@@ -24036,7 +24101,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "singapore-tax-optimization",
@@ -24595,7 +24660,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-01"
   },
   {
    "slug": "za-provisional-tax",
@@ -24751,7 +24816,7 @@
    "verified_by": null,
    "reviewed_by": "Jeff Watts",
    "tax_year": "2026",
-   "last_updated": "2026-10-28"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "es-capital-gains",
@@ -24777,7 +24842,7 @@
    "verified_by": null,
    "reviewed_by": "Jeff Watts",
    "tax_year": "2026",
-   "last_updated": "2026-10-28"
+   "last_updated": "2026-12-01"
   },
   {
    "slug": "es-corporate-tax",
@@ -24803,7 +24868,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "es-foral-corporate-tax-credits",
@@ -24907,7 +24972,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "es-foral-income-tax-savings",
@@ -24998,7 +25063,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-06"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "es-irpf-deductions-aragon",
@@ -25011,7 +25076,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-06"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "es-irpf-deductions-asturias",
@@ -25024,7 +25089,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-06"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "es-irpf-deductions-attributable-tax",
@@ -25037,7 +25102,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-06"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "es-irpf-deductions-canarias",
@@ -25050,7 +25115,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-06"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "es-irpf-deductions-cantabria",
@@ -25063,7 +25128,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-06"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "es-irpf-deductions-castilla-la-mancha",
@@ -25076,7 +25141,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-06"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "es-irpf-deductions-castilla-y-leon",
@@ -25089,7 +25154,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-06"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "es-irpf-deductions-cataluna",
@@ -25102,7 +25167,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "es-irpf-deductions-comunitat-valenciana",
@@ -25115,7 +25180,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-06"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "es-irpf-deductions-extremadura",
@@ -25128,7 +25193,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-06"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "es-irpf-deductions-galicia",
@@ -25141,7 +25206,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "es-irpf-deductions-illes-balears",
@@ -25154,7 +25219,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-06"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "es-irpf-deductions-la-rioja",
@@ -25167,7 +25232,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-06"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "es-irpf-deductions-madrid",
@@ -25180,7 +25245,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-06"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "es-irpf-deductions-murcia",
@@ -25193,7 +25258,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-06"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "es-irpf-deductions",
@@ -25206,7 +25271,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-06"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "es-modelo-111",
@@ -25232,7 +25297,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "es-rental-income",
@@ -25258,7 +25323,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-05"
   },
   {
    "slug": "es-social-contributions",
@@ -25284,7 +25349,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "references",
@@ -25310,7 +25375,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "spain-crypto-tax",
@@ -25323,7 +25388,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-01"
   },
   {
    "slug": "spain-einvoice",
@@ -25349,7 +25414,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "spain-formation",
@@ -25362,7 +25427,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "spain-payroll",
@@ -25375,7 +25440,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "spain-tax-optimization",
@@ -25388,7 +25453,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "spain-transfer-pricing",
@@ -25401,7 +25466,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "sri-lanka-betting-gaming-excise",
@@ -25778,7 +25843,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "se-capital-gains",
@@ -25791,7 +25856,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-16"
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "se-closely-held-company-312",
@@ -25830,7 +25895,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-16"
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "se-employee-income-tax",
@@ -25843,7 +25908,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "se-income-tax",
@@ -25856,7 +25921,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "se-social-contributions",
@@ -25869,7 +25934,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-05"
   },
   {
    "slug": "se-transfer-pricing",
@@ -25882,7 +25947,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "sweden-bookkeeping",
@@ -25908,7 +25973,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-16"
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "sweden-financial-statements",
@@ -25934,7 +25999,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "sweden-vat-return",
@@ -25960,7 +26025,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "ch-cantonal-tax",
@@ -26051,7 +26116,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-05"
   },
   {
    "slug": "ch-tax-overview",
@@ -27337,8 +27402,8 @@
    "tier": 1,
    "verified_by": null,
    "reviewed_by": "Jonathan I. Ruiz",
-   "tax_year": null,
-   "last_updated": "2026-09-16"
+   "tax_year": "2026",
+   "last_updated": "2026-12-01"
   },
   {
    "slug": "uae-vat",
@@ -27468,7 +27533,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "gb-tax-relief-under-the-merged-scheme",
@@ -27481,7 +27546,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "gb-vat-eu-goods-sellers",
@@ -27507,7 +27572,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "references",
@@ -27689,7 +27754,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "uk-payments-on-account",
@@ -27754,7 +27819,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "uk-self-employment-sa103",
@@ -27793,7 +27858,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "uk-tax-optimization",
@@ -27832,7 +27897,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "uk-transfer-pricing",
@@ -28295,12 +28360,12 @@
    "path": "skills/us/federal/990-returns.md",
    "name": "990-returns",
    "jurisdiction": "US",
-   "category": null,
+   "category": "federal",
    "tier": 1,
    "verified_by": null,
    "reviewed_by": "Anthony Bandura",
    "tax_year": "2025",
-   "last_updated": "2026-08-10"
+   "last_updated": "2026-11-27"
   },
   {
    "slug": "no-sales-tax-states",
@@ -28378,7 +28443,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-13"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "us-adoption-credit-8839",
@@ -28404,7 +28469,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-13"
+   "last_updated": "2026-12-04"
   },
   {
    "slug": "us-amended-return-form-1040-including-capital",
@@ -28430,7 +28495,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-13"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "us-charitable-giving-strategies",
@@ -28443,7 +28508,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-13"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "us-child-tax-credit-and-eitc",
@@ -28482,7 +28547,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "us-crypto-tax",
@@ -28547,7 +28612,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-04"
   },
   {
    "slug": "us-equity-compensation-restricted-stock-units-and",
@@ -28560,7 +28625,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-13"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "us-estate-gift-706-709",
@@ -28690,7 +28755,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-13"
+   "last_updated": "2026-12-04"
   },
   {
    "slug": "us-foreign-earned-income-2555",
@@ -28703,7 +28768,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "us-foreign-tax-credit-1116",
@@ -28807,7 +28872,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-13"
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "us-form-5471-cfc-information",
@@ -28950,7 +29015,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-13"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "us-installment-sale-6252",
@@ -28963,7 +29028,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-13"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "us-ira-and-roth-conversions-8606",
@@ -28976,7 +29041,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-13"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "us-irs-collections-and-controversy",
@@ -29002,7 +29067,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-13"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "us-itin-form-w-7",
@@ -29015,7 +29080,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-13"
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "us-kiddie-tax-8615",
@@ -29067,7 +29132,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-13"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "us-new-deductions-tips-overtime-senior-car-loan",
@@ -29106,7 +29171,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-13"
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "us-opportunity-zones",
@@ -29119,7 +29184,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-13"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "us-pl-86-272-income-tax-nexus",
@@ -29132,7 +29197,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-13"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "us-premium-tax-credit-8962",
@@ -29145,7 +29210,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-13"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "us-pte-state-matrix",
@@ -29197,7 +29262,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "us-real-estate-professional-and-short-term-rentals",
@@ -29236,7 +29301,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-27"
   },
   {
    "slug": "us-sales-tax",
@@ -29262,7 +29327,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-13"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "us-schedule-c-and-se-computation",
@@ -29288,7 +29353,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-13"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "us-section-1031-like-kind-exchange",
@@ -29379,7 +29444,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-13"
+   "last_updated": "2026-12-04"
   },
   {
    "slug": "us-sole-prop-bookkeeping",
@@ -29470,7 +29535,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "us-tax-return-review-supporting-documents-findings",
@@ -29752,9 +29817,9 @@
    "name": "ca-540-individual-return",
    "jurisdiction": "US-CA",
    "category": null,
-   "tier": 2,
+   "tier": 1,
    "verified_by": null,
-   "reviewed_by": null,
+   "reviewed_by": "Raz Gasparyan",
    "tax_year": "2026",
    "last_updated": "2026-11-27"
   },
@@ -29767,9 +29832,48 @@
    "category": "bookkeeping",
    "tier": 1,
    "verified_by": null,
-   "reviewed_by": "DeFiAccountant21",
+   "reviewed_by": "Raz Gasparyan",
    "tax_year": "2026",
-   "last_updated": "2026-09-21"
+   "last_updated": "2026-12-04"
+  },
+  {
+   "slug": "ca-crypto-income-tax",
+   "mcp_slug": "ca-crypto-income-tax",
+   "path": "skills/us/states/ca/ca-crypto-income-tax.md",
+   "name": "ca-crypto-income-tax",
+   "jurisdiction": "US-CA",
+   "category": "crypto",
+   "tier": 1,
+   "verified_by": null,
+   "reviewed_by": "Raz Gasparyan",
+   "tax_year": "2026",
+   "last_updated": "2026-12-04"
+  },
+  {
+   "slug": "ca-crypto-sales-tax",
+   "mcp_slug": "ca-crypto-sales-tax",
+   "path": "skills/us/states/ca/ca-crypto-sales-tax.md",
+   "name": "ca-crypto-sales-tax",
+   "jurisdiction": "US-CA",
+   "category": "crypto",
+   "tier": 1,
+   "verified_by": null,
+   "reviewed_by": "Raz Gasparyan",
+   "tax_year": "2026",
+   "last_updated": "2026-12-04"
+  },
+  {
+   "slug": "ca-deadlines-penalties-interest",
+   "mcp_slug": "ca-deadlines-penalties-interest",
+   "path": "skills/us/states/ca/ca-deadlines-penalties-interest.md",
+   "name": "ca-deadlines-penalties-interest",
+   "jurisdiction": "US-CA",
+   "category": null,
+   "tier": 1,
+   "verified_by": null,
+   "reviewed_by": "Raz Gasparyan",
+   "tax_year": "2026",
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "ca-estimated-tax-540es",
@@ -29778,9 +29882,9 @@
    "name": "ca-estimated-tax-540es",
    "jurisdiction": "US-CA",
    "category": null,
-   "tier": 2,
+   "tier": 1,
    "verified_by": null,
-   "reviewed_by": null,
+   "reviewed_by": "Raz Gasparyan",
    "tax_year": "2026",
    "last_updated": "2026-11-27"
   },
@@ -29791,11 +29895,11 @@
    "name": "ca-form-3853-coverage",
    "jurisdiction": "US-CA",
    "category": null,
-   "tier": 2,
+   "tier": 1,
    "verified_by": null,
-   "reviewed_by": null,
+   "reviewed_by": "Raz Gasparyan",
    "tax_year": "2026",
-   "last_updated": "2026-11-13"
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "ca-formation",
@@ -29804,9 +29908,9 @@
    "name": "ca-formation",
    "jurisdiction": "US-CA",
    "category": null,
-   "tier": 2,
+   "tier": 1,
    "verified_by": null,
-   "reviewed_by": null,
+   "reviewed_by": "Raz Gasparyan",
    "tax_year": "2026",
    "last_updated": "2026-11-27"
   },
@@ -29817,11 +29921,11 @@
    "name": "ca-income-tax",
    "jurisdiction": "US-CA",
    "category": null,
-   "tier": 2,
+   "tier": 1,
    "verified_by": null,
-   "reviewed_by": null,
+   "reviewed_by": "Raz Gasparyan",
    "tax_year": "2026",
-   "last_updated": "2026-11-13"
+   "last_updated": "2026-12-04"
   },
   {
    "slug": "ca-llc-fee-and-tax",
@@ -29830,11 +29934,50 @@
    "name": "ca-llc-fee-and-tax",
    "jurisdiction": "US-CA",
    "category": null,
-   "tier": 2,
+   "tier": 1,
    "verified_by": null,
-   "reviewed_by": null,
+   "reviewed_by": "Raz Gasparyan",
    "tax_year": "2026",
    "last_updated": "2026-11-27"
+  },
+  {
+   "slug": "ca-new-employment-credit",
+   "mcp_slug": "ca-new-employment-credit",
+   "path": "skills/us/states/ca/ca-new-employment-credit.md",
+   "name": "ca-new-employment-credit",
+   "jurisdiction": "US-CA",
+   "category": "state-tax",
+   "tier": 1,
+   "verified_by": null,
+   "reviewed_by": "Raz Gasparyan",
+   "tax_year": "2026",
+   "last_updated": "2026-12-04"
+  },
+  {
+   "slug": "ca-nonresident-alien-dual-status",
+   "mcp_slug": "ca-nonresident-alien-dual-status",
+   "path": "skills/us/states/ca/ca-nonresident-alien-dual-status.md",
+   "name": "ca-nonresident-alien-dual-status",
+   "jurisdiction": "US-CA",
+   "category": null,
+   "tier": 1,
+   "verified_by": null,
+   "reviewed_by": "Raz Gasparyan",
+   "tax_year": "2026",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "slug": "ca-partnership-return-565-568",
+   "mcp_slug": "ca-partnership-return-565-568",
+   "path": "skills/us/states/ca/ca-partnership-return-565-568.md",
+   "name": "ca-partnership-return-565-568",
+   "jurisdiction": "US-CA",
+   "category": null,
+   "tier": 1,
+   "verified_by": null,
+   "reviewed_by": "Raz Gasparyan",
+   "tax_year": "2026",
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "ca-payroll",
@@ -29843,11 +29986,24 @@
    "name": "ca-payroll",
    "jurisdiction": "US-CA",
    "category": null,
-   "tier": 2,
+   "tier": 1,
    "verified_by": null,
-   "reviewed_by": null,
+   "reviewed_by": "Raz Gasparyan",
    "tax_year": "2026",
    "last_updated": "2026-11-27"
+  },
+  {
+   "slug": "ca-personal-credits",
+   "mcp_slug": "ca-personal-credits",
+   "path": "skills/us/states/ca/ca-personal-credits.md",
+   "name": "ca-personal-credits",
+   "jurisdiction": "US-CA",
+   "category": null,
+   "tier": 1,
+   "verified_by": null,
+   "reviewed_by": "Raz Gasparyan",
+   "tax_year": "2026",
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "ca-pte-elective-tax",
@@ -29856,9 +30012,9 @@
    "name": "ca-pte-elective-tax",
    "jurisdiction": "US-CA",
    "category": null,
-   "tier": 2,
+   "tier": 1,
    "verified_by": null,
-   "reviewed_by": null,
+   "reviewed_by": "Raz Gasparyan",
    "tax_year": "2026",
    "last_updated": "2026-11-27"
   },
@@ -29869,11 +30025,24 @@
    "name": "ca-residency-leaving-california",
    "jurisdiction": "US-CA",
    "category": null,
-   "tier": 2,
+   "tier": 1,
    "verified_by": null,
-   "reviewed_by": null,
+   "reviewed_by": "Raz Gasparyan",
    "tax_year": "2026",
    "last_updated": "2026-11-27"
+  },
+  {
+   "slug": "ca-salary-tax-employee",
+   "mcp_slug": "ca-salary-tax-employee",
+   "path": "skills/us/states/ca/ca-salary-tax-employee.md",
+   "name": "ca-salary-tax-employee",
+   "jurisdiction": "US-CA",
+   "category": null,
+   "tier": 1,
+   "verified_by": null,
+   "reviewed_by": "Raz Gasparyan",
+   "tax_year": "2026",
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "ca-smllc-form-568",
@@ -29882,11 +30051,24 @@
    "name": "ca-smllc-form-568",
    "jurisdiction": "US-CA",
    "category": null,
-   "tier": 2,
+   "tier": 1,
    "verified_by": null,
-   "reviewed_by": null,
+   "reviewed_by": "Raz Gasparyan",
    "tax_year": "2026",
    "last_updated": "2026-11-27"
+  },
+  {
+   "slug": "ca-voluntary-administrative-dissolution",
+   "mcp_slug": "ca-voluntary-administrative-dissolution",
+   "path": "skills/us/states/ca/ca-voluntary-administrative-dissolution.md",
+   "name": "ca-voluntary-administrative-dissolution",
+   "jurisdiction": "US-CA",
+   "category": "formation",
+   "tier": 1,
+   "verified_by": null,
+   "reviewed_by": "Raz Gasparyan",
+   "tax_year": "2026",
+   "last_updated": "2026-12-04"
   },
   {
    "slug": "california-sales-tax",
@@ -29895,9 +30077,9 @@
    "name": "california-sales-tax",
    "jurisdiction": "US-CA",
    "category": "state-tax",
-   "tier": 2,
+   "tier": 1,
    "verified_by": null,
-   "reviewed_by": null,
+   "reviewed_by": "Raz Gasparyan",
    "tax_year": "2026",
    "last_updated": "2026-11-27"
   },
@@ -29908,11 +30090,11 @@
    "name": "us-ca-freelance-intake",
    "jurisdiction": "US-CA",
    "category": null,
-   "tier": 2,
+   "tier": 1,
    "verified_by": null,
-   "reviewed_by": null,
+   "reviewed_by": "Raz Gasparyan",
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "us-ca-return-assembly",
@@ -29921,11 +30103,11 @@
    "name": "us-ca-return-assembly",
    "jurisdiction": "US-CA",
    "category": null,
-   "tier": 2,
+   "tier": 1,
    "verified_by": null,
-   "reviewed_by": null,
+   "reviewed_by": "Raz Gasparyan",
    "tax_year": "2026",
-   "last_updated": "2026-11-13"
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "co-corporate-tax",
@@ -30380,7 +30562,7 @@
    "verified_by": null,
    "reviewed_by": "Jeff Watts",
    "tax_year": "2025",
-   "last_updated": "2026-08-10"
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "georgia-pass-through-entity-returns-form-700-partnership-and-form-600s-s-corporation",
@@ -33032,7 +33214,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "vietnam-vat",
