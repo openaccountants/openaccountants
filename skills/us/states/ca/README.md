@@ -40,6 +40,7 @@ Calendar tax year for individuals. Income tax authority: the Franchise Tax Board
 | IT-IND, crypto and digital assets (California differences: no capital gains rate, personal theft losses) | ca-crypto-income-tax | accountant-reviewed |
 | Bookkeeping | ca-bookkeeping-monthly-close | accountant-reviewed |
 | Formation | ca-formation | checked against the law |
+| Formation, closing a dormant entity (FTB voluntary administrative dissolution and cancelation) | ca-voluntary-administrative-dissolution | accountant-reviewed |
 
 Each job in `covered_by` names one skill. The other files in a row with the same domain do a different step of that job (figures, estimates, a filing, a workflow) and link to the owner. `ca-540-es-estimated-tax` was retired on 2026-11-13; its content is in `ca-estimated-tax-540es`. `ca-sales-use-tax` was retired on 2026-11-13; its content is in `california-sales-tax`.
 
