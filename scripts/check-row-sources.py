@@ -441,12 +441,14 @@ class PageValues(set):
     fraction never enters that set, and an explicitly labelled percentage is
     not also evidence of a bare decimal ratio one hundred times as large.
     Verified NBP mid values use a separate exact-decimal FX channel.
+    German cardinal money stays separate so it cannot prove a percentage or ratio.
     """
-    def __init__(self, values=(), *, ratio_values=(), fraction_percents=(), fx_rates=()):
+    def __init__(self, values=(), *, ratio_values=(), fraction_percents=(), fx_rates=(), money_values=()):
         super().__init__(values)
         self.ratio_values = set(ratio_values)
         self.fraction_percents = set(fraction_percents)
         self.fx_rates = set(fx_rates)
+        self.money_values = set(money_values)
 
 
 _NUMERIC_PERCENT_SUFFIX_RE = re.compile(r'\s*(?:%|' + PERCENT_WORDS + r'\b)', re.I)
@@ -559,6 +561,83 @@ def spanish_money_values(text):
                 total += tail
         if valid and total > 0:
             values.add(total)
+    return values
+
+
+_DE_UNITS = dict(zip("ein zwei drei vier fünf sechs sieben acht neun".split(), range(1, 10)))
+_DE_SMALL = _DE_UNITS | dict(zip(
+    "zehn elf zwölf dreizehn vierzehn fünfzehn sechzehn siebzehn achtzehn neunzehn".split(),
+    range(10, 20))) | {"eins": 1}
+_DE_TENS = dict(zip(
+    "zwanzig dreißig vierzig fünfzig sechzig siebzig achtzig neunzig".split(),
+    range(20, 100, 10)))
+_DE_SMALL |= _DE_TENS | {one + "und" + ten: u + t
+                          for one, u in _DE_UNITS.items() for ten, t in _DE_TENS.items()}
+_DE_SMALL = {word.casefold(): value for word, value in _DE_SMALL.items()}
+_DE_MONEY_RE = re.compile(
+    r"(?<![\w./:\u2010-\u2015-])(?P<word>[^\W\d_]+)\s+euros?(?![\w\u2010-\u2015-])", re.I)
+_DE_NUMBER_MODIFIERS = {
+    "null", "eine", "einer", "einem", "einen", "million", "millionen", "milliarde", "milliarden",
+    "billion", "billionen", "trillion", "trillionen", "komma", "punkt", "minus", "plus",
+    "negativ", "negative", "negativer", "negativen", "negativem", "negatives",
+    "halb", "halbe", "halben", "hälfte", "drittel", "viertel",
+}
+_DE_NUMBER_RUN_RE = re.compile(
+    r"(?:" + "|".join(re.escape(w) for w in sorted(
+        set(_DE_SMALL) | _DE_NUMBER_MODIFIERS | {"hundert", "tausend", "und"},
+        key=len, reverse=True)) + r")++")
+_DE_MONEY_IDENTIFIER_RE = re.compile(
+    r"(?:§|\b(?:art\.?|artikel|absatz|nr\.?|nummer|formular|zeile|kapitel|ref|id)[:.#]?)\s*$", re.I)
+
+
+def _de_cardinal(word):
+    """One whole German compound, 1–999999; unsupported scales never yield a suffix."""
+    def small(text):
+        if "hundert" not in text:
+            return _DE_SMALL.get(text)
+        if text.count("hundert") != 1:
+            return None
+        head, tail = text.split("hundert")
+        h = _DE_UNITS.get(head) if head else 1
+        t = _DE_SMALL.get(tail) if tail else 0
+        return h * 100 + t if h and t is not None else None
+
+    word = word.casefold()
+    if len(word) > 100 or word.count("tausend") > 1:
+        return None
+    if "tausend" not in word:
+        return small(word)
+    head, tail = word.split("tausend")
+    h = small(head) if head else 1
+    t = small(tail) if tail else 0
+    if head.endswith("eins"):
+        return None  # The compound coefficient uses "ein", not standalone "eins".
+    return h * 1000 + t if h and t is not None else None
+
+
+def german_money_values(text):
+    """Literal cardinal Euro amounts, excluding malformed runs, signs and ratios."""
+    values = set()
+    for match in _DE_MONEY_RE.finditer(text):
+        value = _de_cardinal(match['word'])
+        if value is None:
+            continue
+        start = max(0, match.start() - 200)
+        prefix, suffix = text[start:match.start()], text[match.end():match.end() + 80]
+        prefix = re.sub(r'(?:\bEUR|€)\s*$', '', prefix, flags=re.I)
+        if (_DE_MONEY_IDENTIFIER_RE.search(prefix)
+                or re.search(r"(?:\d[\w.,]*[\s,./:+\-\u2212]*|[+/÷\-\u2010-\u2015\u2212%$£]\s*)$", prefix)
+                or re.match(r"\s*(?:[%/÷]|[.,]\s*\d|prozent\b|vom\s+hundert\b)", suffix, re.I)):
+            continue
+        if re.search(r"\b(?:USD|GBP|CHF|DKK|SEK|NOK|PLN|RON|CAD|AUD|JPY|KRW)\s*$", prefix, re.I):
+            continue
+        previous = re.search(r"([^\W\d_]+)[\s,.:;]+(?:und[\s,.:;]+)?$", prefix, re.I)
+        if previous:
+            word = previous[1].casefold()
+            if ((previous.start(1) == 0 and start and text[start - 1].isalnum())
+                    or _DE_NUMBER_RUN_RE.fullmatch(word)):
+                continue
+        values.add(value)
     return values
 
 
@@ -804,7 +883,8 @@ def page_values(page_text):
         number = GROUP_SPACE_RE.sub('', number).replace('.', '').replace(',', '.')
         other_values.add(round(float(Decimal(number) * 1_000_000), 6))
     return PageValues(vals | other_values | danish, ratio_values=ratio_values | other_values,
-                      fraction_percents=half_fraction_percent_values(page_text))
+                      fraction_percents=half_fraction_percent_values(page_text),
+                      money_values=german_money_values(page_text))
 
 
 def found(fig, vals):
@@ -812,6 +892,8 @@ def found(fig, vals):
         return bool(NBP_DECIMAL_RE.fullmatch(fig)) and Decimal(fig) in getattr(vals, 'fx_rates', ())
     v = _value(fig)
     if v is None:
+        return True
+    if not fig.endswith("%") and round(v, 6) in getattr(vals, 'money_values', ()):
         return True
     if round(v, 6) in vals:
         return True
@@ -1308,7 +1390,8 @@ def check_text(text, fetcher=fetch):
         vals = PageValues(set().union(*evidence),
                           ratio_values=set().union(*(p.ratio_values for p in evidence)),
                           fraction_percents=set().union(*(p.fraction_percents for p in evidence)),
-                          fx_rates=set().union(*(p.fx_rates for p in evidence)))
+                          fx_rates=set().union(*(p.fx_rates for p in evidence)),
+                          money_values=set().union(*(p.money_values for p in evidence)))
         derived = bool(re.search(r"(?i)\b(derived|computed)\b|in words on the page", row))
         for f in figs:
             if (_value(f) == 0 and not isinstance(f, NBPFXFigure)) or derived:
