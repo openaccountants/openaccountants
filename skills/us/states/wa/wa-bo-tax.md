@@ -4,7 +4,7 @@ description: Washington State business and occupation (B&O) tax for 2026 reporti
 version: "2.1"
 jurisdiction: US-WA
 tax_year: 2026
-last_updated: 2026-11-14
+last_updated: 2026-12-04
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
 domain: income-tax
@@ -15,7 +15,7 @@ type: computation
 
 > **Source-cited draft.** Built from RCW 82.04 and 82.32, WAC 458-20 and the Washington Department of Revenue (DOR) pages listed under Sources, read on 2026-11-13. No accountant has reviewed it. All outputs must be reviewed by a qualified tax professional before filing.
 
-**Answer first.** B&O tax is charged on **gross** receipts, with no deduction for costs. For 2026 periods: Retailing **0.471%** ([RCW 82.04.250](https://app.leg.wa.gov/RCW/default.aspx?cite=82.04.250)), Wholesaling **0.484%** ([RCW 82.04.270](https://app.leg.wa.gov/RCW/default.aspx?cite=82.04.270)), Service and Other Activities **1.5%** if prior-year income in that class was under $1,000,000, **1.75%** from $1,000,000, **2.1%** from $5,000,000, affiliates combined ([RCW 82.04.290](https://app.leg.wa.gov/RCW/default.aspx?cite=82.04.290)). The small business credit removes the tax when it is at or below $55 a month ($160 a month for service businesses) and phases out by twice that amount ([RCW 82.04.4451](https://app.leg.wa.gov/RCW/default.aspx?cite=82.04.4451)). From 1 January 2027 Retailing, Wholesaling and Manufacturing become 0.5%.
+**Answer first.** B&O tax is charged on **gross** receipts, with no deduction for costs. For 2026 periods: Retailing **0.471%** ([RCW 82.04.250](https://app.leg.wa.gov/RCW/default.aspx?cite=82.04.250)), Wholesaling **0.484%** ([RCW 82.04.270](https://app.leg.wa.gov/RCW/default.aspx?cite=82.04.270)), Service and Other Activities **1.5%** if prior-year income in that class was under $1,000,000, **1.75%** when that prior-year income is at least $1,000,000 and under $5,000,000, **2.1%** from $5,000,000, affiliates combined ([RCW 82.04.290](https://app.leg.wa.gov/RCW/default.aspx?cite=82.04.290)). These three service rates took effect on 1 October 2025 and are the rates on the January 2026 combined excise tax return. 1.75% is the middle tier for 2026. It is the rate for that prior-year band, and the return prints 1.5%, 1.75% and 2.1% on separate lines ([DOR special notice, 25 July 2025](https://dor.wa.gov/forms-publications/publications-subject/special-notices/service-and-other-activities-rate-changes); [DOR classifications](https://dor.wa.gov/taxes-rates/business-occupation-tax/business-occupation-tax-classifications); [January 2026 return](https://dor.wa.gov/sites/default/files/2026-01/CETR_26_1.pdf)). The small business credit removes the tax when it is at or below $55 a month ($160 a month for service businesses) and phases out by twice that amount ([RCW 82.04.4451](https://app.leg.wa.gov/RCW/default.aspx?cite=82.04.4451)). From 1 January 2027 Retailing, Wholesaling and Manufacturing become 0.5%.
 
 ## Scope and who this is for
 
@@ -324,6 +324,8 @@ DOR can waive late-return penalties only in qualifying circumstances, on request
 | RCW 82.04.270. Read for Wholesaling "0.484 percent" and the 2027 version ("0.5 percent", 2025 c 420). | https://app.leg.wa.gov/RCW/default.aspx?cite=82.04.270 | 2026-11-13 |
 | RCW 82.04.240. Read for Manufacturing "0.484 percent" on the value of products. | https://app.leg.wa.gov/RCW/default.aspx?cite=82.04.240 | 2026-11-13 |
 | RCW 82.04.290. Read for the 1.5%, 1.75% and 2.1% Service and Other Activities rates, the prior-year test, affiliates and (2)(d). | https://app.leg.wa.gov/RCW/default.aspx?cite=82.04.290 | 2026-11-13 |
+| DOR special notice: three Service and Other Activities rates from 1 October 2025, still the 2026 lines. 1.75% is the band from $1 million to $4,999,999.99. | https://dor.wa.gov/forms-publications/publications-subject/special-notices/service-and-other-activities-rate-changes | 2026-12-04 |
+| DOR classification table and the January 2026 combined excise tax return, lines 11–13 at 1.5%, 1.75% and 2.1%. | https://dor.wa.gov/taxes-rates/business-occupation-tax/business-occupation-tax-classifications ; https://dor.wa.gov/sites/default/files/2026-01/CETR_26_1.pdf | 2026-12-04 |
 | DOR special notice, Service and Other Activities rate changes. Read for the tier table from 1 October 2025 and the hospital and advanced computing exceptions. | https://dor.wa.gov/forms-publications/publications-subject/special-notices/service-and-other-activities-rate-changes | 2026-11-13 |
 | RCW 82.04.4451. Read for the $55 and $160 monthly maximum credit, the phase-out formula and the version effective 1 January 2029 ($125 and $375). | https://app.leg.wa.gov/RCW/default.aspx?cite=82.04.4451 | 2026-11-13 |
 | RCW 82.04.2907. Read for the royalties classification. | https://app.leg.wa.gov/RCW/default.aspx?cite=82.04.2907 | 2026-11-13 |

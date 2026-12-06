@@ -5,7 +5,7 @@ version: 2.10
 category: international
 jurisdiction: ES
 tax_year: 2026
-last_updated: 2026-11-30
+last_updated: 2026-12-04
 drafted_by: OpenAccountants
 approved_by: pending
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
@@ -184,7 +184,7 @@ For example, prior operations13million and current ordinary allocation60%foral/4
 
 | Obligation | Period/deadline | Year | Official source |
 |---|---|---|---|
-| Ordinary quarterly 303 | First **20 calendar days** of April/July/October; final quarter first **30 calendar days of January** | 2026 periods | [RIVA art. 71.4](https://www.boe.es/buscar/act.php?id=BOE-A-1992-28925#a71) |
+| Ordinary quarterly Modelo 303 | **1–20 April**, **1–20 July** and **1–20 October** (the first 20 calendar days of those months). The fourth quarter, and the only period of the year, is filed during the first 30 calendar days of January, so **by 30 January** | 2026 periods | [RIVA art. 71.4](https://www.boe.es/buscar/act.php?id=BOE-A-1992-28925#a71) |
 | Monthly 303 | First **30 calendar days** of following month; January until last day of February | 2026 periods | [Same article](https://www.boe.es/buscar/act.php?id=BOE-A-1992-28925#a71) |
 | Annual 390 unless exempt | First **30 calendar days of January** following return year | 2026 summary | [Orden EHA/3111/2009 art. 8](https://www.boe.es/buscar/act.php?id=BOE-A-2009-18472#a8) |
 | 349 general/quarterly alternative | Generally monthly, first **20 days** next month; quarterly if relevant supplied goods/services never exceed **50,000** in reference quarter or any preceding four quarters; last period first **30 January** days, July extension under article | 2026 | [RIVA art. 81](https://www.boe.es/buscar/act.php?id=BOE-A-1992-28925#a81) |
