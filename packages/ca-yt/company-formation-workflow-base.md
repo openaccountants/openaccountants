@@ -1,17 +1,17 @@
 ---
 name: company-formation-workflow-base
 description: "Shared 2026 entity-selection and company-formation preparation method: confirm owners/activity and jurisdictions, compare legal/tax forms, sequence identity and registration steps, separate capital from costs, and build a first-year compliance handoff. Includes a bounded UK private-company application. Actual country/entity law, fees, licensing, tax and identity requirements remain necessary; no registrations or filings are performed."
-version: 1.1
+version: 1.2
 category: foundation
 jurisdiction: GLOBAL
-last_updated: 2026-11-14
+last_updated: 2026-12-05
 tax_year: 2026
 type: cross-country-method
 tier: 2
 domain: formation
 ---
 
-# Company Formation Workflow Base Skill v1.1
+# Company Formation Workflow Base Skill v1.2
 
 > **General reference only.** This skill is general tax/accounting reference material for AI-assisted workflows. It has not been reviewed for any specific person's facts, documents, elections, deadlines, residency, filing status, or local procedures. Do not rely on it to file, pay, amend, or take a tax position without review by a qualified professional in the relevant jurisdiction.
 
@@ -45,27 +45,19 @@ If a bookkeeping or tax skill is also loaded for the same jurisdiction, note its
 
 ### Step 2 : Determine the client situation
 
-The user will describe their situation in free text. Extract and confirm:
+Start with the existing client record, prior decisions and supplied evidence. Extract the following facts with their sources; ask only for items that remain missing or contradictory:
 
 - **Purpose of formation.** New business, restructuring, foreign expansion (branch vs. subsidiary), holding structure, or special-purpose vehicle?
 - **Number of founders/owners.** Single owner, partners, or multiple shareholders? This eliminates entity types with minimum member requirements.
 - **Planned activities.** Some activities require specific entity types or licenses.
-- **Liability concerns.** Does the owner want personal liability protection? Primary driver for most decisions.
-- **Expected revenue and profit range.** Determines whether corporate administrative burden is justified.
+- **Liability concerns.** What liability protection or guarantee exposure does the owner need, and how does it rank against their other goals?
+- **Expected revenue and profit range.** Informs the cost comparison alongside liability, funding, ownership and other stated goals.
 - **Employees.** Hiring immediately or operating solo initially?
 - **Funding.** Self-funded, loan, equity/convertible or other investor funding? Establish actual instrument, investor eligibility and transfer/consent rights; external investment does not universally require freely transferable shares.
 - **International dimension.** Cross-border operations/assets, non-resident owners/directors, place of management, employees and existing entities? Incorporation jurisdiction alone does not determine tax residence, permanent establishment, withholding, social security or personal residence.
-- **Timeline.** When must the entity be operational? Some structures take weeks; others are same-day.
+- **Timeline.** When must the entity be operational? Obtain actual registration, licensing and banking dependencies and processing estimates; do not promise a trading-start date from an incorporation estimate alone.
 
-Present the extracted situation to the user:
-
-> "Here is what I understand about your situation:
->
-> [One paragraph covering all nine points above.]
->
-> Is this correct? If anything is wrong, tell me and I will adjust before I start comparing entity types."
-
-Wait for confirmation.
+Summarise the nine-point profile, distinguishing sourced facts from unresolved hypotheses. If the required facts are already established and consistent, proceed using them. For a missing or contradictory fact, state the evidence checked and ask the exact question needed; do not require a blanket reconfirmation of an otherwise complete record. A user answer supplies facts or preferences, not a substitute for a required legal record or eligibility rule.
 
 ### Step 3 : Entity type selection
 
@@ -79,7 +71,7 @@ After the table, provide a recommendation:
 
 The recommendation is advisory : the reviewer and the user make the final decision. State this explicitly.
 
-Wait for the user to confirm the entity type before proceeding to Step 4.
+Use an entity choice already established in the task or record. If it remains undecided, prepare conditional checklists and costs for the retained options, marking which depend on that choice. Ask for the choice only when necessary to finalise a recommendation or selected-form pack; preparing a comparison does not authorise a filing or legal election.
 
 ### Step 4 : Registration checklist
 
@@ -170,7 +162,7 @@ When comparing entity types in Step 3, evaluate each type across these dimension
 - **Mixed/conditional liability.** Identify each general/limited/managing partner's actual liability, management conditions and guarantees under the country/entity law; do not apply one partner's protection to every owner.
 - **Unlimited-liability form.** Confirm the actual proprietor/partner exposure and joint/several rules, rather than assuming a trading name creates legal separation or every debt category has identical enforcement.
 
-Note: liability protection can be pierced in fraud or certain statutory circumstances. State the general position; do not overstate the protection.
+Flag any alleged fraud, statutory director exposure, personal guarantee or other claimed exception for review under the actual country/entity law. Keep unresolved liability consequences explicit; a generic limited-liability label does not settle them.
 
 ### Tax treatment
 
@@ -182,11 +174,11 @@ The country skill specifies which entity types fall into which category and the 
 
 ### Administrative burden
 
-Rate as low, medium, or high based on the country skill's assessment:
+Rate as low, medium, or high using actual sourced obligations and the client's circumstances. Entity labels alone do not establish the rating:
 
-- **Low.** Minimal filing requirements, no mandatory audit, simple accounts. (Typical of: sole traders.)
-- **Medium.** Annual return and accounts filing, basic bookkeeping requirements, but no mandatory audit below a threshold. (Typical of: small limited companies.)
-- **High.** Mandatory audit, detailed annual accounts, board resolutions, shareholder meetings, extensive disclosure. (Typical of: large companies, public companies.)
+- **Low.** The actual applicable rules show few filings, no mandatory audit and simple records; establish those conditions rather than assuming them from a sole-trader label.
+- **Medium.** The actual rules show annual filings and bookkeeping, with any audit exemption established from all applicable conditions, not a size threshold alone.
+- **High.** Actual audit, detailed reporting, governance or disclosure obligations justify the rating; record which obligations apply instead of assigning it automatically to a company label.
 
 ### Capital requirements
 
@@ -280,8 +272,8 @@ Include both one-off formation-year obligations and the first occurrence of each
 - Entity types compared: [count]
 - Recommended: [type] : [one-sentence reason]
 - Alternative: [type] : [one-sentence condition under which this is better]
-- Estimated total formation cost: [amount range]
-- Estimated annual ongoing cost: [amount range]
+- Formation cost: [confirmed total or supported quoted/planning range; missing items listed]
+- Annual ongoing cost: [confirmed total or supported quoted/planning range; missing items listed]
 - Key first-year deadlines: [count]
 
 ## Recommendation rationale
@@ -321,7 +313,7 @@ Run all ten applicable checks. Fix failures before claiming a ready pack; an exc
 
 **Check 3 : Registration checklist covers all streams.** The registration checklist addresses every applicable registration stream from Step 4 (company register, tax authority, VAT, employer registration, local registration, bank account, licenses, data protection). Streams that do not apply to the selected entity type are explicitly noted as not applicable with a reason.
 
-**Check 4 : Cost breakdown includes all mandatory fees.** Every statutory fee from the country skill's fee schedule appears in the cost breakdown. No mandatory cost is omitted. Estimated professional fees are clearly labelled as estimates.
+**Check 4 : Cost breakdown includes all mandatory fees.** Every applicable statutory fee is tied to the current official channel/date and reconciled to the country method. Professional fees have an actual scoped quote or explicit planning assumption. List missing figures and their effect on completeness; exclude capital and refundable deposits from consumed-cost totals.
 
 ### Consistency
 
@@ -337,11 +329,11 @@ Run all ten applicable checks. Fix failures before claiming a ready pack; an exc
 
 **Check 9 : Entity types correctly eliminated.** Every entity type excluded from the comparison table was excluded for a valid reason based on the user's confirmed situation. If a sole trader is excluded because the user requested liability protection, that is valid. If a partnership is excluded for no stated reason, that is an error.
 
-**Check 10 : Tier 2/3 disclosure complete.** Every assumption or user-answered question that affected the recommendation is documented in the reviewer brief. No assumption is silently embedded in the outputs without disclosure.
+**Check 10 : Assumptions and unresolved facts disclosed.** Every assumption or user-answered question affecting the recommendation is documented with its source and consequence. Unanswered facts remain unresolved; disclosure does not make an unsupported eligibility, tax, fee or deadline conclusion usable.
 
 ### Failure handling
 
-If a check fails, fix and rerun all ten. If the same item fails twice, stop finalisation and report the exact failure/evidence gap, retaining the exception draft. Never fill a missing fee/deadline with an invented value.
+If a check fails, fix it and rerun the affected checks and their dependencies. All ten applicable checks must be complete before a ready handoff; do not repeat unaffected checks solely for a changed report wrapper. If the same item fails twice, stop finalisation and report the exact failure/evidence gap, retaining the exception draft. Never fill a missing fee/deadline with an invented value.
 
 ---
 
@@ -374,13 +366,13 @@ Every country-specific formation skill loaded alongside this workflow base MUST 
 
 ### Validation status
 
-This file is v1.1 of `company-formation-workflow-base`, updated in November 2026 from the original draft as part of the Open Accountants skill architecture in May 2026. It follows the structural pattern established by `bookkeeping-workflow-base` v1.0.
+This file is v1.2 of `company-formation-workflow-base`, checked in December 2026 from the original draft as part of the Open Accountants skill architecture in May 2026. It follows the structural pattern established by `bookkeeping-workflow-base` v1.0.
 
 ### Design decisions
 
-1. **Advisory, not filing.** This workflow produces a comparison and checklist for professional review. It does not file anything : formation filings are high-stakes and often require identity verification that an AI cannot perform.
+1. **Advisory, not filing.** This workflow produces a comparison and checklist for professional review. This method does not submit filings, perform identity declarations or impersonate an applicant; it prepares the comparison and evidence for the authorised filing process.
 
-2. **Three-step confirmation.** Three user checkpoints (situation, entity type, final delivery) prevent wasted work from misunderstood situations.
+2. **Use established facts and choices.** Resolve missing information at the point it matters; do not repeatedly request a decision already supplied. Conditional preparation may continue while an option is undecided, with final readiness limited by the recorded gap.
 
 3. **First-cycle calendar, not perpetual.** Use a 12 to 18 month planning window plus every later first-cycle filing/payment deadline. Hand off ongoing calendars to the country bookkeeping and tax methods without losing a first obligation.
 
@@ -405,11 +397,11 @@ This file is v1.1 of `company-formation-workflow-base`, updated in November 2026
 This skill and its outputs are provided for informational and computational purposes only and do not constitute tax, legal, or financial advice. Open Accountants and its contributors accept no liability for any errors, omissions, or outcomes arising from the use of this skill. All outputs must be reviewed and signed off by a qualified professional (such as a CPA, EA, tax attorney, or equivalent licensed practitioner in your jurisdiction) before filing or acting upon.
 
 
-## Bounded UK private-company application, read 14 November 2026
+## Bounded UK private-company application, read 5 December 2026
 
 For the Companies House private-company online route, identify the legal form, registered office/email, directors, shareholders/guarantors, constitutional documents and people with significant control. Do not treat a simple share-percentage clue as the complete beneficial-control test. The certificate proves legal incorporation, not a licence for every proposed activity or bank approval. Ordinary online registration costs **GBP 100** on the page read; timing is an estimate, not a guarantee. [Official registration service](https://www.gov.uk/limited-company-formation/register-your-company).
 
-New-company registration asks for each director's personal identity code. PSC identity/code reporting is a separate role-specific requirement; being both director and PSC does not mean one role's submission completes both. Check the actual role/appointment and deadline, and have the person or authorised provider complete the official identity process. Do not ask them to paste personal codes into an AI output or public repository. [Companies House role-specific identity guidance](https://www.gov.uk/guidance/when-you-need-to-verify-your-identity-for-companies-house).
+Provide each new director's personal code in the incorporation or appointment filing. Connect the verified identity separately for each director and PSC role. A newly added PSC provides the code on addition to the register or within 14 days. Establish the actual role and deadline using current guidance, not historical transition windows. Use the person's official verification route or a registered ACSP. Keep personal codes out of AI outputs and public repositories. [Current Companies House identity guidance](https://www.gov.uk/guidance/verifying-your-identity-for-companies-house).
 
 For an ordinary UK private-company case within the cited overview, first Companies House accounts and subsequent accounts have different triggers; Corporation Tax payment and return filing are separate again. The first accounts can exceed a tax accounting period, so obtain actual trading commencement and split return/payment tasks where required. Large-company instalments and other exceptions require the country corporate-tax method; this paragraph does not certify their payment date. [Accounts/return overview](https://www.gov.uk/prepare-file-annual-accounts-for-limited-company), [first-period distinction](https://www.gov.uk/first-company-accounts-and-return).
 
@@ -418,6 +410,7 @@ For an ordinary UK private-company case within the cited overview, first Compani
 | Ordinary private-company online registration | GBP 100, channel/date-specific fee, not a universal formation budget | [Companies House registration](https://www.gov.uk/limited-company-formation/register-your-company) |
 | Private-company first and subsequent accounts | First accounts generally 21 months after incorporation; later accounts 9 months after financial year end. Establish actual period/extension and entity exceptions | [Official accounts overview](https://www.gov.uk/prepare-file-annual-accounts-for-limited-company) |
 | Ordinary non-instalment Corporation Tax case and return | Overview payment rule 9 months plus 1 day after tax accounting period, return 12 months after that period. Actual instalment/other exceptions require their own method | [Official accounts/tax overview](https://www.gov.uk/prepare-file-annual-accounts-for-limited-company) |
+| Newly added UK PSC, identity-code role connection | Code on addition or within 14 days; separate from the director filing | [Current Companies House identity guidance](https://www.gov.uk/guidance/verifying-your-identity-for-companies-house) |
 
 ## Worked cases
 
@@ -464,11 +457,11 @@ Hold final recommendation/filing readiness when legal form, beneficial control, 
 
 | Official source | What was actually read for | Read on |
 |---|---|---|
-| https://www.gov.uk/limited-company-formation/register-your-company | Read for registration prerequisites, actual online fee/channel, certificate, tax-registration interaction and identity-code requirement; no all-country fee/time claim | 2026-11-14 |
-| https://www.gov.uk/limited-company-formation/shareholders | Read for UK private-shareholder scope, share/guarantee distinction, capital/rights and unpaid-share liability; the page's low-value share example is not a universal minimum | 2026-11-14 |
-| https://www.gov.uk/running-a-limited-company | Read for directors' continuing responsibilities despite professional assistance and required records/filings | 2026-11-14 |
-| https://www.gov.uk/guidance/when-you-need-to-verify-your-identity-for-companies-house | Read for director, PSC and authorised-agent role requirements and actual role-specific reporting periods; no single blanket identity deadline adopted | 2026-11-14 |
-| https://www.gov.uk/prepare-file-annual-accounts-for-limited-company | Read for private-company first/later accounts versus ordinary tax-payment/return overview; actual special-case/instalment conditions must come from the company tax method | 2026-11-14 |
-| https://www.gov.uk/first-company-accounts-and-return | Read for first accounts spanning more than one tax accounting period, actual trading-start distinction and separate payment tasks; not every linked special case | 2026-11-14 |
+| https://www.gov.uk/limited-company-formation/register-your-company | Read for registration prerequisites, actual online fee/channel, certificate, tax-registration interaction and identity-code requirement; no all-country fee/time claim | 2026-12-05 |
+| https://www.gov.uk/limited-company-formation/shareholders | Read for UK private-shareholder scope, share/guarantee distinction, capital/rights and unpaid-share liability; the page's low-value share example is not a universal minimum | 2026-12-05 |
+| https://www.gov.uk/running-a-limited-company | Read for directors' continuing responsibilities despite professional assistance and required records/filings | 2026-12-05 |
+| https://www.gov.uk/guidance/verifying-your-identity-for-companies-house | Read current role connections, new-appointment timing and registered-agent route; replaces the withdrawn citation without obsolete transition deadlines | 2026-12-05 |
+| https://www.gov.uk/prepare-file-annual-accounts-for-limited-company | Read for private-company first/later accounts versus ordinary tax-payment/return overview; actual special-case/instalment conditions must come from the company tax method | 2026-12-05 |
+| https://www.gov.uk/first-company-accounts-and-return | Read for first accounts spanning more than one tax accounting period, actual trading-start distinction and separate payment tasks; not every linked special case | 2026-12-05 |
 
 Not yet confirmed: every non-UK jurisdiction/entity's actual eligibility, liability, capital/paid-up and non-cash rules, foreign-owner/director limits, tax classification/elections/residence/PE, registration/beneficial-control/identity requirements, VAT/payroll triggers, licensing, data-protection fees, audit exemptions and reporting dates. Also obtain UK activity-specific permissions, full PSC control tests, actual special-case accounts/Corporation Tax dates and exact client identity-role deadlines. Professional fee ranges, formation turnaround, bank approval, tax deductions and permission to withdraw capital are not certified by incorporation or by this method. The original worldwide no-output refusal, full-liability-protection label, threshold-only registration and treating share capital as a formation cost have been corrected; all comparison dimensions, registration streams, five outputs, ten checks and country slots remain.

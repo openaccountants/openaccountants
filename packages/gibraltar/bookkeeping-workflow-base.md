@@ -1,17 +1,17 @@
 ---
 name: bookkeeping-workflow-base
 description: "Shared bookkeeping preparation method for source intake, confirmed entity/framework and chart, classification, double-entry journals, bank/tax reconciliation, trial balance, reporting and reviewer handoff. Country and entity rules remain necessary for legal basis, recognition, tax and filing. Preserves every source transaction and supports read-only ledgers through proposed journals/import files rather than unauthorised posting."
-version: 1.1
+version: 1.2
 category: foundation
 jurisdiction: GLOBAL
-last_updated: 2026-11-14
+last_updated: 2026-12-05
 tax_year: 2026
 type: cross-country-method
 tier: 2
 domain: bookkeeping
 ---
 
-# Bookkeeping Workflow Base Skill v1.1
+# Bookkeeping Workflow Base Skill v1.2
 
 > **General reference only.** This skill is general tax/accounting reference material for AI-assisted workflows. It has not been reviewed for any specific person's facts, documents, elections, deadlines, residency, filing status, or local procedures. Do not rely on it to file, pay, amend, or take a tax position without review by a qualified professional in the relevant jurisdiction.
 
@@ -48,7 +48,7 @@ If a VAT or GST workflow skill is also loaded, note its presence : reconciliatio
 The user will provide one or more of: bank statements (CSV, PDF, or pasted text), invoices, receipts, or a combination. Read every line of every document provided. Do not skim. Identify:
 
 - The period covered (earliest transaction date to latest)
-- Every source currency, actual functional/reporting currency and conversion evidence; a country does not necessarily prescribe the entity's functional currency. Retain original amounts and flag unresolved FX rules/rates
+- Every source currency, actual functional/reporting currency and conversion evidence. Where IAS 21 applies, functional currency follows the primary economic environment rather than country alone. Retain original amounts and flag unresolved FX rules/rates. [IAS 21 overview](https://www.ifrs.org/issued-standards/list-of-standards/ias-21-the-effects-of-changes-in-foreign-exchange-rates/)
 - The number of transactions across all sources
 - The source type for each document (bank statement, sales invoice, purchase invoice, receipt, journal entry)
 - Any obvious format problems (missing columns, truncated data, unreadable encoding, duplicate documents)
@@ -56,9 +56,9 @@ The user will provide one or more of: bank statements (CSV, PDF, or pasted text)
 
 If the data is unreadable, covers a different country than the loaded skill, or is so incomplete that a meaningful trial balance cannot be produced, stop and tell the user.
 
-### Step 3 : Infer the client profile from the data
+### Step 3 : Establish the client profile from the record and data
 
-Before asking the user onboarding questions, attempt to infer the client profile from the data alone. Look for:
+Use the existing client record, prior confirmed policies and supplied documents before asking onboarding questions. Use the following data signals to identify gaps or contradictions, not to replace facts already established in that record:
 
 - **Entity type.** Drawings, salaries, share capital and dividend descriptions suggest questions but do not prove sole-trader/company/employee status. Use actual registration, ownership and contracts before entity-dependent treatment.
 - **Industry signals.** Stock purchases (retail/wholesale), subcontractor payments (construction/services), raw materials (manufacturing), booking platforms (hospitality), patient references (healthcare).
@@ -69,19 +69,13 @@ Before asking the user onboarding questions, attempt to infer the client profile
 - **Fixed assets.** Large one-off purchases, hire purchase or lease payments, depreciation-eligible items.
 - **Multi-currency activity.** Foreign currency transactions, exchange rate differences, international supplier payments.
 
-Produce a one-paragraph inferred profile. State it as a hypothesis, not a fact.
+Produce a one-paragraph profile distinguishing confirmed facts, their sources and unresolved hypotheses. Preserve the evidence for each conclusion.
 
-### Step 4 : Confirm the inferred profile (one round trip)
+### Step 4 : Resolve missing or contradictory profile facts
 
-Output the inferred profile to the user in this exact form:
+If the required profile facts are already established and consistent in the client record, proceed using those facts and sources. Ask only for information that is missing or contradictory after checking the available record and documents. For those items, present the known facts, the evidence checked and the exact unresolved point; offer concise choices when useful.
 
-> "Based on the data provided, here is what I believe about your situation:
->
-> [One paragraph: entity type, industry, scale, accounting basis, VAT status, employee status, fixed asset presence, period covered.]
->
-> Is this correct? If anything is wrong, tell me and I will adjust before I start classifying. If it is correct, reply 'confirmed' and I will proceed."
-
-Wait for confirmation. If the user corrects anything, update the profile and re-confirm in one sentence. Do not ask a full onboarding questionnaire : only ask follow-ups for items the data could not infer at all.
+A bank description, supplier pattern or the user's unsubstantiated confirmation does not establish a legal entity, accounting election or tax entitlement. Obtain the necessary records or hold the dependent treatment unresolved. Use an answer to update the relevant facts; do not require a repeated blanket confirmation of an otherwise complete profile.
 
 ### Step 5 : Transaction classification to nominal codes
 
@@ -240,14 +234,16 @@ Grouped by category per the country skill's chart structure (assets, liabilities
 
 ### Output 2 : Profit & Loss statement
 
-Format per the country skill's specification. Universal structure:
+Format per the country skill's specification. Illustrative presentation only; use the actual required categories and subtotals:
 
 ```
 Revenue (grouped by category)
 - Cost of goods sold (if applicable)
 = Gross profit
 - Operating expenses (grouped by category per country skill)
-= Operating profit / Net profit before tax
+= Operating profit
++/- Other applicable income, expenses and finance items
+= Net profit before tax
 - Tax (if the actual taxes apply and their rules are available)
 = Net profit after tax
 ```
@@ -256,20 +252,20 @@ Each line item shows the nominal code, description, and amount. Categories are s
 
 ### Output 3 : Balance sheet
 
-Format per the country skill's specification. Universal structure:
+Format per the country skill's specification. Illustrative presentation only; use the actual required categories and subtotals:
 
 ```
 Assets
   Non-current assets (if any)
   Current assets
     Bank and cash
-    Accounts receivable (accrual basis only)
+    Accounts receivable (if recognised under the actual reporting framework)
     Prepayments (if any)
 Total assets
 
 Liabilities
   Current liabilities
-    Accounts payable (accrual basis only)
+    Accounts payable (if recognised under the actual reporting framework)
     Tax liabilities (where actually applicable, whether or not a tax skill is loaded)
     Accruals (if any)
   Non-current liabilities (if any)
@@ -318,7 +314,7 @@ applied, alternative code, reason for assumption, cash impact of alternative.]
 
 ## Questions asked and user answers (Tier 3)
 [For each Tier 3 item: the question, the user's answer or "don't know :
-default applied", and the resulting classification.]
+unresolved", the evidence obtained, and the confirmed or provisional treatment.]
 
 ## Bank reconciliation summary
 - Closing balance per bank statement: [amount]
@@ -365,9 +361,9 @@ Every transaction with full classification detail:
 - A competent bookkeeper would not pause on this transaction
 
 **Classify with assumption (Tier 2) when:**
-- Two or more codes are plausible but one is more conservative
+- Two or more nominal codes are plausible and the evidence supports a provisional mapping without inventing recognition or tax eligibility
 - The description is ambiguous but the amount pattern suggests a category
-- The transaction type is common but the specific business purpose is unclear
+- The transaction type is common and its business purpose is evidenced; any remaining nominal-code choice can be disclosed without assuming a missing legal or tax fact
 - The counterparty is not in the supplier library but the transaction characteristics strongly suggest a category
 
 **Ask the user (Tier 3) when:**
@@ -437,17 +433,17 @@ Run all twelve applicable checks. Fix and re-run failures before describing a pa
 
 ### Logical consistency
 
-**Check 9 : No personal transactions in business P&L.** No transaction classified as personal (excluded for personal reasons) appears in any revenue or expense account. Scan the P&L account codes; none should contain items flagged as personal in the register.
+**Check 9 : Personal amounts stay outside business P&L, with bank movements retained.** No proved personal amount is included as business revenue or expense. Every personal payment through a business bank still has its bank posting and supported drawings/equity/receivable or other counterpart. Scan the P&L and matching map; a personal flag never deletes a source bank movement.
 
 **Check 10: Revenue/cash bridge.** Reconcile recognised revenue to all cash/bank/processor channels through VAT/GST, fees, refunds/credit notes, opening/closing receivables, advances/deferred revenue, loans/capital/transfers, foreign exchange and other timing differences as applicable. A processor net settlement is not necessarily gross revenue. If the bridge cannot be supported, flag the exact difference.
 
-**Check 11 : All nominal codes are valid.** Every nominal code used in the transaction register exists in the country skill's chart of accounts. No invented codes. No codes from a different country's chart.
+**Check 11 : All nominal codes are valid.** Every nominal code used in the transaction register exists in the actual entity's authorised chart, reconciled to the country method. Where a country guide supplies an illustrative chart rather than the client's actual chart, obtain the mapping before an import. No invented codes or unapproved substitutions from another entity/country.
 
 **Check 12: VAT/GST control roll-forward.** Where registered/relevant, reconcile opening balance plus actual period output/reverse-charge tax minus allowable input/credits, adjustments, payments/refunds and documented timing/other-period items to closing balance and the actual return. A closing control balance need not equal a single return when prior periods/payment timing differ. Missing tax rules or registration facts are an unresolved check, not an automatic skip because no skill was loaded.
 
 ### Failure handling
 
-If a check fails, fix the output and re-run all twelve. Do not represent an exception draft as a final-ready pack until all applicable checks pass. If a check fails twice on the same item, stop finalisation and report the exact failure, attempted fixes and evidence needed; never conceal it with a balancing plug. Preserve the exception draft for review.
+If a check fails, fix the output and re-run the affected checks and their dependencies. Complete all twelve applicable checks before a final-ready handoff; do not repeat unaffected checks solely because a report wrapper changed. Do not represent an exception draft as a final-ready pack until all applicable checks pass. If a check fails twice on the same item, stop finalisation and report the exact failure, attempted fixes and evidence needed; never conceal it with a balancing plug. Preserve the exception draft for review.
 
 ---
 
@@ -512,7 +508,7 @@ Every country-specific bookkeeping skill loaded alongside this workflow base MUS
 
 ### Validation status
 
-This file is v1.1 of `bookkeeping-workflow-base`, updated in November 2026 from the original draft as part of the Open Accountants skill architecture in May 2026. It follows the structural pattern established by `vat-workflow-base` v0.2.0 and extends it to general bookkeeping.
+This file is v1.2 of `bookkeeping-workflow-base`, checked in December 2026 from the original draft as part of the Open Accountants skill architecture in May 2026. It follows the structural pattern established by `vat-workflow-base` v0.2.0 and extends it to general bookkeeping.
 
 ### Design decisions
 
@@ -525,6 +521,8 @@ This file is v1.1 of `bookkeeping-workflow-base`, updated in November 2026 from 
 4. **Cash vs. accrual flexibility.** The workflow supports both bases because different entity types in different countries use different bases. The actual permitted country/entity policy and tax election govern; the user supplies facts and permitted choices, not an override of mandatory rules.
 
 ### Known gaps
+
+The following remain country/entity application boundaries, not permission to guess a missing policy:
 
 1. Multi-currency bookkeeping is acknowledged but not deeply specified. A future `multi-currency-workflow-base` may extend this.
 2. Fixed asset registers and depreciation schedules are referenced but not fully specified at the workflow level.
@@ -600,11 +598,12 @@ expected:
 
 | Official source | What was actually read | Read on |
 |---|---|---|
-| https://www.ifrs.org/issued-standards/list-of-standards/ifrs-15-revenue-from-contracts-with-customers/ | Read for the About overview's performance-obligation, transfer/control and over-time principles, not every standard paragraph or special contract | 2026-11-14 |
-| https://www.ifrs.org/issued-standards/list-of-standards/ias-16-property-plant-and-equipment/ | Read for the About overview's asset recognition and directly attributable cost conditions; no useful life, depreciation method or local threshold certified | 2026-11-14 |
-| https://www.ifrs.org/issued-standards/list-of-standards/ias-2-inventories/ | Read for the About overview's inventory cost/measurement and sale-related expense recognition; not a full local GAAP implementation | 2026-11-14 |
-| https://www.gov.uk/simpler-income-tax-cash-basis | Read for current UK tax cash-basis scope and alternative traditional accounting; not worldwide statutory accounting | 2026-11-14 |
-| https://www.gov.uk/simpler-income-tax-cash-basis/who-can-use-cash-basis | Read for sole-trader/partnership eligibility, entity/trade exclusions and permitted alternative; no worldwide default adopted | 2026-11-14 |
-| https://www.gov.uk/simpler-income-tax-cash-basis/income-and-expenses-under-cash-basis | Read for receipt/payment channels, consistency, equipment/cars and VAT-inclusive/exclusive conditions; not every linked expense/vehicle rule | 2026-11-14 |
+| https://www.ifrs.org/issued-standards/list-of-standards/ifrs-15-revenue-from-contracts-with-customers/ | Read for the About overview's performance-obligation, transfer/control and over-time principles, not every standard paragraph or special contract | 2026-12-05 |
+| https://www.ifrs.org/issued-standards/list-of-standards/ias-16-property-plant-and-equipment/ | Read for the About overview's asset recognition and directly attributable cost conditions; no useful life, depreciation method or local threshold certified | 2026-12-05 |
+| https://www.ifrs.org/issued-standards/list-of-standards/ias-2-inventories/ | Read for the About overview's inventory cost/measurement and sale-related expense recognition; not a full local GAAP implementation | 2026-12-05 |
+| https://www.ifrs.org/issued-standards/list-of-standards/ias-21-the-effects-of-changes-in-foreign-exchange-rates/ | Read the About overview for the original functional-versus-presentation-currency boundary and primary economic environment; no exchange rate, translation calculation or full standard certified | 2026-12-05 |
+| https://www.gov.uk/simpler-income-tax-cash-basis | Read for current UK tax cash-basis scope and alternative traditional accounting; not worldwide statutory accounting | 2026-12-05 |
+| https://www.gov.uk/simpler-income-tax-cash-basis/who-can-use-cash-basis | Read for sole-trader/partnership eligibility, entity/trade exclusions and permitted alternative; no worldwide default adopted | 2026-12-05 |
+| https://www.gov.uk/simpler-income-tax-cash-basis/income-and-expenses-under-cash-basis | Read for receipt/payment channels, consistency, equipment/cars and VAT-inclusive/exclusive conditions; not every linked expense/vehicle rule | 2026-12-05 |
 
 Not yet confirmed: every client's actual reporting framework, chart, prior/opening balances, financial-reporting versus tax basis/election, functional currency/FX rules, tax registration and recoverability, capitalisation/materiality policy, useful lives/leases/impairment, inventory measurement, payroll/owner balances and filing rules. The IFRS overview examples are conditional and do not establish that a country/entity must use IFRS. The original universal expense, personal-exclusion, current-period, revenue, cash-basis and current-liability defaults are not adopted. The recurring-change percentage is an internal review heuristic, not a legal figure. No country tax rate or depreciation life is certified here.
