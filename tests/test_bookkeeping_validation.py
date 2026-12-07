@@ -41,6 +41,28 @@ class JournalAmounts(unittest.TestCase):
         text = table(["Account", "Debit amount", "Credit amount"], [["Bank", "98", "0"]])
         self.assertEqual(skill_checks.check_rates_rows_sourced(PATH, text, FM), [])
 
+    def test_percent_valued_amount_cell_still_needs_a_source(self):
+        for amount in ["20%", "20 %", "20 percent"]:
+            with self.subTest(amount=amount):
+                text = table(["Debit", "Credit", "Amount USD"],
+                             [["VAT expense", "VAT payable", amount]])
+                self.assertEqual(skill_checks.rates_row_counts(text)["missing"], 1)
+                self.assertTrue(skill_checks.check_rates_rows_sourced(PATH, text, FM))
+                self.assertEqual(len(skill_checks.source_evidence_regressions("", text, PATH, FM)), 1)
+
+    def test_source_linked_percent_amount_is_checked_and_linked(self):
+        text = table(["Debit", "Credit", "Amount USD", "Source"],
+                     [["VAT expense", "VAT payable", "20%", "https://example.gov/rates"]])
+        counts = skill_checks.rates_row_counts(text)
+        self.assertEqual((counts["total"], counts["linked"]), (1, 1))
+        self.assertEqual(skill_checks.check_rates_rows_sourced(PATH, text, FM), [])
+
+    def test_percentage_account_name_with_money_amount_is_a_journal(self):
+        text = table(["Debit", "Credit", "Amount USD"],
+                     [["Fees (2%)", "Clearing", "20.00"]])
+        self.assertEqual(skill_checks.rates_row_counts(text)["total"], 0)
+        self.assertEqual(skill_checks.check_rates_rows_sourced(PATH, text, FM), [])
+
     def test_journal_does_not_hide_a_separate_uncited_rate_table(self):
         text = self.journal() + table(["Item", "Rate"], [["VAT", "20%"]], "Tax parameters")
         self.assertEqual(skill_checks.rates_row_counts(text)["missing"], 1)
