@@ -50,6 +50,34 @@ class JournalAmounts(unittest.TestCase):
                 self.assertTrue(skill_checks.check_rates_rows_sourced(PATH, text, FM))
                 self.assertEqual(len(skill_checks.source_evidence_regressions("", text, PATH, FM)), 1)
 
+    def test_per_cent_amount_cells_still_need_a_source(self):
+        for amount in ["20 per cent", "20 per\u00a0cent"]:
+            with self.subTest(amount=amount):
+                text = table(["Debit", "Credit", "Amount USD"],
+                             [["VAT expense", "VAT payable", amount]])
+                self.assertEqual(skill_checks.rates_row_counts(text)["missing"], 1)
+                self.assertTrue(skill_checks.check_rates_rows_sourced(PATH, text, FM))
+                self.assertEqual(len(skill_checks.source_evidence_regressions("", text, PATH, FM)), 1)
+
+    def test_source_linked_per_cent_amount_cells_are_checked_and_linked(self):
+        for amount in ["20 per cent", "20 per\u00a0cent"]:
+            with self.subTest(amount=amount):
+                text = table(["Debit", "Credit", "Amount USD", "Source"],
+                             [["VAT expense", "VAT payable", amount, "https://example.gov/rates"]])
+                counts = skill_checks.rates_row_counts(text)
+                self.assertEqual((counts["total"], counts["linked"]), (1, 1))
+                self.assertEqual(skill_checks.check_rates_rows_sourced(PATH, text, FM), [])
+                self.assertEqual(skill_checks.source_evidence_regressions("", text, PATH, FM), [])
+
+    def test_per_cent_account_name_with_money_amount_is_a_journal(self):
+        for account in ["Fees (2 per cent)", "Fees (2 per\u00a0cent)"]:
+            with self.subTest(account=account):
+                text = table(["Debit", "Credit", "Amount USD"],
+                             [[account, "Clearing", "20.00"]])
+                self.assertEqual(skill_checks.rates_row_counts(text)["total"], 0)
+                self.assertEqual(skill_checks.check_rates_rows_sourced(PATH, text, FM), [])
+                self.assertEqual(skill_checks.source_evidence_regressions("", text, PATH, FM), [])
+
     def test_source_linked_percent_amount_is_checked_and_linked(self):
         text = table(["Debit", "Credit", "Amount USD", "Source"],
                      [["VAT expense", "VAT payable", "20%", "https://example.gov/rates"]])

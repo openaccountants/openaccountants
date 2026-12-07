@@ -397,7 +397,7 @@ def _journal_row(header, cells):
         and bool(labels & {"credit", "credit account", "credit amount"})
         and not any(re.search(r"rate|threshold|percent|%", col) for col in labels)
         and not any(
-            re.search(r"%|\bpercent(?:age)?\b", value, re.IGNORECASE)
+            re.search(r"%|\bpercent(?:age)?\b|\bper\s+cent\b", value, re.IGNORECASE)
             for col, value in zip(header, cells) if AMOUNT_COLUMN_RE.search(col)
         )
     )
