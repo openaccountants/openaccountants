@@ -206,7 +206,9 @@ domains:
     official_sources:
       government: true
       also: [tax]
-      hosts: {}
+      hosts:
+        help.shopify.com: Shopify's official platform and payout documentation
+        docs.stripe.com: Stripe's official API and payout documentation
 
   - id: payroll
     label: Payroll (running it)
