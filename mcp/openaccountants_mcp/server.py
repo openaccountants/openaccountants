@@ -67,6 +67,10 @@ class ToolInputError(ToolError, ValueError):
     """
 
 
+class PublicationMetadataError(ToolInputError):
+    """Publication-critical metadata cannot be interpreted unambiguously."""
+
+
 # ---------------------------------------------------------------------------
 # Resolve repo root + packages directory
 # ---------------------------------------------------------------------------
@@ -122,6 +126,41 @@ _HEADING_RE = re.compile(r"^(#{1,6})\s+(.*\S)\s*$")
 
 
 _KEYLINE_RE = re.compile(r"^([A-Za-z_][\w-]*):(.*)$")
+_PUBLICATION_KEYS = frozenset({"name", "status", "depends_on"})
+
+
+def _load_frontmatter(block: str) -> Any:
+    """Keep SafeLoader semantics, but never let a later key erase a hold."""
+    loader = yaml.SafeLoader(block)
+    try:
+        node = loader.get_single_node()
+        if node is None:
+            return None
+        if isinstance(node, yaml.MappingNode):
+            # Flatten first so a merge/alias cannot hide a duplicate either.
+            loader.flatten_mapping(node)
+            seen = set()
+            for key_node, _value in node.value:
+                key = loader.construct_object(key_node, deep=True)
+                if isinstance(key, str) and key in _PUBLICATION_KEYS:
+                    if key in seen:
+                        raise PublicationMetadataError(f"Duplicate publication metadata: {key}")
+                    seen.add(key)
+        return loader.construct_document(node)
+    finally:
+        loader.dispose()
+
+
+def _check_publication_metadata(meta: dict[str, Any]) -> None:
+    for key in ("name", "status"):
+        if key in meta and (not isinstance(meta[key], str) or not meta[key].strip()):
+            raise PublicationMetadataError(f"Publication metadata {key} must be a non-empty string")
+    if "depends_on" in meta:
+        dependencies = meta["depends_on"]
+        if not isinstance(dependencies, list) or any(
+            not isinstance(item, str) or not item.strip() for item in dependencies
+        ):
+            raise PublicationMetadataError("Publication metadata depends_on must be a list of non-empty strings")
 
 
 def _salvage_frontmatter(block: str) -> dict[str, Any]:
@@ -130,12 +169,13 @@ def _salvage_frontmatter(block: str) -> dict[str, Any]:
     A single unquoted colon shouldn't cost us the whole guide: without this,
     one bad ``description:`` line drops the file's ``name`` too, and the guide
     vanishes from the index entirely. Keys that still won't parse are kept as
-    raw strings so ``name``/``jurisdiction`` survive and the guide stays
-    discoverable.
+    raw strings, except publication-critical fields: those must still parse
+    without duplicate keys or uncertain structure.
     """
     meta: dict[str, Any] = {}
     key: str | None = None
     buf: list[str] = []
+    seen = set()
 
     def flush() -> None:
         if key is None:
@@ -145,6 +185,12 @@ def _salvage_frontmatter(block: str) -> dict[str, Any]:
             parsed = yaml.safe_load(f"{key}: {raw}") if raw else {key: None}
             meta[key] = (parsed or {}).get(key)
         except yaml.YAMLError:
+            if key in _PUBLICATION_KEYS:
+                raise PublicationMetadataError(f"Malformed publication metadata: {key}") from None
+            if any(line.strip() and not line.lstrip().startswith("#") for line in buf[1:]):
+                # Unparseable nested/alias structure may contain a hold. Only
+                # an ordinary single-line legacy value is safe to retain raw.
+                raise PublicationMetadataError("Cannot safely recover multiline publication metadata") from None
             meta[key] = " ".join(raw.split())
 
     for line in block.split("\n"):
@@ -152,6 +198,13 @@ def _salvage_frontmatter(block: str) -> dict[str, Any]:
         if m and not line.startswith((" ", "\t")):
             flush()
             key, buf = m.group(1), [m.group(2)]
+            if key in _PUBLICATION_KEYS and key in seen:
+                raise PublicationMetadataError(f"Duplicate publication metadata: {key}")
+            seen.add(key)
+        elif line and not line.startswith((" ", "\t", "#")):
+            # Quoted keys, merges and other YAML structure cannot be safely
+            # recovered one plain-key section at a time.
+            raise PublicationMetadataError("Cannot safely recover publication metadata from malformed YAML")
         elif key is not None:
             buf.append(line)
     flush()
@@ -164,7 +217,7 @@ def _parse_frontmatter(text: str, source: Any = None) -> tuple[dict[str, Any], s
     if not m:
         return {}, text
     try:
-        meta = yaml.safe_load(m.group(1)) or {}
+        meta = _load_frontmatter(m.group(1)) or {}
     except yaml.YAMLError as exc:
         meta = _salvage_frontmatter(m.group(1))
         log.warning(
@@ -175,6 +228,7 @@ def _parse_frontmatter(text: str, source: Any = None) -> tuple[dict[str, Any], s
         )
     if not isinstance(meta, dict):
         meta = {}
+    _check_publication_metadata(meta)
     return meta, m.group(2)
 
 
@@ -450,6 +504,10 @@ def _index() -> dict[str, dict[str, Any]]:
     for name, rec in records.items():
         try:
             metadata[name] = _live_metadata(rec)
+        except PublicationMetadataError:
+            # Cached metadata must not erase a newly ambiguous hold, including
+            # one on an unselected alias.
+            raise
         except (OSError, ValueError, UnicodeDecodeError):
             # Preserve the existing unreadable-file reporting in search/read.
             metadata[name] = rec["metadata"]
