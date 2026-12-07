@@ -518,9 +518,9 @@ def _index() -> dict[str, dict[str, Any]]:
 def _may_declare_name(lines: list[str], name: str) -> bool:
     """Fast negative only for an ordinary, unique, plain top-level name.
 
-    Unusual/quoted keys, aliases, merges, duplicate names, nonliteral values or
-    incomplete headers always go through the existing YAML parser. This never
-    decides that a candidate IS the required method.
+    Unusual/quoted keys, aliases, merges, duplicate names, policy fields,
+    multiline values or incomplete headers always go through the YAML parser.
+    This never decides that a candidate IS the required method.
     """
     if not lines or lines[-1].strip() not in {"---", "..."}:
         return True
@@ -528,14 +528,18 @@ def _may_declare_name(lines: list[str], name: str) -> bool:
         return True  # YAML line breaks that file-line iteration does not split
     names = []
     for line in lines[1:-1]:
-        if not line.strip() or line.startswith((" ", "\t", "#")):
+        if not line.strip() or line.lstrip().startswith("#"):
             continue
+        if line.startswith((" ", "\t")):
+            return True
         key = _KEYLINE_RE.match(line)
         if not key:
             return True
+        if key[1] in ("status", "depends_on"):
+            return True
         if key[1] == "name":
             literal = re.fullmatch(r"[ \t]*([a-z0-9]+(?:-[a-z0-9]+)*)(?:[ \t]+#[^\r\n]*)?[ \t]*", key[2])
-            if not literal:
+            if not literal or literal[1][0].isdigit() or literal[1] in {"null", "true", "false", "yes", "no", "on", "off"}:
                 return True
             names.append(literal[1])
     return len(names) != 1 or names[0] == name
