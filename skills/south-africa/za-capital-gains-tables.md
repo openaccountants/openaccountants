@@ -142,7 +142,7 @@ expected:
 | SARS, Budget Tax Guide 2026: read for the R46,000 tax-free limit and the 2026/27 CGT exclusions (cross-check) | https://www.sars.gov.za/budget-tax-guide-2026-online-version-for-printing/ | 2026-11-14 |
 | Taxation Laws Amendment Act 5 of 2026 (GG 54448, 1 April 2026): read for section 32 (paragraph 5(1) proviso, short years of assessment) | https://www.sars.gov.za/legal-lprim-aa-2026-03-taxation-laws-amendment-act-5-of-2026-gg-54448-1-april-2026/ | 2026-11-14 |
 
-Not yet confirmed / NON-USABLE: the short/split-year interaction of the R40,000 aggregate in the amended para 5(1) proviso (TLAA 5 of 2026 s 32) relates to the R50,000 annual exclusion for 2027: the amending Act prints R40,000, which may be a figure carried from before the increase; read the consolidated para 5 before applying it to a short year.
+Not yet confirmed / NON-USABLE: the short/split-year interaction of the R40,000 aggregate in the amended para 5(1) proviso (TLAA 5 of 2026 s 32) relates to the R50,000 annual exclusion for 2027: the current consolidated paragraph 5 was actually read and still prints R40,000 in that aggregate proviso, while paragraph 5(3) supports the temporarily altered ordinary annual amount. The exact combined short-year entitlement is unresolved here; do not apply either aggregate automatically. Check this point with one of our partner accountants.
 
 ## Disclaimer
 
