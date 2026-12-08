@@ -1,11 +1,11 @@
 ---
 name: au-individual-return
-description: Use this skill whenever asked about Australian individual income tax for sole traders. Trigger on phrases like "how much tax do I pay in Australia", "Australian tax return", "sole trader tax", "ABN tax", "Medicare levy", "LITO", "PAYG", "tax brackets Australia", "BAS", "instant asset write-off", "home office deduction", "HELP repayment", "HECS debt", "small business income tax offset", "motor vehicle deduction", or any question about filing or computing income tax for an Australian sole trader. Covers 2025–26 Stage 3 tax rates, Medicare levy and surcharge, LITO, business income computation, allowable deductions, depreciation, instant asset write-off, small business income tax offset, HELP/HECS repayments, and final tax computation. ALWAYS read this skill before touching any Australian income tax work.
-version: 2.7
+description: Use this skill whenever asked about Australian individual income tax for sole traders. Trigger on phrases like "how much tax do I pay in Australia", "Australian tax return", "sole trader tax", "ABN tax", "Medicare levy", "LITO", "PAYG", "tax brackets Australia", "BAS", "instant asset write-off", "home office deduction", "HELP repayment", "HECS debt", "small business income tax offset", "motor vehicle deduction", or any question about filing or computing income tax for an Australian sole trader. Covers 2025–26 Stage 3 tax rates, Medicare levy and surcharge, LITO, business income computation, allowable deductions, depreciation, instant asset write-off, small business income tax offset, HELP/HECS repayments, and final tax computation. ALWAYS read this skill before touching any Australian income tax work. Includes marriage and spouse-income disclosure for the supported return year.
+version: 2.8
 jurisdiction: AU
 tax_year: 2025
 tax_year_notes: "Retained for 2025-26 returns; use 2026-27 values only where expressly labelled and relevant to the requested year."
-last_updated: 2026-11-27
+last_updated: 2026-12-08
 depends_on:
   - income-tax-workflow-base
 category: international
@@ -511,6 +511,16 @@ The 2025–26 family base threshold is $202,000. The next tier boundaries are $2
 
 - **PHI rebate** -- PHI rebate: income-tested offset that reduces PHI premiums. Claimed via reduced premiums or tax offset. Confirm PHI status and income level.
 
+### 6.3.1 Marriage, spouse details and family tests
+
+Continue the taxpayer's individual-income workpaper and disclose the spouse's amounts in the separate spouse fields. For the **2026 return covering 1 July 2025–30 June 2026**, complete spouse details if there was a spouse **at any time during the year**, even if the spouse did not work, does not need to lodge, or finances were kept separate. A qualifying prescribed registered relationship or a genuine domestic relationship as a couple can also be within the ATO spouse definition; a wedding need not mark the beginning of spouse status. Establish the actual relationship history before using the period or family rules. [ATO myTax2026 spouse details](https://www.ato.gov.au/individuals-and-families/your-tax-return/instructions-to-complete-your-tax-return/mytax-instructions/2026/other-mytax-instructions-including-spouse-details-and-income-tests/spouse-details); [ATO spouse guidance](https://community.ato.gov.au/s/article/a079s0000009GmvAAE/spouse-details-and-your-tax-return).
+
+Record actual relationship dates and changes. If there was more than one spouse in 2025–26, the instructions use the **last spouse in that year**. Check pre-filled details instead of carrying last year's status forward automatically. Spouse status at any time, status at 30 June and days relevant to a particular test are different questions; separation or a death during the year requires its specific instructions. This section does not establish a person's legal status or assign a whole-year family outcome merely from a wedding date. [ATO spouse instructions](https://www.ato.gov.au/individuals-and-families/your-tax-return/instructions-to-complete-your-tax-return/mytax-instructions/2026/other-mytax-instructions-including-spouse-details-and-income-tests/spouse-details); [ATO relationship-change guidance](https://community.ato.gov.au/s/article/a079s0000009GmvAAE/spouse-details-and-your-tax-return).
+
+Obtain spouse income from the spouse's return/assessment or the income and distribution records. Keep the required categories separate: taxable income, relevant trust amounts, reportable fringe benefits, pensions, reportable super contributions, target foreign income, net investment losses and child support. For the specific **spouse taxable-income field**, exclude an assessable first-home-super-saver released amount; if the remaining amount is zero or a loss, enter zero. That instruction does not erase the separately requested loss, foreign-income or other fields. If required information cannot be obtained, the ATO permits a reasonable estimate and says an incorrect estimate is not penalised where made reasonably and in good faith. Record its basis; an unknown amount is not automatically zero. [ATO income-field instructions](https://www.ato.gov.au/individuals-and-families/your-tax-return/instructions-to-complete-your-tax-return/mytax-instructions/2026/other-mytax-instructions-including-spouse-details-and-income-tests/spouse-details).
+
+Spouse disclosure supplies inputs to the **private health insurance rebate, seniors and pensioners tax offset, Medicare levy reduction and Medicare levy surcharge**. Apply each test's actual income definition, timing, dependant, cover and other eligibility conditions; spouse taxable income alone is not a universal family-income base. A foreign-resident spouse still needs to be disclosed, with the appropriate foreign-income fields completed under their definitions. These disclosures do not themselves establish the taxpayer's assessable income or a tax saving. Retain the existing year-specific Medicare/MLS rules above; use the applicable year's instructions for a later return. Any Family Assistance refund/debt consent remains a separate express human decision. [ATO listed tests and field definitions](https://www.ato.gov.au/individuals-and-families/your-tax-return/instructions-to-complete-your-tax-return/mytax-instructions/2026/other-mytax-instructions-including-spouse-details-and-income-tests/spouse-details); [ATO foreign-spouse disclosure](https://community.ato.gov.au/s/article/a079s0000009GmvAAE/spouse-details-and-your-tax-return).
+
 ### 6.4 Personal Services Income (PSI) [T2]
 
 - **PSI rules** -- If income is mainly a reward for personal efforts/skills and not from conducting a personal services business, PSI rules limit deductions. Cannot claim rent, mortgage interest, certain home office costs against PSI. For self-assessment as a personal services business, the results test must be met for at least 75% of PSI. Otherwise the unrelated clients, employment or business premises test can support self-assessment only if less than 80% of PSI comes from the same entity and its associates. Check whether a determination applies if self-assessment is unavailable. [ATO personal services business tests](https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/personal-services-income/working-out-if-the-psi-rules-apply/self-assessing-as-a-psb)
@@ -672,8 +682,14 @@ This skill and its outputs are provided for informational and computational purp
 
 > [Contributor history](https://github.com/openaccountants/openaccountants/commits/fc090e8e95bae53674c2df8398b218b0c528a7c3/skills/australia/au-individual-return.md).
 
+## Mistakes to avoid
+
+- 8 December 2026: a spouse who has no income or keeps separate finances can still require spouse disclosure; establish the relationship period and the specific family test before changing a Medicare or offset result.
+
 ## Sources
 
+- [ATO myTax2026 spouse details](https://www.ato.gov.au/individuals-and-families/your-tax-return/instructions-to-complete-your-tax-return/mytax-instructions/2026/other-mytax-instructions-including-spouse-details-and-income-tests/spouse-details): spouse-anytime/last-spouse, income fields, reasonable estimates, listed Medicare/offset uses and separate consent context. Published 1 June 2026; read 2026-12-08.
+- [ATO spouse details and your tax return](https://community.ato.gov.au/s/article/a079s0000009GmvAAE/spouse-details-and-your-tax-return): government-authorised knowledge article, spouse disclosure despite separate finances, foreign-spouse and relationship-change context; read 2026-12-08.
 Transaction labels, deductions, part-year residency, SBITO and PSI conditions rechecked on 2026-11-27. The rate and lodgment evidence below records its original read date.
 
 - [Income Tax Rates Act 1986, Schedule 7](https://www.legislation.gov.au/C2004A03348/2026-07-01/2026-07-01/text/original/epub/OEBPS/document_1/document_1.html) and [2026 Medicare levy](https://www.ato.gov.au/forms-and-instructions/individual-tax-return-2026-instructions/medicare-levy-questions-m1-m2-individual-tax-return-2026/m1-medicare-levy-reduction-or-exemption-2026). (read 2026-11-22)
