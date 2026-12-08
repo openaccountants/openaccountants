@@ -49,10 +49,10 @@ Section 31(4) modifies the connected-person definition for financial assistance 
 | Key TP legislation | Section 31, Income Tax Act 58 of 1962 |
 | Documentation | Public Notice 1117 (under Tax Administration Act, 2011); CbC Regulations (GN R.1598, Dec 2016) |
 | Interpretation Note | SARS Interpretation Note 127 (thin capitalisation and TP for loans) |
-| OECD member? | No (but BEPS Inclusive Framework member; follows OECD Guidelines) |
-| BEPS signatory? | Yes (Inclusive Framework member) |
+| OECD relationship | OECD lists South Africa as a Key Partner; apply the South African law’s specific OECD references |
+| OECD/G20 Inclusive Framework membership | South Africa is listed in the membership document updated 5 December 2025; membership is distinct from signing or ratifying a treaty |
 | Currency | ZAR (South African Rand) |
-| Documentation language | English |
+| Documentation language | English official workflow; an exclusive legal language mandate is unproved and NON-USABLE until checked |
 | Skill version | 1.1 |
 
 ## Section 2 -- Documentation Requirements
@@ -184,7 +184,7 @@ This is not the complete penalty matrix: voluntary-disclosure columns, highest a
 
 ### 6.3 Bona Fide Defence
 
-- **Bona fide defence** — The bona fide inadvertent-error exception concerns understatement penalties; it is not general immunity from administrative penalties, tax or interest. Actual defence and current conditions remain held.  _(Tax Administration Act)_
+- **Bona fide inadvertent error -- 2026 change:** current section 223(3)(a), substituted by Act 4 of 2026, requires remission of a penalty imposed for a **substantial understatement** where it results from a bona fide inadvertent error. Do not treat older section 222 wording or a 2024 judgment as a general current exemption from every understatement penalty. Section 223(3)(b) has a separate full-disclosure and timely independent-tax-practitioner-opinion route, with all its conditions. Actual behaviour, remission, administrative penalties, tax and interest require their own legal analysis. [Current section 223](https://sars.mylexisnexis.co.za/#/content-view;domainId=xo2je).
 
 ## Section 7 -- Advance Pricing Agreements (APA)
 
@@ -223,7 +223,7 @@ No universal absence of every current safe harbour is certified. Do not infer a 
 | February 2024 | ABD Limited v CSARS -- internal CUP accepted on the case’s historical facts; first-ever/current precedent status unconfirmed |
 | 17 January 2023 | IN127: guidance on intra-group loans; later operational developments require current sources |
 | 2024 | Historical audit-focus assertion on royalties, fees and IP: unverified, NON-USABLE as a current enforcement trend |
-| 2023 | Pillar Two considerations under discussion (no legislation yet) |
+| 2023 | Historical pre-enactment discussion only; this is not a claim that Pillar Two remains unlegislated. Current Global Minimum Tax application is outside this Guide and referred |
 | 2017 | CbCR reporting effective; Public Notice 1117 documentation requirements |
 | 2016 | CbC Regulations published (GN R.1598) |
 | Ongoing | Historical enforcement-trend assertion retained as unverified, NON-USABLE |
@@ -250,6 +250,9 @@ No universal absence of every current safe harbour is certified. Do not infer a 
 > This block is generated from verified `skill_facts` — edit the facts, not the prose.
 
 ## Sources
+
+- OECD South Africa relationship paragraph and current linked Inclusive Framework membership document (updated 5 December 2025), actual relevant paragraph/English membership row read on 8 December 2026: https://www.oecd.org/en/countries/south-africa.html ; https://www.oecd.org/content/dam/oecd/en/topics/policy-issues/beps/inclusive-framework-on-beps-composition.pdf
+- Current Tax Administration Act consolidation, header Government Gazette 54447, 1 April 2026: section 223(1)–(3) actual full table and remission conditions read on 8 December 2026, including Act 4 of 2026 section 21 amendment: https://sars.mylexisnexis.co.za/#/content-view;domainId=xo2je
 
 - Current Income Tax Act consolidation, header Government Gazette 55220, 19 August 2026: section 31(1)–(7) and section 1 connected-person definition actually read on 8 December 2026. Sections 31(5)–(7) actual exemption entitlements remain held pending complete taxpayer facts: https://sars.mylexisnexis.co.za/#/content-view;domainId=no9if ; https://sars.mylexisnexis.co.za/#/content-view;domainId=xj9if
 
