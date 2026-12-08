@@ -24,8 +24,8 @@ domain: cross-border
 
 | Item | Value |
 | --- | --- |
-| Tests | Ordinary residence, or the strict physical-presence test if eligible; exclusive treaty residence elsewhere can override either domestic route |
-| Exit charge | Legal cessation, not travel alone; for an individual, section 9H generally places disposal immediately before cessation, subject to exclusions |
+| Tests | Ordinary residence, or the strict physical-presence test if eligible; exclusive treaty residence elsewhere can override either domestic route [Section 1](https://sars.mylexisnexis.co.za/#/content-view;domainId=xj9if) |
+| Exit charge | Legal cessation, not travel alone; for an individual, section 9H generally places disposal immediately before cessation, subject to exclusions [Section 9H](https://sars.mylexisnexis.co.za/#/content-view;domainId=0k9if) |
 | Legislation | Income Tax Act 58 of 1962, §1 (definition of "resident") |
 | Tax authority | SARS (sars.gov.za) |
 
@@ -102,9 +102,9 @@ expected:
 
 ## Sources
 
-- Current section 1 resident definition, including first-day, part-day/transit, exclusive-treaty-residence and 330-full-day provisions, actually read in the SARS-linked consolidation on 8 December 2026: https://sars.mylexisnexis.co.za/#/content-view;domainId=xj9if
+- 2026-12-08: Current section 1 resident definition, including first-day, part-day/transit, exclusive-treaty-residence and 330-full-day provisions, actually read in the SARS-linked consolidation on 8 December 2026: https://sars.mylexisnexis.co.za/#/content-view;domainId=xj9if
 
-- Income Tax Act 58 of 1962, SARS-linked consolidation header Government Gazette 55220, 19 August 2026: whole section 9H(1)–(7) actuallyread on 8 December 2026; individual branch2, exceptions4 and currency7 applied above; company/CFC branches remain outside this individual Guide: https://sars.mylexisnexis.co.za/#/content-view;domainId=0k9if
+- 2026-12-08: Income Tax Act 58 of 1962, SARS-linked consolidation header Government Gazette 55220, 19 August 2026: whole section 9H(1)–(7) actuallyread on 8 December 2026; individual branch2, exceptions4 and currency7 applied above; company/CFC branches remain outside this individual Guide: https://sars.mylexisnexis.co.za/#/content-view;domainId=0k9if
 - Income Tax Act 58 of 1962, §1 definition resident, statutory annexure and IN3 sources below
 - SARS IN 4 Issue 5, sections 4.1–4.5 and Annexure A, read 2026-11-22; actual targeted statutory definition, transit/330-day/treaty text re-read 2026-12-08 to supply missing exact quotation provenance: https://www.sars.gov.za/wp-content/uploads/Legal/Notes/LAPD-IntR-IN-2012-04-Resident-definition-natural-person-physical-presence.pdf
 - SARS cessation page, current link to IN 3 Issue 2 and IN 4 Issue 5; factual cessation and RAV01 route, read 2026-11-22 and targeted re-read 2026-12-08: https://www.sars.gov.za/individuals/cease-to-be-an-sa-tax-resident-and-reinstatement-of-sa-tax-resident/
