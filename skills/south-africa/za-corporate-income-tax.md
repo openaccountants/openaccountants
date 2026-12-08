@@ -91,7 +91,7 @@ Worked dates for a 28 February 2027 year end: first payment by 31 August 2026, s
 
 ## Penalties and interest
 
-**2027 paragraph 20 gateway HELD / NON-USABLE:** B33—2026 proposes increasing R1 million to R1.8 million for years commencing on or after 1 March 2026, but complete enactment/commencement has not been established. Every R1 million branch below is a historical-law description, not a cleared 2027 gateway. Do not award a penalty or safe harbour from these branches pending the operative text. The Bill’s late-payment deeming provisions have distinct commencement conditions. [SARS Bills register](https://www.sars.gov.za/legal-counsel/preparation-of-legislation/bills/).
+**2027 paragraph 20 gateway HELD / NON-USABLE:** B33-2026 proposes increasing R1 million to R1.8 million for years commencing on or after 1 March 2026, but complete enactment/commencement has not been established. Every R1 million branch below is a historical-law description, not a cleared 2027 gateway. Do not award a penalty or safe harbour from these branches pending the operative text. The Bill’s late-payment deeming provisions have distinct commencement conditions. [SARS Bills register](https://www.sars.gov.za/legal-counsel/preparation-of-legislation/bills/).
 
 
 - **Late provisional tax:** a 10% penalty on any amount not paid in time under para 23 (or para 25(1)), imposed under TAA Chapter 15 (Fourth Schedule para 27(1); TAA s213).
