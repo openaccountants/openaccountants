@@ -26,13 +26,17 @@ For an individual ordinary year, YoA 2027 runs from 1 March 2026 to 28 February 
 
 Separate **record retention** under Notice 1334 from **submission** under Notice 1117. Notice 1117 paragraphs 2.1/2.2 identify reporting-entity branches independently of the R100 million transaction branch. Paragraph 2.3 requires a resident, the defined potentially affected transactions, aggregation without offsetting and an amount exceeding or reasonably expected to exceed R100 million. The local file is required there; the master file has the additional paragraph 2.3.1 group conditions. Exact equality with R100 million does not itself meet the exceeds limb. Notice 1334’s R5 million individual-transaction records sit within its paragraph 2 gateway, not an independent universal filing rule. [Notice 1117](https://www.sars.gov.za/lapd-lsec-tadm-pn-2017-02-notice-1117-gg-41186-20-october-2017/); [Notice 1334](https://www.sars.gov.za/wp-content/uploads/Legal/SecLegis/LAPD-LSec-TAdm-PN-2016-05-Notice-1334-GG-40375-28-October-2016.pdf).
 
-**Secondary adjustment:** do not use the former current deemed-loan/official-interest/repayment-cure rule. Section 31(3), as reproduced in IN127’s statutory annexure, instead provides a deemed dividend in specie for a qualifying resident company or a deemed donation for a qualifying other resident, with the specified parties and six-month timing. Its pre-1-January-2015 loan transition is historical. Primary adjustment, secondary event and actual dividends/donations tax are distinct; establish all current statutory conditions and the particular transaction before computing liability. [IN127 annexure and section 9.2](https://www.sars.gov.za/wp-content/uploads/Legal/Notes/Legal-IN-127-Determination-of-the-taxable-income-of-certain-persons-from-international-transactions-Intra-group-loans.pdf#page=43).
+**Current section 31 scope.** The SARS-linked consolidation (header Government Gazette 55220, 19 August 2026), section 31(1)–(7), was actually read on 8 December. The parties must be **connected persons or associated enterprises**, and the terms must differ from independent arm’s-length terms. Section 31(2) additionally requires the specified tax benefit before recalculating taxable income or tax payable. The four party routes are: resident/non-resident; non-resident/non-resident with a relevant South African PE; resident/resident with a relevant foreign PE; and non-resident/CFC in relation to a resident. The relevant transaction must relate to the stated PE where that branch says so. This is broader than a simple cross-border related-company sale, but not an automatic adjustment to every payment.
+
+Section 31(4) modifies the connected-person definition for financial assistance and intellectual property/knowledge. Sections 31(5)–(7) contain distinct headquarter-company, qualifying CFC and specified long-term debt exclusions. Their conditions must be applied together, not inferred from a loan label: section 31(6) includes a qualifying foreign business establishment and a 67.5% comparative foreign-tax test with its treaty/credit and loss adjustments; section 31(7) requires the specified company relationship, no full redemption obligation within 30 years, the asset/liability redemption condition and no interest accrued in the year. **NON-USABLE for an actual exclusion** until the complete conditions and underlying records are established. Check an unresolved exclusion with one of our partner accountants. [Current section 31](https://sars.mylexisnexis.co.za/#/content-view;domainId=no9if).
+
+**Secondary adjustment:** do not use the former current deemed-loan/official-interest/repayment-cure rule. Section 31(3), as reproduced in IN127’s statutory annexure, instead provides a deemed dividend in specie for a qualifying resident company or a deemed donation for a qualifying other resident, only where the resident and counterparty fall within the specified branches, on the last day of the six-month period following the affected assessment year. Its pre-1-January-2015 loan transition is historical. Primary adjustment, secondary event and actual dividends/donations tax are distinct; establish all current statutory conditions and the particular transaction before computing liability. [IN127 annexure and section 9.2](https://www.sars.gov.za/wp-content/uploads/Legal/Notes/Legal-IN-127-Determination-of-the-taxable-income-of-certain-persons-from-international-transactions-Intra-group-loans.pdf#page=43).
 
 **APA:** the legislative framework is enacted and SARS describes a phased pilot beginning 1 September 2026. This is not universal availability or an assurance of acceptance, rollback or retrospective coverage. Read the current notices, qualifying DTA and pilot restrictions before advising an applicant. Ordinary advance tax rulings are not an assured substitute for a related-party pricing agreement. [Current SARS implementation](https://www.sars.gov.za/businesses-and-employers/large-business-and-international/implementation-of-advance-pricing-agreements-apas/).
 
 **Thin capitalisation:** IN127 is dated 17 January 2023. Apply the factual arm’s-length debt/rate analysis; do not use a 3:1 starting point or safe harbour attributed to that note. Its background records withdrawal of PN2 for years commencing on or after 1 April 2012. Its dated APA statements do not override the later enacted framework/current pilot.
 
-**Not yet confirmed / NON-USABLE:** full current consolidated section 31 and section 1 qualifications, actual ownership/treaty/PE/CFC facts, complete CbC schema and local-filing exceptions, full current penalty incidence/base/remission, APA notice eligibility/fees and any taxpayer’s actual filing or admission. Unproved historical trend/first-ever claims and universal absence of any safe harbour are not usable guidance. Check these points with one of our partner accountants.
+**Not yet confirmed / NON-USABLE:** actual application of section 31(4)–(7) exclusions and section 1 definitions to ownership/treaty/PE/CFC facts, complete CbC schema and local-filing exceptions, full current penalty incidence/base/remission, APA notice eligibility/fees and any taxpayer’s actual filing or admission. Unproved historical trend/first-ever claims and universal absence of any safe harbour are not usable guidance. Check these points with one of our partner accountants.
 
 ## Section 1 -- Quick Reference
 
@@ -101,11 +105,11 @@ Separate **record retention** under Notice 1334 from **submission** under Notice
 
 ### 3.1 Definition
 
-- **Arm's length definition** — Section 31(2): establish an affected transaction, differing arm’s-length terms and the statutory tax-benefit conditions. Include applicable associated-enterprise, PE and CFC branches rather than assuming connected persons alone. Full current parties/exceptions and actual structure remain held.  _(Section 31(2), Income Tax Act 58 of 1962)_
+- **Arm's length definition** — Section 31(2): establish an affected transaction, differing arm’s-length terms and the statutory tax-benefit conditions. Include applicable associated-enterprise, PE and CFC branches rather than assuming connected persons alone. The four statutory party routes are set out above; actual structure and exclusion entitlement remain held.  _(Section 31(2), Income Tax Act 58 of 1962)_
 
 ### 3.2 Connected Persons
 
-- **Connected persons definition** — Widely defined under Section 1 ITA -- includes entities where >50% voting rights/participation, common control, and other relationship criteria.  _(Section 1, Income Tax Act 58 of 1962)_
+- **Connected persons definition** -- Do not use a universal greater-than-50% test. Section 1 includes relatives and qualifying trusts/beneficiaries, partnership relationships (with the qualifying-investor exception), company group/ownership/control relationships and close-corporation relationships, plus reciprocal connection. The company branches distinguish the modified group threshold of more than 50%, specified at-least-20% interests and management/control conditions. Paragraph (d)(v)'s ordinary 20% company branch also has a no-majority-voting-holder condition; section 31(4) disregards that condition for the specified financial-assistance/IP/knowledge transactions. Apply the entire relevant branch, indirect/connected-person aggregation and the separate associated-enterprise test to the actual structure. [Current section 1, connected person](https://sars.mylexisnexis.co.za/#/content-view;domainId=xj9if).
 
 ### 3.3 Accepted Methods
 
@@ -206,9 +210,9 @@ No universal absence of every current safe harbour is certified. Do not infer a 
 | Area | Detail |
 | --- | --- |
 | Low-value services | No automatic safe harbour established here; current simplifications/category conditions held |
-| Interest rates | No safe harbour; SARS Interpretation Note 127 provides guidance on thin capitalisation |
+| Interest rates | No automatic safe harbour established by this Guide; apply IN127 and the actual statutory debt/rate conditions |
 | Thin capitalisation | No 3:1 starting point from IN127. Establish actual arm’s-length debt amount and interest; old PN2 regime withdrawn for post-1-April-2012 years |
-| General | All cross-border connected party transactions must satisfy arm's length standard |
+| General | Apply section 31 affected-transaction, party, differing-term, tax-benefit and exception conditions above; documentation thresholds do not replace the substantive test |
 
 ## Section 9 -- Recent Developments
 
@@ -246,6 +250,8 @@ No universal absence of every current safe harbour is certified. Do not infer a 
 > This block is generated from verified `skill_facts` — edit the facts, not the prose.
 
 ## Sources
+
+- Current Income Tax Act consolidation, header Government Gazette 55220, 19 August 2026: section 31(1)–(7) and section 1 connected-person definition actually read on 8 December 2026. Sections 31(5)–(7) actual exemption entitlements remain held pending complete taxpayer facts: https://sars.mylexisnexis.co.za/#/content-view;domainId=no9if ; https://sars.mylexisnexis.co.za/#/content-view;domainId=xj9if
 
 - IN127 dated 17 January 2023: completed 22 November 2026 selected-section proof reused; 8 December targeted actual background and statutory annexure sections 31(1)–(3) read for missing literal provenance. Not a full current-law consolidation: https://www.sars.gov.za/wp-content/uploads/Legal/Notes/Legal-IN-127-Determination-of-the-taxable-income-of-certain-persons-from-international-transactions-Intra-group-loans.pdf
 - Notice 1117 operative English paragraphs 2–4 actually read 8 December 2026: https://www.sars.gov.za/lapd-lsec-tadm-pn-2017-02-notice-1117-gg-41186-20-october-2017/
