@@ -85,7 +85,7 @@ Update after sign-off.
 - **NEVER use outdated SARS interest rates** — NEVER use outdated SARS interest rates  _(TAA s 187)_
 - **MISSING prohibition: late payment** -- Late-payment change HELD: B33-2026 clause 3 proposes a one-month payment-deeming rule with distinct commencement provisions. No enacted automatic 20% charge from 25 February 2026, or for a one-day delay, is established. Keep ordinary late-payment, underestimation, interest, offset and remission questions separate.
 - **Self-employed / sole proprietor** — YES  _(Fourth Schedule para 1)_
-- **Freelancer / contractor** — YES  _(Fourth Schedule para 1)_
+- **Freelancer / contractor** -- Establish actual business/non-remuneration income and paragraph 1 exclusions; the title alone is insufficient.
 - **Rental income recipient** -- Apply paragraph 1 and the no-business/normal-tax-threshold or specified R30,000 tests. Rent above a label-specific threshold is not itself conclusive.
 - **Director receiving director's fees** -- Determine executive/non-executive status, residence, common-law employment and the applicable Fourth Schedule/BGR40 conditions. Resident-NED classification and the VAT enterprise/turnover gateway remain held; do not infer provisional status, no PAYE or VAT registration from a fee label alone. Route unresolved current conditions to a partner accountant.
 - **Salaried employee ONLY (all PAYE)** -- For the natural-person exclusion in paragraph 1, first require no income from carrying on any business. Then test either total taxable income not exceeding the applicable normal-tax threshold, or taxable income from interest, dividends, foreign dividends, letting fixed property and remuneration from an employer not registered under paragraph 15 not exceeding R30,000. The R30,000 measure is specified taxable income, not gross receipts. Salary or rental labels alone do not establish the full test.
@@ -207,7 +207,7 @@ The disclaimer template references "CPA, EA, tax attorney" - these are US/genera
 | Category | Provisional taxpayer? |
 | --- | --- |
 | Self-employed / sole proprietor | YES |
-| Freelancer / contractor | YES |
+| Freelancer / contractor | Establish actual business/non-remuneration income and paragraph 1 exclusions; the title alone is insufficient |
 | Rental income recipient | Test the paragraph 1 no-business and specified-taxable-income exclusions; not a blanket yes above the normal-tax threshold |
 | Non-executive director fees | Establish residence, BGR 40 scope and actual relationship; non-resident and voluntary-withholding branches need separate checks |
 | Executive director (salary + director fees, PAYE deducted) | NO (not solely on account of director fees) |
