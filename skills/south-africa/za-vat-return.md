@@ -243,10 +243,10 @@ Always label as estimated; direct to SARS-registered tax practitioner
 
 **Key Thresholds table**
 
-| Item | Amount (ZAR) |
-| --- | --- |
-| Compulsory registration | R2,300,000 taxable supplies in any 12-month period (from 1 April 2026) | [2026 registration-amount implementation HELD; no actual gateway conclusion.] [Current section 23 / implementation conflict](https://sars.mylexisnexis.co.za/#/content-view;domainId=gbbj).
-| Voluntary registration | R120,000 taxable supplies in any 12-month period (from 1 April 2026) | [2026 registration-amount implementation HELD; no actual gateway conclusion.] [Current section 23 / implementation conflict](https://sars.mylexisnexis.co.za/#/content-view;domainId=gbbj).
+| Item | Amount (ZAR) | Hold / source |
+| --- | --- | --- |
+| Compulsory registration | R2,300,000 taxable supplies in any 12-month period (from 1 April 2026) | [2026 registration-amount implementation HELD; no actual gateway conclusion.] [Current section 23 / implementation conflict](https://sars.mylexisnexis.co.za/#/content-view;domainId=gbbj). |
+| Voluntary registration | R120,000 taxable supplies in any 12-month period (from 1 April 2026) | [2026 registration-amount implementation HELD; no actual gateway conclusion.] [Current section 23 / implementation conflict](https://sars.mylexisnexis.co.za/#/content-view;domainId=gbbj). |
 | Payments basis eligibility | R2,500,000 threshold applies to natural persons only. Full s 15(2) list includes public authorities, water boards, municipal entities, municipalities, associations not for gain, foreign suppliers of electronic services, SABC Ltd, and natural persons under R2,500,000 |
 | Full tax invoice threshold | R5,000 |
 | No invoice required | Supplies under R50 |
