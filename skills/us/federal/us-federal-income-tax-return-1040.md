@@ -1,10 +1,10 @@
 ---
 name: us-federal-income-tax-return-1040
 description: Prepare the tax year 2026 US federal individual return working papers, ordinary rate schedules and standard-versus-itemized decision. Covers filing and payment workflow with explicit holds for draft 2026 form fields and specialist computations.
-version: "2.2"
+version: "2.3"
 jurisdiction: US
 tax_year: 2026
-last_updated: 2026-11-27
+last_updated: 2026-12-08
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
 domain: income-tax
@@ -175,10 +175,22 @@ Each affected result below is **non-usable until resolved**. For each: **Check t
 - Nonresident returns, partnership/corporation/trust/estate returns, decedents' final returns, gift tax Form 709, expatriation Form 8854 and state/local returns.
 - Taxpayer-abroad automatic/further extensions, military/combat/contingency/hospitalization relief, IRS notification and disaster-specific postponements; penalties and interest calculations, inability-to-sign/representative exceptions.
 - Charity carryovers, multiple contribution categories, noncash gifts, recipient/substantiation disputes, mortgage-debt qualification or disputed tax classifications; do not turn the worked assumptions into findings.
-- Amended/prior-year returns, refund-claim limitations, special electronic/paper routes and state amendments: `us-amended-return-form-1040-including-capital`. Use the actual year's law and instructions; no historical threshold or processing-time promise is carried forward.
+- Prior-year outcomes beyond the ordinary 2023 preparation/MeF window below, amendments, refund-claim limitations, special electronic/paper routes and state amendments: `us-amended-return-form-1040-including-capital`. Use the actual year's law and instructions; no historical threshold or processing-time promise is carried forward.
 - An IRS notice, collection issue, disputed refund, missing records or unreconciled total; stop the affected filing rather than guessing.
 
 ## Filing and payment
+
+### Preparing and e-filing a 2023 return during 2026
+
+**Yes: the IRS expressly includes tax year 2023 in the 2026 individual MeF window**, alongside 2024 and 2025. It accepts returns year-round except shutdown periods, but does not accept prior-year Forms 2350 or 4868 extensions. A provider must actually support the year and the taxpayer's return; the platform window alone does not establish that support. [IRS 1040 MeF benefits](https://www.irs.gov/e-file-providers/benefits-of-1040-modernized-e-file).
+
+Establish the actual 2023 period, residence, filing status, dependants and whether an original return was already filed. Reconcile that year's W-2/1099/K-1 income, deductions, credits, payments and carryovers before completing the final [2023 Form 1040](https://www.irs.gov/pub/irs-prior/f1040--2023.pdf) and [2023 instructions](https://www.irs.gov/pub/irs-prior/i1040gi--2023.pdf). Keep all 2026 rates and new deductions in this Guide out of the 2023 computation; the limited 2023 passages read here do not establish every historical tax calculation or eligibility test. The 2026 draft-form hold does not mean the final 2023 form is a draft.
+
+Use the current-calendar-year IP PIN where issued, as already required below, rather than reusing a historical PIN. Electronic signing and any practitioner authorization must meet the applicable route's requirements; a PDF is not a signed/transmitted return. For ordinary paper filing, handwrite the signature; both spouses ordinarily sign a joint return. Put schedules behind the return by Attachment Sequence No., supporting statements last in matching order, and attach W-2/2439, original W-2 with W-2c, and W-2G/1099-R where tax was withheld. Use the applicable filing address; unresolved signature exceptions remain held. [2023 instructions, Sign Your Return and Assemble Your Return](https://www.irs.gov/pub/irs-prior/i1040gi--2023.pdf).
+
+**Dated service check, read 8 December 2026:** the IRS reports MeF production operational, with Send Submissions scheduled to stop at **11:59 a.m. Eastern Time on 26 December 2026**. Other service requests continue until 11:59 p.m. that day; acknowledgements not retrieved by then are unavailable until production reopens in January 2027. Recheck the actual [IRS operational status](https://www.irs.gov/e-file-providers/modernized-e-file-operational-status) before transmitting; this snapshot neither extends a filing deadline nor promises a January reopening date or continued 2023 support in 2027. Preparation, validation and sending a file do not establish IRS acceptance; resolve rejections and retain the acceptance acknowledgement.
+
+If a return was already filed, use the amendment route rather than submitting another original. Refund-claim time limits, late penalties, exceptional relief, state returns and unsupported electronic/paper cases remain separate determinations; neither this window nor a possible refund proves a timely claim.
 
 These are ordinary workflow steps; the final 2026 filing hold above still controls.
 
@@ -220,6 +232,8 @@ Circular 230 §10.37: this general working-paper reference depends on stated fac
 | IP PIN: current-year use, including prior-year returns | https://www.irs.gov/identity-theft-fraud-scams/get-an-identity-protection-pin | 2026-11-27 |
 | Payments: guest Direct Pay, Individual Account and payment-plan navigation | https://www.irs.gov/payments | 2026-11-27 |
 | Individual Account: records, AGI, refund status, notices, balances and payment-plan navigation | https://www.irs.gov/payments/online-account-for-individuals | 2026-11-27 |
+| Prior-year MeF window and provider/authorization scope; operational snapshot and shutdown times, not filing-deadline relief | https://www.irs.gov/e-file-providers/benefits-of-1040-modernized-e-file; https://www.irs.gov/e-file-providers/modernized-e-file-operational-status | 2026-12-08 |
+| Final 2023 form identity and bounded preparation/assembly passages only; not a full historical computation | https://www.irs.gov/pub/irs-prior/f1040--2023.pdf; https://www.irs.gov/pub/irs-prior/i1040gi--2023.pdf | 2026-12-08 |
 | Refunds: tracking route only, no processing-time promise | https://www.irs.gov/refunds | 2026-11-27 |
 
-Not yet confirmed: final 2026 form fields, final instruction-dependent worksheets and all no-filing decisions; full CTC/AMT eligibility/computations despite retained parameters; EITC/education/foreign credits, FEIE, Schedule 1-A claims, preferential gains and loss/QBI rules; unusual deadlines/signatures, penalties, charity complexity, mortgage qualification, amended/prior-year outcomes, Free File/volunteer season criteria, alternative payment requirements and individual disputes. Each affected result is non-usable under the explicit partner referral above. No accountant approval is created or withdrawn by this working-paper text.
+Not yet confirmed: final 2026 form fields, final instruction-dependent worksheets and all no-filing decisions; full CTC/AMT eligibility/computations despite retained parameters; EITC/education/foreign credits, FEIE, Schedule 1-A claims, preferential gains and loss/QBI rules; unusual deadlines/signatures, penalties, charity complexity, mortgage qualification, amended/prior-year outcomes beyond the bounded 2023 workflow above, Free File/volunteer season criteria, alternative payment requirements and individual disputes. Each affected result is non-usable under the explicit partner referral above. No accountant approval is created or withdrawn by this working-paper text.
