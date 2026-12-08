@@ -57,7 +57,7 @@ Capital gains are not taxed at a separate flat rate for an individual. Apply the
 
 ## Annual exclusion
 
-- **Annual exclusion** — SARS publishes R50,000 for individuals and special trusts in YoA 2027, against the annual aggregate capital gain or capital loss, subject to the implementation hold above. It is not a separate exclusion for every disposal; short assessment years and death have separate conditions.
+- **Annual exclusion** — SARS publishes R50,000 for individuals (trust-type annual-relief eligibility is separately held) in YoA 2027, against the annual aggregate capital gain or capital loss, subject to the implementation hold above. It is not a separate exclusion for every disposal; short assessment years and death have separate conditions.
 - **Year of death exclusion** — In the year of death: R440,000 exclusion applies instead.
 
 ## Primary residence exclusion
