@@ -1,10 +1,11 @@
 ---
 name: za-tax-residency
 description: "South Africa tax residency: ordinarily resident test, physical presence test, cessation of residency, exit charge on deemed disposal. Trigger on: \"South Africa tax resident\", \"SARS residency\", \"leaving South Africa taxes\", \"ordinarily resident South Africa\", \"physical presence test South Africa\", \"SA exit tax\", \"cease to be SA resident\", \"South African tax emigration\", \"financial emigration SARS\"."
-version: 1.0
+version: 1.1
 jurisdiction: ZA
-tax_year: 2025
-last_updated: 2026-07-13
+tax_year: 2026
+tax_year_notes: "2026-27, the 2027 year of assessment (1 March 2026 to 28 February 2027)"
+last_updated: 2026-12-08
 category: international
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 reviewed_by: "Werner Britz"
@@ -15,52 +16,98 @@ domain: cross-border
 
 # ZA Tax Residency
 
+**Current scope:** ordinary individual 2027 year of assessment, 1 March 2026 to 28 February 2027. Establish residence for the relevant period; this date label does not turn an unproved treaty or exit-tax conclusion into a usable one.
+
 ## Quick reference
 
 **Quick reference**
 
 | Item | Value |
 | --- | --- |
-| Tests | Ordinarily resident OR physical presence test — meet EITHER → resident |
-| Exit charge | Deemed disposal of worldwide assets at market value on departure |
+| Tests | Ordinary residence, or the strict physical-presence test if eligible; exclusive treaty residence elsewhere can override either domestic route |
+| Exit charge | Legal cessation, not travel alone; for an individual, section 9H generally places disposal immediately before cessation, subject to exclusions |
 | Legislation | Income Tax Act 58 of 1962, §1 (definition of "resident") |
 | Tax authority | SARS (sars.gov.za) |
 
 ## Test 1: Ordinarily Resident
 
-- **Ordinarily resident** — A person is "ordinarily resident" in South Africa if South Africa is their real home — the country to which they would naturally return after their wanderings. This is assessed on: Location of permanent home; Family ties; Centre of personal and economic interests; Intention regarding the country. A person can be "ordinarily resident" in only one country at a time.  _(Income Tax Act 58 of 1962, §1 (definition of "resident"))_
+- **Ordinarily resident** — A person is "ordinarily resident" in South Africa if South Africa is their real home — the country to which they would naturally return after their wanderings. This is assessed on: Location of permanent home; Family ties; Centre of personal and economic interests; Intention regarding the country. Do not equate ordinary residence, citizenship, a visa or dual domestic tax residence. Where another country also treats the person as resident, read the applicable treaty and its actual residence conditions; no categorical personal result follows from this summary.  _(Income Tax Act 58 of 1962, §1 (definition of "resident"))_
 
 ## Test 2: Physical Presence Test
 
-- **Physical presence test conditions** — Even if NOT ordinarily resident, a person is a SA tax resident if they are physically present in SA for: 91 days or more in the current year, AND 91 days or more in each of the preceding 5 years, AND 915 days or more in total over the preceding 5 years (183 days/year average). All three conditions must be met simultaneously.  _(Income Tax Act 58 of 1962, §1 (definition of "resident"))_
-- **Current year physical presence** — 91 days  _(Income Tax Act 58 of 1962, §1 (definition of "resident"))_
-- **Each of preceding 5 years physical presence** — 91 days  _(Income Tax Act 58 of 1962, §1 (definition of "resident"))_
-- **Total physical presence over preceding 5 years** — 915 days  _(Income Tax Act 58 of 1962, §1 (definition of "resident"))_
+- **Physical presence test conditions** — For a person not at any time ordinarily resident in South Africa during the relevant assessment year: presence must EXCEED 91 days in the current year, EXCEED 91 days in EACH of the five immediately preceding years, and EXCEED 915 days in aggregate over those preceding five years. All three conditions must hold. In counted whole days, the minimums are 92 / 92 in each prior year / 916 in total. The current year is not part of the five-year aggregate; 183 days each year is not the statutory test.  _(Income Tax Act 58 of 1962, §1 (definition of "resident"))_
+- **Current year physical presence** -- more than 91 days  _(Income Tax Act 58 of 1962, §1 (definition of "resident"))_
+- **Each of preceding 5 years physical presence** -- more than 91 days in EACH  _(Income Tax Act 58 of 1962, §1 (definition of "resident"))_
+- **Total physical presence over preceding 5 years** -- more than 915 days  _(Income Tax Act 58 of 1962, §1 (definition of "resident"))_
+
+Count any part of a day, except the statutory transit exclusion for a journey between two places outside South Africa without formal entry through a port of entry or another legally permitted entry point. If the annual physical-presence test is met, its residence starts on the first day of that assessment year, not the day the count passes 91. A person deemed exclusively resident elsewhere under an applicable double-tax agreement is excluded from the domestic resident definition. [Income Tax Act section 1(1), statutory definition reproduced in IN 4 Annexure A](https://www.sars.gov.za/wp-content/uploads/Legal/Notes/LAPD-IntR-IN-2012-04-Resident-definition-natural-person-physical-presence.pdf#page=9).
 
 ## Ceasing South African tax residency
 
-- **Ordinarily resident individuals cessation** — Cease to be SA tax resident when they become ordinarily resident in another country (i.e. establish their "real home" elsewhere).  _(Income Tax Act 58 of 1962, §1 (definition of "resident"))_
-- **Physical presence individuals cessation** — Cease to be SA tax resident when they are absent from SA for a continuous period of at least 330 days after the day they ceased to meet the physical presence test.  _(Income Tax Act 58 of 1962, §1 (definition of "resident"))_
+- **Ordinarily resident individuals cessation** — Cessation depends on ceasing ordinary residence in South Africa, supported by objective facts; acquiring a new ordinary residence abroad is not a universal statutory prerequisite. Apply any treaty residence exclusion separately.  _(Income Tax Act 58 of 1962, §1 (definition of "resident"))_
+- **Physical presence individuals cessation** — For a person resident through the physical-presence route, establish at least 330 continuous FULL days outside South Africa immediately following the day physical presence ends. Once that requirement is proved, non-residence is deemed from the original departure day, not day 330. This does not end ordinary residence automatically; interruptions and actual travel records matter.  _(Income Tax Act 58 of 1962, §1 (definition of "resident"))_
 - **Continuous absence period after ceasing physical presence test** — 330 days  _(Income Tax Act 58 of 1962, §1 (definition of "resident"))_
 
 ## Exit charge: deemed disposal on departure
 
-- **Deemed disposal on cessation of residency** — When a person ceases to be a SA tax resident, they are treated as having disposed of all their worldwide assets (other than SA real property and SA PE assets) at fair market value on the date of cessation. This triggers CGT on all unrealised capital gains in foreign and South African assets at the date of departure.  _(Income Tax Act 58 of 1962, §9H (exit charge))_
-- **Exception for SA immovable property and PE assets** — SA immovable property and assets of a SA permanent establishment are not subject to the deemed disposal — SA retains taxing rights on those when actually sold.  _(Income Tax Act 58 of 1962, §9H (exit charge))_
+- **Deemed disposal on cessation of residency** — For an individual, section 9H generally deems disposal at market value immediately BEFORE legal cessation and reacquisition on cessation, with the assessment-year split at cessation. It is not necessarily the physical departure date. The scope begins with worldwide assets but exceptions, personal-use/other exclusions, base cost and losses must be applied; there is no automatic tax on every unrealised gain. The full current exception set and any actual exit computation remain held pending asset-specific and current-law confirmation.  _(Income Tax Act 58 of 1962, §9H (exit charge))_
+- **Exception for SA immovable property and PE assets** — SA immovable property and an asset attributable to that person's South African permanent establishment AFTER cessation are core section 9H exceptions; that is not a complete exception list. Do not extend the real-property exception automatically to property-company shares. Specified employee-share instruments/rights and fund interests require their own current statutory analysis. Check this point with one of our partner accountants.  _(Income Tax Act 58 of 1962, §9H (exit charge))_
 
 ## Tax emigration process (post-2021)
 
-Since 1 March 2021, the SARB "financial emigration" process through the banking system was abolished. Tax emigration is now a tax process only:
+Since 1 March 2021, the SARB "financial emigration" process through the banking system was abolished. The tax-residence and cross-border transfer processes must be distinguished:
 
-1. Cease being ordinarily resident in SA (establish home abroad)
-2. Inform SARS via your tax return — declare the date of cessation
-3. Pay the exit CGT on the deemed disposal
-4. Obtain a SARS compliance certificate
+1. Establish the relevant ordinary-residence, physical-presence or treaty cessation route and its evidence.
+2. Declare cessation through RAV01 on eFiling under Income Tax Liability Details, state the correct date and supply the declaration/supporting documents SARS requests. Tax-return reporting remains a separate obligation.
+3. Establish the section 9H valuation date, exceptions and gain/loss calculation; do not infer a tax bill from departure alone.
+4. Distinguish SARS cessation confirmation from tax-compliance-status requirements for moving funds. The phase-out of the old financial-emigration concept did not remove all authorised-dealer or Reserve Bank controls. Current transfer entitlements are not established here.
+
+## Boundary cases for the physical-presence test
+
+Assume the person was never ordinarily resident during the year and no treaty exclusion applies. These are synthetic boundary checks, not taxpayer determinations.
+
+- Current 91 days; prior years 184/184/184/184/184: fails the current-year gate.
+- Current 92; prior 91/208/208/208/208: fails one prior-year gate.
+- Current 92; prior 183/183/183/183/183 (total 915): fails the aggregate gate.
+- Current 92; prior 184/183/183/183/183 (total 916): passes the numerical gates; all counting/status conditions must still be established.
+
+```oa-check
+name: Strict physical-presence aggregate boundary, not a residence award
+inputs:
+  prior_1: 184
+  prior_2: 183
+  prior_3: 183
+  prior_4: 183
+  prior_5: 183
+steps:
+  - prior_total: prior_1 + prior_2 + prior_3 + prior_4 + prior_5
+  - excess_over_915: prior_total - 915
+expected:
+  prior_total: 916
+  excess_over_915: 1
+```
+
+```oa-check
+name: Exactly 915 is below the minimum passing integer aggregate
+inputs:
+  equal_boundary: 915
+  minimum_passing_total: 916
+steps:
+  - shortfall: minimum_passing_total - equal_boundary
+expected:
+  shortfall: 1
+```
+
+**Mistakes to avoid -- 8 December 2026:** 91 and 915 exactly fail the relevant strict tests; 330 full-day absence is a physical-presence cessation rule, not a universal ordinary-residence exit; disposal is not automatically on the cessation day.
 
 ## Sources
 
 - Income Tax Act 58 of 1962, §1 (definition of "resident"), §9H (exit charge)
-- SARS: sars.gov.za/types-of-tax/income-tax/foreign-income/
+- SARS IN 4 Issue 5, sections 4.1–4.5 and Annexure A, read 2026-11-22; actual targeted statutory definition, transit/330-day/treaty text re-read 2026-12-08 to supply missing exact quotation provenance: https://www.sars.gov.za/wp-content/uploads/Legal/Notes/LAPD-IntR-IN-2012-04-Resident-definition-natural-person-physical-presence.pdf
+- SARS cessation page, current link to IN 3 Issue 2 and IN 4 Issue 5; factual cessation and RAV01 route, read 2026-11-22 and targeted re-read 2026-12-08: https://www.sars.gov.za/individuals/cease-to-be-an-sa-tax-resident-and-reinstatement-of-sa-tax-resident/
+- Existing 22 November source record for IN 3, selected section 9H passages, Act 42 of 2024 section 8 and the Reserve Bank chronology is reused for unchanged bounded principles; no full current consolidated section 9H or transfer-rule audit is claimed.
+
+Not yet confirmed: complete current section 9H exceptions/commencements, actual asset gain/loss computation, the applicable treaty and foreign-country law, and current transfer procedures/limits. No personal residence, treaty relief, exemption or exit charge is determined. The old foreign-income URL returned HTTP404 in the completed 22 November record; it is replaced by the operative cessation source above.
 
 > Working paper only. The ordinarily resident test is highly fact-specific. The exit CGT can be significant for individuals with large unrealised gains in foreign portfolios. Have a qualified South African CA(SA) or tax practitioner review.
 
