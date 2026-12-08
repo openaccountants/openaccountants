@@ -1,10 +1,10 @@
 ---
 name: nl-zzp-deductions
 description: "Compute 2026 Dutch self-employed business-profit deductions: hours test, zelfstandigenaftrek, startersaftrek, unpaid-partner meewerkaftrek, KIA and MKB-winstvrijstelling. Screen restricted costs, private-vehicle mileage, disinvestment, unused relief and existing FOR balances; refer specialist and cross-border applications. Trigger on zzp deductions, urencriterium, ondernemersaftrek, KIA and Dutch freelancer relief. Full personal tax and credits: nl-income-tax."
-version: 2.4
+version: 2.5
 jurisdiction: NL
 tax_year: 2026
-last_updated: 2026-11-26
+last_updated: 2026-12-08
 depends_on:
   - income-tax-workflow-base
 category: international
@@ -78,7 +78,17 @@ For a non-starter the current deduction cannot exceed aggregate entrepreneur pro
 | At least 1,225, below 1,750 | 3% | same |
 | At least 1,750 | 4% | same |
 
-Partner remuneration and its deductibility/taxation (including the authority's below-EUR-5,000 interpretation versus statutory unpaid wording), S&O/RVO relief and starter declaration/company-return conditions, disability starter relief and its reduced-hours/benefit/lookback conditions, and cessation relief including rollovers and prior use: **Check this point with one of our partner accountants.** These specialist amounts are not awarded by this ordinary calculation.
+Partner remuneration and its deductibility/taxation (including the authority's below-EUR-5,000 interpretation versus statutory unpaid wording), S&O/RVO relief and starter declaration/company-return conditions, disability starter relief and its reduced-hours/benefit/lookback conditions, and cessation relief beyond the simple first-use screen below, including rollovers and prior use: **Check this point with one of our partner accountants.** These specialist amounts are not awarded by this ordinary calculation.
+
+**Ordinary cessation (staking) and the box 3 boundary.** For an individual who genuinely stops all or part of a business, identify the cessation date and reconcile the final tax balance sheet to actual transfer/withdrawal values. Cessation profit belongs in income for the cessation year: include the established difference between actual value and tax book value and relevant released fiscal reserves. Stock or equipment given away or retained for private use can still require settlement. Do not use cash sale proceeds alone or omit a withdrawal because no money changed hands. Rollovers, death, transfers to a company or successor, deferred payment, valuation disputes and special reserve rules need their own conditions; this ordinary screen does not award those results. [Belastingdienst, Stakingswinst berekenen](https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/ondernemen/onderneming_wijzigen_of_beeindigen/u_staakt_uw_onderneming/stakingswinst_berekenen).
+
+For the simple **first-use, whole-business cessation** of one business by an eligible entrepreneur, with no other cessation claim that year and outside rollover or other special situations, the 2026 stakingsaftrek is the eligible cessation profit capped at **EUR 3,630**. It is not available on profit as a medegerechtigde. Establish prior use since 2001; if there was prior use, hold the reduced remaining entitlement until established. Rollover/FOR cases include a three-year continuation qualification and stay held. This is one component before the existing MKB/profit bridge, not a stand-alone final tax bill. [Official 2026 guidance, section 8.8](https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/ondernemersaftrek_en_investeringsaftrek).
+
+For example, stipulated eligible asset value EUR 25,000 versus tax book value EUR 10,000, plus separate goodwill EUR 2,000 and a separately identified reserve release EUR 1,000, give EUR 18,000 cessation profit, with no overlap between the components. On the simple first-use assumptions above, EUR 3,630 deduction leaves EUR 14,370 **after this deduction only**. Final valuation, other reliefs, MKB and the personal tax computation remain separate. These figures do not establish entrepreneurship, cessation or relief entitlement.
+
+Build an asset-by-asset bridge after cessation. Assets still constituting business assets are not box 3 assets. A balance definitively held as ordinary private savings can instead enter the relevant box 3 assessment; having come from taxed business profits does not itself settle its later classification. For the ordinary **2026 deemed-return opening balance**, the official date is **1 January 2026**. Use the asset's actual classification at that date; a later cessation does not rewrite that opening position. Main-home, private-use movable assets, connected-person business provision and substantial-interest positions have different exclusions/classifications; do not move every retained asset into box 3. [Official 2026 box 3 guidance, sections 13.2, 13.3.3 and 13.3.11](https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/bezittingen_en_schulden_box_3_).
+
+The opening snapshot is not a conclusion that later-year actual returns or part-year changes are irrelevant. A lower-actual-return claim, temporary box movements, winding-up assets and debts, emigration, property valuation and disputed classification need their own complete rules and evidence. Use `nl-income-tax` and `nl-income-tax-special-groups` for their established box 3 scopes; no 2027 parameter or automatic box 3 exemption is awarded here.
 
 **7. MKB-winstvrijstelling and capped benefit.** Ondernemersaftrek is the aggregate of zelfstandigenaftrek, S&O, meewerkaftrek, disability starter relief and cessation relief. After establishing all applicable deductions, subtract them from aggregate entrepreneur profit and apply 12.7% MKB to the remainder. There is no hours test for MKB. A negative remainder produces a negative exemption, reducing the loss rather than increasing it. The result is taxable enterprise profit for box 1, not the complete box 1 base. [Arts. 3.2, 3.74–3.75 and 3.79a](https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0011353/2026-02-21_0/xml/BWBR0011353_2026-02-21_0.xml)
 
@@ -189,6 +199,10 @@ These preserve the scenarios from the Guide before its October rewrite; they are
 
 Obtain income year, legal form, residence, activity/status evidence; reconciled profit and all cost/depreciation/private-use/investment/reserve adjustments; actual business and other-work hours, pregnancy and connected-person arrangements; AOW position at 1 January; entrepreneur status and deduction uses in each of 2021–2025 and any company return; unused-deduction/loss decisions; investment commitments, tax cost/VAT, sellers, payments/use/disposals; partner hours/pay; and S&O declarations, disability benefits, cessation or FOR records. Preserve unknowns. Resolve dependent facts before producing a usable deduction, while continuing independent calculations.
 
+## Mistakes to avoid
+
+- 8 December 2026: cessation profit can arise on private withdrawals without a sale; the closing tax computation and a later private-asset box 3 assessment are separate decisions and dates.
+
 ## Sources
 
 | Official source and passage read | URL | Read on |
@@ -202,5 +216,8 @@ Obtain income year, legal form, residence, activity/status evidence; reconciled 
 | Zelfstandigenaftrek 2025 page, read for ordinary amount/profit cap; historical case only | https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/verandering_inkomstenbelasting_vorige_jaren/veranderingen-inkomstenbelasting-2025/ondernemersaftrek-2025/zelfstandigenaftrek-2025 | 2026-11-26 |
 | AWR art. 9 and authority invitation obligation; completed income-tax proof reused | https://wetten.overheid.nl/BWBR0002320/ ; https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/content/moet_ik_aangifte_doen ; https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/content/kan-ik-nog-uitstel-aanvragen-belastingaangifte | 2026-11-22; applicability checked 2026-11-26 |
 | Penalty guidance, reminder/demand, default amounts, repeated failure and absence of all fault; completed income-tax proof reused | https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/standaard_functies/prive/contact/rechten_en_plichten_bij_de_belastingdienst/boete ; https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/content/wat-gebeurt-er-als-ik-geen-aangifte-doe-of-te-laat-of-onvolledig | 2026-11-22; applicability checked 2026-11-26 |
+| Ordinary cessation profit, tax-book/actual-value reconciliation, reserves and private withdrawals; special routes held. | https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/ondernemen/onderneming_wijzigen_of_beeindigen/u_staakt_uw_onderneming/stakingswinst_berekenen | 2026-12-08 |
+| 2026 whole-business first-use cessation allowance and prior-use/rollover qualifications, section 8.8. | https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/ondernemersaftrek_en_investeringsaftrek | 2026-12-08 |
+| Box 3 opening date, bank balances and business/other excluded asset categories; not an actual-return calculator. | https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/bezittingen_en_schulden_box_3_ | 2026-12-08 |
 
 Not yet confirmed: specialist and rare applications are explicit non-usable referrals above, including paid-partner interpretation, S&O, disability/cessation/rollover relief, investment exclusions/allocation/special schemes, workspace/car/depreciation, FOR release/conversion, special losses, filing/extension channels and no-invitation thresholds, penalty/interest assessment, cross-border and later-year legislative effects. **Check this point with one of our partner accountants.** No proposed future-year rate or stale bill stage is usable guidance here.
