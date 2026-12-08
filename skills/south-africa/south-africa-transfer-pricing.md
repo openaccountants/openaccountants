@@ -36,24 +36,25 @@ Section 31(4) modifies the connected-person definition for financial assistance 
 
 **Thin capitalisation:** IN127 is dated 17 January 2023. Apply the factual arm’s-length debt/rate analysis; do not use a 3:1 starting point or safe harbour attributed to that note. Its background records withdrawal of PN2 for years commencing on or after 1 April 2012. Its dated APA statements do not override the later enacted framework/current pilot.
 
-**Not yet confirmed / NON-USABLE:** actual application of section 31(4)–(7) exclusions and section 1 definitions to ownership/treaty/PE/CFC facts, complete CbC schema and local-filing exceptions, full current penalty incidence/base/remission, APA notice eligibility/fees and any taxpayer’s actual filing or admission. Unproved historical trend/first-ever claims and universal absence of any safe harbour are not usable guidance. Check these points with one of our partner accountants.
+**Not yet confirmed / NON-USABLE:** actual application of section 31(4)–(7) exclusions and section 1 definitions to ownership/treaty/PE/CFC facts, complete CbC schema and local-filing exceptions, actual penalty behaviour, voluntary-disclosure eligibility and remission entitlement, APA notice eligibility/fees and any taxpayer’s actual filing or admission. Unproved historical trend/first-ever claims and universal absence of any safe harbour are not usable guidance. Check these points with one of our partner accountants.
 
 ## Section 1 -- Quick Reference
 
 **Quick Reference table**
 
-| Field | Value |
-| --- | --- |
-| Country | South Africa (Republic of South Africa) |
-| Tax authority | South African Revenue Service (SARS) |
-| Key TP legislation | Section 31, Income Tax Act 58 of 1962 |
-| Documentation | Public Notice 1117 (under Tax Administration Act, 2011); CbC Regulations (GN R.1598, Dec 2016) |
-| Interpretation Note | SARS Interpretation Note 127 (thin capitalisation and TP for loans) |
-| OECD relationship | OECD lists South Africa as a Key Partner; apply the South African law’s specific OECD references |
-| OECD/G20 Inclusive Framework membership | South Africa is listed in the membership document updated 5 December 2025; membership is distinct from signing or ratifying a treaty |
-| Currency | ZAR (South African Rand) |
-| Documentation language | English official workflow; an exclusive legal language mandate is unproved and NON-USABLE until checked |
-| Skill version | 1.1 |
+| Field | Value | Source |
+| --- | --- | --- |
+| Country | South Africa (Republic of South Africa) | [Official source](https://www.oecd.org/en/countries/south-africa.html) |
+| Tax authority | South African Revenue Service (SARS) | [Official source](https://www.sars.gov.za/businesses-and-employers/companies/) |
+| Key TP legislation | Section 31, Income Tax Act 58 of 1962 | [Official source](https://sars.mylexisnexis.co.za/#/content-view;domainId=no9if) |
+| Documentation | Public Notice 1117 (under Tax Administration Act, 2011); CbC Regulations (GN R.1598, Dec 2016) | [Official source](https://www.sars.gov.za/lapd-lsec-tadm-pn-2017-02-notice-1117-gg-41186-20-october-2017/) |
+| Interpretation Note | SARS Interpretation Note 127 (thin capitalisation and TP for loans) | [Official source](https://www.sars.gov.za/wp-content/uploads/Legal/Notes/Legal-IN-127-Determination-of-the-taxable-income-of-certain-persons-from-international-transactions-Intra-group-loans.pdf) |
+| OECD relationship | OECD lists South Africa as a Key Partner; apply the South African law’s specific OECD references | [Official source](https://www.oecd.org/en/countries/south-africa.html) |
+| OECD/G20 Inclusive Framework membership | South Africa is listed in the membership document updated 5 December 2025; membership is distinct from signing or ratifying a treaty | [Official source](https://www.oecd.org/content/dam/oecd/en/topics/policy-issues/beps/inclusive-framework-on-beps-composition.pdf) |
+| Currency | ZAR (South African Rand) | [Official source](https://www.sars.gov.za/lapd-lsec-reg-2016-07-regulation-r1598-gg40516-23-december-2016/) |
+| Documentation language | English official workflow; an exclusive legal language mandate is unproved and NON-USABLE until checked | [Official source](https://www.sars.gov.za/lapd-lsec-tadm-pn-2017-02-notice-1117-gg-41186-20-october-2017/) |
+
+Guide version: 1.1.
 
 ## Section 2 -- Documentation Requirements
 
@@ -139,8 +140,8 @@ Section 31(4) modifies the connected-person definition for financial assistance 
 | --- | --- |
 | Master File + Local File | SARS eFiling; independent reporting-entity branches and the qualified R100m branch above, not amount alone |
 | CbCR (CbC01 form) | Annual electronic filing via eFiling |
-| Income Tax Return (ITR14) | Annual; includes related-party transaction disclosures |
-| International Tax compliance | Supplementary schedules in ITR14 |
+| Income Tax Return (ITR14) | Annual; current related-party field triggers and complete return are NON-USABLE until checked for the entity |
+| International Tax compliance | Establish current supplementary schedules and triggers before filing; no complete current schema certified |
 | Below-threshold entities | Arm’s-length records remain necessary; being below R100m does not exclude independent CbC/reporting-entity filing obligations |
 
 ## Section 5 -- Deadlines
@@ -152,7 +153,7 @@ Section 31(4) modifies the connected-person definition for financial assistance 
 | Master File + Local File filing | Notice 1117 paragraph 3.1: 12 months after Reporting Fiscal Year for paragraphs 2.1/2.2; paragraph 3.2: 12 months after person’s financial year for paragraph 2.3 |
 | CbCR filing | 12 months after last day of reporting FY of MNE group |
 | ITR14 corporate tax return | 12 months after end of year of assessment |
-| Provisional tax | Bi-annual (6 months and 12 months into assessment year) |
+| Provisional tax | Ordinary full-year company: first six months from start, second year-end; establish exemptions and short-year rules separately |
 | Secondary adjustment (former deemed-loan rule) | Historical loan transition only; current qualifying dividend/donation event and six-month timing above. No current repayment cure certified |
 
 ## Section 6 -- Penalties
@@ -164,11 +165,11 @@ Section 31(4) modifies the connected-person definition for financial assistance 
 | Behaviour | Standard case | Obstructive/repeat | Qualifying voluntary disclosure after audit/investigation notification | Qualifying voluntary disclosure before notification | Source |
 | --- | --- | --- | --- | --- | --- |
 | Substantial understatement | 10% | 20% | 5% | 0% | [TAA 223(1)](https://sars.mylexisnexis.co.za/#/content-view;domainId=xo2je) |
-| Reasonable care not taken in completing return | 25% | 50% | 15% | 0% | same |
-| No reasonable grounds for tax position | 50% | 75% | 25% | 0% | same |
-| Impermissible avoidance arrangement | 75% | 100% | 35% | 0% | same |
-| Gross negligence | 100% | 125% | 50% | 5% | same |
-| Intentional tax evasion | 150% | 200% | 75% | 10% | same |
+| Reasonable care not taken in completing return | 25% | 50% | 15% | 0% | [TAA 223(1)](https://sars.mylexisnexis.co.za/#/content-view;domainId=xo2je) |
+| No reasonable grounds for tax position | 50% | 75% | 25% | 0% | [TAA 223(1)](https://sars.mylexisnexis.co.za/#/content-view;domainId=xo2je) |
+| Impermissible avoidance arrangement | 75% | 100% | 35% | 0% | [TAA 223(1)](https://sars.mylexisnexis.co.za/#/content-view;domainId=xo2je) |
+| Gross negligence | 100% | 125% | 50% | 5% | [TAA 223(1)](https://sars.mylexisnexis.co.za/#/content-view;domainId=xo2je) |
+| Intentional tax evasion | 150% | 200% | 75% | 10% | [TAA 223(1)](https://sars.mylexisnexis.co.za/#/content-view;domainId=xo2je) |
 
 Section 221 defines a repeat case as a second or further case of a listed behaviour within five years of the previous case. A substantial understatement requires prejudice **exceeding the greater of 5% of properly chargeable/refundable tax and R1 million**; this is not every tax shortfall. [Current section 221](https://sars.mylexisnexis.co.za/#/content-view;domainId=vo2je).
 
@@ -180,9 +181,13 @@ Section 222 applies the **highest applicable** percentage to each statutory shor
 
 | Offence | Penalty |
 | --- | --- |
-| Late/non-filing of returns | Published monthly endpoints R250–R16,000; bands use assessed loss/taxable income, not assessed tax payable. Current prescribed incidence, duration and remission are held |
-| Failure to file CbCR | Administrative non-compliance penalties |
+| Late/non-filing of returns | Section 211: R250–R16,000 bands use preceding-year assessed loss/taxable income, with special classifications and unknown-income adjustment. Recurrence follows the address/notice branches and 35/47-month limits below. Actual prescribed incidence and remission remain held |
+| Failure to file CbCR | NON-USABLE as an automatic penalty trigger: establish the applicable public notice, section 210 exclusions and actual case first |
 | Inadequate documentation on audit | Apply TAA sections 95/102 conditions; taxpayer deduction/position onus does not displace SARS’s burden for reasonable estimation and understatement facts |
+
+Section 210 requires an obligation imposed by or under a tax Act **and listed in a Commissioner’s public notice**. It excludes the specified percentage-based payment penalties, non-compliance already subject to an understatement penalty, and reportable-arrangement/mandatory-disclosure penalties. Section 211(2) increases the fixed amount for each month or part-month of unremedied non-compliance after its one-month trigger: the deliverable-assessment/current-address branch is limited to 35 months from assessment; the no-current-address/unable-to-deliver branch to 47 months after non-compliance. Special section 211(3) company/group/exempt-entity classifications and section 211(4)–(5) unknown-income estimates/adjustments also matter. These are statutory limits, not an actual penalty award. [Section 210](https://sars.mylexisnexis.co.za/#/content-view;domainId=ko2je); [section 211](https://sars.mylexisnexis.co.za/#/content-view;domainId=lo2je).
+
+Section 95 permits estimation for a missing return, incorrect/inadequate return or relevant material, or an unanswered relevant-material request after more than one request. The estimate must use information readily available to SARS. Estimation does not remove the return/material obligation; the specific correction, objection and extension conditions still apply. Section 102 places the listed deduction/position onus on the taxpayer, while SARS bears the burden for the reasonableness of a section 95 estimate and the facts supporting an understatement penalty. [Section 95](https://sars.mylexisnexis.co.za/#/content-view;domainId=dl2je); [section 102](https://sars.mylexisnexis.co.za/#/content-view;domainId=kl2je).
 
 ### 6.3 Bona Fide Defence
 
@@ -253,15 +258,17 @@ No universal absence of every current safe harbour is certified. Do not infer a 
 
 ## Sources
 
-- OECD South Africa relationship paragraph and current linked Inclusive Framework membership document (updated 5 December 2025), actual relevant paragraph/English membership row read on 8 December 2026: https://www.oecd.org/en/countries/south-africa.html ; https://www.oecd.org/content/dam/oecd/en/topics/policy-issues/beps/inclusive-framework-on-beps-composition.pdf
-- Current Tax Administration Act consolidation, header Government Gazette 54447, 1 April 2026: sections 221, 222(1)–(6) and 223(1)–(3) actual definitions, shortfall/highest-rate provisions, full table and remission conditions read on 8 December 2026, including Act 4 of 2026 sections 20–21 and 26(2) actually read in the amending Act: https://sars.mylexisnexis.co.za/#/content-view;domainId=xo2je ; https://sars.mylexisnexis.co.za/#/content-view;domainId=wo2je ; https://sars.mylexisnexis.co.za/#/content-view;domainId=vo2je ; https://www.sars.gov.za/wp-content/uploads/Legal/AmendActs/Legal-LPrim-AA-2026-02-Tax-Administration-Laws-Amendment-Act-4-of-2026-GG-54447-1-April-2026.pdf
+Not yet confirmed: actual exclusion, CbC schema/local-filing exception, penalty notice/case, APA admission, language exclusivity and safe-harbour claims identified above remain NON-USABLE and referred.
 
-- Current Income Tax Act consolidation, header Government Gazette 55220, 19 August 2026: section 31(1)–(7) and section 1 connected-person definition actually read on 8 December 2026. Sections 31(5)–(7) actual exemption entitlements remain held pending complete taxpayer facts: https://sars.mylexisnexis.co.za/#/content-view;domainId=no9if ; https://sars.mylexisnexis.co.za/#/content-view;domainId=xj9if
+- 2026-12-08: OECD South Africa relationship paragraph and current linked Inclusive Framework membership document (updated 5 December 2025), actual relevant paragraph/English membership row read on 8 December 2026: https://www.oecd.org/en/countries/south-africa.html ; https://www.oecd.org/content/dam/oecd/en/topics/policy-issues/beps/inclusive-framework-on-beps-composition.pdf
+- 2026-12-08: Current Tax Administration Act consolidation, header Government Gazette 54447, 1 April 2026: sections 221, 222(1)–(6) and 223(1)–(3) actual definitions, shortfall/highest-rate provisions, full table and remission conditions read on 8 December 2026, sections 80(1), 95, 102, 210 and 211 also actually read 2026-12-08; including Act 4 of 2026 sections 20–21 and 26(2) actually read in the amending Act: https://sars.mylexisnexis.co.za/#/content-view;domainId=xo2je ; https://sars.mylexisnexis.co.za/#/content-view;domainId=wo2je ; https://sars.mylexisnexis.co.za/#/content-view;domainId=vo2je ; https://www.sars.gov.za/wp-content/uploads/Legal/AmendActs/Legal-LPrim-AA-2026-02-Tax-Administration-Laws-Amendment-Act-4-of-2026-GG-54447-1-April-2026.pdf
 
-- IN127 dated 17 January 2023: completed 22 November 2026 selected-section proof reused; 8 December targeted actual background and statutory annexure sections 31(1)–(3) read for missing literal provenance. Not a full current-law consolidation: https://www.sars.gov.za/wp-content/uploads/Legal/Notes/Legal-IN-127-Determination-of-the-taxable-income-of-certain-persons-from-international-transactions-Intra-group-loans.pdf
-- Notice 1117 operative English paragraphs 2–4 actually read 8 December 2026: https://www.sars.gov.za/lapd-lsec-tadm-pn-2017-02-notice-1117-gg-41186-20-october-2017/
+- 2026-12-08: Current Income Tax Act consolidation, header Government Gazette 55220, 19 August 2026: section 31(1)–(7) and section 1 connected-person definition actually read on 8 December 2026. Sections 31(5)–(7) actual exemption entitlements remain held pending complete taxpayer facts: https://sars.mylexisnexis.co.za/#/content-view;domainId=no9if ; https://sars.mylexisnexis.co.za/#/content-view;domainId=xj9if
+
+- 2026-11-22 completed read; 2026-12-08 applicability check: IN127 dated 17 January 2023: completed 22 November 2026 selected-section proof reused; 8 December targeted actual background and statutory annexure sections 31(1)–(3) read for missing literal provenance. Not a full current-law consolidation: https://www.sars.gov.za/wp-content/uploads/Legal/Notes/Legal-IN-127-Determination-of-the-taxable-income-of-certain-persons-from-international-transactions-Intra-group-loans.pdf
+- 2026-11-22 completed read reused, applicability checked 2026-12-08: Notice 1117 operative English paragraphs 2–4: https://www.sars.gov.za/lapd-lsec-tadm-pn-2017-02-notice-1117-gg-41186-20-october-2017/
 - Notice 1334, CbC Regulations R1598, May 2026 filing guide, Act 18 of 2023, TAA penalty tables and ABD judgment: bounded completed 22 November proof reused with its scope/holds; not a new full-source read. PN7’s recorded direct-capture 403 is preserved and not retried or worked around.
-- Current SARS APA implementation actual overview/pilot/eligibility text read 8 December 2026: https://www.sars.gov.za/businesses-and-employers/large-business-and-international/implementation-of-advance-pricing-agreements-apas/
+- 2026-11-22 completed read reused, applicability checked 2026-12-08: Current SARS APA implementation actual overview/pilot/eligibility text read 8 December 2026: https://www.sars.gov.za/businesses-and-employers/large-business-and-international/implementation-of-advance-pricing-agreements-apas/
 
 ## Threshold arithmetic controls
 
