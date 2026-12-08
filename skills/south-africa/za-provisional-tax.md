@@ -21,6 +21,8 @@ domain: income-tax
 
 **Scope:** ordinary individual year of assessment 2027, 1 March 2026 to 28 February 2027. The original case inputs and historical dates are retained; do not roll a 2024 start/cessation case into 2027 silently.
 
+**Paragraph 20 implementation HELD:** B33—2026 proposes a R1.8 million gateway, with clause 3(2) making only clauses 3(1)(a)/(b) retrospective to years commencing on or after 1 March 2026. SARS still lists it as a Bill. Current enactment and all relevant commencement provisions are unproved. Every R1.8 million branch below is conditional and NON-USABLE for an actual penalty or safe-harbour conclusion.
+
 Late-payment change HELD: B33—2026 clause 3 proposes a one-month payment-deeming rule with distinct commencement provisions. No enacted automatic 20% charge from 25 February 2026, or for a one-day delay, is established. Keep ordinary late-payment, underestimation, interest, offset and remission questions separate.
 
 **Payment order.** Let A be normal tax on estimated annual taxable income after the applicable section 6 rebates and section 6A/6B medical credits. First payment: **A/2 − employees' tax for the first six months − qualifying section 6quat credit proved payable by the end of that period**. PAYE is deducted after halving, not before. Second payment: full-year A less eligible full-year PAYE/foreign credit and the first provisional amount actually paid. Section 6quin is not an available current credit. Actual period-specific credits, payment dates, short years and residence splits must be established. [SARS provisional guide, revision 28, section 9](https://www.sars.gov.za/wp-content/uploads/Ops/Guides/GEN-PT-01-G01-Guide-for-Provisional-Tax-External-Guide.pdf#page=7).
@@ -90,8 +92,8 @@ Update after sign-off.
 - **Third (voluntary): top-up, 30 Sep** — Avoids interest on underpayment  _(Fourth Schedule para 23A)_
 - **Basic amount = prior year's assessed taxable income. Safe harbour benchmark.** -- Use the basic-amount control above: eligible latest preceding assessment, statutory exclusions, 14-day notice condition, and simple 8% escalation only after the 18-month assessed-year-end gate.
 - **Prior year assessed** — See above. Specifically taxable income EXCLUDING taxable capital gains, retirement lump sums, and severance benefits.  _(Fourth Schedule para 19(1)(d))_
-- **No prior assessment** — Correct in practice but technically "basic amount is nil" - no safe harbour available. Taxpayer must estimate accurately (within 90% / 80% as applicable).  _(Fourth Schedule para 19)_
-- **Prior year loss** — Zero  _(Fourth Schedule para 19)_
+- **No prior assessment** -- Establish the eligible assessment and paragraph 19 conditions. No unsupported nil estimate, safe harbour or penalty follows from this label; unresolved current-law treatment is held.
+- **Prior year loss** -- Establish the eligible assessment and paragraph 19 conditions. No unsupported nil estimate, safe harbour or penalty follows from this label; unresolved current-law treatment is held.
 
 Retained assessment-date example: latest assessed YoA 2024 ended February 2024 and notice issued January 2025; estimates considered are YoA 2026 first period (August 2025), YoA 2027 first period (August 2026) and YoA 2028 first period (August 2027). Recompute using the assessed-year-end 18-month gate and simple 8% applicable-year rule above, not a 14-month comparison with January 2024/2025. The earlier categorical no-escalation conclusions are superseded; actual assessment/notice and estimate dates must be established.
 
@@ -105,18 +107,18 @@ Retained assessment-date example: latest assessed YoA 2024 ended February 2024 a
 
 - **Effect: reduces interest, NOT the underestimation penalty** —   _(Fourth Schedule para 20)_
 - **s89quat interest rate ~10.75% p.a. (verify current)** -- Apply the dated Table 1/Table 2 controls above. 10.25%/6.25% are March–August 2026 figures, not current universal rates; 10.50%/6.50% are the published September rates until changed. Full accrual and category conditions remain required.
-- **Registration** — Registration is automatic once a taxpayer's circumstances meet the para 1 definition. Formal registration is not strictly required - SARS will issue an IRP6 if they detect provisional taxpayer characteristics. eFiling auto-creates the IRP6 line in the profile. Branch registration is largely obsolete.  _(Fourth Schedule para 1; SARS eFiling)_
+- **Registration** -- A separate provisional-tax registration is not required; establish paragraph 1 status and activate/request the correct IRP6 periods. Automatic creation of every eFiling period is not proved.
 - **Payment calculation formula** -- First = A/2 less full eligible first-period PAYE and qualifying section 6quat credit; second = annual A less eligible annual credits and first provisional tax actually paid; optional top-up = remaining actual liability after eligible payments/credits. A is annual normal tax net of applicable rebates/medical credits. Apply the payment-order control above.
 
 No prior eligible assessment/basic amount is established on these facts. Verify paragraph 19 and the actual record; do not infer a nil estimate, valid safe harbour or penalty. Estimate the full year reasonably and refer any unresolved gateway.
 
-For YOA 2027 onwards: threshold is R1.8m [PROPOSED; gateway held]. R1,050,000 is below the new threshold so the basic-amount safe harbour DOES apply (provided basic amount was used). Re-cast example for the new threshold: "Actual R1,900,000. Must estimate within 80% (R1,520,000+)". (Fourth Schedule para 20; SARS Budget 2026)
+Retained R1,050,000 case: the R1.8m proposal would change its branch compared with the older R1m gateway. Do not recast its inputs or award safe-harbour protection before proving the operative law, valid basic amount and actual payments. The separate R1,900,000 illustration has an 80% comparison amount of R1,520,000; this arithmetic does not establish its legal branch.
 
 No prior eligible assessment/basic amount is established on these facts. Verify paragraph 19 and the actual record; do not infer a nil estimate, valid safe harbour or penalty. Estimate the full year reasonably and refer any unresolved gateway.
 
-R1.2m is below the new R1.8m [PROPOSED; gateway held] threshold so basic amount safe harbour applies. Re-cast example. But note: even below R1.8m [PROPOSED; gateway held], mixed-income taxpayers often miss provisional tax because they think PAYE on salary is enough. (Fourth Schedule para 18 and para 20)
+Retained R1.2m mixed-income case: PAYE on salary does not itself settle provisional status. Determine paragraph 1 status and eligible credits; the R1.8m proposal changes the possible penalty branch, so actual safe-harbour treatment is NON-USABLE until operative law and a valid basic amount are proved.
 
-The conclusion is correct: estimating below basic amount triggers the penalty (assuming estimate is also < 90% of R700k = R630k, which R350k is). The "R450k (basic amount)" appears to be a typo - the basic amount per the setup is R400k. If the client had estimated at least R400k (the basic amount) the safe harbour would apply and no penalty. Note: in this example, EITHER threshold being met would protect: estimate of R400k+ (basic amount safe harbour) OR estimate of R630k+ (90% of actual). Either works in isolation. (Fourth Schedule para 20(1)(b))
+Retained R400k basic / R350k estimate / R700k actual illustration: conditional lower-branch comparisons are R400k and R630k. Both triggers would fail on those estimates, but a penalty also requires operative law and actual payments/credits. R450k was not the original basic amount and must not replace R400k.
 
 Realises in August that second estimate too low. Third payment by Sep 30 reduces interest but not penalty. (Fourth Schedule para 20; Income Tax Act s 89quat)
 
@@ -124,7 +126,7 @@ Started business October 2024. Must file second provisional by Feb 28. Flag for 
 
 Closes business November 2024. Still files second provisional by Feb 28. (Fourth Schedule para 21)
 
-EC9 (suggested): client sells a property mid-year and realises a R500k capital gain. The taxable capital gain (40% inclusion = R200k) is income for the second provisional estimate but is EXCLUDED from the basic amount calculation. Practitioner must include the CGT effect in the estimate even though basic amount excludes it. (Fourth Schedule para 19(1)(d) and para 20)
+EC9 (retained): property gain R500k and originally stated taxable capital gain R200k. Forty-percent inclusion explains R200k only if R500k is the relevant net amount after applicable exclusions/losses; a bare disposal gain is insufficient. Include the correctly determined taxable capital gain in the current estimate and exclude it from the basic amount. The 2027 annual-exclusion implementation hold in za-capital-gains applies.
 
 EC10 (suggested): client receives a retirement lump sum mid-year. The lump sum is taxed separately under the retirement fund lump sum tables (not at marginal rates) and EXCLUDED from the basic amount and from the provisional tax estimate base. (Fourth Schedule para 19; Income Tax Act Second Schedule)
 
@@ -136,15 +138,15 @@ Tier T3 format for outside scope
 
 Corrected 2026/27 R600,000 illustration: gross normal tax = R125,599 + 36% x (R600,000 − R530,200) = R150,727; under-65 primary rebate R17,820 gives R132,907; first half with no PAYE/other credits = R66,453.50. Age/credit assumptions are explicit, not facts added to the original client input.
 
-Conceptually right: estimate equals basic amount, safe harbour applies. Under the new R1.8m [PROPOSED; gateway held] threshold, same conclusion for these numbers. (Fourth Schedule para 20)
+Retained R500k basic / R500k estimate / R700k actual case: equality meets a valid basic-amount limb if the lower branch applies. A final no-penalty outcome is held pending the operative gateway and actual timely-payment facts.
 
 Under-threshold retained example inputs: actual R800,000, basic amount R400,000 and estimate R350,000. If the lower branch legally applies, both triggers are tested; the benchmark is the LESSER of tax on R720,000 and tax on R400,000. Subtract eligible actual payments/credits by the deadline, not tax on R350,000 merely because that was estimated. Actual liability remains held without the operative gateway and payment facts.
 
-R1.5m is below the new R1.8m [PROPOSED; gateway held] threshold so basic amount safe harbour applies. Re-cast for new threshold: actual R2m, estimate R1.5m, basic R1.6m. 80% of actual = R1.6m. Estimate < R1.6m. Penalty 20% x (tax on R1.6m - tax on R1.5m). (Fourth Schedule para 20; SARS Budget 2026)
+Retained R2m actual / R1.5m estimate / R1.2m basic case: conditional higher-branch benchmark income is R1.6m (80% of R2m). Do not substitute tax on the R1.5m estimate for actual payments. No recasting to a different basic amount or unconditional penalty is permitted.
 
 Second R500k. Actual R800k. Third R100k by Sep 30. Reduces interest, not penalty.
 
-R1.2m below new R1.8m [PROPOSED; gateway held] threshold. Basic amount safe harbour available. Recast example. (Fourth Schedule para 20; SARS Budget 2026)
+Retained R1.2m mixed-income case: PAYE on salary does not itself settle provisional status. Determine paragraph 1 status and eligible credits; the R1.8m proposal changes the possible penalty branch, so actual safe-harbour treatment is NON-USABLE until operative law and a valid basic amount are proved.
 
 No prior eligible assessment/basic amount is established on these facts. Verify paragraph 19 and the actual record; do not infer a nil estimate, valid safe harbour or penalty. Estimate the full year reasonably and refer any unresolved gateway.
 
@@ -166,7 +168,7 @@ The disclaimer template references "CPA, EA, tax attorney" - these are US/genera
 | First period due | 31 August |
 | Second period due | Ordinary year end, adjusted to preceding business day; YoA 2027: 26 February 2027 |
 | Third period (voluntary) | 30 September |
-| Underestimation threshold (<= R1,800,000 [PROPOSED; gateway held]) | 90% of actual AND >= basic amount |
+| Underestimation threshold (conditional lower branch; implementation held) | Trigger requires estimate below BOTH 90% of actual and the valid basic amount; protection can follow EITHER satisfied limb, subject to operative law/payment conditions |
 | Underestimation threshold (> R1,800,000 [PROPOSED; gateway held]) | 80% of actual (no safe harbour) |
 | Penalty rate | 20% of shortfall |
 | Interest rate (s89quat) | Dated-category method above: published September 2026 rates 10.50% Table 1 / 6.50% Table 2 until changed; actual interest held |
@@ -306,7 +308,7 @@ No prior eligible assessment/basic amount is established on these facts. Verify 
 ### EC2 -- Just above R1.8M [PROPOSED; gateway held]
 
 Situation: Actual R1,900,000.
-Resolution: Above R1.8M [PROPOSED; gateway held] threshold. Must estimate within 80% (R1,520,000+). No basic amount safe harbour.
+Resolution: conditional higher-branch comparison is R1,520,000 (80% of R1,900,000). The legal gateway and actual payment conditions remain held; no actual penalty or protection is established.
 
 ### EC3 -- Loss year followed by profit
 
@@ -316,12 +318,12 @@ No prior eligible assessment/basic amount is established on these facts. Verify 
 ### EC4 -- Employee with side income (below R1.8M [PROPOSED; gateway held])
 
 Situation: Salary R800,000 + freelance R400,000 = R1,200,000.
-Resolution: Provisional taxpayer. Below R1.8M [PROPOSED; gateway held] threshold, so basic amount safe harbour applies. 90% of actual AND >= basic amount test. PAYE credited.
+Resolution: establish provisional status for the freelance business and credit eligible PAYE. The R1.8m proposal would change the branch; do not assert a safe harbour without current operative law, valid basic amount and payment facts.
 
 ### EC5 -- Underestimation below R1.8M [PROPOSED; gateway held]
 
 Situation: Basic amount R400,000, estimate R350,000, actual R700,000.
-Resolution: Estimate < basic amount, so penalty applies. Had client used R400,000 (the basic amount), no penalty.
+Resolution: if the lower branch applies, R350,000 is below both R400,000 and 90% x R700,000 = R630,000. Liability still depends on operative law and actual timely payments/credits. A R400,000 estimate alone does not prove tax was paid.
 
 ### EC6 -- Third period timing
 
@@ -341,7 +343,7 @@ Resolution: Still files second provisional by February 28.
 ### EC9 -- Capital gain in current year
 
 Situation: Client sells property mid-year with R500,000 capital gain. Taxable capital gain (40% inclusion = R200,000).
-Resolution: The R200,000 taxable capital gain must be included in the provisional tax estimate. However, it is EXCLUDED from the basic amount calculation (basic amount excludes taxable capital gains, retirement lump sums, and severance benefits).
+Resolution: retain the stated R200,000 taxable amount as a case assumption, not proof that a R500,000 disposal gain always yields it. Establish exclusions/losses and current implementation first. Include correctly computed taxable capital gain in the estimate; exclude taxable capital gains from the basic amount.
 
 ### EC10 -- Late payment penalty
 
@@ -384,7 +386,7 @@ Expected output: conditional on an under-65 taxpayer and no medical/foreign cred
 ### Test 2 -- Second period, basic amount safe harbour
 
 Input: Prior year R500,000. Actual R700,000. Estimate = R500,000.
-Expected output: No penalty. Safe harbour applies (<= R1.8M [PROPOSED; gateway held], estimate >= basic amount).
+Expected output: equality with a valid R500,000 basic amount meets that limb if the lower branch legally applies. No final penalty clearance without operative law and actual timely-payment facts.
 
 ### Test 3 -- Second period penalty (below R1.8M [PROPOSED; gateway held])
 
@@ -404,7 +406,7 @@ Expected output: Third reduces interest, not penalty.
 ### Test 6 -- Employee with side income (below R1.8M [PROPOSED; gateway held])
 
 Input: Salary R900,000 (PAYE) + freelance R300,000 = R1,200,000.
-Expected output: Below R1.8M [PROPOSED; gateway held]. Basic amount safe harbour available. 90% of actual AND >= basic amount test. PAYE credited.
+Resolution: establish provisional status for the freelance business and credit eligible PAYE. The R1.8m proposal would change the branch; do not assert a safe harbour without current operative law, valid basic amount and payment facts.
 
 ### Test 7 -- New taxpayer
 
