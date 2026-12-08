@@ -170,13 +170,13 @@ The disclaimer template references "CPA, EA, tax attorney" - these are US/genera
 | Supporting legislation | Tax Administration Act 28 of 2011 |
 | Year of assessment | 1 March to 28/29 February |
 | First period due | 31 August |
-| Second period due | Ordinary year end, adjusted to preceding business day; YoA 2027: 26 February 2027 |
+| Second period due | Ordinary year end, adjusted to preceding business day; YoA 2027: 26 February 2027 [Source](https://sars.mylexisnexis.co.za/#/content-view;domainId=xq9kf) |
 | Third period (voluntary) | 30 September |
-| Underestimation threshold (conditional lower branch; implementation held) | Trigger requires estimate below BOTH 90% of actual and the valid basic amount; protection can follow EITHER satisfied limb, subject to the applicable enacted estimate rules; payment and late-payment liabilities are separate |
-| Underestimation threshold (> R1,800,000 [PROPOSED; gateway held]) | 80% of actual (no safe harbour) |
+| Underestimation threshold (conditional lower branch; implementation held) | Trigger requires estimate below BOTH 90% of actual and the valid basic amount; protection can follow EITHER satisfied limb, subject to the applicable enacted estimate rules; payment and late-payment liabilities are separate [Source](https://sars.mylexisnexis.co.za/#/content-view;domainId=xq9kf) |
+| Underestimation threshold (> R1,800,000 [PROPOSED; gateway held]) | 80% of actual (no safe harbour) [Source](https://www.sars.gov.za/wp-content/uploads/Legal/Bills/Legal-LPrep-Bills-2026-02-Tax-Administration-Laws-Amendment-Bill-B33%E2%80%942026-21-October-2026.pdf) |
 | Penalty rate | 20% of shortfall |
-| Interest rate (s89quat) | Dated-category method above: published September 2026 rates 10.50% Table 1 / 6.50% Table 2 until changed; actual interest held |
-| Tax threshold (under 65, YoA 2027) | R99,000 |
+| Interest rate (s89quat) | Dated-category method above: published September 2026 rates 10.50% Table 1 / 6.50% Table 2 until changed; actual interest held [Source](https://www.sars.gov.za/wp-content/uploads/Legal/Rates/Legal-Pub-IRT-01-Interest-Rates-Table-1.pdf) |
+| Tax threshold (under 65, YoA 2027) | R99,000 [Source](https://www.sars.gov.za/tax-rates/income-tax/rates-of-tax-for-individuals/) |
 | Filing method | SARS eFiling (IRP6) |
 | Currency | ZAR only |
 | Contributor | Open Accountants |
@@ -207,12 +207,12 @@ The disclaimer template references "CPA, EA, tax attorney" - these are US/genera
 | Category | Provisional taxpayer? |
 | --- | --- |
 | Self-employed / sole proprietor | YES |
-| Freelancer / contractor | Establish actual business/non-remuneration income and paragraph 1 exclusions; the title alone is insufficient |
-| Rental income recipient | Test the paragraph 1 no-business and specified-taxable-income exclusions; not a blanket yes above the normal-tax threshold |
-| Non-executive director fees | Establish residence, BGR 40 scope and actual relationship; non-resident and voluntary-withholding branches need separate checks |
+| Freelancer / contractor | Establish actual business/non-remuneration income and paragraph 1 exclusions; the title alone is insufficient [Source](https://sars.mylexisnexis.co.za/#/content-view;domainId=xq9kf) |
+| Rental income recipient | Test the paragraph 1 no-business and specified-taxable-income exclusions; not a blanket yes above the normal-tax threshold [Source](https://sars.mylexisnexis.co.za/#/content-view;domainId=xq9kf) |
+| Non-executive director fees | Establish residence, BGR 40 scope and actual relationship; non-resident and voluntary-withholding branches need separate checks [Source](https://sars.mylexisnexis.co.za/#/content-view;domainId=xq9kf) |
 | Executive director (salary + director fees, PAYE deducted) | NO (not solely on account of director fees) |
 | Salaried employee ONLY (all PAYE) | NO |
-| Under 65, taxable income <= R99,000 | Not automatic: confirm no-business and paragraph 1 exclusion conditions |
+| Under 65, taxable income <= R99,000 | Not automatic: confirm no-business and paragraph 1 exclusion conditions [Source](https://www.sars.gov.za/tax-rates/income-tax/rates-of-tax-for-individuals/) |
 
 - **Natural-person exclusion (paragraph 1)** -- For the natural-person exclusion in paragraph 1, first require no income from carrying on any business. Then test either total taxable income not exceeding the applicable normal-tax threshold, or taxable income from interest, dividends, foreign dividends, letting fixed property and remuneration from an employer not registered under paragraph 15 not exceeding R30,000. The R30,000 measure is specified taxable income, not gross receipts. Salary or rental labels alone do not establish the full test.
 
@@ -225,7 +225,7 @@ The disclaimer template references "CPA, EA, tax attorney" - these are US/genera
 | Period | Covers | Due date | Requirement |
 | --- | --- | --- | --- |
 | First (IRP6) | First 6 months | 31 August | Estimate full year; pay half of estimated tax |
-| Second (IRP6) | Full year | 26 February 2027 for ordinary YoA 2027 | Estimate full year; pay balance; preceding-business-day rule |
+| Second (IRP6) | Full year | 26 February 2027 for ordinary YoA 2027 | Estimate full year; pay balance; preceding-business-day rule [Source](https://sars.mylexisnexis.co.za/#/content-view;domainId=xq9kf) |
 | Third (voluntary) | Top-up | 30 September | Avoids interest on underpayment |
 
 ### Basic amount
@@ -238,9 +238,9 @@ The disclaimer template references "CPA, EA, tax attorney" - these are US/genera
 | Situation | Basic amount |
 | --- | --- |
 | Prior year assessed | Prior year taxable income (excl. capital gains, retirement lump sums, severance) |
-| No prior assessment | Current paragraph 19 treatment held; establish actual eligible assessment and estimate reasonably. No unsupported nil estimate or safe harbour |
-| Prior year loss | Current paragraph 19 treatment held; establish actual eligible assessment and current estimate. Loss label alone grants no safe harbour |
-| Estimate more than 18 months after the eligible assessed year end | Simple 8% per applicable year; first establish the notice and exclusions |
+| No prior assessment | Current paragraph 19 treatment held; establish actual eligible assessment and estimate reasonably. No unsupported nil estimate or safe harbour [Source](https://sars.mylexisnexis.co.za/#/content-view;domainId=xq9kf) |
+| Prior year loss | Current paragraph 19 treatment held; establish actual eligible assessment and current estimate. Loss label alone grants no safe harbour [Source](https://sars.mylexisnexis.co.za/#/content-view;domainId=xq9kf) |
+| Estimate more than 18 months after the eligible assessed year end | Simple 8% per applicable year; first establish the notice and exclusions [Source](https://sars.mylexisnexis.co.za/#/content-view;domainId=xq9kf) |
 
 ### Estimation rules
 
@@ -257,8 +257,8 @@ The disclaimer template references "CPA, EA, tax attorney" - these are US/genera
 
 | Taxable income | Penalty trigger |
 | --- | --- |
-| <= R1,800,000 [PROPOSED; gateway held] | If estimate < 90% of actual AND estimate < basic amount |
-| > R1,800,000 [PROPOSED; gateway held] | If estimate < 80% of actual |
+| <= R1,800,000 [PROPOSED; gateway held] | If estimate < 90% of actual AND estimate < basic amount [Source](https://www.sars.gov.za/wp-content/uploads/Legal/Bills/Legal-LPrep-Bills-2026-02-Tax-Administration-Laws-Amendment-Bill-B33%E2%80%942026-21-October-2026.pdf) |
+| > R1,800,000 [PROPOSED; gateway held] | If estimate < 80% of actual [Source](https://www.sars.gov.za/wp-content/uploads/Legal/Bills/Legal-LPrep-Bills-2026-02-Tax-Administration-Laws-Amendment-Bill-B33%E2%80%942026-21-October-2026.pdf) |
 
 ### Safe harbour
 
@@ -266,8 +266,8 @@ The disclaimer template references "CPA, EA, tax attorney" - these are US/genera
 
 | Income | Safe harbour |
 | --- | --- |
-| <= R1.8M [PROPOSED; gateway held] | Valid basic-amount limb only if the lower branch legally applies; confirm the applicable enacted estimate rules; payments affect a triggered shortfall and separate late-payment liability |
-| > R1.8M [PROPOSED; gateway held] | No safe harbour -- must estimate within 80% |
+| <= R1.8M [PROPOSED; gateway held] | Valid basic-amount limb only if the lower branch legally applies; confirm the applicable enacted estimate rules; payments affect a triggered shortfall and separate late-payment liability [Source](https://www.sars.gov.za/wp-content/uploads/Legal/Bills/Legal-LPrep-Bills-2026-02-Tax-Administration-Laws-Amendment-Bill-B33%E2%80%942026-21-October-2026.pdf) |
+| > R1.8M [PROPOSED; gateway held] | No safe harbour -- must estimate within 80% [Source](https://www.sars.gov.za/wp-content/uploads/Legal/Bills/Legal-LPrep-Bills-2026-02-Tax-Administration-Laws-Amendment-Bill-B33%E2%80%942026-21-October-2026.pdf) |
 
 ### Penalty calculation
 
@@ -458,12 +458,12 @@ expected:
 
 ## Sources
 
-- Current SARS-linked Income Tax Act consolidation (header Government Gazette 55220, 19 August 2026), Fourth Schedule paragraph 1 provisional-taxpayer definition and paragraphs 19–21, 23, 23A and 27 actually read on 8 December 2026: https://sars.mylexisnexis.co.za/#/content-view;domainId=xq9kf
+- 2026-12-08: Current SARS-linked Income Tax Act consolidation (header Government Gazette 55220, 19 August 2026), Fourth Schedule paragraph 1 provisional-taxpayer definition and paragraphs 19–21, 23, 23A and 27 actually read on 8 December 2026: https://sars.mylexisnexis.co.za/#/content-view;domainId=xq9kf
 
-- SARS Guide for Provisional Tax revision 28, effective 16 October 2026: completed 22 November selected-section proof reused; 8 December targeted actual sections 2, 5, 9 and 10 read for missing literal provenance. Its cover/date does not cure its internal 29 February 2027 typo, unreconciled proposed R1.8 million transition or historical example defects: https://www.sars.gov.za/wp-content/uploads/Ops/Guides/GEN-PT-01-G01-Guide-for-Provisional-Tax-External-Guide.pdf
-- Introduced B33-2026, clause 3 threshold/payment provisions, application and general commencement; actual targeted text read 22 November and 8 December 2026, no final enactment established on the SARS register: https://www.sars.gov.za/wp-content/uploads/Legal/Bills/Legal-LPrep-Bills-2026-02-Tax-Administration-Laws-Amendment-Bill-B33%E2%80%942026-21-October-2026.pdf
-- SARS Bills register, actual status rows read 8 December 2026: https://www.sars.gov.za/legal-counsel/preparation-of-legislation/bills/
-- SARS Interest Rates Tables 1 and 2, September 2026, actual current-document rate rows and applicability read 8 December 2026: https://www.sars.gov.za/wp-content/uploads/Legal/Rates/Legal-Pub-IRT-01-Interest-Rates-Table-1.pdf ; https://www.sars.gov.za/wp-content/uploads/Legal/Rates/Legal-Pub-IRT-02-Interest-Rates-Table-2.pdf
+- 2026-12-08: SARS Guide for Provisional Tax revision 28, effective 16 October 2026: completed 22 November selected-section proof reused; 8 December targeted actual sections 2, 5, 9 and 10 read for missing literal provenance. Its cover/date does not cure its internal 29 February 2027 typo, unreconciled proposed R1.8 million transition or historical example defects: https://www.sars.gov.za/wp-content/uploads/Ops/Guides/GEN-PT-01-G01-Guide-for-Provisional-Tax-External-Guide.pdf
+- 2026-12-08: Introduced B33-2026, clause 3 threshold/payment provisions, application and general commencement; actual targeted text read 22 November and 8 December 2026, no final enactment established on the SARS register: https://www.sars.gov.za/wp-content/uploads/Legal/Bills/Legal-LPrep-Bills-2026-02-Tax-Administration-Laws-Amendment-Bill-B33%E2%80%942026-21-October-2026.pdf
+- 2026-12-08: SARS Bills register, actual status rows read 8 December 2026: https://www.sars.gov.za/legal-counsel/preparation-of-legislation/bills/
+- 2026-12-08: SARS Interest Rates Tables 1 and 2, September 2026, actual current-document rate rows and applicability read 8 December 2026: https://www.sars.gov.za/wp-content/uploads/Legal/Rates/Legal-Pub-IRT-01-Interest-Rates-Table-1.pdf ; https://www.sars.gov.za/wp-content/uploads/Legal/Rates/Legal-Pub-IRT-02-Interest-Rates-Table-2.pdf
 - Completed 26 November za-income-tax-tables claims T005/T009–T015/T030–T042/T052–T056 reused for unchanged 2027 ordinary-year brackets, temporary-rate mechanism, rebates and payment-order/deadline proof. No new annual-rate verification or accountant approval is inferred.
 - Completed 22 November 78-group provisional examination and source receipts reused for IN 1, BGR 40/41 and unchanged bounded principles. The current Fourth Schedule paragraph 1 definition of provisional taxpayer and paragraphs 19–21, 23, 23A and 27 were actually read on 8 December 2026; no entire Act or personal payment/penalty award.
 
