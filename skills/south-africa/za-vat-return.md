@@ -2,11 +2,11 @@
 name: za-vat-return
 status: needs_sources
 description: Use this skill whenever asked about South African VAT returns for self-employed individuals or small businesses. Trigger on phrases like "South Africa VAT", "VAT201", "SARS VAT", "15% VAT", "eFiling VAT", "zero-rated SA", "VAT vendor", or any question about VAT filing, computation, or registration for vendors in South Africa. Covers the 15% standard rate, zero-rated and exempt supplies, R2.3M registration threshold, VAT201 return, and bimonthly filing via SARS eFiling. ALWAYS read this skill before touching any South African VAT work.
-version: 2.2
+version: 2.3
 tax_year_notes: Merged from za-vat-return and south-africa-vat on 2026-11-01. Werner Britz validated both in May 2026; he has not yet confirmed the merged file.
 jurisdiction: ZA
 tax_year: 2026
-last_updated: 2026-11-03
+last_updated: 2026-12-08
 source_checked: 2026-10-17
 depends_on:
   - vat-workflow-base
@@ -20,7 +20,29 @@ domain: vat-gst
 
 # ZA VAT Return
 
-## South Africa VAT Return (VAT201) -- Self-Employed Skill v2.1
+## South Africa VAT Return (VAT201) -- Self-Employed Skill v2.3
+
+## Imported services and time of supply: decision before classification
+
+**8 December 2026 correction.** Apply this decision throughout both retained sets of examples, supplier patterns and working papers below. A bank narration, foreign supplier name or missing VAT line does not establish the tax treatment. Obtain the contract and invoice, the supplier's actual VAT status, the recipient's residence, the place of use, the taxable/non-taxable use split, and invoice/payment dates. The existing `needs_sources` publication hold remains; this correction does not certify the rest of this merged Guide or renew its professional approval.
+
+### Imported services: section 1 definition, sections 7(1)(c) and 14
+
+1. Establish a supply by a supplier resident or carrying on business outside South Africa to a South African resident, utilised or consumed in South Africa **otherwise than for making taxable supplies**. A service used wholly to make taxable supplies is outside that definition: no self-created VAT in Field 12 and no matching self-created input in Field 15. A business with some exempt income does not make every foreign service partly exempt; establish this particular service's use. [VAT Act, section 1, definition of imported services](https://www.gov.za/sites/default/files/gcis_document/201505/act-89-1991s.pdf#page=10).
+2. Distinguish supplier-charged SA VAT under section 7(1)(a) from recipient liability under section 7(1)(c). Obtain a valid invoice and establish whether supplier VAT was correctly charged. Do not charge the same supply again under section 7(1)(c). Correctly charged supplier VAT follows the ordinary input-tax conditions and restrictions; **tax self-assessed on the non-taxable portion is not an equal input credit**. [VAT Act, section 14(5)(a)–(b)](https://www.gov.za/sites/default/files/gcis_document/201505/act-89-1991s.pdf#page=31).
+3. If recipient liability applies, value the supply at the greater of its consideration (under section 10(3)) and open-market value; identify the portion within the imported-services definition. Apply the standard rate to that non-taxable-use value, not the tax fraction to a foreign invoice which contains no SA VAT. Check section 14(5) exclusions before computing; these include a supply already taxed under section 7(1)(a), one that would be zero-rated or exempt if made locally, qualifying foreign educational services, qualifying non-resident employee services, and the small-value exception of no more than R100 per invoice. Do not infer an exemption from the supplier's brand. [VAT Act, section 14](https://www.gov.za/sites/default/files/gcis_document/201505/act-89-1991s.pdf#page=31); [SARS electronic-services FAQ, questions 70–72](https://www.sars.gov.za/wp-content/uploads/Ops/Guides/Legal-Pub-FAQs-VAT02-FAQs-VAT-on-Supplies-of-Electronic-Services.pdf#page=40).
+4. A vendor declares the resulting VAT in VAT201 **Field 12** and pays with the applicable period's VAT. A non-vendor completes and retains VAT215 and pays via eFiling within **60 days** of the section 14(2) trigger for supplies on or after 24 December 2024. The old 30-day text on VAT215 and in VAT 404 Issue 15 is superseded on this point by **Act 43 of 2024, section 9**, not authority for a current 30-day deadline. Keep the historical 30-day branch only for triggers before 24 December 2024. [Amending Act, section 9](https://www.sars.gov.za/wp-content/uploads/Legal/AmendActs/Legal-LPrim-AA-2024-03-Tax-Administration-Laws-Amendment-Act-43-of-2024-GG-51827-24-December-2024.pdf#page=12); [SARS FAQ 71](https://www.sars.gov.za/wp-content/uploads/Ops/Guides/Legal-Pub-FAQs-VAT02-FAQs-VAT-on-Supplies-of-Electronic-Services.pdf#page=40).
+5. Foreign electronic services require their own supplier-status check. From 1 April 2025, the regulations exclude a foreign supplier making supplies solely to SA registered vendors, subject to the regulation's actual conditions; this is not an exclusion for every B2B invoice from a supplier serving both vendors and non-vendors. An overseas address alone cannot establish liability or a recoverable input. [Electronic-services Regulations, GN 5993, regulation 2(d), effective 1 April 2025](https://www.sars.gov.za/wp-content/uploads/Regulations/Legal-LSec-R-2025-02-Notice-5993-GG-52293-Regulations-Electronic-Services-14-March-2025.pdf#page=5).
+
+### Decide the tax period before using the bank date
+
+- **Ordinary supplies, section 9(1):** use the earlier of invoice issue and receipt of any consideration, unless a specific timing rule applies. An invoice need not be a tax invoice to trigger timing. A genuine security deposit that has not become consideration is different from an advance payment. [VAT Act, section 9(1)](https://www.gov.za/sites/default/files/gcis_document/201505/act-89-1991s.pdf#page=20); [SARS VAT 404, 5.2.1](https://www.sars.gov.za/wp-content/uploads/Ops/Guides/Legal-Pub-Guide-VAT404-VAT-404-Guide-for-Vendors.pdf#page=48).
+- **Rentals/periodic services, section 9(3)(a):** successive supplies arise on the earlier of payment becoming due and payment being received. **Qualifying progress payments**, section 9(3)(b), use the earliest of payment due, payment received and invoice issue. Do not apply the ordinary invoice rule to every rental or progress contract. [SARS VAT 404, 5.2.3](https://www.sars.gov.za/wp-content/uploads/Ops/Guides/Legal-Pub-Guide-VAT404-VAT-404-Guide-for-Vendors.pdf#page=49).
+- **Instalment credit agreement, section 9(3)(c):** earlier of goods delivered and any consideration received. **Fixed property, section 9(3)(d):** earlier of registered transfer and consideration received, with a genuine trust/security deposit distinguished from payment. Connected persons and fringe benefits have special rules; establish the applicable current provision before assigning a period. This is not a complete statement of their exceptions. [SARS VAT 404, 5.2.2 and 5.2.4–5.2.6](https://www.sars.gov.za/wp-content/uploads/Ops/Guides/Legal-Pub-Guide-VAT404-VAT-404-Guide-for-Vendors.pdf#page=48).
+- **Imported services, section 14(2):** earlier of invoice issue by supplier or recipient and payment made by recipient. Apply the liability and payment route above; do not substitute the date the bank feed was downloaded. [VAT Act, section 14(2)](https://www.gov.za/sites/default/files/gcis_document/201505/act-89-1991s.pdf#page=31).
+- **Accounting basis is a separate step:** confirm invoice basis or SARS-approved payments basis and apply section 15 to reporting. Payment basis does not redefine every section 9 event. Reconcile invoices and bank settlements so a receipt is not reported for a second time after its invoice was already accounted for. [VAT Act, section 15](https://www.gov.za/sites/default/files/gcis_document/201505/act-89-1991s.pdf#page=31).
+
+**Mistakes to avoid -- 8 December 2026:** do not self-assess every overseas software payment; do not create an equal input on a service's non-taxable portion; do not apply the obsolete 30-day current deadline; do not treat bank settlement as the universal time of supply.
 
 ## Rates and thresholds
 
@@ -79,7 +101,7 @@ Editorial only. After this validation review the "Pending" status should be upda
 - **TELKOM / VODACOM / MTN / CELL C / RAIN** -- Communications / Business portion claimable / Mixed use: apportion
 - **ENGEN / SHELL / CALTEX / SASOL** -- Fuel (petrol and diesel) is ZERO-RATED in SA under s 11(1)(h) read with Schedule 2 Part A. There is NO VAT on the fuel component itself. What IS standard-rated and where input may be claimed: lubricants, oils, car-wash, shop purchases at a fuel station, vehicle accessories. The pump price includes the fuel levy and RAF levy but no VAT. Telling clients to claim "input VAT on fuel" is a common error that triggers a SARS query.  _(VAT Act s 11(1)(h); Schedule 2 Part A)_
 - **TAKEALOT / MAKRO / GAME** -- Office supplies / Input VAT claimable / Business purchases
-- **GOOGLE ADS / META / LINKEDIN** -- Treatment depends on the contracting entity. Google Ads SA, Meta SA, LinkedIn SA bill SA VAT and input is claimable normally. Where billed from a foreign entity (e.g. Google Ireland), this is an imported service under s 7(1)(c): the SA vendor must self-assess output VAT and may claim corresponding input where used for taxable supplies (net zero for fully taxable). Most SA businesses are now billed by the local SA entity since the electronic services regulations.  _(VAT Act s 7(1)(c) and s 14; Foreign Suppliers of Electronic Services Regulations)_
+- **GOOGLE ADS / META / LINKEDIN** -- Use the imported-services decision above. Inspect the actual contracting entity, invoice, supplier VAT status and this service's use; the brand does not establish SA VAT or a reverse charge.
 - **UBER SA / BOLT SA / TAXI** -- Uber/Bolt operate on an AGENCY model: the platform invoices the rider in the name of the driver as the driver's agent for the fare. The driver is the actual supplier of the road transport service. Under s 12(g) of the VAT Act, "the supply by any person of a service comprising the transport in a vehicle operated by him of fare-paying passengers and their personal effects by road" is EXEMPT. So even a VAT-registered Uber driver could not charge VAT on the fare. Uber's own SA tax page for drivers confirms: "the transportation services provided by you to riders is exempt from VAT in South Africa". Three separate supplies in the chain: (1) Driver -> Rider for the fare: EXEMPT (s 12(g)). No VAT, no input claim for a business rider. (2) Uber/Bolt -> Driver for service fee and commission: STANDARD-RATED at 15%. Driver may claim input if registered (most are not). (3) Uber -> Rider for booking fee (small separate line): STANDARD-RATED at 15%. A VAT-registered business rider can claim input on this fragment with a valid Uber tax invoice. Note: Uber registered as a SA VAT vendor from May 2019; Bolt similarly. TAXI (metered cab): generally not VAT-registered, and the same s 12(g) exemption applies to the fare itself. Practical: for a business client using Uber/Bolt, the FARE is not claimable as input VAT. Only the booking fee fragment (if separately shown on the Uber tax invoice) may be claimed. Most invoices do not separate this cleanly, so the practical answer is "no input on Uber/Bolt in most cases".  _(VAT Act s 12(g) and s 54 (agent and principal); Uber South Africa "Tax Information for Driver-Partners" page; SARS BGR 16 (Issue 4) on apportionment; SARS VAT Quick Reference Guide. The agency point is anchored in s 54 of the VAT Act: where a person acts as agent, the supply is deemed made by the principal.)_
 - **SARS INCOME TAX / SARS PAYE** -- EXCLUDE / Tax payment / Not deductible
 - **SARS VAT PAYMENT** -- EXCLUDE / VAT payment / Not input tax
@@ -121,7 +143,7 @@ Editorial only. After this validation review the "Pending" status should be upda
 - **Interest** -- Prescribed rate on outstanding taxes (SARS Table 1): 10.25% a year from 1 March 2026 to 31 August 2026; 10.50% a year from 1 September 2026 until the PFMA rate changes. For VAT, interest is charged per month or part of a month, from the first day of the month after payment was due until paid. The TAA rule of daily balances compounded monthly (TAA Chapter 12, s 187) does not apply until the Commissioner publishes a notice. Check SARS Table 1 for the rate in force.  _([SARS Interest Rates Table 1, September 2026](https://www.sars.gov.za/wp-content/uploads/Legal/Rates/Legal-Pub-IRT-01-Interest-Rates-Table-1.pdf); [SARS VAT 404 ch. 11.3](https://www.sars.gov.za/wp-content/uploads/Ops/Guides/Legal-Pub-Guide-VAT404-VAT-404-Guide-for-Vendors.pdf))_
 - **Understatement** -- 10-200% depending on behaviour  _(TAA s 222 to s 224; Schedule to TAA Chapter 16)_
 - **6.1 Mixed Supplies Apportionment** -- The "revenue-based ratio" is the SARS standard turnover-based method (STM) per BGR 16. Alternative methods (transaction-count, headcount, floor area) require a ruling application under s 41B. The STM is computed as taxable supplies / total supplies, excluding certain items (directors fees, fixed property sales over R100k, capital items, etc). 5% de minimis rule under s 17(1) proviso: if exempt is under 5% of total, claim 100%.  _(VAT Act s 17(1); BGR 16; CSARS v African Bank Ltd [2025] ZASCA 101)_
-- **6.2 Imported Services (Reverse Charge, s 7(1)(c))** -- Substantively correct but the trigger needs tightening: imported service is a service supplied by a non-resident, OR by a resident from outside SA, to a recipient who is a resident, for utilisation otherwise than for making taxable supplies. The "self-assess" works for FULLY taxable recipients (output = input, net zero). For partially exempt recipients, the output is fully payable but input is apportioned - so there IS a real cost. For non-vendors (e.g. an individual buying foreign digital subscriptions in personal capacity), output is payable via VAT215 within 30 days. The latter is widely ignored in practice but technically required.  _(VAT Act s 7(1)(c) and s 14; SARS Form VAT215)_
+- **6.2 Imported Services (s 7(1)(c))** -- Apply the imported-services decision above: wholly taxable use falls outside the definition; charge only the qualifying non-taxable portion, subject to section 14 exclusions. Vendors use Field 12 without a matching self-created input; non-vendors use VAT215 and the applicable 60-day current deadline.
 - **6.3 Second-Hand Goods Input Tax** -- Notional input tax: tax fraction (15/115) of consideration paid. Requires declaration from seller and proof of payment. Cannot exceed lesser of consideration paid or open market value. Flag for reviewer.  _(VAT Act s 16(3)(a)(ii) and s 16(3)(b); SARS VAT264 form)_
 - **6.4 Change from Payments to Invoice Basis** -- When turnover exceeds R2,500,000. Transitional adjustments required. Flag for tax practitioner.  _(VAT Act s 15(4) and (5))_
 - **MISSING: Motor cars and motor expenses** -- See expense pattern row above and critical finding #4. Section should address: (a) is the vehicle a "motor car" as defined (objective test - passenger area vs loading area); (b) is the supply within an exception (vendor sells/rents motor cars, demonstration vehicle, etc); (c) running costs ARE claimable even on blocked motor cars; (d) acquisition via rental, finance lease, or operating lease - all blocked; (e) accessories invoiced separately may be claimable.  _(VAT Act s 1, s 17(2)(c); SARS IN 82)_
@@ -352,9 +374,9 @@ Bad debt relief under s 22(1): debt outstanding over 12 months and written off. 
 **Input:** Google Ads spend R50,000 for the period. Google now bills via SA-registered entity with SA VAT number and issues VAT tax invoices.
 
 **Reasoning:**
-Where Google bills via a South African entity registered for VAT and issues a valid tax invoice showing 15% VAT, the vendor claims input tax directly. VAT amount: R50,000 x 15/115 = R6,521.74. Reported in Field 15 (input VAT on other goods/services). If billed by a non-resident entity without SA VAT registration, the vendor must self-account for output VAT under s 7(1)(c) in Field 12 (imported services) and claim corresponding input in Field 15 if the service is for making taxable supplies.
+On the stated assumption of correctly charged SA VAT and a valid invoice, the R50,000 VAT-inclusive bill contains R6,521.74 VAT (R50,000 x 15/115); ordinary input conditions and restrictions must still be met. A foreign invoice without supplier VAT instead follows the imported-services decision above: wholly taxable use creates no self-assessed entry; qualifying non-taxable use creates Field 12 liability without an equal input. Do not apply the VAT-inclusive fraction to a foreign price containing no SA VAT.
 
-**Classification:** Input tax R6,521.74 (Field 15) where billed by SA entity. If imported service: output in Field 12, input in Field 15.
+**Classification:** Eligible supplier-charged input R6,521.74 in Field 15 on the stated invoice/use assumptions. Otherwise decide liability from the imported-services test; do not create a matched Field 12/15 pair.
 
 ### 5.1 VAT201 Return Fields
 
@@ -432,7 +454,7 @@ Five categories, A to E. Source: [SARS, tax periods for VAT vendors](https://www
 
 ### 6.2 Imported Services (Reverse Charge, s 7(1)(c))
 
-- **Imported Services** -- If foreign supplier is not VAT-registered in SA and service is consumed in SA, recipient must account for VAT. May claim corresponding input tax if for taxable supplies.
+- **Imported Services** -- Follow the imported-services decision above. Neither a foreign invoice nor absence of SA VAT alone requires self-assessment; establish the definition, exclusions, value, use and supplier-tax branch first.
 
 ### 6.3 Second-Hand Goods Input Tax (s 16(3)(a)(ii))
 
@@ -698,12 +720,12 @@ Reasonable.
 - **CLICKS** -- CLAIMABLE at 15% (business use): office cleaning supplies, toiletries, stationery, first aid supplies (mandatory under OHS Act), batteries, other general office consumables. BLOCKED under s 17(2)(a) entertainment: food/beverages for office consumption, catering for client meetings, alcohol for staff functions. NOT FOR BUSINESS (no input claim, not income tax deductible either): personal cosmetics, vitamins for personal use, hair care for personal use; if provided to staff as benefit may be fringe benefit under s 18(3). STANDARD-RATED at 15% but check business purpose: prescription medicines (NOT exempt); OTC medicines - business purchases uncommon (typically only first aid kit stock).  _(VAT Act s 1 ("entertainment" definition - "food, beverages, accommodation, entertainment, amusement, recreation or hospitality"); s 17(2)(a) (entertainment input tax block); SARS BGR 16; Occupational Health and Safety Act 85 of 1993 (first aid kit requirement))_
 - **DIS-CHEM** -- Skill's line is wrong on two counts. (1) Prescription medicines are STANDARD-RATED at 15%, not exempt or zero-rated. (2) Single-rate "Input 15% (OTC)" too narrow. CLAIMABLE at 15%: office cleaning supplies, toiletries for office, hand sanitiser and tissues, first aid supplies, stationery, batteries. BLOCKED under s 17(2)(a): food/beverages for office consumption, catering items for client meetings. NOT FOR BUSINESS: personal cosmetics, vitamins, baby products, fragrance and beauty products. STANDARD-RATED at 15% input: prescription medicines (corrected from skill's "0% prescription exemption"). All medicines standard-rated. Correct entry: "Input 15% on medicines (prescription and OTC); input 15% on office consumables, cleaning, hygiene, and first aid; entertainment block applies to food and beverage lines; personal cosmetics not business expense."  _(VAT Act s 1 ("entertainment" definition - "food, beverages, accommodation, entertainment, amusement, recreation or hospitality"); s 17(2)(a) (entertainment input tax block); SARS BGR 16; Occupational Health and Safety Act 85 of 1993 (first aid kit requirement); Schedule 2 of VAT Act (excludes prescription medicines))_
 - **MCDONALD'S SA, STEERS, NANDO'S** -- Standard-rated AS SUPPLIES from the restaurant's side. From the buying business's side, input tax BLOCKED under s 17(2)(a) as entertainment, UNLESS the buying vendor is in the business of providing entertainment (rare), or qualifies as employee subsistence away from usual place of work, or canteen-with-charge, or promotional. Default for a client business: no input claim. CRITICAL ENTERTAINMENT BLOCK applies as with supermarket entries above (office groceries etc.); same five exceptions apply.  _(VAT Act s 1 ("entertainment" definition); s 17(2)(a) (input tax block); SARS BGR 16 (Issue 4); SARS IN 70 (supplies for no consideration); SARS VAT 411 Guide for Entertainment, Accommodation and Catering)_
-- **Skill text** -- Tighten the trigger: imported service is a service supplied by a non-resident OR by a resident from outside SA, to a recipient who is a resident, for utilisation otherwise than in making taxable supplies. The "net zero" works for fully taxable; partially exempt have a real cost (input apportioned). Critical detail: SA-registered electronic services suppliers (Google SA, Microsoft SA, Meta SA, Amazon SA, etc.) issue SA VAT tax invoices DIRECTLY and this is not an imported service - input is claimed normally. The s 7(1)(c) self-assessment only arises where the foreign entity bills you directly without SA VAT.  _(VAT Act s 7(1)(c) and s 14; Foreign Suppliers of Electronic Services Regulations (2014, expanded 2019))_
-- **GOOGLE (Workspace, Ads, Cloud)** -- Google Cloud SA, Workspace, and Ads are typically billed by Google SA or Google Ireland with SA VAT charged (Google is a registered foreign electronic services supplier). If billed with SA VAT, treat as standard input. Only self-assess if invoice shows no SA VAT.  _(Foreign Suppliers of Electronic Services Regulations)_
-- **MICROSOFT (365, Azure)** -- Microsoft is a registered foreign electronic services supplier - bills SA VAT directly. Treat as standard input on a SA VAT tax invoice. Self-assessment only for invoices without SA VAT.
-- **META, FACEBOOK ADS** -- Meta SA Pty Ltd or Meta Platforms Ireland bills SA VAT. Standard input.
-- **ZOOM, SLACK** -- Zoom and Slack registered for SA VAT - bill SA VAT directly.
-- **NOTION, OPENAI, ANTHROPIC** -- Check the actual invoice. Some are now SA VAT-registered (Notion, OpenAI); some bill from US/foreign entity without SA VAT (Anthropic API direct billing as at review date). For those without SA VAT, self-assessment under s 7(1)(c) applies.
+- **Skill text** -- Use the imported-services decision above throughout the retained source material. Wholly taxable use is outside the definition. Non-taxable use may create recipient VAT without an equal input; supplier status and invoice alone do not establish the recipient-use test.
+- **GOOGLE (Workspace, Ads, Cloud)** -- Check the actual supplier/invoice, VAT status and purpose of use under the imported-services decision above. No brand-based VAT-registration or automatic self-assessment claim is made.
+- **MICROSOFT (365, Azure)** -- Check the actual supplier/invoice, VAT status and purpose of use under the imported-services decision above. No brand-based VAT-registration or automatic self-assessment claim is made.
+- **META, FACEBOOK ADS** -- Check the actual supplier/invoice, VAT status and purpose of use under the imported-services decision above. No brand-based VAT-registration or automatic self-assessment claim is made.
+- **ZOOM, SLACK** -- Check the actual supplier/invoice, VAT status and purpose of use under the imported-services decision above. No brand-based VAT-registration or automatic self-assessment claim is made.
+- **NOTION, OPENAI, ANTHROPIC** -- Check the actual supplier/invoice, VAT status and purpose of use under the imported-services decision above. No brand-based VAT-registration or automatic self-assessment claim is made.
 - **AWS** -- AWS South Africa region bills SA VAT for SA-resident accounts. Treat as standard input.
 - **XERO (if billed from NZ)** -- Xero now bills SA customers with SA VAT (Xero South Africa). Treat as standard input.
 - **XERO (South Africa entity)** -- Input 15%
@@ -721,12 +743,12 @@ Reasonable.
 - **Example 2: Export service (zero-rated)** -- Correct treatment. Note: services exported are zero-rated under s 11(2)(l), not Schedule 1 (Schedule 1 is the list of standard-rated goods historically; Schedule 2 covers zero-rated). Critical condition: the non-resident recipient must not be in the Republic at the time the services are rendered. If they are in SA, the services are standard-rated. Documentary evidence (contract, proof of payment in foreign currency, evidence of non-residence) is required.  _(VAT Act s 11(2)(l))_
 - **Example 3: Electricity (15%, input credit)** -- Input tax on other goods/services purchased goes to Field 15 (with Field 15A for imported goods), not Field 10. Field 10 is the OUTPUT adjustment for change in use / second-hand goods exported.  _(SARS VAT201 completion guide)_
 - **Example 4: Zero-rated food** -- Correct caution. Add: even on the conservative basis, must hold a tax invoice/till slip showing VAT to claim. Without one, no input regardless of treatment.  _(VAT Act s 16(2))_
-- **Example 5: Imported service (Google Ads)** -- Multiple issues: (1) Google Ads is typically billed by Google SA with SA VAT directly (since electronic services regulations) - no self-assessment if invoice shows SA VAT. (2) Output for imported services goes to Field 12 (other and imported services), not Field 5. (3) Input claimed in Field 15 (other inputs), not Field 10/11.  _(VAT Act s 7(1)(c); SARS VAT201 completion guide)_
+- **Example 5: Imported service (Google Ads)** -- Reconcile the example to the imported-services decision above. Correctly charged supplier VAT is considered under ordinary input rules. Wholly taxable use with no supplier VAT creates neither Field 12 tax nor Field 15 input. Qualifying non-taxable use creates Field 12 VAT without an equal input claim.
 - **5.1 Standard rate 15%** -- Default rate for all taxable supplies. Section 7(1)(a).  _(VAT Act s 7(1)(a))_
 - **5.2 Zero rate 0%** -- Multiple errors: (1) PRESCRIPTION MEDICINES are NOT zero-rated - they are standard-rated at 15%. (2) "Qualifying accommodation" is vague - commercial accommodation for more than 28 days has a 60% deemed taxable value (s 10(10)), it is not zero-rated. (3) Add the missing going-concern zero-rating (s 11(1)(e)).  _(VAT Act s 11; Schedule 2)_
 - **5.3 Exempt supplies** -- Add: educational services by recognised institutions; childcare and creche; donated goods sold by associations not for gain. Confirm "financial services" means narrow s 2 definition.  _(VAT Act s 12)_
 - **5.4 Tax invoice requirements (Section 20)** -- Threshold mixed up. The position is: (a) supplies R50 or less: NO invoice required (till slip sufficient); (b) supplies between R50 and R5,000: ABRIDGED tax invoice acceptable (omits recipient details and quantity/volume); (c) supplies above R5,000: FULL tax invoice required (seven items including recipient details and quantity). The skill swaps full and abridged. Must be issued within 21 days of the supply.  _(VAT Act s 20(4), (5) and (6); SARS Tax Invoices page)_
-- **5.5 Imported services** -- Definition tighter: imported service is a service supplied by a person not resident or carrying on business in SA, to a SA-resident recipient, used otherwise than for making taxable supplies. Non-vendor individuals are technically required to remit on VAT215 within 30 days - widely ignored in practice but enforceable.  _(VAT Act s 7(1)(c) and s 14; SARS Form VAT215)_
+- **5.5 Imported services** -- Apply the imported-services decision above, including recipient residence, actual use, supplier-tax branch, section 14 exclusions, value and the current payment deadline.
 - **5.6 Anti-avoidance - entertainment** -- Largely correct. Add the other exceptions: employee subsistence away from usual place of work; employee canteen for charge; bona fide promotional gifts subject to BGR conditions; long-distance road transport operators meals for drivers.  _(VAT Act s 17(2)(a); BGR 16; SARS IN 70)_
 - **5.7 Motor vehicles** -- Mostly correct but tightening needed: the "motor car" definition is wider than "passenger vehicle" colloquially - it includes station wagons, double-cab LDVs (bakkies), minibuses up to 16 seats, and SUVs. The test is OBJECTIVE per IN 82 (passenger area vs loading area). Single-cab bakkies are not motor cars. The "transport services" exception is not in the Act - the actual exception under s 17(2)(c) is for vendors who CONTINUOUSLY OR REGULARLY SUPPLY MOTOR CARS in the ordinary course of business (dealers, rental companies). A passenger transport operator (taxi, ride-hailing) is also caught and CAN claim. The skill conflates these.  _(VAT Act s 1 (motor car) and s 17(2)(c); SARS IN 82; RTCC v CSARS VAT 1345)_
 - **5.8 Filing deadlines table** -- No quarterly category. See Section 1 note above. Five categories under s 27: A, B, C, D, E.  _([VAT Act s 27](https://www.sars.gov.za/wp-content/uploads/Ops/Guides/Legal-Pub-Guide-VAT404-VAT-404-Guide-for-Vendors.pdf))_
@@ -734,12 +756,12 @@ Reasonable.
 - **6.2 Motor car - definition** -- Reasonable Tier 2 question but should explicitly state the OBJECTIVE test (passenger area vs loading area per IN 82) and include the double-cab bakkie note (caught as motor car) and SUVs (caught). Also add the rental-company / dealer exception under s 17(2)(c).  _(VAT Act s 1 and s 17(2)(c); SARS IN 82)_
 - **6.3 Rent - landlord opted to charge VAT?** -- "Opt to charge VAT" is a UK concept. In SA, commercial landlords charge VAT if they are registered (compulsory or voluntary); residential letting is exempt regardless. Better framing: "Is this commercial or residential property? Is the landlord VAT-registered (check VAT number on invoice)?"  _(VAT Act s 7 and s 12(c))_
 - **6.4 Zero-rated basic food vs standard-rated food** -- Itemised receipt question.  _(Schedule 2 Part B)_
-- **6.5 Imported services - partial exemption interaction** -- Vendor with exempt income may have limited recovery.  _(VAT Act s 17(1))_
+- **6.5 Imported services - partial exemption interaction** -- Establish how this service is used. Non-taxable use within the definition creates a cost, not output plus an equal input credit. Do not use the business's overall exempt-income ratio automatically.
 - **MISSING: Fringe benefits as deemed supplies** -- See summary critical finding #5. Section 18(3) deems Seventh Schedule fringe benefits as taxable supplies by the employer. Output VAT payable on cash equivalent in the month of accrual. Common items: company car, low-interest loans, free or cheap services, assets at less than market value, residential accommodation, awards over R5,000. Exclusions: exempt supplies, zero-rated supplies, entertainment supplied as a fringe benefit.  _(VAT Act s 18(3), s 9(7), s 10(13))_
 - **MISSING: Adjustments under s 18** -- Section 18 adjustments: (a) s 18(1) when goods/services acquired for taxable use are applied for non-taxable use - output VAT payable on lesser of cost or open market value; (b) s 18(4) when previously non-claimed goods/services are applied for taxable use - input VAT claim available; (c) s 18(3) fringe benefits (above); (d) s 18(7) supplies to relatives and connected persons at non-arm's length.  _(VAT Act s 18)_
 - **MISSING: Bad debts and bad debts recovered** -- Section 22(1) bad debt relief: vendor on invoice basis may claim input deduction equal to 15/115 of the bad debt amount, where (a) the original supply was taxable, (b) the vendor has already accounted for the supply in a VAT return, (c) the debt has been written off as irrecoverable. s 22(2) recoupment if subsequently recovered. Common practitioner trap.  _([VAT Act s 22](https://www.sars.gov.za/wp-content/uploads/Ops/Guides/Legal-Pub-Guide-VAT404-VAT-404-Guide-for-Vendors.pdf))_
 - **A. Output tax structure** -- Logic sound. Map to actual VAT201 fields: A1->Field 1, A2->Field 4, A3->Field 2/2A, A4->Field 3, A5->Field 12 (other and imported services), A6->Field 13. Also add capital goods (Field 1A/4A) and commercial accommodation if applicable.  _(SARS VAT201 completion guide)_
-- **B. Input tax structure** -- Logic sound. Map to actual VAT201: B1/B2 -> Field 15 (or Field 14 for capital), B3 -> Field 15A or 14A, B4 -> Field 15 (imported services input), B5 (blocked) -> not a Field; just excluded from claim, B6 -> Field 19.  _(SARS VAT201 completion guide)_
+- **B. Input tax structure** -- Ordinary documented input uses Field 15 (Field 14 for capital goods); goods-import VAT uses Field 15A/14A as applicable. B4 must not contain an input created to offset section 7(1)(c) tax. Correctly charged supplier VAT follows ordinary conditions. Total eligible input is Field 19.
 
 FNB, Standard Bank, ABSA, Nedbank, Capitec column structures
 
@@ -757,7 +779,7 @@ FNB, Standard Bank, ABSA, Nedbank, Capitec column structures
 - **Q5: Exempt income** -- Financial services, residential rent  _(VAT Act s 17(1))_
 - **Q6: Entertainment vendor** -- Determines whether entertainment input is blocked  _(VAT Act s 17(2)(a))_
 - **Q7: Vehicles for goods** -- Better question: "Do you own/lease/rent any motor vehicles? What type (sedan, SUV, single-cab bakkie, double-cab bakkie, panel van, truck)? What use?" The "motor car" definition turns on construction, not use.  _(VAT Act s 1 and s 17(2)(c))_
-- **Q8: Imported services** -- Refine: which suppliers bill SA VAT vs which bill without (the latter trigger self-assessment).
+- **Q8: Imported services** -- Obtain the actual invoice, supplier VAT status, residence, place and purpose of use, use split, value and invoice/payment dates; apply the decision above.
 - **Q9: Prior period credit** -- Amount to carry forward
 - **MISSING: Q10 Employee fringe benefits** -- Add: "Do you employ staff and grant any Seventh Schedule fringe benefits?" Triggers s 18(3) output VAT analysis.  _(VAT Act s 18(3))_
 - **MISSING: Q11 Tax invoice compliance** -- Add: "Do all your supplier tax invoices meet the s 20 requirements (or abridged for R50-R5,000)? Have any been queried by SARS?"  _(VAT Act s 20)_
@@ -768,7 +790,7 @@ FNB, Standard Bank, ABSA, Nedbank, Capitec column structures
 - **NEVER allow input on motor cars (passenger) for mixed purposes** -- Block applies regardless of business use percentage - not just "mixed purposes". Even 100% business use of a motor car is blocked (unless within s 17(2)(c) exceptions).  _(VAT Act s 17(2)(c))_
 - **NEVER zero-rate exports without evidence** -- CORRECT  _(Export Regulation GN R316)_
 - **NEVER allow input from a non-VAT-registered supplier** -- CORRECT  _(VAT Act s 16(2) and s 16(3)(a)(ii))_
-- **NEVER self-assess imported services without recording both output and input** -- CORRECT  _(VAT Act s 7(1)(c))_
+- NEVER create matching input tax merely because imported-services VAT is payable. Establish the imported-services definition and report only the liability actually due.
 - **NEVER present calculations as definitive** -- NEVER present calculations as definitive
 - **MISSING prohibition: bank fees** -- Add: "Never exclude bank service fees as exempt - they are standard-rated and input claimable."  _(VAT Act s 2(1) proviso)_
 - **MISSING prohibition: fringe benefits** -- Add: "Never omit s 18(3) output VAT on employee fringe benefits."  _(VAT Act s 18(3))_
@@ -956,20 +978,20 @@ Refusal if minimum missing -- SOFT WARN. No bank statement = hard stop. "Input t
 
 #### 3.6 SaaS -- international suppliers (reverse charge / imported services)
 
-- **Imported services rule** -- Under VAT Act Section 7(1)(c), imported services from abroad are subject to VAT if the recipient is a non-vendor or partially exempt vendor. Services used wholly to make taxable supplies are not "imported services" as defined, so a fully taxable vendor declares nothing. Where the foreign supplier is registered as an SA vendor (e.g. electronic services), SA VAT is on the invoice and is claimed as normal input tax.  _([VAT Act Section 7(1)(c)](https://www.sars.gov.za/wp-content/uploads/Ops/Guides/Legal-Pub-Guide-VAT404-VAT-404-Guide-for-Vendors.pdf))_
+- **Imported services rule** -- Apply the imported-services decision above, including recipient residence, actual use, supplier-tax branch, section 14 exclusions, value and the current payment deadline.
 
 **SaaS -- international suppliers (reverse charge / imported services)**  _([VAT Act Section 7(1)(c)](https://www.sars.gov.za/wp-content/uploads/Ops/Guides/Legal-Pub-Guide-VAT404-VAT-404-Guide-for-Vendors.pdf))_
 
 | Pattern | Treatment | Notes |
 | --- | --- | --- |
-| GOOGLE (Workspace, Ads, Cloud) | Input 15% if invoice shows SA VAT; otherwise imported services only on the non-taxable portion | Registered foreign electronic-services suppliers charge SA VAT; no VAT is declared on services used wholly for taxable supplies |
-| MICROSOFT (365, Azure) | Imported services -- self-assess 15% | Same |
-| META, FACEBOOK ADS | Imported services -- self-assess 15% | Same |
-| ZOOM, SLACK | Imported services -- self-assess 15% | Same |
-| NOTION, OPENAI, ANTHROPIC | Imported services -- self-assess 15% | Same |
-| AWS | Imported services -- self-assess 15% | Same |
-| XERO (if billed from NZ) | Imported services -- self-assess 15% | Same |
-| SAGE (if billed from UK) | Imported services -- self-assess 15% | Same |
+| GOOGLE (Workspace, Ads, Cloud) | Check invoice, supplier status and use | Apply the imported-services decision above; no automatic reverse charge or input credit |
+| MICROSOFT (365, Azure) | Check invoice, supplier status and use | Apply the imported-services decision above; no automatic reverse charge or input credit |
+| META, FACEBOOK ADS | Check invoice, supplier status and use | Apply the imported-services decision above; no automatic reverse charge or input credit |
+| ZOOM, SLACK | Check invoice, supplier status and use | Apply the imported-services decision above; no automatic reverse charge or input credit |
+| NOTION, OPENAI, ANTHROPIC | Check invoice, supplier status and use | Apply the imported-services decision above; no automatic reverse charge or input credit |
+| AWS | Check invoice, supplier status and use | Apply the imported-services decision above; no automatic reverse charge or input credit |
+| XERO (if billed from NZ) | Check invoice, supplier status and use | Apply the imported-services decision above; no automatic reverse charge or input credit |
+| SAGE (if billed from UK) | Check invoice, supplier status and use | Apply the imported-services decision above; no automatic reverse charge or input credit |
 
 #### 3.7 Local SaaS and professional tools (15%)
 
@@ -1056,7 +1078,7 @@ Grocery purchase. If itemised receipt shows basic foodstuffs only (brown bread, 
 `08 Apr 2025  DEBIT  GOOGLE IRELAND LIMITED  Google Ads April  -R 10,000.00  R 377,700.00`
 
 **Reasoning:**
-Google Ads billed from Ireland. Note: Google typically bills SA VAT directly now via its local entity; check the invoice. If billed by a non-resident entity, this is an "imported service" under Section 7(1)(c) of the VAT Act. The South African VAT-registered vendor must self-assess 15% VAT. Self-assessed output: R 10,000 × 15% = R 1,500 (add to Field 12 -- other output adjustments and imported services). For a fully taxable vendor, simultaneously claim same as input tax R 1,500 (Field 15 -- input VAT on other goods/services). Net effect: zero. Must be disclosed in the VAT201.
+Keep the original bank line and R10,000 payment. The Ireland narration alone does not identify the supplier's SA VAT liability or the service's use. If the invoice contains no SA VAT and the service is wholly for this consultant's taxable business, neither Field 12 nor a self-created Field 15 input arises. If instead qualifying non-taxable use is established, apply the greater-of-consideration/market-value rule and section 14 exclusions, then charge only that portion. The original R1,500 calculation (R10,000 x 15%) is a wholly non-taxable-use illustration only if R10,000 is the established taxable value and no exclusion applies; it cannot be an automatic output/input pair. Correctly charged supplier VAT is considered separately under ordinary input rules.
 
 **Classification:** For a vendor using the service wholly to make taxable supplies, this is not an "imported service" as defined -- no VAT is declared (nothing in Field 12 or Field 15). VAT is declared in Field 12 only to the extent the service is used for non-taxable purposes.
 
@@ -1091,7 +1113,7 @@ Monthly rent. If this is for a commercial office space where the landlord has op
 
 #### 5.5 Imported services
 
-- **Imported services treatment** -- Services supplied by a non-resident to a South African recipient are subject to VAT under Section 7(1)(c). Services used wholly to make taxable supplies are not imported services and no VAT is declared; vendors declare VAT in Field 12 only on the non-taxable portion. Partially exempt or non-vendor recipients cannot recover and face a cost.  _([VAT Act Section 7(1)(c)](https://www.sars.gov.za/wp-content/uploads/Ops/Guides/Legal-Pub-Guide-VAT404-VAT-404-Guide-for-Vendors.pdf))_
+- **Imported services treatment** -- Apply the imported-services decision above, including recipient residence, actual use, supplier-tax branch, section 14 exclusions, value and the current payment deadline.
 
 #### 5.6 Anti-avoidance -- entertainment
 
@@ -1154,9 +1176,9 @@ Monthly rent. If this is for a commercial office space where the landlord has op
 #### 6.5 Imported services -- partial exemption interaction
 
 **What it shows:** Payment for foreign digital services.
-**What's missing:** Whether the vendor has any exempt income that blocks full input tax recovery on imported services.
-**Conservative default:** Self-assess output and input at 15% (net zero for fully taxable).
-**Question to ask:** "Does the business have any exempt income (residential rent, financial services)? If yes, the imported services input tax recovery may be limited."
+**What's missing:** Supplier-tax status and the actual non-taxable-use portion of this service, with section 14 exclusions checked.
+**Conservative default:** Hold classification until the imported-services decision inputs are established; do not invent offsetting tax entries.
+**Question to ask:** "Where and for what purpose is this particular service used; what portion is non-taxable; does the supplier correctly charge SA VAT?"
 
 #### 6.6 Motor vehicle -- is it a "motor car" as defined?
 
@@ -1180,7 +1202,7 @@ B. INPUT TAX
   B1. Standard-rated purchases (net)           ___________
   B2. Input tax at 15% (B1 × 15/115)           ___________
   B3. Import VAT (SAD500)                      ___________
-  B4. Imported services input (self-assessed)  ___________
+  B4. Supplier-charged VAT, if eligible (no self-created input) ___
   B5. Blocked input (entertainment, motor cars) ___________
   B6. Net input tax (B2+B3+B4 − B5)            ___________
 
@@ -1193,7 +1215,7 @@ REVIEWER FLAGS:
   [ ] Tax invoices (Section 20) confirmed for all input claims?
   [ ] Entertainment and motor car inputs correctly blocked?
   [ ] Export evidence held for zero-rated supplies?
-  [ ] Imported services self-assessed (output = input)?
+  [ ] Imported-services definition, exclusions, use and supplier tax checked?
   [ ] Basic foodstuffs correctly zero-rated?
   [ ] Rent -- landlord VAT invoice confirmed?
 ```
@@ -1237,7 +1259,7 @@ SOUTH AFRICA VAT ONBOARDING -- MINIMUM QUESTIONS
 6. Does the business provide entertainment as its primary service?
    (Determines whether entertainment input tax is blocked)
 7. Are any vehicles used exclusively for business goods transport?
-8. Imported services (Google, Microsoft, etc.) -- confirm for self-assessment
+8. Foreign services: invoice, supplier status, residence, use split and dates?
 9. Prior period credit/refund amount to carry forward?
 ```
 
@@ -1270,7 +1292,7 @@ SOUTH AFRICA VAT ONBOARDING -- MINIMUM QUESTIONS
 - [ ] All tax invoices Section 20 compliant
 - [ ] Entertainment and motor car inputs blocked
 - [ ] Export zero-rating supported by evidence
-- [ ] Imported services self-assessed
+- [ ] Imported-services decision completed; no matching self-created input
 - [ ] Basic foodstuffs correctly split from 15% items
 - [ ] Prior period credit carried forward
 
@@ -1290,7 +1312,7 @@ SOUTH AFRICA VAT ONBOARDING -- MINIMUM QUESTIONS
 - NEVER allow input tax on motor cars (passenger vehicles) used for mixed purposes
 - NEVER zero-rate exports without evidence (customs documents, foreign payment records)
 - NEVER allow input tax from a non-VAT-registered supplier
-- NEVER self-assess imported services without recording both output and input in the same period
+- NEVER create matching input tax merely because imported-services VAT is payable. Establish the imported-services definition and report only the liability actually due.
 - NEVER present calculations as definitive -- direct to a CA(SA) or registered tax practitioner
 - NEVER claim input on the supply of a motor car as defined, unless within s 17(2)(c) exception
 - NEVER claim input on entertainment unless vendor is in the entertainment trade or supply is employee subsistence
@@ -1336,6 +1358,16 @@ expected:
 6. SARS, Public Notice 1461, GG 45396, 29 October 2021 (s 210(2) list for natural persons; income tax returns only), read 2026-11-03 -- https://www.sars.gov.za/wp-content/uploads/Legal/SecLegis/LSec-TAdm-PN-2021-05-Notice-1461-GG-45396-Incidences-of-non-compliance-by-a-person-in-terms-of-section-2102-29-October-2021.pdf
 7. SARS, VAT 404 Guide for Vendors, Issue 15, chapter 11 (11.1 to 11.3, penalties and interest) only, read 2026-11-03 -- https://www.sars.gov.za/wp-content/uploads/Ops/Guides/Legal-Pub-Guide-VAT404-VAT-404-Guide-for-Vendors.pdf
 8. SARS, tax periods for VAT vendors (categories A to E), re-read 2026-11-03 -- https://www.sars.gov.za/types-of-tax/value-added-tax/tax-periods-for-vat-vendors/
+
+9. VAT Act 89 of 1991, original Government Gazette 13307 (12 June 1991), section 1 imported-services definition (PDF page 10), section 9(1) (page 20), section 14(2)–(5) and section 15 (page 31): actually read 2026-12-08 in the existing normal browser after the exact original web URL returned InternalError. This is the original Act, **not a current consolidation**; unchanged points checked against the SARS materials below. No current registration thresholds or old fixed-property six-month rule inferred from it -- https://www.gov.za/sites/default/files/gcis_document/201505/act-89-1991s.pdf
+10. SARS VAT 404 Issue 15, 5.2.1–5.2.6 and 12.3.1–12.3.5, actually read 2026-12-08; the non-vendor 30-day sentence is superseded by source 11 -- https://www.sars.gov.za/wp-content/uploads/Ops/Guides/Legal-Pub-Guide-VAT404-VAT-404-Guide-for-Vendors.pdf
+11. Tax Administration Laws Amendment Act 43 of 2024, section 9, Gazette 51827: 30 changed to 60 days; actual section and assent/publication header read 2026-12-08 -- https://www.sars.gov.za/wp-content/uploads/Legal/AmendActs/Legal-LPrim-AA-2024-03-Tax-Administration-Laws-Amendment-Act-43-of-2024-GG-51827-24-December-2024.pdf
+12. SARS electronic-services FAQ Issue 4, questions 6–7 and 70–72, actual relevant text read 2026-12-08: supplier/recipient distinction, payment route, R100 exception, current 60-day branch and valuation -- https://www.sars.gov.za/wp-content/uploads/Ops/Guides/Legal-Pub-FAQs-VAT02-FAQs-VAT-on-Supplies-of-Electronic-Services.pdf
+13. SARS VAT Connect Issue 19 (June 2025), imported-services amendment and electronic-services regulation scope, actual text read 2026-12-08 -- https://www.sars.gov.za/businesses-and-employers/my-business-and-tax/vat-connect-issue-19-june-2025/
+
+14. GN 5993, Gazette 52293, electronic-services Regulations, commencement and regulations 1–2 including 2(d), actual entire operative English text read 2026-12-08 -- https://www.sars.gov.za/wp-content/uploads/Regulations/Legal-LSec-R-2025-02-Notice-5993-GG-52293-Regulations-Electronic-Services-14-March-2025.pdf
+
+Not yet confirmed: the complete merged Guide has not passed a whole-Guide claim review. The imported-services/timing correction does not validate other retained thresholds, supplier classifications, adjustments or worked examples. The `needs_sources` hold stays in place until those claims are closed.
 
 > Contributed by Werner Britz, CA(SA).
 
