@@ -2,11 +2,11 @@
 name: za-capital-gains-tables
 description: >
   Year-keyed South African capital gains tax tables for natural persons, for the years of assessment 2023 to 2027, with the current year being the 2027 year of assessment (1 March 2026 to 28 February 2027, written 2026/27). Holds the annual exclusion, the exclusion in the year of death, the primary residence exclusion, the small business asset exclusion and its market value limit, the maximum effective CGT rates by type of taxpayer, and the tax-free investment annual and lifetime limits with the 40% charge on excess contributions, each row linked to the SARS page it was read on. Use for any South African CGT exclusion or effective rate lookup, primary residence disposal, deceased estate, small business disposal at 55 or older, or tax-free savings account limit question, current or prior year.
-version: 1.0
+version: 1.1
 jurisdiction: ZA
 tax_year: 2026
 tax_year_notes: "2026-27, the 2027 year of assessment (1 March 2026 to 28 February 2027); prior years 2023 to 2026 kept for disposals in those years"
-last_updated: 2026-11-14
+last_updated: 2026-12-08
 depends_on:
   - workflow-base
 category: international
@@ -18,7 +18,7 @@ type: rates-card
 
 # South Africa: capital gains tax tables for natural persons, years of assessment 2023 to 2027
 
-Year-keyed CGT exclusions and effective rates for **natural persons and special trusts**, plus the tax-free investment limits. Data only: this file does not compute a gain and does not set out base cost rules (see `za-capital-gains`). An accountant-approved file with the same job exists: `capital-gains-tax-rate-tables-2023-to-2027`. Where the two ever differ, the SARS page linked on the row decides.
+Year-keyed CGT exclusions for **natural persons**, taxpayer-specific effective rates and tax-free investment limits. For annual and primary-residence relief, the Eighth Schedule’s special trust definition refers only to section1(a); the40% inclusion rule in paragraph10 refers instead to special trusts as defined in section1. Equal inclusion rates do not confer equal relief eligibility. Data only: this file does not compute a gain and does not set out base cost rules (see `za-capital-gains`). An accountant-approved file with the same job exists: `capital-gains-tax-rate-tables-2023-to-2027`. Where the two ever differ, the SARS page linked on the row decides.
 
 **Current year:** the 2027 year of assessment, 1 March 2026 to 28 February 2027 (commonly written 2026/27).
 
@@ -70,7 +70,7 @@ Not covered: base cost; roll-overs; the inclusion rate computation for companies
 | Companies | 21.6% | 21.6% | 21.6% | 21.6% | 21.6% | same |
 | Other trusts | 36% | 36% | 36% | 36% | 36% | same |
 
-The 18% for individuals is the 40% inclusion rate (para 10) applied to the 45% top marginal rate. SARS publishes the effective rate on this page, not the inclusion rate.
+The18%maximum is40%inclusion times45%topmarginalrate. Current paragraph10(1), actuallyread8December2026, expressly states40%fornaturalpersons and specialtrusts asdefinedinsection1;80%intheotherordinarycase. Do not confuse inclusion with an effective rate or extend annual/residence relief to every specialtrust.
 
 ### Tax-free investments (s 12T)
 
@@ -128,6 +128,9 @@ expected:
 
 ## Sources
 
+**Additional current-law proof,8December2026:** ordinary-year2027CGTamounts have their OWN temporary Budget effect under EighthSchedule5(3),45(1A),57(7), not merely normal-tax section5. TreasuryBudgetReview2026printedpage41/Table4.6 announces50k/440k/3m/2.7m/15m effective1March2026. The statutory powers apply for12months subject to Parliament passing implementing legislation within that period. Current paragraphs1/5/10/44–50/57 actuallyread in the SARS-linked consolidation (GG55220/19August2026); this closes the old40%literal-sourcegap and proves the ordinary-year mechanism. The short-yearaggregate remains distinct and held; no entireAct,TFIeligibility or actualtaxpayercase clearance. https://sars.mylexisnexis.co.za/#/content-view;domainId=1q9kf ; https://archive.treasury.gov.za/documents/National%20Budget/2026/review/FullBR.pdf#page=64
+
+
 | Source | URL | Read on |
 | --- | --- | --- |
 | SARS, Capital Gains Tax (CGT) rate page (updated 26 February 2026): read for the 2027 exclusions (R3,000,000 primary residence, R50,000 annual, R440,000 year of death, R2.7 million small business with R15 million limit) and the effective rates 2022 to 2027 | https://www.sars.gov.za/tax-rates/income-tax/capital-gains-tax-cgt/ | 2026-11-14 |
@@ -139,7 +142,7 @@ expected:
 | SARS, Budget Tax Guide 2026: read for the R46,000 tax-free limit and the 2026/27 CGT exclusions (cross-check) | https://www.sars.gov.za/budget-tax-guide-2026-online-version-for-printing/ | 2026-11-14 |
 | Taxation Laws Amendment Act 5 of 2026 (GG 54448, 1 April 2026): read for section 32 (paragraph 5(1) proviso, short years of assessment) | https://www.sars.gov.za/legal-lprim-aa-2026-03-taxation-laws-amendment-act-5-of-2026-gg-54448-1-april-2026/ | 2026-11-14 |
 
-Not yet confirmed: the 40% inclusion rate in para 10 (SARS rate pages publish only the 18% effective rate; the Act text did not open by script). How the R40,000 aggregate in the amended para 5(1) proviso (TLAA 5 of 2026 s 32) relates to the R50,000 annual exclusion for 2027: the amending Act prints R40,000, which may be a figure carried from before the increase; read the consolidated para 5 before applying it to a short year.
+Not yet confirmed / NON-USABLE: the short/split-year interaction of the R40,000 aggregate in the amended para 5(1) proviso (TLAA 5 of 2026 s 32) relates to the R50,000 annual exclusion for 2027: the amending Act prints R40,000, which may be a figure carried from before the increase; read the consolidated para 5 before applying it to a short year.
 
 ## Disclaimer
 

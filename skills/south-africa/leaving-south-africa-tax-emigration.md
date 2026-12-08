@@ -17,7 +17,7 @@ type: situation-rules
 
 **Why this corridor needs a guide.** South Africa's exit rules were rebuilt in 2021 and most emigrants' mental model has not caught up. **"Financial emigration" through the Reserve Bank no longer ends anything for tax.** SARS says it is "merely one factor" in deciding whether residence was broken. The modern exit is a **tax-residency** event with three parts: a **deemed disposal of worldwide assets** on the day before residency ends (the exit charge), a **three-year non-residency wait** before retirement annuity and preservation fund savings can be taken out, and a **SARS tax compliance gate** on moving money out. Meanwhile the largest group of all, South Africans abroad who remain resident under the legal tests and facts, remain **taxable on worldwide income**, with any applicable exemptions and treaty/credit relief, including the conditional R1.25 million foreign employment exemption that many misread as an exit.
 
-**Current-law limits (8 December 2026):** declaring cessation is evidence/procedure, not a choice that creates or postpones legal residence. Residence is decided by law and facts; a person need not have filed a form to have ceased. R1.25 million foreign employment relief is not the only possible exemption or treaty relief. The 2027 CGT monetary increases and short/split-year application, the complete section 9H exclusions, retirement components, treaty outcomes and any actual transfer clearance remain NON-USABLE pending their operative conditions. Worked exit amounts below are conditional illustrations and cannot be used to file or value an actual exit until those gaps are closed.
+**Current-law limits (8 December 2026):** declaring cessation is evidence/procedure, not a choice that creates or postpones legal residence. Residence is decided by law and facts; a person need not have filed a form to have ceased. R1.25 million foreign employment relief is not the only possible exemption or treaty relief. The ordinary-year CGT amount changes have specific temporary Budget effect under EighthSchedule5(3)/45(1A)/57(7), subject to implementing legislation within12months from1March2026. Short/split-year aggregate relief, retirement components, treaty outcomes and actual transfer clearance remain NON-USABLE pending their operative conditions. Worked exit amounts below are conditional illustrations and cannot be used to file or value an actual exit until those gaps are closed.
 
 ## Who this applies to
 
@@ -32,7 +32,7 @@ Out of scope: the destination country's rules (UK, Australia, Netherlands, US, U
 | Item | Figure, 2026/27 | Source |
 | --- | --- | --- |
 | Maximum effective CGT rate for individuals on the deemed disposal | 18% | https://www.sars.gov.za/tax-rates/income-tax/capital-gains-tax-cgt/ |
-| Annual CGT exclusion for individuals, YoA 2027 | SARS publishes R50,000; implementation and split/short-year aggregate remain held, NON-USABLE for an exit calculation | same |
+| Annual CGT exclusion for individuals, YoA 2027 | R50,000 for ordinary2027under5(3)temporaryBudgeteffect; split/short-year aggregate remains held, NON-USABLE for an actual exit calculation | same |
 | Physical presence test: days present in the year of assessment | more than 91 days in aggregate | https://www.sars.gov.za/faq/faq-how-do-i-know-that-i-fall-within-the-definition-of-a-resident/lapd-intr-in-2012-04-resident-definition-natural-person-physical-presence/ |
 | Physical presence test: each of the five preceding years | more than 91 days in aggregate in each | same |
 | Physical presence test: the five preceding years together | more than 915 days in aggregate | same |
@@ -64,7 +64,7 @@ Cessation is declared on the **Registration, Amendments and Verification form (R
 
 Subject to section 9H’s applicable conditions/exclusions, the individual deemed disposal is on the day **before** residency ends; the deemed reacquisition is on the cessation day. These are distinct dates, and current full asset exclusions remain held. SARS states the deemed disposal covers worldwide assets **excluding immovable property situated in South Africa**, which stays in the South African net and is taxed when actually sold (with s 35A withholding when a non-resident sells). Cash has no gain. Retirement fund interests follow their own rules (the three-year wait).
 
-**Do not assume everything else is in.** Section 9H has additional exclusions and qualifications, including qualifying assets effectively connected with a South African PE after cessation and specified employee-right/fund interests. The full current set is not established here: those classifications are NON-USABLE pending the current section and actual asset facts. An offshore share portfolio, crypto, foreign holiday home or private-company stake needs individual classification; a list of asset names does not prove a taxable deemed gain.
+**Section9H(4), current text actually read8December2026:** exceptions to9H(2)/(3) are SA immovable property; an asset effectively connected with the person's SA PE AFTER cessation; a qualifying8Bshare granted less than5years before cessation; a not-yet-vested8Cequity instrument; an8Amarketable-security acquisition right; and the value of interests in pension/pension-preservation/provident/provident-preservation/retirement-annuity funds. Paragraph(b)is deleted. The fund exception does not itself allow cash withdrawal. Classify each asset against its exact cross-reference; no automatic exception for property-company shares. Determine market value in the expenditure currency under9H(7), then establish the separate translation/computation rules. An offshore portfolio, crypto, holiday home or company stake cannot be resolved by its label alone. [Current9H](https://sars.mylexisnexis.co.za/#/content-view;domainId=0k9if).
 
 - **Value everything on the date.** A defensible market-value schedule matters most for a private-company stake; SARS challenges cheap valuations, and its tax compliance status for transfers asks for the detailed CGT calculation on the deemed disposal under s 9H(2).
 - **Liquidity beats surprise.** The charge is part of the return for the year residency ceased. A founder with a large paper gain and no cash should plan how to fund it.
@@ -196,6 +196,9 @@ expected:
 6. Have you filed every South African return to date, including since leaving?
 
 ## Sources
+
+Additional actual statutory reading8December2026: SARS-linked IncomeTaxAct consolidation headerGG55220/19August2026, whole9H(1)–(7) and selected EighthSchedule5/10/44–50/57. Ordinary-year2027temporaryCGTpowers and TreasuryBudgetReviewTable4.6 are now proved; short-year aggregate/treaty/actual taxpayer conditions remain held. https://sars.mylexisnexis.co.za/#/content-view;domainId=0k9if ; https://sars.mylexisnexis.co.za/#/content-view;domainId=1q9kf ; https://archive.treasury.gov.za/documents/National%20Budget/2026/review/FullBR.pdf#page=64
+
 
 | Source | URL | Read on |
 | --- | --- | --- |
