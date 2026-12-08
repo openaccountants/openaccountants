@@ -164,7 +164,7 @@ expected:
 
 ## Filing and payment
 
-- The employee claims on the ITR12 for the year of assessment (filing season dates: `za-income-tax`). The exempt amount flows from the foreign service codes on the IRP5; check that the certificate shows the remuneration in full under 3651 or 3652 before filing.
+- The employee claims on the ITR12 for the year of assessment (filing season dates: `za-income-tax`). The exempt amount flows from the foreign service codes on the IRP5; for resident remuneration potentially qualifying under s 10(1)(o)(ii), apply the 2027 guide’s direction to 3651, not 3652; establish the correct subtype for any other income and reconcile the full certificate before filing.
 - The s 6quat credit is claimed on the ITR12 with proof of the foreign tax paid.
 - Keep the travel record, the work-day schedule and the window chosen, for five years.
 
@@ -185,7 +185,7 @@ expected:
 | SARS 2027 certificate codes guide revision 14: actual income codes 3602/3652 exclusion and direction to 3651, pages 6–7; no full BRS/schema validation | https://www.sars.gov.za/wp-content/uploads/Ops/Guides/PAYE-AE-06-G06-Guide-for-Codes-Applicable-to-Employees-Tax-Certificates-2027-External-Guide.pdf | 2026-12-08 |
 | SARS, Foreign Employment Income Exemption page: read for the 183 and 60 full day tests, the R1.25 million cap from years of assessment commencing on or after 1 March 2020, the public sector and contractor exclusions, s 6quat and the Fourth Schedule para 10 directive | https://www.sars.gov.za/individuals/tax-during-all-life-stages-and-events/foreign-employment-income-exemption/ | 2026-11-14 |
 | SARS Interpretation Note 16 (Issue 4), 28 June 2021, Exemption from income tax: foreign employment income: read for paras 4.1 to 4.3 (qualifying remuneration, full day definition, 183 and 60 day periods, transit days) and the R1.25 million cap | https://www.sars.gov.za/lapd-intr-in-2012-16-exemption-foreign-employment-income/ | 2026-11-14 |
-| SARS, PAYE-AE-06-G06 Guide for Codes Applicable to Employees Tax Certificates 2026: Historical read, interpretation superseded by the 2027 guide above; NOT current support for codes 3651 and 3652 (foreign services income, taxable and non-taxable including s 10(1)(o)(ii)) | https://www.sars.gov.za/wp-content/uploads/Ops/Guides/PAYE-AE-06-G06-Guide-for-Codes-Applicable-to-Employees-Tax-Certificates-2026-External-Guide.pdf | 2026-11-14 |
+| SARS, PAYE-AE-06-G06 Guide for Codes Applicable to Employees Tax Certificates 2026: Historical 2026 guide read; previous interpretation of 3652 as including s 10(1)(o)(ii) was incorrect and is superseded by the 2027 correction above | https://www.sars.gov.za/wp-content/uploads/Ops/Guides/PAYE-AE-06-G06-Guide-for-Codes-Applicable-to-Employees-Tax-Certificates-2026-External-Guide.pdf | 2026-11-14 |
 
 Not yet confirmed: the ITR12 field numbers the earlier version of this file named (4041 for the s 10(1)(o)(ii) claim, 4033 for the ships exemption, 4259 for foreign income not on a South African IRP5, and 4587 as an information code). They were not found on a SARS page opened today (the IRP5 codes guide lists 4587 only as a code applicable from the 2021 year of assessment); read the current ITR12 comprehensive guide before naming a field.
 
