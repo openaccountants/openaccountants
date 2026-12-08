@@ -83,7 +83,7 @@ A ring-fenced loss is carried forward and may be set off only against income fro
 ### Step 5: section 20 for context
 
 - Section 20(1) addresses trade income, but section 20(2A) expressly extends the rules for a person **other than a company** to income otherwise than from a trade and prevents loss of carry-forward merely because no income arose in a year, subject to the statutory provisos. It does not impose the blanket current-year-trade condition previously attributed to it. Apply section 20A’s same-trade restriction where it attaches; also check foreign-trade-loss, retirement/severance and sequestration restrictions before an actual set-off.
-- Companies are separately limited, for years of assessment ending on or after 31 March 2023: the balance of assessed loss set off is capped at the **higher of R1 million and 80%** of taxable income before the set-off. From years ending on or after 31 December 2024 the cap does not apply to a company that has taken steps to liquidate, wind up or deregister under s 41(4) and not withdrawn them. This cap does not apply to natural persons.
+- Companies are separately limited, for years of assessment ending on or after 31 March 2023: the balance of assessed loss set off is capped at the **higher of R1 million and 80%** of taxable income before the set-off. From years ending on or after 31 December 2024 the cap does not apply to a company that has taken steps to liquidate, wind up or deregister under s 41(4) and those steps have not been withdrawn or invalidated so that the company will not be liquidated, wound up or deregistered. This cap does not apply to natural persons.
 
 ## Boundary and exception table
 

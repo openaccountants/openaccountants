@@ -101,7 +101,7 @@ Worked dates for a 28 February 2027 year end: first payment by 31 August 2026, s
 - **Underestimating, taxable income R1 million or less (para 20(1)(b)).** A penalty applies if the final estimate is below 90% of actual taxable income and also below the basic amount: 20% of the difference between the lesser of the tax on 90% of taxable income and the tax on the basic amount, and the employees' and provisional tax paid by year end.
 - The para 20 penalty is reduced by any para 27(1) late-payment penalty on the second payment (para 20(2B)). SARS may remit it if the estimate was seriously calculated and not deliberately or negligently understated (para 20(2)).
 - **Interest:** apply the dated Tables 1/2 above and the actual tax category; 10.25% is not the current universal rate. Late provisional tax payments carry interest under ITA s89bis(2); a shortfall on assessment carries interest under s89quat(2) from the effective date.
-- **Fixed administrative penalty (TAA ss210–211)** applies to non-compliance listed in a Commissioner public notice, other than late payment that carries a percentage penalty. The amount depends on the company's assessed loss or taxable income for the preceding year:
+- **Fixed administrative penalty (TAA ss210–211)** applies to non-compliance listed in a Commissioner public notice, excluding the specified percentage-based payment penalties, non-compliance already subject to an understatement penalty, and reportable-arrangement/mandatory-disclosure penalties. The amount depends on the company's assessed loss or taxable income for the preceding year:
 
   | Preceding year | Penalty a month |
   |---|---|

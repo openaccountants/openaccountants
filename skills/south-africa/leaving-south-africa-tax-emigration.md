@@ -46,7 +46,7 @@ Out of scope: the destination country's rules (UK, Australia, Netherlands, US, U
 | Estate duty on residents' estates and non-residents' South African property | 20% on the first R30 million of dutiable value, 25% above R30 million | same |
 | Estate duty basic deduction | R3.5 million | same |
 | Interest on late or underpaid tax | Table 1 publishes 10.25% for March–August 2026, 10.50% from September until changed; establish category/accrual | https://www.sars.gov.za/wp-content/uploads/Legal/Rates/Legal-Pub-IRT-01-Interest-Rates-Table-1.pdf |
-| Fixed administrative penalty for an outstanding return | R250 to R16,000 a month, by taxable income, up to 35 months | https://www.sars.gov.za/individuals/what-if-i-do-not-agree/admin-penalty/ |
+| Fixed administrative penalty | Section 210 public-notice gateway/exclusions; section 211 preceding-year assessed-loss/taxable-income bands R250–R16,000, special classifications and 35/47-month notice/address branches. Actual incidence/remission held | https://sars.mylexisnexis.co.za/#/content-view;domainId=lo2je |
 
 ## The base
 
@@ -89,9 +89,9 @@ Subject to section 9H’s applicable conditions/exclusions, the individual deeme
 
 ## Penalties and interest
 
-- An outstanding return attracts a fixed administrative penalty of R250 to R16,000 a month, set by taxable income, recurring each month for up to 35 months (s 210 of the Tax Administration Act). Filing the return stops further penalties. Disputes start with a Request for Remission.
+- Fixed administrative penalties require non-compliance listed in a Commissioner’s public notice and all section 210 exclusions. Section 211 uses preceding-year assessed loss/taxable income bands R250–R16,000, with special entity classifications and unknown-income adjustment. Recurrence is monthly or part-month after the one-month trigger: the current-address/deliverable-assessment branch is limited to 35 months from assessment; the no-current-address/unable-to-deliver branch to 47 months after non-compliance. Establish the actual notice, assessment, remedy date and any remission; filing does not erase a penalty already imposed. [Sections 210–211](https://sars.mylexisnexis.co.za/#/content-view;domainId=ko2je).
 - Use Table 1’s dated periods above for the applicable tax category; do not apply 10.25% universally to a current late-tax period. Full accrual/remission conditions remain held.
-- Understatement penalties for an undeclared exit charge or undeclared worldwide income are percentage-based and depend on behaviour; voluntary disclosure before SARS starts an audit reduces them. The percentages were not reread today (see Not yet confirmed).
+- Understatement penalties require the current sections 221–223 definitions, highest applicable behaviour percentage and statutory shortfall base. Qualifying voluntary-disclosure columns differ before/after notification; a voluntary approach alone does not award relief. Act 4 of 2026 changed the bona fide inadvertent error rule: section 223(3)(a) now requires remission for a **substantial understatement** caused by that error, rather than a general current exemption from every understatement penalty. Actual behaviour, earlier-event transition, voluntary-disclosure eligibility and remission remain NON-USABLE until established. [Current sections 221–223](https://sars.mylexisnexis.co.za/#/content-view;domainId=xo2je).
 
 ## Cross-border points
 
@@ -197,6 +197,8 @@ expected:
 
 ## Sources
 
+Current TAA sections 210–211 and 221–223 were actually read on 2026-12-08, together with Act 4 of 2026 sections 20–21/26(2). This corrects the older blanket 35-month/bona-fide shorthand; no actual penalty assessment or relief is certified.
+
 Additional actual statutory reading8December2026: SARS-linked IncomeTaxAct consolidation headerGG55220/19August2026, whole9H(1)–(7) and selected EighthSchedule5/10/44–50/57. Ordinary-year2027temporaryCGTpowers and TreasuryBudgetReviewTable4.6 are now proved; short-year aggregate/treaty/actual taxpayer conditions remain held. https://sars.mylexisnexis.co.za/#/content-view;domainId=0k9if ; https://sars.mylexisnexis.co.za/#/content-view;domainId=1q9kf ; https://archive.treasury.gov.za/documents/National%20Budget/2026/review/FullBR.pdf#page=64
 
 
@@ -212,7 +214,7 @@ Additional actual statutory reading8December2026: SARS-linked IncomeTaxAct conso
 | SARS, Admin Penalty page: read for the R250 to R16,000 monthly fixed penalty, the 35-month maximum and the Request for Remission | https://www.sars.gov.za/individuals/what-if-i-do-not-agree/admin-penalty/ | 2026-11-14 |
 | SARS, Filing Season page: read for the 2026 individual filing season (13 July to 23 October 2026, provisional taxpayers to 22 January 2027) | https://www.sars.gov.za/types-of-tax/personal-income-tax/filing-season/ | 2026-11-14 |
 
-Not yet confirmed: the actual application of the current section 9H(4) exclusions listed above to each asset, its value, expenditure currency and gain computation; the statutory list itself was read on 8 December 2026. The understatement penalty percentages under the Tax Administration Act were not reread today. The earlier version of this file said the South Africa and UAE treaty cuts dividends tax to 10% and 5%: the treaty text was not opened today, so that figure is removed until it is read.
+Not yet confirmed: the actual application of the current section 9H(4) exclusions listed above to each asset, its value, expenditure currency and gain computation; the statutory list itself was read on 8 December 2026. Current sections 221–223 were read on 2026-12-08; actual penalty behaviour/base, voluntary-disclosure eligibility and remission have not been established for a taxpayer. The earlier version of this file said the South Africa and UAE treaty cuts dividends tax to 10% and 5%: the treaty text was not opened today, so that figure is removed until it is read.
 
 ---
 *Built for the OpenAccountants migration desk. South Africa's modern exit is honest about its price: one valuation day, one charge, three waiting years, and a compliance record that becomes the passport for every rand that follows you. The people who suffer on this corridor are almost never the ones who declared; they are the ones who assumed leaving was something that happened to them.*
