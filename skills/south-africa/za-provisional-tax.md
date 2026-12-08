@@ -21,15 +21,19 @@ domain: income-tax
 
 **Scope:** ordinary individual year of assessment 2027, 1 March 2026 to 28 February 2027. The original case inputs and historical dates are retained; do not roll a 2024 start/cessation case into 2027 silently.
 
-**Paragraph 20 implementation HELD:** B33—2026 proposes a R1.8 million gateway, with clause 3(2) making only clauses 3(1)(a)/(b) retrospective to years commencing on or after 1 March 2026. SARS still lists it as a Bill. Current enactment and all relevant commencement provisions are unproved. Every R1.8 million branch below is conditional and NON-USABLE for an actual penalty or safe-harbour conclusion.
+**Paragraph 20 implementation HELD:** B33-2026 proposes a R1.8 million gateway, with clause 3(2) making only clauses 3(1)(a)/(b) retrospective to years commencing on or after 1 March 2026. SARS still lists it as a Bill. Current enactment and all relevant commencement provisions are unproved. Every R1.8 million branch below is conditional and NON-USABLE for an actual penalty or safe-harbour conclusion.
 
-Late-payment change HELD: B33—2026 clause 3 proposes a one-month payment-deeming rule with distinct commencement provisions. No enacted automatic 20% charge from 25 February 2026, or for a one-day delay, is established. Keep ordinary late-payment, underestimation, interest, offset and remission questions separate.
+Late-payment change HELD: B33-2026 clause 3 proposes a one-month payment-deeming rule with distinct commencement provisions. No enacted automatic 20% charge from 25 February 2026, or for a one-day delay, is established. Keep ordinary late-payment, underestimation, interest, offset and remission questions separate.
 
 **Payment order.** Let A be normal tax on estimated annual taxable income after the applicable section 6 rebates and section 6A/6B medical credits. First payment: **A/2 − employees' tax for the first six months − qualifying section 6quat credit proved payable by the end of that period**. PAYE is deducted after halving, not before. Second payment: full-year A less eligible full-year PAYE/foreign credit and the first provisional amount actually paid. Section 6quin is not an available current credit. Actual period-specific credits, payment dates, short years and residence splits must be established. [SARS provisional guide, revision 28, section 9](https://www.sars.gov.za/wp-content/uploads/Ops/Guides/GEN-PT-01-G01-Guide-for-Provisional-Tax-External-Guide.pdf#page=7).
 
-**Basic amount.** Use the eligible latest preceding assessed year, the notice-availability/14-day condition and statutory exclusions. The escalation trigger is an estimate made **more than 18 months after the end of that assessed year**, not an assessment notice 14 months old. Escalation is **simple 8% per applicable year**, not compounding; the SARS illustration is R195,000 + R195,000 x 8% x 4 = R257,400. The notice's issue date and assessed year's end are different inputs. A first year or prior loss is not a licence for an unsupported nil estimate. [SARS guide section 5](https://www.sars.gov.za/wp-content/uploads/Ops/Guides/GEN-PT-01-G01-Guide-for-Provisional-Tax-External-Guide.pdf#page=5).
+**Basic amount.** Paragraph 19(1)(d)/(e) uses the latest preceding assessed year for which the relevant assessment notice was **issued at least 14 days before the estimate is submitted**. Subtract taxable capital gains; the taxable portion of retirement fund lump-sum benefits, withdrawal benefits and severance benefits, subject to the paragraph (eA) gross-income exception; and other paragraph (d) gross-income termination amounts. The escalation trigger is an estimate made **more than 18 months after the end of that assessed year**. Increase the resulting basic amount by **simple 8% per annum from that assessed year end to the end of the target year**, not from the notice date and not compounded. Paragraph 19(1)(c)'s basic-amount minimum applies to the **first-period** estimate unless circumstances justify a lower estimate; the second-period paragraph 20 test is separate. No prior assessment or a prior loss authorises an unsupported nil current-year estimate. [Current Fourth Schedule, paragraphs 19–21](https://sars.mylexisnexis.co.za/#/content-view;domainId=xq9kf).
 
-**Penalty payment base.** Once the applicable paragraph 20 gateway and trigger are proved, the percentage penalty compares the statutory tax benchmark with qualifying PAYE/provisional tax **actually paid by the deadline**, not automatically with tax on the submitted estimate. The lower-income branch uses the lesser of the tax on 90% of actual taxable income and tax on the valid basic amount; the higher branch uses tax on 80% of actual taxable income. Apply the actual payment-credit, late-payment-offset and remission rules. Neither formula establishes a penalty without the gateway and payment facts. [SARS guide section 14](https://www.sars.gov.za/wp-content/uploads/Ops/Guides/GEN-PT-01-G01-Guide-for-Provisional-Tax-External-Guide.pdf#page=17).
+**Current printed paragraph 20 and the Bill are separate.** The current consolidation still uses **R1 million**: above it, an estimate below 80% of actual taxable income triggers paragraph 20(1)(a); at or below it, paragraph 20(1)(b) requires an estimate below **both** 90% of actual taxable income **and** the valid basic amount. Meeting either lower-branch estimate limb prevents that underestimation trigger under the current text. It does not prove payment or remove a separate late-payment liability. B33-2026 proposes R1.8 million and a payment-deeming provision; its final enactment and commencement remain unproved here. Do not apply the proposed gateway or deeming rule as enacted law.
+
+**Penalty amount after a trigger.** Under current paragraph 20, compare the tax benchmark (after statutory rebates) with employees' tax and provisional tax **paid by year end**, not tax on the estimate. The lower branch uses the lesser of tax on 90% of actual taxable income and tax on the valid basic amount; the higher branch uses tax on 80% of actual taxable income. Exclude the specified retirement lump-sum/withdrawal and severance benefits. The penalty is 20% of the resulting statutory shortfall. Paragraph 20(2B) reduces it by a paragraph 27(1) penalty for the **second** payment; it is not a blanket offset for every penalty. Paragraph 20(2) permits discretionary full/partial remission for an estimate seriously calculated with relevant factors and no deliberate or negligent understatement. Paragraph 27(1) separately imposes **10% of unpaid provisional tax** when the statutory payment period is missed, under TAA Chapter 15. Actual liability requires payment records, the applicable enacted version and any remission decision.
+
+**Missing estimate and short years.** Subject to the Commissioner's estimate power, paragraph 19(6) deems a nil estimate if none is submitted by four months after year end. This is a penalty exposure, not permission to choose zero. Paragraph 20(2C) allows discretionary remission if the failure was not intended to evade or postpone provisional or normal tax. Paragraph 21(1A) removes the first payment where the **actual year of assessment does not exceed six months**. Starting a business in October does not itself shorten an individual's ordinary March–February assessment year. [Current Fourth Schedule, paragraphs 19–21, 27](https://sars.mylexisnexis.co.za/#/content-view;domainId=xq9kf).
 
 **Ordinary February-year dates:** first payment 31 August 2026; second payment **26 February 2027**, the preceding business day because 28 February is Sunday; optional top-up date 30 September 2027. Confirm any exceptional assessment period, public holiday or SARS extension before applying these dates. A top-up can reduce interest; it does not rewrite second-period facts or remove a penalty automatically.
 
@@ -53,7 +57,7 @@ Late-payment change HELD: B33—2026 clause 3 proposes a one-month payment-deemi
 - **First period due** — 31 August  _(Fourth Schedule para 21)_
 - **Second period due** — 28/29 February  _(Fourth Schedule para 21)_
 - **Third period (voluntary)** — 30 September  _(Fourth Schedule para 23A)_
-- **Underestimation threshold (<= R1M)** — The AND logic in the skill is correct as a description of the penalty TRIGGER. Para 20(1)(b) imposes the penalty only where BOTH conditions are breached: estimate < 90% of actual AND estimate < basic amount. To AVOID penalty, the taxpayer needs EITHER condition met. In practice, paying at least the basic amount is the easy route and the 90% rule is largely irrelevant - it only matters where the taxpayer deliberately estimates BELOW the basic amount (for instance, a genuine drop in income from prior year) and needs a fallback. Two corrections remain: (1) threshold moves from R1m to R1.8m [PROPOSED; gateway held] for years of assessment commencing on or after 1 March 2026 (Budget 2026); (2) the skill's phrasing "90% of actual AND >= basic amount" is ambiguous - it reads as a single composite test where the >= sign attaches to the basic amount. Clearer rewrite: "Penalty applies if estimate < 90% of actual income AND estimate < basic amount. To avoid penalty: estimate >= basic amount (safe harbour), or estimate >= 90% of actual."  _(Fourth Schedule para 20(1)(b); SARS Budget 2026 Tax Guide; SARS Guide to Provisional Tax; SARS IN 1 (Provisional Tax Estimates))_
+- **Underestimation threshold (<= R1M)** — The AND logic in the skill is correct as a description of the penalty TRIGGER. Para 20(1)(b) imposes the penalty only where BOTH conditions are breached: estimate < 90% of actual AND estimate < basic amount. To AVOID penalty, the taxpayer needs EITHER condition met. In practice, estimating at least the valid basic amount meets one lower-branch limb and the 90% rule is largely irrelevant - it only matters where the taxpayer deliberately estimates BELOW the basic amount (for instance, a genuine drop in income from prior year) and needs a fallback. Two corrections remain: (1) threshold moves from R1m to R1.8m [PROPOSED; gateway held] for years of assessment commencing on or after 1 March 2026 (Budget 2026); (2) the skill's phrasing "90% of actual AND >= basic amount" is ambiguous - it reads as a single composite test where the >= sign attaches to the basic amount. Clearer rewrite: "Penalty applies if estimate < 90% of actual income AND estimate < basic amount. To avoid penalty: estimate >= basic amount (safe harbour), or estimate >= 90% of actual."  _(Fourth Schedule para 20(1)(b); SARS Budget 2026 Tax Guide; SARS Guide to Provisional Tax; SARS IN 1 (Provisional Tax Estimates))_
 - **Underestimation threshold (> R1M)** — Threshold raised to R1.8m [PROPOSED; gateway held] for years of assessment commencing on or after 1 March 2026. Above the threshold, no basic-amount safe harbour: the estimate must be at least 80% of actual to avoid penalty. Para 20(1)(a) applies.  _(Fourth Schedule para 20(1)(a); SARS Budget 2026 Tax Guide)_
 - **Penalty rate** — 20% of shortfall  _(Fourth Schedule para 20)_
 - **Interest rate (s89quat)** -- Apply the dated Table 1/Table 2 controls above. 10.25%/6.25% are March–August 2026 figures, not current universal rates; 10.50%/6.50% are the published September rates until changed. Full accrual and category conditions remain required.
@@ -65,7 +69,7 @@ Update after sign-off.
 
 - **Is client a provisional taxpayer?** — Receives income not subject to PAYE?  _(Fourth Schedule para 1)_
 
-- **Prior year taxable income** -- Use the basic-amount control above: eligible latest preceding assessment, statutory exclusions, 14-day notice condition, and simple 8% escalation only after the 18-month assessed-year-end gate.
+- **Prior year taxable income** -- Use the basic-amount control above: eligible latest preceding assessment, statutory exclusions, assessment notice issued at least 14 days before submission, and simple 8% escalation only after the 18-month assessed-year-end gate.
 
 - **PAYE credits?** — Offset against provisional tax  _(Fourth Schedule para 21)_
 - **Expected taxable income above R1,000,000?** — R1.8m [PROPOSED; gateway held] from 1 March 2026.  _(Fourth Schedule para 20; SARS Budget 2026)_
@@ -79,18 +83,18 @@ Update after sign-off.
 - **NEVER present provisional tax as a separate tax - it is a prepayment** — NEVER present provisional tax as a separate tax - it is a prepayment
 - **NEVER compute penalties without both estimate AND actual** — NEVER compute penalties without both estimate AND actual
 - **NEVER use outdated SARS interest rates** — NEVER use outdated SARS interest rates  _(TAA s 187)_
-- **MISSING prohibition: late payment** -- Late-payment change HELD: B33—2026 clause 3 proposes a one-month payment-deeming rule with distinct commencement provisions. No enacted automatic 20% charge from 25 February 2026, or for a one-day delay, is established. Keep ordinary late-payment, underestimation, interest, offset and remission questions separate.
+- **MISSING prohibition: late payment** -- Late-payment change HELD: B33-2026 clause 3 proposes a one-month payment-deeming rule with distinct commencement provisions. No enacted automatic 20% charge from 25 February 2026, or for a one-day delay, is established. Keep ordinary late-payment, underestimation, interest, offset and remission questions separate.
 - **Self-employed / sole proprietor** — YES  _(Fourth Schedule para 1)_
 - **Freelancer / contractor** — YES  _(Fourth Schedule para 1)_
 - **Rental income recipient** -- Apply paragraph 1 and the no-business/normal-tax-threshold or specified R30,000 tests. Rent above a label-specific threshold is not itself conclusive.
 - **Director receiving director's fees** -- Determine executive/non-executive status, residence, common-law employment and the applicable Fourth Schedule/BGR40 conditions. Resident-NED classification and the VAT enterprise/turnover gateway remain held; do not infer provisional status, no PAYE or VAT registration from a fee label alone. Route unresolved current conditions to a partner accountant.
-- **Salaried employee ONLY (all PAYE)** -- The provisional-taxpayer exclusion is in paragraph 1: first require no income from carrying on a business, then test the relevant normal-tax threshold OR the specified taxable-income R30,000 alternative. A salary, rental label or gross receipt alone does not settle it.
+- **Salaried employee ONLY (all PAYE)** -- For the natural-person exclusion in paragraph 1, first require no income from carrying on any business. Then test either total taxable income not exceeding the applicable normal-tax threshold, or taxable income from interest, dividends, foreign dividends, letting fixed property and remuneration from an employer not registered under paragraph 15 not exceeding R30,000. The R30,000 measure is specified taxable income, not gross receipts. Salary or rental labels alone do not establish the full test.
 - **Under 65, taxable income <= R95,750** — R99,000 for 2026/27. The threshold matches the income tax threshold.  _(Income Tax Act s 6)_
-- **Exemption (additional)** -- The provisional-taxpayer exclusion is in paragraph 1: first require no income from carrying on a business, then test the relevant normal-tax threshold OR the specified taxable-income R30,000 alternative. A salary, rental label or gross receipt alone does not settle it.
+- **Exemption (additional)** -- For the natural-person exclusion in paragraph 1, first require no income from carrying on any business. Then test either total taxable income not exceeding the applicable normal-tax threshold, or taxable income from interest, dividends, foreign dividends, letting fixed property and remuneration from an employer not registered under paragraph 15 not exceeding R30,000. The R30,000 measure is specified taxable income, not gross receipts. Salary or rental labels alone do not establish the full test.
 - **First (IRP6): first 6 months, 31 Aug** -- Compute annual A net of rebates/medical credits, halve A, THEN subtract the full eligible six-month PAYE and period-qualified section 6quat credit. Do not halve PAYE. Ordinary 2027 first date is 31 August 2026.
-- **Second (IRP6): full year, 28 Feb** — Refinement: estimate annual taxable income; compute annual tax; less rebates and credits; less PAYE; less first provisional payment. The estimate at second period must comply with para 19 (basic amount or full-year estimate) to avoid penalty.  _(Fourth Schedule para 21(2) and para 19)_
+- **Second (IRP6): full year, 28 Feb** — Refinement: estimate annual taxable income; compute annual tax; less rebates and credits; less PAYE; less first provisional payment. The first-period minimum in paragraph 19(1)(c) and the second-period paragraph 20 trigger are separate; use the current printed/proposed-law controls above.  _(Fourth Schedule para 21(2) and para 19)_
 - **Third (voluntary): top-up, 30 Sep** — Avoids interest on underpayment  _(Fourth Schedule para 23A)_
-- **Basic amount = prior year's assessed taxable income. Safe harbour benchmark.** -- Use the basic-amount control above: eligible latest preceding assessment, statutory exclusions, 14-day notice condition, and simple 8% escalation only after the 18-month assessed-year-end gate.
+- **Basic amount = prior year's assessed taxable income. Safe harbour benchmark.** -- Use the basic-amount control above: eligible latest preceding assessment, statutory exclusions, assessment notice issued at least 14 days before submission, and simple 8% escalation only after the 18-month assessed-year-end gate.
 - **Prior year assessed** — See above. Specifically taxable income EXCLUDING taxable capital gains, retirement lump sums, and severance benefits.  _(Fourth Schedule para 19(1)(d))_
 - **No prior assessment** -- Establish the eligible assessment and paragraph 19 conditions. No unsupported nil estimate, safe harbour or penalty follows from this label; unresolved current-law treatment is held.
 - **Prior year loss** -- Establish the eligible assessment and paragraph 19 conditions. No unsupported nil estimate, safe harbour or penalty follows from this label; unresolved current-law treatment is held.
@@ -99,9 +103,9 @@ Retained assessment-date example: latest assessed YoA 2024 ended February 2024 a
 
 - **First period: no underestimation penalty** — Penalty applies only to second period  _(Fourth Schedule para 20)_
 
-- **Threshold <= R1,000,000 (historical branch)** -- If the applicable lower branch is established, both underestimation limbs must fail: estimate below 90% of actual AND below valid basic amount. Current R1.8m proposal/commencement and payment-condition limits above remain held; do not award automatic protection.
+- **Threshold <= R1,000,000 (historical branch)** -- If the applicable lower branch is established, both underestimation limbs must fail: estimate below 90% of actual AND below valid basic amount. The current printed threshold is R1m; the proposed R1.8m change remains held. Payment affects a triggered shortfall and separate late-payment liability.
 - **Threshold > R1,000,000** — Threshold R1.8m [PROPOSED; gateway held] from 1 March 2026. Para 20(1)(a): estimate must be at least 80% of actual to avoid penalty. No basic-amount safe harbour above the threshold.  _(Fourth Schedule para 20(1)(a); SARS Budget 2026)_
-- **Safe harbour <= R1M (historical branch)** -- Current gateway is held. If the valid lower branch applies, test either the basic-amount limb or the 90% limb; a categorical 2027 protection statement is NON-USABLE without operative-law and payment-condition confirmation.
+- **Safe harbour <= R1M (historical branch)** -- The current printed lower branch is at or below R1m. A valid estimate meeting either the basic-amount limb or the 90% limb prevents that underestimation trigger. Confirm final B33 implementation before extending the lower branch to R1.8m; separate late-payment rules still apply.
 - **Safe harbour > R1M** — Threshold R1.8m [PROPOSED; gateway held]. Above this, no basic-amount safe harbour; estimate must be at least 80% of actual.  _(Fourth Schedule para 20(1)(a); SARS Budget 2026)_
 - **Penalty calculation: 20% x (tax on 80% of actual - tax on estimated)** -- Apply the statutory benchmark less actual qualifying payments/credits, with the paragraph 20 gateway held pending operative-law confirmation. Do not substitute tax on the estimate for actual tax paid; apply offsets/remission separately.
 
@@ -122,15 +126,15 @@ Retained R400k basic / R350k estimate / R700k actual illustration: conditional l
 
 Realises in August that second estimate too low. Third payment by Sep 30 reduces interest but not penalty. (Fourth Schedule para 20; Income Tax Act s 89quat)
 
-Started business October 2024. Must file second provisional by Feb 28. Flag for reviewer on first period. (Fourth Schedule para 21)
+Started business October 2024. Establish the actual assessment year and provisional status. A business start alone does not satisfy the paragraph 21(1A) six-month assessment-year exception; assess first and second periods separately. (Fourth Schedule para 21)
 
 Closes business November 2024. Still files second provisional by Feb 28. (Fourth Schedule para 21)
 
-EC9 (retained): property gain R500k and originally stated taxable capital gain R200k. Forty-percent inclusion explains R200k only if R500k is the relevant net amount after applicable exclusions/losses; a bare disposal gain is insufficient. Include the correctly determined taxable capital gain in the current estimate and exclude it from the basic amount. The 2027 annual-exclusion implementation hold in za-capital-gains applies.
+EC9 (retained): property gain R500k and originally stated taxable capital gain R200k. Forty-percent inclusion explains R200k only if R500k is the relevant net amount after applicable exclusions/losses; a bare disposal gain is insufficient. Include the correctly determined taxable capital gain in the current estimate and exclude it from the basic amount. The ordinary-year 2027 annual exclusion is R50,000 under the temporary Budget mechanism described in za-capital-gains; its separate short-year aggregate hold remains.
 
 EC10 (suggested): client receives a retirement lump sum mid-year. The lump sum is taxed separately under the retirement fund lump sum tables (not at marginal rates) and EXCLUDED from the basic amount and from the provisional tax estimate base. (Fourth Schedule para 19; Income Tax Act Second Schedule)
 
-Late-payment change HELD: B33—2026 clause 3 proposes a one-month payment-deeming rule with distinct commencement provisions. No enacted automatic 20% charge from 25 February 2026, or for a one-day delay, is established. Keep ordinary late-payment, underestimation, interest, offset and remission questions separate.
+Late-payment change HELD: B33-2026 clause 3 proposes a one-month payment-deeming rule with distinct commencement provisions. No enacted automatic 20% charge from 25 February 2026, or for a one-day delay, is established. Keep ordinary late-payment, underestimation, interest, offset and remission questions separate.
 
 Tier T2 format with client, situation, issue, options, recommended, action required
 
@@ -150,7 +154,7 @@ Retained R1.2m mixed-income case: PAYE on salary does not itself settle provisio
 
 No prior eligible assessment/basic amount is established on these facts. Verify paragraph 19 and the actual record; do not infer a nil estimate, valid safe harbour or penalty. Estimate the full year reasonably and refer any unresolved gateway.
 
-Late-payment change HELD: B33—2026 clause 3 proposes a one-month payment-deeming rule with distinct commencement provisions. No enacted automatic 20% charge from 25 February 2026, or for a one-day delay, is established. Keep ordinary late-payment, underestimation, interest, offset and remission questions separate.
+Late-payment change HELD: B33-2026 clause 3 proposes a one-month payment-deeming rule with distinct commencement provisions. No enacted automatic 20% charge from 25 February 2026, or for a one-day delay, is established. Keep ordinary late-payment, underestimation, interest, offset and remission questions separate.
 
 The disclaimer template references "CPA, EA, tax attorney" - these are US/general qualifications. For a SA skill, the wording should be "registered tax practitioner (SAIT/SAICA), CA(SA), or registered legal practitioner".
 
@@ -168,11 +172,11 @@ The disclaimer template references "CPA, EA, tax attorney" - these are US/genera
 | First period due | 31 August |
 | Second period due | Ordinary year end, adjusted to preceding business day; YoA 2027: 26 February 2027 |
 | Third period (voluntary) | 30 September |
-| Underestimation threshold (conditional lower branch; implementation held) | Trigger requires estimate below BOTH 90% of actual and the valid basic amount; protection can follow EITHER satisfied limb, subject to operative law/payment conditions |
+| Underestimation threshold (conditional lower branch; implementation held) | Trigger requires estimate below BOTH 90% of actual and the valid basic amount; protection can follow EITHER satisfied limb, subject to the applicable enacted estimate rules; payment and late-payment liabilities are separate |
 | Underestimation threshold (> R1,800,000 [PROPOSED; gateway held]) | 80% of actual (no safe harbour) |
 | Penalty rate | 20% of shortfall |
 | Interest rate (s89quat) | Dated-category method above: published September 2026 rates 10.50% Table 1 / 6.50% Table 2 until changed; actual interest held |
-| Tax threshold (under 65, 2026) | R99,000 |
+| Tax threshold (under 65, YoA 2027) | R99,000 |
 | Filing method | SARS eFiling (IRP6) |
 | Currency | ZAR only |
 | Contributor | Open Accountants |
@@ -210,7 +214,7 @@ The disclaimer template references "CPA, EA, tax attorney" - these are US/genera
 | Salaried employee ONLY (all PAYE) | NO |
 | Under 65, taxable income <= R99,000 | Not automatic: confirm no-business and paragraph 1 exclusion conditions |
 
-- **Exemption (para 18)** -- The provisional-taxpayer exclusion is in paragraph 1: first require no income from carrying on a business, then test the relevant normal-tax threshold OR the specified taxable-income R30,000 alternative. A salary, rental label or gross receipt alone does not settle it.
+- **Natural-person exclusion (paragraph 1)** -- For the natural-person exclusion in paragraph 1, first require no income from carrying on any business. Then test either total taxable income not exceeding the applicable normal-tax threshold, or taxable income from interest, dividends, foreign dividends, letting fixed property and remuneration from an employer not registered under paragraph 15 not exceeding R30,000. The R30,000 measure is specified taxable income, not gross receipts. Salary or rental labels alone do not establish the full test.
 
 ## Section 4 -- Payment periods, basic amount, and estimation
 
@@ -226,7 +230,7 @@ The disclaimer template references "CPA, EA, tax attorney" - these are US/genera
 
 ### Basic amount
 
-- **Basic amount definition** — The "basic amount" = taxable income per the latest preceding ASSESSMENT, EXCLUDING taxable capital gains, retirement lump sums, and severance benefits. Safe harbour benchmark for underestimation.
+- **Basic amount definition** -- Apply the full paragraph 19(1)(d)/(e) conditions above, including the notice issue date, all statutory exclusions and the 18-month/simple escalation rule. The first-period minimum and second-period estimate protection are separate.
 - **18-month escalation rule** -- Apply the basic-amount control above. Measure from the assessed year end, distinguish notice timing, and use simple 8% per applicable year; no compounding or 14-month notice-age test.
 
 **Basic amount table**
@@ -262,14 +266,14 @@ The disclaimer template references "CPA, EA, tax attorney" - these are US/genera
 
 | Income | Safe harbour |
 | --- | --- |
-| <= R1.8M [PROPOSED; gateway held] | Valid basic-amount limb only if the lower branch legally applies; actual timely-payment and current-law conditions remain required |
+| <= R1.8M [PROPOSED; gateway held] | Valid basic-amount limb only if the lower branch legally applies; confirm the applicable enacted estimate rules; payments affect a triggered shortfall and separate late-payment liability |
 | > R1.8M [PROPOSED; gateway held] | No safe harbour -- must estimate within 80% |
 
 ### Penalty calculation
 
 - **Penalty calculation <= R1.8M [PROPOSED; gateway held]** -- Apply the statutory benchmark less actual qualifying payments/credits, with the paragraph 20 gateway held pending operative-law confirmation. Do not substitute tax on the estimate for actual tax paid; apply offsets/remission separately.
 - **Penalty calculation > R1.8M [PROPOSED; gateway held]** -- Apply the statutory benchmark less actual qualifying payments/credits, with the paragraph 20 gateway held pending operative-law confirmation. Do not substitute tax on the estimate for actual tax paid; apply offsets/remission separately.
-- **Late payment note** -- Late-payment change HELD: B33—2026 clause 3 proposes a one-month payment-deeming rule with distinct commencement provisions. No enacted automatic 20% charge from 25 February 2026, or for a one-day delay, is established. Keep ordinary late-payment, underestimation, interest, offset and remission questions separate.
+- **Late payment note** -- Late-payment change HELD: B33-2026 clause 3 proposes a one-month payment-deeming rule with distinct commencement provisions. No enacted automatic 20% charge from 25 February 2026, or for a one-day delay, is established. Keep ordinary late-payment, underestimation, interest, offset and remission questions separate.
 
 ## Section 6 -- Third period and interest
 
@@ -333,7 +337,7 @@ Resolution: Third payment by Sep 30 reduces interest but not penalty.
 ### EC7 -- Mid-year commencement
 
 Situation: Started business October 2024.
-Resolution: Still must file second provisional by February 28. Flag for reviewer on first period.
+Resolution: establish provisional status and the actual assessment period. An October business start alone does not create a short assessment year or erase a first-period duty. Paragraph 21(1A) removes the first payment only if the actual assessment year is no longer than six months; the second-period obligation is separate.
 
 ### EC8 -- Cessation mid-year
 
@@ -348,7 +352,7 @@ Resolution: retain the stated R200,000 taxable amount as a case assumption, not 
 ### EC10 -- Late payment penalty
 
 Situation: Estimate within 90% of actual (compliant) but payment one day late.
-Late-payment change HELD: B33—2026 clause 3 proposes a one-month payment-deeming rule with distinct commencement provisions. No enacted automatic 20% charge from 25 February 2026, or for a one-day delay, is established. Keep ordinary late-payment, underestimation, interest, offset and remission questions separate.
+Late-payment change HELD: B33-2026 clause 3 proposes a one-month payment-deeming rule with distinct commencement provisions. No enacted automatic 20% charge from 25 February 2026, or for a one-day delay, is established. Keep ordinary late-payment, underestimation, interest, offset and remission questions separate.
 
 ## Section 9 -- Reviewer escalation protocol
 
@@ -386,7 +390,7 @@ Expected output: conditional on an under-65 taxpayer and no medical/foreign cred
 ### Test 2 -- Second period, basic amount safe harbour
 
 Input: Prior year R500,000. Actual R700,000. Estimate = R500,000.
-Expected output: equality with a valid R500,000 basic amount meets that limb if the lower branch legally applies. No final penalty clearance without operative law and actual timely-payment facts.
+Expected output: equality with a valid R500,000 basic amount meets that limb if the lower branch legally applies. Under the current printed lower branch, a valid estimate equal to the valid basic amount prevents the underestimation trigger. This does not certify timely payment or clear separate late-payment penalties.
 
 ### Test 3 -- Second period penalty (below R1.8M [PROPOSED; gateway held])
 
@@ -416,7 +420,7 @@ No prior eligible assessment/basic amount is established on these facts. Verify 
 ### Test 8 -- Late payment penalty
 
 Input: Estimate R700,000. Actual R750,000 (estimate within 90%). Payment submitted one day after due date.
-Late-payment change HELD: B33—2026 clause 3 proposes a one-month payment-deeming rule with distinct commencement provisions. No enacted automatic 20% charge from 25 February 2026, or for a one-day delay, is established. Keep ordinary late-payment, underestimation, interest, offset and remission questions separate.
+Late-payment change HELD: B33-2026 clause 3 proposes a one-month payment-deeming rule with distinct commencement provisions. No enacted automatic 20% charge from 25 February 2026, or for a one-day delay, is established. Keep ordinary late-payment, underestimation, interest, offset and remission questions separate.
 
 
 ## Checked computation controls
@@ -454,14 +458,16 @@ expected:
 
 ## Sources
 
-- SARS Guide for Provisional Tax revision 28, effective 16 October 2026: completed 22 November selected-section proof reused; 8 December targeted actual sections 2, 5, 9 and 10 read for missing literal provenance. Its cover/date does not cure its internal 29 February 2027 typo, old R1 million threshold or historical example defects: https://www.sars.gov.za/wp-content/uploads/Ops/Guides/GEN-PT-01-G01-Guide-for-Provisional-Tax-External-Guide.pdf
-- Introduced B33—2026, clause 3 threshold/payment provisions, application and general commencement; actual targeted text read 22 November and 8 December 2026, still a Bill on SARS register: https://www.sars.gov.za/wp-content/uploads/Legal/Bills/Legal-LPrep-Bills-2026-02-Tax-Administration-Laws-Amendment-Bill-B33%E2%80%942026-21-October-2026.pdf
+- Current SARS-linked Income Tax Act consolidation (header Government Gazette 55220, 19 August 2026), Fourth Schedule paragraph 1 provisional-taxpayer definition and paragraphs 19–21, 23, 23A and 27 actually read on 8 December 2026: https://sars.mylexisnexis.co.za/#/content-view;domainId=xq9kf
+
+- SARS Guide for Provisional Tax revision 28, effective 16 October 2026: completed 22 November selected-section proof reused; 8 December targeted actual sections 2, 5, 9 and 10 read for missing literal provenance. Its cover/date does not cure its internal 29 February 2027 typo, unreconciled proposed R1.8 million transition or historical example defects: https://www.sars.gov.za/wp-content/uploads/Ops/Guides/GEN-PT-01-G01-Guide-for-Provisional-Tax-External-Guide.pdf
+- Introduced B33-2026, clause 3 threshold/payment provisions, application and general commencement; actual targeted text read 22 November and 8 December 2026, no final enactment established on the SARS register: https://www.sars.gov.za/wp-content/uploads/Legal/Bills/Legal-LPrep-Bills-2026-02-Tax-Administration-Laws-Amendment-Bill-B33%E2%80%942026-21-October-2026.pdf
 - SARS Bills register, actual status rows read 8 December 2026: https://www.sars.gov.za/legal-counsel/preparation-of-legislation/bills/
 - SARS Interest Rates Tables 1 and 2, September 2026, actual current-document rate rows and applicability read 8 December 2026: https://www.sars.gov.za/wp-content/uploads/Legal/Rates/Legal-Pub-IRT-01-Interest-Rates-Table-1.pdf ; https://www.sars.gov.za/wp-content/uploads/Legal/Rates/Legal-Pub-IRT-02-Interest-Rates-Table-2.pdf
 - Completed 26 November za-income-tax-tables claims T005/T009–T015/T030–T042/T052–T056 reused for unchanged 2027 ordinary-year brackets, temporary-rate mechanism, rebates and payment-order/deadline proof. No new annual-rate verification or accountant approval is inferred.
-- Completed 22 November 78-group provisional examination and source receipts reused for IN 1, BGR 40/41 and unchanged bounded principles. No current consolidated Fourth Schedule audit or personal payment/penalty award.
+- Completed 22 November 78-group provisional examination and source receipts reused for IN 1, BGR 40/41 and unchanged bounded principles. The current Fourth Schedule paragraph 1 definition of provisional taxpayer and paragraphs 19–21, 23, 23A and 27 were actually read on 8 December 2026; no entire Act or personal payment/penalty award.
 
-Not yet confirmed: final B33 enactment/commencements and the operative paragraph 20 gateway, complete current basic-amount/statutory exclusions and nil-basic cases, individual NED classification, full interest/penalty accrual and actual taxpayer credits/payments. Every dependent actual outcome is NON-USABLE until those facts and legal conditions are established. Check this point with one of our partner accountants.
+Not yet confirmed: final B33 enactment/commencements and the operative paragraph 20 gateway, actual basic-amount assessment records, unresolved no-prior-assessment/loss edge cases, individual NED classification, full interest/penalty accrual and actual taxpayer credits/payments. Every dependent actual outcome is NON-USABLE until those facts and legal conditions are established. Check this point with one of our partner accountants.
 
 ## Disclaimer
 
