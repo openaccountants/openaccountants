@@ -82,7 +82,7 @@ A ring-fenced loss is carried forward and may be set off only against income fro
 
 ### Step 5: section 20 for context
 
-- An assessed loss carries forward and may be set off against income from any trade, subject to s 20(2A), which requires the person to have carried on a trade in the year of set-off.
+- Section 20(1) addresses trade income, but section 20(2A) expressly extends the rules for a person **other than a company** to income otherwise than from a trade and prevents loss of carry-forward merely because no income arose in a year, subject to the statutory provisos. It does not impose the blanket current-year-trade condition previously attributed to it. Apply section 20A’s same-trade restriction where it attaches; also check foreign-trade-loss, retirement/severance and sequestration restrictions before an actual set-off.
 - Companies are separately limited, for years of assessment ending on or after 31 March 2023: the balance of assessed loss set off is capped at the **higher of R1 million and 80%** of taxable income before the set-off. From years ending on or after 31 December 2024 the cap does not apply to a company that has taken steps to liquidate, wind up or deregister under s 41(4) and not withdrawn them. This cap does not apply to natural persons.
 
 ## Boundary and exception table
@@ -180,7 +180,7 @@ Section 20A(8) requires the nature of the business to be indicated in the return
 | SARS, Rates of Tax for Individuals: read for the 39% and 45% band floors for YoA 2023 to 2027 | https://www.sars.gov.za/tax-rates/income-tax/rates-of-tax-for-individuals/ | 2026-11-14 |
 | SARS Interpretation Note 33 (Issue 6), 4 July 2025: read for para 4.1.1 (company assessed loss limitation, higher of R1 million and 80%, years ending on or after 31 March 2023, and the s 41(4) liquidation carve-out) and s 20(2A) | https://www.sars.gov.za/legal-intr-in-33-assessed-losses-companies-trade-and-income-from-trade-requirements/ | 2026-11-14 |
 
-Current source read, 8 December 2026: section 20A(1)–(10), including its 2026 amendment annotations, was actually read in the SARS-linked Income Tax Act consolidation (header Government Gazette 55220, 19 August 2026): https://sars.mylexisnexis.co.za/#/content-view;domainId=tm9if . This resolves the earlier script-reading gap for the list, 80% rental conditions, escape factors, six-in-ten scope, farming and same-trade provisions. It does not establish any taxpayer’s actual trade classification, profit prospects or deductions.
+Current source read, 8 December 2026: section 20(1)–(2A) and section 20A(1)–(10), including its 2026 amendment annotations, was actually read in the SARS-linked Income Tax Act consolidation (header Government Gazette 55220, 19 August 2026): https://sars.mylexisnexis.co.za/#/content-view;domainId=tm9if ; https://sars.mylexisnexis.co.za/#/content-view;domainId=sm9if . This resolves the earlier script-reading gap for the list, 80% rental conditions, escape factors, six-in-ten scope, farming and same-trade provisions. It does not establish any taxpayer’s actual trade classification, profit prospects or deductions.
 
 Not yet confirmed / NON-USABLE: actual classification of the photography business as outside creative arts; enacted 2028 rates and the actual 2028 gateway; taxpayer-specific escape evidence; exact current ITR12 fields and any separate avoidance treatment. Check these points with one of our partner accountants.
 
