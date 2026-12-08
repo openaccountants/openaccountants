@@ -1,10 +1,10 @@
 ---
 name: us-form-1065-partnership
 description: Prepare a US partnership Form 1065 workpaper for tax year 2026, distinguish guaranteed payments from profit allocations, reconcile Schedules K and K-1, test audit-regime eligibility, and calculate the late-return penalty. Form references and K-2/K-3 exceptions are explicitly limited to the 2025 editions; 2026 filing output is held until its edition is checked. Federal only.
-version: "3.1"
+version: "3.2"
 jurisdiction: US
 tax_year: 2026
-last_updated: 2026-11-26
+last_updated: 2026-12-08
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
 domain: corporate-tax
@@ -189,6 +189,16 @@ For each topic below the action is: **Check this point with one of our partner a
 
 ## Filing and payment
 
+### Preparing and e-filing a 2023 return during 2026
+
+**Yes: tax year 2023 is within the business MeF window for processing year 2026.** IRS Publication 4163 (Rev. 12-2025) includes Form 1065 and permits existing form types for the most recent tax year and two prior years. That platform window does not establish that a particular provider supports the actual return and its attachments. Keep return preparation separate from transmission: an ERO originates the submission only after taxpayer authorization. [Publication 4163, §§1.1–1.4.2.1](https://www.irs.gov/pub/irs-pdf/p4163.pdf).
+
+For an original 2023 partnership return, first establish the actual period, entity classification and whether a return was already filed. Assemble the 2023 trial balance, partner changes, allocations, tax-basis capital, contributions, distributions and supporting records; do not import this Guide's 2026 penalty parameter or its 2025 K-2/K-3 exception into 2023. Use the final [2023 Form 1065](https://www.irs.gov/pub/irs-prior/f1065--2023.pdf) and [2023 instructions](https://www.irs.gov/pub/irs-prior/i1065--2023.pdf). In that edition, page 1 is trade/business activity; rental and portfolio amounts are separately reported through Schedule K. Reconcile K totals with each partner's K-1, attach each K-1 and retain/furnish copies. Complete applicable entry spaces and show totals on the forms rather than replacing entries with “See attached”; identify supporting statements with the partnership name and EIN. Check every required attachment against the 2023 assembly list. This is a preparation method, not a complete 2023 tax computation or K-2/K-3 exemption determination.
+
+**Dated service check, read 8 December 2026:** the IRS reports MeF production operational, with Send Submissions scheduled to stop at **11:59 a.m. Eastern Time on 26 December 2026**. Other service requests continue until 11:59 p.m. that day; acknowledgements not retrieved by then are unavailable until production reopens in January 2027. Recheck the actual [IRS operational status](https://www.irs.gov/e-file-providers/modernized-e-file-operational-status) before transmitting; this snapshot neither extends a filing deadline nor promises a January reopening date or continued 2023 support in 2027. Preparation, validation and sending a file do not establish IRS acceptance; resolve rejections and retain the acceptance acknowledgement.
+
+An already-filed return requires the applicable amended-return or BBA/AAR determination; do not send a duplicate original. Actual software support, signatures/authorization, special elections, late-filing relief and taxpayer-specific computations remain prerequisites or non-usable holds where unresolved. An unavailable provider does not itself waive an electronic-filing requirement or establish permission to file on paper.
+
 File and [furnish the required K-1s by the return deadline including a valid extension](https://www.ecfr.gov/current/title-26/section-1.6031%28b%29-1T); applicable K-2/K-3 schedules follow their own exceptions/request rules. Retain the acknowledgement and furnishing evidence. [F] [K]
 
 E-filing under regulation 301.6011-3 applies with **at least 10 returns of any type** required during the calendar year ending with/within the partnership year (excluding schedules attached to the partnership return), or **more than 100 direct partners over the year**. The short-year count uses the calendar year in which that short year ends. Check hardship waivers, religious exemptions, IRS exemptions and unsupported electronic-return types before concluding paper filing is disallowed. [Electronic-filing regulation](https://www.ecfr.gov/current/title-26/section-301.6011-3)
@@ -218,6 +228,8 @@ Read on **2026-11-26**, only for the stated passages. The statutory 2024-edition
 | R | [Rev. Proc. 2025-32 section 4.55](https://www.irs.gov/irb/2025-45_IRB): USD 260 for partnership returns required in 2027. | 2026-11-26 |
 | N | [26 USC 6698(a)–(e)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleF-chap68-subchapB-partI-sec6698.htm): late/incomplete returns, extension, reasonable cause, partner count, monthly cap and assessment. | 2026-11-26 |
 | Advice | [Circular 230 section 10.37](https://www.ecfr.gov/current/title-31/subtitle-A/part-10/subpart-B/section-10.37): factual/legal assumptions and relating law to facts; [regulation 1.6031(b)-1T](https://www.ecfr.gov/current/title-26/section-1.6031%28b%29-1T): K-1 furnishing deadline. | 2026-11-26 |
+| PY | [Publication4163 §§1.1–1.4.2.1](https://www.irs.gov/pub/irs-pdf/p4163.pdf): prior-year business window and provider/authorization; [operational status](https://www.irs.gov/e-file-providers/modernized-e-file-operational-status): dated shutdown snapshot, not deadline relief. | 2026-12-08 |
+| Y23 | [Final2023 Form1065](https://www.irs.gov/pub/irs-prior/f1065--2023.pdf): identity; [2023 instructions](https://www.irs.gov/pub/irs-prior/i1065--2023.pdf): assembly pp12 and K/K1 purpose pp31, not a full historical computation. | 2026-12-08 |
 | E-file | [Treas. Reg. 301.6011-3](https://www.ecfr.gov/current/title-26/section-301.6011-3): electronic requirements, exceptions and counting including short years. | 2026-11-26 |
 
 Not yet confirmed: final 2026 form/box/question layout and K-2/K-3 exceptions; all applications explicitly held or referred above. They are not usable filing conclusions in this Guide. The original cases and both executable blocks retain their original years and inputs.
