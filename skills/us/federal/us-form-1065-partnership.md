@@ -1,7 +1,7 @@
 ---
 name: us-form-1065-partnership
 description: Prepare a US partnership Form 1065 workpaper for tax year 2026, distinguish guaranteed payments from profit allocations, reconcile Schedules K and K-1, test audit-regime eligibility, and calculate the late-return penalty. Form references and K-2/K-3 exceptions are explicitly limited to the 2025 editions; 2026 filing output is held until its edition is checked. Federal only.
-version: "3.2"
+version: "3.3"
 jurisdiction: US
 tax_year: 2026
 last_updated: 2026-12-08
@@ -205,7 +205,15 @@ E-filing under regulation 301.6011-3 applies with **at least 10 returns of any t
 
 Section 6698 applies to late **or incomplete** required returns, monthly or part-month up to 12, with the count of partners during **any part** of the year. It is assessed on the partnership; reasonable cause is an exception. A valid extension moves the lateness start; a late extension request does not establish one. Use the USD 260 rate only for returns required in 2027. [N] [R] [E]
 
-First Time Abate, automatic administrative exemption, reasonable-cause evidence, Rev. Proc. 84-35 relief, and separate sections 6721/6722 K-1 penalty amounts/caps/correction tiers: **Check this point with one of our partner accountants.** No promise of relief from timely filing in three prior years alone. Partnership taxes/payments outside the ordinary income allocation, including section 7519 and audit underpayments, also remain on hold; do not assume a zero payment obligation.
+First Time Abate, automatic administrative exemption, reasonable-cause cases beyond the ordinary Rev. Proc. 84-35 route below, and separate sections 6721/6722 K-1 penalty amounts/caps/correction tiers: **Check this point with one of our partner accountants.** No promise of relief from timely filing in three prior years alone. Partnership taxes/payments outside the ordinary income allocation, including section 7519 and audit underpayments, also remain on hold; do not assume a zero payment obligation.
+
+### Small-partnership late/incomplete-return relief: Rev. Proc. 84-35
+
+A domestic partnership may obtain section 6698 reasonable-cause relief under this procedure when **all** the small-partnership conditions are met: no more than 10 partners; each partner either an individual (excluding a nonresident alien) **or the estate of a deceased partner**; proportionate capital/profits and consistent pro-rata income, deduction and credit allocations; every partner fully reported their share on a timely income-tax return. For the current manual's count, a husband and wife (or their estate) filing a joint return count as one partner. Trust/corporate partners, tiers and disproportionate allocations fail this ordinary route; do not infer qualification from headcount alone. [IRS current manual and reproduced Rev. Proc. 84-35 §§2–3](https://www.irs.gov/irm/part20/irm_20-001-002r).
+
+Cure the filing/incompleteness failure; relief is not permission to leave a return unfiled. Prepare the actual notice response/request with partner classifications, ownership/allocation records and timely-return reporting evidence; the partnership or a partner must establish full reporting if IRS asks. Material omissions can defeat relief; a de-minimis tax understatement is addressed in §3.04, so an error is not automatically harmless. Relief can be reassessed if a partner was ineligible, filed late or omitted their share. Nonqualifying partnerships may still establish other reasonable cause; no abatement is awarded here. [IRM 20.1.2.4.3.1 and Exhibit 20.1.2-1](https://www.irs.gov/irm/part20/irm_20-001-002r).
+
+The historical section 6231 reference does not make the procedure obsolete after the BBA changes. The current IRS manual retains this relief; Chief Counsel's 2019 explanation corroborates that point but **is not precedent**. Relief remains separate from a current BBA election and the duty to file. Preserve the original penalty case's express no-relief assumption; do not apply this procedure automatically to its facts. [IRS explanation, PMTA 2020-01](https://www.irs.gov/pub/lanoa/pmta-2020-01.pdf).
 
 ## Completion checklist
 
@@ -228,6 +236,7 @@ Read on **2026-11-26**, only for the stated passages. The statutory 2024-edition
 | R | [Rev. Proc. 2025-32 section 4.55](https://www.irs.gov/irb/2025-45_IRB): USD 260 for partnership returns required in 2027. | 2026-11-26 |
 | N | [26 USC 6698(a)–(e)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleF-chap68-subchapB-partI-sec6698.htm): late/incomplete returns, extension, reasonable cause, partner count, monthly cap and assessment. | 2026-11-26 |
 | Advice | [Circular 230 section 10.37](https://www.ecfr.gov/current/title-31/subtitle-A/part-10/subpart-B/section-10.37): factual/legal assumptions and relating law to facts; [regulation 1.6031(b)-1T](https://www.ecfr.gov/current/title-26/section-1.6031%28b%29-1T): K-1 furnishing deadline. | 2026-11-26 |
+| RC | [IRM 20.1.2.4.3.1 and Exhibit 20.1.2-1](https://www.irs.gov/irm/part20/irm_20-001-002r): current relief conditions, full reporting/materiality and reassessment; [PMTA2020-01](https://www.irs.gov/pub/lanoa/pmta-2020-01.pdf): post-BBA applicability explanation, not precedent. | 2026-12-08 |
 | PY | [Publication4163 §§1.1–1.4.2.1](https://www.irs.gov/pub/irs-pdf/p4163.pdf): prior-year business window and provider/authorization; [operational status](https://www.irs.gov/e-file-providers/modernized-e-file-operational-status): dated shutdown snapshot, not deadline relief. | 2026-12-08 |
 | Y23 | [Final2023 Form1065](https://www.irs.gov/pub/irs-prior/f1065--2023.pdf): identity; [2023 instructions](https://www.irs.gov/pub/irs-prior/i1065--2023.pdf): assembly pp12 and K/K1 purpose pp31, not a full historical computation. | 2026-12-08 |
 | E-file | [Treas. Reg. 301.6011-3](https://www.ecfr.gov/current/title-26/section-301.6011-3): electronic requirements, exceptions and counting including short years. | 2026-11-26 |
