@@ -2,11 +2,11 @@
 name: leaving-south-africa-tax-emigration
 description: >
   How a South African tax resident leaves the tax net, for the 2027 year of assessment (1 March 2026 to 28 February 2027). South Africa replaced financial emigration through the Reserve Bank with a tax-driven exit. Ceasing tax residency triggers a deemed disposal of worldwide assets the day before (section 9H, the exit charge), retirement annuity and preservation fund access waits for three uninterrupted years of non-residency, transfers abroad run through a SARS tax compliance status, and South Africans abroad who never ceased residency stay taxable on worldwide income, sheltered only by the R1.25 million foreign employment exemption. Covers the ordinarily resident and physical presence tests, the 330-day rule, the RAV01 declaration, the exit charge, what stays taxable after exit (dividends tax, interest withholding, the section 35A withholding on property sales, estate duty) and the order of steps.
-version: 1.0
+version: 1.1
 jurisdiction: ZA
 tax_year: 2026
 tax_year_notes: "2026-27, the 2027 year of assessment (1 March 2026 to 28 February 2027)"
-last_updated: 2026-11-14
+last_updated: 2026-12-08
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
 domain: cross-border
@@ -16,6 +16,8 @@ type: situation-rules
 # Leaving South Africa: tax emigration, the exit charge, and the three-year wait
 
 **Why this corridor needs a guide.** South Africa's exit rules were rebuilt in 2021 and most emigrants' mental model has not caught up. **"Financial emigration" through the Reserve Bank no longer ends anything for tax.** SARS says it is "merely one factor" in deciding whether residence was broken. The modern exit is a **tax-residency** event with three parts: a **deemed disposal of worldwide assets** on the day before residency ends (the exit charge), a **three-year non-residency wait** before retirement annuity and preservation fund savings can be taken out, and a **SARS tax compliance gate** on moving money out. Meanwhile the largest group of all, South Africans abroad who never formally ceased residency, remain **taxable on worldwide income**, sheltered only by the R1.25 million foreign employment exemption that many misread as an exit.
+
+**Current-law limits (8 December 2026):** declaring cessation is evidence/procedure, not a choice that creates or postpones legal residence. Residence is decided by law and facts; a person need not have filed a form to have ceased. R1.25 million foreign employment relief is not the only possible exemption or treaty relief. The 2027 CGT monetary increases and short/split-year application, the complete section 9H exclusions, retirement components, treaty outcomes and any actual transfer clearance remain NON-USABLE pending their operative conditions. Worked exit amounts below are conditional illustrations and cannot be used to file or value an actual exit until those gaps are closed.
 
 ## Who this applies to
 
@@ -30,7 +32,7 @@ Out of scope: the destination country's rules (UK, Australia, Netherlands, US, U
 | Item | Figure, 2026/27 | Source |
 | --- | --- | --- |
 | Maximum effective CGT rate for individuals on the deemed disposal | 18% | https://www.sars.gov.za/tax-rates/income-tax/capital-gains-tax-cgt/ |
-| Annual CGT exclusion for individuals, YoA 2027 | R50,000 | same |
+| Annual CGT exclusion for individuals, YoA 2027 | SARS publishes R50,000; implementation and split/short-year aggregate remain held, NON-USABLE for an exit calculation | same |
 | Physical presence test: days present in the year of assessment | more than 91 days in aggregate | https://www.sars.gov.za/faq/faq-how-do-i-know-that-i-fall-within-the-definition-of-a-resident/lapd-intr-in-2012-04-resident-definition-natural-person-physical-presence/ |
 | Physical presence test: each of the five preceding years | more than 91 days in aggregate in each | same |
 | Physical presence test: the five preceding years together | more than 915 days in aggregate | same |
@@ -43,7 +45,7 @@ Out of scope: the destination country's rules (UK, Australia, Netherlands, US, U
 | Retirement fund lump sum withdrawal benefits, top rate | 36% above R 1,089,000 | same |
 | Estate duty on residents' estates and non-residents' South African property | 20% on the first R30 million of dutiable value, 25% above R30 million | same |
 | Estate duty basic deduction | R3.5 million | same |
-| Interest on late or underpaid tax, from 1 March 2026 | 10.25% a year | same |
+| Interest on late or underpaid tax | Table 1 publishes 10.25% for March–August 2026, 10.50% from September until changed; establish category/accrual | https://www.sars.gov.za/wp-content/uploads/Legal/Rates/Legal-Pub-IRT-01-Interest-Rates-Table-1.pdf |
 | Fixed administrative penalty for an outstanding return | R250 to R16,000 a month, by taxable income, up to 35 months | https://www.sars.gov.za/individuals/what-if-i-do-not-agree/admin-penalty/ |
 
 ## The base
@@ -60,9 +62,9 @@ Cessation is declared on the **Registration, Amendments and Verification form (R
 
 ### The exit charge (s 9H)
 
-On the day **before** residency ends, the person is deemed to have disposed of their worldwide assets at market value and reacquired them. SARS states the deemed disposal covers worldwide assets **excluding immovable property situated in South Africa**, which stays in the South African net and is taxed when actually sold (with s 35A withholding when a non-resident sells). Cash has no gain. Retirement fund interests follow their own rules (the three-year wait).
+Subject to section 9H’s applicable conditions/exclusions, the individual deemed disposal is on the day **before** residency ends; the deemed reacquisition is on the cessation day. These are distinct dates, and current full asset exclusions remain held. SARS states the deemed disposal covers worldwide assets **excluding immovable property situated in South Africa**, which stays in the South African net and is taxed when actually sold (with s 35A withholding when a non-resident sells). Cash has no gain. Retirement fund interests follow their own rules (the three-year wait).
 
-Everything else is in: the offshore share portfolio, crypto, a foreign holiday home, a stake in a private company (South African or foreign).
+**Do not assume everything else is in.** Section 9H has additional exclusions and qualifications, including qualifying assets effectively connected with a South African PE after cessation and specified employee-right/fund interests. The full current set is not established here: those classifications are NON-USABLE pending the current section and actual asset facts. An offshore share portfolio, crypto, foreign holiday home or private-company stake needs individual classification; a list of asset names does not prove a taxable deemed gain.
 
 - **Value everything on the date.** A defensible market-value schedule matters most for a private-company stake; SARS challenges cheap valuations, and its tax compliance status for transfers asks for the detailed CGT calculation on the deemed disposal under s 9H(2).
 - **Liquidity beats surprise.** The charge is part of the return for the year residency ceased. A founder with a large paper gain and no cash should plan how to fund it.
@@ -88,14 +90,14 @@ Everything else is in: the offshore share portfolio, crypto, a foreign holiday h
 ## Penalties and interest
 
 - An outstanding return attracts a fixed administrative penalty of R250 to R16,000 a month, set by taxable income, recurring each month for up to 35 months (s 210 of the Tax Administration Act). Filing the return stops further penalties. Disputes start with a Request for Remission.
-- Late or underpaid tax carries interest at 10.25% a year from 1 March 2026.
+- Use Table 1’s dated periods above for the applicable tax category; do not apply 10.25% universally to a current late-tax period. Full accrual/remission conditions remain held.
 - Understatement penalties for an undeclared exit charge or undeclared worldwide income are percentage-based and depend on behaviour; voluntary disclosure before SARS starts an audit reduces them. The percentages were not reread today (see Not yet confirmed).
 
 ## Cross-border points
 
 - **Retirement savings wait three years.** Since 1 March 2021, full withdrawal from a retirement annuity or preservation fund on leaving needs **three uninterrupted years of non-residency**. From 1 September 2024 the SARB-recognised emigration route was deleted, and after three years a member can take the full value of the vested and retirement components. Per SARS: access to the savings component of any fund does not need the three years; the vested component of a pension or provident fund does not need it either; the vested component of a retirement annuity fund and the retirement component of any fund do. Withdrawals are taxed on the lump sum withdrawal table (top rate 36%). Pension paid as an annuity stays taxed in South Africa at source unless a treaty says otherwise; SARS runs a directive process for treaty relief on pension and annuity income.
 - **Moving money out goes through SARS.** The old SARB financial-emigration channel is gone. Transfers need a SARS tax compliance status, which interrogates the asset base and residency status. Messy filings block the money.
-- **Destination notes.** Moving to the UAE: the treaty tie-breaker is usually the exit route, and SARS audits the substance (home, days, family). Moving to the UK, Australia, the Netherlands or the US: these tax worldwide income, and an asset deemed disposed of for South African purposes does not automatically enter the new country at that value; check each side to avoid taxing the same gain twice and use the treaty. Each destination's arrival rules are in that country's skill.
+- **Destination notes.** Moving to the UAE: establish treaty residence, the applicable treaty definition/tie-breaker and actual facts; no presumption that this is the usual or available exit route is verified. Moving to the UK, Australia, the Netherlands or the US: these tax worldwide income, and an asset deemed disposed of for South African purposes does not automatically enter the new country at that value; check each side to avoid taxing the same gain twice and use the treaty. Each destination's arrival rules are in that country's skill.
 - **Estate duty narrows but does not vanish.** A non-resident's South African property stays in the estate duty net (rates in the table).
 
 ### Trap list

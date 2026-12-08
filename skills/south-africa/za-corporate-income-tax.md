@@ -1,10 +1,10 @@
 ---
 name: za-corporate-income-tax
 description: "South African corporate income tax for companies and close corporations, for years of assessment ending 1 April 2026 to 31 March 2027, under the Income Tax Act 58 of 1962 and the Tax Administration Act 28 of 2011. Covers residence, the flat 27% company rate, the small business corporation (SBC) bands and qualifying tests, SBC allowances, the assessed loss cap (higher of R1 million and 80% of taxable income), provisional tax, the underestimation and late-payment penalties, interest, the ITR14, fixed administrative penalties, dividends tax and withholding on payments to non-residents. Trigger on: South Africa company tax, CIT rate South Africa, SBC tax rates, small business corporation, ITR14, IRP6 company, provisional tax company, assessed loss 80%, Pty Ltd tax, close corporation tax. Out of scope: individuals (za-income-tax), payroll and UIF/SDL (za-payroll-paye-uif-sdl), VAT (za-vat-return), turnover tax for micro businesses, transfer pricing (south-africa-transfer-pricing)."
-version: 0.2
+version: 0.3
 jurisdiction: ZA
 tax_year: 2026
-last_updated: 2026-11-14
+last_updated: 2026-12-08
 category: international
 tier: 2
 domain: corporate-tax
@@ -40,8 +40,8 @@ Not covered here, refer to a specialist: mining and long-term insurers (special 
 | SBC investment and personal service income limit | not more than 20% of all non-capital receipts and accruals plus capital gains | current | [ITA s12E(4)(a)(iii)](https://sars.mylexisnexis.co.za/) |
 | Assessed loss set-off cap (companies) | the higher of R1 million and 80% of taxable income before s20 | current | [ITA s20(1)(a)(i)](https://sars.mylexisnexis.co.za/) |
 | Dividends tax | 20% of dividends paid | current | [ITA s64E(1)(a)](https://sars.mylexisnexis.co.za/) |
-| Interest on late or underpaid tax | 10.25% a year from 2 March 2026 | from 2 Mar 2026 | [SARS Budget 2026 FAQs](https://www.sars.gov.za/about/sars-tax-and-customs-system/budget/budget-2026-frequently-asked-questions/) |
-| Interest on refunds of overpaid provisional tax | 6.25% a year from 2 March 2026 | from 2 Mar 2026 | [SARS Budget 2026 FAQs](https://www.sars.gov.za/about/sars-tax-and-customs-system/budget/budget-2026-frequently-asked-questions/) |
+| Interest on late or underpaid tax | Table 1: 10.25% 1 March–31 August 2026; 10.50% from 1 September 2026 until changed; establish actual category/accrual | dated periods, not universal rate | https://www.sars.gov.za/wp-content/uploads/Legal/Rates/Legal-Pub-IRT-01-Interest-Rates-Table-1.pdf |
+| Interest on refunds of overpaid provisional tax | Table 2 s89quat(4): 6.25% 1 March–31 August 2026; 6.50% from 1 September 2026 until changed; full entitlement/accrual held | dated periods | https://www.sars.gov.za/wp-content/uploads/Legal/Rates/Legal-Pub-IRT-02-Interest-Rates-Table-2.pdf |
 | Provisional tax underestimation penalty | 20% of the shortfall (see "Penalties") | current | [ITA Fourth Schedule para 20(1)](https://sars.mylexisnexis.co.za/) |
 | Late provisional tax penalty | 10% of the amount not paid | current | [ITA Fourth Schedule para 27(1)](https://sars.mylexisnexis.co.za/) |
 
@@ -87,9 +87,12 @@ A company that fails any test pays the flat 27% for that year.
 | Company income tax return (ITR14) | within 12 months after the company's financial year end, on eFiling | SARS FAQ, When must the ITR14 return be submitted |
 | Record keeping | five years from the date the return is submitted (longer while an audit, objection or appeal is open) | TAA ss29(3)(a), 32 |
 
-Worked dates for a 28 February 2027 year end: first payment by 31 August 2026, second payment by 28 February 2027, s89quat effective date 30 September 2027, ITR14 by 28 February 2028.
+Worked dates for a 28 February 2027 year end: first payment by 31 August 2026, second payment by 26 February 2027 (preceding business day; 28 February is Sunday), s89quat effective date 30 September 2027, ITR14 by 28 February 2028.
 
 ## Penalties and interest
+
+**2027 paragraph 20 gateway HELD / NON-USABLE:** B33—2026 proposes increasing R1 million to R1.8 million for years commencing on or after 1 March 2026, but complete enactment/commencement has not been established. Every R1 million branch below is a historical-law description, not a cleared 2027 gateway. Do not award a penalty or safe harbour from these branches pending the operative text. The Bill’s late-payment deeming provisions have distinct commencement conditions. [SARS Bills register](https://www.sars.gov.za/legal-counsel/preparation-of-legislation/bills/).
+
 
 - **Late provisional tax:** a 10% penalty on any amount not paid in time under para 23 (or para 25(1)), imposed under TAA Chapter 15 (Fourth Schedule para 27(1); TAA s213).
 - **Underestimating provisional tax (para 20(1)(a)), taxable income above R1 million.** If the company's final estimate is less than 80% of its actual taxable income, SARS must impose a penalty of 20% of the difference between:
@@ -97,7 +100,7 @@ Worked dates for a 28 February 2027 year end: first payment by 31 August 2026, s
   - the employees' tax and provisional tax paid by the end of the year.
 - **Underestimating, taxable income R1 million or less (para 20(1)(b)).** A penalty applies if the final estimate is below 90% of actual taxable income and also below the basic amount: 20% of the difference between the lesser of the tax on 90% of taxable income and the tax on the basic amount, and the employees' and provisional tax paid by year end.
 - The para 20 penalty is reduced by any para 27(1) late-payment penalty on the second payment (para 20(2B)). SARS may remit it if the estimate was seriously calculated and not deliberately or negligently understated (para 20(2)).
-- **Interest** runs on late or underpaid tax at the prescribed rate: 10.25% a year from 2 March 2026 (SARS Budget 2026 FAQs). Late provisional tax payments carry interest under ITA s89bis(2); a shortfall on assessment carries interest under s89quat(2) from the effective date.
+- **Interest:** apply the dated Tables 1/2 above and the actual tax category; 10.25% is not the current universal rate. Late provisional tax payments carry interest under ITA s89bis(2); a shortfall on assessment carries interest under s89quat(2) from the effective date.
 - **Fixed administrative penalty (TAA ss210–211)** applies to non-compliance listed in a Commissioner public notice, other than late payment that carries a percentage penalty. The amount depends on the company's assessed loss or taxable income for the preceding year:
 
   | Preceding year | Penalty a month |
@@ -162,12 +165,12 @@ Karoo Logistics (Pty) Ltd has a 28 February 2027 year end. Its taxable income be
 - **Loss used:** R4 800 000 of the R5 500 000. R700 000 carries forward to the next year.
 - **Taxable income:** R6 000 000 - R4 800 000 = R1 200 000.
 - **Normal tax:** 27% = R324 000.
-- **Underestimation test:** taxable income is above R1 million, so the 80% test applies. 80% of R1 200 000 is R960 000. The estimate of R900 000 is below that, so a penalty applies.
-- **Penalty:** 20% x (tax on R960 000 = R259 200, less R243 000 paid) = **R3 240**.
+- **Underestimation outcome HELD:** R1.2 million lies between the old R1m gateway and proposed R1.8m gateway, so the branch can change. No valid basic amount is supplied. Payment stated as made by 28 February also does not establish receipt by Friday 26 February.
+- **Conditional historical higher-branch arithmetic only:** 20% x (R259,200 minus R243,000) = R3,240. This is NOT a cleared 2027 penalty. Determine operative law, actual payment date, basic amount if applicable, offsets and remission first.
 - **Balance due on assessment:** R324 000 - R243 000 = R81 000, plus s89quat interest on it from the effective date (30 September 2027) unless a top-up is paid before then.
 
 ```oa-check
-name: Company TI R6m before s20, loss b/f R5.5m, estimate R900 000
+name: Conditional arithmetic only - company loss cap and historical higher-branch penalty, 2027 outcome held
 inputs:
   ti_before_s20: 6000000
   loss_bf: 5500000
@@ -208,6 +211,7 @@ expected:
 
 | Source | URL | Read on |
 |---|---|---|
+| SARS interest Tables 1 and 2: actual dated rows read; not full accrual/remission proof | https://www.sars.gov.za/wp-content/uploads/Legal/Rates/Legal-Pub-IRT-01-Interest-Rates-Table-1.pdf ; https://www.sars.gov.za/wp-content/uploads/Legal/Rates/Legal-Pub-IRT-02-Interest-Rates-Table-2.pdf | 2026-12-08 |
 | SARS, Companies, Trusts and Small Business Corporations (read for SBC) rates (company 27%, SBC bands 2026/27 and 2025/26, trusts, personal service providers) | https://www.sars.gov.za/tax-rates/income-tax/companies-trusts-and-small-business-corporations-sbc/ | 2026-10-29 |
 | SARS, Budget 2026 Frequently Asked Questions (read for CIT 27%, SBC bands, SEZ 15%, interest rates from 2 March 2026, non-resident withholding rates) | https://www.sars.gov.za/about/sars-tax-and-customs-system/budget/budget-2026-frequently-asked-questions/ | 2026-10-29 |
 | Income Tax Act 58 of 1962, SARS-provided consolidation to GG 55220 of 19 August 2026 (s1 "company" and "resident", s5(2), s10(1)(k), s12E, s20, s64E, s64F, s89bis, s89quat; Fourth Schedule paras 20, 23, 23A, 27) | https://sars.mylexisnexis.co.za/ (linked from https://www.sars.gov.za/legal-counsel/primary-legislation/) | 2026-10-29 |
@@ -216,6 +220,7 @@ expected:
 | SARS, Corporate Income Tax (read for 2 February 2026 system enhancements and legal changes) | https://www.sars.gov.za/types-of-tax/corporate-income-tax/ | 2026-10-29 |
 
 Not yet confirmed:
+- Complete current paragraph 20 enactment/commencement, statutory gateways and actual payment facts; the second example’s R3,240 is arithmetic only and NON-USABLE as an actual penalty.
 - The 2026 Rates and Monetary Amounts and Amendment of Revenue Laws Act. The Gazette text was not read. The 2026/27 SBC bands come from SARS's rate pages; under ITA s5(2) a rate change announced in the Budget applies for 12 months subject to Parliament enacting it.
 - Whether a late ITR14 is listed in the TAA s210 public notice. The notice was not read.
 - The Special Economic Zone rules (s12R).

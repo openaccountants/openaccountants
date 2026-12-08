@@ -2,11 +2,11 @@
 name: za-foreign-employment-exemption
 description: >
   South African section 10(1)(o)(ii) foreign employment income exemption for tax residents who render services outside the Republic as employees, for the 2027 year of assessment (1 March 2026 to 28 February 2027) and earlier years from 2021. Covers the day tests that gate the exemption (more than 183 full days and a continuous period of more than 60 full days in any 12-month period), the work-day apportionment, the R1.25 million cap per year of assessment, choosing the 12-month window, counting full days, IRP5 foreign service coding, the ITR12 claim and the section 6quat credit on the taxed balance. Use for questions about working abroad, seconded employees, expatriates still resident in South Africa, touring professionals, the 183 and 60 day tests or the R1.25 million cap.
-version: 1.0
+version: 1.1
 jurisdiction: ZA
 tax_year: 2026
 tax_year_notes: "2026-27, the 2027 year of assessment (1 March 2026 to 28 February 2027); the cap and tests are the same for every year of assessment commencing on or after 1 March 2020"
-last_updated: 2026-11-14
+last_updated: 2026-12-08
 depends_on:
   - workflow-base
 category: international
@@ -84,7 +84,7 @@ The non-exempt balance stays in gross income and is taxed at the normal rates fo
 
 ### Step 7: check the certificate before the return
 
-SARS's codes guide says to use code 3651 only for foreign services income (subject to PAYE) and code 3652 only for foreign services income that is non-taxable, including the s 10(1)(o)(ii) exempt portion. If the employer has already apportioned the remuneration before coding it and the work-day split is applied again on assessment, the exemption is reduced twice. The fix is a corrected IRP5 from the employer, not a recomputation on the return.
+**Correction from the 2027 codes guide:** code 3652 explicitly EXCLUDES foreign-service remuneration for residents who may qualify under s 10(1)(o)(ii); for that remuneration the guide directs **3651**. Do not send the exempt portion to 3652 merely because it is exempt. Reconcile the gross remuneration, work-day facts, actual employer coding/PAYE and the ITR12 calculation before requesting a correction. An apparent second apportionment does not by itself prove the certificate is wrong or justify bypassing the return computation. The exact current form calculation and taxpayer case remain held. [2027 codes guide, revision 14, pages 6–7, actually read 8 December 2026](https://www.sars.gov.za/wp-content/uploads/Ops/Guides/PAYE-AE-06-G06-Guide-for-Codes-Applicable-to-Employees-Tax-Certificates-2027-External-Guide.pdf#page=7).
 
 ## Boundary and exception table
 
@@ -182,6 +182,7 @@ expected:
 
 | Source | URL | Read on |
 | --- | --- | --- |
+| SARS 2027 certificate codes guide revision 14: actual income codes 3602/3652 exclusion and direction to 3651, pages 6–7; no full BRS/schema validation | https://www.sars.gov.za/wp-content/uploads/Ops/Guides/PAYE-AE-06-G06-Guide-for-Codes-Applicable-to-Employees-Tax-Certificates-2027-External-Guide.pdf | 2026-12-08 |
 | SARS, Foreign Employment Income Exemption page: read for the 183 and 60 full day tests, the R1.25 million cap from years of assessment commencing on or after 1 March 2020, the public sector and contractor exclusions, s 6quat and the Fourth Schedule para 10 directive | https://www.sars.gov.za/individuals/tax-during-all-life-stages-and-events/foreign-employment-income-exemption/ | 2026-11-14 |
 | SARS Interpretation Note 16 (Issue 4), 28 June 2021, Exemption from income tax: foreign employment income: read for paras 4.1 to 4.3 (qualifying remuneration, full day definition, 183 and 60 day periods, transit days) and the R1.25 million cap | https://www.sars.gov.za/lapd-intr-in-2012-16-exemption-foreign-employment-income/ | 2026-11-14 |
 | SARS, PAYE-AE-06-G06 Guide for Codes Applicable to Employees Tax Certificates 2026: read for codes 3651 and 3652 (foreign services income, taxable and non-taxable including s 10(1)(o)(ii)) | https://www.sars.gov.za/wp-content/uploads/Ops/Guides/PAYE-AE-06-G06-Guide-for-Codes-Applicable-to-Employees-Tax-Certificates-2026-External-Guide.pdf | 2026-11-14 |
