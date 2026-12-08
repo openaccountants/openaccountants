@@ -161,16 +161,18 @@ Section 31(4) modifies the connected-person definition for financial assistance 
 
 **Understatement Penalty table**  _(Section 222-223, Tax Administration Act)_
 
-| Behaviour | Standard Case | Obstructive/Repeat |
-| --- | --- | --- |
-| Substantial understatement | 10% | 20% |
-| Reasonable care not taken | 25% | 50% |
-| No reasonable grounds for position | 50% | 75% |
-| Gross negligence | 100% | 125% |
-| Intentional tax evasion | 150% | 200% |
-| Impermissible avoidance arrangement | 75% | 100% |
+| Behaviour | Standard case | Obstructive/repeat | Qualifying voluntary disclosure after audit/investigation notification | Qualifying voluntary disclosure before notification | Source |
+| --- | --- | --- | --- | --- | --- |
+| Substantial understatement | 10% | 20% | 5% | 0% | [TAA 223(1)](https://sars.mylexisnexis.co.za/#/content-view;domainId=xo2je) |
+| Reasonable care not taken in completing return | 25% | 50% | 15% | 0% | same |
+| No reasonable grounds for tax position | 50% | 75% | 25% | 0% | same |
+| Impermissible avoidance arrangement | 75% | 100% | 35% | 0% | same |
+| Gross negligence | 100% | 125% | 50% | 5% | same |
+| Intentional tax evasion | 150% | 200% | 75% | 10% | same |
 
-This is not the complete penalty matrix: voluntary-disclosure columns, highest applicable rate, statutory base, repeat/obstruction classification and remission need current law and the actual facts. No penalty assessment is computed here.
+Section 221 defines a repeat case as a second or further case of a listed behaviour within five years of the previous case. A substantial understatement requires prejudice **exceeding the greater of 5% of properly chargeable/refundable tax and R1 million**; this is not every tax shortfall. [Current section 221](https://sars.mylexisnexis.co.za/#/content-view;domainId=vo2je).
+
+Section 222 applies the **highest applicable** percentage to each statutory shortfall. The base can include tax chargeable, excess refunds and tax-valued carry-forward losses/benefits, with duplicate tax/refund amounts removed. For a failure to file, the accepted-understatement tax is treated as nil. The statutory maximum-rate rule for valuing the loss/benefit and the same-ETI-amount penalty offset must also be considered. Voluntary-disclosure columns require qualification for that relief; merely writing to SARS early does not award them. No actual behaviour, relief or penalty assessment is determined. [Current section 222](https://sars.mylexisnexis.co.za/#/content-view;domainId=wo2je).
 
 ### 6.2 Administrative Penalties
 
@@ -184,7 +186,7 @@ This is not the complete penalty matrix: voluntary-disclosure columns, highest a
 
 ### 6.3 Bona Fide Defence
 
-- **Bona fide inadvertent error -- 2026 change:** current section 223(3)(a), substituted by Act 4 of 2026, requires remission of a penalty imposed for a **substantial understatement** where it results from a bona fide inadvertent error. Do not treat older section 222 wording or a 2024 judgment as a general current exemption from every understatement penalty. Section 223(3)(b) has a separate full-disclosure and timely independent-tax-practitioner-opinion route, with all its conditions. Actual behaviour, remission, administrative penalties, tax and interest require their own legal analysis. [Current section 223](https://sars.mylexisnexis.co.za/#/content-view;domainId=xo2je).
+- **Bona fide inadvertent error -- 2026 change:** current section 223(3)(a), substituted by Act 4 of 2026 (general commencement 1 April 2026 under section 26(2)), requires remission of a penalty imposed for a **substantial understatement** where it results from a bona fide inadvertent error. Do not treat older section 222 wording or a 2024 judgment as a general current exemption from every understatement penalty. Section 223(3)(b) has a separate full-disclosure and timely independent-tax-practitioner-opinion route, with all its conditions. Earlier-event/transition questions, actual behaviour, remission, administrative penalties, tax and interest require their own legal analysis; check an unresolved case with one of our partner accountants. [Current section 223](https://sars.mylexisnexis.co.za/#/content-view;domainId=xo2je).
 
 ## Section 7 -- Advance Pricing Agreements (APA)
 
@@ -252,7 +254,7 @@ No universal absence of every current safe harbour is certified. Do not infer a 
 ## Sources
 
 - OECD South Africa relationship paragraph and current linked Inclusive Framework membership document (updated 5 December 2025), actual relevant paragraph/English membership row read on 8 December 2026: https://www.oecd.org/en/countries/south-africa.html ; https://www.oecd.org/content/dam/oecd/en/topics/policy-issues/beps/inclusive-framework-on-beps-composition.pdf
-- Current Tax Administration Act consolidation, header Government Gazette 54447, 1 April 2026: section 223(1)–(3) actual full table and remission conditions read on 8 December 2026, including Act 4 of 2026 section 21 amendment: https://sars.mylexisnexis.co.za/#/content-view;domainId=xo2je
+- Current Tax Administration Act consolidation, header Government Gazette 54447, 1 April 2026: sections 221, 222(1)–(6) and 223(1)–(3) actual definitions, shortfall/highest-rate provisions, full table and remission conditions read on 8 December 2026, including Act 4 of 2026 sections 20–21 and 26(2) actually read in the amending Act: https://sars.mylexisnexis.co.za/#/content-view;domainId=xo2je ; https://sars.mylexisnexis.co.za/#/content-view;domainId=wo2je ; https://sars.mylexisnexis.co.za/#/content-view;domainId=vo2je ; https://www.sars.gov.za/wp-content/uploads/Legal/AmendActs/Legal-LPrim-AA-2026-02-Tax-Administration-Laws-Amendment-Act-4-of-2026-GG-54447-1-April-2026.pdf
 
 - Current Income Tax Act consolidation, header Government Gazette 55220, 19 August 2026: section 31(1)–(7) and section 1 connected-person definition actually read on 8 December 2026. Sections 31(5)–(7) actual exemption entitlements remain held pending complete taxpayer facts: https://sars.mylexisnexis.co.za/#/content-view;domainId=no9if ; https://sars.mylexisnexis.co.za/#/content-view;domainId=xj9if
 
