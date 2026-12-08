@@ -1,7 +1,7 @@
 ---
 name: us-federal-income-tax-return-1040
 description: Prepare the tax year 2026 US federal individual return working papers, ordinary rate schedules and standard-versus-itemized decision. Covers filing and payment workflow with explicit holds for draft 2026 form fields and specialist computations.
-version: "2.3"
+version: "2.4"
 jurisdiction: US
 tax_year: 2026
 last_updated: 2026-12-08
@@ -24,6 +24,16 @@ Federal individual Form 1040 working papers for US citizens and resident taxpaye
 Record the return year and accounting period; citizenship/residence; filing status and marital/household changes; ages, blindness and dependency; all earned/unearned income, business records, foreign income/accounts, withholding and payments. Obtain W-2/1099/corrected forms, last return/AGI, any current IP PIN and bank details. For deductions obtain payment evidence, mortgage debt/use records, eligible SALT, charity recipient/receipt details and carryovers; identify tips, overtime, vehicle financing/VIN and senior claims. Screen relief for taxpayers abroad, military/combat-zone service and disasters, unfiled returns, notices and inability to pay. These are preparation inputs, not findings of eligibility.
 
 ## The method, step by step
+
+### Married filing separately: community income, legal fees and care
+
+For married spouses filing separately, establish the actual state-law domicile and which income, property and payments are community or separate. In the ordinary case, each reports half the combined community income plus all their own separate income. Each attaches Form 8958 reconciling the allocation, including the related withholding. Do not merely file each W-2 under its named spouse or split every receipt indiscriminately. Retirement, self-employment tax, nonresident spouses, separation, section 66 relief/disregard and changes in domicile have distinct rules; hold those classifications unless established. [Pub. 555, community income and separate-return preparation](https://www.irs.gov/publications/p555).
+
+**Attorney fees: establish deductibility before allocation.** Obtain the matter and itemised services. Personal divorce/court costs and personal divorce advice are not deductible, even where they protect income-producing property. Do not divide an ineligible fee between spouses to create a deduction. Property-settlement title costs can instead affect basis where the applicable conditions are met; other business, capital or specifically relieved legal costs require their own classification. For an otherwise allowable expense, allocation depends on the community/separate income or funds to which it relates; this is not a rule making all community-funded spending deductible. [Pub. 504, Costs of Getting a Divorce](https://www.irs.gov/publications/p504), [Pub. 555, Deductions](https://www.irs.gov/publications/p555). The latter's old “suspended until 2025” investment-expense sentence is not authority for a revived 2026 deduction. The existing spouse-itemisation constraint still applies.
+
+**Child/dependent-care credit: test its own married-person gateway.** A married taxpayer normally needs a joint return. A separate filer can be treated as unmarried for this credit only if **all three** apply: the qualifying person's principal home is the maintained household for more than half the tax year; the filer pays more than half its upkeep cost; and the spouse is not a member of the household during the last six months. A decree of divorce/separate maintenance has a separate marital-status rule. This screen does not establish head-of-household status or award a credit: work-related care, earned income, qualifying-person/provider and identifying-information conditions must also be satisfied. [26 U.S.C. 21(e)(2)–(4)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec21.htm), [Form 2441 instructions](https://www.irs.gov/instructions/i2441).
+
+Employer dependent-care benefits have a separate exclusion test; failure of the credit's joint-return gateway does not automatically deny every exclusion. Establish that test and the actual year's limit separately, and do not claim the same expense twice. The 2025 Form 2441 instructions are used here for structural conditions, **not** their old dollar limits or 2026 line fields. Public Law 119-21 changes the credit percentage and assistance limits from years after 2025; it does not replace the quoted section 21(e) marital-status gateway. No care-credit/exclusion amount is computed here. [Sections 70404–70405](https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm).
 
 ### Rates, bands and thresholds
 
@@ -207,6 +217,10 @@ Return year/status and original inputs documented; each operative computation so
 
 Circular 230 §10.37: this general working-paper reference depends on stated facts and assumptions; resolve missing facts and affected legal issues before relying on it for a taxpayer's return.
 
+## Mistakes to avoid
+
+- 8 December 2026: community-property allocation does not make personal attorney fees deductible, and MFS income allocation does not satisfy the separate child/dependent-care credit conditions.
+
 ## Sources
 
 | Source and sections actually read | URL | Read on |
@@ -232,6 +246,10 @@ Circular 230 §10.37: this general working-paper reference depends on stated fac
 | IP PIN: current-year use, including prior-year returns | https://www.irs.gov/identity-theft-fraud-scams/get-an-identity-protection-pin | 2026-11-27 |
 | Payments: guest Direct Pay, Individual Account and payment-plan navigation | https://www.irs.gov/payments | 2026-11-27 |
 | Individual Account: records, AGI, refund status, notices, balances and payment-plan navigation | https://www.irs.gov/payments/online-account-for-individuals | 2026-11-27 |
+| Community/separate allocation and Form 8958; old investment-expense sunset wording excluded | https://www.irs.gov/publications/p555 | 2026-12-08 |
+| Personal divorce legal-cost restriction and title-cost/basis distinction | https://www.irs.gov/publications/p504 | 2026-12-08 |
+| Married-person care-credit gateway and separate exclusion screen; 2025 instructions not used for 2026 amounts/fields | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec21.htm; https://www.irs.gov/instructions/i2441 | 2026-12-08 |
+| Enacted post-2025 assistance-limit/credit-percentage amendments only | https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm | 2026-12-08 |
 | Prior-year MeF window and provider/authorization scope; operational snapshot and shutdown times, not filing-deadline relief | https://www.irs.gov/e-file-providers/benefits-of-1040-modernized-e-file; https://www.irs.gov/e-file-providers/modernized-e-file-operational-status | 2026-12-08 |
 | Final 2023 form identity and bounded preparation/assembly passages only; not a full historical computation | https://www.irs.gov/pub/irs-prior/f1040--2023.pdf; https://www.irs.gov/pub/irs-prior/i1040gi--2023.pdf | 2026-12-08 |
 | Refunds: tracking route only, no processing-time promise | https://www.irs.gov/refunds | 2026-11-27 |
