@@ -18,7 +18,7 @@ type: situation-rules
 
 # South Africa: ring-fencing of assessed losses, s 20A
 
-> **What changed.** For years of assessment commencing on or after **1 March 2026**, s 20A bites from the taxable income at which the **39%** marginal rate starts, not the 45% maximum marginal rate (Taxation Laws Amendment Act 5 of 2026, s 19). The threshold falls from about R1.8 million to under R700,000. The income gateway therefore covers more taxpayers; the trade tests, residential letting exception and evidence-based escape must still be applied. An accountant-approved file covers the same section: `ring-fencing-of-assessed-losses-under-section-20a`; it predates the 2026 Act's commencement, so check it against the threshold below.
+> **What changed.** For years of assessment commencing on or after **1 March 2026**, s 20A bites from the taxable income at which the **39%** marginal rate starts, not the 45% maximum marginal rate (Taxation Laws Amendment Act 5 of 2026, s 19). The threshold falls from about R1.8 million to under R700,000. The income gateway therefore covers more taxpayers; the trade tests, residential letting exception and evidence-based escape must still be applied. An older long-name Guide covers the same section: `ring-fencing-of-assessed-losses-under-section-20a`. Compare its assessment-year and threshold conditions with the current rules below; this update does not retire it.
 
 ## Scope
 
