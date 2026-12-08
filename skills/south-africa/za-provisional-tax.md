@@ -234,8 +234,8 @@ The disclaimer template references "CPA, EA, tax attorney" - these are US/genera
 | Situation | Basic amount |
 | --- | --- |
 | Prior year assessed | Prior year taxable income (excl. capital gains, retirement lump sums, severance) |
-| No prior assessment | Zero |
-| Prior year loss | Zero |
+| No prior assessment | Current paragraph 19 treatment held; establish actual eligible assessment and estimate reasonably. No unsupported nil estimate or safe harbour |
+| Prior year loss | Current paragraph 19 treatment held; establish actual eligible assessment and current estimate. Loss label alone grants no safe harbour |
 | Estimate more than 18 months after the eligible assessed year end | Simple 8% per applicable year; first establish the notice and exclusions |
 
 ### Estimation rules
@@ -262,7 +262,7 @@ The disclaimer template references "CPA, EA, tax attorney" - these are US/genera
 
 | Income | Safe harbour |
 | --- | --- |
-| <= R1.8M [PROPOSED; gateway held] | Use basic amount as estimate -- NO penalty even if actual is higher |
+| <= R1.8M [PROPOSED; gateway held] | Valid basic-amount limb only if the lower branch legally applies; actual timely-payment and current-law conditions remain required |
 | > R1.8M [PROPOSED; gateway held] | No safe harbour -- must estimate within 80% |
 
 ### Penalty calculation
