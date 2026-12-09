@@ -2,10 +2,10 @@
 name: qc-individual-return
 description: >
   Quebec personal income tax return (TP-1, filed with Revenu Québec) for an individual resident in Quebec on 31 December, tax year 2026, with a dated section of full 2025 figures for the return being filed now. Covers the four Quebec brackets, the basic personal amount and main non-refundable credits at 14%, the worker deduction, QPP and QPIP for employees and the self-employed (Schedules U and R, line 248 deduction), the health services fund contribution (Schedule F, line 446), the drug insurance premium, deadlines, instalments, penalties and interest, and the 16.5% Quebec abatement on the federal T1. Trigger on "Quebec tax", "TP-1", "Revenu Québec", "impôt du Québec", "QPP self-employed", "RQAP", "FSS line 446", "Quebec abatement". Out of scope: the federal T1 computation (ca-fed-t1-return), CPP and EI (ca-fed-cpp-ei), business income rules (ca-fed-t2125), QST (qc-qst-return), employer payroll (qc-employer-contributions), companies (qc-corporate-tax-co17).
-version: 2.2
+version: 2.3
 jurisdiction: CA
 tax_year: 2026
-last_updated: 2026-11-30
+last_updated: 2026-12-09
 depends_on:
   - income-tax-workflow-base
 category: international
@@ -65,7 +65,7 @@ Revenu Québec indexed the personal tax system by 2.05% for 2026. Rates did not 
 | Interest on amounts owed to Revenu Québec, compounded daily | 8% (Jan to Mar), 7% (Apr to Dec) | 2026 | https://www.revenuquebec.ca/fr/une-mission-des-actions/assurer-la-conformite-fiscale/penalites-et-interets/taux-dinteret-sur-les-creances/ |
 | Quebec abatement on the federal T1 (line 44000) | 16.5% of basic federal tax | 2026 | https://www.canada.ca/en/department-finance/programs/federal-transfers/quebec-abatement.html |
 
-Credit rate. The basic personal amount and the other amounts on lines 350 to 376 are added at line 377 and multiplied by 14% (line 377.1 of the TP-1). The 14% is the lowest bracket rate. On the 2025 return, the eligible medical/related amounts at line 388 are multiplied by 20% at line 389; eligible dues by 10% at line 397. For qualifying current-year cash gifts under grille 395, 20% applies to the first 200 $; above that, 25.75% applies only up to taxable income exceeding 129,590 $, with 24% on the remaining excess gifts. Other gifts/carryforwards require Schedule V. These are rates applied after eligibility, limits and reductions, not automatic credits on gross costs.
+Credit rate. The basic personal amount and the other amounts on lines 350 to 376 are added at line 377 and multiplied by 14% (line 377.1 of the TP-1). The 14% is the lowest bracket rate. On the 2025 return, the eligible medical/related amounts at line 388 are multiplied by 20% at line 389; eligible dues by 10% at line 397. The 2025 gift-credit calculation belongs to the dated 2025 section below; it does not establish a 2026 gift-credit calculation. Hold that 2026 result until its applicable annual conditions are established. These are rates applied after eligibility, limits and reductions, not automatic credits on gross costs.
 
 2025 ordinary employee treatment: no separate base-QPP, QPIP or EI credit. Revenu Québec says the basic personal amount "tient compte des cotisations payées" to the QPP, QPIP, the FSS and EI. An employee's base QPP contributions and QPIP and EI premiums give no separate Quebec credit. Only the enhanced QPP parts and, for the self-employed, the employer-equivalent parts are deducted at line 248.
 
@@ -108,6 +108,8 @@ The line 248 factors below are 2025 figures, conditional on the appropriate anne
 | Interest on amounts owed, compounded daily | 9% (Jan to Mar), 8% (Apr to Dec) | 2025 | https://www.revenuquebec.ca/fr/une-mission-des-actions/assurer-la-conformite-fiscale/penalites-et-interets/taux-dinteret-sur-les-creances/ |
 | Solidarity tax credit, July 2026 to June 2027 (based on 31 December 2025): no credit at family income of | 64,545 $ single; 70,395 $ couple; 64,545 $ single parent; plus 2,634 $ per child for couples and single parents | 2025 | https://www.revenuquebec.ca/fr/citoyens/credits-dimpot/credit-dimpot-pour-solidarite/calcul-du-credit-dimpot-pour-solidarite/ |
 | Quebec abatement on the federal T1 (line 44000) | 16.5% of basic federal tax | 2025 | https://www.canada.ca/en/department-finance/programs/federal-transfers/quebec-abatement.html |
+
+**2025 gifts only.** For qualifying 2025 cash gifts under grille 395, 20% applies to the first 200 $; above that, 25.75% applies only up to taxable income exceeding 129,590 $, with 24% on the remaining excess gifts. Other gifts/carryforwards require Schedule V. [Official 2025 grille 395](https://www.revenuquebec.ca/documents/fr/formulaires/tp/2025-12/TP-1.D.GR%282025-12%29.pdf).
 
 The 2025 Schedule B living-alone amount requires the specified full-year habitation/household conditions; single status alone is insufficient. Age uses the stated birth-date test. Retirement uses eligible lines 122/123 after the schedule’s exclusions/deductions, not QPP/CPP/OAS generally. The single-parent addition requires the line 361 conditions and can be reduced for Allocation famille months. Impairment requires the applicable certification, reductions and medical-expense interaction; the listed amount is not an automatic award. An unestablished special credit result is non-usable. Check this point with one of our partner accountants.
 
@@ -254,6 +256,10 @@ The work premium (Schedule P), individual solidarity component/reduction amounts
 5. Did you pay CPP outside Quebec, or have you elected to stop QPP at 65 or over?
 6. Did you pay instalments, and did you hold foreign property costing over 100,000 $ CA?
 
+
+## Mistakes to avoid
+
+- **2026-12-09:** Do not use the 2025 grille 395 income threshold of 129,590 $ as a 2026 gift-credit threshold. The retained gift method is expressly for 2025; no 2026 replacement amount or formula is awarded here.
 
 ## Sources
 
