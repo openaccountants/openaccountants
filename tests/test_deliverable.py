@@ -8,6 +8,8 @@ was 130 KB, over the website's limit, so it was refused after the merge.
 import importlib.util
 import sys
 import unittest
+import tempfile
+from unittest.mock import patch
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -95,13 +97,14 @@ class DescriptionTest(unittest.TestCase):
 
 
 class SizeTest(unittest.TestCase):
-    def test_a_skill_over_128_kib_fails_with_size_limit_and_what_to_do(self):
+    def test_a_skill_over_192_kib_fails_with_size_limit_and_what_to_do(self):
         rel = f"{IFRS_DIR}/ifrs18-presentation.md"
-        found = problems({rel: SKILL}, sizes={rel: 131_073})
+        found = problems({rel: SKILL}, sizes={rel: 196_609})
         self.assertEqual(len(found), 1)
-        self.assertIn("131,073 bytes", found[0])
-        self.assertIn("131,072 bytes", found[0])
-        self.assertIn("Split it into a base skill and a child skill that depends on it", found[0])
+        self.assertIn("196,609 bytes", found[0])
+        self.assertIn("196,608 bytes", found[0])
+        self.assertIn("Keep the complete skill intact", found[0])
+        self.assertNotIn("Split", found[0])
 
     def test_the_limit_itself_passes(self):
         rel = f"{IFRS_DIR}/ifrs18-presentation.md"
@@ -111,6 +114,26 @@ class SizeTest(unittest.TestCase):
     def test_the_south_africa_source_size_is_deliverable(self):
         rel = "skills/south-africa/za-vat-return.md"
         self.assertEqual(problems({rel: SKILL}, sizes={rel: 127_975}), [])
+
+    def test_complete_134725_byte_guide_is_deliverable(self):
+        rel = "skills/spain/fictional-capacity.md"
+        self.assertEqual(problems({rel: SKILL}, sizes={rel: 134_725}), [])
+
+    def test_utf8_exact_boundary_and_one_byte_over_use_actual_file_size(self):
+        rel = "skills/malta/fictional-capacity.md"
+        remaining = vg.PLATFORM_MAX_SKILL_BYTES - len(SKILL.encode())
+        text = SKILL + "é" * (remaining // 2) + "x" * (remaining % 2)
+        self.assertLess(len(text), vg.PLATFORM_MAX_SKILL_BYTES)
+        with tempfile.TemporaryDirectory() as directory, patch.object(vg, "REPO_ROOT", directory):
+            source = Path(directory) / rel
+            source.parent.mkdir(parents=True)
+            source.write_bytes(text.encode())
+            self.assertEqual(vg.deliverable_problems([rel]), [])
+            source.write_bytes((text + "x").encode())
+            found = vg.deliverable_problems([rel])
+            self.assertEqual(len(found), 1)
+            self.assertIn("196,609 bytes", found[0])
+            self.assertEqual(source.read_bytes(), (text + "x").encode())
 
     def test_a_large_readme_is_not_a_skill(self):
         self.assertEqual(problems({"skills/malta/README.md": "x"}, sizes={"skills/malta/README.md": 500_000}), [])
