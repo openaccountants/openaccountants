@@ -13,11 +13,11 @@ description: >
   late fees, exports and SEZ, e-way bills, registration thresholds, QRMP, a supplier
   pattern library and bank statement reading guide. Tier 2, not reviewed by an
   accountant.
-version: "3.2"
+version: "3.3"
 jurisdiction: IN
 tax_year: 2026
 tax_year_notes: "FY 2026-27 (1 April 2026 to 31 March 2027); law in force on 22 November 2026"
-last_updated: 2026-11-30
+last_updated: 2026-12-08
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
 domain: vat-gst
@@ -626,7 +626,7 @@ If the tax head is unclear, obtain the supplier location and place-of-supply fac
 
 #### 6.7 Digital services from abroad: business or personal?
 
-Check the service and place of supply under IGST Act section 13 and the recipient's status under section 14. Section 5.3 covers taxable imports by a registered recipient. Claim ITC only for eligible business use.
+Check the service and place of supply under IGST Act section 13 and the recipient's status under section 14. Section 5.3 covers taxable imports by a registered recipient. Claim ITC only for eligible business use. Use 5.3.1 for the OIDAR payer split; business use alone does not establish recipient reverse charge.
 
 ### Excel working paper template
 
@@ -805,6 +805,16 @@ Late fees, interest under section 50 and the GSTR-9 late fee bands are in the ra
 Under IGST Act sections 2(11) and 5(3) and Notification 10/2017-Integrated Tax (Rate), serial 1, check that the supplier is outside India, the recipient is in India and the place of supply is in India. Confirm any applicable exemption or special collection rule, including section 14 for online services to unregistered recipients. For a taxable import under reverse charge, pay IGST in cash, enter it in table 3.1(d) and claim eligible credit in 4(A)(2). This credit is entered by the taxpayer, outside GSTR-2B.
 
 Finance Act 2026 section 157 omitted the special supplier-location rule in IGST Act section 13(8)(b) for intermediary services from 30 March 2026. Determine the place of supply under the applicable remaining provisions and separately test any export conditions.
+
+### 5.3.1 Foreign OIDAR: who pays the IGST?
+
+For an ordinary direct supply of online information and database access or retrieval services (OIDAR), first establish the actual supplier, service, recipient's registration status and statutory locations/place of supply. A vendor name, foreign-currency payment or business expense label does not establish a taxable import. Section 2(17) covers IT-mediated services over the internet or an electronic network whose supply cannot be ensured without IT, including cloud services and software supplied over a network. From 1 October 2023, the definition no longer requires essentially automated supply with minimal human intervention. This section does not classify any online gaming, including online money gaming, or a mixed/intermediated supply. [IGST section 2](https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/acts/2017_IGST_Act/active/chapteri/section2_v1.00.html); [Finance Act 2023 section 160](https://www.gstcouncil.gov.in/sites/default/files/2024-04/finance_act_of_2023.pdf); [commencement notification 28/2023](https://gstcouncil.gov.in/sites/default/files/2024-05/gst-ct-28-2023.pdf).
+
+**Ordinarily GST-registered Indian recipient, rather than a statutory non-taxable online recipient:** when the supply meets the taxable-import conditions in 5.3 and no exemption applies, Notification 10/2017-Integrated Tax (Rate), serial 1, places the whole IGST on the recipient under reverse charge. Follow the existing cash-payment and 3.1(d)/eligible 4(A)(2) method. OIDAR is not generally excluded from that entry merely because it is an online service. Record the actual GSTIN and registration capacity; a registration solely for tax deduction under CGST section 24(vi) is treated differently below. [CBIC notification, serial 1 and its recipient column](https://cbic-gst.gov.in/hindi/pdf/integrated-tax-rate/Notification10-IGST.pdf).
+
+**Unregistered recipient in taxable territory, including an unregistered business:** from 1 October 2023, section 2(16) makes that person a non-taxable online recipient for OIDAR. It expressly includes a person registered solely under CGST section 24(vi). The old non-business-purpose limitation is not the current definition. For an ordinary direct foreign OIDAR supply to that statutory recipient, section 14 places IGST liability on the foreign supplier; do not apply serial 1 recipient reverse charge merely because the purchase supports a business. This is a payer distinction, not a declaration that the service is exempt. [Current definition and explanation](https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/acts/2017_IGST_Act/active/chapteri/section2_v1.00.html); [section 14(1)](https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/acts/2017_IGST_Act/active/chapterv/section14_v1.00.html).
+
+Keep payer classification separate from ITC eligibility. Where registration capacity, service classification, statutory location/place of supply, an exemption or intermediary involvement is unresolved, hold the route instead of choosing from “business” versus “personal” alone. A foreign invoice charging tax does not itself resolve those questions. Supplier registration/representative mechanics, historical periods, intermediary deeming and all online gaming (including online money gaming) require their own conditions; no actual registration, collection, payment or credit is awarded here.
 
 ### 5.11 Exports and supplies to SEZ
 
@@ -1164,3 +1174,12 @@ The version history (October 2026 team rewrite, v2.1 and v2.2 merges of the reti
 
 
 Not yet confirmed: behaviour inside signed-in portal sessions, access to the live e-way bill home and any local late fees or rate variation without the relevant State or Union Territory instruments. Apply rule 138(10) to e-way bill validity. Verify current portal procedures before use.
+
+### Mistakes to avoid: OIDAR payer distinction
+
+- 2026-12-08: an unregistered business can be a non-taxable online recipient for foreign OIDAR. Establish registration capacity and the statutory recipient category before assigning reverse charge; do not use the pre-October-2023 business/personal distinction.
+
+- [CBIC Notification 10/2017-Integrated Tax (Rate)](https://cbic-gst.gov.in/hindi/pdf/integrated-tax-rate/Notification10-IGST.pdf): Original 28 June 2017 instrument, serial 1 supplier/recipient and reverse-charge columns only; no unrelated serial adopted; read 2026-12-08.
+- [IGST section 2 definitions](https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/acts/2017_IGST_Act/active/chapteri/section2_v1.00.html): Current displayed clauses 2(16)/(17), explanation and relevant amendment notes; no whole-Act currency certification; read 2026-12-08.
+- [Finance Act 2023 section 160](https://www.gstcouncil.gov.in/sites/default/files/2024-04/finance_act_of_2023.pdf): Enacted amendment to 2(16)/(17), not a Council proposal; read 2026-12-08.
+- [Notification 28/2023-Central Tax](https://gstcouncil.gov.in/sites/default/files/2024-05/gst-ct-28-2023.pdf): Commencement of section 160 on 1 October 2023; read 2026-12-08.
