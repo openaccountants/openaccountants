@@ -1,12 +1,14 @@
 ---
 name: us-sole-prop-bookkeeping
 description: Classify 2026 US sole-proprietor and individual-owned disregarded LLC transactions into Schedule C working papers. Reconcile processor receipts without duplication, separate personal spending, document meals and vehicle costs, and hold unresolved classifications for review. Includes the 2026 line map and two worked cases. Federal only. Trigger on "categorize my transactions", "Schedule C bookkeeping", "bank statement to Schedule C".
-version: "3.2"
+version: "3.3"
 jurisdiction: US
 tax_year: 2026
-last_updated: 2026-11-26
+last_updated: 2026-12-09
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
-tier: 2
+reviewed_by: "Rob Hoffman"
+reviewed_on: 2026-11-26
+tier: 1
 domain: bookkeeping
 type: situation-rules
 ---
@@ -116,7 +118,7 @@ Under standard mileage, do not add fuel, repairs, insurance, registration, lease
 
 **Assets.** A safe-harbor ceiling is not a mandatory capitalization threshold. Identify the property, business share, cost and actual acquisition/service dates; do not invent an earlier acquisition date or a recovery period. For the USD 2,400 no-AFS example, the USD 3,499 MacBook, an asset ordered before 20 January 2025, and a vehicle over 6,000 pounds: Check this point with one of our partner accountants. Supply the records for capitalization, de minimis eligibility/election, section 179, bonus and vehicle-cap review. The [IRS tangible-property guidance](https://www.irs.gov/businesses/small-businesses-self-employed/tangible-property-final-regulations) expressly preserves repair deductions outside the safe harbor.
 
-### Step 4: meals and evidence
+### Step 5: meals and evidence
 
 Ordinary otherwise-deductible business meals are generally limited to 50%. Establish business purpose; the owner or an employee must be present and the cost must not be lavish or extravagant. Record amount, date, place, purpose and attendees/relationship where relevant. Employer-food and other special exceptions are referred below. See [26 U.S.C. 274(k) and (n)](https://uscode.house.gov/us/usc/t26/s274/).
 
@@ -191,7 +193,7 @@ expected:
 
 ## When to refuse or refer
 
-### Step 5: holds and referrals
+### Holds and referrals
 
 A hold is a working-paper instruction, not a conclusion that an expense is legally personal or permanently disallowed. Record the missing evidence and question beside the transaction. Do not carry held deductions or unresolved income differences into a filing-ready summary.
 
@@ -220,6 +222,10 @@ For an ordinary calendar-year domestic individual filer, the regular 2026 Form 1
 Where a 2026 Form 1099-NEC is required, the ordinary IRS/payee deadline is 1 February 2027: 31 January is Sunday and the instructions move it to the next business day. This does not determine which payments require the form. See [IRS instructions](https://www.irs.gov/instructions/i1099mec).
 
 Deliver the reconciled Schedule C working paper, asset register and holds list for return preparation. Every imported transaction needs a proposed line or exclusion/hold reason; reconcile accounts and Forms 1099, confirm evidence and remove duplicate deductions. Do not call incomplete records filing-ready.
+
+## Mistakes to avoid
+
+- **2026-12-09:** The meal-evidence review is Step 5, following Step 4 on meals, vehicles and assets. Use one sequence through the Step 6 working paper; the later holds-and-referrals section is a reference, not another numbered Step 5.
 
 ## Sources
 
