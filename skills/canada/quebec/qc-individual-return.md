@@ -12,7 +12,7 @@ category: international
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 reviewed_by: "Nathan Wiebe"
 reviewed_on: 2026-11-26
-tier: 2
+tier: 1
 domain: income-tax
 type: computation
 ---
