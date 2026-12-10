@@ -1,10 +1,10 @@
 ---
 name: nl-zzp-deductions
 description: "Compute 2026 Dutch self-employed business-profit deductions: hours test, zelfstandigenaftrek, startersaftrek, unpaid-partner meewerkaftrek, KIA and MKB-winstvrijstelling. Screen restricted costs, private-vehicle mileage, disinvestment, unused relief and existing FOR balances; refer specialist and cross-border applications. Trigger on zzp deductions, urencriterium, ondernemersaftrek, KIA and Dutch freelancer relief. Full personal tax and credits: nl-income-tax."
-version: 2.5
+version: 2.6
 jurisdiction: NL
 tax_year: 2026
-last_updated: 2026-12-08
+last_updated: 2026-12-10
 depends_on:
   - income-tax-workflow-base
 category: international
@@ -56,7 +56,13 @@ For ordinary business travel using the entrepreneur's privately owned or private
 
 Use the established tax cost of equipment: exclude deductible VAT; include irrecoverable VAT. VAT recovery itself needs separate assessment. [Tax cost and VAT](https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/inkomstenbelasting_voor_ondernemers/afschrijving/hoe_berekent_u_het_bedrag_van_de_afschrijving)
 
-Workspace-at-home tests, ordinary/work clothing and exceptions, non-trade literature, home telephone subscriptions, business-car private use/value/zero-emission and older-car rules, ordinary depreciation/residual life/building floors, and starter free depreciation (eligible years, exclusions, ceilings, payment/use and recapture): **Check this point with one of our partner accountants.** Do not use the former summary as a standalone deduction or immediate-write-off permission.
+**Ordinary depreciation of business assets (afschrijving).** First establish a business asset, rather than stock, its actual business use and tax cost. Cost includes purchase and installation/readiness costs, less discounts and subsidies; apply the VAT basis above. For an ordinary asset costing **less than EUR 450**, the authority allows immediate expensing. Exactly EUR 450 is not below that threshold. Establish the relevant asset/unit and allowable business cost before applying it; this is separate from the KIA minimum. [Belastingdienst, what depreciation means](https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/inkomstenbelasting_voor_ondernemers/afschrijving/).
+
+For an ordinary straight-line calculation, estimate residual value and useful life: annual depreciation is **(tax cost minus residual value) / useful life**, capped at **20% of acquisition cost per year**; goodwill has a separate **10%** cap. Use technical life, or the shorter economic life where established. The cap is not a rule that every asset has a five-year useful life, nor permission to deduct 20% automatically. Restrict depreciation to the part of the year the asset is used and stop at residual value. Special/free-depreciation regimes require their own conditions. [Belastingdienst, calculation and residual-value limit](https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/inkomstenbelasting_voor_ondernemers/afschrijving/hoe_berekent_u_het_bedrag_van_de_afschrijving).
+
+For an established business building, separate the business portion, associated land, residual value and useful life. Land is not depreciable. The authority's ordinary annual formula is **(acquisition value minus land value minus residual value) / useful life**, subject to the building's **bodemwaarde**: do not depreciate below it. The ordinary floor from 2024 is the **WOZ value**, distinct from both land and residual value; for a 2026 return the authority specifies valuation date **1 January 2025**. Its transition for an own-use building first used before 1 January 2024 permits the old 50%-WOZ floor until three years after first use where fewer than three years had been depreciated. Establish those dates before selecting the floor. Mixed-property/unit allocation, agricultural and other special buildings or disputed classifications need separate rules; no automatic write-down to WOZ is permitted. [Belastingdienst, business buildings and transition](https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/inkomstenbelasting_voor_ondernemers/afschrijving/afschrijving_bedrijfspand).
+
+Workspace-at-home tests, ordinary/work clothing and exceptions, non-trade literature, home telephone subscriptions, business-car private use/value/zero-emission and older-car rules, starter free depreciation (eligible years, exclusions, ceilings, payment/use and recapture): **Check this point with one of our partner accountants.** Do not use the former summary as a standalone deduction or immediate-write-off permission.
 
 **3. KIA.** Choose KIA in the return and deduct it from fiscal profit separately from established depreciation. Investment means entering qualifying acquisition/improvement obligations or incurring production costs borne by the taxpayer. If an asset is not in use at year end, the deduction cannot exceed payments; the remainder follows later payments, but no later than the year of first use. Cessation/final-settlement applications require specialist review. [Arts. 3.41, 3.43–3.44](https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0011353/2026-02-21_0/xml/BWBR0011353_2026-02-21_0.xml)
 
@@ -201,6 +207,8 @@ Obtain income year, legal form, residence, activity/status evidence; reconciled 
 
 ## Mistakes to avoid
 
+- 10 December 2026: the 20%-of-cost annual depreciation cap is not a universal five-year useful-life assumption. Keep residual value, actual use, the small-asset test and building floor separate.
+
 - 8 December 2026: cessation profit can arise on private withdrawals without a sale; the closing tax computation and a later private-asset box 3 assessment are separate decisions and dates.
 
 ## Sources
@@ -219,5 +227,8 @@ Obtain income year, legal form, residence, activity/status evidence; reconciled 
 | Ordinary cessation profit, tax-book/actual-value reconciliation, reserves and private withdrawals; special routes held. | https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/ondernemen/onderneming_wijzigen_of_beeindigen/u_staakt_uw_onderneming/stakingswinst_berekenen | 2026-12-08 |
 | 2026 whole-business first-use cessation allowance and prior-use/rollover qualifications, section 8.8. | https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/ondernemersaftrek_en_investeringsaftrek | 2026-12-08 |
 | Box 3 opening date, bank balances and business/other excluded asset categories; not an actual-return calculator. | https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/bezittingen_en_schulden_box_3_ | 2026-12-08 |
+| Ordinary asset/use, immediate cost strictly below EUR 450; KIA remains separate. | https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/inkomstenbelasting_voor_ondernemers/afschrijving/ | 2026-12-10 |
+| Ordinary cost/residual/useful-life formula, annual caps, partial-year use and stopping at residual value; no special-depreciation award. | https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/inkomstenbelasting_voor_ondernemers/afschrijving/hoe_berekent_u_het_bedrag_van_de_afschrijving | 2026-12-10 |
+| Building formula, non-depreciable land, WOZ floor/value date and pre-2024 transition; special classifications held. | https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/inkomstenbelasting_voor_ondernemers/afschrijving/afschrijving_bedrijfspand | 2026-12-10 |
 
-Not yet confirmed: specialist and rare applications are explicit non-usable referrals above, including paid-partner interpretation, S&O, disability/cessation/rollover relief, investment exclusions/allocation/special schemes, workspace/car/depreciation, FOR release/conversion, special losses, filing/extension channels and no-invitation thresholds, penalty/interest assessment, cross-border and later-year legislative effects. **Check this point with one of our partner accountants.** No proposed future-year rate or stale bill stage is usable guidance here.
+Not yet confirmed: specialist and rare applications are explicit non-usable referrals above, including paid-partner interpretation, S&O, disability/cessation/rollover relief, investment exclusions/allocation/special schemes, workspace/car/special depreciation, FOR release/conversion, special losses, filing/extension channels and no-invitation thresholds, penalty/interest assessment, cross-border and later-year legislative effects. **Check this point with one of our partner accountants.** No proposed future-year rate or stale bill stage is usable guidance here.
