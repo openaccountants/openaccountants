@@ -1,10 +1,10 @@
 ---
 name: on-individual-return
 description: 'Ontario personal income tax on Form ON428 for an individual resident in Ontario on 31 December, for tax year 2026, with the full 2025 figures kept for 2025 returns still being filed or amended. Covers the five Ontario brackets, the basic personal amount and the main non-refundable credits at 5.05%, the Ontario surtax, the Ontario tax reduction, the LIFT credit for low earners, the dividend tax credit, and the Ontario Health Premium chart step by step. Applies to employees, the self-employed and retirees. Trigger on "Ontario tax", "ON428", "Ontario income tax", "Ontario surtax", "Ontario Health Premium", "OHP", "Ontario tax reduction", "LIFT credit", "Ontario basic personal amount", "Ontario tax brackets 2026". Out of scope: Ontario refundable credits and the Trillium Benefit (on-tax-credits), Employer Health Tax (on-eht), the federal T1 (ca-fed-t1-return), CPP and EI (ca-fed-cpp-ei), residency (ca-tax-residency), corporations and trusts.'
-version: 2.2
+version: 2.3
 jurisdiction: CA
 tax_year: 2026
-last_updated: 2026-11-30
+last_updated: 2026-12-10
 depends_on:
   - income-tax-workflow-base
 category: international
@@ -62,6 +62,7 @@ Ontario tax on taxable income (ON428 Part A). Each rate applies only to the slic
 | Medical expenses: part not claimable | lesser of 3% of net income and $2,885 | 2025 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-c/5006-c-25e.pdf |
 | Donations and gifts credit, for eligible amounts claimable on federal Schedule 9 | 5.05% on the first $200, 11.16% on the rest | 2026, 2025 | https://budget.ontario.ca/2026/fallstatement/provisions.html |
 | Dividend tax credit (share of the taxable amount of dividends) | eligible 10%, other than eligible 2.9863% | 2025 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-d/5006-d-25e.pdf |
+| Dividend tax credit (share of the taxable amount of ordinary Canadian dividends, as established on the federal return) | eligible 10%, other than eligible 2.9863% | 2026 | https://www.ontario.ca/page/ontario-dividend-tax-credit |
 | Ontario surtax | 20% of basic Ontario tax over $5,818, plus 36% of basic Ontario tax over $7,446 | 2026 | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/t4127-01-26e.pdf |
 | Ontario surtax | 20% of basic Ontario tax over $5,710, plus 36% of basic Ontario tax over $7,307 | 2025 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-c/5006-c-25e.pdf |
 | Ontario tax reduction | basic $300, plus $554 per qualifying dependent child aged 18 or under and qualifying impaired dependant; twice that total minus tax, not below zero, with the remaining tax also floored at zero | 2026 | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/t4127-01-26e.pdf |
@@ -107,9 +108,15 @@ These figures are not automatic entitlements. For 2025 use the ON428 instruction
 
 ### Narrow non-usable holds
 
-- **2026 dividends:** the prior Guide stated eligible credit 36.3158% of the federal gross-up and other-dividend credit 22.895% through 2026 / 15.2283% from 2027. Those operative-year provisions have not been successfully read in this proof, so these figures are preserved only as an unverified historical assertion, not a usable rate. Do not convert them to a percentage of taxable dividends or reuse 2025 rates for 2026. Check this point with one of our partner accountants.
+- **Statutory dividend provisions and 2027:** the earlier 36.3158% / 22.895% / 15.2283% federal-gross-up-share assertions remain unproved statutory history; the denied statute has not been recovered. The ordinary 2026 taxable-dividend rates now have separate current Ministry guidance below. Do not infer the statutory gross-up-share provisions or a 2027 computation from that limited proof. Check this point with one of our partner accountants.
 - **Under-18 disability supplement:** the 2025 worksheet, rather than the base amount alone, controls. The 2026 Fall Statement identifies a maximum supplement $6,121 reduced, not below zero, by child/attendant-care claims above $3,585; the actual child's eligibility and complete final-year worksheet remain required. Do not infer the full supplement from age alone. Check this point with one of our partner accountants.
 - **Historical entity wording:** a single-member LLC or “equivalent” is not established to be a Canadian sole proprietor by its name. Corporations, partnerships, trusts and disputed entity classification remain outside this individual computation. Check this point with one of our partner accountants.
+
+### Ordinary 2026 dividend credit rates
+
+For an ordinary resident individual with correctly established taxable Canadian-corporation dividends on the federal return, Ontario's Ministry of Finance explicitly lists **10% for eligible dividends** and **2.9863% for other Canadian dividends** for taxation years **2020–2026**. Use the taxable dividend inputs, not the cash amount or an automatic 5.05% ordinary credit. The existing worksheet method distinguishes taxable other-than-eligible dividends from the eligible balance; avoid a second federal gross-up. The Ministry directs the claim through provincial worksheet line 61520 and Form ON428. [Current Ministry guidance](https://www.ontario.ca/page/ontario-dividend-tax-credit).
+
+For the ordinary 2026 estimate, keep this credit separate from base non-refundable credits and apply the existing sequence below: surtax first, dividend credit next, then the tax reduction/LIFT steps, and the Health Premium separately. The new source proves the current published rate table; the final 2026 form's line numbering, specialist distributions/designations, attribution/TOSI/minimum-tax cases and the unread statutory gross-up-share/2027 provisions remain held. This is no generic credit for foreign dividends or every payment labelled a distribution. Federal eligibility/taxable amounts remain controlled by `ca-fed-t1-return`.
 
 ## The taxable base
 
@@ -298,4 +305,6 @@ The following table preserves the original November 8 source-reference/read-date
 
 Proof update, November 30, 2026: the CRA 2025 ON428, worksheet, LIFT schedule and Ontario instructions, CRA 2026 rate table/TD1ON/TD1ON-WS and the relevant T4127 factors/tables were actually read. Ontario's 2026 Fall Statement was read for the matching personal-credit and LIFT provisions: https://budget.ontario.ca/2026/fallstatement/provisions.html . The earlier source table's November 8 dates are historical provenance, not claims of a successful fresh law read. The linked Ontario statute returned 403 Forbidden and was not retried; its dependent unproved statutory indexing, 2026 dividend, 2024 split-income, trust/entity and multi-province assertions are held above. Final 2026 return lines and specialist outcomes remain subject to the stated limits; filing channels stay with ca-fed-t1-return.
 
-Not yet confirmed: final 2026 ON428 lines; the held 2026/2027 dividend provisions, 2024 split-income premium adjustment, statutory allocation/exemption issues and 2026 special medical limits described above. These holds must not be used as filing outcomes. Check this point with one of our partner accountants.
+Not yet confirmed: final 2026 ON428 lines; the held statutory gross-up-share/2027 dividend provisions, 2024 split-income premium adjustment, statutory allocation/exemption issues and 2026 special medical limits described above. These holds must not be used as filing outcomes. Check this point with one of our partner accountants.
+
+Additional proof, 10 December 2026: the distinct Ministry of Finance dividend-credit guidance https://www.ontario.ca/page/ontario-dividend-tax-credit was actually read in the normal browser after its original tool-only error. Published 27 March 2022, updated 27 April 2026; its rate table expressly includes 2026. This does not recover or certify the previously denied Taxation Act or its statutory gross-up-share provisions.
