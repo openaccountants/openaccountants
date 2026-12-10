@@ -1,17 +1,17 @@
 ---
 name: bookkeeping-workflow-base
 description: "Prepare bookkeeping and match rent, bill-pay and bank transactions without double counting. Shared method for source intake, confirmed entity/framework and chart, classification, double-entry journals, bank/tax reconciliation, trial balance, reporting and reviewer handoff. Country and entity rules remain necessary for legal basis, recognition, tax and filing. Preserves every source transaction and supports read-only ledgers through proposed journals/import files rather than unauthorised posting."
-version: 1.3
+version: 1.4
 category: foundation
 jurisdiction: GLOBAL
-last_updated: 2026-12-07
+last_updated: 2026-12-10
 tax_year: 2026
 type: cross-country-method
 tier: 2
 domain: bookkeeping
 ---
 
-# Bookkeeping Workflow Base Skill v1.3
+# Bookkeeping Workflow Base Skill v1.4
 
 > **General reference only.** This skill is general tax/accounting reference material for AI-assisted workflows. It has not been reviewed for any specific person's facts, documents, elections, deadlines, residency, filing status, or local procedures. Do not rely on it to file, pay, amend, or take a tax position without review by a qualified professional in the relevant jurisdiction.
 
@@ -137,11 +137,13 @@ This is a bookkeeping matching job, not tax advice or a rule that a rent-labelle
 | Returned payment and reissue | Preserve every genuine debit and credit. Reverse only the payment entry that actually exists, using the supported counterpart; link the return and new payment separately. Similar amounts do not make a genuine reissue a duplicate. |
 | Wrong account/currency, closed period, unexplained difference or disputed identity | Keep an exception with the evidence needed to resolve it. Do not invent fees, exchange differences, write-offs, dates or a supplier balance. |
 
-4. **QuickBooks Online example, read 6 December 2026.** Review the bank transaction and existing records. Match links an entered record; Categorize creates a new one. Matching to an open bill marks it paid and creates a payment, so first confirm actual payment and check for a payment already entered by bill-pay/import. Verify identity, account and amount before confirming. [Intuit matching instructions](https://quickbooks.intuit.com/learn-support/en-us/help-article/bank-transactions/match-transactions-quickbooks-online/L0MF3Fn6y_US_en_US?uid=mnf9ugl3).
+4. **QuickBooks Online example, read 10 December 2026.** Review the bank transaction and existing records. Match links an entered record; Categorize creates a new one. Matching a bill or invoice marks it paid, so first confirm actual payment and check for a payment already entered by bill-pay/import. Verify identity, account and amount before confirming, and inspect the resulting record and link rather than adding a second payment. The current article does not independently establish every product/version’s payment-record creation mechanics. [Intuit matching instructions](https://quickbooks.intuit.com/learn-support/en-us/help-article/bank-feeds/match-online-bank-transactions-quickbooks-online/L6qyw0PvP_US_en_US).
 5. **Preview the entries and prove the reconciliation.** For an already recognised bill, the payment normally proposed in the stipulated cases is debit payable/credit bank; its invoice expense is not repeated. For an already posted payment, matching adds no second cash entry. Reconcile opening bank, each genuine debit/credit and closing bank independently of the payable roll-forward. Preserve the supported original recognition rather than applying these examples as a universal lease or tax policy.
 6. **Deliver a reviewable matching map.** Include source/bill/payment IDs, existing versus proposed entries, allocated amounts, residual payable, fee evidence, cleared/outstanding status, proposed action, duplicate references and unresolved questions. With read-only access, deliver proposed journals/actions only. Obtain the authorised review/posting action, then retain the resulting record IDs and reconciliation confirmation.
 
 **Mistakes to avoid (7 December 2026):** a bill-pay bank debit is not permission to expense the bill again; an absent automatic suggestion is not proof no record exists; an equal-sized reissue is not automatically a duplicate. Keep a concrete exception rather than a balancing entry.
+
+**Mistake to avoid (10 December 2026):** use the current official product instructions when a help URL moves. A matched bill is not evidence that cash actually moved; verify payment and the resulting records before adding anything.
 
 ### Step 7 : Reconciliation
 
@@ -720,7 +722,7 @@ expected:
 
 | Official source | What was actually read | Read on |
 |---|---|---|
-| https://quickbooks.intuit.com/learn-support/en-us/help-article/bank-transactions/match-transactions-quickbooks-online/L0MF3Fn6y_US_en_US?uid=mnf9ugl3 | Read the operative matching article for existing/new records, actual-payment condition, payment-record creation and confirmation; U.S. product example, not global accounting/tax recognition | 2026-12-06 |
+| https://quickbooks.intuit.com/learn-support/en-us/help-article/bank-feeds/match-online-bank-transactions-quickbooks-online/L6qyw0PvP_US_en_US | Read the current U.S. matching article for existing/new-record choices, marks-paid and actual-payment checks, suggestion review and duplicate prevention; underlying payment-record mechanics remain version-specific | 2026-12-10 |
 | https://www.ifrs.org/issued-standards/list-of-standards/ifrs-15-revenue-from-contracts-with-customers/ | Read for the About overview's performance-obligation, transfer/control and over-time principles, not every standard paragraph or special contract | 2026-12-05 |
 | https://www.ifrs.org/issued-standards/list-of-standards/ias-16-property-plant-and-equipment/ | Read for the About overview's asset recognition and directly attributable cost conditions; no useful life, depreciation method or local threshold certified | 2026-12-05 |
 | https://www.ifrs.org/issued-standards/list-of-standards/ias-2-inventories/ | Read for the About overview's inventory cost/measurement and sale-related expense recognition; not a full local GAAP implementation | 2026-12-05 |
