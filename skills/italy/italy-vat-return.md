@@ -1,10 +1,10 @@
 ---
 name: italy-vat-return
-description: "Prepare Italian ordinary-regime periodic IVA settlements, quarterly LIPE and F24 payments for 2026: invoice evidence, VP fields, credits, monthly or elected quarterly deadlines, reverse charge, split payment, deduction limits and late-payment correction."
-version: 2.4
+description: "Prepare Italian ordinary-regime periodic IVA settlements, quarterly LIPE and F24 payments for 2026: invoice evidence, VP fields, credits, monthly or elected quarterly deadlines, reverse charge, split payment, deduction limits and late-payment correction. Includes a conditional L. 398/1991 sports-sponsorship VAT screen."
+version: 2.5
 jurisdiction: IT
 tax_year: 2026
-last_updated: 2026-11-27
+last_updated: 2026-12-08
 depends_on:
   - vat-workflow-base
   - eu-vat-directive
@@ -24,6 +24,18 @@ Italian sole traders, professionals and companies using the ordinary IVA regime.
 Use `vat-workflow-base` and `eu-vat-directive` alongside. [Annual IVA return](it-dichiarazione-iva-annuale.md), [e-invoicing](italy-einvoice.md), [forfettario](it-regime-forfettario.md), [bookkeeping](italy-bookkeeping.md), [IRPEF](it-income-tax.md), [employee IRPEF](it-irpef-employees.md), [IRES](it-ires-corporate-tax.md), [payroll](italy-payroll.md) and [cross-border](it-cross-border.md) remain separate jobs.
 
 **Special cases, held rather than calculated here:** forfettario (including entry/exit and reverse-charge payment timing), minimi, agricultural and travel-agent regimes, margin schemes, IVA groups/group settlements, IVA per cassa, pro rata and capital-goods adjustment/refund entitlement, non-resident registration/fiscal representatives, and income-tax depreciation. Check this point with one of our partner accountants. Do not use ordinary-regime calculations for those cases.
+
+## Sponsorship VAT under L. 398/1991
+
+**Confirm the special regime before calculating.** For the ordinary amateur-sports branch, establish the entity's qualification under L. 398/1991 art. 1, including the D.Lgs. 36/2021 art. 6(1)(a), (b) or (c) category, absence of profit purpose, qualifying affiliation and amateur sporting activity; previous-period commercial proceeds must not exceed EUR 400,000. Obtain the valid option and confirm it still applies to the transaction: exceeding the current-period limit ends the regime from the following month. The exact proceeds measurement, new-activity cases and disputed entity/option classifications remain held until established. [L. 398/1991 art. 1](https://www.normattiva.it/eli/id/1991/12/17/091G0448/CONSOLIDATED/20251213).
+
+**Apply the 2026 population boundary.** From the period following the one in progress on 31 December 2025, L. 398 no longer applies to sports bodies entering RUNTS as third-sector entities, or to the former extensions for other non-profit/pro-loco, band, choir, drama, music and dance associations. It continues for qualifying non-profit amateur sports associations and companies outside the third sector. For a calendar-year body the change starts on 1 January 2026; a non-calendar-year body changes after its period containing 31 December 2025 ends. Do not use a 2014 or 2018 list of beneficiaries as the current entry test. [AdE circular 1/E of 19 February 2026, section 3.3](https://def.giustiziatributaria.gov.it/DocTribFrontend/getPrassiDetail.do?id=%7BF0868A9C-0000-C01A-A6DB-C2DF41567F7C%7D&primoPiano=true).
+
+For an established L. 398 operator, confirm that the sponsorship is a taxable commercial activity connected with its institutional purposes. The special VAT method then works from **output VAT on the sponsorship**, with a **50% flat-rate deduction of that VAT**. It does not halve the taxable sponsorship fee or the VAT rate, and it replaces the article 19 input deduction for that special operation; do not add invoice-by-invoice input VAT recovery again. Sponsorships must still be invoiced. [D.P.R. 544/1999 art. 9(1)](https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1999-12-30;544~art9!vig=2026-12-08); [D.P.R. 633/1972 art. 74, sixth paragraph](https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1972-10-26;633~art74!vig=2026-12-08).
+
+For example, **assuming** a qualifying domestic sponsorship with net consideration EUR 10,000 and the established standard 22% rate: output VAT EUR 2,200, invoice total EUR 12,200, flat deduction EUR 1,100 and VAT remaining EUR 1,100 for this operation before separately established adjustments. The deduction is not 50% of EUR 12,200. A donation without a reciprocal service, foreign sponsorship, television/radio rights, a different regime or an unknown tax point needs its own classification; the 50% sponsorship method does not decide those cases. Television/radio rights have a different statutory fraction and are excluded from this example.
+
+The ordinary VP worksheet and elected-quarterly 1% mechanics below do not establish this special regime's filing or payment treatment. Dedicated period, invoice/SdI, settlement, payment, communication and actual receipt requirements must be established before filing; the calculation above is not evidence of an option, return, payment or the sponsor's own deduction entitlement. Do not treat the income-tax profit coefficient as this VAT calculation.
 
 This Guide keeps the 2026 tax year. D.Lgs. 10/2026's IVA consolidation applies from January 2027; it does not turn a 2026 transaction into a 2027 transaction. Use the applicable model at transmission and retain the receipt.
 
@@ -347,9 +359,13 @@ Confirm regime, Partita IVA and entity, sector, period and tax points; prior-yea
 
 Before filing: reconcile the bank to documentary records, exclude duplicates, recompute all VP fields, document any held lines and their effect, verify period/deadline/channel/model and F24 codes, obtain the responsible review and retain submission/payment receipts. Do not describe a prepared draft as filed or paid.
 
+## Mistakes to avoid
+
+- 8 December 2026: the L. 398 sponsorship flat deduction is half the output VAT, not half the fee or invoice; establish the 2026 sports/third-sector eligibility boundary before using it.
+
 ## Sources
 
-Official sources below were read on 27 November 2026; article references concern the operative paragraphs, not every unrelated part of an act. The LIPE instructions are the authority's 2024-edition file. A future model or law change needs a fresh applicability check. The Q4 LIPE deadline crossing into 2027 is also preserved by the attached D.Lgs. 141/2026 art. 51, applying from 2027 under art. 368.
+The retained ordinary-regime sources below were read on 27 November 2026; article references concern the operative paragraphs, not every unrelated part of an act. The LIPE instructions are the authority's 2024-edition file. A future model or law change needs a fresh applicability check. The Q4 LIPE deadline crossing into 2027 is also preserved by the attached D.Lgs. 141/2026 art. 51, applying from 2027 under art. 368.
 
 | Source | Official URL | Read on |
 |---|---|---|
@@ -373,5 +389,9 @@ Official sources below were read on 27 November 2026; article references concern
 | Split-payment EU extension: Decision 2026/1728 art. 1 | https://eur-lex.europa.eu/eli/dec_impl/2026/1728 | 2026-11-27 |
 | Split supplier settlement: D.M. 23 January 2015 art. 2 | https://www.gazzettaufficiale.it/eli/id/2015/02/03/15A00690/sg | 2026-11-27 |
 | IVA consolidation from 2027: D.Lgs. 10/2026, attached text art. 171 | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-01-19;10:1~art171!vig=2027-01-01 | 2026-11-27 |
+
+| L. 398 sports eligibility, ceiling and loss of regime; 13 December 2025 consolidated article 1 | https://www.normattiva.it/eli/id/1991/12/17/091G0448/CONSOLIDATED/20251213 | 2026-12-08 |
+| 2026 third-sector transition and remaining L. 398 sports population: AdE circular 1/E, section 3.3 | https://def.giustiziatributaria.gov.it/DocTribFrontend/getPrassiDetail.do?id=%7BF0868A9C-0000-C01A-A6DB-C2DF41567F7C%7D&primoPiano=true | 2026-12-08 |
+| Special connected commercial activity: D.P.R. 544/1999 art. 9; sponsorship VAT fraction/invoice exception: D.P.R. 633/1972 art. 74(6) | https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1999-12-30;544~art9!vig=2026-12-08 ; https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1972-10-26;633~art74!vig=2026-12-08 | 2026-12-08 |
 
 Not yet confirmed: the special-case rate classifications, logistics authorization/interim-option conditions, Intrastat service filing and other expressly held outcomes above. Those are non-usable holds: Check this point with one of our partner accountants. No ordinary IVA settlement or LIPE field is delegated to these holds.
