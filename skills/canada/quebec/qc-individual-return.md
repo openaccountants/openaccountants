@@ -17,7 +17,7 @@ domain: income-tax
 type: computation
 ---
 
-# Quebec: individual income tax return (TP-1) v2.2
+# Quebec: individual income tax return (TP-1) v2.3
 
 > **General reference only.** This skill is tax reference material for AI-assisted work. It has not been reviewed for any specific person's facts. Figures were read from Revenu Québec and canada.ca on 8 November 2026.
 
