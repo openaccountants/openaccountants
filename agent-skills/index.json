@@ -1,6 +1,6 @@
 {
  "generated_by": "scripts/build-agent-skills.py",
- "count": 2483,
+ "count": 2484,
  "publication_holds": [
   {
    "name": "za-vat-return",
@@ -17343,7 +17343,7 @@
    "path": "skills/canada/quebec/qc-individual-return.md",
    "trust_label": null,
    "authored_by": null,
-   "reviewed_by": null,
+   "reviewed_by": "Nathan Wiebe",
    "tax_year": 2026
   },
   {
@@ -21091,12 +21091,21 @@
    "tax_year": 2026
   },
   {
+   "name": "us-form-4466-quick-refund",
+   "jurisdiction": "US",
+   "path": "skills/us/federal/us-form-4466-quick-refund.md",
+   "trust_label": null,
+   "authored_by": null,
+   "reviewed_by": null,
+   "tax_year": 2026
+  },
+  {
    "name": "us-form-5471-cfc-information",
    "jurisdiction": "US",
    "path": "skills/us/federal/us-form-5471-cfc-information.md",
    "trust_label": null,
    "authored_by": null,
-   "reviewed_by": null,
+   "reviewed_by": "Christopher Aryee",
    "tax_year": 2026
   },
   {
