@@ -1,10 +1,10 @@
 ---
 name: us-form-5471-cfc-information
 description: Determine US federal Form 5471 filing categories, ownership and attribution, required schedules, deadlines, penalties and missed-year routing for tax year 2026. Includes four worked cases and the 2026 ownership and inclusion changes; specialist reporting and relief questions are referred.
-version: "2.5"
+version: "2.6"
 jurisdiction: US
 tax_year: 2026
-last_updated: 2026-12-08
+last_updated: 2026-12-10
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 reviewed_by: "Christopher Aryee"
 reviewed_on: 2026-11-26
@@ -93,7 +93,7 @@ Detailed completion of A, E/E-1, G/G-1, H/H-1, I/I-1, J, M, O, P and R, and Sche
 
 ### Schedule Q: prepare and reconcile the income-group reporting
 
-**Establish the filing version first.** This method uses the actually read [December 2025 IRS Schedule Q instructions](https://www.irs.gov/instructions/i5471) and [published Schedule Q, revised December 2024](https://www.irs.gov/pub/irs-pdf/f5471sq.pdf). A separately posted [December 2026 draft](https://www.irs.gov/pub/irs-dft/f5471sq--dft.pdf) is marked **DRAFT - DO NOT FILE** and changes the title to CFC/FCFC income groups. That draft does not authorize a filing or settle section 951B reporting. Before a 2026 submission, establish the applicable final form/instructions and reconcile them with the enacted rules in Step 5; this read does not certify the final 2026 schema. Keep the older published preparation framework separate from that filing-version hold.
+**Establish the filing version first.** On 10 December 2026, the IRS [published Schedule Q](https://www.irs.gov/pub/irs-pdf/f5471sq.pdf) is revised December 2026 and titled **CFC/FCFC Income by CFC/FCFC Income Groups**. Its four pages retain the reporting matrix and column formulas used below. The [December 2025 IRS instructions](https://www.irs.gov/instructions/i5471) supply the ordinary CFC preparation framework below; establish the actual tax year, applicable final instructions and legal reporting population before filing. This method does not establish section 951B/FCFC reporting. The separately posted draft recorded in Sources was read on 8 December only for its warning and identity; it is not evidence that the now-published schedule remains a draft. Do not substitute a draft for the published form or infer underlying tax classifications from the form title.
 
 Schedule Q reports the foreign corporation's income, deductions, taxes and assets by CFC income group for section 960 purposes. Use the category checklist above to establish whether it is required. It is not optional merely because the filer is an individual or currently claims no foreign tax credit. Filing Q does not itself establish a section 962 election, deemed-paid credit or the allowable credit amount. The existing required-zero-schedule rule still applies; do not infer active income categories from a wholly zero case.
 
@@ -281,6 +281,8 @@ Retain the ownership and category decision, sources and tax-year applicability, 
 
 **Mistakes to avoid, 8 December 2026:** Schedule Q is an income-group report, not a foreign-credit award. Do not file the 2026 draft, combine all categories into one ordinary Q, mix dollar credits with functional-currency expenses, or double-count high-tax detail in both ordinary and residual totals.
 
+**Mistake to avoid, 10 December 2026:** a draft read does not establish the publication status of a later current form. Check the published revision and applicable instructions; the December 2026 published Schedule Q carries the CFC/FCFC title, without itself establishing either reporting classification.
+
 ## Sources
 
 The December 2025 instructions supply the filing framework. Statutory 2026 changes control over older instruction wording. Existing completed November 22/23 reads were reused where applicable; exact passages for retained rules were recovered and read on 2026-11-26. These are bounded operative reads, not a claim to have read every source in full.
@@ -288,7 +290,9 @@ The December 2025 instructions supply the filing framework. Statutory 2026 chang
 | Source and scope | URL | Read on |
 | --- | --- | --- |
 | IRS Form 5471 instructions, categories, chart, exceptions, B/C/F, currency, filing and correction passages; December 2025 framework | https://www.irs.gov/instructions/i5471 | 2026-11-26 |
-| Schedule Q preparation: December 2025 instructions, only the Schedule Q section; published December 2024 form, all four pages and printed column formulas | https://www.irs.gov/instructions/i5471 ; https://www.irs.gov/pub/irs-pdf/f5471sq.pdf | 2026-12-08 |
+| Schedule Q preparation: December 2025 instructions, only the Schedule Q section; completed ordinary CFC framework read retained | https://www.irs.gov/instructions/i5471 | 2026-12-08 |
+| Current published Schedule Q, revised December 2026: all four pages, reporting matrix, functional currency/U.S.-dollar distinction and printed column formulas; current identity is not a section951B/FCFC eligibility determination | https://www.irs.gov/pub/irs-pdf/f5471sq.pdf | 2026-12-10 |
+| Current December2025 Schedule Q instructions: residual/high-tax detail and totals, including blank residual-detail(xii)/(xiv) and residual-total(xii); no new underlying high-tax-election determination | https://www.irs.gov/instructions/i5471 | 2026-12-10 |
 | December 2026 Schedule Q draft: cover warning and CFC/FCFC title only, not a final form or source of operative tax entitlement | https://www.irs.gov/pub/irs-dft/f5471sq--dft.pdf | 2026-12-08 |
 | Section 951(a)/(b), current any-day inclusions and shareholder threshold | https://uscode.house.gov/us/usc/t26/s951/ | 2026-11-26 |
 | Section 957(a), ordinary CFC threshold; territorial/insurance exceptions referred | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapN-partIII-subpartF-sec957.htm | 2026-11-26 |
