@@ -1,10 +1,10 @@
 ---
 name: nl-30-percent-ruling
 description: "Netherlands 30% ruling (expat scheme, expatregeling) for employees recruited or seconded from abroad, tax year 2026: who qualifies (150 km rule, PhD and returning-employee exceptions, the 2026 salary norms of EUR 48,013 and EUR 36,497), the 30% tax-free allowance for 2026 and the cut to 27% from 1 January 2027 written into the law, the transitional rule that keeps 30% for rulings applied by the last pay period of 2023, the WNT cap (EUR 262,000, so EUR 78,600 a year), the 4-month application window, the 5-year term and earlier-stay reductions, the annual choice against actual costs, penalties and interest, and the end of partial non-resident status after the 2026 return. Trigger on: \"Netherlands 30% ruling\", \"30 percent ruling\", \"30 procent regeling\", \"30%-regeling\", \"expat scheme\", \"expatregeling\", \"extraterritorial costs\", \"Holland expat tax ruling\", \"Netherlands inbound worker tax\", \"30% allowance Netherlands\", \"Dutch expat regime\", \"Netherlands tax ruling expatriate\", \"partial non-resident Netherlands\", \"tax-free allowance for expats\". Out of scope: general payroll (nl-payroll-tax), box 1 to 3 income tax (nl-income-tax), residence and treaties (nl-cross-border, nl-double-tax-relief), employees sent abroad from the Netherlands."
-version: 1.3
+version: 1.4
 jurisdiction: NL
 tax_year: 2026
-last_updated: 2026-11-30
+last_updated: 2026-12-08
 category: international
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
@@ -186,6 +186,14 @@ The ruling itself (the tax-free allowance) is not affected by this. Only the box
 
 When the decision expires, or the ruling lapses, the tax-free allowance stops and the full wage is taxed through payroll. Ending the ruling does not itself determine residence. For a Dutch resident, ordinary resident income-tax rules apply; do not infer that every foreign asset is taxable without checking the box, exemptions and treaty. Actual foreign-asset or treaty computations are on hold here. Check this point with one of our partner accountants. The allowance cannot be replaced by reimbursing actual extraterritorial costs tax-free beyond 5 years either: the Handboek says actual costs can be reimbursed tax-free for at most 5 years. Budget for the drop in net pay in the first month after the end date.
 
+### Midyear expiry and fiscal-partner income: keep the questions separate
+
+For an employee otherwise entitled to the transitional partial non-resident election, do not extend that election beyond the ruling's applicable term merely because it was available on 1 January. In its final judgment of 15 November 2024, the Supreme Court upheld the treatment of a ruling ending during the year: the foreign and resident box 3 treatment apply to the relevant parts of that year. The case concerned 2016; its time-apportionment result does not supply a complete 2026 asset valuation, actual-return or foreign-tax-credit calculation. Establish the actual decision end date, valid election and current-year box rules before computing an amount. The existing final abolition after 2026 remains unchanged. [Supreme Court, 3.1–3.2.1 and decision](https://uitspraken.rechtspraak.nl/details?id=ECLI:NL:HR:2024:1658), [underlying judgment, quoted UBIB article 11 and reasons 11–12](https://uitspraken.rechtspraak.nl/details?id=ECLI:NL:GHAMS:2023:1536).
+
+Check the tax year before using a later partner-allocation interpretation. Belastingdienst's KG:202:2025:21 expressly says its new position on allocation of common income and the joint savings/investment base will not be applied through tax year 2026, because it differs from earlier broadly applied practice. It therefore has no application to a partial non-resident taxpayer before that transitional status ends. Do not apply the page's substantive new answer to a 2025 or 2026 return while omitting that notice, or infer a particular earlier-practice allocation outcome from the notice alone. This timing qualification neither extends the ruling nor gives a partner their own partial non-resident election. [Belastingdienst, notice and transitional scope](https://kennisgroepen.belastingdienst.nl/publicaties/kg202202521-toerekening-gemeenschappelijke-inkomensbestanddelen-aan-partieel-buitenlandse-belastingplichtige/).
+
+A joint return does not itself establish which foreign income is within Dutch taxation or how a foreign withholding-tax credit belongs between the partners. Determine each person's status, the box, the joint-income/base allocation and the applicable credit rule separately. The current operative joint-credit allocation rule and its interaction with midyear expiry have not been established for calculation here: do not choose an owner-only, equal-split, free-credit-shifting or full-refund result from the payroll ruling alone. Keep the unsupported allocation/credit amount uncalculated and obtain the missing official rule and actual withholding evidence. Check this point with one of our partner accountants.
+
 ## The 2025 income tax return (being filed now)
 
 - The 2025 salary norm was €46,660 (under 30 with a master's: €35,468), and the maximum for all incoming employees was 30% ([Belastingdienst page](https://www.belastingdienst.nl/wps/wcm/connect/en/individuals/content/coming-to-work-in-the-netherlands-30-percent-facility); [Handboek §19.4](https://download.belastingdienst.nl/belastingdienst/docs/handboek-loonheffingen-lh0221t61fd.pdf)).
@@ -328,6 +336,10 @@ Sources: [Handboek Loonheffingen 2026 §19.4](https://download.belastingdienst.n
 - [ ] For 2027 payroll: percentage/cohort and published €273,000 WNT checked; **do not finalise payroll until the operative salary norm and its transition are established** ([Handboek 2026 §19.4](https://download.belastingdienst.nl/belastingdienst/docs/handboek-loonheffingen-lh0221t61fd.pdf)).
 - [ ] Employee told whether partial non-resident status is available for the 2025 and 2026 returns and that it ends after 2026.
 
+## Mistakes to avoid
+
+- 8 December 2026: do not extend a midyear-ending partial non-resident election to year end or apply KG:202:2025:21 to 2025/2026 while omitting its explicit non-application notice. Joint-income and foreign-credit computations still need their own proven allocation rules.
+
 ## Sources
 
 | Source | URL | Read on |
@@ -343,5 +355,9 @@ Sources: [Handboek Loonheffingen 2026 §19.4](https://download.belastingdienst.n
 | Belastingplan 2024, arts. II(0A), XIIA and XXXVIIA | https://zoek.officielebekendmakingen.nl/stb-2023-499.html | 2026-11-30, read for abolition and grandfathering |
 | WNT 2027 indexation, arts. I and III | https://zoek.officielebekendmakingen.nl/stcrt-2026-29611.html | 2026-11-30, read for EUR 273,000 effective 1 January 2027 |
 | Belastingdienst, percentages belastingrente | https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/standaard_functies/prive/contact/rechten_en_plichten_bij_de_belastingdienst/belastingrente/overzicht_percentages_belastingrente | 2026-11-22 completed nl-income-tax proof reused 2026-11-30 for 5% from 1 January 2026; not a guaranteed 2027 rate |
+
+| Supreme Court 15 November 2024, 23/02383, reasons 3.1–3.2.1 and decision; underlying 2016 case | https://uitspraken.rechtspraak.nl/details?id=ECLI:NL:HR:2024:1658 | 2026-12-08, actual original normal-browser read after tool-only failure |
+| Amsterdam Court 2 May 2023, 22/00515, quoted UBIB article 11 and expiry/time-apportionment reasons, upheld on cassation | https://uitspraken.rechtspraak.nl/details?id=ECLI:NL:GHAMS:2023:1536 | 2026-12-08, actual original normal-browser read after tool-only failure |
+| KG:202:2025:21, notice of non-application through 2026 and transitional scope; substantive new allocation answer not awarded for 2025/2026 | https://kennisgroepen.belastingdienst.nl/publicaties/kg202202521-toerekening-gemeenschappelijke-inkomensbestanddelen-aan-partieel-buitenlandse-belastingplichtige/ | 2026-12-08 |
 
 Not yet confirmed: final operative 2027 salary norms, salary-norm grandfathering and the pre-2024 cohort’s 2027 cap; specific prior-agreement and correction-message exceptions; disputed foreign secondment/continuity and individual foreign-asset/treaty computations. These are non-usable holds, not approved outcomes. Check this point with one of our partner accountants.
