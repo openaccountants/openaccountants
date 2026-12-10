@@ -1,10 +1,10 @@
 ---
 name: uk-corporation-tax
 description: "UK corporation tax, financial year 2026: ordinary company profits, small profits rate, marginal relief, associated companies, capital allowances, eligible trade losses, CT600 filing and payment dates, quarterly instalments, penalties and dated interest rates. Preserves two conditional computations. Specialist regimes and complex reliefs require partner-accountant review. Trigger on UK corporation tax, CT600, marginal relief, associated companies or company losses. R&D, transfer pricing, shareholder dividend tax, accounts and VAT have separate Guides."
-version: 0.4
+version: 0.5
 jurisdiction: GB
 tax_year: 2026
-last_updated: 2026-11-26
+last_updated: 2026-12-08
 category: international
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
@@ -44,7 +44,18 @@ A is N plus non-excluded exempt distributions of a qualifying kind. It is not ev
 
 ## The taxable base
 
-Start with accounts profit and reconcile each item to its tax treatment. Capital expenditure and expenses not wholly and exclusively for the trade are generally disallowed, subject to statutory exceptions and identifiable trade proportions. Add back tangible fixed-capital-asset depreciation and ordinary client entertaining unless an exception applies. Do not automatically add back every amortisation or provision ([CTA 2009 s53](https://www.legislation.gov.uk/ukpga/2009/4/section/53), [s54](https://www.legislation.gov.uk/ukpga/2009/4/section/54), [s1298](https://www.legislation.gov.uk/ukpga/2009/4/section/1298), [BIM35030](https://www.gov.uk/hmrc-internal-manuals/business-income-manual/bim35030)). Fines/penalties, provisions, loan relationships and intangible assets: Check this point with one of our partner accountants.
+Start with accounts profit and reconcile each item to its tax treatment. Capital expenditure and expenses not wholly and exclusively for the trade are generally disallowed, subject to statutory exceptions and identifiable trade proportions. Add back tangible fixed-capital-asset depreciation and ordinary client entertaining unless an exception applies. Do not automatically add back every amortisation or provision ([CTA 2009 s53](https://www.legislation.gov.uk/ukpga/2009/4/section/53), [s54](https://www.legislation.gov.uk/ukpga/2009/4/section/54), [s1298](https://www.legislation.gov.uk/ukpga/2009/4/section/1298), [BIM35030](https://www.gov.uk/hmrc-internal-manuals/business-income-manual/bim35030)). Fines/penalties, provisions, loan relationships beyond the ordinary parent-funding screen below, and intangible assets: Check this point with one of our partner accountants.
+
+### Parent funding: loan, share issue, contribution or recharge
+
+For an ordinary UK trading company, obtain the actual funding agreement, repayment rights, share-allotment documents, accounts and service invoices. Classify each component before the tax reconciliation; a bank description such as “capital contribution” does not settle it.
+
+- **Share issue or contribution without shares.** Establish whether the payment forms part of the terms of an actual share issue. A contribution without an issue is not automatically UK share capital: HMRC says it may instead be a loan or gift. For a UK recipient, HMRC describes an irrecoverable contribution as a gift/donation in distributable reserves, but says a contribution repayable in any circumstances should be considered a loan. Examine all terms and circumstances; this classification does not establish tax exemption, distributability, the payer's deduction or share-disposal base cost. [HMRC CG43500](https://www.gov.uk/hmrc-internal-manuals/capital-gains-manual/cg43500).
+- **Repayable funding.** A money debt arising from lending money is a loan relationship; some non-lending arrangements are also brought into that regime. Keep the principal movements separate from interest and other finance results. Start the tax reconciliation with the GAAP profit/loss amounts, including interest and qualifying expenses, then apply the statutory overlays; some amounts outside profit/loss also enter the regime. Do not treat the entire advance as turnover, the entire principal repayment as an expense, or every accounting debit as deductible. [CFM40110](https://www.gov.uk/hmrc-internal-manuals/corporate-finance-manual/cfm40110), [CFM33070](https://www.gov.uk/hmrc-internal-manuals/corporate-finance-manual/cfm33070).
+- **Connected-company loan.** Once connection for the loan-relationship rules is legally established, use the required amortised-cost basis for the tax computation, adjusting fair-value accounts. Beginning or ceasing connection can require a basis-change adjustment; do not ignore that change or assume a marginal-relief association test determines connection here. [CFM35170](https://www.gov.uk/hmrc-internal-manuals/corporate-finance-manual/cfm35170).
+- **Actual services or shared costs.** Identify the services, beneficiary companies and costs rather than recasting a funding transfer as a management charge. HMRC accepts a reasonable group-service allocation, such as employee numbers for central payroll, so each company bears the part relating to its own trade. Document and justify the allocation; this is not a universal cost-only or markup permission. Apply the existing trade-purpose rule and the participation, exemption and arm's-length tests in `uk-transfer-pricing`. [BIM38230](https://www.gov.uk/hmrc-internal-manuals/business-income-manual/bim38230).
+
+The loan's actual tax connection, opening value, interest/discount, currency and recognised amounts must be established. This section supplies no automatic deduction, interest-free-loan valuation, impairment/release result, unallowable-purpose or hybrid result, withholding/treaty outcome, VAT treatment of recharges or company-law allotment/distribution decision. Where any necessary classification or override is unresolved, hold that result; retain the evidence for the tax computation. Use `uk-vat-return` for a separately established VAT supply, registration/group and place-of-supply analysis.
 
 | Capital allowance | Headline | Operative conditions | Source |
 |---|---|---|---|
@@ -193,6 +204,10 @@ expected:
 
 If a required fact is missing, do not output an unconditional tax amount or deadline. Check this point with one of our partner accountants.
 
+## Mistakes to avoid
+
+- 8 December 2026: distinguish the legal repayment/share-issue/service terms of parent funding; a “capital contribution” label alone does not establish UK share capital or a tax-free receipt.
+
 ## Sources
 
 | Source and purpose | URL | Read on |
@@ -248,5 +263,11 @@ If a required fact is missing, do not output an unconditional tax amount or dead
 | Read for First-year ownership, amount and restriction conditions. | https://www.legislation.gov.uk/ukpga/2001/2/section/52 | 2026-11-26 |
 | Read for UK incorporation residence. | https://www.legislation.gov.uk/ukpga/2009/4/section/14 | 2026-11-26 |
 | Read for Subsidiary economic-entitlement and quasi-subsidiary definitions. | https://www.legislation.gov.uk/ukpga/2010/4/section/18M | 2026-11-26 |
+
+| Parent-funding contribution and share-issue distinctions. | https://www.gov.uk/hmrc-internal-manuals/capital-gains-manual/cg43500 | 2026-12-08 |
+| Lending definition and deemed-loan boundaries. | https://www.gov.uk/hmrc-internal-manuals/corporate-finance-manual/cfm40110 | 2026-12-08 |
+| Loan accounts starting point and statutory overlays. | https://www.gov.uk/hmrc-internal-manuals/corporate-finance-manual/cfm33070 | 2026-12-08 |
+| Connected-company amortised cost and changes of connection. | https://www.gov.uk/hmrc-internal-manuals/corporate-finance-manual/cfm35170 | 2026-12-08 |
+| Reasonable group-service recharges and trade allocation. | https://www.gov.uk/hmrc-internal-manuals/business-income-manual/bim38230 | 2026-12-08 |
 
 Not yet confirmed: none retained as an operative instruction; the specialist and fact-dependent points above require partner-accountant review.

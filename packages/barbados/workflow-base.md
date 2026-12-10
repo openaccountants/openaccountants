@@ -11,18 +11,18 @@ description: >
   for case-specific work; use the method alone to explain the preparation process.
   Tool execution and professional approval must be recorded as actual events,
   never inferred from loading this skill.
-version: 0.2
+version: 0.3
 jurisdiction: GLOBAL
 category: foundation
 type: cross-country-method
 domain: practice-management
-checked_on: 2026-11-13
-last_updated: 2026-11-13
+checked_on: 2026-12-05
+last_updated: 2026-12-05
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
 ---
 
-# Universal Workflow Base v0.2
+# Universal Workflow Base v0.3
 
 > **General reference only.** This is a preparation method, not a filing, payment instruction or professional approval. Review the applicable facts, documents, elections, period and local rules with a qualified professional in the relevant jurisdiction before filing or acting on a case-specific position.
 
@@ -76,7 +76,7 @@ Give brief progress or failure messages when useful. If a tool, source or critic
 
 For each substantive position, identify both evidence for the facts and the applicable primary rule. Use the source version for the requested period, including effective dates and exceptions. Read the provision and neighbouring conditions; a working link alone does not confirm its contents.
 
-Never invent a citation, substitute an unchecked statute for a missing rule, or use an unsupported fallback. If relevant authority cannot be obtained, leave that position unresolved and identify what is missing. The [controlling authoring standard](https://github.com/openaccountants/openaccountants/blob/b565a49a68d4761bb2cc6b410922bfd2221e214b/docs/skill-template.md) defines source requirements; this base does not weaken them.
+Never invent a citation, substitute an unchecked statute for a missing rule, or use an unsupported fallback. If relevant authority cannot be obtained, leave that position unresolved and identify what is missing. The [controlling authoring standard](https://github.com/openaccountants/openaccountants/blob/c0bbc3bff36b37564fe659599b06e691ade7c407/docs/skill-template.md) defines source requirements; this base does not weaken them.
 
 Applicable law and confirmed facts control the case. The repository standard controls authoring. This generic method cannot override either. Resolve content conflicts by checking scope, period, legal hierarchy and original authority. Do not automatically choose a skill because it is closer to a form line, more specific in its title or produces a larger amount. Stop the affected position until the conflict is resolved.
 
@@ -335,7 +335,7 @@ Record applicable regional and country constraints rather than automatically cho
 
 ## Section 7: Companion skill contract
 
-The [current skill-writing standard](https://github.com/openaccountants/openaccountants/blob/b565a49a68d4761bb2cc6b410922bfd2221e214b/docs/skill-template.md) controls required metadata, headings, evidence, shapes, examples and independent review. This base adds no second admission checklist. Its seven shapes require zero, one or two examples as specified there; a valid routing-only skill needs no dummy example. Do not reject a companion for lacking five examples, thirteen slots, a bespoke refusal catalogue, defaults table, cash threshold or template its job does not need.
+The [current skill-writing standard](https://github.com/openaccountants/openaccountants/blob/c0bbc3bff36b37564fe659599b06e691ade7c407/docs/skill-template.md) controls required metadata, headings, evidence, shapes, examples and independent review. This base adds no second admission checklist. Its seven shapes require zero, one or two examples as specified there; a valid routing-only skill needs no dummy example. Do not reject a companion for lacking five examples, thirteen slots, a bespoke refusal catalogue, defaults table, cash threshold or template its job does not need.
 
 For preparation, establish the relevant scope/period, supported rules/conditions and primary sources, required inputs, calculation/mapping steps, exceptions/referral conditions and version/currency information. If a required part for this position is missing, name it and leave the position unresolved. An unused optional section is not a missing legal input.
 
@@ -384,11 +384,17 @@ Known limits: instructions cannot establish document completeness/truth, source 
 
 **v0.2 (2026-11-13):** repair in place, retaining preparation/review controls. Replace unsupported assumptions with unresolved-item handling; make tools/outputs task-appropriate; follow the current authoring standard; distinguish executed checks and actual approval. Practice-management describes the actual non-national preparation method. Cross-country-method describes a reusable working method, not just a router. The date checks this method, not every country's law. No accountant approval is claimed.
 
+**v0.3 (2026-12-05 UTC):** whole method assessment retains the original preparation controls, templates, checks, refusal codes and fictional case. Refresh the bounded IESBA overview read and current repository-contract citations below. No national rule, tool execution, country-year coverage or professional approval is established by this refresh.
+
 ## Limits before filing or action
 
 This skill is informational and computational preparation guidance, not a case-specific tax, legal or financial opinion. Templates/examples confer no filing authority, credential or approval. Obtain actual professional review in the relevant jurisdiction before filing or acting on case-specific positions. Keep unresolved facts, unsupported rules, unavailable checks and source limits visible.
 
 ## Sources
+
+Current contract scopes read on **2026-12-05 UTC**: [authoring standard](https://github.com/openaccountants/openaccountants/blob/c0bbc3bff36b37564fe659599b06e691ade7c407/docs/skill-template.md), opening domain/fixed-core/shape/source requirements; [domain rules](https://github.com/openaccountants/openaccountants/blob/c0bbc3bff36b37564fe659599b06e691ade7c407/docs/domains.yml), general dating/source conventions and the practice-management entry; [agent instructions](https://github.com/openaccountants/openaccountants/blob/c0bbc3bff36b37564fe659599b06e691ade7c407/AGENTS.md) and [contribution/approval rules](https://github.com/openaccountants/openaccountants/blob/c0bbc3bff36b37564fe659599b06e691ade7c407/CONTRIBUTING.md), including the distinction between contribution, independent review and actual accountant approval. These are repository contracts, not national legal authority; no full reread of unrelated template examples or other domains is claimed.
+
+The earlier citation pins and their original recorded reading remain as history:
 
 Preparation sequence, templates and refusal messages are OA workflow design, not statutory or professional-standard mandates. Repository contracts read in full on 2026-11-13: [skill-writing standard](https://github.com/openaccountants/openaccountants/blob/b565a49a68d4761bb2cc6b410922bfd2221e214b/docs/skill-template.md), [domain rules](https://github.com/openaccountants/openaccountants/blob/b565a49a68d4761bb2cc6b410922bfd2221e214b/docs/domains.yml), [agent instructions](https://github.com/openaccountants/openaccountants/blob/b565a49a68d4761bb2cc6b410922bfd2221e214b/AGENTS.md) and [contribution/approval rules](https://github.com/openaccountants/openaccountants/blob/b565a49a68d4761bb2cc6b410922bfd2221e214b/CONTRIBUTING.md), at source commit `b565a49a68d4761bb2cc6b410922bfd2221e214b`. These links identify repository contracts, not legal citations.
 
@@ -396,6 +402,6 @@ The professional principles below are context for honest evidence handling and r
 
 | Source and part actually read | URL | Read on |
 |---|---|---|
-| IESBA Code overview: fundamental principles, adoption/enforcement sections. Integrity, objectivity and competence/due care; local adoption varies. Context only, not a filing rule. | https://www.ethicsboard.org/iesba-code | 2026-11-13 |
+| IESBA Code overview: fundamental principles, adoption/enforcement sections. Integrity, objectivity and competence/due care; local adoption varies. Context only, not a filing rule. | https://www.ethicsboard.org/iesba-code | 2026-12-05 |
 
 Not yet confirmed: this base asserts no national legal rules, rates, procedures or country-year coverage. Confirm them in applicable content and primary sources before completing an affected position.
