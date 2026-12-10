@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-10T12:15:48+00:00",
+ "generated_at": "2026-12-10T17:41:27+00:00",
  "counts": {
-  "guides": 2574,
-  "loadable_skill_names": 2516,
+  "guides": 2575,
+  "loadable_skill_names": 2517,
   "jurisdictions": 290,
   "accountant_reviewed": 151,
   "held_skill_names": 1
@@ -4861,7 +4861,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-27"
+   "last_updated": "2026-12-10"
   },
   {
    "slug": "ca-cpp-qpp-not-withheld",
@@ -28899,6 +28899,19 @@
    "reviewed_by": null,
    "tax_year": "2026",
    "last_updated": "2026-12-03"
+  },
+  {
+   "slug": "us-form-4466-quick-refund",
+   "mcp_slug": "us-form-4466-quick-refund",
+   "path": "skills/us/federal/us-form-4466-quick-refund.md",
+   "name": "us-form-4466-quick-refund",
+   "jurisdiction": "US",
+   "category": "corporate-tax",
+   "tier": 2,
+   "verified_by": null,
+   "reviewed_by": null,
+   "tax_year": "2026",
+   "last_updated": "2026-12-09"
   },
   {
    "slug": "us-form-5471-cfc-information",
