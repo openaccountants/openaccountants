@@ -29,13 +29,14 @@ type: situation-rules
 
 # California New Employment Credit (FTB 3554): wind-down, carryover and recapture
 
-> **Source-cited, accountant-approved.** Built from the FTB New Employment Credit
+> **Source and review history.** Built from the FTB New Employment Credit
 > pages (main, SEAL, reservation and annual certification), the 2025 form FTB
 > 3554, FTB Tax News December 2026, the FTB "What's New with Tax Forms" page,
 > the 2025 Schedule P (540) and Schedule P (100) instructions, the 2025 Form 100
 > booklet and the
-> California minimum wage FAQ, read on 2026-12-04. Reviewed and approved by
-> Raz Gasparyan on 2026-12-04. All outputs must be reviewed by a qualified tax professional
+> California minimum wage FAQ, recorded as read on 2026-12-04. The earlier
+> recorded review was by Raz Gasparyan on 2026-12-04; that history is not a new
+> attestation of this update. All outputs must be reviewed by a qualified tax professional
 > before anything is filed. Under
 > [Circular 230 §10.37](https://www.ecfr.gov/current/title-31/subtitle-A/part-10/subpart-B/section-10.37),
 > written advice must consider the taxpayer's actual facts.
@@ -127,18 +128,32 @@ are in ca-payroll.
    one that began in 2025, even though it ends in 2026.
 2. **Check what can still be filed.** A tentative credit reservation (TCR) is
    required for every employee claimed (form FTB 3554, question A: "If no,
-   stop"). It must be requested online within 30 days of completing the EDD
-   new-hire report, and the reservation system closes on January 19, 2027.
+   stop"). Request it online. The ordinary rule is within 30 days of
+   completing the EDD new-hire report. For SEAL employees hired in the
+   employer's 2023 taxable year, the published deadline is the last day of the
+   month following the end of that 2023 taxable year; for SEAL hires in the
+   2024 taxable year or later, the 30-day EDD-completion rule applies. The
+   reservation system closes on January 19, 2027; that closing date does not
+   reopen an elapsed employee-specific deadline.
    File any annual certification of employment that falls due while the
    certification system is open, until February 15, 2027.
-3. **Test each employee.** A qualified employee was hired on or after the work
-   location became part of the DGA, performs at least 50% of services in the
-   DGA, is full-time (an average of at least 35 hours a week, or salaried
-   full-time), has a starting wage that exceeds 150% of the California minimum
-   wage, and met one qualification category at hire. SEAL employers skip the
-   DGA test, and the wage band starts at the minimum wage.
-4. **Compute qualified wages.** For each hour, the part of the wage that
-   exceeds 150% of the minimum wage and does not exceed 350% of it, for up to
+3. **Test each employee using the applicable employer profile.** Under the
+   ordinary NEC profile, the employee was hired on or after the work location
+   became part of the DGA, performs at least 50% of services in the DGA, is
+   full-time (an average of at least 35 hours a week, or salaried full-time),
+   has a starting wage exceeding 150% of the California minimum wage, and met
+   one qualification category at hire. Use the separate published SEAL
+   employee profile for an independently qualifying SEAL employer: hired on or
+   after the first day of its 2023 taxable year, wages subject to California
+   withholding, full-time work and a qualification category at hire. Do not
+   transplant the ordinary DGA or 150% starting-wage test into that SEAL
+   profile. Its qualified-wage floor is a separate calculation, not an
+   invented 100% starting-wage eligibility test.
+4. **Compute qualified wages.** For each hour under the ordinary profile, use
+   the part of the wage exceeding 150% of the minimum wage and not exceeding
+   350% of it. For the SEAL profile, the qualified portion exceeds 100% and
+   does not exceed 350%; this does not supply a starting-wage test. The
+   qualified-wage period is up to
    60 months from the hire date, but only in a taxable year that began before
    January 1, 2026. For a salaried employee, FTB calls it a reasonable method
    to divide the annual salary by the hours on which it is based, normally
@@ -147,7 +162,11 @@ are in ca-payroll.
 6. **Applicable percentage.** Net increase in annual full-time equivalents
    over the base year, divided by the number of qualified full-time employees,
    capped at 1.0000 (lines 17 to 19). If the net increase is zero or less, no
-   credit is generated that year. Hourly employees count as hours worked (up
+   credit is generated that year. The base year is the taxable year
+   immediately before the first qualified employee was hired. If the employer
+   begins doing business in California during the taxable year, the number
+   of full-time employees for the base year is zero. This does not resolve
+   the denominator conflict below. Hourly employees count as hours worked (up
    to 2,000) divided by 2,000; salaried employees as weeks worked divided by
    52. FTB's three examples use the same denominator as the form, but the
    prose on FTB's NEC page says all full-time California employees, qualified
@@ -175,7 +194,7 @@ are in ca-payroll.
 | --- | --- | --- |
 | End of the credit | Not available for taxable years beginning on and after January 1, 2026 | [FTB New Employment Credit](https://www.ftb.ca.gov/file/business/credits/new-employment-credit/index.html) |
 | Credit rate | Tentative credit is 35% of qualified wages | [FTB New Employment Credit](https://www.ftb.ca.gov/file/business/credits/new-employment-credit/index.html) |
-| Qualified wage band | Wages that exceed 150% of the California minimum wage and do not exceed 350% of it, including overtime and commissions | [FTB New Employment Credit](https://www.ftb.ca.gov/file/business/credits/new-employment-credit/index.html) |
+| Qualified wage band (ordinary NEC) | Wages that exceed 150% of the California minimum wage and do not exceed 350% of it, including overtime and commissions | [FTB New Employment Credit](https://www.ftb.ca.gov/file/business/credits/new-employment-credit/index.html) |
 | SEAL wage band | Wages that exceed the California minimum wage and do not exceed 350% of it; employee hired on or after the first day of the 2023 taxable year and paid wages subject to California withholding; credit for employees hired in taxable years beginning on or after January 1, 2023 and before January 1, 2026 | [FTB NEC SEAL page](https://www.ftb.ca.gov/file/business/credits/new-employment-credit/nec-seal-credit.html) |
 | California minimum wage | $16.50 an hour from January 1, 2025; $16.90 an hour from January 1, 2026 | [DIR minimum wage FAQ](https://www.dir.ca.gov/dlse/faq_minimumwage.htm) |
 | Full-time employee | Paid hourly for an average of at least 35 hours a week, or salaried and paid for full-time work | [FTB New Employment Credit](https://www.ftb.ca.gov/file/business/credits/new-employment-credit/index.html) |
@@ -185,7 +204,7 @@ are in ca-payroll.
 | Qualification categories | Unemployed 6 months or more; veteran separated within the previous 12 months; federal EIC in the previous taxable year; ex-offender convicted of a felony; current CalWORKS or county general assistance recipient | [FTB New Employment Credit](https://www.ftb.ca.gov/file/business/credits/new-employment-credit/index.html) |
 | Small business exception for excluded industries | Gross receipts, less returns and allowances reportable to this state, of less than $2,000,000 during the previous taxable year; determined separately for each taxable year; for pass-through entities, at the entity level and for any partner or shareholder; sexually oriented businesses excluded regardless of size | [FTB New Employment Credit](https://www.ftb.ca.gov/file/business/credits/new-employment-credit/index.html) |
 | DGA re-designation | Census tracts re-designated effective January 1, 2025; employees hired before keep the full 60 months | [FTB New Employment Credit](https://www.ftb.ca.gov/file/business/credits/new-employment-credit/index.html) |
-| Tentative credit reservation | Within 30 days of completing the EDD new-hire report; reservation system open until January 19, 2027, for employees hired in taxable years beginning before January 1, 2026 | [FTB NEC reservation](https://www.ftb.ca.gov/file/business/credits/new-employment-credit/reservation.asp) and [FTB New Employment Credit](https://www.ftb.ca.gov/file/business/credits/new-employment-credit/index.html) |
+| Tentative credit reservation | Ordinary rule: within 30 days of completing the EDD new-hire report. SEAL hires in the 2023 taxable year: last day of the month following the end of that taxable year; SEAL hires in the 2024 taxable year or later: the 30-day rule. System open until January 19, 2027 for qualifying pre-2026 taxable-year hires; no reopening of elapsed deadlines | [FTB NEC reservation](https://www.ftb.ca.gov/file/business/credits/new-employment-credit/reservation.asp), [FTB NEC SEAL](https://www.ftb.ca.gov/file/business/credits/new-employment-credit/nec-seal-credit.html) and [FTB New Employment Credit](https://www.ftb.ca.gov/file/business/credits/new-employment-credit/index.html) |
 | DGA map tool | Available until January 19, 2027 | [FTB Tax News, December 2026](https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/index.html) |
 | EDD new-hire report | Historical 20-calendar-day assertion is non-usable; the original EDD target failed technically on 11 December and was not retried. Establish actual completed reporting and its legal consequences before using a reservation result | [EDD New Employee Registry](https://edd.ca.gov/new_hire_reporting) |
 | Annual certification of employment | Due on or before the 15th day of the 3rd month of the current taxable year (March 15 for a calendar year); system open until February 15, 2027 | [FTB NEC annual certification](https://www.ftb.ca.gov/file/business/credits/new-employment-credit/annual-certification.asp) and [FTB New Employment Credit](https://www.ftb.ca.gov/file/business/credits/new-employment-credit/index.html) |
@@ -202,7 +221,7 @@ are in ca-payroll.
 | Calendar-year employer, wages paid in 2026 to a 2024 hire | No credit: the 2026 taxable year began on or after January 1, 2026, even though the 60 months have not run out |
 | Fiscal-year employer, year beginning July 1, 2025, hire on March 2, 2026 | The hire is in a taxable year beginning before January 1, 2026, but the reservation had to be made within 30 days of the EDD new-hire report (report due by March 22, 2026). If that was missed, January 19, 2027 does not reopen it and the employee cannot be claimed |
 | Fiscal-year employer, year beginning December 1, 2025, hire on November 20, 2026, EDD report completed November 25, 2026 | Reserve within 30 days, by December 25, 2026, which is before the system closes on January 19, 2027; qualified wages paid through November 30, 2026 count |
-| Starting wage at or below 150% of the minimum wage | Not a qualified employee: the test is on the starting wage |
+| Starting wage at or below 150% of the minimum wage | Fails the ordinary NEC starting-wage test. For a qualifying SEAL employer, apply its separate employee requirements; neither this ordinary test nor an invented 100% starting test decides SEAL eligibility |
 | Hourly wage above 350% of the minimum wage | Qualified wages stop at the 350% cap |
 | Employee quits voluntarily within 36 months | No recapture |
 | Employee terminated for misconduct; becomes disabled and unable to perform the services (unless the disability is removed before the close of the period and the employer fails to offer reemployment); seasonal employment rehired seasonally; a substantial reduction in operations, including reductions due to seasonal employment; or replaced by other qualified employees with a net increase in both employees and hours | No recapture |
@@ -395,7 +414,9 @@ the expected address, so line 25c, "taxpayer generating the credit" and the
 recapture computation are given as pointers only; the denominator of the
 applicable percentage, which the FTB page describes as all full-time
 California employees while its three examples and form lines 18 and 19 use
-total qualified full-time employees (this skill follows the form); whether
+total qualified full-time employees (the original 4 December Guide followed
+the form; that approach is historical and superseded by the non-usable
+denominator hold above); whether
 form FTB 3554, line 18 is a headcount (the field has no decimal, and FTB's
 Example 1 counts a July 1 hire as one of "2 qualified full-time employees");
 whether recapture still applies to terminations in taxable years beginning on
