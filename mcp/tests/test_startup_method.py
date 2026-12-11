@@ -222,12 +222,50 @@ class StartupMethodTests(unittest.TestCase):
             "name: other #comment\u2028name: workflow-base\n",
             "name: other #comment\u2029name: workflow-base\n",
         ]
+        rejected = {
+            "name: other-method\nname: workflow-base\n": "name",
+            'name: other-method\n"name": workflow-base\n': "name",
+            'name: workflow-base\n"name": other-method\n': "name",
+            "name: null\n": "name",
+            "name: other-method\n<<: {name: workflow-base}\n": "name",
+            "name: other-method\nstatus: needs_sources\nstatus: active\n": "status",
+            "name: other-method\nstatus: active\nstatus: needs_sources\n": "status",
+            "name: other-method\nstatus: null\n": "status",
+            "name: other-method\ndepends_on: [parent]\ndepends_on: []\n": "depends_on",
+            "name: other-method\ndepends_on: parent\n": "depends_on",
+            "name: other-method\ndescription: Bad: value\n  <<: {status: needs_sources}\n": "",
+        }
+        for separator in ("\x85", "\u2028", "\u2029"):
+            rejected[f"name: other #comment{separator}name: workflow-base\n"] = "name"
+        for scalar in ("false", "true", "yes", "no", "on", "off", "123", "0x10"):
+            rejected[f"name: {scalar}\n"] = "name"
+        headers += [header for header in rejected if header not in headers]
+        valid_method_names = {
+            '"name": workflow-base\n', '"n\\u0061me": workflow-base\n',
+            'name: "workflow-\\u0062ase"\n', "name: 'workflow-base'\n",
+            "method: &id workflow-base\nname: *id\n", "base: &id {name: workflow-base}\n<<: *id\n",
+            "name: >-\n  workflow-base\n", "name: |-\n  workflow-base\n",
+            "? name\n: workflow-base\n", "{name: workflow-base}\n",
+        }
         path = self.packages / "case.md"
         for header in headers:
             with self.subTest(header=header):
                 path.write_text("---\n" + header + "---\n\n# Body\n")
-                expected = server._current_metadata(path).get("name")
+                if header in rejected:
+                    for required in (None, "workflow-base"):
+                        with self.assertRaisesRegex(server.PublicationMetadataError,
+                                                    "(?i)publication metadata.*" + rejected[header]):
+                            server._current_metadata(path, required_name=required)
+                    continue
+                try:
+                    expected = server._current_metadata(path).get("name")
+                except server.PublicationMetadataError:
+                    with self.assertRaises(server.PublicationMetadataError):
+                        server._current_metadata(path, required_name="workflow-base")
+                    continue
                 actual = server._current_metadata(path, required_name="workflow-base").get("name")
+                if header in valid_method_names:
+                    self.assertEqual(expected, "workflow-base")
                 self.assertEqual(actual == "workflow-base", expected == "workflow-base")
         self.assertFalse(server._may_declare_name(["---\n", "name: other-method\n", "---\n"], "workflow-base"))
 
