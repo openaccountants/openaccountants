@@ -8,7 +8,7 @@
     {
       "name": "openaccountants",
       "source": "./plugins/openaccountants",
-      "description": "AI skills (tax rules your AI follows) for MT, NL, DE, IE and GB bundled as Agent Skills, plus the hosted OpenAccountants connector (190+ jurisdictions), a /openaccountants command, and a tax agent that prepares a Malta or UK VAT return from your documents (/openaccountants:malta-vat-return, /openaccountants:uk-vat-return)."
+      "description": "AI skills (tax rules your AI follows) for MT, NL, DE, IE and GB bundled as Agent Skills, plus the hosted OpenAccountants connector (190+ jurisdictions), a /openaccountants command, and a tax agent that prepares a Malta or UK VAT return or a US Schedule C from your documents (/openaccountants:malta-vat-return, /openaccountants:uk-vat-return, /openaccountants:us-schedule-c). Agent jobs need a free OpenAccountants sign-in."
     }
   ]
 }
