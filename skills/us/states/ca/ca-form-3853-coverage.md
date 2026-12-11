@@ -94,7 +94,7 @@ Without employer-plan eligibility, use the lowest-cost bronze plan covering the 
 | D | US citizen OR resident alien meeting 330 full days in a consecutive 12-month foreign period: only tax-year months included in that period; US citizen bona fide resident abroad for an uninterrupted period including the whole tax year; bona fide US-territory resident; or a non-US-citizen/non-national not lawfully present for the month. Actual legal status and day/residency tests must be established | Tax return | same |
 | E | Non-resident or part-year resident: a bona fide resident of another state for that month | Tax return | same |
 | F | Member of a legally qualifying tax-exempt health care sharing ministry, with common ethical/religious beliefs and continuous sharing of medical expenses by it or its predecessor since December 31, 1999, including after members develop conditions; not any provider using that name | Tax return | same |
-| G | Members of Indian tribes or eligible for Indian Health Service | Tax return | same |
+| G | At least one day in the month as a member of a federally recognized Indian tribe, including an ANCSA Corporation Shareholder (regional or village), OR actual eligibility that month for services through an Indian health care provider or the Indian Health Service. A tribe or ancestry label alone does not establish this exemption | Tax return | same |
 | H | Incarceration after disposition of charges | Tax return | same |
 | I | Birth/adoption: detailed 2025 instructions permit months before AND including the joining month where FTB 3853 is required. If all actual members are covered for their membership months, use the full-year box instead. The summary chart adds an another-member coverage/exemption qualification; if that difference affects an actual code transfer, hold that transfer rather than invent a penalty for a nonmember month | Tax return | same |
 | J | Death: the detailed instructions and example include the death month AND following months; the summary chart only says after. Build the actual full-month household first, and follow the detailed 2025 administrative route where applicable. An unresolved conflict affecting an actual field remains held; do not charge a nonmember month by default | Tax return | same |
@@ -113,7 +113,7 @@ Without employer-plan eligibility, use the lowest-cost bronze plan covering the 
 | Gap of 4 months (January to April) | Not exempt for any of the 4 months |
 | Two gaps (February and March, then October and November) | Only February and March are exempt; October and November are penalty months |
 | Coverage ended April 5 and resumed July 25 | April and July count as covered (at least 1 day); May and June are the gap, 2 months, code C |
-| Health care sharing ministry only | Not MEC, but exemption F applies for those months |
+| Qualifying health care sharing ministry only | Not MEC; exemption F applies only for months of actual membership in a ministry meeting all the legal conditions above. An unverified ministry label does not award it |
 | Short-term or dental-only plan | Dental-only/other excepted-benefit coverage is not MEC. A short-term label needs its actual legal coverage classification, not an assumed Z or exemption; hold that classification if unproved |
 | Medi-Cal for part of the year | Full-scope Medi-Cal is MEC; limited-scope or unmet share-of-cost months take code N |
 | High income, no coverage | The 2.5% amount usually exceeds the flat amount; the bronze cap is the ceiling |
