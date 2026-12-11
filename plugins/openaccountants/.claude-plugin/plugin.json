@@ -1,7 +1,7 @@
 {
   "name": "openaccountants",
-  "description": "AI skills (tax rules your AI follows) for Malta, the Netherlands, Germany, Ireland and the UK, bundled, plus the hosted OpenAccountants connector for today's figures in 190+ jurisdictions.",
-  "version": "0.2.0",
+  "description": "AI skills (tax rules your AI follows) for Malta, the Netherlands, Germany, Ireland and the UK, bundled, plus the hosted OpenAccountants connector for today's figures in 190+ jurisdictions, and a tax agent that prepares a Malta VAT return from your documents for an accountant to review.",
+  "version": "0.3.0",
   "author": {
     "name": "OpenAccountants",
     "url": "https://www.openaccountants.com"

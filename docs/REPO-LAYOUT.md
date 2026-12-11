@@ -48,7 +48,7 @@ tests/                     # unittest suite: python3 -m unittest discover -s tes
 docs/                      # Repo documentation: this file, GOAL.md, OWNERS.md, CHANGELOG.md,
                            # the skill standard, quality tiers, coverage, website sync, research/
 tools/workbooks/           # Verification-workbook generator (out/ is gitignored build output)
-plugins/ + .claude-plugin/ # Claude Code plugin marketplace manifest + commands
+plugins/ + .claude-plugin/ # Claude Code plugin marketplace manifest + commands + agents (the tax agent)
 .github/                   # CI: validation, MCP sync (sync-mcp.yml mirrors packages/ to the MCP repo)
 
 Root (only what a tool or GitHub needs there):
