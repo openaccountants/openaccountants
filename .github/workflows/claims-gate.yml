@@ -1,0 +1,46 @@
+# Claims gate (Michael, 11 Dec 2026, "lock it"): posts oa/claims-gate on every open PR head.
+# success = no skill text changed, or both oa/ledger-empty and oa/changed-lines are green.
+# pending = skill text changed and the claims marks are not both green yet.
+# Ruleset E requires oa/claims-gate, so a skill PR cannot merge without claims.
+# Safe under pull_request_target: it checks out the default branch only and reads PRs
+# through the API; no code from the PR is ever run.
+name: claims-gate
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review]
+  status:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+  statuses: write
+
+concurrency:
+  group: claims-gate-${{ github.event.pull_request.number || github.event.sha || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    if: github.event_name != 'status' || startsWith(github.event.context, 'oa/ledger-empty') || startsWith(github.event.context, 'oa/changed-lines')
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - name: Post oa/claims-gate
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          PR: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.sha }}
+        run: |
+          case "$EVENT" in
+            pull_request_target) python3 .github/claims-gate.py --pr "$PR" ;;
+            status)              python3 .github/claims-gate.py --sha "$SHA" ;;
+            *)                   python3 .github/claims-gate.py --all-open ;;
+          esac
