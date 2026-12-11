@@ -12,10 +12,10 @@ description: >
   bookkeeping, monthly close, trial balance, payroll-tax reconciliation,
   sales-tax clearing, or agency-control questions. It does not prepare returns
   or give legal advice.
-version: 1.0
+version: 1.1
 jurisdiction: US-CA
 tax_year: 2026
-last_updated: 2026-12-04
+last_updated: 2026-12-11
 depends_on:
   - bookkeeping-workflow-base
 category: bookkeeping
@@ -35,6 +35,8 @@ type: situation-rules
 > workflows. A credentialed California reviewer must review the working papers
 > before a return is prepared, a payment is made, a journal is posted to a
 > client ledger, or a compliance position is taken.
+
+**11 December correction scope.** The review statement above records the 4 December version. The amendments below preserve that history and the review fields; they do not represent a new human attestation. Ordinary tax references are conditional on the legally established entity, employer, payee, accounting period and applicable exceptions. An unresolved legal classification needs the owning tax method or a partner accountant, not an assumed bank-feed label.
 
 ## Scope
 
@@ -138,23 +140,23 @@ year-specific value, stop and escalate the difference.
 | California statewide sales and use tax base | 7.25 percent base statewide rate; district taxes vary by location. | [CDTFA Publication 51](https://www.cdtfa.ca.gov/formspubs/pub51/tax-and-fee-rates-and-filing-frequencies.htm). Use the current CDTFA rate lookup in the sales-tax workpaper; do not apply 7.25% to every transaction. |
 | CDTFA filing frequency | CDTFA assigns quarterly prepay, quarterly, monthly, fiscal yearly, or yearly, based on reported sales tax or anticipated taxable sales at registration; a due date on a weekend or state holiday moves to the next business day. | [CDTFA Publication 51](https://www.cdtfa.ca.gov/formspubs/pub51/tax-and-fee-rates-and-filing-frequencies.htm). Record the assigned frequency from the account; never infer it. |
 | Marketplace economic-nexus test | Combined sales of tangible personal property for delivery in California by the retailer and related persons exceeding $500,000 in the preceding or current calendar year. | [CDTFA Marketplace Facilitator Act guide](https://www.cdtfa.ca.gov/industry/MPFAct.htm). The guide does not decide nexus or taxability; it flags the threshold for reviewer review. |
-| California LLC annual tax | $800 for an LLC doing business in California or registered with the Secretary of State, paid with Form 3522 by the 15th day of the 4th month after the beginning of the tax year. | [FTB limited liability company](https://www.ftb.ca.gov/file/business/types/limited-liability-company/index.html) and [FTB business due dates](https://www.ftb.ca.gov/file/when-to-file/due-dates-business.html). Post the payment against the FTB LLC-tax control, not automatically to expense. |
+| California LLC annual tax | $800 for a non-corporate-taxed LLC doing business in California or organized/registered here, subject to statutory exemptions. Form 3522 is ordinarily due on the 15th day of the 4th month from the start of its legally established tax year. The first SOS month counts as month 1. An existing foreign LLC has a separate home-state formation/tax-year rule and can owe payment immediately when its California entry is after that due date; do not restart its year at registration. The 2021–2023 first-year waiver does not cover a 2026 start. | [FTB limited liability company](https://www.ftb.ca.gov/file/business/types/limited-liability-company/index.html) and [FTB business due dates](https://www.ftb.ca.gov/file/when-to-file/due-dates-business.html). Post the payment against the FTB LLC-tax control, not automatically to expense. |
 | California LLC fee | Estimated with Form 3536 by the 15th day of the 6th month of the current tax year; the fee itself is due on the Form 568 return due date. The fee amount is set from the FTB fee chart, not in this guide. | [FTB business due dates](https://www.ftb.ca.gov/file/when-to-file/due-dates-business.html). Keep the estimated fee in the FTB LLC-fee control. |
-| Corporation minimum franchise tax | $800 for S and C corporations. | [FTB business due dates](https://www.ftb.ca.gov/file/when-to-file/due-dates-business.html). Hold in the FTB corporation-tax control until the reviewer supplies the tax entry. |
-| PTE elective tax | 9.3% of qualified net income. Payment 1 is due on or before June 15 of the election year: the greater of $1,000 or 50% of the PTE elective tax paid for the prior taxable year. Payment 2 is due by the original return due date without extensions. For 2026 to 2030, a short or missed June 15 payment reduces the owners' credit by 12.5% of their share of the unpaid amount instead of barring the election. | [FTB PTE elective tax](https://www.ftb.ca.gov/file/business/credits/pass-through-entity-elective-tax/). This guide only reconciles the payment and handoff; the PTE skill or reviewer computes it. |
-| EDD UI | 2026 schedule F+, with rates from 1.5% to 6.2%; a new employer is assigned 3.4% for two to three years. | [EDD rates and withholding](https://edd.ca.gov/en/Payroll_Taxes/Rates_and_Withholding). Use the employer's DE 2088 or e-Services rate for the journal. |
+| Corporation minimum franchise tax | $800 ordinary minimum for taxable S and C corporations, subject to statutory exceptions; it is not an extra surcharge on a larger franchise tax. A qualifying corporation incorporating or qualifying from 2000 onward can have first-taxable-year minimum relief while income-based tax remains. Do not extend that relief to an LLC or an excluded/reorganized entity. | [FTB business due dates](https://www.ftb.ca.gov/file/when-to-file/due-dates-business.html). Hold in the FTB corporation-tax control until the reviewer supplies the tax entry. |
+| PTE elective tax | 9.3% of qualified net income. Where the taxable year includes June 15, Payment 1 is due on or before that date: the greater of $1,000 or 50% of the PTE elective tax paid for the prior taxable year. Payment 2 is due by the original return due date without extensions. For 2026 to 2030, a short or missed installment does not itself invalidate the election. A June-payment shortfall reduces each affected owner's credit by 12.5% of that owner's statutory share of the June shortfall; a later payment does not cure that reduction. Do not apply this particular reduction to the return-balance shortfall or invent an allocation. A short taxable year that does not include June 15 has no June installment requirement. | [FTB PTE elective tax](https://www.ftb.ca.gov/file/business/credits/pass-through-entity-elective-tax/). This guide only reconciles the payment and handoff; the PTE skill or reviewer computes it. |
+| EDD UI | 2026 schedule F+, with rates from 1.5% to 6.2%; an ordinary new employer is assigned 3.4% for two to three years, subject to successor and statutory maximum-rate exceptions. Establish the employer population and actual notice first. | [EDD rates and withholding](https://edd.ca.gov/en/Payroll_Taxes/Rates_and_Withholding). Use the employer's DE 2088 or e-Services rate for the journal. |
 | EDD UI and ETT wage limit | First $7,000 of subject wages per employee per calendar year. | [2026 Employer Guide DE 44](https://edd.ca.gov/pdf_pub_ctr/de44.pdf). Track employee-level wage-limit exhaustion in the payroll workpaper. |
 | EDD ETT | 0.1% of the first $7,000 of each employee's wages for employers to which ETT applies. | [EDD rates and withholding](https://edd.ca.gov/en/Payroll_Taxes/Rates_and_Withholding). Do not apply when the employer's notice or EDD guidance says the employer is exempt. |
-| EDD SDI | 1.3% for 2026, withheld from the employee; no taxable wage limit since January 1, 2024. | [EDD rates and withholding](https://edd.ca.gov/en/Payroll_Taxes/Rates_and_Withholding) and [EDD taxable wages](https://edd.ca.gov/en/payroll_taxes/Determine_Taxable_Wages). |
+| EDD SDI | 1.3% for 2026 state-plan SDI subject wages, withheld from the employee; no taxable wage cap since January 1, 2024. Gross pay is not automatically SDI subject pay; establish coverage, exclusions and any voluntary-plan treatment before the tie-out. | [EDD rates and withholding](https://edd.ca.gov/en/Payroll_Taxes/Rates_and_Withholding) and [EDD taxable wages](https://edd.ca.gov/en/payroll_taxes/Determine_Taxable_Wages). |
 | EDD PIT withholding | No universal rate belongs in the chart of accounts. Use the employee's DE 4 and the current EDD withholding schedules. | [EDD rates and withholding](https://edd.ca.gov/en/Payroll_Taxes/Rates_and_Withholding). |
-| EDD PIT and SDI deposit schedule | Set by the employer's federal deposit schedule and accumulated California PIT withheld, with break points at $350 and $400: quarterly, monthly (15th of the following month), semi-weekly, or next business day. UI and ETT are due quarterly. | [EDD timely payroll tax deposits](https://edd.ca.gov/en/Payroll_Taxes/Timely_Payroll_Tax_Deposits). Read the schedule from EDD and the IRS; never infer it from the bank feed. |
-| FTB Form 592 withholding threshold | Withholding (other than backup withholding) is optional on the first $1,500 of California-source payments in the calendar year and must begin once the year's total exceeds $1,500. | [2026 Form 592 instructions](https://www.ftb.ca.gov/forms/2026/2026-592-instructions.html). Tie the payee ledger to the withholding control. |
-| California backup withholding | 7% of the payment when California backup withholding applies; no minimum threshold and no waiver. | [2026 Form 592 instructions](https://www.ftb.ca.gov/forms/2026/2026-592-instructions.html). Use a separate withholding control and refer classification questions to the reviewer. |
+| EDD PIT and SDI deposit schedule | UI and ETT are quarterly. SDI follows PIT deposit timing regardless of the SDI amount. Use the actual federal deposit category and California PIT accumulation: for the monthly/quarterly/annual category, PIT of $350 or more in one month or cumulatively over two or more months requires payment by the 15th of the following month. Federal next-day or semi-weekly status AND PIT above $400 triggers the corresponding accelerated rule. For semi-weekly deposits, Wednesday–Friday paydays lead to the following Wednesday, and Saturday–Tuesday to the following Friday, subject to the three-business-day/holiday rule. Keep initiation and settlement dates distinct; unresolved category or arrival rules remain a payroll-review hold. | [EDD timely payroll tax deposits](https://edd.ca.gov/en/Payroll_Taxes/Timely_Payroll_Tax_Deposits). Read the schedule from EDD and the IRS; never infer it from the bank feed. |
+| FTB Form 592 withholding threshold | Within the independently established nonresident nonwage withholding population, withholding other than backup withholding is optional on the first $1,500 of California-source calendar-year payments and must begin once that total exceeds $1,500. This does not classify every payment or establish the correct return form. | [2026 Form 592 instructions](https://www.ftb.ca.gov/forms/2026/2026-592-instructions.html). Tie the payee ledger to the withholding control. |
+| California backup withholding | 7% when the federal-backup and California-source gateways apply, subject to the stated payment exceptions. No minimum, reduction or waiver applies to required California backup withholding. Ordinary dividend/interest payments and a loan release by a financial institution in its ordinary business are among the stated exceptions; obtain the actual payee/payment classification. | [2026 Form 592 instructions](https://www.ftb.ca.gov/forms/2026/2026-592-instructions.html). Use a separate withholding control and refer classification questions to the reviewer. |
 | Form 592 remittance periods | January 1 to March 31, 2026: April 15, 2026. April 1 to May 31: June 15, 2026. June 1 to August 31: September 15, 2026. September 1 to December 31: January 15, 2027. | [2026 Form 592 instructions](https://www.ftb.ca.gov/forms/2026/2026-592-instructions.html). Tie each period's payee ledger, remittance, and Form 592-B support. |
-| EDD new-hire reporting | New or rehired employees who work in California are reported to the New Employee Registry within 20 calendar days of the start-of-work date. | [EDD New Employee Registry](https://edd.ca.gov/new_hire_reporting). A calendar and evidence control; no journal. |
-| EDD independent-contractor reporting | Report within 20 calendar days of paying $600 or more, or entering into a contract for $600 or more, in a calendar year, whichever is earlier. | [EDD independent contractor reporting](https://edd.ca.gov/en/payroll_taxes/independent_contractor_reporting). Create the DE 542 handoff; do not decide worker status. |
-| Secretary of State Statement of Information | An LLC files within 90 days of registering and every two years after, in a six-month window set by the registration month; the LLC-12 fee is $20. California stock corporations and qualified out-of-state corporations file every year; California nonprofit corporations every two years. | [SOS Form LLC-12 instructions](https://bpd.cdn.sos.ca.gov/llc/forms/llc-12.pdf) and [SOS business entity FAQs](https://www.sos.ca.gov/business-programs/business-entities/faqs). Calendar the next window from the SOS record. |
-| Record retention | CDTFA: keep required records at least four years, longer during an audit or dispute. FTB: the assessment period is usually four years from the return due date or filing date, with longer periods for exceptions and property-basis records. EDD and IRS: keep payroll and employment-tax records at least four years. | [CDTFA Publication 116](https://www.cdtfa.ca.gov/formspubs/pub116/retaining-records.htm), [FTB keeping tax records](https://www.ftb.ca.gov/file/after-you-file/keeping-your-tax-records.html), [DE 44](https://edd.ca.gov/pdf_pub_ctr/de44.pdf), and [IRS employment-tax recordkeeping](https://www.irs.gov/businesses/small-businesses-self-employed/employment-tax-recordkeeping). Keep a retention index. |
+| EDD new-hire reporting | Ordinary new hires, and rehires after at least 60 consecutive days of separation, working in California are reported within 20 calendar days of starting work. Electronic reporting can instead use two monthly transmissions 12–16 days apart. For multistate elections and special acquired/returning-worker circumstances, check this point with one of our partner accountants before using a reporting outcome. | [EDD New Employee Registry](https://edd.ca.gov/new_hire_reporting). A calendar and evidence control; no journal. |
+| EDD independent-contractor reporting | For a covered California service recipient that makes or is required to make the IRC 6041A(a) return, and an individual nonemployee service provider within UIC 1088.8, report within 20 calendar days after paying an aggregate $600 or entering a contract for $600 or more in the calendar year, whichever occurs first. The California $600 trigger and the federal reporting gateway are separate; $600 alone does not determine a 2026 federal return obligation. | [EDD independent contractor reporting](https://edd.ca.gov/en/payroll_taxes/independent_contractor_reporting). Create the DE 542 handoff; do not decide worker status. |
+| Secretary of State Statement of Information | An LLC files within 90 days of registering and every two years after, in a six-month window set by the registration month; the initial/required periodic LLC-12 fee is $20; a qualifying interim information update after the required filing has no fee. California stock corporations and qualified out-of-state corporations file every year; California nonprofit corporations every two years. | [SOS Form LLC-12 instructions](https://bpd.cdn.sos.ca.gov/llc/forms/llc-12.pdf) and [SOS business entity FAQs](https://www.sos.ca.gov/business-programs/business-entities/faqs). Calendar the next window from the SOS record. |
+| Record retention | CDTFA: keep required records at least four years, longer during an audit or dispute. FTB: the assessment period is usually four years from the return due date or filing date, with longer periods for exceptions and property-basis records. IRS: keep employment-tax records at least four years after filing the fourth quarter for the year; specified sick/family-leave records for leave after March 31, 2021 and ERC wage records for wages after June 30, 2021 require at least six years. Form 592 records require at least five years. These are minimum periods, not permission to destroy records. EDD-specific retention and other longer or special requirements must be independently confirmed; check this point with one of our partner accountants before setting a destruction date. | [CDTFA Publication 116](https://www.cdtfa.ca.gov/formspubs/pub116/retaining-records.htm), [FTB keeping tax records](https://www.ftb.ca.gov/file/after-you-file/keeping-your-tax-records.html), [DE 44](https://edd.ca.gov/pdf_pub_ctr/de44.pdf), and [IRS employment-tax recordkeeping](https://www.irs.gov/businesses/small-businesses-self-employed/employment-tax-recordkeeping). Keep a retention index. |
 
 ## California agency map and source register
 
@@ -213,12 +215,12 @@ rule and preserve the source page in the calendar.
 | EDD DE 88 | Quarterly, monthly, next-day, or semi-weekly cadence depends on the employer's federal deposit schedule and California PIT withheld. | Read the assigned schedule from EDD; never infer a deposit frequency from the bank feed. |
 | FTB C corporation | Form 100/100W original return and payment are generally due the 15th day of the fourth month after year-end; the FTB page gives the applicable extension rule. | Set the client year-end, attach the FTB estimate and return handoff, and keep payments out of expense until the reviewer directs the tax entry. |
 | FTB S corporation | Form 100S original return and payment are generally due the 15th day of the third month after year-end; the extended date is the 15th day of the ninth month. | Reconcile shareholder payroll, distributions, estimates, and return handoff. |
-| FTB SMLLC | The annual $800 LLC tax is due by the 15th day of the fourth month after the beginning of the tax year. Form 568 and the LLC fee follow the entity's return due-date rules. | Keep Form 3522, Form 3536, Form 568, and payment confirmations in separate control schedules. |
-| FTB PTE elective tax | The first payment is due June 15 during the election year; the second payment is due by the original return due date without extension. | Maintain a PTE payment-to-tax-year schedule and do not net it into owner distributions. |
+| FTB SMLLC | Subject to the non-corporate LLC, exemption and foreign/first-year qualifications above, the ordinary $800 annual tax is due by the 15th day of the fourth month after the legally established tax year begins. Form 568 and the LLC fee follow the entity's return due-date rules. | Keep Form 3522, Form 3536, Form 568, and payment confirmations in separate control schedules. |
+| FTB PTE elective tax | If the taxable year includes June 15, the first payment is due that day under the greater-of rule above; the second payment is due by the original return due date without extension. | Maintain a PTE payment-to-tax-year schedule and do not net it into owner distributions. |
 | FTB withholding | 2026 Form 592 remittance periods end March 31, May 31, August 31, and December 31, with the due dates in the current Form 592 instructions. | Tie each period's payee ledger, withholding payable, remittance, and Form 592-B support. |
 | CDTFA sales/use tax | CDTFA assigns quarterly prepay, quarterly, monthly, fiscal-yearly, or yearly frequency based on the account. | Record the assigned frequency and exact due dates from the CDTFA account; file a zero return when the assigned return requires one even if no taxable sales occurred. |
 | Secretary of State | California and out-of-state stock corporations generally file annually; California nonprofits and LLCs generally file every two years. LLCs file an initial statement within 90 days. The filing window is tied to the registration month. | Calendar the next window from the SOS record and retain the filed Statement of Information. |
-| Federal Forms 941 and 940 | Form 941 is quarterly; Form 940 is annual when required. | Tie each federal return or provider report to the payroll register and federal liability accounts. |
+| Federal Forms 941 and 940 | Form 941 is ordinarily quarterly and Form 940 annual when required. An IRS-authorized Form 944 filer, agricultural employer or railroad employer can have a different return; establish the required form first. | Tie each federal return or provider report to the payroll register and federal liability accounts. |
 | Federal W-2/W-3 and 1099 series | W-2/W-3, 1099-NEC, 1099-MISC, and 1099-K handoffs use the current IRS instructions and recipient/agency dates. | Complete the payee and wage schedules, then hand them to the preparer; do not make a filing determination from a vendor name alone. |
 
 Sources for this calendar are the [FTB business due-date page](https://www.ftb.ca.gov/file/when-to-file/due-dates-business.html),
@@ -383,7 +385,7 @@ reason.
 
 | # | Pattern | Debit | Credit | Control or handoff |
 | --- | --- | --- | --- | --- |
-| 1 | Direct customer payment with a matching invoice or sales report | Bank or A/R | Service or product revenue | Separate any tax amount only when the reviewer or tax skill supplies the treatment. |
+| 1 | Direct customer payment or unrecorded invoice | Collection of an already posted invoice: Bank; supported unrecorded earned sale: Bank or A/R | Collection: A/R; unrecorded earned sale: the supported revenue and tax counterparts | Check existing invoice/ledger postings first. Do not credit revenue again on collection. Unclear earning, tax or prior-posting treatment stays in review suspense. |
 | 2 | Stripe, PayPal, Square, or other processor settlement | Bank | Processor clearing | The payout is not revenue; reconstruct gross receipts, fees, refunds, and tax. |
 | 3 | Processor fee on a settlement | Merchant-processor fees | Processor clearing | Tie to the processor fee report. |
 | 4 | Marketplace settlement | Bank | Marketplace clearing | Post gross sales and deductions from the marketplace report before the payout. |
@@ -399,7 +401,7 @@ reason.
 | 14 | EDD DE 88, DE 9, or DE 9C payment | EDD liability or EDD clearing | Bank | Match the payment to the report period and account number. |
 | 15 | FTB LLC annual tax payment | FTB LLC annual-tax payable or FTB prepayment | Bank | Use the FTB Form 3522 evidence; do not assume expense treatment. |
 | 16 | FTB LLC fee payment | FTB LLC-fee payable or FTB prepayment | Bank | Tie Form 3536, Form 568, and payment year. |
-| 17 | FTB corporate or individual estimated payment | FTB tax prepayments | Bank | Keep taxpayer/entity and tax year separate. |
+| 17 | FTB corporate or individual estimated payment | Entity tax prepayment only for that entity's own liability; otherwise the supported owner/related-party counterpart or review suspense | Bank | Identify the taxpayer and tax year. An owner's personal estimate is not the company's tax asset or expense; do not decide distribution, compensation or loan treatment from the bank description. |
 | 18 | FTB PTE payment | FTB PTE-tax payable or FTB tax prepayments | Bank | Link the payment to Form 3893 and the election year. |
 | 19 | California withholding remittance | FTB withholding payable | Bank | Tie Forms 592, 592-Q, 592-PTE, or 592-B support. |
 | 20 | Owner or member contribution | Bank | Owner capital or member contributions | Confirm owner and entity before posting. |
@@ -408,15 +410,15 @@ reason.
 | 23 | Shareholder or member loan repayment | Related-party loan payable and interest expense when supported | Bank | Principal and interest must be separated from the source. |
 | 24 | Fixed-asset purchase | Fixed asset or expense suspense | Bank or A/P | Ask before capitalizing; attach invoice and placed-in-service date. |
 | 25 | Depreciation journal from the reviewer | Depreciation | Accumulated depreciation | Do not invent a tax or book life. |
-| 26 | Contractor invoice or payment | Contractors and subcontractors or A/P | Bank or A/P | Do not decide employee status; create a DE 542 and 1099 handoff flag when the facts indicate one. |
+| 26 | Contractor invoice or payment | Unposted supported invoice: Contractors or applicable asset; payment of posted invoice: A/P | Invoice: A/P; payment: Bank | Pair each branch as stated. A supported immediate purchase can debit the proper cost/asset and credit Bank once. Do not re-expense a posted invoice or decide worker/reportability status; apply the separate DE 542/federal gateways. |
 | 27 | DE 34 new-hire evidence | No journal | No journal | Calendar and document control only; the form is not a ledger transaction. |
 | 28 | SOS Statement of Information fee | Dues, licenses, and permits or prepaid compliance cost | Bank or A/P | Keep entity-compliance evidence with the calendar item. |
 | 29 | Federal Form 941, 940, W-2/W-3, or information-return handoff | No journal unless the provider supplied an unposted liability | No journal | Tie the schedule to federal payroll and information-return controls. |
 | 30 | Transfer between two business bank accounts | Receiving bank | Sending bank | Exclude from revenue and expense; match both sides. |
 | 31 | Credit-card payment from the operating account | Credit-card payable | Bank | Exclude the payment from expense; expense was recorded on the charge. |
 | 32 | Duplicate bank-feed and processor line | No journal | No journal | Exclude one line with a duplicate source reference. |
-| 33 | Unexplained round-number transfer | Review suspense | Bank or receiving account | Tier 3; ask whether it is a contribution, draw, loan, refund, or revenue. |
-| 34 | Mixed personal and business purchase | Business portion of expense only | Bank or card | Ask for the business percentage; if the user selects “do not know,” use 0% business and post the personal portion to the owner account. |
+| 33 | Unexplained transfer | Incoming: Bank; outgoing: Review suspense | Incoming: Review suspense; outgoing: Bank | Use the actual statement direction and keep the purpose Tier 3. Match a proven inter-account transfer without suspense; otherwise obtain contribution, draw, loan, refund or revenue evidence. |
+| 34 | Mixed personal and business purchase | Supported business cost/asset PLUS the full nonbusiness counterpart, or review suspense for the unresolved portion | Full Bank or card amount | The debits must equal the full credit. Establish the percentage and entity-specific counterpart separately. Unknown purpose means no claimed business expense and an unresolved debit in review suspense, not an assumed draw, distribution or loan. |
 | 35 | Nonprofit donor receipt | Bank | Operating support or contribution revenue | If restricted or grant-conditioned, stop and refer to the nonprofit reviewer. |
 
 ### Conservative defaults
@@ -427,9 +429,11 @@ These are bookkeeping defaults, not tax positions:
   statements until confirmed.
 - Unknown owner transfer: Tier 3 review suspense; do not call it revenue or
   expense.
-- Unknown personal/business purpose: ask. If the user selects “do not know,”
-  treat the business percentage as zero and record the personal side as owner
-  draw, member distribution, or shareholder distribution as appropriate.
+- Unknown personal/business purpose: ask. If the answer is “do not know,”
+  claim no business expense provisionally and hold the unexplained debit in
+  review suspense. A zero business percentage is not proof of personal use,
+  a shareholder distribution, compensation or a loan. Resolve the purpose and
+  entity-specific counterpart before finalizing the journal.
 - Unknown processor settlement composition: hold in processor clearing and
   request the gross activity report; never book the payout as gross revenue.
 - Unknown marketplace tax responsibility: hold the tax component in review
@@ -486,11 +490,13 @@ account, period, and source report before applying a recurring pattern.
 
 ## Exclusion and duplicate patterns
 
-Exclude a line from posting only with a reason in the transaction register:
+Exclude a duplicate import only with its matching posting reference in the transaction register. Exclusion from revenue or expense does not remove a necessary settlement journal:
 
-- Transfer between two accounts belonging to the same entity.
-- Payment of a business credit-card statement when the underlying card
-  charges are already imported.
+- A transfer between the entity's accounts still debits the receiving bank
+  and credits the sending bank once; exclude only the duplicated feed side.
+- A business credit-card payment still debits Card payable and credits Bank
+  once. Previously imported charges prevent a second expense, not settlement
+  of the card balance.
 - Bank-feed duplicate of a processor or payroll-provider line.
 - Repeated import of the same invoice or receipt.
 - Opening-balance or feed-reconnect adjustment without source support.
@@ -759,6 +765,12 @@ agency notice, tax-year identifier, owner confirmation, or filing copy. For
 each item show financial impact, affected control account, question, owner, and
 deadline. Never fill a missing source with a guessed rate or date.
 
+### Case applicability and existing postings
+
+For the unchanged examples below, the illustrated sale/expense recognition and counterpart are stipulated. Before using a journal on real books, establish the applicable accounting basis, recognition and prior postings. Reconstruct the full processor roll-forward once, then match already posted invoices, gross activity, fees, refunds and payouts rather than posting them again. Case 2 demonstrates the gross-to-net control; it does not decide principal/agent status or a revenue-recognition policy.
+
+Case 1 additionally stipulates ordinary UI/ETT subject wages, an applicable 3.4% notice, ETT eligibility and state-plan SDI subject wages equal to the stated wages. Gross pay alone does not establish those conditions. The unchanged SDI figure is not a voluntary-plan or excluded-pay calculation. Its final account-number list must be read with the chart labels: 2064 is SDI, 2065 UI and 2066 ETT.
+
 ## Worked cases
 
 The amounts below are fabricated inputs to demonstrate mechanics; the rates and
@@ -915,6 +927,10 @@ expected:
   understated_refunds_net: 50.00
 ```
 
+## Mistakes to avoid
+
+- **11 December 2026:** Collecting an invoice is not another sale. Balance the full bank/card amount when splitting a purchase, pair invoice and payment journals, and keep an unknown counterpart unresolved. Match transfers and card settlements instead of dropping them. Apply the payroll, entity, withholding and retention conditions before turning reference figures into a client calendar.
+
 ## Self-checks
 
 Run the twelve checks in the bookkeeping base plus these California checks:
@@ -1008,6 +1024,12 @@ The reviewer records the fabricated inputs, expected control balances, actual
 outputs, and any correction. A test passes only when the base checks and the
 agency-control checks under Self-checks pass.
 
+## Source and form limits
+
+The original Source rows and read dates below describe the historical version; they are not a claim that every linked form, exception or current law was reread in full. The 11 December corrections reuse the bounded statutory contexts already read on 27 November and the newly read authority sections listed below. Two current EDD HTML pages (calendar and taxable wages) returned a tool error; no new successful read is claimed. The previously completed calendar/payroll evidence keeps its own date and scope.
+
+The linked Form 592-B is a reference location, not a validated year-specific filing template. The complete current form fields, EDD-specific retention, special entity/extension/exemption cases and any unresolved legal classification remain non-usable until confirmed. Check this point with one of our partner accountants. The six scenario descriptions are acceptance criteria for a real pack, not a statement that a client pack or live accounting system passed them.
+
 ## Sources
 
 Each page below was downloaded from the agency's own site and read on the date
@@ -1038,6 +1060,18 @@ conditional arithmetic; they are not a filing position.
 | https://www.sos.ca.gov/business-programs/business-entities/statements | Read for Six-month filing window keyed to the registration month | 2026-12-04 |
 | https://www.irs.gov/businesses/small-businesses-self-employed/employment-tax-due-dates | Read for Federal employment-tax calendar used for the Form 941 and 940 handoff | 2026-12-04 |
 | https://www.irs.gov/businesses/small-businesses-self-employed/employment-tax-recordkeeping | Read for Employment-tax records kept at least four years after the fourth-quarter filing | 2026-12-04 |
+| https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17941. | Non-corporate LLC scope, ordinary annual tax and exceptions; admitted CA-LLC02/12–19, not a complete exemption determination | 2026-11-27 |
+| https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=23153. | Corporate minimum and qualified first-year exception; admitted CA-formation26 | 2026-11-27 |
+| https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=19914. | PTE installments and short year; admitted CA-PTE17–22 with RTC17052.11 credit qualification | 2026-11-27 |
+| https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=UIC&sectionNum=1088.8. | Covered recipient/provider and DE 542 gateway; admitted CA-payroll22–23 | 2026-11-27 |
+| https://www.cdtfa.ca.gov/formspubs/pub51/tax-and-fee-rates-and-filing-frequencies.htm | Assigned filing frequency; newly read operative frequency paragraph only | 2026-12-11 |
+| https://www.sos.ca.gov/business-programs/business-entities/statements | Six-month window; newly read table, not a portal or filing authorization | 2026-12-11 |
+| https://www.sos.ca.gov/business-programs/business-entities/faqs | Annual/biennial ordinary populations; newly read relevant FAQ only | 2026-12-11 |
+| https://bpd.cdn.sos.ca.gov/llc/forms/llc-12.pdf | Initial/periodic LLC timing and fee versus no-fee interim update; first instruction page only | 2026-12-11 |
+| https://www.irs.gov/businesses/small-businesses-self-employed/employment-tax-due-dates | Ordinary quarterly/annual return handoff and different employer forms; no complete federal filing method | 2026-12-11 |
+| https://www.irs.gov/businesses/small-businesses-self-employed/employment-tax-recordkeeping | Four-year employment-record baseline and specified six-year credit records; no credit eligibility or purge permission | 2026-12-11 |
+| https://www.ftb.ca.gov/forms/2026/2026-592-instructions.html | Nonwage/backup scope, form distinctions, four periods and minimum five-year record rule | 2026-12-11 |
+| https://www.ftb.ca.gov/file/after-you-file/keeping-your-tax-records.html | Bounded general assessment/basis-record reference, not an actual limitation or destruction date | 2026-12-11 |
 
 The agency map also links to pages checked only for what they are, not for
 figures: FTB business e-file forms, FTB forms and publications, the 2026 Form
