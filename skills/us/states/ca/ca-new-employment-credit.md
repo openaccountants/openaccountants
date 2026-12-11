@@ -10,14 +10,14 @@ description: >
   California minimum wage, or above 100% for the SEAL industries), the 35%
   tentative credit and the applicable percentage, the 5-year carryover and how
   it is used against tax after the credit ends, the 36-month recapture rule, and
-  the $5,000,000 business credit limit that SB 122 extended. Tax year 2026.
+  the $5,000,000 business credit limit and its unresolved later-year extension. Tax year 2026.
   Trigger on "New Employment Credit", "NEC", "FTB 3554", "tentative credit
   reservation", "TCR", "DGA", "designated geographic area", "annual
   certification of employment", "NEC carryover", or "credit code 234".
-version: 1.0
+version: 1.1
 jurisdiction: US-CA
 tax_year: 2026
-last_updated: 2026-12-04
+last_updated: 2026-12-11
 category: state-tax
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 reviewed_by: "Raz Gasparyan"
@@ -39,6 +39,8 @@ type: situation-rules
 > before anything is filed. Under
 > [Circular 230 §10.37](https://www.ecfr.gov/current/title-31/subtitle-A/part-10/subpart-B/section-10.37),
 > written advice must consider the taxpayer's actual facts.
+
+**11 December 2026 applicability and holds.** Current FTB guidance supports the bounded employer/employee, wage, reservation, certification and carryover screens below. The source-specific limitations at the end override every dependent calculation and deadline, including the original examples. An administrative form is not a resolution of conflicting law/guidance. The original 4 December source/approval attribution above and contributor credit below are retained as history, without renewing or changing any human approval. No actual credit, reservation, certification, refund or filing is awarded here.
 
 ## Scope
 
@@ -71,9 +73,7 @@ built around it:
   after January 1, 2026 is not confirmed (see Sources), so refer that case.
 - **Pass-through owners** who receive an NEC on a Schedule K-1.
 
-A calendar-year employer cannot generate any NEC for 2026, and the windows to
-reserve 2025 hires have already passed (30 days from each EDD new-hire report).
-Say so plainly: the January 19, 2027 date does not reopen them.
+A calendar-year employer cannot generate any NEC for 2026. For a 2025 hire, establish the actual EDD-report completion and reservation dates: an elapsed 30-day reservation window is not reopened by January 19, 2027. Do not assume timely EDD reporting, or decide the effect of a late EDD report, from the hire year alone; the EDD procedural rule remains held below.
 
 Out of scope, refer: claiming or assigning the credit within a combined
 reporting group (form FTB 3544); the refundable-credit election (form FTB
@@ -151,19 +151,17 @@ are in ca-payroll.
    to 2,000) divided by 2,000; salaried employees as weeks worked divided by
    52. FTB's three examples use the same denominator as the form, but the
    prose on FTB's NEC page says all full-time California employees, qualified
-   and not; this skill follows the form (see Not yet confirmed).
+   and not. This unresolved conflict and the headcount-versus-equivalent question make the actual applicable percentage and all dependent credit amounts NON-USABLE. Retain the form mechanics for a labelled conditional comparison only; do not elect whichever denominator gives more credit.
 7. **Credit generated** is the tentative credit times the applicable
    percentage (line 21). Add pass-through credit and prior-year carryover
    (lines 22 and 23).
 8. **Use the credit.** The NEC is credit code 234. On Schedule P (540) for
-   individuals and Schedule P (100) for corporations it is taken in Section
-   A2, which reduces regular tax but not below the tentative minimum tax; a
+   individuals and Schedule P (100) for corporations the original Guide identifies Section
+   A2. The individual Schedule P (540) claim is currently NON-USABLE because its exact source is stopped; do not transfer the corporation rule to an individual. The completed 2025 Schedule P (100) instructions place NEC in A2, reducing regular tax but not below the tentative minimum tax; a
    corporation's credits also cannot reduce its tax below the minimum
    franchise tax.
    What is not used carries over for 5 taxable years after the year the credit
-   was generated (line 26). The $5,000,000 business credit limit applies to
-   taxable years beginning before January 1, 2030; credit it disallows either
-   carries over for longer or can be elected refundable on form FTB 3870.
+   was generated (line 26). The completed 2025 corporation instructions describe a $5,000,000 limit for years beginning in 2024–2026, group-level application, an annual irrevocable FTB 3870 election attached to an original timely return, and extension for disallowed carryovers. The asserted SB 122 extension through years beginning before 2030, its interaction with carryover extensions and the actual refundable election remain NON-USABLE until their operative current authority is completed. Do not roll the 2025 instructions into later years.
 9. **Recapture.** If a qualified employee is terminated within the first 36
    months, recapture the credit for that taxable year and all prior taxable
    years attributed to that employee's qualified wages, unless an exception
@@ -182,20 +180,20 @@ are in ca-payroll.
 | California minimum wage | $16.50 an hour from January 1, 2025; $16.90 an hour from January 1, 2026 | [DIR minimum wage FAQ](https://www.dir.ca.gov/dlse/faq_minimumwage.htm) |
 | Full-time employee | Paid hourly for an average of at least 35 hours a week, or salaried and paid for full-time work | [FTB New Employment Credit](https://www.ftb.ca.gov/file/business/credits/new-employment-credit/index.html) |
 | Annual full-time equivalents | Hourly: hours worked (not more than 2,000) divided by 2,000; salaried: weeks worked divided by 52 | [FTB New Employment Credit](https://www.ftb.ca.gov/file/business/credits/new-employment-credit/index.html) and [form FTB 3554 (2025)](https://www.ftb.ca.gov/forms/2025/2025-3554.pdf) |
-| Applicable percentage | Net increase in full-time equivalents (line 17) divided by total qualified full-time employees (line 18), not to exceed 1.0000; zero or less means no credit. FTB's three examples use the same denominator, but the prose on FTB's NEC page says all full-time California employees, qualified and not; this skill follows the form (see Not yet confirmed) | [form FTB 3554 (2025)](https://www.ftb.ca.gov/forms/2025/2025-3554.pdf), lines 17 to 19 |
+| Applicable percentage | Net increase in full-time equivalents (line 17) divided by total qualified full-time employees (line 18), not to exceed 1.0000; zero or less means no credit. FTB's three examples use the same denominator, but the prose on FTB's NEC page says all full-time California employees, qualified and not; actual percentage and dependent credit held; form mechanics are only conditional (see Non-usable source and method holds) | [form FTB 3554 (2025)](https://www.ftb.ca.gov/forms/2025/2025-3554.pdf), lines 17 to 19 |
 | Qualified wage period | 60 months beginning with the first day the employee works for the employer | [FTB New Employment Credit](https://www.ftb.ca.gov/file/business/credits/new-employment-credit/index.html) |
 | Qualification categories | Unemployed 6 months or more; veteran separated within the previous 12 months; federal EIC in the previous taxable year; ex-offender convicted of a felony; current CalWORKS or county general assistance recipient | [FTB New Employment Credit](https://www.ftb.ca.gov/file/business/credits/new-employment-credit/index.html) |
 | Small business exception for excluded industries | Gross receipts, less returns and allowances reportable to this state, of less than $2,000,000 during the previous taxable year; determined separately for each taxable year; for pass-through entities, at the entity level and for any partner or shareholder; sexually oriented businesses excluded regardless of size | [FTB New Employment Credit](https://www.ftb.ca.gov/file/business/credits/new-employment-credit/index.html) |
 | DGA re-designation | Census tracts re-designated effective January 1, 2025; employees hired before keep the full 60 months | [FTB New Employment Credit](https://www.ftb.ca.gov/file/business/credits/new-employment-credit/index.html) |
 | Tentative credit reservation | Within 30 days of completing the EDD new-hire report; reservation system open until January 19, 2027, for employees hired in taxable years beginning before January 1, 2026 | [FTB NEC reservation](https://www.ftb.ca.gov/file/business/credits/new-employment-credit/reservation.asp) and [FTB New Employment Credit](https://www.ftb.ca.gov/file/business/credits/new-employment-credit/index.html) |
 | DGA map tool | Available until January 19, 2027 | [FTB Tax News, December 2026](https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/index.html) |
-| EDD new-hire report | Within 20 calendar days of the start-of-work date | [EDD New Employee Registry](https://edd.ca.gov/new_hire_reporting) |
+| EDD new-hire report | Historical 20-calendar-day assertion is non-usable; the original EDD target failed technically on 11 December and was not retried. Establish actual completed reporting and its legal consequences before using a reservation result | [EDD New Employee Registry](https://edd.ca.gov/new_hire_reporting) |
 | Annual certification of employment | Due on or before the 15th day of the 3rd month of the current taxable year (March 15 for a calendar year); system open until February 15, 2027 | [FTB NEC annual certification](https://www.ftb.ca.gov/file/business/credits/new-employment-credit/annual-certification.asp) and [FTB New Employment Credit](https://www.ftb.ca.gov/file/business/credits/new-employment-credit/index.html) |
 | Carryover | Unused credit carries over for 5 taxable years after the year it was generated | [FTB New Employment Credit](https://www.ftb.ca.gov/file/business/credits/new-employment-credit/index.html) |
 | Claim condition | Only on a timely filed (including extensions) original return | [FTB New Employment Credit](https://www.ftb.ca.gov/file/business/credits/new-employment-credit/index.html) |
 | Recapture window | Qualified employee terminated within the first 36 months after beginning employment | [FTB New Employment Credit](https://www.ftb.ca.gov/file/business/credits/new-employment-credit/index.html) |
-| Schedule P | Credit code 234, offset in Section A2 only; corporations may use Section A2 credits to reduce regular tax but not below TMT, and may not reduce tax below the minimum franchise tax | [2025 Schedule P (540) instructions](https://www.ftb.ca.gov/forms/2025/2025-540-p-instructions.html), [2025 Schedule P (100) instructions](https://www.ftb.ca.gov/forms/2025/2025-100-p-instructions.html) and [2025 Form 100 booklet](https://www.ftb.ca.gov/forms/2025/2025-100-booklet.html) |
-| Business credit limit | $5,000,000 a year on all business credits, with an annual refundable election on form FTB 3870; SB 122 extended it through taxable years beginning before January 1, 2030; disallowed credit carried over has its period extended by the years it was not allowed | [FTB What's New with Tax Forms](https://www.ftb.ca.gov/forms/whats-new.html) |
+| Schedule P | Completed 2025 corporate instructions: code 234, Section A2, TMT and applicable minimum-franchise-tax floors. Individual Schedule P treatment and actual 2026 field transfers remain non-usable | [2025 Schedule P (540) instructions](https://www.ftb.ca.gov/forms/2025/2025-540-p-instructions.html), [2025 Schedule P (100) instructions](https://www.ftb.ca.gov/forms/2025/2025-100-p-instructions.html) and [2025 Form 100 booklet](https://www.ftb.ca.gov/forms/2025/2025-100-booklet.html) |
+| Business credit limit | Completed 2025 corporate guidance describes $5,000,000 for 2024–2026 and its stated election/carryover conditions. SB 122 extension through before 2030, later-year carryover interaction and actual election outcomes are non-usable source holds | [FTB What's New with Tax Forms](https://www.ftb.ca.gov/forms/whats-new.html) |
 
 ## Boundary and exception table
 
@@ -213,6 +211,8 @@ are in ca-payroll.
 | Business relocates into the DGA (qualified full-time employees in the DGA increase within 12 months and full-time employees in California outside the DGA decrease) | Credit for relocated employees only if each employee at the old location got a written offer at comparable pay; does not apply to a small business |
 
 ## Worked cases
+
+**Retained conditional mechanics, not actual credits.** The original two complete cases, financial inputs, outputs and check blocks remain unchanged as historical form-based illustrations. The unresolved applicable-percentage denominator/headcount, underlying statutory scope, actual EDD compliance, current-year form mapping, individual limits and any relevant later-year credit-limit interaction prevent an actual dependent claim. Case 2's expressly stipulated excess-tax figures are inputs, not verified future tax liabilities. No old arithmetic execution or independent prior execution receipt is claimed by this backfill.
 
 The facts below are fabricated to show the mechanics. Both cases use the 2025
 California minimum wage of $16.50, so 150% is $24.75 and 350% is $57.75 an
@@ -286,10 +286,7 @@ are far below $5,000,000, so the limit does not apply.
 
 In 2025 the corporation claims $6,000 and carries over $14,081. Nothing is
 generated for 2026 (the taxable year began on January 1, 2026), so the only
-NEC on the 2026 return is the $14,081 carryover. FTB has not published its
-2026 forms, and the 2025 Form 100 booklet sends carryovers of expired credits
-to form FTB 3540 or Schedule P (100), so confirm which form carries it before
-filing. The
+NEC amount carried into 2026 in this stipulated illustration is $14,081. The original 4 December statement that 2026 forms were not published is historical, not a current publication-absence claim. Actual 2026 and later field mapping remains unverified. The completed 2025 Form 100 booklet routes expired-credit carryovers through FTB 3540 unless Schedule P (100) is required; that historical route does not itself establish the actual later-year filing destination. The
 5 carryover years are 2026 to 2030, and the corporation uses $5,000, $3,000,
 $2,000, $1,500 and $1,000 in them. The figure that decides is the $1,581
 still unused after 2030, which expires: 2030 is the fifth taxable year after
@@ -361,11 +358,20 @@ Refer to a qualified California tax professional when:
 Do not create a reservation or annual certification for the client; the
 employer or its paid preparer submits them online.
 
+## Non-usable source and method holds
+
+- **Statutes and instructions.** R&TC 17053.73/23626 and the 2025 FTB 3554 instructions were already unproved in the 4 December Guide. No exact original request/cause or instruction URL was recovered, so that uncertainty is preserved, not reclassified as a 403, a successful read or permission to retry. Unknown statutory conditions remain held; official FTB guidance is used only for the stated bounded administrative screens.
+- **Percentage.** Main NEC and SEAL prose uses all California full-time equivalents; the form and examples use qualified employees. The employee-count measurement and controlling denominator remain unresolved. Do not award the actual percentage or resulting credit.
+- **Wind-down.** The main FTB page gives post-2025 termination/certification text but does not settle recapture after the credit's end, the consequences of not certifying a non-credit year, or submission after the system closes. Preserve these as legal/procedural holds, not an automatic waiver or liability.
+- **Stopped exact sources.** FTB 2025 Schedule P (540) instructions and forms/whats-new have recorded actual 403s. They and their aliases/containing-body/format/consumer routes remain stopped. No attempt was made here. Individual credit ordering and current SB 122 extension/election mechanics dependent on them remain non-usable.
+- **EDD and dates.** The cited original EDD new_hire_reporting URL returned a tool Internal Error, no HTTP status or body, on 11 December; no retry or alternative. Its 20-day assertion and dependent derived deadlines (including the historical March 22 reference) are not usable. FTB's separate 30-day reservation rule is read, but actual EDD completion/compliance and late-report consequences must be established. The December 4 November 4 cutoff is a historical calculation, not today's intake cutoff.
+- **Other held outcomes.** Actual 2026/later form editions and fields, related/combined-group/assignment and relocation classifications, S-corporation entity limits, wage changes/local or industry minimum-wage selection, recapture amounts, refundable elections, expired-credit return routing and taxpayer facts remain held where their complete rules or evidence are missing. A summary, slip, bank payment or example does not settle them. Check this point with one of our partner accountants.
+
+**Mistakes to avoid (11 December 2026):** do not resolve a conflicting denominator by choosing the form, treat the system closing date as a reopened reservation window, infer a live filing map from a 2025 form, or promote an unknown failure into a publisher denial. Retain each affected result as non-usable.
+
 ## Sources
 
-Each page below was downloaded from the agency's own site and read on the date
-shown, for the provisions listed. The cases use fabricated facts; they are not a
-filing position.
+The original table below preserves the 4 December reader's stated source history; it is not evidence that every body or condition was independently recovered. The current bounded reads and actual failures are separately recorded below and in the sole claims file. No download/capture was made in this backfill. The cases use fabricated facts, not filing positions.
 
 | Official source | Provisions used | Read on |
 | --- | --- | --- |
@@ -406,5 +412,17 @@ pre-SB 122 end date of taxable years beginning before January 1, 2027); which mi
 wage or the minimum wage changes during the year, and whether a local or
 industry minimum wage is used; the reason for the January 19 and February 15,
 2027 closing dates; and S corporation limits on the credit.
+
+### Actual 11 December 2026 source scope
+
+| Official source | Actually completed scope | Read on |
+|---|---|---|
+| https://www.ftb.ca.gov/file/business/credits/new-employment-credit/index.html | End/windows, ordinary employer/employee/wages, unresolved prose/example denominator conflict, carryover, recapture/certification and related/relocation scope; unknown statutory/special outcomes held | 2026-12-11 |
+| https://www.ftb.ca.gov/forms/2025/2025-3554.pdf | Complete one-page 2025 form, questions and lines1–27; line19 conflicts with page prose, no instruction body inferred | 2026-12-11 |
+| https://www.ftb.ca.gov/file/business/credits/new-employment-credit/nec-seal-credit.html | Complete stated SEAL population, 2023-versus-later reservation dates, wages, unresolved denominator, recapture/certification context | 2026-12-11 |
+| https://www.ftb.ca.gov/file/business/credits/new-employment-credit/reservation.asp ; https://www.ftb.ca.gov/file/business/credits/new-employment-credit/annual-certification.asp | Reservation and annual-certification prerequisites/relative dates only; no service interaction or actual completion | 2026-12-11 |
+| https://www.dir.ca.gov/dlse/faq_minimumwage.htm | Table headers and 2025/2026 statewide wage rows; local/industry selection for NEC remains held | 2026-12-11 |
+| https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/index.html | December2026 NEC article/window dates only; no unrelated article or October denied document adopted | 2026-12-11 |
+| https://www.ftb.ca.gov/forms/2025/2025-100-p-instructions.html ; https://www.ftb.ca.gov/forms/2025/2025-100-booklet.html | Bounded 2025 corporate credit ordering/floors, 2024–2026 limit/election/carryover text, expired-credit routing and NEC recapture destination; no whole booklet or later-year certification | 2026-12-11 |
 
 > Contributed by Raz Gasparyan.
