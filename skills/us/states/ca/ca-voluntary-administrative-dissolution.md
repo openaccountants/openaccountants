@@ -13,10 +13,10 @@ description: >
   "abandoned LLC", "dormant corporation", "zombie LLC", "FTB 3715", "FTB 3716",
   "administrative dissolution", "administrative cancelation", or "how do I
   close an LLC that owes $800 a year".
-version: 1.0
+version: 1.1
 jurisdiction: US-CA
 tax_year: 2026
-last_updated: 2026-12-04
+last_updated: 2026-12-11
 category: formation
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 reviewed_by: "Raz Gasparyan"
@@ -28,6 +28,8 @@ type: situation-rules
 
 # California voluntary administrative dissolution and cancelation (FTB 3715 PC and 3716 PC)
 
+**Historical review record.** The following 4 December banner records the original review. The scoped 11 December primary-source checks and holds below do not constitute a new human attestation or an actual approval of an entity’s application.
+
 > **Source-cited, accountant-approved.** Built from the FTB voluntary and FTB-initiated
 > administrative dissolution pages, forms FTB 3715 PC and 3716 PC, FTB Tax News
 > December 2026, FTB Publication 1038 and the Secretary of State abatement page,
@@ -36,12 +38,7 @@ type: situation-rules
 
 ## Scope
 
-A California (domestic) stock corporation or a California (domestic) LLC that
-stopped doing business, or never did business, but was never dissolved or
-canceled keeps owing the $800 minimum franchise tax or $800 annual LLC tax for
-every year it stays on the Secretary of State (SOS) record, unless it meets
-the closing requirements in FTB Publication 1038 (see the Rates table and
-ca-llc-fee-and-tax). Since January 1,
+First establish the entity’s actual California tax classification and each year’s liability. The ordinary $800 corporation minimum and $800 LLC annual tax have exceptions; an inactive SOS record alone does not establish a final bill or abatement. For an otherwise taxable registered domestic LLC, stopping activity alone does not end the annual-tax obligation. The ordinary closing exception requires the complete Publication 1038 conditions below (see also ca-llc-fee-and-tax). Since January 1,
 2019, such an entity can ask the Franchise Tax Board (FTB) in writing to abate
 the unpaid "qualified" taxes, interest and penalties for the years it certifies,
 under penalty of perjury, that it was not doing business and had no remaining
@@ -95,30 +92,22 @@ are in ca-formation.
    all returns are filed, and all taxes, penalties and interest are paid, up to
    the date the entity ceased doing business. The entity may apply before that
    is done; FTB will check it.
-4. **Choose the order of steps from the SOS status** (table below). An active
-   entity terminates with the SOS first. An FTB-suspended entity cannot file
-   termination documents with the SOS, so it applies to FTB first and files
-   with the SOS after FTB's approval letter.
+4. **Choose the route from the actual SOS status** (table below). The FTB program page tells an active entity to file the SOS dissolution/cancelation certificate. A suspended entity can request the voluntary program, but its exact special SOS-clearance/letter procedure is unverified here. Suspend that filing step until the applicable acceptance conditions are independently established. Publication 1038’s ordinary suspended-entity revivor route is a separate route; it does not prove a voluntary-program exception.
 5. **Apply.** Online through MyFTB ("Submit an Administrative Dissolution
    Application"), or by mail or fax on FTB 3715 PC (corporation) or FTB 3716 PC
-   (LLC). An officer, owner, member, director, or authorized power of attorney
-   may submit it.
+   (LLC). Establish the actual signatory’s authority and complete the form’s signature authorization. The historical Tax News list of roles is not a general grant of authority to any person with that title; actual agency, identity and capacity remain required.
 6. **Complete the SOS filing.** Applying to FTB does not legally terminate the
    entity. The SOS dissolution or cancelation filing does. FTB may abate the
    qualified amounts once the SOS formally dissolves or cancels the entity.
-7. **Keep the evidence.** Keep the signed certification, the asset disclosures,
-   the FTB approval letter and the SOS filing. If the entity continues to do
-   business after it is dissolved or canceled, or had an undisclosed asset, the
-   abated tax, interest and penalties become due again, and FTB may add a penalty
-   of 50% of the tax abated.
+7. **Keep the evidence and distinguish the clawback from its additional penalty.** Keep the signed certification, asset disclosures, FTB decision and SOS filing. The forms address dissolution/cancelation under R&TC 23310 followed by continued business as defined in 23101(a), OR remaining assets not disclosed when abatement was requested. In that case the total abated tax, interest and penalties become due and payable. FTB MAY additionally assess 50% of the total TAX abated, plus accrued statutory interest; that percentage is not applied to the abated interest and penalties. Actual statutory classification, discovery, decision and amounts must be established. The unread underlying statute is not represented as a new primary-code read.
 
 ### Order of steps by SOS status
 
-| Status on the SOS record | First step | Then |
+| Status on the SOS record | Supported action | Remaining conditions and evidence |
 | --- | --- | --- |
-| Active (LLC) | Terminate the LLC with the SOS (online through bizfile) | Contact FTB (916-845-7700) to proceed with the voluntary administrative cancelation |
-| Active (stock corporation) | Terminate (dissolve) the corporation with the SOS online through bizfile (File Amendment, then the termination filing) | Contact FTB to proceed with the voluntary administrative dissolution |
-| FTB suspended or SOS/FTB suspended | File FTB 3716 PC (LLC) or FTB 3715 PC (corporation) with FTB; SOS termination filings are not accepted while suspended | After FTB's approval letter, file the SOS cancelation (Form LLC-4/7, and LLC-3 if applicable) or dissolution (Form DISS STK, and ELEC STK if applicable) with a copy of the FTB letter attached |
+| Active (LLC) | File the appropriate SOS cancelation certificate, as directed by the FTB program page | Contact FTB (916-845-7700); mandatory chronology, current SOS form selection, online steps and actual acceptance must be established |
+| Active (stock corporation) | File the appropriate SOS dissolution certificate, as directed by the FTB program page | Contact FTB; mandatory chronology and the historical bizfile/File Amendment sequence are unverified here and cannot be used as current filing instructions |
+| FTB suspended or SOS/FTB suspended | The forms permit a voluntary request without requiring suspension; submit the correctly authorized entity request if its substantive conditions are met | **NON-USABLE filing step:** the special SOS acceptance/approval-letter route is not proved here. Confirm the applicable clearance and filing conditions before termination; the ordinary Publication 1038 route instead requires revivor conditions |
 | Already dissolved or canceled | The entity can still request the abatement from FTB | FTB reviews the request |
 
 Source for the table: [SOS FTB Abatement and Voluntary Administrative Termination](https://sos.ca.gov/business-programs/business-entities/ftb-abatement/) and [FTB voluntary administrative dissolution/cancelation](https://www.ftb.ca.gov/help/business/voluntary-administrative-dissolution-cancelation.html).
@@ -130,16 +119,16 @@ Source for the table: [SOS FTB Abatement and Voluntary Administrative Terminatio
 | Program start | Voluntary requests available since January 1, 2019 | [FTB voluntary administrative dissolution/cancelation](https://www.ftb.ca.gov/help/business/voluntary-administrative-dissolution-cancelation.html) |
 | Entities that qualify | Domestic corporation or domestic LLC registered with the SOS for more than 12 months; status active, suspended, dissolved or canceled | [FTB voluntary administrative dissolution/cancelation](https://www.ftb.ca.gov/help/business/voluntary-administrative-dissolution-cancelation.html) |
 | Entities that do not qualify | Registered 12 months or less and never did business; has not ceased doing business; has assets; registered with the SOS as a foreign entity | [FTB 3716 PC](https://www.ftb.ca.gov/forms/misc/3716-PC.pdf) and [FTB 3715 PC](https://www.ftb.ca.gov/forms/misc/3715-PC.pdf) |
-| Certification | Under penalty of perjury: not actively engaging in any transaction for financial or monetary gain or profit; stopped doing business or never did; no remaining assets, including a bank account | [FTB Tax News, December 2026](https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/index.html) |
+| Certification | Written request: no active transaction for financial/monetary gain or profit, stopped or never did business, no remaining assets; the signed forms certify supplied information and attachments under penalty of perjury | [FTB program](https://www.ftb.ca.gov/help/business/voluntary-administrative-dissolution-cancelation.html); [FTB 3716 PC](https://www.ftb.ca.gov/forms/misc/3716-PC.pdf) |
 | Approval condition | All returns filed, and all taxes, penalties and interest paid, up to the date the entity ceased doing business | [FTB 3716 PC](https://www.ftb.ca.gov/forms/misc/3716-PC.pdf) |
-| What may be abated | Unpaid qualified taxes, interest, fees and penalties, once the SOS formally dissolves or cancels the entity, for the taxable years covered by the certification | [FTB voluntary administrative dissolution/cancelation](https://www.ftb.ca.gov/help/business/voluntary-administrative-dissolution-cancelation.html) and [FTB 3716 PC](https://www.ftb.ca.gov/forms/misc/3716-PC.pdf) |
+| What may be abated | FTB MAY abate unpaid qualified amounts after formal SOS termination, for certified years. The program page lists fees; the forms refer to qualified taxes, interest and penalties. The exact statutory definition and whether a particular fee/measured tax qualifies remain **NON-USABLE** until independently established | [FTB voluntary administrative dissolution/cancelation](https://www.ftb.ca.gov/help/business/voluntary-administrative-dissolution-cancelation.html) and [FTB 3716 PC](https://www.ftb.ca.gov/forms/misc/3716-PC.pdf) |
 | What is not forgiven | Delinquent taxes and penalties owed from before the entity stopped doing business | [FTB voluntary administrative dissolution/cancelation](https://www.ftb.ca.gov/help/business/voluntary-administrative-dissolution-cancelation.html) |
-| Amount accruing each year until terminated | $800 LLC annual tax; $800 corporation minimum franchise tax. The tax for later years is avoided only by meeting Publication 1038's three requirements (timely final return, ceasing business, SOS filing within 12 months of the final return); see also ca-llc-fee-and-tax | [FTB business due dates](https://www.ftb.ca.gov/file/when-to-file/due-dates-business.html) and [FTB Publication 1038](https://www.ftb.ca.gov/forms/misc/1038.html) |
+| Ordinary annual/minimum amount, actual liability first | $800 for an otherwise liable ordinary LLC/corporation, subject to the actual tax classification, year and statutory exceptions. Publication 1038’s relief for current/subsequent years requires ALL THREE: timely final return INCLUDING extension for the PRECEDING year; no California business after its last day; appropriate SOS documents within 12 months of the final return’s filing date. A final box or inactivity alone is insufficient | [R&TC 17941](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17941.); [R&TC 23153](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=23153.); [FTB Publication 1038](https://www.ftb.ca.gov/forms/misc/1038.html) |
 | Clawback (R&TC 23311) | If the entity continues doing business or had undisclosed assets: all abated tax, interest and penalties become due, and FTB may assess an additional penalty of 50 percent of the total tax abated, plus interest under R&TC 19101 | [FTB 3716 PC](https://www.ftb.ca.gov/forms/misc/3716-PC.pdf) |
 | FTB-initiated dissolution: trigger | Domestic corporation or LLC suspended by FTB for 60 or more consecutive months; process began January 1, 2020 | [FTB administrative dissolution/cancellation](https://www.ftb.ca.gov/help/business/administrative-dissolution-cancellation.html) |
 | FTB-initiated dissolution: objection window | 60 days from the date on the Intent Notice (5125C or 5126C) | [FTB administrative dissolution/cancellation](https://www.ftb.ca.gov/help/business/administrative-dissolution-cancellation.html) |
 | FTB-initiated dissolution: revival window | 90 days from FTB's receipt of a timely written objection to revive (file returns, pay all amounts, file a current Statement of Information, fulfill any other requirements, file FTB 3557 BC or 3557 LLC) | [FTB administrative dissolution/cancellation](https://www.ftb.ca.gov/help/business/administrative-dissolution-cancellation.html) |
-| Ordinary closing route | File all returns and pay all balances; file the final return marked final; cease doing business; file the SOS dissolution or cancelation within 12 months of filing the final return | [FTB Publication 1038](https://www.ftb.ca.gov/forms/misc/1038.html) |
+| Ordinary closing route | File delinquent returns/pay balances including penalties, fees and interest; file final/current-year return marked final; cease California business after that final taxable year; file appropriate SOS forms within 12 months. For avoiding current/subsequent minimum/annual tax, separately satisfy the complete preceding-year/timely-return test above. Ordinary FTB-suspended/forfeited entities must satisfy the publication’s revivor conditions before SOS termination | [FTB Publication 1038](https://www.ftb.ca.gov/forms/misc/1038.html) |
 
 Where to send a paper request: Business Entity Correspondence, Franchise Tax
 Board, PO Box 942857, ZIP 94257-4040; fax 916-855-5519; phone 916-845-7700.
@@ -160,6 +149,8 @@ News as Rancho Cordova; the PO Box and ZIP are the same.
 | Entity received an Intent Notice and wants to keep the entity | Object in writing within 60 days, then revive within 90 days of FTB's receipt of the objection. |
 
 ## Worked cases
+
+**Original calculation history, with legal conditions held.** Both complete original cases and their blocks are preserved below. The $800 inputs and 2018/2017 formations are stipulated illustrations; they do not prove an actual year’s liability. Case 1’s zero voluntary-route amount is not an approval or refund: actual qualified-tax coverage, certified years, FTB discretion and the suspended entity’s SOS-clearance route must be established before relying on an abatement or savings. Case 2’s additional $2,000 applies only if FTB actually assesses the discretionary 50% penalty after its conditions are met. The original 4 December independent record reports both cases recomputed; unchanged arithmetic has not been rerun.
 
 ### Case 1: abandoned LLC, ordinary route against voluntary cancelation (2026)
 
@@ -279,6 +270,24 @@ under a pending or final audit is excluded (stated only in the AB 2503 bill
 analysis); whether an entity registered 12 months or less that did business
 and then stopped can use the process; and whether the FTB-initiated
 dissolution abates the unpaid balance (the FTB page does not say).
+
+### 11 December 2026 scoped source update and remaining holds
+
+The current check read the original FTB program, both request forms, the separate FTB-initiated process and Publication 1038 for the specific conditions above. Program metadata remains 17 March 2026; the involuntary page remains 18 December 2025; Publication 1038 remains revised April 2015. The forms show July 2019 on pages 1/3 and May 2019 on page 2. These dates are not a new 2026 legal commencement or a whole-law certification.
+
+| Original official source, additional scope | Actually read |
+| --- | --- |
+| https://www.ftb.ca.gov/help/business/voluntary-administrative-dissolution-cancelation.html: qualification, statuses, active-entity direction, request/termination distinction, filing/payment checks, contacts and discretionary clawback | 2026-12-11 |
+| https://www.ftb.ca.gov/forms/misc/3716-PC.pdf: all three pages: STOP conditions, certification/approval, asset/distribution questions, signature and complete clawback conditions | 2026-12-11 |
+| https://www.ftb.ca.gov/forms/misc/3715-PC.pdf: all three pages: corresponding corporate conditions, signature and complete clawback | 2026-12-11 |
+| https://www.ftb.ca.gov/help/business/administrative-dissolution-cancellation.html: qualified domestic/60-month gate, written objection, receipt-based 90 days, full revival requirements, finality/no appeal | 2026-12-11 |
+| https://www.ftb.ca.gov/forms/misc/1038.html: ordinary closing, ALL THREE preceding-year minimum/annual-tax conditions, ordinary suspended revivor and entity-form distinctions | 2026-12-11 |
+
+The original SOS abatement URL returned only a tool Internal Error on 11 December, with no HTTP status or publisher-denial evidence. It was stopped without a browser, alias, format or containing-body retry. Accordingly its exact special suspended-entity approval-letter procedure and online filing sequence remain non-usable. The old R&TC 23310/23311 “not reachable” record has an unknown failure class and was not repaired. The rotating Tax News index, AB 2503 analysis and already-stopped business due-date page were not reread; they do not prove a new current announcement, audit exclusion or actual fee eligibility. The original Source rows above remain historical records.
+
+Actual qualified-tax definitions/fees/measured taxes, partial-year cessation, audit effects, entities registered at most 12 months that did business, any extension of the revival window, signatory capacity and involuntary-process debt forgiveness remain genuine legal holds. Actual returns, balances, assets/distributions, entity status, notice/receipt dates, FTB decisions and SOS acceptance remain separate factual inputs. No application, declaration, payment, relief or termination has been made by this Guide.
+
+**11 December correction:** a request and an approval letter do not by themselves prove either an actual abatement amount or the suspended entity’s special SOS filing clearance. Keep the two decisions and their evidence separate.
 
 ## Disclaimer
 
