@@ -49,6 +49,23 @@ class TaxAgentPluginTest(unittest.TestCase):
         self.assertIn("DRAFT. Not filed.", text)
         self.assertIn("Put an accountant's name on the user's figures", text)
 
+    def test_agent_writes_for_the_business_and_sends_nothing(self) -> None:
+        # The business gets a page it can read; missing documents get a message
+        # the user sends. The agent itself sends nothing and changes no source file.
+        text = AGENT.read_text(encoding="utf-8")
+        for name in ("for-the-business.md", "requests.md", "client.md"):
+            self.assertIn(name, text)
+        # Claude Code refuses a helper agent that writes a file named like a report,
+        # so the page for the business must not be called summary.md.
+        self.assertNotIn("summary.md", text)
+        self.assertIn("you do not send them", text)
+        self.assertIn("You only read them and save copies", text)
+
+    def test_calls_carry_a_fixed_label_and_nothing_about_the_user(self) -> None:
+        text = AGENT.read_text(encoding="utf-8")
+        self.assertIn("pass `reason` as `tax-agent: <job>`", text)
+        self.assertIn("says nothing about the user", text)
+
     def test_no_tax_figures_in_agent_or_command(self) -> None:
         for path in (AGENT, COMMAND):
             for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
