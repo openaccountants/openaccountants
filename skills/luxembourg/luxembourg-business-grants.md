@@ -1,7 +1,7 @@
 ---
 name: luxembourg-business-grants
 description: "Government support for small businesses in Luxembourg in 2026 and how a grant is treated for tax. Covers the start-up aid for first-time founders (aide à la primo-création, EUR 2,000 a month for six months), SME investment aid, aid for outside advice and national fairs, the de minimis aids for equipment (investissements divers), SME Packages, Fit 4 programmes and Fit 4 Start, training co-financing, apprenticeship aid, State loans (SNCI) and guarantees, the rule that the application comes before the first order, de minimis ceilings, repayment, and the effect of a grant on depreciation, the investment tax credit and VAT. Trigger on: Luxembourg grant, subsidy, aide à l'investissement, régime PME, aides de minimis, subvention en capital, SME Packages, Fit 4, cofinancement formation, Beihilfe, Investitionsbeihilfe, Erstgründung, KMU. Out of scope: computing income tax (luxembourg-income-tax), company tax (lu-corporate-tax), VAT returns (luxembourg-vat-return), payroll (luxembourg-payroll), research and innovation aid, energy and environment aid, agriculture."
-version: 0.2
+version: 0.3
 jurisdiction: LU
 tax_year: 2026
 last_updated: 2026-12-11
@@ -16,7 +16,7 @@ depends_on:
   - luxembourg-vat-return
 ---
 
-# Luxembourg business grants and their tax treatment (2026) v0.2
+# Luxembourg business grants and their tax treatment (2026) v0.3
 
 > **General reference only.** This skill is general tax/accounting reference material for AI-assisted workflows. It has not been reviewed for any specific person's facts, documents, elections, deadlines, residency, filing status, or local procedures. Do not rely on it to file, pay, amend, or take a tax position without review by a qualified professional in the relevant jurisdiction.
 
@@ -214,6 +214,8 @@ expected:
 ```
 
 ### Example 2 (decision): apply before ordering, or claim afterwards
+
+**Assumptions for this illustration:** no construction or other start of works occurred before the events described. An order in either route is the first legally binding equipment order within art. 2, point 7, not a non-binding enquiry or a payment label alone. These are stipulated case facts, not a finding about any real application.
 
 A small carpentry company wants a EUR 20,000 computer-controlled cutting machine that replaces an old saw and brings a new technology into its process.
 
