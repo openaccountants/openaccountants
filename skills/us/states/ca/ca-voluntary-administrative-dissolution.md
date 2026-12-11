@@ -130,6 +130,8 @@ Source for the table: [SOS FTB Abatement and Voluntary Administrative Terminatio
 | FTB-initiated dissolution: revival window | 90 days from FTB's receipt of a timely written objection to revive (file returns, pay all amounts, file a current Statement of Information, fulfill any other requirements, file FTB 3557 BC or 3557 LLC) | [FTB administrative dissolution/cancellation](https://www.ftb.ca.gov/help/business/administrative-dissolution-cancellation.html) |
 | Ordinary closing route | File delinquent returns/pay balances including penalties, fees and interest; file final/current-year return marked final; cease California business after that final taxable year; file appropriate SOS forms within 12 months. For avoiding current/subsequent minimum/annual tax, separately satisfy the complete preceding-year/timely-return test above. Ordinary FTB-suspended/forfeited entities must satisfy the publication’s revivor conditions before SOS termination | [FTB Publication 1038](https://www.ftb.ca.gov/forms/misc/1038.html) |
 
+**LLC-specific final-return gateway.** For an LLC relying on [R&TC 17947](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17947.), a final annual tax return is a return filed under Section 18633.5 where the taxpayer is NOT required to file a subsequent return reflecting the imposition of tax under that chapter. Establish that legal condition as well as the timely preceding-year/no-later-business/12-month filing conditions; marking a return final does not establish it. This admitted statutory definition applies to the LLC route. Establish the corporate closing route separately.
+
 Where to send a paper request: Business Entity Correspondence, Franchise Tax
 Board, PO Box 942857, ZIP 94257-4040; fax 916-855-5519; phone 916-845-7700.
 The FTB program page gives the city as Sacramento and the December 2026 Tax
@@ -237,9 +239,7 @@ Refer to a qualified California tax professional when:
 - the client asks whether the LLC fee or the measured franchise tax for a year
   can be abated, or how much interest and penalty will be abated.
 
-Do not sign or submit the certification for the client; it is made under
-penalty of perjury by an officer, owner, member, director, or authorized power
-of attorney.
+Do not sign or submit the certification for the client. Keep the original Tax News list (officer, owner, member, director or authorized power of attorney) as a historical, unverified role list. Independently establish the actual human signatory’s authority, identity and capacity before that person gives the form’s certification under penalty of perjury. A role title alone does not establish authority.
 
 ## Sources
 
@@ -282,6 +282,7 @@ The current check read the original FTB program, both request forms, the separat
 | https://www.ftb.ca.gov/forms/misc/3715-PC.pdf: all three pages: corresponding corporate conditions, signature and complete clawback | 2026-12-11 |
 | https://www.ftb.ca.gov/help/business/administrative-dissolution-cancellation.html: qualified domestic/60-month gate, written objection, receipt-based 90 days, full revival requirements, finality/no appeal | 2026-12-11 |
 | https://www.ftb.ca.gov/forms/misc/1038.html: ordinary closing, ALL THREE preceding-year minimum/annual-tax conditions, ordinary suspended revivor and entity-form distinctions | 2026-12-11 |
+| https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17947. : complete LLC final-return definition and cancellation conditions, reused from the prior California reader’s native proof; no new request | 2026-11-27 |
 
 The original SOS abatement URL returned only a tool Internal Error on 11 December, with no HTTP status or publisher-denial evidence. It was stopped without a browser, alias, format or containing-body retry. Accordingly its exact special suspended-entity approval-letter procedure and online filing sequence remain non-usable. The old R&TC 23310/23311 “not reachable” record has an unknown failure class and was not repaired. The rotating Tax News index, AB 2503 analysis and already-stopped business due-date page were not reread; they do not prove a new current announcement, audit exclusion or actual fee eligibility. The original Source rows above remain historical records.
 
