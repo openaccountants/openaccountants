@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T18:38:35+00:00",
+ "generated_at": "2026-12-11T09:36:44+00:00",
  "counts": {
   "guides": 2576,
   "loadable_skill_names": 2518,
@@ -11920,7 +11920,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-11"
   },
   {
    "slug": "stripe-integration",
@@ -11933,7 +11933,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-11"
   },
   {
    "slug": "wise-integration",
@@ -27624,7 +27624,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-26"
+   "last_updated": "2026-12-08"
   },
   {
    "slug": "uk-capital-gains-sa108",
@@ -27650,7 +27650,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-12-08"
+   "last_updated": "2026-12-11"
   },
   {
    "slug": "uk-crypto-tax",
@@ -27754,7 +27754,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-26"
+   "last_updated": "2026-12-11"
   },
   {
    "slug": "uk-non-dom",
@@ -27806,7 +27806,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-27"
+   "last_updated": "2026-12-11"
   },
   {
    "slug": "uk-rental-sa105",
@@ -27858,7 +27858,7 @@
    "verified_by": null,
    "reviewed_by": "James Power",
    "tax_year": "2026",
-   "last_updated": "2026-11-26"
+   "last_updated": "2026-12-11"
   },
   {
    "slug": "uk-statutory-residence-test",
