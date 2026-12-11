@@ -1,11 +1,11 @@
 ---
 name: luxembourg-form-100
-description: "Luxembourg personal income tax return, Form 100 (modèle 100 F / Vordruck 100 D), for tax year 2025, the return due by 31 December 2026, box by box: who must file and who may file, the 20 pages and which column each person fills, the box for each kind of income, special expenses and their ceilings (insurance and loan interest, private pension, home savings, donations), extraordinary charges, childcare and household help, joint or individual taxation options, non-resident requests, attachments, MyGuichet assistant versus PDF or paper, deadline and late filing. The 2026 form is not published yet. Trigger on: Form 100, modèle 100, déclaration pour l'impôt sur le revenu, déclaration d'impôt Luxembourg, Einkommensteuererklärung, Steuererklärung Luxemburg, dépenses spéciales, Sonderausgaben, charges extraordinaires, MyGuichet tax return, which box. Out of scope: the scale, credits and computing the tax (luxembourg-income-tax); payroll withholding (luxembourg-payroll); CCSS contributions (luxembourg-social-contributions); non-resident rules (lu-cross-border)."
-version: 0.1
+description: "Luxembourg personal income tax return, Form 100 (modèle 100 F / Vordruck 100 D), for tax year 2025, the return due by 31 December 2026, box by box: who must file and who may file, the 20 pages and which column each person fills, the box for each kind of income, special expenses and their ceilings (insurance and loan interest, private pension, home savings, donations), extraordinary charges, childcare and household help, joint or individual taxation options, non-resident requests, attachments, MyGuichet assistant versus PDF or paper, deadline and late filing. This is a 2025 map; actual 2026 form fields have not been verified here. Trigger on: Form 100, modèle 100, déclaration pour l'impôt sur le revenu, déclaration d'impôt Luxembourg, Einkommensteuererklärung, Steuererklärung Luxemburg, dépenses spéciales, Sonderausgaben, charges extraordinaires, MyGuichet tax return, which box. Out of scope: the scale, credits and computing the tax (luxembourg-income-tax); payroll withholding (luxembourg-payroll); CCSS contributions (luxembourg-social-contributions); non-resident rules (lu-cross-border)."
+version: 0.2
 jurisdiction: LU
 tax_year: 2025
 tax_year_notes: "Income of calendar year 2025; return filed in 2026 (2025-2026 filing cycle)"
-last_updated: 2026-12-04
+last_updated: 2026-12-11
 depends_on:
   - income-tax-workflow-base
 category: international
@@ -16,9 +16,9 @@ type: filing-howto
 
 # Luxembourg: income tax return Form 100 (modèle 100), box by box (tax year 2025)
 
-> **Source-cited draft: not reviewed by an accountant.** This skill is general tax reference material for AI-assisted work. It has not been reviewed for any person's facts. Do not rely on it to file or pay without review by a qualified professional in Luxembourg.
+> This Guide is general tax reference material for AI-assisted work. It has not been reviewed for any person's facts. Do not rely on it to file or pay without review by a qualified professional in Luxembourg.
 
-**Which form and which year.** This skill maps the official form "modèle 100 F, Déclaration pour l'impôt sur le revenu de l'année 2025" published by the Administration des contributions directes (ACD): 20 pages, due by 31 December 2026. Tax year: **2025**. The form for tax year 2026 is not published yet (the ACD put the 2025 forms online on 7 April 2026), so every box number below is a 2025 box number. Box numbers can change from one year to the next: never use this map to fill another year's form. The ACD also publishes a German version (100 D).
+**Which form and which year.** This skill maps the official form "modèle 100 F, Déclaration pour l'impôt sur le revenu de l'année 2025" published by the Administration des contributions directes (ACD): 20 pages, due by 31 December 2026. Tax year: **2025**. The ACD put the 2025 forms online on 7 April 2026. Every box number below is a 2025 box number; the actual 2026 edition and its fields have not been verified here, and this Guide makes no current claim that it is unpublished. Box numbers can change from one year to the next: never use this map to fill another year's form. The ACD also publishes a German version (100 D).
 
 **How box numbers work.** A box number starts with its page number: boxes 701 to 778 are on page 7, boxes 1601 to 1639 on page 16, boxes 2001 to 2038 on page 20. Most amount lines have two columns, "Contribuable" (the taxpayer) and "Contribuable conjoint/partenaire" (the spouse or partner), and the income pages repeat both for "Revenus non exonérés" (taxable) and "Revenus exonérés" (exempt income, such as income exempt under a tax treaty). A single filer uses the first column only.
 
@@ -45,12 +45,12 @@ One form serves residents and non-residents. The form says so on page 1: it is "
 - Net income above EUR 1,500 bears the withholding tax on investment income or on directors' fees (tantièmes).
 - A married couple with one resident and one non-resident spouse asks for joint taxation, partners ask for joint taxation, or spouses ask for individual taxation (pure or with reallocation).
 - The person has investment, rental or certain pension income that bears the dependency insurance contribution.
-- The person has only income that bears no withholding (for example only business profit) and taxable income is above the threshold. The règlement grand-ducal of 13 March 1970 (art. 2) lifts the filing duty only when taxable income is below the tax-free minimum of class 1. For 2025 the scale in art. 118 LIR taxes income below EUR 13,230 at 0%. The ACD page still prints EUR 12,438 and was last updated on 28 October 2024, before the 2025 scale; the law wins. See "Not yet confirmed".
+- The person has only income that bears no withholding (for example only business profit) and taxable income is EUR 13,230 or more for 2025. Article 2, 2° of the règlement grand-ducal of 13 March 1970 dispenses with filing only BELOW the class 1 tax-free minimum; art. 118 LIR for 2025 sets the 0% band below EUR 13,230. The ACD page still prints EUR 12,438 and was last updated on 28 October 2024, before the 2025 scale. This is the 2025 statutory chain, not a threshold for another year. An individual request from the ACD still requires a return.
 - The ACD asks for a return. Anyone asked individually must file, whatever the income (règlement grand-ducal of 13 March 1970, art. 3).
 
 **Residents who may file.** A person with no duty to file can file on request, for example a person who pays interest on a loan for the home or for a rented property, or who receives dividends. The ACD does not take into account a voluntary return filed after 31 December of the following year.
 
-**Employees and pensioners with no duty to file.** They do not use Form 100 to correct their withholding. They file an annual adjustment (décompte annuel, modèle 163) by 31 December of the following year.
+**Employees and pensioners outside assessment who want their withholding adjusted.** The ACD directs employees and pensioners who are not assessed by voie d'assiette AND who want that adjustment to the annual adjustment (décompte annuel, modèle 163), by 31 December of the following year. This is not a duty for every employee with no Form 100 filing obligation, and it does not displace the requested-assessment route above. Establish which route applies before selecting the form. https://impotsdirects.public.lu/fr/az/i/impot_assiet_revenu.html
 
 **Non-residents who must file.** The ACD page lists, among others: employees who worked in Luxembourg under withholding for at least 9 months of the year without a break and whose taxable income is above the same amounts as for residents; more than EUR 1,500 of net income under the withholding on investment income or on directors' fees; only Luxembourg income that bears no withholding; anyone asking to be treated like a resident (page 4, box 402). The rules behind these cases are in [lu-cross-border](lu-cross-border.md).
 
@@ -74,7 +74,7 @@ These are the amounts printed on the 2025 form, or stated by the ACD for 2025, t
 | Monthly life annuity from a private pension contract, boxes 817 to 820 | 50% exempt (art. 115, no 14a LIR) | 2025 | https://impotsdirects.public.lu/dam-assets/fr/formulaires/pers_physiques/2025/100f-2025.pdf |
 | Investment income: flat costs, boxes 927 to 930 | Minimum EUR 25; EUR 50 for spouses or partners taxed jointly; only when no actual costs are claimed | 2025 | https://impotsdirects.public.lu/dam-assets/fr/formulaires/pers_physiques/2025/100f-2025.pdf |
 | Investment income: exempt slice (art. 115, no 15 LIR), boxes 931 to 934 | At most EUR 1,500, doubled for spouses or partners taxed jointly; never more than the income | 2025 | https://impotsdirects.public.lu/dam-assets/fr/formulaires/pers_physiques/2025/100f-2025.pdf |
-| Dividends, boxes 901 to 906 | Enter the gross amount less the 50% exemption | 2025 | https://impotsdirects.public.lu/dam-assets/fr/formulaires/pers_physiques/2025/100f-2025.pdf |
+| Dividends, boxes 901 to 906 | Gross less the 50% exemption ONLY where art. 115, no 15a eligibility is established; neither a dividend label nor a treaty-country address alone proves eligibility. See the page 9 conditions below | 2025 | https://impotsdirects.public.lu/dam-assets/fr/legislation/LIR/texte-coordonn-en-vigueur-au-1er-janvier-2025.pdf |
 | Interest on the owner-occupied home, page 10, by the date the home became available | After 31/12/2023: full deduction. Between 31/12/2019 and 1/1/2024: ceiling EUR 4,000. Between 31/12/2014 and 1/1/2020: EUR 3,000. Before 1/1/2015: EUR 2,000. The ceiling counts once more for the spouse, for the partner and for every child who was part of the household | 2025 | https://impotsdirects.public.lu/dam-assets/fr/formulaires/pers_physiques/2025/100f-2025.pdf |
 | Maintenance paid to a divorced spouse (art. 109bis LIR), boxes 1303 to 1309 | At most EUR 24,000 a year per divorced spouse | 2025 | https://impotsdirects.public.lu/dam-assets/fr/formulaires/pers_physiques/2025/100f-2025.pdf |
 | Insurance premiums and consumer loan interest together, boxes 1470 and 1471 | Ceiling EUR 672, raised by EUR 672 for the spouse or partner taxed jointly and for each child with a child tax reduction | 2025 | https://impotsdirects.public.lu/fr/az/c/cotis_prim.html |
@@ -166,6 +166,7 @@ Points the form itself makes on these pages:
 - **Salary page, deductions.** Line a) takes exempt pay: overtime 730 to 733, supplements for night, Sunday and public holiday work 734 to 737, other exemptions 738 to 741 (describe in 742). Line b) is the costs of earning income, boxes 743 to 746: the flat minimum, or actual costs with details attached. Line c) is commuting, boxes 747 to 750, with the place of work in 751 to 754. With more than one place of work, fill boxes 763 to 778 (commune, period, days a week or a month). The salary certificates are attached.
 - **Salary and pension pages point elsewhere for two figures.** Compulsory contributions go on page 16 (1601 to 1604). Tax withheld goes on page 19 (1901, 1902 for salary; 1903, 1904 for pensions).
 - **Investment income.** Interest that bore the Luxembourg final withholding tax on savings interest (law of 23 December 2005) is not declared (line A has no boxes). Costs directly linked to an investment are deducted from that income, with details on an annex or modèle 180.
+- **Dividend exemption, page 9.** Article 115, no 15a covers the income types specified in art. 146(1), nos 1 and 3, and (2), within the stated art. 10 income categories, paid by a fully taxable resident capital company, a treaty-state capital company fully liable to a corresponding corporate income tax, or an EU-resident company within art. 2 of Directive 2011/96/EU. The share-exchange restriction also matters: where the original shares would not have qualified, the replacement shares do not gain the exemption merely by exchange under art. 22bis or 102(10); that restriction no longer covers distributions after the fifth tax year following the exchange. Establish the actual payer, income and share-history legal classifications first. An SPF, fund, SICAR or other security must not receive 50% relief merely because it appears on page 9. If those classifications or the exchange rule are unresolved, hold the exemption and the dependent net amount; check this point with one of our partner accountants. This form map does not determine the underlying classifications. https://impotsdirects.public.lu/dam-assets/fr/legislation/LIR/texte-coordonn-en-vigueur-au-1er-janvier-2025.pdf
 - **Owner-occupied home.** The rental value is set at 0% of the unit value. Line F deducts the interest, within the ceiling that depends on the date the home became available. Section L2 lists each loan (lender, purpose, debt at 31/12/2025, interest paid net of subsidies) in boxes 1033 to 1047, and the home's address and availability date in 1048 to 1051 (home A) and 1052 to 1055 (home B). Since tax year 2023 the rental value follows actual availability, not actual occupation.
 - **Property bought or sold.** Section D2 on page 11 (boxes 1139 to 1173) lists every purchase and sale: date of the notarial deed, kind of property, location, area, the other party and the price. A sale also needs modèle 700.
 - **Extraordinary income, page 12.** The filer names the income (1201 to 1212) and places the amount on the line of the rule that applies: spreading under art. 132(1) in 1215, 1216; half the global rate under art. 132(2) in 1217, 1218; a quarter of the global rate under art. 132(3) in 1219, 1220; art. 133 in 1221, 1222. These amounts stay included in total net income.
@@ -262,6 +263,8 @@ The part "Réservé à l'Administration" shows what the ACD applies after box 20
 
 The form has no box for income tax advances already paid. Sign and date at the bottom. An unsigned return counts as not filed. Both spouses or partners sign when a joint request or a choice of method is made.
 
+**Working-paper control.** In any supporting working paper, keep source amounts as labelled inputs and link every total and capped deduction to its source lines with formulas. Recalculate and reconcile those formulas before transfer. This does not change the official PDF: its manual fields still require the supported deductible result, and a box must not be filled from an unresolved sign, eligibility or certificate-component assumption.
+
 ## Deadlines and filing
 
 **Deadline.** The return for income of 2025 is due by 31 December 2026. The forms have been online since 7 April 2026. The rule since tax year 2022 is 31 December of the year after the tax year.
@@ -272,7 +275,7 @@ The form has no box for income tax advances already paid. Sign and date at the b
 
 | Channel | What it needs | Notes |
 |---|---|---|
-| MyGuichet electronic assistant ("ACD (Modèle 100)" procedure) | A 13-digit national identification number, and a LuxTrust product or a Luxembourg electronic identity card to sign. An eIDAS identity from another country cannot sign | Since tax year 2024 every category of income can be declared. The return is processed automatically, with no ACD officer, and can still be checked by an officer for 5 years. The filer must consent to automated processing; a filer who does not consent uses the PDF or paper |
+| MyGuichet electronic assistant ("ACD (Modèle 100)" procedure) | A 13-digit national identification number, and a LuxTrust product or a Luxembourg electronic identity card to sign. An eIDAS identity from another country cannot sign | Since tax year 2024 every category of income can be declared. Guichet describes automated processing for this route, with possible subsequent ACD control for 5 years; this is not proof of acceptance or of the processing of a particular return. The filer must consent to automated processing; a filer who does not consent uses the PDF or paper |
 | PDF Form 100 F sent through MyGuichet (PDF filing procedure) | A LuxTrust product | For people the assistant excludes, and for anyone who prefers the form |
 | Paper | Post to the competent tax office, or its letterbox | Email is not accepted |
 
@@ -282,12 +285,12 @@ The form has no box for income tax advances already paid. Sign and date at the b
 
 **Agents.** An agent (a tax adviser, or a relative) needs a mandate from the taxpayer and attaches modèle 101 to the electronic return. A lawyer does not need it. When one of two jointly taxed people died in the year, the death certificate replaces the mandate.
 
-**Attachments.** The ACD lists the only documents that must always be attached:
+**Attachments.** Apply the ACD list to the actual situation; these are conditional requirements, not four documents every filer always has to supply:
 
-1. The yearly salary and or pension certificate.
+1. The yearly salary and/or pension certificate where that income is declared.
 2. The bank certificate for a mortgage taken out during the tax year, showing the balance at year end, the interest paid and any housing aid subsidies.
 3. The partnership declaration, in the first year of joint taxation of partners.
-4. The mandate (modèle 101), only for a fully digital return filed by an agent.
+4. The mandate (modèle 101) for the applicable digital representation route, subject to the signature and agent exceptions above.
 
 The ACD annexes (for example modèle 110, 152, 190/210, 700, 800) are compulsory when the situation calls for them. In the assistant, the compulsory uploads are selected from the answers given. The ACD can always ask for more supporting documents, so keep certificates for insurance, loan interest, private pension, home savings, donations, childcare and social contributions.
 
@@ -309,7 +312,7 @@ The ACD annexes (for example modèle 110, 152, 190/210, 700, 800) are compulsory
 ## Cross-border points
 
 - **Part-year residents, box 401.** A person resident for part of the year only can ask to be taxed as a resident for the whole year, on proof of the year's income. Tax withheld in excess is then refunded.
-- **Treated like a resident, box 402.** The request under art. 157ter LIR, or art. 24 § 4a of the Belgium treaty, needs one of the three conditions in the rates table. For a married non-resident couple it is enough that one spouse meets the condition; both sign on page 20. All income, Luxembourg and foreign, of both must then be declared: foreign income goes in the "Revenus exonérés" columns. Box 403 withdraws an earlier request.
+- **Treated like a resident, box 402.** The request under art. 157ter LIR, or art. 24 § 4a of the Belgium treaty, needs one of the three conditions in the rates table. For a married non-resident couple it is enough that one spouse meets the condition; both sign on page 20. All income, Luxembourg and foreign, of both must then be declared: income independently established as exempt goes in the "Revenus exonérés" columns. Foreign origin alone does not establish treaty exemption or a foreign tax credit; unresolved source, treaty or credit classification blocks the dependent allocation and calculation. Box 403 withdraws an earlier request.
 - **Non-resident partners, boxes 404 to 407.** Joint taxation under art. 157ter(5) LIR, with the same shared-home and whole-year conditions as box 312.
 - **Options for non-residents treated like residents, boxes 408 to 415.** 409 joint taxation, 410 pure individual taxation (split of advances in 412, 413), 411 individual taxation with reallocation (split in 414, 415). Without a choice, the couple is taxed jointly.
 - **Address for notices.** A non-resident can elect a domicile in Luxembourg for the delivery of tax notices with annex 102 F.
@@ -442,6 +445,10 @@ expected:
 5. **Certificates for deductions:** CCSS statement, insurer certificates, loan interest, private pension and home savings statements, donation receipts, mortgage certificate and the date the home became available.
 6. **How the return will be filed and by whom:** LuxTrust or eID for each signer, or an agent with modèle 101; the file number (box 109) and the competent tax office.
 
+## Mistakes to avoid
+
+- **11 December 2026:** Form 163 is conditional on being outside assessment and wanting an adjustment; it does not replace a valid requested assessment. Apply the 2025 filing boundary, dividend eligibility and attachments to their actual conditions, and never reuse a 2025 box or an unproved sign for another return.
+
 ## Sources
 
 | Source | URL | Read on |
@@ -467,16 +474,18 @@ expected:
 | ACD, Abattement pour enfants à charge ne faisant pas partie du ménage. Read for the ceiling per child from tax year 2025 | https://impotsdirects.public.lu/fr/az/a/abat-enf-hors-menage.html | 2026-12-04 |
 | ACD, CII et CI-CO2 indépendant pour l'année d'imposition 2025. Read for the sentence that the credit is given only through an assessment | https://impotsdirects.public.lu/fr/az/c/CII/credit-indep-2025.html | 2026-12-04 |
 
+| LIR art. 115, no 15a, complete dividend-exemption paragraph. Additional retained 2025 official-text context read 11 December; original PDF obtained 4 December, not fetched again | https://impotsdirects.public.lu/dam-assets/fr/legislation/LIR/texte-coordonn-en-vigueur-au-1er-janvier-2025.pdf | 2026-12-11 |
+
 Topic outline adapted from the Luxembourg skills by BravoLisa (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/; text rewritten and every figure re-read from the official sources above). Tax and accounting knowledge: BravoLisa - https://bravolisa.lu
 
 Not yet confirmed:
 
-- **The 2026 form.** Form 100 for tax year 2026 is not published. Box numbers, pages and printed amounts for 2026 are not confirmed; the only 2026 change read on an official page is the private pension ceiling (EUR 4,500 from tax year 2026).
-- **Filing threshold for people with no withheld income.** EUR 13,230 is the 0% band of the 2025 scale (art. 118 LIR) read together with art. 2 of the 1970 regulation. The regulation was read in its original journal text, not a consolidated one, and the ACD page still prints EUR 12,438. No single official sentence states EUR 13,230 as the filing limit for 2025.
-- **Tax credit for the self-employed on the paper form.** Page 18 has no request box. Whether the ACD grants it from the profit on page 5 or 6 without any request was not read on an official page.
-- **Certificate lines.** Which line of the salary certificate (modèle 160) feeds boxes 701 and 1601, and which contribution components (for example dependency insurance) are left out of 1601 to 1604, were not confirmed here; use [luxembourg-social-contributions](luxembourg-social-contributions.md) and the certificate's own notes.
-- **Own-home interest sign.** That the interest in boxes 1021 to 1024 is typed as a negative amount is the reading of the PDF total (it sums the lines of page 10); the ACD does not state it in words.
-- **MyGuichet behaviour.** The upload size limit, the exact compulsory uploads per branch, how the assistant caps amounts, which civil status entries it expects in a year of change, and which address (day of filing or 31 December) is the "current" address are not stated on an official page.
-- **Minimum-wage credit (CISSM) claimed after the year** and **benefit certificates with no place of work in the XML file:** no official procedure was found.
+- **The 2026 form.** The actual tax-year 2026 Form 100 edition, box numbers, pages and printed amounts have not been verified here. Do not populate a 2026 return from this 2025 map. The separately read private pension ceiling is EUR 4,500 from tax year 2026; it does not validate any 2026 field mapping or establish whether a form is currently published. Check this point with one of our partner accountants.
+- **Filing threshold scope.** The 2025 boundary above follows art. 2, 2° of the 1970 regulation together with the actual 2025 scale in art. 118 LIR; a single administrative sentence repeating the combined amount is not necessary to that chain. The original journal text does not certify every later amendment or another tax year. Later-year thresholds require their own applicable text; do not roll this amount forward.
+- **Tax credit for the self-employed on the paper form.** Page 18 has no request box. Automatic grant from profit without a request is unproved here: do not promise it or invent a request field. Hold the unresolved request/award outcome and check this point with one of our partner accountants.
+- **Certificate lines.** The exact salary-certificate (modèle 160) line feeding 701 and 1601, and the contribution components included or excluded from 1601 to 1604, are not established here. Do not transfer a gross or combined contribution amount by assumption. Use the actual-year certificate notes and a proven contribution method, or hold the affected transfer and check this point with one of our partner accountants.
+- **Own-home interest sign.** A negative entry in boxes 1021 to 1024 has not been established by an official instruction here. The PDF's summing operation is not enough to decide that input convention. Do not populate those boxes, their total or dependent taxable income from a guessed sign; hold the affected transfer and check this point with one of our partner accountants.
+- **MyGuichet behaviour.** Current upload size, compulsory uploads per branch, amount caps, civil-status entries in a year of change, and the meaning of current address have not been verified here. Do not invent a limit or claim a submission passed. Keep the affected step non-usable until the actual supported procedure is established; check this point with one of our partner accountants.
+- **Minimum-wage credit (CISSM) claimed after the year** and **benefit certificates with no place of work in the XML file:** the official procedure remains unproved here. Do not invent a request, XML location or entitlement; hold that step and check this point with one of our partner accountants.
 
 > Contributed by OpenAccountants.
