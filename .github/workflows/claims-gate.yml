@@ -20,7 +20,7 @@ permissions:
   statuses: write
 
 concurrency:
-  group: claims-gate-${{ github.event.pull_request.number || github.event.sha || github.run_id }}
+  group: claims-gate-${{ github.event.pull_request.head.sha || github.event.sha || github.run_id }}
   cancel-in-progress: false
 
 jobs:
@@ -35,6 +35,7 @@ jobs:
       - name: Post oa/claims-gate
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          PROOF_STATUS_CREATOR: ${{ vars.PROOF_STATUS_CREATOR }}
           EVENT: ${{ github.event_name }}
           PR: ${{ github.event.pull_request.number }}
           SHA: ${{ github.event.sha }}
