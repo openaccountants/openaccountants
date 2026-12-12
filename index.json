@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T09:36:44+00:00",
+ "generated_at": "2026-12-11T18:49:46+00:00",
  "counts": {
   "guides": 2576,
   "loadable_skill_names": 2518,
@@ -16626,7 +16626,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-12-04"
+   "last_updated": "2026-12-11"
   },
   {
    "slug": "luxembourg-business-grants",
@@ -16639,7 +16639,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-12-04"
+   "last_updated": "2026-12-11"
   },
   {
    "slug": "luxembourg-form-100",
@@ -16691,7 +16691,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-12-04"
+   "last_updated": "2026-12-11"
   },
   {
    "slug": "luxembourg-social-contributions",
@@ -16704,7 +16704,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-12-04"
+   "last_updated": "2026-12-11"
   },
   {
    "slug": "luxembourg-tax-optimization",
@@ -29899,7 +29899,7 @@
    "verified_by": null,
    "reviewed_by": "Raz Gasparyan",
    "tax_year": "2026",
-   "last_updated": "2026-12-04"
+   "last_updated": "2026-12-11"
   },
   {
    "slug": "ca-deadlines-penalties-interest",
