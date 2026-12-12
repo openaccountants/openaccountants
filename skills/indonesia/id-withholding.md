@@ -40,7 +40,7 @@ For PPh 23, check whether the payer is a government body, resident entity, event
 
 For PPh 23(1) and 26(1), use the earliest date the income is paid, made available for payment or falls due. Establish this from the contract, resolution and payment records. An invoice date alone does not decide the period. For foreign currency, document the applicable Ministry of Finance (KMK) tax exchange rate at the tax point and convert the gross amount to IDR.
 
-Route employment and personal service fees to the individual rules first. For a foreign enterprise, establish whether the income belongs to its Indonesian BUT. Apply the relevant resident or final regime to income attributable to the BUT. Review head office receipts connected to the BUT under arts. 5 and 26(5) before treating a payment as final.
+Check final PPh 4(2) first for an individual running a construction business (Step 5). It takes precedence over the general PPh 21 rule for personal services. Route other employment and personal service fees to the individual rules. For a foreign enterprise, establish whether the income belongs to its Indonesian BUT. Apply the relevant resident or final regime to income attributable to the BUT. Review head office receipts connected to the BUT under arts. 5 and 26(5) before treating a payment as final.
 
 ### 2. Recover the fee before PPN under [PMK 131/2024 arts. 2–4 and 6](https://jdih.kemenkeu.go.id/api/download/f128868e-3cf6-4596-8407-c34eeca0e7be/2024pmkeuangan131.pdf)
 
@@ -69,20 +69,28 @@ For an Indonesian dividend declared by a shareholders' meeting, an equivalent me
 | Equipment hire and other use of property outside a final regime | 2% | [UU PPh art. 23(1)(c)](https://jdih.kemenkeu.go.id/api/download/50e4f976-7d46-4bbc-9230-e213a1674197/SDSN%20Pajak.pdf) |
 | Technical, management and consulting fees outside personal services and final tax | 2% | [UU PPh art. 23(1)(c)](https://jdih.kemenkeu.go.id/api/download/50e4f976-7d46-4bbc-9230-e213a1674197/SDSN%20Pajak.pdf) |
 | Listed other services including accounting, legal work, design, cleaning, catering and freight forwarding | 2% excluding PPN, subject to the documented exclusions above | [PMK 141/PMK.03/2015 art. 1(1)–(6)](https://jdih.kemenkeu.go.id/api/download/fulltext/2015/141~PMK.03~2015Per.pdf) |
-| Non-exempt dividends still within the article, ordinary non-bank interest, royalties and non-lottery prizes, awards or bonuses outside payroll | 15% | [UU PPh art. 23(1)(a) and (4)](https://jdih.kemenkeu.go.id/api/download/50e4f976-7d46-4bbc-9230-e213a1674197/SDSN%20Pajak.pdf) |
-| Recipient has no NPWP | Increase the applicable rate by 100% | [UU PPh art. 23(1a)](https://jdih.kemenkeu.go.id/api/download/50e4f976-7d46-4bbc-9230-e213a1674197/SDSN%20Pajak.pdf) |
+| Non-exempt dividends still within the article and ordinary non-bank interest | 15% | [UU PPh art. 23(1)(a) and (4)](https://jdih.kemenkeu.go.id/api/download/50e4f976-7d46-4bbc-9230-e213a1674197/SDSN%20Pajak.pdf) |
+| Royalties excluding PPN | 15% of gross. For a qualifying resident individual who supplies the NPPN notification receipt (BPS) before withholding, apply 15% to 40% of gross (6% effective) | [PER-1/PJ/2023 arts. 2–3](https://www.pajak.go.id/id/siaran-pers/djp-permudah-administrasi-penerima-royalti) |
+| Non-lottery competition or activity prizes and awards paid to resident entities or BUTs | 15% | [UU PPh art. 23(1)(a)(4)](https://www.pajak.go.id/id/peraturan/uu-pph) |
+| Recipient has no NPWP and the NIK exception below does not apply | Increase the applicable rate by 100% | [UU PPh art. 23(1a)](https://jdih.kemenkeu.go.id/api/download/50e4f976-7d46-4bbc-9230-e213a1674197/SDSN%20Pajak.pdf) |
+
+**Royalties.** For a resident individual using the net income calculation norms (NPPN), obtain the BPS before withholding under [PER-1/PJ/2023 art. 3(2)–(3)](https://www.pajak.go.id/id/siaran-pers/djp-permudah-administrasi-penerima-royalti). On IDR 100,000,000 excluding PPN, withhold **IDR 6,000,000** with timely evidence or IDR 15,000,000 at the ordinary rate.
+
+**Prizes and awards.** Withhold **PPh 21** on non-lottery competition or activity prizes and awards paid to a resident individual, even outside employment. See [PMK 168/2023 arts. 3(3), 5(f) and 16(4)](https://jdih.kemenkeu.go.id/api/download/e60a82e0-b218-40f5-9d18-b924aa1e11ce/2023pmkeuangan168.pdf).
 
 Match the actual service to one of the 62 entries in art. 1(6)(a)–(bj) of PMK 141/PMK.03/2015. Legal services are in item (d). The residual item (bj) concerns services charged to a national or regional government budget.
 
-Check whether an individual's NIK serves as their NPWP. A missing number on the invoice alone does not establish lack of registration. For a recipient without an NPWP, doubling gives **4%** on the lower band and **30%** on the higher band. This surcharge applies only to PPh 23 here.
+**NPWP and NIK.** A missing NPWP on the invoice alone does not justify doubling. Use the ordinary rate if the slip records a resident individual's NIK administered by Dukcapil and integrated with DJP, even if the individual has yet to activate it as an NPWP. See [PER-11/PJ/2025 arts. 18(2)(e) and 21(1)](https://jdih.kemenkeu.go.id/api/download/a94edee5-e585-4eeb-b9e7-a76f616c92fb/PER-11_PJ_2025.pdf) and [DJP PENG-6/PJ.09/2024 points 2 and 7–8](https://pajak.go.id/id/pengumuman/penggunaan-nomor-pokok-wajib-pajak-pada-sistem-administrasi-perpajakan). Only if the recipient lacks both an NPWP and a qualifying NIK does PPh 23 double from 2% to **4%** or from 15% to **30%**.
 
-Exclude payments to banks, finance leases with a purchase option, the domestic dividends above, qualifying partnership profit shares, cooperative surplus distributed to members and qualifying financing intermediaries under [art. 23(4)](https://jdih.kemenkeu.go.id/api/download/50e4f976-7d46-4bbc-9230-e213a1674197/SDSN%20Pajak.pdf). Check separately for final tax and any valid exemption certificate.
+Exclude payments to banks, finance leases with a purchase option, the domestic dividends above, qualifying partnership profit shares, cooperative surplus distributed to members and qualifying financing intermediaries under [art. 23(4)](https://jdih.kemenkeu.go.id/api/download/50e4f976-7d46-4bbc-9230-e213a1674197/SDSN%20Pajak.pdf). Check separately for final tax and any valid exemption certificate. If withholding is nil, check the BPPU and Unifikasi reporting rules under Filing and payment.
 
 ### 5. Select the [final PPh 4(2) regime](https://jdih.kemenkeu.go.id/api/download/50e4f976-7d46-4bbc-9230-e213a1674197/SDSN%20Pajak.pdf)
 
 For land or building rent, include related service, maintenance, security and facility charges even under separate agreements. Use the amounts paid or recognised as owed, excluding PPN. The tenant withholds if it is a withholding agent. Otherwise the landlord pays. Lodging with accommodation services falls outside this rental rule. See [PP 34/2017 arts. 2–4](https://www.pajak.go.id/id/peraturan/09lJ2gzlqL-34-tahun-2017).
 
-For construction, identify execution, integrated work or consultancy from the contract. Verify the business certificate (SBU), its qualification and coverage, or the individual contractor's competency certificate (SKK). Apply the rate to each applicable payment excluding PPN. Use the whole fee only when the whole fee is being paid. Keep unrelated work separate.
+For construction, identify execution, integrated work or consultancy from the contract. Final PPh 4(2) covers qualifying individual construction businesses. To select the rate, check the individual contractor's competency certificate (SKK) or the business certificate (SBU) and its qualification and coverage.
+
+Under [PP 51/2008 art. 5(1)–(3)](https://www.pajak.go.id/id/peraturan/We1ozeM3rQ-51-tahun-2008), apply the rate to each construction payment excluding PPN. A customer who is a withholding agent deducts final PPh at payment. Otherwise the contractor self-pays on each amount received excluding PPN. Keep unrelated work separate.
 
 | Payment in 2026 | Final rate and base | Authority |
 |---|---|---|
@@ -116,25 +124,30 @@ Calculate branch profits tax separately from invoice withholding. The tax attach
 
 **Software and SaaS.** Start with the rights and activities in the agreement. Identify any grant to reproduce, modify, distribute or exploit intellectual property, hosted access, support and implementation. Test royalties under art. 26(1)(c) and services under art. 26(1)(d). Then read the relevant P3B definition of royalties, any separate services article and the business profits and permanent establishment articles. If the business profits article reserves taxation to the residence state absent an Indonesian permanent establishment, establish whether one exists and what income belongs to it. A subscription label alone cannot settle the classification.
 
-**Treaty evidence.** Use the single **6-part Form DGT** under [PMK 112/2025 arts. 8–15, 28–29 and annex](https://jdih.kemenkeu.go.id/api/download/8830a44a-12f5-4717-84c0-fed0e6239bdf/2025pmkeuangan112.pdf), effective 31 December 2025. [PER-25/PJ/2018 arts. 4 and 13–14](https://www.pajak.go.id/id/peraturan/G61yn7kdRD-per-25-pj-2018) had already consolidated the former split forms in 2018, effective 1 January 2019.
+**Treaty evidence.** Use the **6-part Form DGT** under [PMK 112/2025 arts. 8–15, 28–29 and annex](https://jdih.kemenkeu.go.id/api/download/8830a44a-12f5-4717-84c0-fed0e6239bdf/2025pmkeuangan112.pdf). Under art. 29, the regulation took effect on 31 December 2025. A [PER-25/PJ/2018 Form DGT](https://www.pajak.go.id/id/peraturan/G61yn7kdRD-per-25-pj-2018) issued before that date remains valid through its stated period under [DJP PENG-2/PJ.09/2026 point 2](https://pajak.go.id/id/pengumuman/pelaksanaan-peraturan-menteri-keuangan-nomor-112-tahun-2025-tentang-tata-cara-penerapan).
 
 1. Verify treaty residence and the relevant article, income category, ownership conditions, beneficial ownership where required and entitlement to relief. Apply the Principal Purpose Test in art. 28 where applicable. Examine whether a principal purpose of the arrangement was to obtain the treaty benefit.
-2. Check Part I (recipient) and Part II (residence certification). Banks and pension funds complete Part III on the first page. Other individuals complete Parts IV and VI. Other entities complete Parts V and VI. Check the signatures and that the stated period covers the payment and is no longer than 12 months.
+2. Check Part I (recipient) and Part II (residence certification). Banks and pension funds complete Part III on the first page. Other individuals complete Parts IV and VI. Other entities complete Parts V and VI. Check the signatures and the stated period (maximum 12 months). It must cover the **withholding tax point in Step 1**, the earliest date the income is paid, made available for payment or falls due. The cash payment date alone is insufficient.
 3. An English certificate of domicile (CoD) can replace Part II certification. It must identify the recipient, issue date and competent official with signature or equivalent. Use its stated period or, if absent, only the month of issue. Check the separate evidence route for governments, central banks and other specified institutions in arts. 12–13.
-4. Match the form to the underlying records, enter its details and upload it through the taxpayer portal. Give the receipt to the recipient. For another payment within the covered period, verify the receipt against the uploaded form and recheck eligibility.
+4. Match the form to the underlying records, enter its details and upload it through the taxpayer portal. Give the receipt to the recipient. For each later withholding tax point, verify coverage, match the receipt to the uploaded form and recheck eligibility.
 5. Apply the substantiated treaty result. If the required evidence or substantive conditions fail, use the applicable domestic rate. Issue a slip and report even when the treaty eliminates withholding. Review any excess through the refund procedure in art. 15.
 
 ### 7. Calculate the deduction and cash payment
 
-For a gross contract, multiply the eligible base by the applicable rate. Deduct only the PPh withheld from the total payable including any PPN charged to the customer. Keep self-paid taxes separate. If the contract guarantees a net fee and the payer bears a proportional tax on the entire grossed-up fee, divide the guaranteed fee before PPN by one minus the rate expressed as a decimal. Reconcile the resulting gross amount to the tax invoice before paying.
+For a gross contract, multiply the eligible base by the applicable rate. Keep self-paid taxes separate.
+
+- If the supplier receives the PPN, deduct only the withheld PPh from the VAT-inclusive invoice.
+- If a designated buyer (Pemungut PPN) collects and remits PPN directly under [UU PPN art. 16A(1)](https://jdih.kemenkeu.go.id/api/download/50e4f976-7d46-4bbc-9230-e213a1674197/SDSN%20Pajak.pdf), deduct that PPN as well. With the Case 1 figures, the firm would receive IDR 55,500,000 less IDR 5,500,000 PPN less IDR 1,000,000 PPh 23 = **IDR 49,000,000**.
+
+If the contract guarantees a net fee and the payer bears a proportional tax on the entire grossed-up fee, divide the guaranteed fee before PPN by one minus the rate expressed as a decimal. Reconcile the resulting gross amount to the tax invoice before paying.
 
 ## Boundary and exception table
 
 | Transaction in 2026 | Action | Authority |
 |---|---|---|
-| Domestic shipping company carrying passengers or goods between Indonesian ports or between an Indonesian and a foreign port in either direction | Check final PPh 15 at 1.2% of qualifying gross transport revenue | [KMK 416/KMK.04/1996 arts. 1–2](https://www.pajak.go.id/en/regulations/4N3QO8xdgK-416-kmk-04-1996) |
-| Foreign shipping company or airline carrying passengers or goods loaded in Indonesia for domestic or overseas destinations | Check final PPh 15 at 2.64% of qualifying gross revenue and any treaty override | [KMK 417/KMK.04/1996 arts. 1–2](https://www.pajak.go.id/en/regulations/0m3D6BBdMK-417-kmk-04-1996) |
-| Individual paid for work, services or activities | Route resident remuneration to PPh 21 and relevant non-resident remuneration to PPh 26 on the separate personal income return | [PMK 81/2024 art. 171(2)(a)](https://jdih.kemenkeu.go.id/api/download/637047be-3dba-4347-aba1-98fa7fd5ab3f/2024pmkeuangan081.pdf) |
+| Domestic shipping company carrying passengers or goods between Indonesian ports or between an Indonesian and a foreign port in either direction | Final PPh 15 is 1.2% of qualifying gross transport revenue. Check separately whether the payer withholds on hire or charter payments or the carrier self-pays | [KMK 416/KMK.04/1996 arts. 1–2](https://www.pajak.go.id/en/regulations/4N3QO8xdgK-416-kmk-04-1996) |
+| Foreign shipping company or airline carrying passengers or goods loaded in Indonesia for domestic or overseas destinations | Final PPh 15 is 2.64% of qualifying gross revenue. Check Indonesian BUT status, treaty relief and whether the charterer withholds or the carrier self-pays separately | [KMK 417/KMK.04/1996 arts. 1–2](https://www.pajak.go.id/en/regulations/0m3D6BBdMK-417-kmk-04-1996) |
+| Individual paid for work, services or activities | Apply final PPh 4(2) first for a qualifying construction business (Step 5). Otherwise report resident PPh 21 or applicable non-resident PPh 26 on SPT Masa PPh 21/26 | [PMK 81/2024 art. 171(2)](https://jdih.kemenkeu.go.id/api/download/637047be-3dba-4347-aba1-98fa7fd5ab3f/2024pmkeuangan081.pdf) |
 | Founder declines the additional final tax option | Check ordinary income tax on the founder's sale. Keep off-exchange sales outside the IDX calculation | [PP 14/1997 art. I, inserting art. 3A](https://www.pajak.go.id/en/regulations/oyl6e8adm6-14-tahun-1997) |
 
 ## Worked cases
@@ -223,6 +236,8 @@ expected:
 - **SPT Masa PPh 21/26** covers PPh 21 and PPh 26 on an individual's employment, services or activities.
 - **SPT Masa PPh Unifikasi** covers PPh 4(2), 15, 22, 23 and other PPh 26, including payments to non-individuals and passive income outside the individual work rules. Include reportable self-payments. Under art. 171(8), no Unifikasi return is required for a period with neither a transaction requiring a slip nor a required self-payment. A treaty result of nil can still require a slip.
 
+**Domestic nil withholding.** Under [PER-11/PJ/2025 arts. 15(1), 18(1)(a) and 20(2)(a)](https://jdih.kemenkeu.go.id/api/download/a94edee5-e585-4eeb-b9e7-a76f616c92fb/PER-11_PJ_2025.pdf), issue a **BPPU** to the resident or BUT and report it in **SPT Masa PPh Unifikasi** even when tax is nil because of an exemption certificate (SKB), a statutory withholding exemption, a qualifying goods purchase by a Surat Keterangan holder, an eligible individual UMKM supplier's turnover statement in place of that certificate or a 0% rate. Do not treat these periods as empty.
+
 ### Issue, pay and file
 
 1. In Coretax DJP, open eBupot for the correct taxpayer and period. For standard Unifikasi slips use **BPPU** for residents and BUTs or **BPNR** for non-residents. Check whether an equivalent document applies, for example for specified bank interest or exchange transactions. Enter the tax identities, object code, invoice or contract reference, tax base, rate, relief and tax. Record the treaty evidence where relevant. Sign electronically, give the bukti potong to the recipient and retain its number. See [PER-11/PJ/2025 arts. 14–21](https://jdih.kemenkeu.go.id/api/download/a94edee5-e585-4eeb-b9e7-a76f616c92fb/PER-11_PJ_2025.pdf).
@@ -249,18 +264,24 @@ Under [UU KUP arts. 7(1)–(2) and 9(2a)–(2c)](https://jdih.kemenkeu.go.id/api
 
 | Source | URL | Read on |
 |---|---|---|
-| Consolidated UU PPh arts. 4–5, 17, 23, 26 and 28 and UU KUP arts. 7–9 and 13, including UU HPP No. 7/2021 amendments. Tax base, credits, exemptions and penalties | https://jdih.kemenkeu.go.id/api/download/50e4f976-7d46-4bbc-9230-e213a1674197/SDSN%20Pajak.pdf | 2026-12-12 |
+| Consolidated UU PPh arts. 4–5, 17, 23, 26 and 28, UU KUP arts. 7–9 and 13 and UU PPN art. 16A, including UU HPP No. 7/2021 amendments. Tax base, credits, exemptions, penalties and PPN collectors | https://jdih.kemenkeu.go.id/api/download/50e4f976-7d46-4bbc-9230-e213a1674197/SDSN%20Pajak.pdf | 2026-12-12 |
 | PMK 131/2024 arts. 2–4 and 6. PPN bases, special rules and commencement | https://jdih.kemenkeu.go.id/api/download/f128868e-3cf6-4596-8407-c34eeca0e7be/2024pmkeuangan131.pdf | 2026-12-12 |
 | PMK 81/2024 arts. 94, 100–101, 162, 171, 173 and 370–374. Payments, returns and dividend reporting | https://jdih.kemenkeu.go.id/api/download/637047be-3dba-4347-aba1-98fa7fd5ab3f/2024pmkeuangan081.pdf | 2026-12-12 |
-| PER-11/PJ/2025 arts. 14–25. Payers, Bupot, Unifikasi schedules and corrections | https://jdih.kemenkeu.go.id/api/download/a94edee5-e585-4eeb-b9e7-a76f616c92fb/PER-11_PJ_2025.pdf | 2026-12-12 |
+| PER-11/PJ/2025 arts. 14–25. Payers, slip identities, nil withholding, Unifikasi schedules and corrections | https://jdih.kemenkeu.go.id/api/download/a94edee5-e585-4eeb-b9e7-a76f616c92fb/PER-11_PJ_2025.pdf | 2026-12-12 |
+| DJP PENG-6/PJ.09/2024 points 2 and 7–8. Integrated NIK and ordinary withholding rates before activation | https://pajak.go.id/id/pengumuman/penggunaan-nomor-pokok-wajib-pajak-pada-sistem-administrasi-perpajakan | 2026-12-12 |
 | PER-12/PJ/2026 arts. I–II. Amendments to arts. 17, 19 and 25, commencement and transition | https://www.pajak.go.id/id/peraturan/yNdK4DJlB8-per-12-pj-2026 | 2026-12-12 |
 | PMK 141/PMK.03/2015 art. 1 and annex. Other services, gross amounts and evidence | https://jdih.kemenkeu.go.id/api/download/fulltext/2015/141~PMK.03~2015Per.pdf | 2026-12-12 |
+| PER-1/PJ/2023 arts. 2–3. DJP explanation of the NPPN royalty base and effective rate | https://www.pajak.go.id/id/siaran-pers/djp-permudah-administrasi-penerima-royalti | 2026-12-12 |
+| UU PPh art. 23(1)(a)(4). Non-lottery competition or activity prizes and awards paid to resident entities or BUTs | https://www.pajak.go.id/id/peraturan/uu-pph | 2026-12-12 |
+| PMK 168/2023 arts. 3(3), 5(f) and 16(4). PPh 21 on individual participants' prizes and awards | https://jdih.kemenkeu.go.id/api/download/e60a82e0-b218-40f5-9d18-b924aa1e11ce/2023pmkeuangan168.pdf | 2026-12-12 |
 | PMK 112/2025 arts. 2, 8–15, 18, 28–29 and annex. Form DGT, treaty eligibility, relief and refunds | https://jdih.kemenkeu.go.id/api/download/8830a44a-12f5-4717-84c0-fed0e6239bdf/2025pmkeuangan112.pdf | 2026-12-12 |
+| DJP PENG-2/PJ.09/2026 point 2. Continuing validity of earlier Forms DGT | https://pajak.go.id/id/pengumuman/pelaksanaan-peraturan-menteri-keuangan-nomor-112-tahun-2025-tentang-tata-cara-penerapan | 2026-12-12 |
 | PER-25/PJ/2018 arts. 4 and 13–14. Historical consolidation of the residence form | https://www.pajak.go.id/id/peraturan/G61yn7kdRD-per-25-pj-2018 | 2026-12-12 |
 | PP 55/2022 arts. 9–11. Domestic dividends, eligible investments and holding period | https://www.pajak.go.id/id/peraturan/XD3LYwn1km-55-tahun-2022 | 2026-12-12 |
 | PP 91/2021 arts. 1–4. Resident and BUT bond interest, discounts and exclusions | https://www.pajak.go.id/en/regulations/AMdwxzrl8z-91-tahun-2021 | 2026-12-12 |
 | PP 9/2021 arts. 3 and 10. Non-resident bond interest and continuing dividend rules | https://jdih.kemenkeu.go.id/api/download/7ea693a8-4168-4919-b21c-c0db049b369e/9TAHUN2021PP.pdf | 2026-12-12 |
 | PP 34/2017 arts. 2–4. Land and building rent, tenant obligations and associated charges | https://www.pajak.go.id/id/peraturan/09lJ2gzlqL-34-tahun-2017 | 2026-12-12 |
+| PP 51/2008 art. 5. Construction payments excluding PPN, withholding at payment and contractor self-payment | https://www.pajak.go.id/id/peraturan/We1ozeM3rQ-51-tahun-2008 | 2026-12-12 |
 | PP 9/2022 art. I amending PP 51/2008 arts. 2–3 and 7. Construction classifications and rates | https://www.pajak.go.id/id/peraturan/XD3LBXrdkm-9-tahun-2022 | 2026-12-12 |
 | PP 131/2000 arts. 1–4. Ordinary deposits, savings, SBI discounts and exemptions | https://www.pajak.go.id/id/peraturan/DVd7aYa3OM-131-tahun-2000 | 2026-12-12 |
 | PP 132/2000 arts. 1–3 and explanatory notes. Lottery prizes and valuation | https://www.pajak.go.id/id/peraturan/j2lWaRo1am-132-tahun-2000 | 2026-12-12 |
