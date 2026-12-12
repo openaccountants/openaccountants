@@ -4,22 +4,21 @@ description: >
   Use this skill for California sales and use tax on transactions involving
   cryptocurrency and other digital assets, for sales dated in 2026 and the
   change that starts on January 1, 2027. It covers buying, selling and swapping
-  crypto (treated as outside sales tax on the reading that a digital asset is
-  not tangible personal property, which CDTFA has not confirmed for 2026; from
-  2027 a digital asset is expressly not a "digital product"), goods sold for
-  crypto (taxed on gross receipts valued in money,
-  R&TC 6012 and Regulation 1654), hardware wallets and mining equipment
-  (ordinary tangible goods), NFTs, crypto-related software sold for crypto
-  (not taxed when downloaded in 2026, taxed as a digital product from 2027),
+  crypto (actual property/rights classification is required; no blanket zero-tax
+  result is established here), goods sold for crypto (gross receipts valued
+  in money, R&TC 6012 and Regulation 1654), hardware wallets and mining equipment,
+  NFTs and crypto software. It distinguishes qualified 2026 electronic delivery
+  from the statutory digital-product category operative1 January 2027, preserves
+  the digital-asset exclusion without turning it into a universal exemption,
   and flags marketplaces that provide a virtual currency for referral. Rates, nexus, permits and
   use tax returns are in california-sales-tax. Trigger on "California sales
   tax crypto", "bitcoin payment sales tax California", "CDTFA crypto",
   "accept crypto California store", "NFT sales tax California", "mining rig
   sales tax California", or "SB 122 digital asset".
-version: 1.0
+version: 1.1
 jurisdiction: US-CA
 tax_year: 2026
-last_updated: 2026-12-04
+last_updated: 2026-12-11
 category: crypto
 reviewed_by: "Raz Gasparyan"
 reviewed_on: 2026-12-04
@@ -30,15 +29,17 @@ type: situation-rules
 
 # California sales and use tax on crypto and digital assets (2026 and from January 1, 2027)
 
-> **Source-cited, accountant-approved.** Built from the CDTFA Business Taxes Law
+> **Source and review history.** Built from the CDTFA Business Taxes Law
 > Guide text of R&TC sections 6012, 6016 and 6016.1 and Regulations 1502, 1654
 > and 1684.5; CDTFA Special Notice L-1036 (September 2026); the CDTFA Tax
 > Guide for Retailers and Purchasers of Digital Products; the CDTFA notice of
 > proposed emergency digital products regulations and proposed Regulation 1600
 > text; the CDTFA general information page on sales and use tax; CDTFA Special
 > Notice L-1049 (November 2026); and the Definitions and Retailers pages of the
-> CDTFA digital products guide, read on 2026-12-04. Reviewed and approved by
-> Raz Gasparyan on 2026-12-04.
+> CDTFA digital products guide, recorded as read on 2026-12-04. The earlier
+> recorded review was by Raz Gasparyan on 2026-12-04; that history is not a new
+> attestation of this update. Selected current official clauses were actually
+> read on 2026-12-11 as described in Sources.
 > All outputs must be reviewed by a qualified tax professional before anything
 > is filed. Under
 > [Circular 230 §10.37](https://www.ecfr.gov/current/title-31/subtitle-A/part-10/subpart-B/section-10.37),
@@ -80,9 +81,14 @@ What the pages read for this skill support:
   including "the amount allowed by a retailer to his customer for property or
   services of any kind" (Regulation 1654(a)).
 
-None of the CDTFA pages read for this skill states in terms that a sale of
-crypto for money or for other crypto is outside sales tax in 2026; this skill
-reaches that result from the R&TC 6016 definition. See Not yet confirmed.
+**Classification boundary.** The read definition does not by itself establish
+that every coin, token, NFT, associated right or bundle falls outside tangible
+personal property. From2027, exclusion from the digital-product category also
+does not alone settle the separate R&TC 6016(a)(1) property limb. Establish the
+actual legal asset/rights classification, including the statutory Treasury
+qualifier where relevant, or hold the dependent outcome. No categorical
+crypto/NFT zero-tax result is awarded here. The original cases retain their
+numerical history with the unsupported zero assumptions identified below.
 
 Out of scope, refer: the full SB 122 digital products regime (place of sale,
 the $5,000,000 purchaser threshold, exemptions for software representing a
@@ -110,61 +116,88 @@ business or gross receipts taxes.
 
 ## The method, step by step
 
-1. **Classify what is transferred.** Crypto, stablecoins and other digital
-   assets: go to step 2. A physical item: step 3. Software: step 4. An NFT:
-   step 5. A service with nothing tangible transferred: no sales tax in 2026
-   (CDTFA general information); from January 1, 2027, first check whether it
-   is remote access to prewritten software (a digital product, step 4); refer
-   if anything is delivered with it.
-2. **Crypto bought, sold or swapped.** Before 2027, a digital asset is not
-   perceptible to the senses, so a sale of it is not a retail sale of
-   tangible personal property under R&TC 6016 (CDTFA's own restatement: before
-   2027, tangible personal property "is defined only to mean personal property
-   that may be seen, weighed, measured, felt, or touched"; see Not yet
-   confirmed). From January 1, 2027, the added category in R&TC 6016(a)(2) is
-   "digital product", which by R&TC 6016.1(b)(1) does not include a digital
-   asset; the perceptible-to-the-senses limb in R&TC 6016(a)(1) rests on the
-   same reading as before 2027 (see Not yet confirmed). No sales or use tax
-   either way; this applies to a crypto kiosk or ATM operator
-   selling coins, to an exchange, and to a person swapping one coin for
-   another. The income tax on the disposal is separate (ca-crypto-income-tax).
-3. **Goods sold for crypto.** The sale is taxed exactly as if paid in dollars.
-   The measure is the gross receipts valued in money (R&TC 6012(a)), that is
-   the amount the retailer allows for the crypto (Regulation 1654(a)). Where
-   the price is set in dollars, this skill reads that amount as fixed at the
-   sale, so a later rise or fall in the coin does not change it (inference;
-   see Not yet confirmed). Refer an allowance below the coin's market value:
-   Regulation 1654(b)(1) presumes market value where a trade-in allowance is
-   below it, and no page read applies that to virtual currency. Apply the rate for the place of sale or use (california-sales-tax).
-   Hardware wallets, mining rigs and graphics cards are ordinary tangible
-   goods: the seller collects tax, or the California buyer reports use tax if
-   the seller did not (california-sales-tax). Regulation 1684.5 once said that
-   tax on a sale paid in virtual currency is measured under Regulation 1654;
-   that sentence was in the emergency regulation and left out of the permanent
-   regulation filed August 28, 2023 (see Not yet confirmed).
+1. **Classify the actual transaction and rights.** Identify the asset,
+   accompanying physical property, software/access/licence and service rights,
+   actual sale date, retailer/purchaser and California sale/use profile. A
+   coin, NFT, software, marketplace or service label is not a complete legal
+   classification. Pure services must be separated from services forming part
+   of a taxable property sale and from the 2027 digital-product/service rules;
+   uncertain bundles or legal classifications are held.
+2. **Crypto bought, sold or swapped.** Apply the actual dated R&TC 6016
+   property definition. For 2027 also test the complete section 6016.1 digital-product
+   definition/exclusions and actual digital-asset classification. The read law
+   establishes those tests; it does not establish a universal no-tax outcome
+   for every exchange, kiosk/ATM, stablecoin or token. If exclusion from BOTH
+   potentially relevant property limbs is not legally established, hold the
+   actual sales/use-tax result and check it with one of our partner
+   accountants. An excluded digital-product category is not an exemption from
+   an independently taxable physical item/right. Keep income-tax/disposal work
+   separate in `us-crypto-tax` and `ca-crypto-income-tax`.
+
+3. **Goods sold for crypto.** First establish an ordinary taxable retail
+   property sale and the actual total money-valued sale price/amount allowed.
+   R&TC 6012 includes noncash consideration; Regulation 1654(a) addresses barter
+   and the amount allowed for property/services. An independently fixed money
+   sale price is not automatically reduced by a later loss on the received
+   coin; actual refunds, contractual price changes and statutory exclusions
+   must still be established. Do not invent a universal crypto exchange-rate
+   date. If price exists only in coins, the allowance is disputed/below market,
+   or a trade-in/commodity/foreign-currency provision may govern, hold the
+   actual valuation pending the appropriate legal classification and method.
+   Do not treat crypto as foreign currency or a weight/volume commodity merely
+   to select a convenient rule. The current Regulation 1684.5 history records removal of
+   its former Regulation 1654 cross-reference; that old sentence is not current authority.
+   Ordinary hardware wallets, mining rigs and graphics cards require their
+   actual taxable-goods profile; rates, nexus, exemptions, collection/use-tax
+   duties and returns route to `california-sales-tax`. A hardware label alone
+   does not decide a manufacturing or other exemption.
+
 4. **Software connected with crypto** (wallet apps, trading bots, portfolio
    or tax software, node software).
-   - Sold in 2026: prewritten software transferred electronically, with no
-     tangible storage media, is not taxable (Regulation 1502(f)(1)(D)); on a
-     USB drive or other media it is taxable (california-sales-tax).
-   - Sold on or after January 1, 2027: prewritten software transferred on
-     media, transferred electronically or accessed remotely is a digital
-     product (R&TC 6016.1(a)) and so tangible personal property; taxable
-     unless an exemption in L-1036 applies (refer those). For local and
-     district tax, the place of sale of software transferred electronically or
-     accessed remotely is generally the customer's address (L-1036): for a
-     remote sale, the purchaser's known California address, and for an
-     in-person sale, the seller's place of business (CDTFA digital products
-     guide, Retailers page). Paying in crypto changes
-     nothing: step 3 measures it.
-5. **NFTs.** An NFT that is only a token is a digital asset: no sales tax in
-   2026 (step 2) and none from 2027 (R&TC 6016.1(b)(1); the CDTFA digital
-   products guide and proposed Regulation 1600 give "cryptocurrency or other
-   non-fungible digital assets" as examples). A token is also not prewritten
-   computer software, so it is not a digital product under R&TC 6016.1(a) in
-   any case. Digital artwork is separately excluded from 2027 as a "digital
-   visual work" (R&TC 6016.1(b)(7)). An NFT sold with, or redeemable for, a
-   physical item: refer.
+   - For the ordinary 2026 Regulation 1502(f)(1)(D) route, establish an
+     actual prewritten program transferred by remote telecommunications from
+     the seller's place of business to/through the purchaser's computer AND no
+     possession of any
+     tangible property such as storage media. Seller installation is a separate
+     stated branch, qualified where media/title passes or installation is part
+     of a computer sale. Maintenance, manuals, customisation and bundles need
+     their own applicable conditions; do not extend a download label to them.
+   - From 1 January 2027, prewritten software on media, electronically transferred
+     or remotely accessed falls within the statutory digital-product category.
+     Establish the actual rights/retail sale/use, complete exclusions and any
+     exemption before tax. SaaS is not automatically the same as the separate
+     service exemption. The notices identify custom software, reproduction/
+     distribution rights and sole outside-California use as separate topics;
+     their full entitlement/certificate predicates are not awarded here.
+   - For electronic/remote local and district sourcing, distinguish a sale at
+     the seller's California permitted business location from a remote sale.
+     The published remote rule uses California addresses supplied during the
+     transaction in good-faith ordinary-course records, prioritising billing,
+     shipping/delivery, payment-instrument mailing, then other mailing address.
+     If none was supplied, apply the stated most-recent-prior-address fallback;
+     no California address has a separate outside-place result. That place
+     result is not a blanket tax exemption: actual accurate-information effort,
+     use, certificates and other legal conditions remain required.
+   - The aggregate strict-above-$5,000,000 electronic/remote rule is a possible
+     retailer-to-purchaser liability shift, not universal tax exemption or a
+     threshold per invoice. The guide distinguishes 2027 current-year receipts
+     from 2028 current/prior-year receipts, an insurer exclusion, purchaser
+     certificate and actual waiver/administration conditions. Establish the
+     applicable indexed ceiling/year and complete actual liability profile;
+     where those are unresolved, hold that outcome rather than infer it from
+     the size of one licence. The broader direct-payment regime remains out
+     of scope. Paying in crypto does not replace these classification tests.
+
+5. **NFTs.** Identify what legal rights and other property are transferred.
+   An actual qualifying digital asset is excluded from the 2027 digital-product
+   definition; an actual qualifying digital visual work is a separate
+   exclusion. The statutory definitions and Treasury qualification must be
+   established, and the separate property limb still needs its own analysis.
+   A token can be associated with software/access rights, physical redemption
+   rights or other property: do not say every NFT is nonsoftware or tax-free.
+   Proposed Regulation 1600 is not a substitute for verified operative law.
+   Hold unproved actual NFT/bundle outcomes and seek qualified advice.
+
 6. **Marketplaces.** Under Regulation 1684.5(a)(10)(A)(iii), "Providing a
    virtual currency that buyers are allowed or required to use to purchase
    products from the seller" is one of the activities that, with one of the
@@ -172,7 +205,11 @@ business or gross receipts taxes.
    person also contracts with marketplace sellers to facilitate, for
    consideration, sales through a marketplace it or a related person operates
    (Regulation 1684.5(a)(10)). Refer the facilitator's registration and
-   liability analysis to california-sales-tax.
+   liability analysis to california-sales-tax. Establish the actual statutory
+   marketplace, contract/consideration/operator relationship, an(A)activity AND
+   a(B)activity; token provision alone is insufficient. The virtual-currency
+   definition also has functional/no-legal-tender conditions and excludes
+   retailer coupons/giftcards. Unknown classifications remain held.
 7. **Record the dollar value.** For every taxable sale paid in crypto, keep
    the dollar price or amount allowed, the coin and quantity, and the time of
    the sale, so the return and any audit can tie gross receipts to dollars.
@@ -194,39 +231,45 @@ business or gross receipts taxes.
 
 | Situation | What happens |
 | --- | --- |
-| Client buys, sells or swaps bitcoin, ether or stablecoins | No sales or use tax in 2026 (R&TC 6016, this skill's reading; see Not yet confirmed) or from 2027 (excluded from digital product by R&TC 6016.1(b)(1); R&TC 6016(a)(1) on the same reading); income tax only |
-| Crypto kiosk or ATM operator sells coins for cash | No sales tax on the coins; the kiosk machine bought by the operator is tangible property, taxed on purchase or subject to use tax |
+| Client buys, sells or swaps bitcoin, ether or stablecoins | Actual dated legal property/rights classification required. A digital-product exclusion alone does not award blanket2026/2027 zero sales/use tax; unresolved outcomes held, income tax separate |
+| Crypto kiosk or ATM operator sells coins for cash | Coin/rights classification and actual sales/use result held if unproved; physical kiosk equipment is a separate property transaction |
 | Store sells a mining rig or hardware wallet for crypto | Taxable on the dollar amount allowed for the crypto (Case 1) |
-| Price stated only in crypto, with no dollar price | Taxable; the dollar value must still be set; how and on which date is not confirmed, refer |
-| Customer pays a California retailer in crypto for a taxable item | Parting with the coin is not a taxable sale by the customer (sales tax is imposed on retailers, and the coin is not tangible personal property on this skill's reading; see Not yet confirmed); the retailer owes tax on the item, measured by the dollar amount allowed for the coin; the customer has an income tax disposal (us-crypto-tax, ca-crypto-income-tax) |
-| Prewritten crypto software downloaded in 2026 | Not taxable (Regulation 1502(f)(1)(D)) (Case 2) |
-| Prewritten crypto software downloaded or used online from January 1, 2027 | Digital product, taxable unless exempt (Case 2) |
+| Price stated only in crypto, with no dollar price | If the underlying sale is taxable its proper money-valued measure is needed; do not invent conversion timing/value. Hold the unresolved actual amount |
+| Customer pays a California retailer in crypto for a taxable item | Assess the retailer’s actual taxable-goods sale/money-valued measure separately from the customer’s coin/rights transfer and income-tax disposal. No blanket customer sales-tax exemption from a token label |
+| Prewritten crypto software downloaded in2026 | Ordinary1502(f)(1)(D) remote-transfer AND no-tangible-property profile required; special media/installation/maintenance/bundle conditions separate |
+| Prewritten crypto software downloaded or used online from 1 January 2027 | Digital-product definition, exclusions, actual transaction/place/use and liability/exemption conditions all required; not automatic tax on every software-labelled receipt |
 | Subscription or licence billed in 2026 for a period running into 2027 | No transition rule found in the pages read; refer |
-| NFT that is only a token, or NFT digital artwork | No sales tax in 2026 or 2027 |
+| NFT that is only a token, or NFT digital artwork | Actual statutory asset/visual-work/rights classification required; exclusion from digital product does not alone settle all sales/use tax. Unproved actual result held |
 | NFT sold with, or redeemable for, a physical item | Refer |
-| Marketplace provides its own token or credits for buyers to pay | One of the marketplace facilitator activities in Regulation 1684.5(a)(10)(A)(iii); refer |
+| Marketplace provides its own token or credits for buyers to pay | Establish the defined virtual currency and full contract/operator/A-plus-B conjunctions; token/credit label alone does not make the provider a facilitator |
 | Mining business buying equipment, claiming the manufacturing partial exemption | Refer |
 
 ## Worked cases
 
-The facts below are fabricated to show the mechanics. Each rate stands for
-the result of a CDTFA address lookup on the date of sale; look up the real
-address and date in california-sales-tax.
+The facts and rates below are fabricated arithmetic illustrations, not
+verified address lookups or actual filing positions. Establish real rates,
+transaction/classification and liability conditions separately. Both original
+blocks retain their numerical history; their zero assumptions are not proof
+of an actual exemption. An unsupported original zero-tax outcome remains
+non-usable rather than becoming an invented taxpayer fact.
 
 ### Case 1: what is sold decides (2026)
 
-A shop in California accepts bitcoin. Its address lookup gives an assumed
-9.50%. In one week it makes two sales, both paid in bitcoin.
+A shop in California accepts bitcoin. It uses a stipulated
+9.50% illustration rate, not a verified address lookup. In one week it makes two sales, both paid in bitcoin.
 
 Worked one way, a customer buys a mining rig priced at $4,000 and pays in
 bitcoin; the shop allows $4,000 for the coin at checkout. The rig is tangible
 personal property, so the shop owes sales tax on $4,000 of gross receipts
-valued in money: 4,000 x 9.50% = $380. If bitcoin falls 10% before the shop
-converts it, the measure on this skill's reading (step 3) is still $4,000. Worked the other way, the shop's
-kiosk sells $4,000 of bitcoin to a customer for cash: bitcoin is not tangible
-personal property, so the sales tax is $0. The figure that decides is the
-thing sold, not the payment method: the same $4,000 of gross receipts is
-taxed at $380 when it buys a rig and not at all when it buys a coin.
+valued in money: 4,000 x 9.50% = $380. If bitcoin falls 10% before conversion, the coin-value arithmetic is $3,600.
+That asset loss does not automatically change an independently fixed $4,000
+sale price; actual refunds/price adjustments or special valuation questions
+still require their own treatment. Worked the other way, the original
+comparison assigned $0 to a $4,000 kiosk coin sale. The cited definition alone
+does not establish that actual legal outcome, so that zero and the $380
+difference remain conditional arithmetic history, not a categorical coin-tax
+exemption. The thing/rights transferred and complete legal profile decide the
+actual result, not the payment label.
 
 ```oa-check
 name: CA crypto sales tax 2026, Case 1 mining rig against bitcoin, paid the same way
@@ -254,19 +297,24 @@ expected:
 
 A California developer sells a perpetual licence to prewritten crypto
 portfolio software for $1,200, downloaded with no storage media, to a
-California business, which pays in USDC. The customer's address lookup gives
-an assumed 7.75%. The developer holds a seller's permit.
+California business, which pays in USDC. The illustration uses
+a stipulated 7.75% rate, not a verified address lookup. The developer holds a seller's permit.
 
 Worked one way, the sale is made on December 15, 2026: the purchaser obtains
 no tangible personal property, so the sale is not taxable (Regulation
 1502(f)(1)(D)), and the tax is $0. Worked the other way, the sale is made on
 January 15, 2027: the software is a digital product transferred
 electronically, so it is tangible personal property, and with no exemption the
-tax is 1,200 x 7.75% = $93, sourced to the customer's address. On the same
-day in 2027 the customer also buys a $500 NFT from the developer: a digital
-asset, not a digital product, so no tax. The figure that decides is the date
-of sale: $0 in December 2026 against $93 in January 2027. Paying in USDC
-changes neither result; the measure is the $1,200 allowed.
+conditional tax arithmetic is 1,200 x 7.75% = $93; actual sourcing must meet
+the complete applicable address/location rule above. The $93 is the ordinary qualified-software illustration at the stipulated
+rate; actual sourcing, exemption and retailer/purchaser liability must still
+be established, not inferred from a $1,200 licence or seller’s permit alone.
+The original same-day $500 NFT example assigned $0 tax. Actual NFT/rights/
+Treasury and other-property classifications have not been established here;
+that zero is preserved only as an unproved assumption in the block, not an
+exemption award. The $0 December 2026/$93 January 2027 software comparison is
+conditional on the complete applicable software profiles. USDC payment does
+not itself decide them.
 
 ```oa-check
 name: CA crypto sales tax, Case 2 downloaded software in 2026 against 2027, plus an NFT
@@ -312,11 +360,20 @@ Refer to a qualified California sales and use tax professional when:
 - the client relies on a CDTFA opinion letter or ruling not published on the
   CDTFA site.
 
+## Mistakes to avoid
+
+- **11December 2026:** Exclusion from a digital-product category is not a
+  universal coin/NFT exemption. Establish actual rights/classification, use
+  the complete software transfer and sourcing conditions, and never apply
+  proposed rule detail as verified operative law. An assumed zero in an old
+  arithmetic block is not evidence that an actual transaction is exempt.
+
 ## Sources
 
-Each page below was downloaded from the CDTFA site and read on the date
-shown, for the provisions listed. The cases use fabricated facts and assumed
-lookup rates; they are not a filing position.
+The original 4 December source history below is retained. The selected
+official clauses and their applicable conditions were read on 11 December;
+the additional scope is listed below. The cases use fabricated inputs and
+assumed rates, not verified lookups or actual filing positions.
 
 | Official source | Provisions used | Read on |
 | --- | --- | --- |
@@ -335,24 +392,24 @@ lookup rates; they are not a filing position.
 | https://cdtfa.ca.gov/taxes-and-fees/reg1600-emergency-text.pdf | Read for the proposed Regulation 1600 text giving "cryptocurrency or other non-fungible digital assets" as examples of digital assets | 2026-12-04 |
 | https://www.cdtfa.ca.gov/industry/wayfair/general-information.htm | Read for sales tax on gross receipts from retail sales of tangible personal property, no tax on services, and no tax on digital products transferred electronically without tangible property | 2026-12-04 |
 
-Not yet confirmed: a CDTFA statement that a sale or swap of crypto is not a
-sale of tangible personal property, for 2026 and, under R&TC 6016(a)(1), from
-2027 (secondary sources cite a CDTFA opinion on cryptocurrency that was not
-found by searches of the CDTFA site or the Business Taxes Law Guide annotation
-indexes and is not relied on; this skill relies on the R&TC 6016 definition);
-how the dollar value of crypto received is set, and on which date and rate,
-where the price is stated only in crypto or the amount allowed is below the
-coin's market value, now that the Regulation 1684.5 sentence pointing to
-Regulation 1654 has been deleted (the regulation's history note does not say
-why; Regulation 1654(b)(1), (c)(2)(A) and (d) value trade-ins, commodity
-exchanges and foreign currency, and none names virtual currency); whether
-Regulation 1600 is adopted as proposed (CDTFA Special Notice L-1049, November
-2026, says the emergency regulations are being drafted, and the Business Taxes
-Law Guide had no page for Regulation 1600 on the read date), and so whether its
-"non-fungible digital assets" wording is final (CDTFA's digital products guide
-already uses it); which Treasury definition R&TC 6016.1(c)(4) refers to; the
-treatment of an NFT with a physical redemption right; transition rules for
-software subscriptions and licences that span January 1, 2027; and whether
-crypto exchange or wallet service fees are digital products from 2027.
+Not yet confirmed here: the actual 2026 coin/NFT/rights classification needed
+for a non-taxable outcome, actual Treasury-defined asset status where material,
+the separate property limb from 2027, NFTs associated with software/physical
+redemption/bundles, price-only-in-coins and special trade-in/commodity/foreign
+currency valuation, subscriptions spanning1 January 2027, actual current
+Regulation1600 adoption/operative version, complete special exemption/direct
+payment/indexation processes and actual exchange/wallet fee classifications.
+Do not substitute a notice's drafting language for adoption evidence or
+invent a conversion rule after removal of the old1684.5 sentence. Hold an
+unproved actual outcome and check it with one of our partner accountants.
+The independently verified statutory2027 date/category definitions remain
+usable within their actual scope; the broader holds are not a denial that
+those provisions were read.
+
+| Additional actual11December read scope | URL | Read on |
+| --- | --- | --- |
+| Both dated6016 definitions; complete section 6016.1; ordinary1502(f)(1)A–D context, not all special software regimes | https://cdtfa.ca.gov/lawguides/vol1/sutl/6016.html ; https://cdtfa.ca.gov/lawguides/vol1/sutl/6016-1.html ; https://cdtfa.ca.gov/lawguides/vol1/sutr/1502.html | 2026-12-11 |
+| Complete relevant gross-receipt/exchange/marketplace and virtual-definition contexts; no universal crypto valuation/classification awarded | https://cdtfa.ca.gov/lawguides/vol1/sutl/6012.html ; https://cdtfa.ca.gov/lawguides/vol1/sutr/1654.html ; https://cdtfa.ca.gov/lawguides/vol1/sutr/1684-5.html | 2026-12-11 |
+| Defined digital categories, full relevant retailer sourcing/threshold qualifications and dated notices; proposal identity is not adoption evidence | https://cdtfa.ca.gov/industry/retailers-and-purchasers-of-digital-products/definitions.htm ; https://cdtfa.ca.gov/industry/retailers-and-purchasers-of-digital-products/retailers.htm ; https://cdtfa.ca.gov/formspubs/L1049.pdf ; https://cdtfa.ca.gov/formspubs/l1036.pdf | 2026-12-11 |
 
 > Contributed by Raz Gasparyan.
