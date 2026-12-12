@@ -70,11 +70,11 @@ For an Indonesian dividend declared by a shareholders' meeting, an equivalent me
 | Technical, management and consulting fees outside personal services and final tax | 2% | [UU PPh art. 23(1)(c)](https://jdih.kemenkeu.go.id/api/download/50e4f976-7d46-4bbc-9230-e213a1674197/SDSN%20Pajak.pdf) |
 | Listed other services including accounting, legal work, design, cleaning, catering and freight forwarding | 2% excluding PPN, subject to the documented exclusions above | [PMK 141/PMK.03/2015 art. 1(1)–(6)](https://jdih.kemenkeu.go.id/api/download/fulltext/2015/141~PMK.03~2015Per.pdf) |
 | Non-exempt dividends still within the article and ordinary non-bank interest | 15% | [UU PPh art. 23(1)(a) and (4)](https://jdih.kemenkeu.go.id/api/download/50e4f976-7d46-4bbc-9230-e213a1674197/SDSN%20Pajak.pdf) |
-| Royalties excluding PPN | 15% of gross. For a qualifying resident individual who supplies the NPPN notification receipt (BPS) before withholding, apply 15% to 40% of gross (6% effective) | [PER-1/PJ/2023 arts. 2–3](https://www.pajak.go.id/id/siaran-pers/djp-permudah-administrasi-penerima-royalti) |
-| Non-lottery competition or activity prizes and awards paid to resident entities or BUTs | 15% | [UU PPh art. 23(1)(a)(4)](https://www.pajak.go.id/id/peraturan/uu-pph) |
+| Royalties excluding PPN | 15% of gross. For a resident individual using NPPN, apply 15% to 40% of gross (6% effective) | [DJP Press Release SP-11/2023](https://www.pajak.go.id/id/siaran-pers/djp-permudah-administrasi-penerima-royalti) |
+| Non-lottery competition or activity prizes and awards paid to resident entities or BUTs | 15% | [UU PPh art. 23(1)(a)(4)](https://jdih.kemenkeu.go.id/api/download/50e4f976-7d46-4bbc-9230-e213a1674197/SDSN%20Pajak.pdf) |
 | Recipient has no NPWP and the NIK exception below does not apply | Increase the applicable rate by 100% | [UU PPh art. 23(1a)](https://jdih.kemenkeu.go.id/api/download/50e4f976-7d46-4bbc-9230-e213a1674197/SDSN%20Pajak.pdf) |
 
-**Royalties.** For a resident individual using the net income calculation norms (NPPN), obtain the BPS before withholding under [PER-1/PJ/2023 art. 3(2)–(3)](https://www.pajak.go.id/id/siaran-pers/djp-permudah-administrasi-penerima-royalti). On IDR 100,000,000 excluding PPN, withhold **IDR 6,000,000** with timely evidence or IDR 15,000,000 at the ordinary rate.
+**Royalties.** [DJP Press Release SP-11/2023](https://www.pajak.go.id/id/siaran-pers/djp-permudah-administrasi-penerima-royalti) describes individuals using the net income calculation norms (NPPN) as those in business or independent practice with annual gross turnover below IDR 4.8 billion. **Payer check.** Obtain the individual’s NPPN notification receipt (BPS) before withholding. **Example.** On IDR 100,000,000 excluding PPN, withhold IDR 100,000,000 × 40% × 15% = **IDR 6,000,000** with timely evidence or IDR 15,000,000 at the ordinary rate.
 
 **Prizes and awards.** Withhold **PPh 21** on non-lottery competition or activity prizes and awards paid to a resident individual, even outside employment. See [PMK 168/2023 arts. 3(3), 5(f) and 16(4)](https://jdih.kemenkeu.go.id/api/download/e60a82e0-b218-40f5-9d18-b924aa1e11ce/2023pmkeuangan168.pdf).
 
@@ -264,15 +264,14 @@ Under [UU KUP arts. 7(1)–(2) and 9(2a)–(2c)](https://jdih.kemenkeu.go.id/api
 
 | Source | URL | Read on |
 |---|---|---|
-| Consolidated UU PPh arts. 4–5, 17, 23, 26 and 28, UU KUP arts. 7–9 and 13 and UU PPN art. 16A, including UU HPP No. 7/2021 amendments. Tax base, credits, exemptions, penalties and PPN collectors | https://jdih.kemenkeu.go.id/api/download/50e4f976-7d46-4bbc-9230-e213a1674197/SDSN%20Pajak.pdf | 2026-12-12 |
+| Consolidated UU PPh arts. 4–5, 17, 23, 26 and 28, UU KUP arts. 7–9 and 13 and UU PPN art. 16A, including UU HPP No. 7/2021 amendments. Prizes and awards under art. 23(1)(a)(4), tax base, credits, exemptions, penalties and PPN collectors | https://jdih.kemenkeu.go.id/api/download/50e4f976-7d46-4bbc-9230-e213a1674197/SDSN%20Pajak.pdf | 2026-12-12 |
 | PMK 131/2024 arts. 2–4 and 6. PPN bases, special rules and commencement | https://jdih.kemenkeu.go.id/api/download/f128868e-3cf6-4596-8407-c34eeca0e7be/2024pmkeuangan131.pdf | 2026-12-12 |
 | PMK 81/2024 arts. 94, 100–101, 162, 171, 173 and 370–374. Payments, returns and dividend reporting | https://jdih.kemenkeu.go.id/api/download/637047be-3dba-4347-aba1-98fa7fd5ab3f/2024pmkeuangan081.pdf | 2026-12-12 |
 | PER-11/PJ/2025 arts. 14–25. Payers, slip identities, nil withholding, Unifikasi schedules and corrections | https://jdih.kemenkeu.go.id/api/download/a94edee5-e585-4eeb-b9e7-a76f616c92fb/PER-11_PJ_2025.pdf | 2026-12-12 |
 | DJP PENG-6/PJ.09/2024 points 2 and 7–8. Integrated NIK and ordinary withholding rates before activation | https://pajak.go.id/id/pengumuman/penggunaan-nomor-pokok-wajib-pajak-pada-sistem-administrasi-perpajakan | 2026-12-12 |
 | PER-12/PJ/2026 arts. I–II. Amendments to arts. 17, 19 and 25, commencement and transition | https://www.pajak.go.id/id/peraturan/yNdK4DJlB8-per-12-pj-2026 | 2026-12-12 |
 | PMK 141/PMK.03/2015 art. 1 and annex. Other services, gross amounts and evidence | https://jdih.kemenkeu.go.id/api/download/fulltext/2015/141~PMK.03~2015Per.pdf | 2026-12-12 |
-| PER-1/PJ/2023 arts. 2–3. DJP explanation of the NPPN royalty base and effective rate | https://www.pajak.go.id/id/siaran-pers/djp-permudah-administrasi-penerima-royalti | 2026-12-12 |
-| UU PPh art. 23(1)(a)(4). Non-lottery competition or activity prizes and awards paid to resident entities or BUTs | https://www.pajak.go.id/id/peraturan/uu-pph | 2026-12-12 |
+| DJP Press Release SP-11/2023, 21 March 2023. NPPN turnover threshold, royalty base excluding PPN and effective PPh 23 rate | https://www.pajak.go.id/id/siaran-pers/djp-permudah-administrasi-penerima-royalti | 2026-12-12 |
 | PMK 168/2023 arts. 3(3), 5(f) and 16(4). PPh 21 on individual participants' prizes and awards | https://jdih.kemenkeu.go.id/api/download/e60a82e0-b218-40f5-9d18-b924aa1e11ce/2023pmkeuangan168.pdf | 2026-12-12 |
 | PMK 112/2025 arts. 2, 8–15, 18, 28–29 and annex. Form DGT, treaty eligibility, relief and refunds | https://jdih.kemenkeu.go.id/api/download/8830a44a-12f5-4717-84c0-fed0e6239bdf/2025pmkeuangan112.pdf | 2026-12-12 |
 | DJP PENG-2/PJ.09/2026 point 2. Continuing validity of earlier Forms DGT | https://pajak.go.id/id/pengumuman/pelaksanaan-peraturan-menteri-keuangan-nomor-112-tahun-2025-tentang-tata-cara-penerapan | 2026-12-12 |
