@@ -33,7 +33,7 @@ Only Queensland sets a lower ordinary threshold for a standalone company than fo
 | Jurisdiction and taxing date | Individuals and companies | Trusts | Joint ownership and aggregation | Official source |
 | --- | --- | --- | --- | --- |
 | NSW, midnight 31 December 2025 | General threshold of $1,075,000. Related companies share one threshold. | Qualifying trusts receive the threshold. Special trusts have none. | Assess the joint owners together, then each owner's share with their other land. Apply the secondary deduction. | [Thresholds](https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/land-tax/understanding-land-tax/thresholds-and-rates), [companies](https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/land-tax/understanding-land-tax/types-of-landowners/companies), [trusts](https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/land-tax/understanding-land-tax/types-of-landowners/trusts) and [joint owners](https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/land-tax/understanding-land-tax/types-of-landowners/individuals-and-joint-owners) |
-| VIC, midnight 31 December 2025 | General scale starts at $50,000. | Trust surcharge scale starts at $25,000 where applicable. | Assess the joint holding first. If an owner has other taxable holdings, include their share in the individual assessment and check the joint ownership deduction. | [Rates](https://www.sro.vic.gov.au/about-us/rates-and-statistics/current-rates/land-tax-current-rates) and [joint assessments](https://www.sro.vic.gov.au/owning-property/land-tax/absentee-owner-surcharge) |
+| VIC, midnight 31 December 2025 | General scale starts at $50,000. | Trust surcharge scale starts at $25,000 where applicable. | Assess the joint holding first. If an owner has other taxable holdings, include their share in the individual assessment and check the joint ownership deduction. | [Rates](https://www.sro.vic.gov.au/about-us/rates-and-statistics/current-rates/land-tax-current-rates) and [joint ownership deduction](https://www.sro.vic.gov.au/owning-property/land-tax/ownership-structures-and-changes/joint-owners/understanding-joint-ownership-deduction) |
 | QLD, midnight 30 June 2026 | Individuals from $600,000. Companies and absentees from $350,000. | Generally $350,000. Special disability trusts use the individual scale. | Add each owner's share to their sole holdings in the same capacity. Assess separate trusts separately unless cloned. | [Individuals](https://qro.qld.gov.au/land-tax/calculate/individual/), [companies and trusts](https://qro.qld.gov.au/land-tax/calculate/company-trust/) and [absentees](https://qro.qld.gov.au/land-tax/calculate/absentee/) |
 | SA, midnight 30 June 2026 | General threshold of $936,000. Group qualifying related corporations. | Trust threshold of $25,000 unless general rates apply. | Assess the joint ownership first, then each owner's share with their other land. Deduct their share of joint tax to prevent double taxation. | [Rates](https://www.revenuesa.sa.gov.au/landtax/rates-and-thresholds), [ownership](https://www.revenuesa.sa.gov.au/landtax) and [assessments](https://www.revenuesa.sa.gov.au/tools-and-resources/resources/publications/guides-to-legislation/guide-to-legislation-land-tax-land-held-on-trust/2026-27-guide-to-legislation-land-tax-land-held-on-trust) |
 | WA, midnight 30 June 2026 | General threshold of $300,000 per ownership. | Each separately assessed trust gets the same threshold and rates. | Each combination of joint owners has its own threshold. Keep sole holdings separate. | [RevenueWA](https://www.wa.gov.au/organisation/department-of-treasury-and-finance/land-tax-assessment) |
@@ -153,7 +153,7 @@ Notify the State Revenue Office through the VRLT portal **by 15 February**, incl
 
 ### Queensland (QLD), 2026-27
 
-Use the annual statutory land valuations from the Valuer-General for freehold land owned at midnight on 30 June 2026. For each owner and capacity, add sole holdings and shares of jointly owned land after exemptions. The scales below express marginal rates in **cents per dollar**. At the lower limit of a taxable band the base charge is payable.
+For each freehold parcel owned at midnight on 30 June 2026, use the [lower of its statutory land value and its averaged value](https://qro.qld.gov.au/land-tax/about/taxable-value/). Normally, average the statutory values for this year and the previous 2 years. If the earlier values are unavailable, multiply the current statutory value by the Queensland Revenue Office (QRO) averaging factor for the year. For each owner and capacity, add sole holdings and shares of jointly owned land after exemptions. The scales below express marginal rates in **cents per dollar**. At the lower limit of a taxable band the base charge is payable.
 
 #### Individuals and trustees of special disability trusts
 
@@ -196,7 +196,7 @@ An absentee is a foreign individual who has no permanent visa and does not usual
 
 For [absentee individuals](https://qro.qld.gov.au/land-tax/calculate/absentee/), [foreign companies and trustees of foreign trusts](https://qro.qld.gov.au/land-tax/calculate/foreign-company-trust/), add **(taxable value − $350,000) × 3%** when the value exceeds $350,000. The surcharge is nil at or below that value.
 
-For foreign company and foreign trust liabilities arising from 30 June 2026, a statutory surcharge exemption replaces ex gratia relief. Check whether the entity or a group entity qualifies through a significant commercial contribution to Queensland's economy and community, as a significant contributor or as a large residential land developer. Confirm eligibility before excluding the surcharge.
+For foreign companies and foreign trusts, administrative arrangements replace ex gratia relief for liabilities arising on or after 30 June 2026. Check whether the entity or a group entity qualifies under [LTA000.6.1](https://qro.qld.gov.au/resource/lta000-6/) for a significant contribution or as a significant contributor, or under [GEN012.1](https://qro.qld.gov.au/resource/gen012/) for residential land development. [Apply for the exemption](https://qro.qld.gov.au/land-tax/foreign-surcharge/exemption/) when liability arises, even with pre-approval. Include the surcharge until QRO approves the exemption.
 
 ### South Australia (SA), 2026-27
 
@@ -353,7 +353,7 @@ expected:
 
 ### 2. Perth valuation cap and MRIT
 
-An owner has one taxable Perth lot. Its current UV is $2,200,000 and its previous UV was $1,400,000. The [WA cap](https://www.wa.gov.au/organisation/department-of-treasury-and-finance/land-tax-assessment) limits the 2026-27 taxable value to $2,100,000. Land tax is $8,950 + 1.8% × $300,000 = $14,350. MRIT uses a different threshold, giving 0.14% × $1,800,000 = $2,520. The estimated total is **$16,870**.
+An owner has one taxable Perth lot. Its current UV is $2,200,000 and its previous UV was $1,400,000. The [WA cap](https://www.wa.gov.au/organisation/department-of-treasury-and-finance/land-tax-assessment) limits the 2026-27 taxable value to $2,100,000. Land tax is $8,950 + 1.8% × $300,000 = $14,350. MRIT applies to the taxable value above $300,000, giving 0.14% × $1,800,000 = $2,520. The estimated total is **$16,870**.
 
 ```oa-check
 name: Perth 2026-27 capped value and MRIT
@@ -446,15 +446,20 @@ Read on: 2026-12-12
 | Revenue NSW, returns, assessment objections and valuation objections | https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/land-tax/your-assessment-notice/land-tax-objections | 2026-12-12 |
 | State Revenue Office Victoria, general, trust and combined absentee scales | https://www.sro.vic.gov.au/about-us/rates-and-statistics/current-rates/land-tax-current-rates | 2026-12-12 |
 | State Revenue Office Victoria, temporary residences, trustees and deceased estates | https://www.sro.vic.gov.au/owning-property/land-tax/exemptions-and-concessions-land-tax/principal-place-residence/principal-place-residence-exemption | 2026-12-12 |
-| State Revenue Office Victoria, absentee entities and joint owner assessments | https://www.sro.vic.gov.au/owning-property/land-tax/absentee-owner-surcharge | 2026-12-12 |
+| State Revenue Office Victoria, joint ownership deduction | https://www.sro.vic.gov.au/owning-property/land-tax/ownership-structures-and-changes/joint-owners/understanding-joint-ownership-deduction | 2026-12-12 |
+| State Revenue Office Victoria, absentee entities | https://www.sro.vic.gov.au/owning-property/land-tax/absentee-owner-surcharge | 2026-12-12 |
 | State Revenue Office Victoria, absentee individuals, visa changes and notification | https://www.sro.vic.gov.au/owning-property/land-tax/absentee-owner-surcharge/absentee-individuals | 2026-12-12 |
 | State Revenue Office Victoria, vacancy tests, exemptions and notifications | https://www.sro.vic.gov.au/owning-property/vacant-residential-land-tax/understanding-vacant-residential-land-tax | 2026-12-12 |
 | State Revenue Office Victoria, CIV and consecutive or flat VRLT rates | https://www.sro.vic.gov.au/about-us/rates-and-statistics/current-rates/vacant-residential-land-tax-current-rates | 2026-12-12 |
 | State Revenue Office Victoria, assessment objections and payment during review | https://www.sro.vic.gov.au/about-us/objections-and-appeals/lodge-objection | 2026-12-12 |
+| Queensland Revenue Office, taxable value and averaging | https://qro.qld.gov.au/land-tax/about/taxable-value/ | 2026-12-12 |
 | Queensland Revenue Office, individual thresholds and marginal rates | https://qro.qld.gov.au/land-tax/calculate/individual/ | 2026-12-12 |
 | Queensland Revenue Office, company and trustee rates, special disability trusts and cloned trusts | https://qro.qld.gov.au/land-tax/calculate/company-trust/ | 2026-12-12 |
 | Queensland Revenue Office, absentee status, rates and surcharge | https://qro.qld.gov.au/land-tax/calculate/absentee/ | 2026-12-12 |
-| Queensland Revenue Office, foreign entity surcharge and exemption from 30 June 2026 | https://qro.qld.gov.au/land-tax/calculate/foreign-company-trust/ | 2026-12-12 |
+| Queensland Revenue Office, foreign entity surcharge and conditional exemption from 30 June 2026 | https://qro.qld.gov.au/land-tax/calculate/foreign-company-trust/ | 2026-12-12 |
+| Queensland Revenue Office, commercial activities and significant contributors | https://qro.qld.gov.au/resource/lta000-6/ | 2026-12-12 |
+| Queensland Revenue Office, residential land developers | https://qro.qld.gov.au/resource/gen012/ | 2026-12-12 |
+| Queensland Revenue Office, application and approval | https://qro.qld.gov.au/land-tax/foreign-surcharge/exemption/ | 2026-12-12 |
 | Queensland Revenue Office, home use, joint applicants and form LT12 | https://qro.qld.gov.au/land-tax/relief/home-exemption-individuals/ | 2026-12-12 |
 | Queensland Revenue Office, reassessments, valuation disputes and objections | https://qro.qld.gov.au/land-tax/reassessments/ | 2026-12-12 |
 | RevenueSA, site value, ownership, grouping, settlement and payment | https://www.revenuesa.sa.gov.au/landtax | 2026-12-12 |
@@ -474,12 +479,12 @@ Read on: 2026-12-12
 | State Revenue Office Tasmania, resident owners, shareholders and trust beneficiaries | https://www.sro.tas.gov.au/land-tax/land-classifications/principal-residence-land | 2026-12-12 |
 | State Revenue Office Tasmania, residential use, acquisition and foreign status changes | https://www.sro.tas.gov.au/land-tax/foreign-investor-land-tax-surcharge | 2026-12-12 |
 | State Revenue Office Tasmania, FILTS rate and liability below the ordinary threshold | https://www.sro.tas.gov.au/land-tax/foreign-investor-land-tax-surcharge/rate-of-surcharge | 2026-12-12 |
-| State Revenue Office Tasmania, land tax guideline on aggregation, changes in use, objections and instalments | https://www.sro.tas.gov.au/Documents/land-tax-guideline.pdf | 2026-12-12 |
+| State Revenue Office Tasmania, 2026-27 land tax guideline on aggregation, changes in use, objections and instalments | https://www.sro.tas.gov.au/Documents/land-tax-guideline.pdf | 2026-12-12 |
 | ACT Revenue Office, residential liability, commercial property and secondary dwellings | https://www.revenue.act.gov.au/rates-and-property-charges/land-tax/about-land-tax | 2026-12-12 |
 | ACT Revenue Office, 2026-27 fixed charge, AUV bands, quarters and unit entitlements | https://www.revenue.act.gov.au/rates-and-property-charges/land-tax/how-land-tax-is-calculated | 2026-12-12 |
 | ACT Revenue Office, principal residence, moving in and moving out | https://www.revenue.act.gov.au/rates-and-property-charges/land-tax/land-tax-exemptions | 2026-12-12 |
 | ACT Revenue Office, buyer declaration, co-owners and notification deadlines | https://www.revenue.act.gov.au/rates-and-property-charges/land-tax/faqs | 2026-12-12 |
 | ACT Revenue Office, foreign ownership surcharge, residence and exemptions | https://www.revenue.act.gov.au/rates-and-property-charges/land-tax/foreign-ownership-surcharge-for-land-tax | 2026-12-12 |
-| ACT Revenue Office, assessment and valuation objections and the interest freeze | https://www.revenue.act.gov.au/help-and-resources/object-to-an-assessment-or-decision | 2026-12-12 |
+| ACT Revenue Office, assessment and valuation objections and conditional interest freeze | https://www.revenue.act.gov.au/help-and-resources/object-to-an-assessment-or-decision | 2026-12-12 |
 | ATO, Rental properties 2026, land tax and other state and territory charges | https://www.ato.gov.au/forms-and-instructions/rental-properties-2026/rental-expenses | 2026-12-12 |
 | ATO, vacant land holding costs, construction, exceptions and CGT cost base | https://www.ato.gov.au/individuals-and-families/investments-and-assets/property-and-land/land-vacant-land-and-subdividing/deductions-for-vacant-land | 2026-12-12 |
