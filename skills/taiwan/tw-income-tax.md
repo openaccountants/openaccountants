@@ -36,7 +36,7 @@ Out of scope: business tax on sales (`taiwan-vat`), company tax (`tw-corporate-i
 | Band 5 | 40%, less 949,100 | Above NT$5,190,000 | same |
 | Personal exemption (免稅額) | NT$101,000 per person | Taxpayer, spouse and each qualifying dependant unless a higher exemption below applies (2025: 97,000) | https://www.mof.gov.tw/download/bb34472701e4443c910788e792dae85c |
 | Exemption, aged 70 or over | NT$151,500 per person | Taxpayer, spouse or dependent lineal ascendant aged 70 or over | same |
-| Exemption, minor child (under 18) | NT$151,500 per child | Dependant minor child (+50% under Income Tax Act art. 17(1)(1)(2) and art. 126, effective 1 January 2026) | [Income Tax Act](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0340003), [MOF](https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=901f90d254454c568df85ec5e8128c83) and [MOF 2026 table](https://www.mof.gov.tw/download/29510cdc4d0645b588660b25bfa318bb) |
+| Exemption, minor child (under 18) | 15.15萬元 (151.5 thousand NT dollars) per child | Dependant minor child (+50% under Income Tax Act art. 17(1)(1)(2) and art. 126, effective 1 January 2026) | [Income Tax Act](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0340003) and [MOF](https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=901f90d254454c568df85ec5e8128c83) |
 | Standard deduction, single | NT$136,000 | 2026 (2025: 131,000) | https://www.mof.gov.tw/download/bb34472701e4443c910788e792dae85c |
 | Standard deduction, married | NT$272,000 | Same | same |
 | Salary special deduction (薪資所得特別扣除額) | Up to NT$227,000 per earner | 2026 (2025: 218,000) | same |
@@ -85,7 +85,7 @@ Professionals with proper books report actual income less documented expenses. T
 ### Computation worksheet
 
 1. **Gross consolidated income (綜合所得總額):** salary, professional, business, interest, rent, other income of the household (dividends included unless the 28% separate option is chosen).
-2. **Less exemptions:** NT$101,000 per person (NT$151,500 for those aged 70 or over or dependent minor children under 18).
+2. **Less exemptions:** NT$101,000 per person. The exemption rises to NT$151,500 for dependent minor children under 18. For people aged 70 or over, this increase applies only to the taxpayer, spouse and dependent lineal ascendants.
 3. **Less the larger of** the standard deduction (136,000 single, 272,000 married) **and** itemised deductions (donations, insurance premiums, medical and childbirth costs at qualifying hospitals net of insurance, disaster losses with proof, home mortgage interest, political donations).
 4. **Less special deductions:** salary (up to 227,000 per earner), savings and investment (up to 270,000), disability (227,000), tuition (25,000), preschool (150,000 or 225,000), long-term care (180,000), rent (180,000), property transaction losses.
 5. **Basic living expense difference (基本生活費差額):** multiply the 2026 amount of NT$220,000 per person (2025: NT$213,000) by household size. Compare it with total exemptions and deductions, excluding property transaction losses and the salary special deduction. Deduct any excess of the household's basic living expense over that total ([MOF, 1 December 2026](https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=eaa048b49f3e42b6a31f9851fc907866)).
@@ -214,7 +214,6 @@ expected:
 | Income Tax Act (所得稅法), arts. 15(4) and (5), 17 and 126. Dividend options, exemptions, itemised and special deductions and the 1 January 2026 effective date of the 21 August 2026 amendments | https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0340003 | 2026-12-12 |
 | MOF, 11 September 2026. Promulgation of amendments to arts. 17 and 126 raising the minor child exemption to 15.15萬元 (50% increase for minor children) and allowing statutory social insurance premiums without limit | https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=901f90d254454c568df85ec5e8128c83 | 2026-12-12 |
 | MOF, 1 December 2026. Basic living expense of 22萬元 per person for 2026 (115年度), the 2025 median disposable income and deductions excluded from the comparison | https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=eaa048b49f3e42b6a31f9851fc907866 | 2026-12-12 |
-| MOF, 1 December 2026. 2026 income tax amounts table (PDF), including the minor child exemption | https://www.mof.gov.tw/download/29510cdc4d0645b588660b25bfa318bb | 2026-12-12 |
 | Taipei National Taxation Bureau, applicable rates. Read for the 2026 (115年度) brackets and progressive differences | https://www.ntbt.gov.tw/multiplehtml/1b82b380e1a34de9afd204d39b007db2 | 2026-11-14 |
 | MOF, 2026 amounts table (PDF attached to the 27 November 2025 announcement). Read for the exemption, standard, salary and disability deductions, brackets and the 750萬 basic tax deduction | https://www.mof.gov.tw/download/bb34472701e4443c910788e792dae85c | 2026-11-14 |
 | MOF, announcement of 2026 amounts. Read for the 4.13% CPI adjustment and May 2027 filing | https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=34b463dc8f1b49f29d440d92a6fd5139 | 2026-11-14 |
