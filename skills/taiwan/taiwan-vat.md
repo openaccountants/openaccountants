@@ -210,7 +210,9 @@ If a Taiwan entity bills the buyer, a general taxpayer can claim 5% input tax fo
 
 If the foreign supplier has no fixed place of business in Taiwan, apply VAT Act art. 36. By the 15th of the next filing period after payment, Chapter IV Section 1 buyers must report the full payment in [box 74](https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=b9c8de4604954264957d1d2c3dc96515) (營業稅申報書第74欄位) and pay any tax due. Use Form 401 for a fully taxable business or Form 403 for a mixed business. Report the payment even when the tax is zero.
 
-For a mixed business (兼營營業人), check which method it uses under the [Mixed Business Calculation Regulations](https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=G0340085) (兼營營業人營業稅額計算辦法). For a business with only taxable and exempt sales, the period's non-deductible ratio is net exempt sales ÷ total net sales, rounded down to a whole percentage. Exclude land, government bonds and securities subject to securities transaction tax from both figures (art. 3).
+For a mixed business (兼營營業人), check which method it uses under the [Mixed Business Calculation Regulations](https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=G0340085) (兼營營業人營業稅額計算辦法). For a business with only taxable and exempt sales, the period's non-deductible ratio is net exempt sales ÷ total net sales. Exclude land, government bonds and securities subject to securities transaction tax from both figures. Article 3 does not require truncation to a whole percentage.
+
+In the annual adjustment table, [MOF e-filing directions, point 23(5)](https://law-out.mof.gov.tw/LawContent.aspx?id=GL009478) require the annual non-deductible ratio (全年度不得扣抵比例) as a whole percentage. Discard the decimal places (小數點以下不計入).
 
 | Buyer | Art. 36 tax on the payment |
 | --- | --- |
@@ -301,6 +303,10 @@ Domestic third-party payment, e-payment and BNPL merchant fees are taxable at 5%
 | Tax evasion | Up to 5 times the evaded tax and possible suspension (art. 51) |
 
 ### Section 7, Excel working paper template
+
+**Form 401 only.** The ordinary output and input VAT calculation in A1–B6 and C1–C2 applies only to purely taxable Chapter 4 Section 1 businesses.
+
+For a mixed business (兼營營業人, Form 403), F1–F4 and C1 cover art. 36 only. Do not deduct the full balance after art. 19 exclusions. Apportion ordinary input tax under the [Dual-Status Business Entities Computation Regulations](https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=G0340085) using the proportional deduction method (art. 4) or the direct deduction method (arts. 8-1 and 8-2). Add the non-deductible share to B5 so B6 includes only deductible input tax. Include the annual adjustment in C2 for the final filing period (Nov–Dec for bimonthly filers) under art. 7 or 8-2.
 
 ```
 TAIWAN BUSINESS TAX WORKING PAPER, 營業稅計算表
