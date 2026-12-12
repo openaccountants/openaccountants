@@ -170,10 +170,10 @@ The Texas-only ordinary SOS filing comparison is USD 300 to form the ordinary Te
 
 | Flag | Why it matters |
 | --- | --- |
-| No one reads mail at the franchise tax mailing address or registered office | Forfeiture notices go unread; personal liability follows |
+| No one reads mail at the franchise tax mailing address or registered office | Unread notices create a compliance risk; actual forfeiture/status and personal-liability outcomes require the applicable notices, statutory conditions and defenses and remain NON-USABLE here |
 | Several LLCs under common ownership | Determine the actual Texas combined-group conditions; common ownership alone is not a completed group determination. A legally established group shares the applicable threshold |
 | Series LLC run from one bank account | The actual series shield and asset-record conditions are unresolved here; do not award protection from a banking arrangement |
-| Operating in Texas through an unregistered out-of-state entity | Late fees and limits on suing in Texas courts |
+| Operating in Texas through an unregistered out-of-state entity | Late-fee rule: MORE THAN 90 days of unregistered Texas business, with actual duty, entity and dates established; litigation limits/remedies remain NON-USABLE pending their own legal conditions |
 | Revenue heading over USD 2,650,000 | Apply statutory revenue/annualization/group and computation-report rules; crossing the threshold alone does not establish a positive tax amount |
 
 ## Two worked examples that recompute
