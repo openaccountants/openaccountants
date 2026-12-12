@@ -3,12 +3,15 @@
 # A PR is merged here only when ALL of these hold; anything else waits for a person:
 #   1. open, not draft, targets main, branch in this repo (never a fork)
 #   2. it changes only skill files (skills/**/*.md), and deletes none
-#   3. no changed skill is accountant-approved, on main or in the PR (those go to the accountant)
+#   3. no changed skill is accountant-approved, on main or in the PR, and the live site does not
+#      show it as "Independently reviewed by" an accountant (those go to the accountant). Names
+#      are held in the platform's database, not in the files, so the file alone is not enough.
 #   4. oa/ledger-empty and oa/changed-lines are green on the PR's latest commit, posted by
 #      the private claims check's account (repository variable PROOF_STATUS_CREATOR)
 #   5. every other check on that commit finished green, and GitHub says it can merge
-# Then it approves, merges that exact commit, and starts "Ingest to platform" (a merge
-# made by this workflow does not fire push events on its own).
+# Then it approves, merges that exact commit, and starts "Ingest to platform", "Rebuild derived
+# files" and "Publish status.json" (a merge made by this workflow does not fire push events on
+# its own, so the workflows that run on a push to main have to be started by hand).
 #
 # Needs: Settings > Actions > General > "Allow GitHub Actions to create and approve pull
 # requests" switched on, and the PROOF_STATUS_CREATOR variable set. Fails closed without them.
@@ -48,7 +51,7 @@ jobs:
       - name: Merge eligible PRs
         run: |
           python3 - <<'PY'
-          import json, os, re, subprocess, sys
+          import json, os, re, subprocess, sys, time, urllib.error, urllib.request
 
           REPO, CREATOR = os.environ["REPO"], os.environ.get("CREATOR", "").strip()
           MARKS = ("oa/ledger-empty", "oa/changed-lines")
@@ -79,6 +82,30 @@ jobs:
               head = text.split("\n---", 2)[0] if text.startswith("---") else ""
               return bool(re.search(r"^reviewed_by:\s*\S", head, re.M) or re.search(r"^tier:\s*1\b", head, re.M))
 
+          def live_label(path):
+              # The label the live site shows for this skill: "named", "drafted" or "absent".
+              # Anything else raises, so the PR waits rather than merging blind.
+              slug = path.rsplit("/", 1)[-1][:-3]
+              url = f"https://www.openaccountants.com/skills/{slug}"
+              for attempt in range(3):
+                  try:
+                      req = urllib.request.Request(url, headers={"User-Agent": "openaccountants-auto-merge"})
+                      with urllib.request.urlopen(req, timeout=30) as r:
+                          page = r.read().decode("utf-8", "replace")
+                      break
+                  except urllib.error.HTTPError as e:
+                      if e.code == 404: return "absent"
+                      err = e
+                  except Exception as e:
+                      err = e
+                  time.sleep(5)
+              else:
+                  raise RuntimeError(f"cannot read the live label of {slug}: {err}")
+              if "Independently reviewed by" in page: return "named"
+              if "Drafted by the OpenAccountants team" in page: return "drafted"
+              if "Skill not found" in page: return "absent"
+              raise RuntimeError(f"live page of {slug} shows neither label")
+
           def file_at(path, ref):
               r = subprocess.run(["gh", "api", "-H", "Accept: application/vnd.github.raw",
                                   f"repos/{REPO}/contents/{path}?ref={ref}"], capture_output=True, text=True)
@@ -97,6 +124,8 @@ jobs:
                   if f["status"] in ("removed", "renamed"): return f"{f['status']} {f['filename']}"
                   if approved(file_at(f["filename"], "main")) or approved(file_at(f["filename"], head)):
                       return f"approved skill {f['filename']} (goes to its accountant)"
+                  if live_label(f["filename"]) == "named":
+                      return f"{f['filename']} carries an accountant's name on the site (goes to its accountant)"
               statuses = pages(f"repos/{REPO}/commits/{head}/statuses")
               for m in MARKS:
                   latest = next((s for s in statuses if s["context"] == m), None)
@@ -142,4 +171,7 @@ jobs:
           if merged:
               gh("workflow", "run", "ingest-to-platform.yml", "-R", REPO, "--ref", "main", "-f", f"since_sha={merged[0]}")
               print("Ingest to platform started from", merged[0][:12])
+              for wf in ("rebuild-derived.yml", "status-json.yml"):
+                  r = subprocess.run(["gh", "workflow", "run", wf, "-R", REPO, "--ref", "main"], capture_output=True, text=True)
+                  print(f"{wf} started" if r.returncode == 0 else f"::warning::{wf} not started: {r.stderr.strip()}")
           PY
