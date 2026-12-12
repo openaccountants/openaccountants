@@ -10,6 +10,8 @@ every PR directly. This script posts one commit status, oa/claims-gate, on a PR 
   success  - the PR changes no skill text (derived rebuilds, workflows, tools,
              dependency bumps, pack READMEs, deletions), or both oa/ marks are green
   pending  - the PR changes skill text and the oa/ marks are missing or not green
+For multiple Guides, both marks must also point to the same passing receipt
+for each changed Guide on that head. A passing sibling cannot clear a hold.
 It reads the GitHub API only; it never checks out or runs code from the PR.
 
 Usage: claims-gate.py --pr N | --sha SHA | --all-open
@@ -76,24 +78,57 @@ def changed_skill_files(pr):
     return changed
 
 
+RECEIPT = re.compile(
+    r"https://github\.com/openaccountants/oa-claims/blob/[0-9a-f]{40}/checks/([^/]+)\.json"
+)
+
+
+def proof_status(files, statuses):
+    """Statuses are newest first on a single PR head. Keep both marks per Guide."""
+    if not CREATOR:
+        return "pending", "Needs claims: no trusted creator configured"
+    latest, by_slug = {}, {}
+    for status in statuses:
+        mark = status.get("context")
+        if mark not in MARKS or (status.get("creator") or {}).get("login") != CREATOR:
+            continue
+        latest.setdefault(mark, status["state"])
+        match = RECEIPT.fullmatch(status.get("target_url") or "")
+        if match:
+            by_slug.setdefault(match[1], {}).setdefault(mark, status)
+        elif len(files) > 1:
+            # An unidentifiable retry might supersede any older Guide result.
+            # Only complete pairs posted after it can count.
+            break
+
+    # Keep the existing head-wide requirement, including for single-Guide PRs.
+    if any(latest.get(mark) != "success" for mark in MARKS):
+        return "pending", "Needs claims: " + ", ".join(
+            f"{mark.split('/')[1]}={latest.get(mark, 'missing')}" for mark in MARKS
+        )
+    if len(files) > 1:
+        slugs = {path.rsplit("/", 1)[-1][:-3] for path in files}
+        if len(slugs) != len(files):
+            return "pending", "Needs claims: ambiguous duplicate Guide slug"
+        for slug in sorted(slugs):
+            results = by_slug.get(slug, {})
+            for mark in MARKS:
+                state = results.get(mark, {}).get("state", "missing")
+                if state != "success":
+                    return "pending", f"Needs claims: {slug} {mark}={state}"
+            if len({results[m]["target_url"] for m in MARKS}) != 1:
+                return "pending", f"Needs claims: {slug} checks refer to different receipts"
+    return "success", f"Both claims checks green ({len(files)} skill file(s))"
+
+
 def evaluate(pr):
     head = pr["head"]["sha"]
     files = changed_skill_files(pr)
     if not files:
         state, desc = "success", "No skill text changed; claims not needed"
     else:
-        statuses, _ = api(f"repos/{REPO}/commits/{head}/statuses?per_page=100")
-        latest = {}
-        for s in statuses or []:  # newest first; keep the newest from the trusted account
-            if s.get("context") in MARKS and s["context"] not in latest \
-                    and CREATOR and (s.get("creator") or {}).get("login") == CREATOR:
-                latest[s["context"]] = s["state"]
-        marks = {m: latest.get(m, "missing" if CREATOR else "no-trusted-creator") for m in MARKS}
-        if all(v == "success" for v in marks.values()):
-            state, desc = "success", f"Both claims checks green ({len(files)} skill file(s))"
-        else:
-            state = "pending"
-            desc = "Needs claims: " + ", ".join(f"{m.split('/')[1]}={v}" for m, v in marks.items())
+        statuses = paged(f"repos/{REPO}/commits/{head}/statuses")
+        state, desc = proof_status(files, statuses)
     api(f"repos/{REPO}/statuses/{head}", "POST",
         {"state": state, "context": CONTEXT, "description": desc[:140],
          "target_url": "https://github.com/openaccountants/oa-claims/blob/main/RUNBOOK.md"})
