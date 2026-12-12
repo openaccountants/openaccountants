@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T09:36:44+00:00",
+ "generated_at": "2026-12-12T13:24:29+00:00",
  "counts": {
   "guides": 2576,
   "loadable_skill_names": 2518,
@@ -16626,7 +16626,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-12-04"
+   "last_updated": "2026-12-11"
   },
   {
    "slug": "luxembourg-business-grants",
@@ -16639,7 +16639,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-12-04"
+   "last_updated": "2026-12-11"
   },
   {
    "slug": "luxembourg-form-100",
@@ -16691,7 +16691,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-12-04"
+   "last_updated": "2026-12-11"
   },
   {
    "slug": "luxembourg-social-contributions",
@@ -16704,7 +16704,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-12-04"
+   "last_updated": "2026-12-11"
   },
   {
    "slug": "luxembourg-tax-optimization",
@@ -21721,8 +21721,8 @@
    "tier": 2,
    "verified_by": null,
    "reviewed_by": null,
-   "tax_year": "2025",
-   "last_updated": "2026-07-13"
+   "tax_year": "2026",
+   "last_updated": "2026-12-12"
   },
   {
    "slug": "ph-sss-philhealth",
@@ -21773,8 +21773,8 @@
    "tier": 2,
    "verified_by": null,
    "reviewed_by": null,
-   "tax_year": "2025",
-   "last_updated": "2026-07-13"
+   "tax_year": "2026",
+   "last_updated": "2026-12-12"
   },
   {
    "slug": "pn-landing-fee-passenger-levy-reference",
@@ -26233,7 +26233,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-12"
   },
   {
    "slug": "tw-company-formation",
@@ -26272,7 +26272,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-12"
   },
   {
    "slug": "tw-nhi",
@@ -27624,7 +27624,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-12-08"
+   "last_updated": "2026-12-12"
   },
   {
    "slug": "uk-capital-gains-sa108",
@@ -27650,7 +27650,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-12-11"
+   "last_updated": "2026-12-12"
   },
   {
    "slug": "uk-crypto-tax",
@@ -29899,7 +29899,7 @@
    "verified_by": null,
    "reviewed_by": "Raz Gasparyan",
    "tax_year": "2026",
-   "last_updated": "2026-12-04"
+   "last_updated": "2026-12-11"
   },
   {
    "slug": "ca-deadlines-penalties-interest",
@@ -33331,7 +33331,7 @@
    "verified_by": null,
    "reviewed_by": null,
    "tax_year": "2026",
-   "last_updated": "2026-11-14"
+   "last_updated": "2026-12-12"
   },
   {
    "slug": "wf-patente-registration-reference",
