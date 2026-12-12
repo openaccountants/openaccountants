@@ -27,6 +27,9 @@ REPO = os.environ.get("GITHUB_REPOSITORY", "openaccountants/openaccountants")
 TOKEN = os.environ["GITHUB_TOKEN"]
 CONTEXT = "oa/claims-gate"
 MARKS = ("oa/ledger-empty", "oa/changed-lines")
+# Only the claims check's own account counts (repository variable PROOF_STATUS_CREATOR,
+# as in auto-merge-proven.yml). Anyone with write access can post a status with any name.
+CREATOR = os.environ.get("PROOF_STATUS_CREATOR", "").strip()
 SKILL_RE = re.compile(r"^skills/.+\.md$")
 NOT_SKILLS = {"README.md", "COUNTRIES.md"}
 
@@ -79,9 +82,13 @@ def evaluate(pr):
     if not files:
         state, desc = "success", "No skill text changed; claims not needed"
     else:
-        combined, _ = api(f"repos/{REPO}/commits/{head}/status")
-        latest = {s["context"]: s["state"] for s in (combined or {}).get("statuses", [])}
-        marks = {m: latest.get(m, "missing") for m in MARKS}
+        statuses, _ = api(f"repos/{REPO}/commits/{head}/statuses?per_page=100")
+        latest = {}
+        for s in statuses or []:  # newest first; keep the newest from the trusted account
+            if s.get("context") in MARKS and s["context"] not in latest \
+                    and CREATOR and (s.get("creator") or {}).get("login") == CREATOR:
+                latest[s["context"]] = s["state"]
+        marks = {m: latest.get(m, "missing" if CREATOR else "no-trusted-creator") for m in MARKS}
         if all(v == "success" for v in marks.values()):
             state, desc = "success", f"Both claims checks green ({len(files)} skill file(s))"
         else:
