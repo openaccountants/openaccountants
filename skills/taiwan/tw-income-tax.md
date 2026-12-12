@@ -1,11 +1,11 @@
 ---
 name: tw-income-tax
-description: Use this skill whenever asked about Taiwan individual income tax (綜合所得稅) for tax year 2026, filed in May 2027. Trigger on phrases like "Taiwan income tax", "綜合所得稅", "個人所得稅", "Taiwan tax return", "eFiling Taiwan", "National Taxation Bureau", "執行業務所得", "freelancer Taiwan", or any question about computing or filing Taiwan personal income tax. It gives the 2026 brackets (5% to 40%, first band to NT$610,000), the NT$101,000 exemption, NT$136,000 standard deduction, NT$227,000 salary deduction, the special deductions, professional expense rates, dividends, non-residents and the basic tax. Built from the law, not reviewed by an accountant.
-version: "2.0"
+description: Use this skill to compute or file Taiwan individual income tax (綜合所得稅) for 2026, filed in May 2027. Trigger on ‘Taiwan income tax’, ‘個人所得稅’, ‘Taiwan tax return’, ‘eFiling Taiwan’, ‘National Taxation Bureau’, ‘執行業務所得’ or ‘freelancer Taiwan’. It covers the 5% to 40% brackets (first band to NT$610,000), NT$101,000 base exemption, NT$136,000 standard deduction, NT$227,000 salary deduction, special deductions, professional expense rates, dividends, non-residents and basic tax. From 1 January 2026, amended Income Tax Act arts. 17 and 126 raise the exemption for each dependent minor child to NT$151,500 and allow uncapped itemised deductions for statutory social insurance premiums. On 1 December 2026 the MOF set the 2026 basic living expense at NT$220,000 per person. Built from the law, not reviewed by an accountant.
+version: "2.1"
 jurisdiction: TW
 tax_year: 2026
-tax_year_notes: "Calendar tax year 2026 (民國115年度), filed 1 to 31 May 2027. CPI-indexed amounts from MOF announcement of 27 November 2025. Professional expense rates are the 2025 (114年度) standard published March 2026; the 2026 standard is not yet issued."
-last_updated: 2026-11-14
+tax_year_notes: "Calendar tax year 2026 (民國115年度), filed 1 to 31 May 2027. The MOF announced CPI-indexed amounts on 27 November 2025. The amendments to Income Tax Act arts. 17 and 126 apply from 1 January 2026. They raise the exemption for each dependent minor child to NT$151,500 and remove the cap on itemised deductions for statutory social insurance premiums. On 1 December 2026 the MOF set the 2026 basic living expense at NT$220,000 per person. Professional expense rates use the 2025 (114年度) standard published in March 2026. The 2026 standard is not yet issued."
+last_updated: 2026-12-12
 depends_on:
   - income-tax-workflow-base
 category: international
@@ -34,22 +34,24 @@ Out of scope: business tax on sales (`taiwan-vat`), company tax (`tw-corporate-i
 | Band 3 | 20%, less 153,100 | NT$1,380,001 to 2,770,000 | same |
 | Band 4 | 30%, less 430,100 | NT$2,770,001 to 5,190,000 | same |
 | Band 5 | 40%, less 949,100 | Above NT$5,190,000 | same |
-| Personal exemption (免稅額) | NT$101,000 per person | Taxpayer, spouse, each qualifying dependant; 2026 (2025: 97,000) | https://www.mof.gov.tw/download/bb34472701e4443c910788e792dae85c |
-| Exemption, aged 70 or over | NT$151,500 per person | Taxpayer, spouse, or dependent lineal ascendant aged 70 or over | same |
-| Standard deduction, single | NT$136,000 | 2026 (2025: 131,000) | same |
+| Personal exemption (免稅額) | NT$101,000 per person | Taxpayer, spouse and each qualifying dependant unless a higher exemption below applies (2025: 97,000) | https://www.mof.gov.tw/download/bb34472701e4443c910788e792dae85c |
+| Exemption, aged 70 or over | NT$151,500 per person | Taxpayer, spouse or dependent lineal ascendant aged 70 or over | same |
+| Exemption, minor child (under 18) | NT$151,500 per child | Dependant minor child (+50% under Income Tax Act art. 17(1)(1)(2) and art. 126, effective 1 January 2026) | [Income Tax Act](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0340003) and [MOF](https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=901f90d254454c568df85ec5e8128c83) |
+| Standard deduction, single | NT$136,000 | 2026 (2025: 131,000) | https://www.mof.gov.tw/download/bb34472701e4443c910788e792dae85c |
 | Standard deduction, married | NT$272,000 | Same | same |
 | Salary special deduction (薪資所得特別扣除額) | Up to NT$227,000 per earner | 2026 (2025: 218,000) | same |
 | Disability special deduction | NT$227,000 per person | 2026 | same |
 | Basic tax (AMT) deduction for individuals | 750萬 (7.5 million NT dollars) | Not adjusted for 2026 | same |
 | Savings and investment special deduction | Up to 27萬元 (270 thousand NT dollars) per household | Bank interest and listed items | https://www.ntbt.gov.tw/multiplehtml/f4e3899a499b4f05821af5a5afadd2f5 |
 | Tertiary tuition special deduction | Up to NT$25,000 per child | Recognised college or university | same |
-| Preschool child special deduction (6 and under) | NT$150,000 first child; NT$225,000 each further child | Subject to the exclusions below | same |
+| Preschool child special deduction (6 and under) | NT$150,000 for the first child and NT$225,000 for each further child | Applies under either dividend option (Income Tax Act art. 17(1)(2)(3)(6)) | https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0340003 |
 | Long-term care special deduction | NT$180,000 per person | Qualifying long-term care need; subject to the exclusions below | same |
 | Rent special deduction | Up to NT$180,000 per household | Rented home for own use in Taiwan, no own home; exclusions below | same |
-| Exclusions for preschool, long-term care and rent | Not available | If the marginal rate is 20% or more, the 28% dividend option is chosen, or basic income exceeds 750萬元 | same |
-| Itemised: insurance premiums | Up to NT$24,000 per person | NHI premiums without limit | same |
-| Itemised: donations | Up to 20% of gross consolidated income | Government, defence and listed cultural donations without limit | same |
+| Exclusions for long-term care and rent | Not available | If either spouse or the taxpayer faces a marginal rate of 20% or more after these deductions, the household chooses the 28% dividend option or basic income exceeds 750萬元 (Income Tax Act art. 17(3)) | https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0340003 |
+| Itemised: insurance premiums | Commercial personal insurance capped at NT$24,000 per person per year | For the taxpayer, spouse or dependent lineal relatives. From 1 January 2026, deduct premiums without limit for NHI, Labour Insurance (勞工保險), Farmers' Health Insurance (農民健康保險), National Pension Insurance (國民年金保險) and Military/Civil/Teacher Insurance (軍、公、教保險) under Income Tax Act art. 17(1)(2)(2)(2) and art. 126 | [Income Tax Act](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0340003) and [MOF](https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=901f90d254454c568df85ec5e8128c83) |
+| Itemised: donations | Up to 20% of gross consolidated income | Government, defence and listed cultural donations without limit | https://www.ntbt.gov.tw/multiplehtml/f4e3899a499b4f05821af5a5afadd2f5 |
 | Itemised: home mortgage interest | Up to 30萬元 (300 thousand NT dollars), less the savings deduction used | One owner-occupied home in Taiwan | same |
+| Basic living expense (基本生活所需費用) | NT$220,000 per person | 2026 (2025: NT$213,000). Based on 60% of 2025 median disposable income of NT$366,841 per person (MOF, 1 December 2026) | https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=eaa048b49f3e42b6a31f9851fc907866 |
 | Late payment surcharge (滯納金) | 1% for each 3 days late, capped at 10% | From 2022 (Tax Collection Act art. 20) | https://www.ntbt.gov.tw/singlehtml/2dbb2b6ec3714b469267299f687be37c?cntId=6047d2df3fb144a6abb413dd828da9b7 |
 | Professional expense rate, lawyers | 30% | 2025 (114年度) standard, for those without proper books | https://law-out.mof.gov.tw/LawContent.aspx?id=GL011721 |
 | Professional expense rate, CPAs and bookkeepers | 35% | Same | same |
@@ -83,17 +85,17 @@ Professionals with proper books report actual income less documented expenses. T
 ### Computation worksheet
 
 1. **Gross consolidated income (綜合所得總額):** salary, professional, business, interest, rent, other income of the household (dividends included unless the 28% separate option is chosen).
-2. **Less exemptions:** NT$101,000 per person (151,500 for those aged 70 or over).
+2. **Less exemptions:** NT$101,000 per person (NT$151,500 for those aged 70 or over or dependent minor children under 18).
 3. **Less the larger of** the standard deduction (136,000 single, 272,000 married) **and** itemised deductions (donations, insurance premiums, medical and childbirth costs at qualifying hospitals net of insurance, disaster losses with proof, home mortgage interest, political donations).
 4. **Less special deductions:** salary (up to 227,000 per earner), savings and investment (up to 270,000), disability (227,000), tuition (25,000), preschool (150,000 or 225,000), long-term care (180,000), rent (180,000), property transaction losses.
-5. **Basic living expense difference (基本生活費差額):** if the per-person basic living expense times household size exceeds the total of exemptions and the listed deductions, the excess is also deducted (2025 amount NT$213,000 per person; the 2026 amount is not yet confirmed).
+5. **Basic living expense difference (基本生活費差額):** multiply the 2026 amount of NT$220,000 per person (2025: NT$213,000) by household size. Compare it with total exemptions and deductions, excluding property transaction losses and the salary special deduction. Deduct any excess of the household's basic living expense over that total ([MOF, 1 December 2026](https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=eaa048b49f3e42b6a31f9851fc907866)).
 6. **Net consolidated income (綜合所得淨額)** times the band rate, less the progressive difference.
 7. **Less** dividend credit (if dividends included), withholding and prepaid tax.
 8. **Compare** with the basic tax (AMT) if basic income exceeds 750萬元.
 
 ### Dividends (since 2018)
 
-Choose the better of: (A) include dividends in consolidated income and claim an 8.5% credit capped at NT$80,000 per household; or (B) tax dividends separately at 28%. (B) suits taxpayers whose marginal rate is above 28%. Choosing (B) removes the preschool, long-term care and rent special deductions. The 8.5% and NT$80,000 figures are not confirmed on an official page in this pass.
+Under [Income Tax Act art. 15(4) and (5)](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0340003), the household can include qualifying dividends in consolidated income and claim an 8.5% credit capped at NT$80,000 per household per year or tax them separately at 28% without the credit. Compare total tax under both options. The 28% option rules out the long-term care and rent special deductions. The preschool deduction remains available under either option (art. 17(3)).
 
 ### Married filing
 
@@ -114,7 +116,7 @@ Married couples file one return. Salary income (and, separately, other income) o
 | Item | Detail |
 | --- | --- |
 | Filing and payment period | 1 to 31 May 2027 for 2026 income (moved to the next working day if it ends on a holiday) |
-| Methods | eFiling (網路申報) at the MOF portal, mobile filing, paper filing at a National Taxation Bureau, or by a tax agent |
+| Methods | eFiling (網路申報) at the MOF portal, mobile filing, paper filing at a National Taxation Bureau or by a tax agent |
 | Authentication | Citizen Digital Certificate, NHI card with password, mobile ID, bank certificate, TW FidO |
 | Withholding statements | Payers report withholding in January and issue statements to recipients |
 | Instalments and extensions | On application for hardship; rules not restated here |
@@ -153,26 +155,46 @@ expected:
   tax: 120860
 ```
 
-**Example 2: decision, compute the wife's salary separately or not (2026).** Husband salary 1,800,000; wife salary 700,000; one child aged 3. Combined: gross 2,500,000 less exemptions 303,000, standard deduction 272,000, two salary deductions 454,000 and preschool deduction 150,000 = 1,321,000; tax 1,321,000 x 12% less 42,700 = 115,820. Separate salary computation: wife 700,000 less her exemption 101,000 and salary deduction 227,000 = 372,000 at 5% = 18,600; rest of household 1,800,000 less 202,000, 272,000, 227,000 and 150,000 = 949,000 at 12% less 42,700 = 71,180; total 89,780. Separate computation saves NT$26,040. The preschool deduction is kept because the marginal rate stays below 20%.
+**Example 2: should the couple compute the wife's salary separately in 2026?** The husband earns NT$1,800,000 and the wife earns NT$700,000. Their one child, aged 3, qualifies for the NT$151,500 minor child exemption and the NT$150,000 preschool deduction. Household exemptions total 101,000 + 101,000 + 151,500 = NT$353,500.
+
+The household's basic living expense of 3 × 220,000 = NT$660,000 falls below the exemptions plus standard and preschool deductions of 353,500 + 272,000 + 150,000 = NT$775,500. No extra basic living expense difference applies.
+
+**Combined.** Net income is 2,500,000 − 353,500 − 272,000 − 454,000 − 150,000 = NT$1,270,500. Tax is 1,270,500 × 12% − 42,700 = NT$109,760.
+
+**Separate salary.** The wife's net income is 700,000 − 101,000 − 227,000 = NT$372,000. Her tax is 372,000 × 5% = NT$18,600. Net income for the rest of the household is 1,800,000 − (101,000 + 151,500) − 272,000 − 227,000 − 150,000 = NT$898,500. Tax on that income is 898,500 × 12% − 42,700 = NT$65,120. Total tax is 18,600 + 65,120 = NT$83,720.
+
+Computing the wife's salary separately saves 109,760 − 83,720 = **NT$26,040**.
 
 ```oa-check
 name: TW 2026 married couple, combined vs separate salary computation
 inputs:
   husband: 1800000
   wife: 700000
+  adult_exemption: 101000
+  child_exemption: 151500
+  standard: 272000
+  salary_deduction: 227000
+  preschool: 150000
+  living_per_person: 220000
 steps:
-  - combined_net: husband + wife - 3 * 101000 - 272000 - 2 * 227000 - 150000
+  - exemptions: 2 * adult_exemption + child_exemption
+  - living_total: 3 * living_per_person
+  - comparison_total: exemptions + standard + preschool
+  - living_difference: max(0, living_total - comparison_total)
+  - combined_net: husband + wife - exemptions - standard - 2 * salary_deduction - preschool - living_difference
   - combined_tax: combined_net * 0.12 - 42700
-  - wife_net: wife - 101000 - 227000
+  - wife_net: wife - adult_exemption - salary_deduction
   - wife_tax: wife_net * 0.05
-  - rest_net: husband - 2 * 101000 - 272000 - 227000 - 150000
+  - rest_net: husband - (adult_exemption + child_exemption) - standard - salary_deduction - preschool - living_difference
   - rest_tax: rest_net * 0.12 - 42700
   - separate_tax: wife_tax + rest_tax
   - saving: combined_tax - separate_tax
 expected:
-  combined_net: 1321000
-  combined_tax: 115820
-  separate_tax: 89780
+  exemptions: 353500
+  living_difference: 0
+  combined_net: 1270500
+  combined_tax: 109760
+  separate_tax: 83720
   saving: 26040
 ```
 
@@ -189,6 +211,9 @@ expected:
 
 | Source | URL | Read on |
 | --- | --- | --- |
+| Income Tax Act (所得稅法), arts. 15(4) and (5), 17 and 126. Dividend options, exemptions, itemised and special deductions and the 1 January 2026 effective date of the 21 August 2026 amendments | https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0340003 | 2026-12-12 |
+| MOF, 11 September 2026. Promulgation of amendments to arts. 17 and 126 raising the minor child exemption to NT$151,500 and allowing statutory social insurance premiums without limit | https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=901f90d254454c568df85ec5e8128c83 | 2026-12-12 |
+| MOF, 1 December 2026. Basic living expense of NT$220,000 per person for 2026 (115年度), the 2025 median disposable income and deductions excluded from the comparison | https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=eaa048b49f3e42b6a31f9851fc907866 | 2026-12-12 |
 | Taipei National Taxation Bureau, applicable rates. Read for the 2026 (115年度) brackets and progressive differences | https://www.ntbt.gov.tw/multiplehtml/1b82b380e1a34de9afd204d39b007db2 | 2026-11-14 |
 | MOF, 2026 amounts table (PDF attached to the 27 November 2025 announcement). Read for the exemption, standard, salary and disability deductions, brackets and the 750萬 basic tax deduction | https://www.mof.gov.tw/download/bb34472701e4443c910788e792dae85c | 2026-11-14 |
 | MOF, announcement of 2026 amounts. Read for the 4.13% CPI adjustment and May 2027 filing | https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=34b463dc8f1b49f29d440d92a6fd5139 | 2026-11-14 |
@@ -196,4 +221,4 @@ expected:
 | MOF, 2025 professional expense standard (114年度執行業務者費用標準). Read for the expense rates | https://law-out.mof.gov.tw/LawContent.aspx?id=GL011721 | 2026-11-14 |
 | Taipei National Taxation Bureau, surcharge calculation. Read for the 3-day steps and the 10% cap | https://www.ntbt.gov.tw/singlehtml/2dbb2b6ec3714b469267299f687be37c?cntId=6047d2df3fb144a6abb413dd828da9b7 | 2026-11-14 |
 
-Not yet confirmed: the 2026 basic living expense per person; the 2026 professional expense standard; the dividend credit (8.5%, NT$80,000) and 28% option figures; the basic tax rate of 20%; non-resident withholding rates (18%, 6%, 20%, 21%); house and land tax rates by holding period; political donation limits (old file: NT$200,000); withholding rates for residents (old file: 10% on professional fees, rent, interest, prizes). The Income Tax Act text on law.moj.gov.tw did not load in this pass.
+Not yet confirmed: the 2026 professional expense standard, the basic tax rate of 20%, non-resident withholding rates (18%, 6%, 20% and 21%), house and land tax rates by holding period, political donation limits (previously listed as NT$200,000) and resident withholding rates (previously listed as 10% on professional fees, rent, interest and prizes).
