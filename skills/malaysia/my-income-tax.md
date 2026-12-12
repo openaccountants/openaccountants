@@ -1,11 +1,11 @@
 ---
 name: my-income-tax
-description: Use this skill whenever asked about Malaysia income tax for self-employed individuals, sole proprietors and partners for year of assessment 2026. Trigger on phrases like Malaysia income tax, LHDN, Lembaga Hasil Dalam Negeri, hasil.gov.my, Form B, Form BE, Form M, section 4(a), personal reliefs Malaysia, chargeable income Malaysia, tax rebate RM400, Malaysian tax return, e-Filing Malaysia, or any question about Malaysian income tax rates, reliefs, deductions, capital allowances, filing or penalties for a business individual. Covers the Schedule 1 resident scale, the 30% non-resident rate, adjusted income, capital allowances, personal reliefs under sections 46 to 49 and 46B, the section 6A rebate, Form B filing and penalties. Year of assessment 2026 is calendar 2026 income, filed in 2027.
-version: "2.0"
+description: Use this skill to calculate Malaysian income tax for self-employed individuals, sole proprietors and partners in year of assessment 2026. Trigger on Malaysia income tax, LHDN, Lembaga Hasil Dalam Negeri, hasil.gov.my, Form B, Form BE, Form M, section 4(a), personal reliefs, chargeable income, the RM400 rebate or e-Filing Malaysia. Covers adjusted income, deductions, capital allowances, Schedule 1 resident rates, the 30% non-resident rate, reliefs under sections 46 to 49 and 46B, the section 6A rebate, filing and penalties. Includes YA 2026 relief changes under the Finance Act 2025 (Act 874) and separate 2% taxes on Malaysian-source dividends (from YA 2025) and LLP profit distributions (from YA 2026), each above RM100,000.
+version: "2.1"
 jurisdiction: MY
 tax_year: 2026
-tax_year_notes: "Year of assessment 2026 (basis year = calendar 2026), return due in 2027. Figures read from the Income Tax Act 1967 as at 1 January 2026."
-last_updated: 2026-11-14
+tax_year_notes: "YA 2026 covers calendar 2026, with returns due in 2027. The Income Tax Act 1967 as at 1 January 2026 incorporates the YA 2026 relief amendments in the Finance Act 2025 (Act 874). Separate 2% taxes apply above RM100,000 to Malaysian-source dividends from YA 2025 and LLP profit distributions from YA 2026."
+last_updated: 2026-12-12
 depends_on:
   - income-tax-workflow-base
 category: international
@@ -38,8 +38,8 @@ Out of scope, with the skill that owns it:
 ## Ask the client first
 
 1. **Residence for 2026.** Days in Malaysia in 2026, and in 2025 and 2027 if under 182 (section 7). Residence switches the whole computation.
-2. **Type of income.** Business or profession (Form B), employment only (Form BE), or both.
-3. **Structure.** Sole proprietor, partner (partnership files Form P), or a company (out of scope).
+2. **Type of income.** Business or profession (Form B), employment only (Form BE) or both. Did Malaysian-source dividends or limited liability partnership (LLP) profit distributions exceed RM100,000? Check each separately for the 2% charges under Schedule 1 Parts XXII and XXIII respectively.
+3. **Structure.** Sole proprietor, partner in an ordinary partnership (Form P), individual LLP partner or company (out of scope).
 4. **Gross income and expenses** for the 2026 basis year, with the asset purchases list for capital allowances.
 5. **Family and spending facts** for reliefs: spouse with or without income, children's ages and studies, EPF, life insurance, PRS, medical and lifestyle receipts.
 6. **CP500 instalments paid** for YA 2026 (credits against the final tax, see `my-pcb`).
@@ -48,7 +48,7 @@ Conservative defaults when a fact is missing:
 
 | Ambiguity | Default |
 | --- | --- |
-| Residence unknown | Treat as non-resident (30% flat, no reliefs) until confirmed |
+| Residence unknown | Treat as non-resident (30% on Part I income, no reliefs) until confirmed |
 | Business-use share unknown | 0% deduction |
 | Expense category unknown | Not deductible |
 | Relief eligibility or receipt unknown | Do not claim |
@@ -63,8 +63,8 @@ Minimum records: bank statements for 2026, business type, residence facts. Bette
 4. **Statutory income.** Deduct capital allowances under Schedule 3. Initial allowance is one-fifth of qualifying plant expenditure (Schedule 3 para 10); annual allowances are at prescribed rates (para 15). Assets of RM2,000 or less each may be written off in full (para 19A), capped at RM20,000 a year in total.
 5. **Losses.** Unabsorbed business losses are set against aggregate income and carried forward for ten consecutive years of assessment (section 44(5F)), then lapse.
 6. **Chargeable income.** Total income less the personal reliefs in the table below (sections 46 to 49 and 46B). Reliefs are for residents only.
-7. **Tax.** Apply the Schedule 1 resident scale. Deduct the RM400 rebate if chargeable income is RM35,000 or less (section 6A), then zakat or fitrah paid (section 6A(3)), then CP500 instalments already paid.
-8. **Non-resident.** Tax at a flat 30% of chargeable income (Schedule 1 para 1A), with no personal reliefs and no rebate.
+7. **Tax.** Test Malaysian-source dividends and LLP profit distributions separately against RM100,000. Tax the chargeable income from each excess at 2% under Schedule 1 Parts XXII and XXIII respectively. Apply the Part I resident scale to the balance. Deduct the RM400 rebate if chargeable income is RM35,000 or less (section 6A), then zakat or fitrah paid (section 6A(3)), then CP500 instalments already paid.
+8. **Non-resident.** Apply the separate 2% charges in step 7. Tax the remaining chargeable income at 30% (Schedule 1 Part I para 1A), with no personal reliefs or rebate.
 
 ### Rates, bands and thresholds
 
@@ -82,8 +82,10 @@ Resident scale, YA 2026 (ITA Schedule 1 Part I para 1). LHDN's tax-rate page sho
 | 400,001 to 600,000 | 26% | 52,000 | 136,400 | same |
 | 600,001 to 2,000,000 | 28% | 392,000 | 528,400 | same |
 | Above 2,000,000 | 30% | | | same |
-| Non-resident individual, every ringgit (Sch. 1 para 1A) | 30% | | | same |
+| Non-resident individual, Part I chargeable income (Sch. 1 para 1A) | 30% | | | [ITA 1967](https://www.hasil.gov.my/wp-content/uploads/Income-Tax-Act-1967-online-version-as-at-1-January-2026.pdf) |
 | Rebate, chargeable income RM35,000 or less (s. 6A(2)) | RM400 | | | same |
+| Dividend tax on Malaysian-source dividends exceeding RM100,000 from YA 2025 (s. 6(1)(r), Schedule 1 Part XXII, P.U.(A) 148/2025) | 2% on chargeable dividend income for resident and non-resident individual shareholders holding shares directly or through a nominee. For mixed income, use `(A / B) × C`, where A is statutory dividend income above RM100,000, B is aggregate income and C is total chargeable income subject to Parts I and XXII. | | | [ITA 1967](https://www.hasil.gov.my/wp-content/uploads/Income-Tax-Act-1967-online-version-as-at-1-January-2026.pdf) and [LHDN Form B 2025 Explanatory Notes, B8 and B26 to B27](https://www.hasil.gov.my/wp-content/uploads/explanatorynotes_b2025_1.pdf) |
+| LLP profit-distribution tax on Malaysian-source profits exceeding RM100,000 from YA 2026 (s. 6(1)(s), s. 54C, Schedule 1 Part XXIII) | 2% on chargeable income from profits paid, credited or distributed to an individual partner in cash or in kind. The first RM100,000 is exempt (Schedule 6 para 12D). Use market value at distribution for profits in kind. For mixed income, check the rules under Part XXIII para 2. | | | [Finance Act 2025 (Act 874), ss. 3, 4, 9, 17 and 18](https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/3276537_BI/Act%20874%20-%20FINANCE%20ACT%202025.pdf) and [ITA 1967](https://www.hasil.gov.my/wp-content/uploads/Income-Tax-Act-1967-online-version-as-at-1-January-2026.pdf) |
 | Residence test, days in Malaysia in the basis year (s. 7(1)(a)) | 182 | | | same |
 | Loss carry-forward limit (s. 44(5F)) | 10 YAs | | | same |
 | Initial allowance on plant (Sch. 3 para 10) | 20% | | | same |
@@ -97,20 +99,21 @@ Personal reliefs, YA 2026 (resident individuals; amounts are maximums unless fix
 | Relief | Amount (RM) | Source |
 | --- | --- | --- |
 | Individual and dependent relatives (s. 46(1)(a)) | 9,000 | https://www.hasil.gov.my/wp-content/uploads/Income-Tax-Act-1967-online-version-as-at-1-January-2026.pdf ; LHDN reliefs page (YA 2025 list, same amounts): https://www.hasil.gov.my/en/individu/pelepasan-cukai/ |
-| Parents' or grandparents' medical, dental, special needs and carer costs; complete medical examination within it up to 1,000 (s. 46(1)(c)) | 8,000 | same |
+| Parents' or grandparents' medical treatment, dental treatment, special needs and carer costs (s. 46(1)(c)). The RM1,000 limit for complete medical examinations includes vaccinations. From YA 2026 the vaccine must be registered with the National Pharmaceutical Regulatory Agency (NPRA). | 8,000 | [Act 874 s. 6(a)(i)](https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/3276537_BI/Act%20874%20-%20FINANCE%20ACT%202025.pdf) and [ITA 1967](https://www.hasil.gov.my/wp-content/uploads/Income-Tax-Act-1967-online-version-as-at-1-January-2026.pdf) |
 | Basic supporting equipment for a disabled self, spouse, child or parent (s. 46(1)(d)) | 6,000 | same |
 | Disabled individual, further (s. 46(1)(e)) | 7,000 | same |
 | Education fees, self: listed fields, Masters or Doctorate; upskilling courses within it up to 2,000 (s. 46(1)(f)) | 7,000 | same |
-| Medical: serious disease, fertility, vaccination (within it up to 1,000), dental (within it up to 1,000) (s. 46(1)(g)) | 10,000 | same |
+| Treatment for serious disease, fertility treatment, vaccination and dental examination or treatment (s. 46(1)(g)). Vaccination and dental expenses are each capped at RM1,000. From YA 2026 vaccines must be registered with the National Pharmaceutical Regulatory Agency (NPRA). | 10,000 | [Act 874 s. 6(a)(ii)](https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/3276537_BI/Act%20874%20-%20FINANCE%20ACT%202025.pdf) and [ITA 1967](https://www.hasil.gov.my/wp-content/uploads/Income-Tax-Act-1967-online-version-as-at-1-January-2026.pdf) |
 | Complete medical examination, self-test devices, mental health consultation, inside the s. 46(1)(g) cap (s. 46(1)(h)) | 1,000 | same |
-| Child aged 18 or under: learning disability diagnosis and early intervention, inside the s. 46(1)(g) cap (s. 46(1)(ha)) | 10,000 overall cap | same |
+| Learning disability diagnosis, early intervention or rehabilitation in Malaysia for a child aged 18 or under (s. 46(1)(ha)). In YA 2026 the sub-limit rose from RM6,000 to RM10,000 within the overall RM10,000 cap in s. 46(1)(g). | 10,000 | [Act 874 s. 6(a)(iii)](https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/3276537_BI/Act%20874%20-%20FINANCE%20ACT%202025.pdf) and [ITA 1967](https://www.hasil.gov.my/wp-content/uploads/Income-Tax-Act-1967-online-version-as-at-1-January-2026.pdf) |
 | SSPN net deposit (s. 46(1)(k)) | 8,000 | same |
 | SOCSO and EIS contributions (s. 46(1)(n)) | 350 | same |
 | Lifestyle: books, computer, smartphone, tablet, internet, skills courses (s. 46(1)(p)) | 2,500 | same |
 | Breastfeeding equipment, child aged 2 or under, once every two YAs (s. 46(1)(q)) | 1,000 | same |
-| Registered child care centre or kindergarten, child aged 6 or under (s. 46(1)(r)) | 3,000 | same |
+| Child care fees from YA 2026 (s. 46(1)(r)) for (i) a child aged 6 or under at a registered child care centre (Act 308) or registered kindergarten (Act 550) or (ii) a child aged 12 or under at a registered care centre (Act 506). Keep the receipt. One cap applies across all children. If spouses live together and are assessed separately, only one may claim. | 3,000 | [Act 874 s. 6(a)(iv)](https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/3276537_BI/Act%20874%20-%20FINANCE%20ACT%202025.pdf) and [ITA 1967](https://www.hasil.gov.my/wp-content/uploads/Income-Tax-Act-1967-online-version-as-at-1-January-2026.pdf) |
+| Entrance fees to a tourist attraction or a cultural and arts programme, evidenced by a receipt (s. 46(1)(sa)). YA 2026 only. | 1,000 | [Act 874 ss. 3(2) and 6(a)(v)](https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/3276537_BI/Act%20874%20-%20FINANCE%20ACT%202025.pdf) and [ITA 1967](https://www.hasil.gov.my/wp-content/uploads/Income-Tax-Act-1967-online-version-as-at-1-January-2026.pdf) |
 | Sports equipment, facility, competition and gym fees, additional (s. 46(1)(u)) | 1,000 | same |
-| EV charging, food waste compost machine, and from YA 2026 food waste grinder and home CCTV (s. 46(1)(v) and (1A)) | 2,500 total | same |
+| EV charging for a personal vehicle with no business use and the following household expenses (s. 46(1)(v) and (1A)). Claim a food waste compost machine once in YA 2025, 2026 or 2027. Claim purchase or installation of a food waste grinder or home CCTV once in either YA 2026 or 2027. Keep receipts. | 2,500 total | [Act 874 s. 6(a)(vi) and (b)](https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/3276537_BI/Act%20874%20-%20FINANCE%20ACT%202025.pdf) and [ITA 1967](https://www.hasil.gov.my/wp-content/uploads/Income-Tax-Act-1967-online-version-as-at-1-January-2026.pdf) |
 | Housing loan interest, first home, SPA 1 Jan 2025 to 31 Dec 2027, three consecutive years, citizen (s. 46B), price up to RM500,000 | 7,000 | same |
 | Same, price over RM500,000 up to RM750,000 (s. 46B) | 5,000 | same |
 | Wife (or husband under s. 45A) with no income or joint assessment (s. 47(1)(a)); alimony to former wife within the same cap (s. 47(2)) | 4,000 | same |
@@ -118,7 +121,7 @@ Personal reliefs, YA 2026 (resident individuals; amounts are maximums unless fix
 | Each unmarried child under 18, or 18 and over in A-level, matriculation or preparatory study (s. 48(2)(a)) | 2,000 | same |
 | Each unmarried child 18 and over at diploma level or higher in Malaysia, or degree level or higher abroad (s. 48(2)(b)) | 8,000 | same |
 | Disabled child; a further 8,000 if 18 or over and studying at diploma level or higher (s. 48) | 8,000 | https://www.hasil.gov.my/en/individu/pelepasan-cukai/ |
-| Life insurance or family takaful, and additional voluntary EPF (s. 49(1)(a)) | 3,000 | https://www.hasil.gov.my/wp-content/uploads/Income-Tax-Act-1967-online-version-as-at-1-January-2026.pdf ; https://www.hasil.gov.my/en/individu/pelepasan-cukai/ |
+| Life insurance or family takaful and additional voluntary EPF (s. 49(1)(a)). From YA 2026 this includes cover the individual takes out on the life of their unmarried child (s. 49(3A), (5) and (6)). The child qualifies if under 18. At 18 or over, the child must be in full-time education, serve under articles or indentures to qualify in a trade or profession or have a physical or mental disability recognised by law. | 3,000 | [Act 874 s. 7](https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/3276537_BI/Act%20874%20-%20FINANCE%20ACT%202025.pdf) and [ITA 1967](https://www.hasil.gov.my/wp-content/uploads/Income-Tax-Act-1967-online-version-as-at-1-January-2026.pdf) |
 | EPF or approved scheme contributions, including voluntary EPF of the self-employed (s. 49(1)(b)) | 4,000 | same |
 | Education or medical insurance premiums (s. 49(1)(c)) | 4,000 | same |
 | Private Retirement Scheme and deferred annuity (s. 49(1D)) | 3,000 | same |
@@ -143,11 +146,11 @@ Personal reliefs, YA 2026 (resident individuals; amounts are maximums unless fix
 | Situation | Treatment |
 | --- | --- |
 | Present fewer than 182 days but linked to 182 consecutive days with 2025 or 2027 | Resident under s. 7(1)(b); temporary absences for business, treatment or social visits up to 14 days count |
-| Non-resident with business income | Form M, 30% flat, no reliefs, no rebate (a non-resident consultant with RM200,000 Malaysian income pays RM60,000) |
+| Non-resident with business income | Form M, 30% on Part I income, no reliefs, no rebate (a non-resident consultant with RM200,000 of chargeable business income pays RM60,000) |
 | Chargeable income exactly RM35,000 | Rebate RM400 applies (s. 6A: "does not exceed") |
 | Husband and wife both with income | Separate assessment by default; joint assessment by election (s. 45); spouse relief only where one has no income or they elect joint |
 | CP500 instalments | A credit against final tax, never an expense |
-| Partnership income | The partnership files Form P; each partner reports their share on Form B |
+| Ordinary partnership income | The partnership files Form P; each partner reports their share on Form B |
 | Foreign-source income received in Malaysia | Refer (R-MY-3): the exemption for individuals has conditions and end dates |
 | Asset used privately and for the business | Restrict to the business share; default 0% if unknown |
 
@@ -194,14 +197,47 @@ expected:
   saving: 490.00
 ```
 
+Case 3, resident sole proprietor with statutory business income of RM100,000 and Malaysian-source dividends of RM250,000. Deduct the RM100,000 dividend threshold to get statutory dividend income of RM150,000 (A). Aggregate income is RM250,000 (B). Reliefs of RM15,000 leave chargeable income of RM235,000 (C).
+
+- Part XXII chargeable dividend income is `(150,000 / 250,000) × 235,000 = RM141,000`. Tax at 2% is RM2,820.
+- Part I chargeable income is `235,000 - 141,000 = RM94,000`. Tax is `3,700 + (94,000 - 70,000) × 19% = RM8,260`.
+- Total tax is RM2,820 + RM8,260 = **RM11,080**.
+
+```oa-check
+name: Resident sole proprietor with Malaysian dividends, YA 2026
+inputs:
+  statutory_business: 100000
+  dividends: 250000
+  threshold: 100000
+  reliefs: 15000
+steps:
+  - statutory_dividend: dividends - threshold
+  - aggregate: statutory_business + statutory_dividend
+  - chargeable: aggregate - reliefs
+  - chargeable_dividend: (statutory_dividend / aggregate) * chargeable
+  - dividend_tax: chargeable_dividend * 0.02
+  - part_i: chargeable - chargeable_dividend
+  - part_i_tax: 3700 + (part_i - 70000) * 0.19
+  - tax: dividend_tax + part_i_tax
+expected:
+  statutory_dividend: 150000
+  aggregate: 250000
+  chargeable: 235000
+  chargeable_dividend: 141000
+  dividend_tax: 2820.00
+  part_i: 94000
+  part_i_tax: 8260.00
+  tax: 11080.00
+```
+
 ## When to refuse or refer
 
 | Code | Trigger | Message |
 | --- | --- | --- |
 | R-MY-1 | Residence unknown | "Resident and non-resident individuals are taxed very differently. I cannot proceed until residence for 2026 is confirmed." |
-| R-MY-2 | Client is a company (Sdn Bhd, Berhad) or LLP | "This skill covers individuals only. Companies file Form C; use my-corporate-income-tax and a tax agent." |
+| R-MY-2 | Client is a company (Sdn Bhd, Berhad) or the LLP itself | "This guide excludes companies and the LLP itself. For a company, use my-corporate-income-tax and a tax agent to file Form C. From YA 2026, an individual partner pays 2% on chargeable income from Malaysian-source LLP profit distributions above RM100,000 (Schedule 1 Part XXIII)." |
 | R-MY-3 | Foreign-source income received in Malaysia | "Foreign-source income received in Malaysia may be exempt or taxable depending on conditions. Refer to a specialist." |
-| R-MY-4 | Gains on real property, on shares in a real property company, or on unlisted shares | "Real property gains tax and capital gains tax are separate regimes. Out of scope." |
+| R-MY-4 | Gains on real property, on shares in a real property company or on unlisted shares | "Real property gains tax and capital gains tax are separate regimes. Out of scope." |
 | R-MY-5 | Tax incentive, pioneer status or investment tax allowance | "Incentive claims need the approval letter and a specialist. Out of scope." |
 
 Never: apply resident rates without confirming residence; give reliefs to a non-resident; deduct entertainment in full without an exception; deduct capital expenditure as revenue; treat CP500 instalments as expenses; present the result as final rather than an estimate.
@@ -221,13 +257,13 @@ Penalties (LHDN offences page and ITA):
 
 | Offence | Penalty |
 | --- | --- |
-| Not furnishing a return (s. 112(1)) | Fine RM200 to RM20,000, prison up to 6 months, or both; or a penalty under s. 112(3) instead of prosecution |
+| Not furnishing a return (s. 112(1)) | Fine RM200 to RM20,000, prison up to 6 months or both; or a penalty under s. 112(3) instead of prosecution |
 | Late payment of the balance (s. 103(3)) | Increase of 10% of the tax unpaid (the further 5% under old s. 103(4) was deleted) |
 | CP500 instalment paid more than 30 days late (s. 107B(3)) | 10% of the instalment outstanding |
 | Actual tax more than 30% above the revised estimate (s. 107B(4)) | 10% of the difference |
 | Incorrect return, no prosecution (s. 113(2)) | Penalty equal to the tax undercharged |
 | Incorrect return, prosecuted (s. 113(1)) | Fine RM1,000 to RM10,000 and 200% of the tax undercharged |
-| Wilful evasion (s. 114(1)) | Fine RM1,000 to RM20,000, prison up to 3 years, or both, and 300% of the tax undercharged |
+| Wilful evasion (s. 114(1)) | Fine RM1,000 to RM20,000, prison up to 3 years or both, plus 300% of the tax undercharged |
 
 ## Completion checklist
 
@@ -244,6 +280,9 @@ Penalties (LHDN offences page and ITA):
 | Source | URL | Read on |
 | --- | --- | --- |
 | Read for Schedule 1 rates (resident scale and non-resident 30%), s. 6A rebate, s. 7 residence, s. 39 disallowances, s. 44(5F) losses, s. 46, 46B, 47, 48 and 49 reliefs, s. 103 and s. 113, Schedule 3 paras 10, 15 and 19A: Income Tax Act 1967, online version as at 1 January 2026 | https://www.hasil.gov.my/wp-content/uploads/Income-Tax-Act-1967-online-version-as-at-1-January-2026.pdf | 2026-11-14 |
+| Income Tax Act 1967 as at 1 January 2026. Read s. 6(1)(r) and (s), ss. 46, 49 and 54C, Schedule 1 Parts I, XXII and XXIII and Schedule 6 para 12D for the separate charges and reliefs. | https://www.hasil.gov.my/wp-content/uploads/Income-Tax-Act-1967-online-version-as-at-1-January-2026.pdf | 2026-12-12 |
+| Finance Act 2025 (Act 874). Read ss. 3, 4, 6, 7, 8, 9, 17 and 18 for commencement, personal reliefs and LLP profit distributions. | https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/3276537_BI/Act%20874%20-%20FINANCE%20ACT%202025.pdf | 2026-12-12 |
+| LHDN Form B 2025 Explanatory Notes. Read items B8 and B26 to B27 for the dividend threshold, mixed-income formula under P.U.(A) 148/2025 and 2% rate. | https://www.hasil.gov.my/wp-content/uploads/explanatorynotes_b2025_1.pdf | 2026-12-12 |
 | Read for LHDN's resident scale table for YA 2023 to 2025 | https://www.hasil.gov.my/en/individu/kadar-cukai/ | 2026-11-14 |
 | Read for LHDN's YA 2025 relief list and the disabled-child further relief | https://www.hasil.gov.my/en/individu/pelepasan-cukai/ | 2026-11-14 |
 | Read for the fines and penalties table (s. 112 to 120, s. 103(3), s. 107B) | https://www.hasil.gov.my/en/perundangan/kesalahan-denda-dan-penalti/ | 2026-11-14 |
