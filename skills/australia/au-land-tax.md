@@ -196,7 +196,7 @@ An absentee is a foreign individual who has no permanent visa and does not usual
 
 For [absentee individuals](https://qro.qld.gov.au/land-tax/calculate/absentee/), [foreign companies and trustees of foreign trusts](https://qro.qld.gov.au/land-tax/calculate/foreign-company-trust/), add **(taxable value − $350,000) × 3%** when the value exceeds $350,000. The surcharge is nil at or below that value.
 
-For foreign companies and foreign trusts, administrative arrangements replace ex gratia relief for liabilities arising on or after 30 June 2026. Check whether the entity or a group entity qualifies under [LTA000.6.1](https://qro.qld.gov.au/resource/lta000-6/) for a significant contribution or as a significant contributor, or under [GEN012.1](https://qro.qld.gov.au/resource/gen012/) for residential land development. [Apply for the exemption](https://qro.qld.gov.au/land-tax/foreign-surcharge/exemption/) when liability arises, even with pre-approval. Include the surcharge until QRO approves the exemption.
+For foreign companies and foreign trusts, administrative arrangements replace ex gratia relief for liabilities arising on or after 30 June 2026. Check whether the entity or a group entity qualifies under [LTA000.6.1](https://qro.qld.gov.au/resource/lta000-6/) for a significant contribution or as a significant contributor, or under [GEN012.1](https://qro.qld.gov.au/resource/gen012/) as a large residential land developer. [Apply for the exemption](https://qro.qld.gov.au/land-tax/foreign-surcharge/exemption/) when liability arises, even with pre-approval. Include the surcharge until QRO approves the exemption.
 
 ### South Australia (SA), 2026-27
 
@@ -421,7 +421,7 @@ For a first assessment for any of those years issued after 1 July 2026 using a s
 
 An objection does not itself suspend payment. Pay by the due date or seek an approved arrangement. Late payment, failure to notify or an incorrect exemption can lead to reassessment, interest or penalty tax. For example, [Queensland reassessments](https://qro.qld.gov.au/land-tax/reassessments/) can attract unpaid tax interest and penalties. In [Tasmania](https://www.sro.tas.gov.au/Documents/land-tax-guideline.pdf), an assessment above $500 may allow 3 instalments. Missing one makes the balance payable within 14 days.
 
-From **1 May 2026 to 30 April 2028**, the [ACT interest freeze](https://www.revenue.act.gov.au/help-and-resources/object-to-an-assessment-or-decision) can apply to unpaid amounts under objection if the decision takes more than 6 months from lodgement. It stops further interest after the initial 6 months. Earlier interest remains payable. Interest resumes after the decision or 30 April 2028, whichever comes first.
+From **1 May 2026 to 30 April 2028**, the [ACT interest freeze](https://www.revenue.act.gov.au/help-and-resources/object-to-an-assessment-or-decision) can apply to unpaid amounts under objection once the 6-month decision period expires. Count from lodgement, excluding time the ACT Revenue Office spends waiting for requested information. Earlier interest remains payable. Interest resumes after the decision or 30 April 2028, whichever comes first.
 
 ## Completion checklist
 
