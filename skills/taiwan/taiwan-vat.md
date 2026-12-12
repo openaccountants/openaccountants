@@ -1,11 +1,11 @@
 ---
 name: taiwan-vat
-description: Use this skill whenever asked to prepare, review, or classify transactions for a Taiwan Business Tax (營業稅) return, handle uniform invoice (統一發票) compliance, or advise on VAT registration and filing in Taiwan. Trigger on phrases like "營業稅", "Taiwan business tax", "統一發票", "uniform invoice", "401 return", "申報營業稅", or any Taiwan VAT/business tax request. Tax year 2026. Built from the law, not reviewed by an accountant.
-version: "3.0"
+description: Use this skill whenever asked to prepare, review or classify transactions for a Taiwan Business Tax (營業稅) return, handle uniform invoice (統一發票) compliance or advise on VAT registration and filing in Taiwan. Trigger on phrases like "營業稅", "Taiwan business tax", "統一發票", "uniform invoice", "401 return", "申報營業稅" or any Taiwan VAT/business tax request. Tax year 2026. Built from the law, not reviewed by an accountant.
+version: "3.1"
 jurisdiction: TW
 tax_year: 2026
 tax_year_notes: "Calendar 2026, bimonthly periods January-February to November-December 2026. Small business thresholds from 1 January 2025; cross-border e-services registration threshold NT$600,000."
-last_updated: 2026-11-14
+last_updated: 2026-12-12
 depends_on:
   - vat-workflow-base
 category: international
@@ -31,7 +31,7 @@ type: situation-rules
 | Tax year | Calendar year (1 Jan - 31 Dec) |
 | Standard rate | 5% |
 | Zero rate | 0% (exports; services related to exports or supplied in Taiwan but used abroad; international transport; bonded areas) (VAT Act art. 7) |
-| Exempt | Medical, education, land sales, financial services (banking interest, insurance premiums), small businesses below threshold |
+| Exempt | Qualifying medical and educational services, land sales and other supplies listed in VAT Act art. 8 |
 | Tax registration | Every business registers before it starts trading (VAT Act art. 28); physical shops even below the threshold |
 | Small business (小規模營業人) | Average monthly sales under NT$200,000: assessed by the bureau at 1% each quarter, no uniform invoices; monthly sales under NT$100,000 (goods) or NT$50,000 (services) are below the threshold and pay no business tax (from 1 January 2025) |
 | Tax authority | 財政部國稅局 (Ministry of Finance, National Tax Administration / NTA) |
@@ -41,7 +41,7 @@ type: situation-rules
 | Deadline | 15th of month following reporting period (e.g., Jan-Feb period → 15 March) |
 | Uniform invoice (統一發票) | Mandatory for B2B and B2C; government-issued invoice numbers |
 | Contributor | Open Accountants Community |
-| Skill version | 3.0 |
+| Skill version | 3.1 |
 
 #### Key 401 return boxes
 
@@ -64,10 +64,10 @@ type: situation-rules
 
 | Item | Figure | Conditions | Source |
 | --- | --- | --- | --- |
-| General business tax rate | 5% | Floor of the 5% to 10% range in VAT Act art. 10; the Executive Yuan sets the levy rate within it | https://law-out.mof.gov.tw/LawContent.aspx?id=FL006082 |
+| General business tax rate | 5% | The Executive Yuan sets the rate within the 5% to 10% range in VAT Act art. 10 | https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0340080 |
 | Zero rate | 0% | Exports, export-related services and services used abroad, duty-free shops, bonded areas, international transport (art. 7) | same |
 | Small business and listed special cases | 1% | Small businesses assessed by the bureau (art. 13); farm produce sellers in wholesale markets 百分之零點一 (one tenth of one per cent) | same |
-| Bank and insurance core business | 5% | Reinsurance premiums 1%; other financial core sales 2% (art. 11) | same |
+| Bank and insurance core business | 5% | Chapter IV Section 2 special regime (arts. 11 and 21). The rate is 1% for reinsurance premiums and 2% for sales under art. 11(1)(3) | same |
 | Bimonthly return | By the 15th day of the next period | Every two months, whether or not there are sales (art. 35); zero-rated businesses may elect monthly, by the 15th of the next month | same |
 | Late filing surcharge, up to 30 days | 1% of tax due per 2 days; 新臺幣一千二百元 to 一萬二千元 (1.2 thousand to 12 thousand NT dollars) | 新臺幣一千二百元 if no tax due (art. 49) | same |
 | Late filing, over 30 days | 30% of assessed tax; 新臺幣三千元 to 三萬元 (3 thousand to 30 thousand NT dollars) | 新臺幣三千元 if no tax due (art. 49) | same |
@@ -85,7 +85,7 @@ type: situation-rules
 
 #### Required inputs
 
-- **Minimum viable**: bank statement for the bi-monthly period in CSV, PDF, or pasted text. Confirmation of taxpayer type (general 一般 or small business 小規模).
+- **Minimum viable**: bank statement for the bi-monthly period in CSV, PDF or pasted text. Confirmation of taxpayer type (general 一般 or small business 小規模).
 - **Recommended**: uniform invoices (統一發票) for all sales, purchase invoices for all input credits claimed above NTD 10,000, business registration certificate (統一編號 8-digit business ID).
 - **Ideal**: complete invoice register, 進項憑證 (input vouchers), prior period return and credit carried forward (留抵稅額), export documentation.
 - **Refusal if minimum missing**: SOFT WARN. No bank statement = hard stop. "Input tax credits require uniform invoices (統一發票 or 電子發票). All credits are provisional pending invoice confirmation."
@@ -106,8 +106,8 @@ TAIWAN BUSINESS TAX ONBOARDING, MINIMUM QUESTIONS
 3. Filing period: which bi-monthly period does this bank statement cover?
 4. Do you have any export sales (paid in foreign currency from foreign clients)?
 5. Any vehicle expenses? Business-use percentage?
-6. Any international SaaS subscriptions? Do those suppliers show a Taiwan 統一編號?
-7. Do you make any exempt sales (land, financial services, medical)?
+6. Who billed each SaaS or payment service? Do you have the uniform invoice or foreign supplier's invoice?
+7. Do you make any exempt sales (such as land sales)? Which supplies do the services support?
 8. Prior period excess credit (留抵稅額) carried forward amount?
 ```
 
@@ -117,24 +117,20 @@ TAIWAN BUSINESS TAX ONBOARDING, MINIMUM QUESTIONS
 
 Match by case-insensitive substring on counterparty or reference. Most specific match wins. Fall through to Section 5 if no match.
 
-#### 3.1 Taiwanese banks, fees and charges (exempt / exclude)
+#### 3.1 Taiwanese banks, interest and fees
 
-**3.1 Taiwanese banks, fees and charges (exempt / exclude)**
+If the statement shows only a bank name, 手續費, 帳管費 or 匯費, check the agreement and invoice to identify the service.
 
 | Pattern | Treatment | Notes |
 | --- | --- | --- |
-| 中華郵政, CHUNGHWA POST BANK | EXCLUDE (fee lines) | Banking, exempt financial service |
-| 台灣銀行, BANK OF TAIWAN, BOT | EXCLUDE (fee lines) | Same |
-| 合作金庫, TAIWAN COOPERATIVE BANK, TCB | EXCLUDE (fee lines) | Same |
-| 第一銀行, FIRST COMMERCIAL BANK | EXCLUDE (fee lines) | Same |
-| 兆豐銀行, MEGA BANK, MEGA INTERNATIONAL | EXCLUDE (fee lines) | Same |
-| 玉山銀行, E.SUN BANK | EXCLUDE (fee lines) | Same |
-| 國泰世華, CATHAY UNITED BANK | EXCLUDE (fee lines) | Same |
-| 富邦銀行, TAIPEI FUBON BANK | EXCLUDE (fee lines) | Same |
-| 永豐銀行, SINOPAC BANK | EXCLUDE (fee lines) | Same |
-| 中信銀行, CTBC BANK, 中國信託 | EXCLUDE (fee lines) | Same |
-| 手續費, 帳管費, 匯費 | EXCLUDE | Bank fees, exempt |
-| 利息, 利息收入 | EXCLUDE | Interest, exempt |
+| 利息 (loan interest), core banking fees | No input credit | The bank pays 5% under the Chapter IV Section 2 special regime (VAT Act arts. 11 and 21). Article 8 does not exempt these charges. |
+| 代理收付款項手續費 | Non-core, 5% | Agency collection and payment fees (non-core revenue regulations art. 3(1)(1)) |
+| 轉帳卡及信用卡支付業務手續費 | Non-core, 5% | Debit and credit card payment handling fees (art. 3(1)(4) of the same regulations) |
+| 利息收入, 存款利息 | Check the source | For deposit interest received by a non-bank business, see Example 6. |
+
+Non-core fees attract the general 5% rate (VAT Act arts. 10 and 11(1)(1)). A bank may apply to use Chapter IV Section 1 for qualifying fees (art. 24). For fees billed under Section 1, a general taxpayer can claim 5% input tax for taxable business use with a valid uniform invoice showing the buyer's 統一編號 (art. 33).
+
+Bank name patterns include 中華郵政 (CHUNGHWA POST BANK), 台灣銀行 (BANK OF TAIWAN, BOT), 合作金庫 (TAIWAN COOPERATIVE BANK, TCB), 第一銀行 (FIRST COMMERCIAL BANK), 兆豐銀行 (MEGA BANK, MEGA INTERNATIONAL), 玉山銀行 (E.SUN BANK), 國泰世華 (CATHAY UNITED BANK), 富邦銀行 (TAIPEI FUBON BANK), 永豐銀行 (SINOPAC BANK) and 中信銀行 (CTBC BANK, 中國信託).
 
 #### 3.2 Taiwanese government and statutory (exclude)
 
@@ -183,19 +179,13 @@ Match by case-insensitive substring on counterparty or reference. Most specific 
 
 #### 3.5 Food and retail
 
-**3.5 Food and retail**
+VAT Act art. 19(1)(2)-(4) blocks input tax on non-business purchases, entertainment or hospitality (交際應酬用之貨物或勞務) and personal benefits for employees (酬勞員工個人之貨物或勞務). These restrictions apply even if the seller charges 5% VAT.
 
 | Pattern | Treatment | Rate | Notes |
 | --- | --- | --- | --- |
-| 7-ELEVEN TAIWAN, 統一超商 | Input 5% | 5% | Retail, taxable (food included at 5%) |
-| 全家便利商店, FAMILY MART TAIWAN | Input 5% | 5% | Same |
-| 萊爾富, HI-LIFE | Input 5% | 5% | Same |
-| OK MART | Input 5% | 5% | Same |
-| 全聯福利中心, PX MART | Input 5% | 5% | Supermarket, taxable |
-| 大潤發, RT-MART TAIWAN | Input 5% | 5% | Hypermarket, taxable |
-| 家樂福, CARREFOUR TAIWAN | Input 5% | 5% | Hypermarket, taxable |
-| 愛買, JASON'S | Input 5% | 5% | Supermarket, taxable |
-| 餐廳, 飲食 (eat-in) | Input 5% | 5% | Restaurant meals, taxable (no exemption for food in Taiwan) |
+| 7-ELEVEN TAIWAN, 統一超商, 全家便利商店, FAMILY MART TAIWAN, 萊爾富, HI-LIFE, OK MART | Conditional input credit | 5% | Claim only for verified taxable business supplies on a valid uniform invoice showing the buyer's 統一編號. Exclude entertainment and staff perks. |
+| 全聯福利中心, PX MART, 大潤發, RT-MART TAIWAN, 家樂福, CARREFOUR TAIWAN, 愛買, JASON'S | Conditional input credit | 5% | Check each item. Claim only for verified taxable business supplies on a valid uniform invoice showing the buyer's 統一編號. Exclude entertainment and staff perks. |
+| 餐廳, 飲食 (eat-in) | Blocked / ask (Art. 19(1)(3)-(4)) | 5% output VAT | Block client meals, staff meals and other perks. For other meals, verify the business purpose, rule out entertainment and employee perks and require a valid uniform invoice showing the buyer's 統一編號. |
 
 #### 3.6 SaaS, local Taiwanese suppliers (5%)
 
@@ -209,36 +199,34 @@ Match by case-insensitive substring on counterparty or reference. Most specific 
 | 資通電腦, ARES | Input 5% | 5% | Taiwanese software, taxable |
 | LINE (Taiwan entity) | Input 5% | 5% | If billed via Taiwan entity |
 
-#### 3.7 SaaS, international suppliers (reverse charge consideration)
+#### 3.7 SaaS, international suppliers
 
-Taiwan imposes business tax on cross-border electronic services to Taiwan businesses. The foreign supplier should register or the Taiwan buyer may need to self-assess.
+Check the billing entity on the invoice for GOOGLE (Workspace, Ads, Cloud), MICROSOFT (365, Azure), ADOBE, META, FACEBOOK ADS, SLACK, ZOOM, NOTION, ANTHROPIC, CLAUDE, OPENAI, CHATGPT, GITHUB and AWS.
 
-**3.7 SaaS, international suppliers (reverse charge consideration)**
+If a Taiwan entity bills the buyer, a general taxpayer can claim 5% input tax for taxable business use with a valid uniform invoice showing the buyer's 統一編號 (VAT Act arts. 19 and 33).
 
-| Pattern | Billing entity | Treatment | Notes |
-| --- | --- | --- | --- |
-| GOOGLE (Workspace, Ads, Cloud) | Google Asia Pacific (SG) | Reverse charge 5% | Foreign electronic service, self-assess |
-| MICROSOFT (365, Azure) | Microsoft Taiwan or regional | Check invoice | If Taiwan entity: 5% on invoice; if foreign: self-assess |
-| ADOBE | Adobe Systems (US/SG) | Reverse charge 5% | Foreign service |
-| META, FACEBOOK ADS | Meta Platforms | Reverse charge 5% | Foreign service |
-| SLACK | Salesforce/Slack (US) | Reverse charge 5% | Foreign service |
-| ZOOM | Zoom Video (US) | Reverse charge 5% | Foreign service |
-| NOTION | Notion Labs (US) | Reverse charge 5% | Foreign service |
-| ANTHROPIC, CLAUDE | Anthropic (US) | Reverse charge 5% | Foreign service |
-| OPENAI, CHATGPT | OpenAI (US) | Reverse charge 5% | Foreign service |
-| GITHUB | GitHub/Microsoft | Check entity | If via Taiwan entity: 5%; if US: reverse charge |
-| AWS | AWS Asia Pacific (SG) | Reverse charge 5% | Singapore entity, foreign service |
+If the foreign supplier has no fixed place of business in Taiwan, apply VAT Act art. 36. The Taiwan buyer must pay any tax due within 15 days after the end of the period in which it paid for the service.
 
-#### 3.8 Payment processors (exempt fees)
+| Buyer | Art. 36 tax on the payment |
+| --- | --- |
+| Chapter IV Section 1 general taxpayer using the service solely for taxable supplies | Exempt from paying (免予繳納). NT$0 payable. |
+| Section 1 taxpayer making both taxable and exempt sales | Self-assess 5% of the payment multiplied by the proportion prescribed by the MOF. |
+| Wholly exempt buyer, buyer outside Section 1 or non-business buyer | Pay the full 5%, subject to the B2C e-services rule below. |
 
-**3.8 Payment processors (exempt fees)**
+For B2C e-services supplied to individuals in Taiwan, the foreign supplier registers and charges 5% when its annual sales to those individuals exceed NT$600,000 (arts. 2-1, 28-1 and 36).
+
+#### 3.8 Payment processors
+
+Declare the full gross sales price, even if the processor deducts a fee before settlement. Exclude the sale's own VAT from taxable sales. Record the fee separately as an expense and never deduct it from sales (VAT Act arts. 14 and 16, NTBNA response of 20 April 2026).
 
 | Pattern | Treatment | Notes |
 | --- | --- | --- |
-| STRIPE (transaction fees) | EXCLUDE | Payment processing, exempt financial service |
-| PAYPAL (fees) | EXCLUDE | Same |
-| LINE PAY 手續費 | EXCLUDE | Same |
-| 街口支付, JKOPAY 手續費 | EXCLUDE | Same |
+| LINE PAY 手續費 | Domestic, 5% | Electronic payment handling fee |
+| 街口支付, JKOPAY 手續費 | Domestic, 5% | Electronic payment handling fee |
+| 先買後付, BNPL merchant service fees | Domestic, 5% | The provider invoices the merchant separately for the service fee (Kaohsiung NTB, 25 March 2026). |
+| STRIPE (transaction fees), PAYPAL (fees) | Art. 36 if billed by a foreign entity with no fixed place in Taiwan | NT$0 for a fully taxable general taxpayer. Partly exempt buyers pay the MOF proportion of the 5% tax. See Section 3.7. |
+
+Domestic third-party payment, e-payment and BNPL merchant fees are taxable at 5% under Chapter IV Section 1 (VAT Act arts. 10 and 14). The provider issues a triplicate uniform invoice or B2B e-invoice. A general taxpayer can claim 5% input tax for taxable business use with a valid uniform invoice showing the merchant's 統一編號 (art. 33). Article 8 does not exempt domestic or foreign payment processing fees.
 
 #### 3.9 Internal transfers and exclusions
 
@@ -265,7 +253,7 @@ Taiwan imposes business tax on cross-border electronic services to Taiwan busine
 
 #### 5.3 Exempt supplies
 
-- **Exempt supplies**: Exempt (免稅) supplies: medical and hospital services, education, cultural/arts services (some), financial services (interest, insurance premiums), residential land, sale of securities, postage stamps. No output tax; no input credit claimable on costs attributable to exempt revenue.  _(Business Tax Act Articles 8-9)_
+- VAT Act art. 8 exempts land sales, qualifying medical, educational and cultural services, specified securities and certain postal services. Financial services qualify only where art. 8 specifically lists them. See Sections 3.1 and 3.8 for bank and payment fees. Exempt sales carry no output tax. Costs attributable to them carry no input credit.
 
 #### 5.4 Uniform invoice (統一發票)
 
@@ -273,11 +261,12 @@ Taiwan imposes business tax on cross-border electronic services to Taiwan busine
 
 #### 5.5 Input credit rules
 
-- **Input credit rules**: Input tax is creditable only with a uniform invoice or other approved voucher showing the business number (art. 33), for purchases used in the taxable business. Blocked (art. 19): purchases without proper vouchers; not for the business; entertainment; rewards to employees; passenger cars for own use. A business with exempt sales apportions under the MOF ratio rules.
+- Claim input tax only for taxable business use with a valid uniform invoice or other approved voucher showing the buyer's 統一編號 (art. 33). Article 19 blocks undocumented or non-business purchases, entertainment (including client meals), employee perks (including staff meals) and passenger cars for own use. A business with exempt sales apportions input tax under the MOF rules.
 
 #### 5.6 Cross-border electronic services
 
-- **Cross-border electronic services**: Foreign suppliers of electronic services to individuals in Taiwan are taxpayers (art. 2-1, art. 6(4)) and must register when annual sales exceed NT$600,000 (MOF ruling; previously NT$480,000). Business buyers of foreign services follow art. 36 (pay the tax unless the service is used only for taxable sales). Rate: 5%.
+- For **business buyers**, check the billing entity and apply Section 3.7. Article 36 exempts Chapter IV Section 1 general taxpayers from payment for services used solely for taxable supplies. Partly exempt general taxpayers pay the MOF proportion of the 5% tax.
+- For **sales to individuals in Taiwan**, the foreign supplier with no fixed place in Taiwan registers and charges 5% once annual sales of those e-services exceed NT$600,000 (previously NT$480,000). See VAT Act arts. 2-1, 6(4), 28-1 and 36 and the MOF threshold ruling.
 
 #### 5.7 Small business tax (小規模營業人)
 
@@ -303,7 +292,7 @@ Taiwan imposes business tax on cross-border electronic services to Taiwan busine
 | Late filing, over 30 days (怠報金) | 30% of the assessed tax, minimum NT$3,000, maximum NT$30,000 (NT$3,000 if no tax due) (art. 49) |
 | Late payment (滯納金) | 1% for every 3 days, up to 10%, then interest (Tax Collection Act art. 20; VAT Act art. 50) |
 | Failure to issue or under-issuing uniform invoices | Tax on the missing sales plus a fine up to 5 times that tax, capped at NT$1,000,000; business suspended after 3 findings in a year (art. 52) |
-| Tax evasion | Up to 5 times the evaded tax, and possible suspension (art. 51) |
+| Tax evasion | Up to 5 times the evaded tax and possible suspension (art. 51) |
 
 ### Section 7, Excel working paper template
 
@@ -312,31 +301,31 @@ TAIWAN BUSINESS TAX WORKING PAPER, 營業稅計算表
 Period: ____________  Entity: ____________  統一編號: ____________
 
 A. OUTPUT TAX (銷項稅額)
-  A1. Taxable sales at 5% (net)               ___________
+  A1. Sales at 5% before fees, excluding VAT  ___________
   A2. Output tax at 5% (A1 × 5%)              ___________
   A3. Zero-rated exports (net)                ___________
   A4. Exempt sales (net)                      ___________
-  A5. Reverse charge output self-assessed     ___________
 
 B. INPUT TAX (進項稅額)
   B1. Domestic purchases, 5% (net)           ___________
   B2. Input tax at 5% (B1 × 5%)               ___________
   B3. Import business tax paid                ___________
-  B4. Reverse charge self-assessed input      ___________
-  B5. Total input tax (B2+B3+B4)             ___________
-  B6. Disallowed input (vehicles, personal)   ___________
-  B7. Net input (B5 − B6)                     ___________
+  B4. Total input tax (B2 + B3)               ___________
+  B5. Disallowed input (art. 19)              ___________
+  B6. Net input (B4 − B5)                     ___________
 
 C. NET PAYABLE
-  C1. Net tax (A2 − B7)                       ___________
-  C2. Prior period credit carried forward     ___________
-  C3. Net payable / (excess credit) (C1 − C2) ___________
+  C1. Art. 36 tax on foreign services         ___________  (NT$0 for fully taxable general taxpayers, MOF share for partly exempt buyers, full 5% for wholly exempt or non-Section 1 buyers)
+  C2. Net tax (A2 + C1 − B6)                  ___________
+  C3. Prior period credit carried forward     ___________
+  C4. Net payable / (excess credit) (C2 − C3) ___________
 
 REVIEWER FLAGS:
   [ ] All uniform invoices (統一發票) confirmed?
   [ ] Export FX evidence available for zero-rated sales?
   [ ] Vehicle use percentage confirmed?
-  [ ] International SaaS registration status confirmed?
+  [ ] Billing entity, business use and art. 36 treatment confirmed for SaaS and processor fees?
+  [ ] Gross sales reconciled to payouts plus fees withheld?
   [ ] Exempt income proration check done?
 ```
 
@@ -365,8 +354,8 @@ REVIEWER FLAGS:
 | 轉帳支出 / 扣款 | Outgoing transfer / debit | Potential expense |
 | 自動扣款 | Auto-debit / standing order | Recurring expense |
 | 外匯入款 | Foreign currency receipt | Potential export |
-| 手續費 | Handling fee | Bank fee, exempt |
-| 利息收入 | Interest income | Exempt |
+| 手續費 | Handling fee | Identify the service and billing entity (Sections 3.1 and 3.8) |
+| 利息收入 | Interest income | Check for deposit interest received (Example 6) |
 | 餘額 | Balance | Running balance, ignore |
 | 摘要 / 說明 | Description / narrative | Key classification field |
 | ATM提款 | ATM withdrawal | Tier 2, ask |
@@ -404,15 +393,18 @@ REVIEWER FLAGS:
 
 #### 6.1 Vehicle expenses, business-use percentage
 
-- **Vehicle expenses, business-use percentage**: **What it shows:** Fuel, tolls, parking, or vehicle lease payment. **What's missing:** Proportion of business vs. personal use. **Conservative default:** 0% input credit. **Question to ask:** "Is this vehicle used exclusively for business? If mixed, what is the estimated business-use percentage? Is a mileage log kept?"
+- **Vehicle expenses, business-use percentage**: **What it shows:** Fuel, tolls, parking or vehicle lease payment. **What's missing:** Proportion of business vs. personal use. **Conservative default:** 0% input credit. **Question to ask:** "Is this vehicle used exclusively for business? If mixed, what is the estimated business-use percentage? Is a mileage log kept?"
 
 #### 6.2 Export qualification for services
 
 - **Export qualification for services**: **What it shows:** Revenue from a foreign customer. **What's missing:** Whether payment was received in foreign currency and the service was consumed outside Taiwan. **Conservative default:** Taxable at 5%. **Question to ask:** "Was payment received in foreign currency? Was the service entirely consumed by a foreign entity outside Taiwan?"
 
-#### 6.3 International SaaS, registered or not in Taiwan
+#### 6.3 International SaaS, billing entity and use
 
-- **International SaaS, registered or not in Taiwan**: **What it shows:** Payment to a foreign tech company. **What's missing:** Whether the foreign supplier has registered for Taiwan business tax. **Conservative default:** Self-assess 5% reverse charge. **Question to ask:** "Does the invoice from this supplier show a Taiwan business number (統一編號)? If yes, treat as standard; if no, self-assess."
+**Keep the classification pending** until the buyer confirms who issued the invoice and how it uses the service. A missing Taiwan business number alone does not trigger self-assessment.
+
+- If a Taiwan entity billed the buyer, claim 5% input tax for eligible business use with a valid uniform invoice showing the buyer's 統一編號.
+- If a foreign entity with no fixed place in Taiwan billed the buyer, apply art. 36 (Section 3.7). A fully taxable general taxpayer owes NT$0. A partly exempt general taxpayer pays the MOF proportion of the 5% tax.
 
 #### 6.4 Mixed residential/commercial property rent
 
@@ -458,15 +450,15 @@ Monthly electricity bill from Taiwan Power (Taipower). Standard 5% business tax.
 
 **Classification:** Input tax 5%, NTD 200. Net expense: NTD 4,000.
 
-#### Example 4, International SaaS reverse charge (Google Ads)
+#### Example 4, International SaaS under art. 36 (Google Ads)
 
 **Input line:**
 `2026/04/08  扣款  GOOGLE ASIA PACIFIC PTE  Google Ads April 2026  -31,500  NT$`
 
 **Reasoning:**
-Google Ads billed from Singapore entity. Foreign electronic service provided to a Taiwan business. Under VAT Act art. 36, a Taiwan buyer of services from a foreign business with no fixed place in Taiwan pays the tax on the amount paid, **but a general taxpayer that uses the service only for taxable sales is exempt from paying** (免予繳納). For this fully taxable IT consultant, no tax is due: correction, the old example self-assessed NT$1,575. Only a buyer with exempt sales (pays a proportion) or a non-business buyer is affected; foreign e-service suppliers selling to individuals register themselves above NT$600,000 a year. Google Singapore has Taiwan registration, check if their invoice shows Taiwan business tax. If yes, treat as standard input; if no, self-assess.
+The consultant paid NT$31,500 for Google Ads. Assume the Singapore entity that billed the consultant has no fixed place of business in Taiwan. The consultant is a Chapter IV Section 1 general taxpayer and uses the service solely for taxable supplies. VAT Act art. 36 exempts the consultant from paying business tax (免予繳納).
 
-**Classification:** No business tax payable by a fully taxable general taxpayer (art. 36 exemption). If the business also makes exempt sales, pay the proportion the MOF sets.
+**Classification:** NT$0 payable under art. 36. No input credit arises.
 
 #### Example 5, Blocked input (personal vehicle)
 
@@ -478,15 +470,15 @@ Fuel from CPC (China Petroleum Corporation / 中油). Vehicle expenses. Input ta
 
 **Classification:** Passenger car: no input credit. Other vehicle: credit if used for taxable business. Default: no input credit until the vehicle type is confirmed.
 
-#### Example 6, Exempt service received (bank interest income recorded as expense reversal)
+#### Example 6, Bank deposit interest received
 
 **Input line:**
 `2026/04/01  利息收入  玉山銀行  存款利息 2026年3月  +1,250  NT$`
 
 **Reasoning:**
-Bank interest credit. Interest income is exempt from business tax in Taiwan. EXCLUDE from 營業稅 return. This is also not a supply, it is passive income. No output tax. No impact on input credit proration unless the business has significant exempt income that triggers proration rules.
+The bank credited NT$1,250 of deposit interest to the consultant. The consultant made no sale in return. Distinguish this receipt from interest a bank charges on a loan (Section 3.1).
 
-**Classification:** EXCLUDE. Exempt interest income, outside business tax scope.
+**Classification:** Exclude the deposit interest from the consultant's sales. No output tax arises.
 
 ```oa-check
 name: TW 2026 bimonthly 401 return from the examples
@@ -504,7 +496,9 @@ expected:
   payable: 24800
 ```
 
-**Decision case: does the art. 36 tax apply to a NT$31,500 foreign service?** Buyer A is a fully taxable general taxpayer: no tax payable (exempt under art. 36). Buyer B makes 40% exempt sales and the MOF proportion for it is 40% (illustrative): it pays 31,500 x 5% x 40% = NT$630. A non-business buyer is not a VAT payer; a foreign e-service supplier to individuals charges the 5% itself once registered.
+**Decision case for the NT$31,500 foreign service in Example 4**
+
+Buyer A is a Section 1 general taxpayer using the service solely for taxable supplies and pays NT$0 under art. 36. Buyer B makes taxable and exempt sales. With an illustrative MOF proportion of 40%, Buyer B pays NT$31,500 × 5% × 40% = NT$630. A wholly exempt buyer or a business outside Section 1 pays the full NT$1,575.
 
 ```oa-check
 name: TW 2026 art. 36 tax on a foreign service, fully taxable vs partly exempt buyer
@@ -525,9 +519,9 @@ expected:
 #### Refusal catalogue
 
 - **R-TW-1, Small business (小規模) with input credit claims**: Small businesses (小規模營業人) are taxed on a simplified basis and cannot claim input credits. They file no return: the bureau assesses 1% of sales quarterly. This skill can compute the assessed tax but cannot process input credits for small businesses.  _(R-TW-1)_
-- **R-TW-2, Special industry taxpayers**: Banks, insurance companies, and certain financial institutions have different business tax calculation methods. Out of scope.  _(R-TW-2)_
+- **R-TW-2, Special industry taxpayers**: Banks, insurance companies and certain financial institutions have different business tax calculation methods. Out of scope.  _(R-TW-2)_
 - **R-TW-3, Partial exemption proration**: If the business makes both taxable and exempt sales and cannot clearly allocate input tax, a proration (比例扣抵) is required. Out of scope without the annual ratio, escalate to a 會計師.  _(R-TW-3)_
-- **R-TW-4, Cross-border electronic services (B2C)**: Foreign businesses providing electronic services to Taiwan consumers (B2C) must register under the special e-services regime. Out of scope for domestic filing.  _(R-TW-4)_
+- **R-TW-4, Cross-border electronic services (B2C)** registration falls outside domestic filing. Foreign suppliers with no fixed place in Taiwan must register and charge 5% when annual e-service sales to individuals in Taiwan exceed NT$600,000.  _(R-TW-4)_
 - **R-TW-5, Land transactions**: Sales of land are exempt from business tax. If this forms a significant portion of transactions, proration rules apply, escalate.  _(R-TW-5)_
 
 ### Prohibitions
@@ -535,8 +529,10 @@ expected:
 - NEVER claim input credit without a valid uniform invoice (統一發票)
 - NEVER zero-rate a service without evidence that it is export-related or used abroad (and foreign-exchange receipts)
 - NEVER allow small business taxpayers to claim input credits
-- NEVER self-assess art. 36 tax for a fully taxable general taxpayer; DO apply it to buyers with exempt sales or non-business buyers
-- NEVER classify bank interest as taxable revenue, it is exempt
+- NEVER self-assess art. 36 tax for a Chapter IV Section 1 general taxpayer using the service solely for taxable supplies. For other buyers apply Section 3.7, including the B2C exception.
+- NEVER treat a bank name or payment fee as evidence of an art. 8 exemption. Check the service and invoice.
+- NEVER reduce sales by payment handling fees.
+- NEVER claim input tax on client entertainment, staff meals or other employee perks.
 - NEVER present calculations as definitive, direct to a licensed 會計師 (CPA) for confirmation
 
 ## Completion checklist
@@ -554,7 +550,7 @@ expected:
 | Zero rate | Business Tax Act Article 7 |
 | Exemptions | Business Tax Act Articles 8-9 |
 | Uniform invoice | 統一發票使用辦法 |
-| Cross-border e-services | 財政部公告 (MoF Announcement) on B2C digital services |
+| Cross-border e-services | VAT Act arts. 2-1, 6(4), 28-1 and 36. MOF ruling on the B2C registration threshold |
 | Small business | Business Tax Act Article 13 |
 | Penalties | VAT Act arts. 45 to 52; Tax Collection Act art. 20 |
 
@@ -570,9 +566,10 @@ expected:
 - [ ] All uniform invoices issued for taxable sales
 - [ ] Export FX documentation held for zero-rated sales
 - [ ] Input tax correctly split: taxable vs. exempt vs. blocked
-- [ ] International SaaS reverse charge self-assessed where needed
+- [ ] SaaS and processor fees checked against the billing entity, invoice and art. 36 rules
+- [ ] Sales reported in full before payment handling fees
 - [ ] Prior period credit (留抵稅額) correctly carried forward
-- [ ] Vehicle and entertainment inputs correctly blocked
+- [ ] Blocked vehicle costs, entertainment and staff meals or perks excluded from input credits
 
 #### Changelog
 
@@ -583,12 +580,16 @@ expected:
 | 1.0 | 2024 | Initial release |
 | 2.0 | April 2026 | Full v2.0 rewrite: pattern library, worked examples, no inline tier tags |
 | 3.0 | 14 November 2026 | World standard: method headings, linked rates table, VAT Act articles checked, small business, art. 36, vehicle and penalty rules corrected |
+| 3.1 | 12 December 2026 | Corrected art. 36 calculations and the working paper. Clarified meal and retail credits, bank and processor fees and gross sales reporting. |
 
 ## Sources
 
 | Source | URL | Read on |
 | --- | --- | --- |
-| Value-added and Non-value-added Business Tax Act, MOF laws and regulations system. Read for arts. 2-1, 6, 7, 8, 10, 11, 13, 19, 28, 32, 33, 35, 36, 49, 50, 51, 52 | https://law-out.mof.gov.tw/LawContent.aspx?id=FL006082 | 2026-11-14 |
+| Value-added and Non-value-added Business Tax Act, Ministry of Justice. Arts. 2-1, 3, 6, 7, 8, 10, 11, 13, 14, 16, 19, 21, 24, 28, 28-1, 32, 33, 35, 36 and 49 to 52 | https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0340080 | 2026-12-12 |
+| Regulations determining non-core revenue of banks, insurers and other financial institutions, art. 3(1)(1) and (4). Agency collections, agency payments and debit and credit card handling fees | https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0380086 | 2026-12-12 |
+| MOF, National Taxation Bureau of Kaohsiung, 25 March 2026. Separate triplicate uniform invoice for the BNPL merchant service fee | https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=0e2b2d1635ff457396111f08f3103ace | 2026-12-12 |
+| National Taxation Bureau of the Northern Area (NTBNA), 20 April 2026. Third-party handling fees cannot reduce sales under VAT Act arts. 14 and 16 | https://www.ntbna.gov.tw/forum/forumResponseMain?svcId=9a0a8e7a6bb24d2cbaff2cfbff4f45aa&ewpt313UUID=bec38af9da8b41efa6e6cd43a28b197d | 2026-12-12 |
 | MOF ruling on the registration threshold for foreign e-service suppliers. Read for NT$600,000 and the former NT$480,000 | https://law-out.mof.gov.tw/LawContent.aspx?id=GL011581 | 2026-11-14 |
 | MOF news, small business thresholds raised from 1 January 2025. Read for NT$100,000 goods and NT$50,000 services | https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=4e040848cb7044ce8d2c8540bd628f5f | 2026-11-14 |
 | MOF news on small businesses and uniform invoices. Read for the NT$200,000 monthly limit and the 1% assessment | https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=90e4c55bc36d4054a5209f65e749f901 | 2026-11-14 |
@@ -598,6 +599,6 @@ Not yet confirmed: the box numbering of Form 401 as listed (taken from the old f
 
 **Disclaimer**
 
-This skill and its outputs are provided for informational and computational purposes only and do not constitute tax, legal, or financial advice. Open Accountants and its contributors accept no liability for any errors, omissions, or outcomes. All outputs must be reviewed by a qualified professional (會計師 or equivalent) before filing.
+This skill and its outputs are provided for informational and computational purposes only and do not constitute tax, legal or financial advice. Open Accountants and its contributors accept no liability for any errors, omissions or outcomes. All outputs must be reviewed by a qualified professional (會計師 or equivalent) before filing.
 
 The most up-to-date version is maintained at openaccountants.com.
