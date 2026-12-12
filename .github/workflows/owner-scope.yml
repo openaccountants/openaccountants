@@ -1,4 +1,5 @@
 # Owner scope: some owners may merge only inside their own folders.
+# A renamed file counts under its old name too, so a rename cannot move a file out of scope unseen.
 #
 # 1. Required check "owner-scope": a pull request opened by a scoped owner that changes files
 #    outside their folders fails until the approver approves that exact version.
@@ -48,12 +49,14 @@ jobs:
           if [ "$(printf '%s' "$AUTHOR" | sha256sum | cut -c1-64)" != "$SCOPED_OWNER_SHA256" ]; then
             echo "Not a scoped pull request: nothing to check."; exit 0
           fi
-          outside=$(gh api --paginate "repos/$REPO/pulls/$PR/files" -q '.[].filename' | grep -Ev "$ALLOWED" || true)
+          outside=$(gh api --paginate "repos/$REPO/pulls/$PR/files" -q '.[] | .filename, (.previous_filename // empty)' | grep -Ev "$ALLOWED" || true)
           if [ -z "$outside" ]; then
             echo "Every file is inside the owner's folders."; exit 0
           fi
+          # Reviews come oldest first; --paginate runs the filter once per page, so take the
+          # last line over all pages, not the last item of each page.
           approved=$(gh api --paginate "repos/$REPO/pulls/$PR/reviews" \
-            -q "[.[] | select(.user.login == \"$APPROVER\" and .commit_id == \"$HEAD\")] | last | .state // \"\"")
+            -q ".[] | select(.user.login == \"$APPROVER\" and .commit_id == \"$HEAD\") | .state" | tail -n 1)
           if [ "$approved" = "APPROVED" ]; then
             echo "Files outside the owner's folders, approved on this version."; exit 0
           fi
@@ -74,7 +77,7 @@ jobs:
           set -euo pipefail
           merger=$(gh api "repos/$REPO/pulls/$PR" -q '.merged_by.login')
           [ "$(printf '%s' "$merger" | sha256sum | cut -c1-64)" = "$SCOPED_OWNER_SHA256" ] || { echo "Nothing to check."; exit 0; }
-          outside=$(gh api --paginate "repos/$REPO/pulls/$PR/files" -q '.[].filename' | grep -Ev "$ALLOWED" || true)
+          outside=$(gh api --paginate "repos/$REPO/pulls/$PR/files" -q '.[] | .filename, (.previous_filename // empty)' | grep -Ev "$ALLOWED" || true)
           [ -n "$outside" ] || { echo "Inside the owner's folders."; exit 0; }
           body=$(printf '#%s changed files outside the merging owner'"'"'s folders:\n\n```\n%s\n```' "$PR" "$(echo "$outside" | head -50)")
           gh issue create -R "$REPO" --title "Owner scope: #$PR merged outside its folders" --assignee "$APPROVER" --body "$body"
