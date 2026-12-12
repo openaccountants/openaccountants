@@ -59,6 +59,7 @@ type: situation-rules
 | 401-8 | Tax payable (應納稅額 = 401-2 − 401-7) |
 | 401-9 | Excess credit carried forward (留抵稅額) |
 | 401-10 | Net payable after prior credit |
+| 74 | Full payment for foreign services (購買國外勞務), even when no tax is due. See Section 3.7. |
 
 ## Rates, bands and thresholds
 
@@ -179,13 +180,15 @@ Bank name patterns include 中華郵政 (CHUNGHWA POST BANK), 台灣銀行 (BANK
 
 #### 3.5 Food and retail
 
-VAT Act art. 19(1)(2)-(4) blocks input tax on non-business purchases, entertainment or hospitality (交際應酬用之貨物或勞務) and personal benefits for employees (酬勞員工個人之貨物或勞務). These restrictions apply even if the seller charges 5% VAT.
+VAT Act art. 19(1)(3)–(4) bars input credits for social entertainment (交際應酬), ordinary staff meals and employee welfare or personal benefits. Article 19(1)(2) excludes non-business purchases.
+
+A meal at a genuine business-review meeting (業務檢討會 or 業務會報) can qualify for input VAT credit if the facts establish a business purpose and the buyer holds a valid uniform invoice showing its 統一編號. See [MOF eTax Q&A 9321](https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-q-and-a/national/business-tax/calculation/rEJ0o8r), citing Tai-Shui Er Fa No. 7523449.
 
 | Pattern | Treatment | Rate | Notes |
 | --- | --- | --- | --- |
 | 7-ELEVEN TAIWAN, 統一超商, 全家便利商店, FAMILY MART TAIWAN, 萊爾富, HI-LIFE, OK MART | Conditional input credit | 5% | Claim only for verified taxable business supplies on a valid uniform invoice showing the buyer's 統一編號. Exclude entertainment and staff perks. |
 | 全聯福利中心, PX MART, 大潤發, RT-MART TAIWAN, 家樂福, CARREFOUR TAIWAN, 愛買, JASON'S | Conditional input credit | 5% | Check each item. Claim only for verified taxable business supplies on a valid uniform invoice showing the buyer's 統一編號. Exclude entertainment and staff perks. |
-| 餐廳, 飲食 (eat-in) | Blocked / ask (Art. 19(1)(3)-(4)) | 5% output VAT | Block client meals, staff meals and other perks. For other meals, verify the business purpose, rule out entertainment and employee perks and require a valid uniform invoice showing the buyer's 統一編號. |
+| 餐廳, 飲食 (eat-in) | Conditional input credit | 5% output VAT | Check the purpose of the meal and the invoice. Exclude social entertainment, ordinary staff meals and employee benefits. |
 
 #### 3.6 SaaS, local Taiwanese suppliers (5%)
 
@@ -205,12 +208,15 @@ Check the billing entity on the invoice for GOOGLE (Workspace, Ads, Cloud), MICR
 
 If a Taiwan entity bills the buyer, a general taxpayer can claim 5% input tax for taxable business use with a valid uniform invoice showing the buyer's 統一編號 (VAT Act arts. 19 and 33).
 
-If the foreign supplier has no fixed place of business in Taiwan, apply VAT Act art. 36. The Taiwan buyer must pay any tax due within 15 days after the end of the period in which it paid for the service.
+If the foreign supplier has no fixed place of business in Taiwan, apply VAT Act art. 36. By the 15th of the next filing period after payment, Chapter IV Section 1 buyers must report the full payment in [box 74](https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=b9c8de4604954264957d1d2c3dc96515) (營業稅申報書第74欄位) and pay any tax due. Use Form 401 for a fully taxable business or Form 403 for a mixed business. Report the payment even when the tax is zero.
+
+For a mixed business (兼營營業人), check which method it uses under the [Mixed Business Calculation Regulations](https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=G0340085) (兼營營業人營業稅額計算辦法). For a business with only taxable and exempt sales, the period's non-deductible ratio is net exempt sales ÷ total net sales, rounded down to a whole percentage. Exclude land, government bonds and securities subject to securities transaction tax from both figures (art. 3).
 
 | Buyer | Art. 36 tax on the payment |
 | --- | --- |
-| Chapter IV Section 1 general taxpayer using the service solely for taxable supplies | Exempt from paying (免予繳納). NT$0 payable. |
-| Section 1 taxpayer making both taxable and exempt sales | Self-assess 5% of the payment multiplied by the proportion prescribed by the MOF. |
+| Fully taxable Chapter IV Section 1 buyer using the service solely for taxable supplies | NT$0 payable (免予繳納). No input credit arises. |
+| Mixed buyer using the proportional deduction method (比例扣抵法, art. 6) | Payment × 5% × non-deductible ratio. |
+| Mixed buyer using the direct deduction method (直接扣抵法, arts. 8-1 and 8-2) | Use the records to separate payments by use. Pay NT$0 for exclusively taxable use and the full 5% for exclusively exempt use. Apply the non-deductible ratio to 5% of the payment only for shared taxable and exempt use. |
 | Wholly exempt buyer, buyer outside Section 1 or non-business buyer | Pay the full 5%, subject to the B2C e-services rule below. |
 
 For B2C e-services supplied to individuals in Taiwan, the foreign supplier registers and charges 5% when its annual sales to those individuals exceed NT$600,000 (arts. 2-1, 28-1 and 36).
@@ -224,7 +230,7 @@ Declare the full gross sales price, even if the processor deducts a fee before s
 | LINE PAY 手續費 | Domestic, 5% | Electronic payment handling fee |
 | 街口支付, JKOPAY 手續費 | Domestic, 5% | Electronic payment handling fee |
 | 先買後付, BNPL merchant service fees | Domestic, 5% | The provider invoices the merchant separately for the service fee (Kaohsiung NTB, 25 March 2026). |
-| STRIPE (transaction fees), PAYPAL (fees) | Art. 36 if billed by a foreign entity with no fixed place in Taiwan | NT$0 for a fully taxable general taxpayer. Partly exempt buyers pay the MOF proportion of the 5% tax. See Section 3.7. |
+| STRIPE (transaction fees), PAYPAL (fees) | Art. 36 if billed by a foreign entity with no fixed place in Taiwan | For Form 401 or 403, report the fee in box 74. Apply Section 3.7 for the buyer's status, deduction method and use. |
 
 Domestic third-party payment, e-payment and BNPL merchant fees are taxable at 5% under Chapter IV Section 1 (VAT Act arts. 10 and 14). The provider issues a triplicate uniform invoice or B2B e-invoice. A general taxpayer can claim 5% input tax for taxable business use with a valid uniform invoice showing the merchant's 統一編號 (art. 33). Article 8 does not exempt domestic or foreign payment processing fees.
 
@@ -261,11 +267,11 @@ Domestic third-party payment, e-payment and BNPL merchant fees are taxable at 5%
 
 #### 5.5 Input credit rules
 
-- Claim input tax only for taxable business use with a valid uniform invoice or other approved voucher showing the buyer's 統一編號 (art. 33). Article 19 blocks undocumented or non-business purchases, entertainment (including client meals), employee perks (including staff meals) and passenger cars for own use. A business with exempt sales apportions input tax under the MOF rules.
+- Claim input tax only for taxable business use with a valid uniform invoice or other approved voucher showing the buyer's 統一編號 (art. 33). Article 19 blocks undocumented or non-business purchases and passenger cars for own use. Apply Section 3.5 to meals, entertainment and employee benefits. Mixed businesses use proportional or direct deduction.
 
 #### 5.6 Cross-border electronic services
 
-- For **business buyers**, check the billing entity and apply Section 3.7. Article 36 exempts Chapter IV Section 1 general taxpayers from payment for services used solely for taxable supplies. Partly exempt general taxpayers pay the MOF proportion of the 5% tax.
+- For **business buyers**, check the billing entity (Section 3.7). On Form 401 or 403, report the full art. 36 payment in box 74 even if no tax is due. Under proportional deduction, mixed buyers multiply 5% of each payment by the non-deductible ratio. Under direct deduction, apply that ratio only to shared use. Pay NT$0 for taxable use only and 5% for exempt use only.
 - For **sales to individuals in Taiwan**, the foreign supplier with no fixed place in Taiwan registers and charges 5% once annual sales of those e-services exceed NT$600,000 (previously NT$480,000). See VAT Act arts. 2-1, 6(4), 28-1 and 36 and the MOF threshold ruling.
 
 #### 5.7 Small business tax (小規模營業人)
@@ -314,8 +320,18 @@ B. INPUT TAX (進項稅額)
   B5. Disallowed input (art. 19)              ___________
   B6. Net input (B4 − B5)                     ___________
 
+FOREIGN SERVICES (art. 36)
+  F1. Total payments for foreign services     ___________  (Form 401 box 74 or Form 403 box 74, even if C1 is zero)
+  F2. Non-deductible ratio if needed          ___________  (Section 3.7)
+  F3. Exempt-only payments (direct method)    ___________
+  F4. Shared payments (direct method)         ___________
+
 C. NET PAYABLE
-  C1. Art. 36 tax on foreign services         ___________  (NT$0 for fully taxable general taxpayers, MOF share for partly exempt buyers, full 5% for wholly exempt or non-Section 1 buyers)
+  C1. Art. 36 tax on foreign services         ___________
+      Fully taxable Section 1 buyer = NT$0
+      Mixed buyer, proportional deduction = F1 × 5% × F2
+      Mixed buyer, direct deduction = F3 × 5% + F4 × 5% × F2 (taxable use only = NT$0)
+      Wholly exempt or non-Section 1 business = F1 × 5%
   C2. Net tax (A2 + C1 − B6)                  ___________
   C3. Prior period credit carried forward     ___________
   C4. Net payable / (excess credit) (C2 − C3) ___________
@@ -326,7 +342,7 @@ REVIEWER FLAGS:
   [ ] Vehicle use percentage confirmed?
   [ ] Billing entity, business use and art. 36 treatment confirmed for SaaS and processor fees?
   [ ] Gross sales reconciled to payouts plus fees withheld?
-  [ ] Exempt income proration check done?
+  [ ] Mixed buyer's method, use and any required ratio confirmed?
 ```
 
 ### Section 8, Bank statement reading guide
@@ -404,7 +420,8 @@ REVIEWER FLAGS:
 **Keep the classification pending** until the buyer confirms who issued the invoice and how it uses the service. A missing Taiwan business number alone does not trigger self-assessment.
 
 - If a Taiwan entity billed the buyer, claim 5% input tax for eligible business use with a valid uniform invoice showing the buyer's 統一編號.
-- If a foreign entity with no fixed place in Taiwan billed the buyer, apply art. 36 (Section 3.7). A fully taxable general taxpayer owes NT$0. A partly exempt general taxpayer pays the MOF proportion of the 5% tax.
+- If the foreign supplier has no fixed place in Taiwan, report the full payment in box 74 of Form 401 or 403 (Section 3.7). A fully taxable Section 1 buyer owes NT$0.
+- For a mixed buyer, confirm the deduction method. With proportional deduction, multiply 5% of the payment by the non-deductible ratio. With direct deduction, verify actual use. Pay NT$0 for taxable use only, the full 5% for exempt use only and 5% × the non-deductible ratio for shared use.
 
 #### 6.4 Mixed residential/commercial property rent
 
@@ -456,9 +473,27 @@ Monthly electricity bill from Taiwan Power (Taipower). Standard 5% business tax.
 `2026/04/08  扣款  GOOGLE ASIA PACIFIC PTE  Google Ads April 2026  -31,500  NT$`
 
 **Reasoning:**
-The consultant paid NT$31,500 for Google Ads. Assume the Singapore entity that billed the consultant has no fixed place of business in Taiwan. The consultant is a Chapter IV Section 1 general taxpayer and uses the service solely for taxable supplies. VAT Act art. 36 exempts the consultant from paying business tax (免予繳納).
+Assume the Singapore supplier has no fixed place of business in Taiwan. Consider the same NT$31,500 payment for 2 buyers under VAT Act art. 36.
 
-**Classification:** NT$0 payable under art. 36. No input credit arises.
+- **Buyer A**, the consultant, is a fully taxable Chapter IV Section 1 buyer and uses the ads solely for taxable supplies. Reverse-charge tax payable is NT$0 and the input credit is NT$0. Buyer A must still report **NT$31,500 in Form 401 box 74** by the 15th of the next filing period (15 May 2026).
+- **Buyer B** uses the ads for both taxable and exempt supplies and applies the proportional deduction method. Buyer B reports **NT$31,500 in Form 403 box 74** by the same date. With an illustrative non-deductible ratio of 40%, tax payable is NT$31,500 × 5% × 40% = **NT$630**.
+
+Under the **direct deduction method**, Buyer B would still report the full payment. Buyer B would pay NT$0 for exclusively taxable use or NT$31,500 × 5% = NT$1,575 for exclusively exempt use. Only shared use would give NT$630 at the same 40% ratio.
+
+```oa-check
+name: TW 2026 art. 36 tax on a foreign service, fully taxable vs partly exempt buyer
+inputs:
+  fee: 31500
+  exempt_share: 0.40
+steps:
+  - full_rate_tax: fee * 0.05
+  - buyer_a: 0
+  - buyer_b: full_rate_tax * exempt_share
+expected:
+  full_rate_tax: 1575
+  buyer_a: 0
+  buyer_b: 630
+```
 
 #### Example 5, Blocked input (personal vehicle)
 
@@ -480,6 +515,8 @@ The bank credited NT$1,250 of deposit interest to the consultant. The consultant
 
 **Classification:** Exclude the deposit interest from the consultant's sales. No output tax arises.
 
+For Buyer A's March–April return, NT$25,000 output tax less NT$200 input tax and no prior credit leaves NT$24,800 payable. Report the NT$31,500 payment separately in box 74.
+
 ```oa-check
 name: TW 2026 bimonthly 401 return from the examples
 inputs:
@@ -496,31 +533,13 @@ expected:
   payable: 24800
 ```
 
-**Decision case for the NT$31,500 foreign service in Example 4**
-
-Buyer A is a Section 1 general taxpayer using the service solely for taxable supplies and pays NT$0 under art. 36. Buyer B makes taxable and exempt sales. With an illustrative MOF proportion of 40%, Buyer B pays NT$31,500 × 5% × 40% = NT$630. A wholly exempt buyer or a business outside Section 1 pays the full NT$1,575.
-
-```oa-check
-name: TW 2026 art. 36 tax on a foreign service, fully taxable vs partly exempt buyer
-inputs:
-  fee: 31500
-  exempt_share: 0.40
-steps:
-  - full_rate_tax: fee * 0.05
-  - buyer_a: 0
-  - buyer_b: fee * 0.05 * exempt_share
-expected:
-  full_rate_tax: 1575
-  buyer_b: 630
-```
-
 ## When to refuse or refer
 
 #### Refusal catalogue
 
 - **R-TW-1, Small business (小規模) with input credit claims**: Small businesses (小規模營業人) are taxed on a simplified basis and cannot claim input credits. They file no return: the bureau assesses 1% of sales quarterly. This skill can compute the assessed tax but cannot process input credits for small businesses.  _(R-TW-1)_
 - **R-TW-2, Special industry taxpayers**: Banks, insurance companies and certain financial institutions have different business tax calculation methods. Out of scope.  _(R-TW-2)_
-- **R-TW-3, Partial exemption proration**: If the business makes both taxable and exempt sales and cannot clearly allocate input tax, a proration (比例扣抵) is required. Out of scope without the annual ratio, escalate to a 會計師.  _(R-TW-3)_
+- **R-TW-3, Partial exemption**. Refer to a 會計師 if the method is unclear, the records do not support direct deduction or a required period or annual ratio is missing.  _(R-TW-3)_
 - **R-TW-4, Cross-border electronic services (B2C)** registration falls outside domestic filing. Foreign suppliers with no fixed place in Taiwan must register and charge 5% when annual e-service sales to individuals in Taiwan exceed NT$600,000.  _(R-TW-4)_
 - **R-TW-5, Land transactions**: Sales of land are exempt from business tax. If this forms a significant portion of transactions, proration rules apply, escalate.  _(R-TW-5)_
 
@@ -529,10 +548,10 @@ expected:
 - NEVER claim input credit without a valid uniform invoice (統一發票)
 - NEVER zero-rate a service without evidence that it is export-related or used abroad (and foreign-exchange receipts)
 - NEVER allow small business taxpayers to claim input credits
-- NEVER self-assess art. 36 tax for a Chapter IV Section 1 general taxpayer using the service solely for taxable supplies. For other buyers apply Section 3.7, including the B2C exception.
+- Do not omit a foreign-service payment from box 74 because no tax is due. Apply Section 3.7 to mixed buyers and check the B2C exception.
 - NEVER treat a bank name or payment fee as evidence of an art. 8 exemption. Check the service and invoice.
 - NEVER reduce sales by payment handling fees.
-- NEVER claim input tax on client entertainment, staff meals or other employee perks.
+- Exclude ordinary staff meals, employee welfare or personal benefits and social entertainment. Assess genuine business-review meals on the facts (Section 3.5).
 - NEVER present calculations as definitive, direct to a licensed 會計師 (CPA) for confirmation
 
 ## Completion checklist
@@ -556,7 +575,7 @@ expected:
 
 #### Known gaps
 
-- Partial exemption proration (exempt income > de minimis), escalate to 會計師
+- Refer unresolved mixed-use allocations or missing ratios to a 會計師
 - Financial institution special calculation, escalate
 - Non-resident B2C e-service registration, out of scope
 - Land transaction exemption interaction, verify with 會計師
@@ -566,10 +585,10 @@ expected:
 - [ ] All uniform invoices issued for taxable sales
 - [ ] Export FX documentation held for zero-rated sales
 - [ ] Input tax correctly split: taxable vs. exempt vs. blocked
-- [ ] SaaS and processor fees checked against the billing entity, invoice and art. 36 rules
+- [ ] SaaS and processor fees checked against the billing entity and invoice. Full art. 36 payments reported in box 74 on Form 401 or 403 and tax calculated separately
 - [ ] Sales reported in full before payment handling fees
 - [ ] Prior period credit (留抵稅額) correctly carried forward
-- [ ] Blocked vehicle costs, entertainment and staff meals or perks excluded from input credits
+- [ ] Blocked vehicle costs, social entertainment, ordinary staff meals and employee benefits excluded. Business-review meals supported by the facts and a valid invoice
 
 #### Changelog
 
@@ -587,6 +606,10 @@ expected:
 | Source | URL | Read on |
 | --- | --- | --- |
 | Value-added and Non-value-added Business Tax Act, Ministry of Justice. Arts. 2-1, 3, 6, 7, 8, 10, 11, 13, 14, 16, 19, 21, 24, 28, 28-1, 32, 33, 35, 36 and 49 to 52 | https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0340080 | 2026-12-12 |
+| MOF, National Taxation Bureau of the Central Area, 10 July 2026. Box 74 reporting and payment deadline for cross-border electronic services | https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=b9c8de4604954264957d1d2c3dc96515 | 2026-12-12 |
+| Regulations for Computation of Business Tax by Dual-Status Business Entities (兼營營業人營業稅額計算辦法), arts. 3, 6, 8-1 and 8-2. Non-deductible ratio, proportional deduction and direct deduction | https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=G0340085 | 2026-12-12 |
+| MOF, business tax e-filing directions, points 21 and 23. Forms 401 and 403 and the whole percentage used for the annual adjustment | https://law-out.mof.gov.tw/LawContent.aspx?id=GL009478 | 2026-12-12 |
+| MOF eTax Q&A 9321, citing Tai-Shui Er Fa No. 7523449. Input tax on business-review meeting meals | https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-q-and-a/national/business-tax/calculation/rEJ0o8r | 2026-12-12 |
 | Regulations determining non-core revenue of banks, insurers and other financial institutions, art. 3(1)(1) and (4). Agency collections, agency payments and debit and credit card handling fees | https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0380086 | 2026-12-12 |
 | MOF, National Taxation Bureau of Kaohsiung, 25 March 2026. Separate triplicate uniform invoice for the BNPL merchant service fee | https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=0e2b2d1635ff457396111f08f3103ace | 2026-12-12 |
 | National Taxation Bureau of the Northern Area (NTBNA), 20 April 2026. Third-party handling fees cannot reduce sales under VAT Act arts. 14 and 16 | https://www.ntbna.gov.tw/forum/forumResponseMain?svcId=9a0a8e7a6bb24d2cbaff2cfbff4f45aa&ewpt313UUID=bec38af9da8b41efa6e6cd43a28b197d | 2026-12-12 |
@@ -595,7 +618,7 @@ expected:
 | MOF news on small businesses and uniform invoices. Read for the NT$200,000 monthly limit and the 1% assessment | https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=90e4c55bc36d4054a5209f65e749f901 | 2026-11-14 |
 | Taipei National Taxation Bureau, surcharge calculation. Read for 1% per 3 days and the 10% cap | https://www.ntbt.gov.tw/singlehtml/2dbb2b6ec3714b469267299f687be37c?cntId=6047d2df3fb144a6abb413dd828da9b7 | 2026-11-14 |
 
-Not yet confirmed: the box numbering of Form 401 as listed (taken from the old file, not checked against the 2026 form); the MOF proportion rules for art. 36 buyers with exempt sales (the 40% in the decision case is illustrative); the bank statement patterns and supplier list (practice guidance, not law); the red flag thresholds (internal review heuristics).
+Not yet confirmed: the Form 401 box numbers in Section 1 other than box 74, the bank statement patterns and supplier list (practice guidance) and the red flag thresholds (internal review heuristics).
 
 **Disclaimer**
 
