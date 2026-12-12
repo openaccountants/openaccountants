@@ -165,7 +165,7 @@
 | [Pakistan](pakistan/) | Needs writing | 20 | 19 |
 | [Palau](palau/) | Needs writing | 2 | 2 |
 | [Papua New Guinea](papua-new-guinea/) | Needs writing | 6 | 6 |
-| [Philippines](philippines/) | Needs writing | 7 | 5 |
+| [Philippines](philippines/) | Needs writing | 7 | 7 |
 | [Pitcairn](pitcairn/) | Needs writing | 1 | 1 |
 | [Samoa](samoa/) | Needs writing | 6 | 6 |
 | [Singapore](singapore/) | Needs writing | 11 | 11 |
