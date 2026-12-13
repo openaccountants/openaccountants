@@ -44,9 +44,13 @@ Do not calculate from this entry. Stop if a required guide is unavailable or the
 
 ## Sources
 
-Use the application provisions as well as the commencement table. Both Acts were read on 13 December 2026.
+Check the application provisions as well as the commencement table.
 
-- [Treasury Laws Amendment (Tax Reform No. 1) Act 2026, schedules 1 to 4](https://www.legislation.gov.au/C2026A00049/asmade/2026-06-26/text/original/epub/OEBPS/document_1/document_1.html) for capital gains, rental deductions, the offset and the standard deduction.
-- [Treasury Laws Amendment (Tax Reform No. 2) Act 2026, schedules 1, 2 and 4](https://www.legislation.gov.au/C2026A00071/asmade/text) for loss carry back, the asset write-off and rental amendments.
+| Official source | Topics to check | Read on |
+|---|---|---|
+| [Treasury Laws Amendment (Tax Reform No. 1) Act 2026, schedules 1 to 4](https://www.legislation.gov.au/C2026A00049/asmade/2026-06-26/text/original/epub/OEBPS/document_1/document_1.html) | Capital gains, rental deductions, the working Australians tax offset and the standard deduction | 2026-12-13 |
+| [Treasury Laws Amendment (Tax Reform No. 2) Act 2026, schedules 1, 2 and 4](https://www.legislation.gov.au/C2026A00071/asmade/text) | Loss carry back, the asset write-off and rental amendments | 2026-12-13 |
+
+Not yet confirmed: none for the routing steps. Verify the client's eligibility and effective dates in the detailed guides before giving advice.
 
 > Contributed by Ryan Duguid.
