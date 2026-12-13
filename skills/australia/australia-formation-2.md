@@ -45,19 +45,20 @@ Stop if the detailed guide, consents or evidence of authority are missing. Do no
 
 | Official source | Provisions checked | Read on |
 |---|---|---|
-| [ATO, business structures](https://www.ato.gov.au/businesses-and-organisations/starting-registering-or-closing-a-business/starting-your-own-business/business-structures-key-tax-obligations) | Who operates the business, liability and tax obligations | 2026-12-13 |
-| [Australian Government, company structure](https://business.gov.au/planning/business-structures-and-types/business-structures/company) | Unpaid share amounts and director exposure | 2026-12-13 |
-| [ASIC, register a foreign company](https://www.asic.gov.au/for-business-and-companies/foreign-companies/register-a-foreign-company-in-australia) | Form 402, local agent and registration number | 2026-12-13 |
+| [ATO, business structures](https://www.ato.gov.au/businesses-and-organisations/starting-registering-or-closing-a-business/starting-your-own-business/business-structures-key-tax-obligations) | Read for ‘Company’ and ‘Trust’, including director exposure and a corporate trustee | 2026-12-13 |
+| [Australian Government, company structure](https://business.gov.au/planning/business-structures-and-types/business-structures/company) | Read for a member’s obligation on partly paid shares | 2026-12-13 |
+| [ASIC, becoming a company director](https://www.asic.gov.au/for-business-and-companies/small-business-director-essentials/becoming-a-company-director) | Read for guarantees, insolvent trading and director penalties | 2026-12-13 |
+| [ASIC, register a foreign company](https://www.asic.gov.au/for-business-and-companies/foreign-companies/register-a-foreign-company-in-australia) | Read for the subsidiary distinction, Form 402, local agent and registration number | 2026-12-13 |
 | [Corporations Act 2001, volume 1](https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub/OEBPS/document_1/document_1.html) | Sections 113 to 119, 168 to 169, 201A to 201D and 204A to 204C on registration, members and officeholders | 2026-12-13 |
 | [Corporations Act 2001, sections 738G and 738H](https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub/OEBPS/document_3/document_3.html) | Separate company eligibility test when making a CSF offer | 2026-12-13 |
-| [ABRS, who needs a director ID](https://www.abrs.gov.au/director-identification-number/who-needs-apply-and-when) | New appointments and timing | 2026-12-13 |
-| [ABRS, apply for a director ID](https://www.abrs.gov.au/director-identification-number/apply-director-identification-number) | Personal application | 2026-12-13 |
-| [ASIC, register a company](https://www.asic.gov.au/for-business-and-companies/companies/register-a-company) | Names, consents, share structure, BRS exclusions and confirmation | 2026-12-13 |
-| [ABR, applying for an ABN](https://www.abr.gov.au/business-super-funds-charities/applying-abn) | Entitlement and verification | 2026-12-13 |
-| [ATO, registering for GST](https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/registering-for-gst) | Current and projected turnover, passenger travel and voluntary registration | 2026-12-13 |
-| [ATO, PAYG withholding](https://www.ato.gov.au/businesses-and-organisations/starting-registering-or-closing-a-business/starting-your-own-business/registration-obligations-for-businesses/work-out-which-registrations-you-need/taxation-registrations/pay-as-you-go-withholding) | When to register | 2026-12-13 |
-| [ATO, Payday Super](https://www.ato.gov.au/businesses-and-organisations/super-for-employers/about-payday-super) | Qualifying earnings, fund receipt and exceptions from 1 July 2026 | 2026-12-13 |
-| [ASIC, company annual review](https://www.asic.gov.au/for-business-and-companies/companies/company-annual-review) | Payment date, changes and solvency | 2026-12-13 |
+| [ABRS, who needs a director ID](https://www.abrs.gov.au/director-identification-number/who-needs-apply-and-when) | Read for ‘When you need to apply’ and extensions of time | 2026-12-13 |
+| [ABRS, apply for a director ID](https://www.abrs.gov.au/director-identification-number/apply-director-identification-number) | Read for personal application and proof of identity | 2026-12-13 |
+| [ASIC, register a company](https://www.asic.gov.au/for-business-and-companies/companies/register-a-company) | Read for ‘Reserving a name’, written consents and ‘When you cannot use BRS to register a company’ | 2026-12-13 |
+| [ABR, applying for an ABN](https://www.abr.gov.au/business-super-funds-charities/applying-abn) | Read for ‘How to apply and reapply’ and evidence of entitlement | 2026-12-13 |
+| [ATO, registering for GST](https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/registering-for-gst) | Read for ‘Working out your GST turnover’, passenger travel and voluntary registration | 2026-12-13 |
+| [ATO, PAYG withholding](https://www.ato.gov.au/businesses-and-organisations/starting-registering-or-closing-a-business/starting-your-own-business/registration-obligations-for-businesses/work-out-which-registrations-you-need/taxation-registrations/pay-as-you-go-withholding) | Read for ‘When to register’ and the first payment | 2026-12-13 |
+| [ATO, Payday Super](https://www.ato.gov.au/businesses-and-organisations/super-for-employers/about-payday-super) | Read for qualifying earnings, fund receipt and exceptions from 1 July 2026 | 2026-12-13 |
+| [ASIC, company annual review](https://www.asic.gov.au/for-business-and-companies/companies/company-annual-review) | Read for obligations 1 to 3 on payment, changes and solvency | 2026-12-13 |
 | [Corporations Act 2001, volume 2](https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub/OEBPS/document_2/document_2.html) | Sections 286, 292, 301, 347A and 347B on records, reporting, audit and solvency | 2026-12-13 |
 
 Not yet confirmed: the founders' eligibility, chosen structure, registration outcomes and first filing dates depend on their records and the regulators' responses.
