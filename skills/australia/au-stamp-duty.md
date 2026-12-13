@@ -59,7 +59,7 @@ For a South Australian transaction, classify the land **before** applying the sc
 
 Select the schedule for the property and purchaser. For NSW residential land above the applicable premium threshold, use the premium row in place of the ordinary top row for a wholly qualifying property. Check apportionment first. Use one row for each applicable calculation. The Queensland home scale replaces the general scale only for a qualifying home. Each band runs above the preceding limit up to and including the stated upper limit. Apply a marginal charge only to the excess specified. Where the source charges for each $100 or part, count a part as another unit. Keep full precision and apply the local rounding and minimum rules. Check the authority's calculator for fractional amounts, premium rates and mixed use.
 
-| Schedule | Upper limit | Duty | Source |
+| Schedule | Upper limit | Duty rate or amount | Source |
 | --- | --- | --- | --- |
 | NSW | $18,000 | $1.25 per $100 or part of the whole value, minimum $20 | [Scale](https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/understanding-transfer-duty/calculate-transfer-duty) |
 | NSW | $38,000 | $225 plus $1.50 per $100 or part over $18,000 | [Scale](https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/understanding-transfer-duty/calculate-transfer-duty) |
