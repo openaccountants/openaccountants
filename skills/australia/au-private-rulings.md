@@ -2,7 +2,7 @@
 name: au-private-rulings
 description: >
   Use this guide to prepare an Australian private ruling application under Division
-  359 of Schedule 1 to the Taxation Administration Act 1953, on the law at 2 November
+  359 of Schedule 1 to the Taxation Administration Act 1953, on the law at 14 December
   2026 (the 2026-27 income year), for individuals, companies, trusts and super funds.
   Covers whether a private ruling fits, the scheme description and fact-to-document
   matrix, neutral yes-or-no questions, contentions, the ruling period and binding
@@ -13,122 +13,166 @@ jurisdiction: AU
 category: international
 type: filing-howto
 tax_year: 2026
-tax_year_notes: "2026-27"
+tax_year_notes: "2026-27. Federal law and ATO guidance checked to 14 December 2026. Confirm later changes before using the hypothetical 2027 dates."
 tier: 2
-last_updated: 2026-11-11
-version: 0.1
+last_updated: 2026-12-14
+version: "0.2"
 license: FSL-1.1-ALv2
 depends_on:
   - workflow-base
 ---
 
-# Australian Private Ruling Applications v0.1
+# Australian private ruling applications
 
 > **General reference only.** This skill is general tax/accounting reference material for AI-assisted workflows. It has not been reviewed for any specific person's facts, documents, elections, deadlines, residency, filing status, or local procedures. Do not rely on it to file, pay, amend, or take a tax position without review by a qualified professional in the relevant jurisdiction.
 
-## Scope
+## Scope and who this is for
 
-This guide prepares a draft private ruling application for a registered agent to review, sign and lodge, and explains what happens after lodgment. It loads on top of `workflow-base`.
+Prepare the draft, evidence schedule and deadline calculations for the applicant and registered agent. Use `workflow-base`. A private ruling records how the Commissioner considers a relevant provision applies, or would apply, to a specified person and scheme. **Identify the person, facts, question and period separately.** A ruling about one taxpayer's arrangements does not clear a different transaction.
 
-**Covered:** whether a private ruling is the right product (ss 357-55, 359-5 and 359-35 of Schedule 1 to the *Taxation Administration Act 1953* (TAA)); the scheme description, entity map, questions and contentions; the application requirements (s 359-10 and the ATO form); a ruling's contents, period and binding effect (ss 357-60 to 357-80, 359-20, 359-25, 359-30); revised rulings (s 359-55); the delay notice (s 359-50); and the right to object against a ruling or a delay (ss 359-50(3), 359-60, 359-65, 359-70, 14ZVA).
+Use Divisions 357 and 359 of Schedule 1 to the *Taxation Administration Act 1953* (TAA) and Part IVC, compilation 228 from 27 November 2026. Check the version for the actual event. The scope is written private rulings for individuals, companies, trusts and super funds. Refer public and oral ruling requests, GST, other indirect tax, excise and Pillar Two questions separately.
 
-**Not covered (routed elsewhere):**
-
-- Objections themselves, including lodgment periods, extensions of time and review or appeal: `au-objections`.
-- Correcting a lodged return: `au-amending-individual-income-tax-return-period` for an individual; for a company, trust or fund, its own topic guide, or an objection against the assessment through `au-objections`.
-- Penalties, reasonable care and reasonably arguable positions: `au-lodgment-deadlines-penalties`.
-- The substantive tax answer to each question: the topic guide (for example `au-capital-gains`, `au-div7a` or `au-trust-distributions`).
-- Public rulings, oral rulings, and GST, other indirect tax and excise rulings, which have their own rules (refusals below).
-
-**Period coverage.** Law as at 2 November 2026: TAA compilation 227 (in force from 1 October 2026). The Federal Register lists later TAA compilations from 1 July 2027 that were not yet published when read; recheck before relying on this guide after that date.
+- For the tax analysis use the applicable topic guide, such as `au-capital-gains`, `au-div7a` or `au-trust-distributions`. Check current legislation and decisions for that question.
+- For a correction check `au-amending-individual-income-tax-return-period` or the entity's return guide. Preserve any objection rights under `au-objections` immediately. Use `au-lodgment-deadlines-penalties` for deadlines, interest, care and penalties.
+- Leave the decision to apply, representations, declaration, signature and lodgment to the applicant and agent. Refer disputed positions, review and litigation to appropriate advisers.
 
 ## Ask the client first
 
-1. The arrangement, step by step, with each date, amount and party, and whether it has begun. A signed contract means the scheme has begun (s 357-80).
-2. The documents that evidence it: contracts, deeds, loan agreements, valuations, minutes and financial statements.
-3. Every related entity, its relationship to the applicant and its role, and which of them the ruling should cover.
-4. The income years or other periods to be covered, and whether an assessment already exists for any of them.
-5. The questions the applicant wants answered and its view of each answer.
-6. Earlier ATO audits, reviews, rulings, advice or objections on the issue, with reference numbers and dates.
-7. The agent's authority to act and registered agent number, and how the application will be lodged.
+1. Who wants protection, in what capacity and for which dates or income years? Identify every entity and its role, the representative's authority, registered agent details and intended lodgment channel.
+2. Describe the arrangement step by step. Get the parties, amounts, dates and status of each step. Which contracts require the scheme, when were they entered into and what has actually occurred?
+3. Obtain the contracts, deeds, variations, minutes, loans, guarantees, security, valuations, accounts and correspondence. Identify conflicting versions, missing evidence and assumptions.
+4. What specific provision and question does the applicant want addressed? What is the applicant's answer and why? Record contrary evidence and authorities.
+5. Has the Australian Taxation Office (ATO) considered the issue? Get assessment notices, audits, reviews, earlier advice, rulings, objections, pending applications and reference numbers for each period.
+6. If already lodged, when was the application made and received? Obtain the original submission, communications, all information requests and responses, valuation referral records, any decision, edited version and proof of delivery.
 
 ## The method, step by step
 
-### Key figures
+### 1. Test whether a ruling fits
 
-Every figure below was read on 2 November 2026 in TAA Schedule 1, compilation 227, unless another source is named; full URLs are in Sources.
+Start with sections 357-55 and 359-5. Match each question to a provision administered by the Commissioner about a listed subject. Examples include income tax, Medicare levy, fringe benefits tax, franking tax, withholding tax and administration or collection of those taxes. Check the exact provision for a super fund. Do not assume every regulatory issue is covered.
 
-| Item | Value | Source |
-| --- | --- | --- |
-| Delay notice | The applicant may give written notice requiring the ruling if, at the end of 60 days after the application was made, the Commissioner has neither made the ruling nor declined to make it | s 359-50(1) ([TAA 1953, compilation 227, Sch 1 Divs 357 and 359](https://www.legislation.gov.au/C1953A00001/2026-10-01/2026-10-01/text/original/epub/OEBPS/document_3/document_3.html)) |
-| Extensions of the 60 days | Extended by the days from a request for further information to its receipt, from notice of proposed assumptions to the applicant's response, from notice of third-party information to the applicant's response, and from notice of a valuation referral to notice that the valuer has finished, where the request or notice is given during the 60 day period; overlapping periods count once | s 359-50(2) ([TAA 1953, compilation 227, Sch 1 Divs 357 and 359](https://www.legislation.gov.au/C1953A00001/2026-10-01/2026-10-01/text/original/epub/OEBPS/document_3/document_3.html)) |
-| Objection for delay | If the ruling is not made within 30 days of the notice and has not been declined, the applicant may object under Part IVC, lodging a draft private ruling with the objection | s 359-50(3)-(4) ([TAA 1953, compilation 227, Sch 1 Divs 357 and 359](https://www.legislation.gov.au/C1953A00001/2026-10-01/2026-10-01/text/original/epub/OEBPS/document_3/document_3.html)) |
-| Default period of a ruling | No start time: applies from when made. No end time (other than an indirect tax or excise ruling): ceases at the end of the income year or other accounting period in which it started to apply | s 359-25(3)-(4) ([TAA 1953, compilation 227, Sch 1 Divs 357 and 359](https://www.legislation.gov.au/C1953A00001/2026-10-01/2026-10-01/text/original/epub/OEBPS/document_3/document_3.html)) |
-| Objection against a ruling | Available if dissatisfied, but not once there is an assessment for the income year or other period the ruling relates to, not once withholding tax or mining withholding tax the ruling relates to has become due and payable, and not for an excise ruling once the Commissioner has made a reviewable decision about the duty on those goods | s 359-60(1), (3) ([TAA 1953, compilation 227, Sch 1 Divs 357 and 359](https://www.legislation.gov.au/C1953A00001/2026-10-01/2026-10-01/text/original/epub/OEBPS/document_3/document_3.html)) |
-| Obligations continue | Applying for a ruling or objecting against one does not affect the obligation to lodge a return, or the Commissioner's power to assess | s 357-125; ATO, Applying for a private ruling ([TAA 1953, compilation 227, Sch 1 Divs 357 and 359](https://www.legislation.gov.au/C1953A00001/2026-10-01/2026-10-01/text/original/epub/OEBPS/document_3/document_3.html)) |
+Check existing published rulings and guidance first. A proposed transaction can qualify if its facts are reasonably certain. Do not ask the ATO to rule on a hypothetical arrangement. For a complex scheme consider early engagement. For an anti-avoidance question refer the full facts, commercial purpose, documents, intended implementation and alternatives for specialist review.
 
-### Step 1: Confirm a private ruling is the right product
+The Commissioner normally has to make a ruling on a valid application. Record any reason for declining under sections 359-35, 357-105 and 357-110.
 
-1. Each question must concern how a 'relevant provision' applies to the applicant in relation to a specified scheme (s 359-5). The relevant provisions are those listed in s 357-55, including tax, Medicare levy, FBT, franking tax, withholding tax and their administration.
-2. The scheme must be real. If it is a proposal, its facts must still be reasonably certain; the ATO does not rule on hypothetical situations (ATO, Applying for a private ruling).
-3. Record any ground on which the Commissioner may decline: prejudice to or undue restriction of the administration of a taxation law; a matter already being, or already, considered for the applicant (for example in an audit); certain Pillar Two (Australian IIR/UTPR or DMT tax) questions; how a power would be exercised where the Commissioner has decided or decides whether to exercise it (s 359-35(2)-(3)); further information not given within a reasonable time (s 357-105(2)); and a ruling whose correctness would depend on assumptions about a future event or other matter (s 357-110(1)).
-4. If an assessment already exists for a period, the applicant cannot later object against a ruling for that period (s 359-60(3)(a)). The same bar applies once withholding tax or mining withholding tax the ruling relates to has become due and payable (s 359-60(3)(b)), and to an excise ruling once the Commissioner has made a reviewable decision about the duty on those goods (s 359-60(3)(c)). Consider an amendment or objection instead and route it.
-5. Disclose every earlier ruling on the matter. If a later private ruling is inconsistent with an earlier private ruling, the earlier one is taken not to have been made only if the Commissioner was told about it when the later ruling was applied for; otherwise the later one is taken not to have been made (s 357-75(1) item 2).
+- Making the ruling would prejudice or unduly restrict the administration of a taxation law. Check whether the transaction is seriously contemplated and whether a ruling could have any practical effect.
+- The same matter for this taxpayer is or has been considered, including an audit, earlier objection or assessment addressing that issue. Check whether the Commissioner has decided or decides whether to exercise the relevant power instead of ruling on its exercise.
+- The applicant fails to supply necessary information within a reasonable time, or correctness would depend on assumptions. The ATO also identifies refusal to pay necessary valuation costs.
+- For Australian IIR/UTPR or domestic minimum tax, the special ground includes a finding that compliance with the request would be unreasonable. Refer the issue.
 
-### Step 2: Describe the scheme from the documents
+**If the period is assessed**, separate eligibility to ask from the ability to object. An assessment for that period bars a ruling objection for it. The ATO may also decline to address a matter already considered. Check amendment and assessment objection deadlines before more work. A favourable ruling does not automatically amend the assessment.
 
-Describe all material facts, transaction dates and the other parties actively involved, without opinion or contested statements (ATO, How to complete the private ruling application form). The ruling will not apply if what is done differs substantially from what was described (ATO, Applying for a private ruling). Build a fact-to-document matrix: every transaction, balance, loan, guarantee, security and related-party dealing that the documents show appears in the facts, or in an exceptions list with the reason it is left out. Add no fact the documents do not support. Include an assumption only where an issue requires a fact that cannot be verified with reasonable certainty, and state why (ATO form guidance).
+### 2. Reconcile facts and applicants
 
-### Step 3: Map the entities
+Describe the actual or proposed scheme without conclusions disguised as facts. Match each transaction, balance, obligation and related-party dealing to a dated document. Include the relevant extracts. Compare the narrative with the financial statements and attachments. Explain each excluded item and have the reviewer decide doubtful relevance. Pause if the documents conflict. The ruling may not apply if the actual scheme differs materially.
 
-Record each taxpayer the ruling should cover; the form allows several (ATO form guidance, Section A). A ruling given to the trustee of a trust about the trust's affairs also applies to the beneficiaries (unless it is an indirect tax or excise ruling) and to a replacement trustee (s 359-30).
+Keep facts, submissions and assumptions separate. Include an assumption only where the issue requires a fact that cannot be verified with reasonable certainty. Explain why, what was checked and how a different answer would affect the result. Never use an assumption to hide an available fact.
 
-### Step 4: Frame the questions
+The taxpayer, an agent or legal personal representative may apply under section 359-10. Check the public officer for a company, the relevant partner for a partnership and the trustee for a trust. List each taxpayer requiring advice and identify the entity to which each proposed answer should apply. The form accommodates multiple taxpayers.
 
-Write one issue per question, structured for a yes or no answer, naming the provision where the application gives its own reasoning (ATO form guidance, Section D). Test each question for a premise that assumes the answer or a disputed fact, such as a question that treats a payment as capital when its character is the issue. Rewrite it neutrally or add a preliminary question, and tie each question to the facts and provisions it depends on.
+Under section 359-30 a ruling given to or for a trustee **about the trust's affairs** also applies to a replacement trustee and, outside indirect tax and excise, to beneficiaries. Identify those affected. For a beneficiary's separate transaction, assess that beneficiary's need for a ruling in their own right.
 
-### Step 5: Draft the contentions
+### 3. Frame the questions and contentions
 
-For each question give the proposed answer, a short statement of the decision and detailed reasoning that starts with the legislation, case law and the Commissioner's published views and applies them to the stated facts (ATO form guidance, Section D). Record any contrary view. The substantive analysis comes from the topic guide.
+Number each question. Ask about one issue in a form that permits a yes or no answer. Give the taxpayer, period, transaction, facts and provision. Test for a hidden premise that decides the question in advance. Split out any necessary preliminary question. Check related tax consequences even if the first answer is yes.
 
-### Step 6: Record the period and binding effect
+For a professional submission identify the specific provisions and give the results of research and the proposed answers. For each, state the conclusion briefly and then apply the legislation, relevant cases and published ATO views to the facts. Explain opposing views. The form also allows a facts-based application. A non-professional applicant need not supply legislative references. Match the level of detail to the application and the applicant's role.
 
-- State the periods the ruling should cover (s 359-25; ATO form guidance, Section C).
-- A ruling binds the Commissioner where it applies to the entity and the entity relies on it by acting, or omitting to act, in accordance with it (s 357-60(1)). The entity may stop relying on it, and rely on it again, subject to time limits (s 357-65). The Commissioner may apply the law instead where that is more favourable (s 357-70).
-- The ruling must state that it is a private ruling, identify the entity, and specify the scheme and the relevant provision (s 359-20). It covers only that scheme.
-- The Commissioner may revise a ruling (other than an indirect tax or excise ruling) only before the scheme has begun and, if the ruling relates to a period, before that period has begun (s 359-55(1)).
+### 4. Check the application and declarations
 
-### Step 7: Check the application before the agent signs
+Use the current approved form under section 359-10. Check [NAT 74957](https://www.ato.gov.au/forms-and-instructions/private-ruling-application-form) and topic-specific forms such as non-commercial losses. The ATO accepts a letter containing the required information. Check all applicable requirements, including the declaration and channel. Lodge separately from a return. Under section 357-125 ordinary obligations, including returns, activity statements and payments, continue during the application or objection. The Commissioner can still assess or amend.
 
-- The application must be in the approved form (s 359-10(2)). The ATO's private ruling application form or a letter containing the same information may be used (ATO, Applying for a private ruling).
-- Check each section of the form: taxpayer details for each taxpayer covered; contact details, with the registered agent number and practice name for a tax professional; earlier ATO interactions with reference numbers; the subject and periods; the questions, facts, assumptions, provisions and reasoning; and the declaration, which is signed for fax or post lodgment and typed for online lodgment (ATO form guidance, Sections A to F).
-- Lodge separately from any tax return; returns and activity statements remain due on their usual dates (ATO, Applying for a private ruling).
-- Mark each item present, missing or for the agent to decide. Whether to apply, the final facts and questions, the declaration, signing and lodgment are for the agent and the applicant.
+| Form section | What to verify | Source |
+|---|---|---|
+| A | Each taxpayer, capacity, identifiers and relevant registration details. Keep these in the secure application. | [Taxpayer details](https://www.ato.gov.au/about-ato/ato-advice-and-guidance/ato-advice-products-rulings/early-engagement-for-advice/applying-for-a-private-ruling/reference-guide-for-private-rulings/how-to-complete-the-private-ruling-application-form) |
+| B | Contact details, authority, lodgment method, practitioner number and practice name. | [Contact details](https://www.ato.gov.au/about-ato/ato-advice-and-guidance/ato-advice-products-rulings/early-engagement-for-advice/applying-for-a-private-ruling/reference-guide-for-private-rulings/how-to-complete-the-private-ruling-application-form) |
+| C | Audit references and officer if known, previous advice dates and references, earlier rulings, subject and periods. | [Application details](https://www.ato.gov.au/about-ato/ato-advice-and-guidance/ato-advice-products-rulings/early-engagement-for-advice/applying-for-a-private-ruling/reference-guide-for-private-rulings/how-to-complete-the-private-ruling-application-form) |
+| D | Numbered questions, facts, assumptions and reasons, attachments, arguments and provisions. | [Application content](https://www.ato.gov.au/about-ato/ato-advice-and-guidance/ato-advice-products-rulings/early-engagement-for-advice/applying-for-a-private-ruling/reference-guide-for-private-rulings/how-to-complete-the-private-ruling-application-form) |
+| E | Correct signatory and declaration. Sign for fax or post. Type the name for the indicated online services. | [Declaration](https://www.ato.gov.au/about-ato/ato-advice-and-guidance/ato-advice-products-rulings/early-engagement-for-advice/applying-for-a-private-ruling/reference-guide-for-private-rulings/how-to-complete-the-private-ruling-application-form) |
+| F | Current lodgment channel. For a tax agent check Online services for agents or SBR-enabled software. Confirm filing and retain the receipt. | [How to lodge](https://www.ato.gov.au/about-ato/ato-advice-and-guidance/ato-advice-products-rulings/early-engagement-for-advice/applying-for-a-private-ruling) |
 
-### Step 8: After lodgment (information for the reviewer)
+For an agent application, obtain the taxpayer's written declaration of authority and accuracy before submission. Check the agent's declaration confirming preparation from the information supplied, the taxpayer's declaration and authority. The taxpayer generally keeps the declaration or a copy for 5 years after making it unless an applicable shorter period has been set. The ATO says the client declaration need not accompany this application but must be available on request. The form's signature method does not replace this step.
 
-The applicant may withdraw the application at any time before the ruling is made (s 359-10(3)). The Commissioner must request any further information needed (s 357-105(1)), must tell the applicant about proposed assumptions and third-party information and give a reasonable opportunity to respond (ss 357-110(2), 357-120), and must give written reasons for declining (s 359-35(4)). Track the 60-day period and its extensions (Cases 1 and 2). On an objection against a ruling, the Commissioner may consider new information; if it shows a materially different scheme, the applicant is asked to apply again and the objection is taken not to have been made (s 359-65). An objection against a ruling also limits later objection grounds against an assessment on the same matter to grounds that neither were nor could have been raised against the ruling (TAA s 14ZVA). Route the objection itself to `au-objections`.
+Mark every item **present**, **missing** or **for the agent**.
 
-### Permitted factual defaults
+### 5. Record what the ruling can cover
 
-| Missing fact | Default | Disclose |
-| --- | --- | --- |
-| How to count the days in an extension period | Count both the first and last days, which gives the later notice date | A notice given on the earlier count could be premature |
-| A document fact whose relevance is unclear | Include it in the scheme description | Omitting a material fact can stop the ruling applying |
+- The Commissioner makes the ruling by recording it in writing and giving a copy to the applicant, which may be electronic. Check that it identifies itself as a private ruling and specifies the entity, scheme and provision. Record the assumptions and verify the actual arrangement.
+- Under section 359-25 the start and end can be specified by time or event, including before the ruling is made. Absent a start, use the time made. Absent an end in this guide's scope, use the end of the income year or other accounting period in which the ruling started to apply.
+- Under section 357-60 the ruling binds the Commissioner if it applies to the taxpayer and the taxpayer relies on it by acting or omitting to act consistently with it. Record what was actually done. A binding ruling on an amount protects against a shortfall on that amount. Relying on someone else's published edited ruling provides no such protection.
+- Check any statutory time limit before relying, stopping reliance or relying again. Under section 357-70 the Commissioner may apply a more favourable result if time permits but has no duty to consider doing so. Departing from a ruling can leave tax, interest and potential penalties if the position is wrong. Check care and reasonable arguability separately.
+- Recheck any change in law. Under section 357-85 a re-enacted or remade provision is covered only to the extent it expresses the same ideas. Check material changes to the provision or scheme before further reliance.
 
-No default is permitted for the scheme's facts, the periods, the existence of an assessment or an earlier ruling. Return Needs Input for each.
+### 6. Check inconsistent and revised rulings
 
-### Working paper additions
+Under section 357-75 compare rulings that both apply, only to the extent of the inconsistency. Exclude indirect tax and excise. Refer an oral ruling for specialist review.
 
-Add to the base outputs: (1) the fact-to-document matrix with its exceptions list; (2) the entity map; (3) the question list with the neutrality test for each; (4) the contentions; (5) the periods; (6) the application checklist; and (7) a timeline of the 60-day period, its extensions and the notice and objection dates.
+- **Earlier public ruling.** Either ruling may be relied on.
+- **Earlier private or oral ruling followed by another private or oral ruling.** If the applicant told the Commissioner of the earlier ruling when applying for the later one, the earlier ruling is treated as never made. Without that disclosure the later ruling is treated as never made. Record the disclosure and its date.
+- **Earlier private or oral ruling followed by a public ruling.** If neither the relevant period nor the scheme had begun when the public ruling was made, the earlier ruling is treated as never made. Otherwise either may be relied on.
+
+Test revision separately under section 359-55. In this guide's scope the Commissioner can revise an applicable ruling, with or without an application, only before the scheme has begun and, if the ruling relates to a year or other accounting period, before that period begins. Check both at revision. A copy must be given. The original stops applying when the revised ruling is made.
+
+For both tests, check actual commencement. Under section 357-80 **entering into a contract requiring the scheme** counts as commencement. Identify the obligation in the contract. A signature on an unrelated agreement does not establish that the scheme began.
+
+### 7. Follow the application
+
+- Under section 359-10 the applicant may withdraw before the ruling is made. The ATO accepts partial withdrawals. Define the scope and get the Commissioner's written confirmation. Under section 359-45 a ruling may cover another relevant provision or an additional ruling may address a related matter. Check what will be covered and make a further application if the ATO requires one.
+- **Information and assumptions.** Under sections 357-105 and 357-115 the Commissioner must request further information considered necessary to make the ruling and may consider additional facts supplied later. Respond promptly. Under section 357-110, where correctness depends on assumptions about a future event or other matter, the Commissioner may decline without requesting that information first, or make assumptions. See [Hacon](https://www.ato.gov.au/law/view/document?LocID=%22LIT%2FICD%2FQUD328of2017%2F00001%22&PiT=99991231235958). Before ruling the Commissioner must advise the applicant of proposed assumptions and allow a reasonable opportunity to respond.
+- **Third parties.** Under section 357-120 the Commissioner can use relevant third-party information after telling the applicant what it is, giving notice of the intention to use it and allowing a reasonable opportunity to respond. The ATO may decline if disclosure would breach confidentiality or privacy.
+- **Valuation.** Under section 359-40 the Commissioner may refer a valuation for preparation or review, must tell the applicant about the referral and completion and may charge the applicant under the regulations. Confirm costs. Exclude a gift or contribution valuation for Division 30 of the *Income Tax Assessment Act 1997* (ITAA 1997).
+
+**Service targets.** The [ATO](https://www.ato.gov.au/about-ato/ato-advice-and-guidance/ato-advice-products-rulings/private-rulings/how-we-deal-with-your-private-application-application) aims to issue a ruling within 28 calendar days of receiving all necessary information. For particularly complex matters needing more time it aims to make contact within 14 calendar days to agree a date. It generally requests information within 14 days of receiving the application and allows 28 days to reply. Check the actual request and seek extra time early if needed. PS LA 2008/3 is under review.
+
+### 8. Calculate delay and objection dates separately
+
+Use [section 359-50](https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub/OEBPS/document_3/document_3.html) for the statutory test. Record both the date the valid application was made and when all necessary information arrived. The ATO service page also describes delay by reference to receipt of all information. The Act measures **60 days after the application was made**, with the extensions below. Do not restart the 60 days on receipt of information and add the same wait again. Refer any dispute about validity or dates before acting.
+
+Use day 0 for the application. Check that the event in the first column occurred during the statutory period. Count both endpoints in the second column. Merge intervals and count each date only once.
+
+| Event during the period | Inclusive dates | Source |
+|---|---|---|
+| Request for further information | Day requested through day received by the Commissioner | [Section 359-50(2), item 1](https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub/OEBPS/document_3/document_3.html) |
+| Advice of proposed assumptions | Day the applicant is told through day the Commissioner receives the response | [Section 359-50(2), item 2](https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub/OEBPS/document_3/document_3.html) |
+| Advice of third-party information proposed for use | Day the applicant is told through day the Commissioner receives the response | [Section 359-50(2), item 3](https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub/OEBPS/document_3/document_3.html) |
+| Referral of a valuation to a valuer | Day the applicant is told of referral through day the applicant is told of completion | [Section 359-50(2), item 4](https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub/OEBPS/document_3/document_3.html) |
+
+For a valuation record the referral itself as well as both notices. Refer a missing endpoint, a trigger only in an extended period or disputed service. Under [section 36 of the Acts Interpretation Act 1901](https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub/OEBPS/document_1/document_1.html) periods starting **on** and ending **on** a day include that day. A period beginning **after** a day excludes it. Check whether a last day for doing an act falls on a Saturday, Sunday or holiday, including a relevant local public holiday or full-day office closure. Where subsection 36(2) applies the act may be done on the next day outside those categories. Confirm its application to each step before giving a notice.
+
+1. **Demand.** If at the end of the adjusted period the Commissioner has neither made the ruling nor told the applicant of a refusal, the applicant may give written notice requiring the ruling. Check for intervening events and prove when notice was given.
+2. **Failure objection.** If no ruling is made within 30 days of giving that notice and the Commissioner has not otherwise declined by the end of that period, the applicant may object to the failure. Under sections 14ZU and 14ZW(1)(ba) lodge in the approved form with full detailed grounds within **60 days after the end of those 30 days**. Lodge a draft private ruling with the objection. The draft has no effect by itself.
+3. **Decision on that objection.** Section 14ZY(1A) requires the Commissioner to make a ruling in the draft terms or a different ruling. Under section 14ZYB, if no objection decision is made by the end of 60 days after lodgment or, if later, the decision agreeing to an extension under section 14ZX, the objection is deemed disallowed at that point. **No further demand under section 14ZYA applies.** Do not wait for a letter. Refer a different ruling or deemed decision immediately to check review, appeal and service dates under Part IVC.
+
+### 9. Deal with the outcome
+
+**Declined.** Obtain the written reasons required by section 359-35. Refer a possible judicial review promptly. A refusal is a separate decision from a ruling and from administrative delay.
+
+**Ruling issued.** Compare the person, scheme, period, assumptions and questions with the application and the facts as implemented. Review the edited copy for identification risk. The ATO asks for privacy concerns within 28 days of the date of the ruling before publication. Keep that deadline separate from objection dates.
+
+**Dissatisfied.** Under section 359-60 check whether the ruling applies and whether the objection is barred. Check each period for an assessment and check whether relevant withholding tax or mining withholding tax has become due and payable. Refer excise separately, including a reviewable decision about the relevant amount on the goods.
+
+For an ordinary income tax ruling relating to a year of income, subject to those bars, take the later end date under section 14ZW(1A).
+
+- Count 60 days after the ruling was made.
+- Count from the last day allowed for lodging the income tax return for that year. Use 2 years if item 1, 2, 3 or 3A in section 170(1) of the *Income Tax Assessment Act 1936* applies to the person's assessment, otherwise 4 years. Confirm the item and return date. Refer other taxes and periods separately.
+
+Give `au-objections` the decision, periods, notices, calculations, full grounds and evidence. Under section 14ZVA an earlier ruling objection limits a later objection against the related assessment to grounds that were neither raised nor available in the first objection.
+
+Under section 359-65 the Commissioner may consider new information on objection and must disclose information the taxpayer lacks and allow a reasonable opportunity to respond. If the Commissioner considers the application scheme materially different from the ruled scheme in light of that information, the Commissioner must request a new application and the objection is treated as never made. Under section 359-70 an objection allowed wholly or partly alters the ruling once the review or appeal period expires without either proceeding. Refer contested cases.
+
+### Factual defaults and working papers
+
+Include a potentially relevant document fact and flag it for review. Disclose the inclusive count for statutory extension intervals. Use **Needs Input** for missing facts, dates, assessments, earlier rulings or unverified authority. Never infer their absence.
+
+Add 7 items to the base outputs. Keep a fact-to-document matrix with exceptions, an entity map, the questions with a neutrality check, contentions, the periods, the application checklist and a timeline showing extensions, service evidence, demands, objection dates and any deemed decision.
 
 ## Worked cases
 
-All facts are hypothetical. Dates are counted as day numbers from the day the application was made (day 0).
+These are hypothetical. Assume the stated law continues for the 2027 calculations. Confirm validity, service and non-business days for the actual case.
 
-### Case 1: The 60-day period with a further-information request (2027)
+### Case 1. A request for information
 
-An application is made on 1 March 2027 (day 0). The ATO requests further information on 21 March 2027 (day 20) and receives it on 19 April 2027 (day 49). No other extension applies.
+The application is made on 1 March 2027 (day 0). Assume an effective request on 21 March and receipt by the Commissioner on 19 April. There is no other extension. First calculate calendar days **before** any weekend or holiday adjustment.
 
 ```oa-check
 name: Private ruling 60-day period with a further-information extension 2027 day numbers
@@ -152,11 +196,13 @@ expected:
   earliest_objection_day: 122
 ```
 
-On the guide's conservative count, the 60 days end on day 90 (30 May 2027), so a s 359-50(1) notice given on 31 May 2027 (day 91) or later is safe. If the notice is given on day 91 and no ruling is made or declined within the following 30 days (to day 121), the applicant may object from 1 July 2027 (day 122), lodging a draft ruling with the objection (s 359-50(3)-(4)). The reviewer confirms the day count before any notice is given.
+The 30 inclusive days bring the unadjusted end date to **Sunday 30 May**, day 90. The block does not establish that notice on Monday is valid. If a notice validly given on Monday 31 May starts the next period, it ends on 30 June and a failure objection can first arise on 1 July.
 
-### Case 2: Overlapping extensions count once
+Check whether section 36(2) allows action on Monday instead. If it does, assuming no other holiday or closure, allow that day and recheck the position on Tuesday 1 June. If notice is then validly given, the 30 days run to 1 July. If there is still no ruling or refusal, the objection window opens on 2 July and runs to 30 August 2027. Confirm the actual notice date and protect the earliest possible deadline.
 
-During the 60 days the ATO requests further information on day 10 (received day 40) and, on day 30, tells the applicant about assumptions it proposes to make (response received day 50).
+### Case 2. Overlapping extensions
+
+During the period the Commissioner requests information on day 10 and receives it on day 40. The applicant is told of proposed assumptions on day 30 and the Commissioner receives the response on day 50.
 
 ```oa-check
 name: Overlapping private ruling extensions counted once day numbers
@@ -180,38 +226,60 @@ expected:
   extended_period_last_day: 101
 ```
 
-Days 30 to 40 fall in both periods and count once (s 359-50(2)), so the extension is 41 days, not 52.
+Count days 30 to 40 only once. The extension is 41 days and the unadjusted end is day 101.
 
-### Case 3: A question that assumes its answer
+### Case 3. A question that assumes the answer
 
-A draft asks 'Is the $200,000 capital payment received on 1 May 2027 assessable as a capital gain under Part 3-1?' The payment's character is the issue. Rewrite it as 'Is the $200,000 payment received on 1 May 2027 assessable as ordinary income under section 6-5 of the ITAA 1997?' and, if no, 'Does a CGT event happen to the applicant when it receives the payment?', followed, if yes, by one yes-or-no question naming each CGT event the facts point to, each tied to the facts that decide it.
+A draft calls a $200,000 receipt on 1 May 2027 a capital payment. Its character is disputed. Ask 'Is the $200,000 payment received by the applicant on 1 May 2027 ordinary income under section 6-5 of the ITAA 1997?' Identify the year of derivation separately.
 
-### Case 4: A trustee ruling and the beneficiaries
+Test capital gains tax (CGT) independently, even if the answer is yes. Under section 102-20 a capital gain or loss requires a CGT event and arises at its time. Ask separately whether each identified event applies to the specified facts under its own provision. Verify timing without assuming it matches receipt. Check the order and exceptions under section 102-25. If the event also causes an inclusion in assessable or exempt income outside Part 3-1, check the capital gain reduction and exceptions under section 118-20.
 
-The trustee of a discretionary trust applies about the trust's sale of a business. The ruling also applies to the beneficiaries and to any replacement trustee (s 359-30), so list the beneficiaries who may be affected in the entity map. A question about a beneficiary's own affairs still needs that beneficiary's own application.
+### Case 4. A trustee and beneficiaries
 
-### Case 5: The assessment has already issued
+A discretionary trustee applies about the trust's sale of a business. Map the beneficiaries and any replacement trustee for the ruling on trust affairs. Arrange a separate application for a beneficiary seeking protection on a personal issue outside those affairs.
 
-The applicant's 2025-26 return was assessed in September 2026, and it now wants a ruling on a 2025-26 deduction. A ruling could still be sought, but the applicant could not object against it (s 359-60(3)(a)). Route an amendment request (for an individual, through `au-amending-individual-income-tax-return-period`) or an objection against the assessment (through `au-objections`), and tell the agent why.
+### Case 5. The assessment has issued
 
-### Case 6: The draft omits a document fact
+A 2025-26 assessment issued in September 2026. The taxpayer now asks about a deduction for that year. A ruling could still be sought but a ruling objection for that year is barred. Check the assessment objection and amendment routes immediately, including any grounds lost through a previous ruling objection.
 
-The financial statements attached to a draft show a related-party loan that the scheme description does not mention. Add the loan to the facts, or list it in the exceptions with the reason it is irrelevant, and keep the application in draft for the agent.
+### Case 6. An omitted loan
+
+The attached accounts show a related-party loan missing from the description. Reconcile the balance and terms. Include material facts and document why any excluded detail is irrelevant. Hold the draft for review.
+
+### Case 7. No decision on the failure objection
+
+Start again at day 0 for the **objection**. Compare a timely objection with a late one for which the Commissioner agrees on day 25 to treat it as lodged in time under section 14ZX. Assume no objection decision and no non-business day adjustment.
+
+```oa-check
+name: Private ruling failure objection deemed disallowance under section 14ZYB
+inputs:
+  objection_lodged_day: 0
+  extension_agreed_day: 25
+  decision_days: 60
+steps:
+  - timely_end_day: objection_lodged_day + decision_days
+  - late_end_day: max(objection_lodged_day, extension_agreed_day) + decision_days
+expected:
+  timely_end_day: 60
+  late_end_day: 85
+```
+
+Deemed disallowance occurs at the end of day 60 or day 85 respectively. The draft ruling has no automatic effect. Seek review advice immediately.
 
 ## When to refuse or refer
 
-Stop the affected work where a fact, condition or source in this guide is unresolved, and return Needs Input or refer it for qualified review.
+Stop the affected work where a fact, condition or source is unresolved. Return Needs Input or refer it for qualified review.
 
 | Code | Trigger | Message (verbatim) |
 | --- | --- | --- |
 | R-AU-PR-1 | A request to decide whether to apply, to sign or lodge, or to give the declaration | 'I prepare the draft only. Whether to apply, the final facts and questions, the declaration, signing and lodgment are for the registered agent and the applicant.' |
 | R-AU-PR-2 | A hypothetical or speculative scheme | 'The ATO does not rule on hypothetical situations, and a proposal's facts must be reasonably certain. Settle the facts before drafting.' |
 | R-AU-PR-3 | The matter is under audit or review, or already considered by the ATO for the applicant | 'The Commissioner may decline because the matter is already being, or has been, considered for the applicant. Refer the choice of approach to the agent.' |
-| R-AU-PR-4 | A dispute about a decision already made, or a period already assessed | 'This is a review of an existing decision, not a ruling. Route to au-objections or au-amending-individual-income-tax-return-period.' |
-| R-AU-PR-5 | A GST, other indirect tax or excise ruling, or an oral ruling | 'Indirect tax, excise and oral rulings follow different rules on binding effect, inconsistency and period. Refer to a specialist.' |
+| R-AU-PR-4 | A disputed decision or assessed period | 'Check the decision and assessment dates before pursuing a ruling. Protect objection and amendment rights through au-objections or the relevant return guide.' |
+| R-AU-PR-5 | A GST, other indirect tax or excise ruling, or an oral ruling | 'This guide does not handle indirect tax, excise or oral ruling requests. Refer to a specialist.' |
 | R-AU-PR-6 | A question about Australian IIR/UTPR tax or Australian DMT tax | 'Pillar Two ruling questions have their own grounds for declining and specialist analysis. Refer to a specialist.' |
 
-**Reviewer attention thresholds.** These are this guide's review settings, not statutory figures. Flag for reviewer attention regardless of confidence:
+**Reviewer attention thresholds.** Apply these internal checks regardless of confidence. The dollar threshold is a review setting only.
 
 | Trigger | Why |
 | --- | --- |
@@ -232,21 +300,38 @@ Stop the affected work where a fact, condition or source in this guide is unreso
 - [ ] The periods, the entity map and the form checklist are complete, with each item marked present, missing or for the agent.
 - [ ] The 60-day timeline uses the s 359-50(2) extensions with overlaps counted once.
 - [ ] Objection questions were routed to `au-objections`.
+- [ ] Service targets, statutory dates, non-business days and service evidence are recorded separately.
+- [ ] The applicant and agent have the draft, unresolved issues and declaration requirements. Ordinary filing dates are protected.
 
-Change log: v0.1 (2 November 2026), first draft from Divisions 357 and 359 of TAA Schedule 1 and TAA s 14ZVA, compilation 227.
+## Change log
+
+- Version 0.2, 14 December 2026. Updated the legal basis, declarations, scope, delay, objections, review and worked cases.
+- Version 0.1, 2 November 2026. First draft based on TAA compilation 227.
 
 ## Sources
 
-All read on 2 November 2026; figures and dates rechecked against the same sources on 11 November 2026.
+| Official source | Provisions checked | Read on |
+|---|---|---|
+| [Taxation Administration Act 1953, volume 3](https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub/OEBPS/document_3/document_3.html) | Schedule 1, sections 357-55 to 357-125, 359-5 to 359-70 and 388-50 to 388-75. Read for provisions, applications, binding effect, delay, valuations, objections and declarations. | 2026-12-14 |
+| [Taxation Administration Act 1953, volume 1](https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub/OEBPS/document_1/document_1.html) | Part IVC. Sections 14ZU, 14ZVA, 14ZW, 14ZY, 14ZYA, 14ZYB and 14ZZ. Read for grounds, periods, failure objections and review. | 2026-12-13 |
+| [Acts Interpretation Act 1901](https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub/OEBPS/document_1/document_1.html) | Section 36. Read for inclusion of start and end dates, periods after an event and non-business days. | 2026-12-13 |
+| [ATO application instructions](https://www.ato.gov.au/about-ato/ato-advice-and-guidance/ato-advice-products-rulings/early-engagement-for-advice/applying-for-a-private-ruling) | Read for specific forms, letters, facts, professional submissions, authority, lodgment channels and separate filing. | 2026-12-14 |
+| [ATO form instructions](https://www.ato.gov.au/about-ato/ato-advice-and-guidance/ato-advice-products-rulings/early-engagement-for-advice/applying-for-a-private-ruling/reference-guide-for-private-rulings/how-to-complete-the-private-ruling-application-form) | Sections A to F. Read for taxpayers, agents, ATO dealings, questions, assumptions, reasons and declarations. | 2026-12-14 |
+| [ATO private ruling application form](https://www.ato.gov.au/forms-and-instructions/private-ruling-application-form) | Read for the current form number, multiple applicant roles and the letter option. | 2026-12-14 |
+| [ATO scope of private rulings](https://www.ato.gov.au/about-ato/ato-advice-and-guidance/ato-advice-products-rulings/private-rulings/what-private-rulings-can-cover) | Read for the specified scheme and separate handling of anti-avoidance questions. | 2026-12-14 |
+| [ATO applicants and representatives](https://www.ato.gov.au/about-ato/ato-advice-and-guidance/ato-advice-products-rulings/private-rulings/when-to-consider-applying-for-a-private-ruling) | Read for company officers, partners, trustees and early engagement. | 2026-12-14 |
+| [ATO reasons for declining](https://www.ato.gov.au/about-ato/ato-advice-and-guidance/ato-advice-products-rulings/private-rulings/when-we-would-not-give-a-private-ruling) | Read for examples involving audits, earlier decisions, valuation costs and review of a refusal. | 2026-12-14 |
+| [ATO handling of applications](https://www.ato.gov.au/about-ato/ato-advice-and-guidance/ato-advice-products-rulings/private-rulings/how-we-deal-with-your-private-application-application) | Read for service targets, requests, valuation referrals, other matters, notice and response. Use section 359-50 for the statutory calculation. | 2026-12-14 |
+| [ATO PS LA 2008/3](https://www.ato.gov.au/law/view/document?DocID=PSR%2FPS20083%2FNAT%2FATO%2F00001) | Paragraphs 130 to 133. Read for service aims and delay. The statement is under review. Check current legislation for review rights. | 2026-12-14 |
+| [ATO decision impact statement on Hacon](https://www.ato.gov.au/law/view/document?LocID=%22LIT%2FICD%2FQUD328of2017%2F00001%22&PiT=99991231235958) | Read for the distinction between missing information and assumptions when the Commissioner considers declining. | 2026-12-14 |
+| [ATO TR 2006/11](https://www.ato.gov.au/law/view/document?DocID=TXR%2FTR200611%2FNAT%2FATO%2F00001) | Paragraphs 54 to 58A. Read for periods, delay and the status of the draft attached to an objection. | 2026-12-14 |
+| [ATO protection when relying on a ruling](https://www.ato.gov.au/about-ato/ato-advice-and-guidance/ato-advice-products-rulings/private-rulings/how-a-private-ruling-protects-you) | Read for changes in the scheme or law, non-reliance and amendment of an earlier assessment. | 2026-12-14 |
+| [ATO steps after a ruling](https://www.ato.gov.au/about-ato/ato-advice-and-guidance/ato-advice-products-rulings/private-rulings/after-we-give-a-private-ruling) | Read for objection bars, publication of the edited version, privacy concerns and revisions. | 2026-12-14 |
+| [ATO protection by product](https://www.ato.gov.au/about-ato/ato-advice-and-guidance/how-our-advice-and-guidance-protects-you) | Table 4. Read for the limits on using a published edited version. | 2026-12-14 |
+| [Income Tax Assessment Act 1997, volume 1](https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub/OEBPS/document_1/document_1.html) | Section 6-5. Read for the ordinary income question in case 3. | 2026-12-13 |
+| [Income Tax Assessment Act 1997, volume 3](https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub/OEBPS/document_3/document_3.html) | Sections 102-20, 102-25 and 118-20. Read for CGT events, ordering, overlap and exceptions in case 3. | 2026-12-13 |
 
-| Source | URL | Read on |
-| --- | --- | --- |
-| TAA 1953, compilation 227 (from 1 October 2026), Volume 3: Sch 1 ss 357-55, 357-60, 357-65, 357-70, 357-75, 357-80, 357-105, 357-110, 357-115, 357-120, 357-125 and Division 359 (ss 359-5 to 359-70) | https://www.legislation.gov.au/C1953A00001/2026-10-01/2026-10-01/text/original/epub/OEBPS/document_3/document_3.html | 2 November 2026 |
-| TAA 1953, compilation 227, Volume 1: s 14ZVA | https://www.legislation.gov.au/C1953A00001/2026-10-01/2026-10-01/text/original/epub/OEBPS/document_1/document_1.html | 2 November 2026 |
-| ATO, Applying for a private ruling (last updated 8 October 2026): form or letter, all relevant information, no hypothetical rulings, substantial difference, online channels, lodge separately, returns still due | https://www.ato.gov.au/about-ato/ato-advice-and-guidance/ato-advice-products-rulings/early-engagement-for-advice/applying-for-a-private-ruling | 2026-11-02 |
-| ATO, How to complete the private ruling application form (QC100187, last updated 1 August 2025): Sections A to F, yes-or-no questions, facts, assumptions, reasoning, declaration | https://www.ato.gov.au/about-ato/ato-advice-and-guidance/ato-advice-products-rulings/early-engagement-for-advice/applying-for-a-private-ruling/reference-guide-for-private-rulings/how-to-complete-the-private-ruling-application-form | 2026-11-02 |
-
-Not yet confirmed: PS LA 2008/3 and the ATO's service standards for private rulings were not read for this draft; the objection lodgment period for a private ruling is left to `au-objections`. No accountant has reviewed this draft.
+Not yet confirmed: the effect of a non-business day on the particular delay notice, later changes to the law and the applicant's filing, service and review dates. Check this point with one of our partner accountants. No accountant has reviewed this draft.
 
 Method adapted by its author from the `au-private-ruling-application` skill in ryanduguid/australian-accounting-skills (commit 3e110da). This guide is licensed under FSL-1.1-ALv2, not the OA Guide License; see LICENSING.md.
 
