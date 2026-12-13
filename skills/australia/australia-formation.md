@@ -48,7 +48,7 @@ Check sections 113 and 114. A company needs at least 1 member. A proprietary com
 
 ### 3. Settle names, addresses, governance and capital
 
-Check name availability and the legal ending, usually ‘Pty Ltd’ here. If no name is chosen, use the Australian Company Number (ACN) with the appropriate wording and legal status. Optional name reservation uses Form 410 for up to 2 months. Reapply if an extension is needed. Check the reservation fee separately. Register a business name if trading under a different name that requires registration. Check trade mark protection separately.
+Check name availability and the legal ending, usually ‘Pty Ltd’ here. If no name is chosen, use the Australian Company Number (ACN) with the appropriate wording and legal status. Optional name reservation uses Form 410 for up to 2 months. Reapply if an extension is needed. ASIC listed $65 for this step on 13 December 2026. Confirm the current amount separately. Register a business name if trading under a different name that requires registration. Check trade mark protection separately.
 
 Choose the state or territory of registration. Record the principal place of business and an Australian registered office. If the company will not occupy the office, get the occupier's written consent, check it remains in force and retain it.
 
@@ -68,10 +68,10 @@ Use the applicable fee at registration or review. ASIC indexes some fees each 1 
 
 | Item | Amount in AUD from 1 July 2026 for 2026-27 | Official source |
 |---|---|---|
-| Register an ordinary Australian proprietary company with share capital | $636 | [Company fees](https://business.gov.au/news/changes-for-businesses-from-1-july-2026) |
+| Register an ordinary Australian proprietary company with share capital | $636 | [Fee change](https://business.gov.au/news/changes-for-businesses-from-1-july-2026) and [ASIC fees](https://download.asic.gov.au/asic-nga/data/fees-data-current.json) |
 | Register or renew a business name for 1 year, if required | $47 | [Business name fees](https://business.gov.au/news/changes-for-businesses-from-1-july-2026) |
 | Register or renew a business name for 3 years, if required | $108 | [Business name fees](https://business.gov.au/news/changes-for-businesses-from-1-july-2026) |
-| Annual review of an ordinary proprietary company, excluding special purpose companies | $342 | [Company fees](https://business.gov.au/news/changes-for-businesses-from-1-july-2026) |
+| Annual review of an ordinary proprietary company, excluding special purpose companies | $342 | [Fee change](https://business.gov.au/news/changes-for-businesses-from-1-july-2026) and [ASIC fees](https://download.asic.gov.au/asic-nga/data/fees-data-current.json) |
 
 ### 6. Complete tax and payroll registrations
 
@@ -154,6 +154,7 @@ Refuse false addresses, backdated consents, sham arrangements and directors in n
 | [ASIC, company shares and shareholders](https://www.asic.gov.au/for-business-and-companies/companies/company-building-blocks/company-shares-and-shareholders) | Read for the register of members, ownership and trustee holdings | 2026-12-13 |
 | [ASIC service charter](https://www.asic.gov.au/servicecharter) | Read for the online registration service target for complete applications | 2026-12-13 |
 | [Australian Government, changes from 1 July 2026](https://business.gov.au/news/changes-for-businesses-from-1-july-2026) | Read for business name registration fees and company fees before and after the change | 2026-12-13 |
+| [ASIC, current fees](https://download.asic.gov.au/asic-nga/data/fees-data-current.json) | Read for codes I02, A52 and R01 on 13 December 2026. Recheck the live amounts before paying | 2026-12-13 |
 | [ASIC, fee indexation](https://www.asic.gov.au/for-business-and-companies/forms-and-fees/all-fees/fee-indexation) | Read for indexation from 1 July each year | 2026-12-13 |
 | [Australian Government, ABN registration](https://business.gov.au/registrations/register-for-an-australian-business-number-abn) | Read for the cost of applying through the ABR | 2026-12-13 |
 | [Australian Government, business bank accounts](https://business.gov.au/finance/set-up-your-finances/set-up-your-business-bank-account) | Read for separation of funds and documents the bank may require | 2026-12-13 |
