@@ -29,11 +29,11 @@ Identify the taxpayer, residency, income year, currency, contract, account and a
 
 ## The method, step by step
 
-1. Check the detailed guide's currency definition, commencement provisions and interaction with financial arrangements, ordinary income and capital gains. Confirm the law for the event date before using the method.
-2. Follow steps 2 to 4 for each right, obligation and disposal. Identify the event, its date and any ordering rule. Separate the invoice, settlement and currency used to pay it. For a withdrawal, identify the account right that changed. Keep the quotation convention consistent.
-3. Use step 5 for private gains and losses, exemptions, short-term capital transactions and choices. Check the treatment of gains and losses separately.
-4. Use steps 6 and 7 for account elections. Check written evidence, effective dates, accounts covered and applicable rates. Test aggregate credits and debits separately and trace each excess period across year end. Distinguish the limited balance election from retranslation.
-5. Use step 8 to reconcile the recognised amounts to the underlying transaction, exchange component, tax adjustments and return. Check for double counting and retain the calculation and source records.
+- Check the detailed guide's currency definition, commencement provisions and interaction with financial arrangements, ordinary income and capital gains. Confirm the law for the event date before using the method.
+- Follow steps 2 to 4 for each right, obligation and disposal. Identify the event, its date and any ordering rule. Separate the invoice, settlement and currency used to pay it. For a withdrawal, identify the account right that changed. Keep the quotation convention consistent.
+- Use step 5 for private gains and losses, exemptions, short-term capital transactions and choices. Check the treatment of gains and losses separately.
+- Use steps 6 and 7 for account elections. Check written evidence, effective dates, accounts covered and applicable rates. Test aggregate credits and debits separately and trace each excess period across year end. Distinguish the limited balance election from retranslation.
+- Use step 8 to reconcile the recognised amounts to the underlying transaction, exchange component, tax adjustments and return. Check for double counting and retain the calculation and source records.
 
 ## When to refuse or refer
 
