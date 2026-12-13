@@ -54,6 +54,8 @@ Choose the state or territory of registration. Record the principal place of bus
 
 Choose a constitution, applicable replaceable rules or a combination. Under section 135, the replaceable rules do not apply automatically whilst the same person is both sole director and sole shareholder of a proprietary company. Check the special statutory provisions and any constitution.
 
+To adopt a constitution on registration, get written agreement to its terms from every proposed member named in the application before lodging it (section 136(1)(a)). A share subscription alone is insufficient. Stop if any agreement is missing.
+
 Obtain each member's written agreement to the number and class of shares and amounts payable. Record rights, restrictions, paid and unpaid amounts and beneficial ownership. Check any licence capital conditions, non-cash consideration and valuation before issue. Have the required consents and agreements at lodgement, transfer them to the company on registration and keep them.
 
 ### 4. Lodge, check the certificate and separate the funds
@@ -91,7 +93,11 @@ Assign the company return, PAYG instalments, BAS and payroll calendar using the 
 
 Check size, foreign control, applicable consolidation, shareholder and ASIC directions, relief and whether there were CSF shareholders at any time in the financial year. Check preparation, audit and lodgement separately under Chapter 2M. For CSF, check cumulative funds raised across all offers by year end and any audit direction. Do not assume a small company has no reporting obligations.
 
-Notify ASIC of changes as they happen. Changes to the registered office or principal place of business require notice within 28 days after the change. Check the event and exceptions under section 205B for officeholders. Reconcile the annual statement. The review date is normally the registration anniversary, subject to any effective change. Pay by the statement deadline, usually 2 months after the review date. Late fees can apply. ASIC may deregister the company if the review fee remains unpaid in full or in part at least 12 months after its due date.
+Notify ASIC of changes as they happen. Changes to the registered office or principal place of business require notice within 28 days after the change. Check the event and exceptions under section 205B for officeholders.
+
+Check the extract of particulars in ASIC's annual statement when received. If any particular is incorrect on receipt or ASIC requires a particular under section 346B, lodge a signed or authenticated response in the prescribed form within 28 days after the extract's issue date (section 346C). Correct the record and supply any requested particulars as at signing or authentication. A compliant response satisfies other prescribed form requirements for the same particular. It does not cancel earlier late fees or offences.
+
+The review date is normally the registration anniversary, subject to any effective change. Pay by the statement deadline, usually 2 months after the review date. Late fees can apply. ASIC may deregister the company if the review fee remains unpaid in full or in part at least 12 months after its due date.
 
 Under sections 347A and 347B, directors must pass a solvency resolution within 2 months after the review date unless the company lodged a Chapter 2M financial report with ASIC in the preceding 12 months. Keep evidence of the decision. Notify ASIC within 7 days after a negative resolution. If a required resolution is missing, notify ASIC within 7 days after the 2-month period ends. Paying the fee does not replace the resolution.
 
@@ -139,7 +145,7 @@ Refuse false addresses, backdated consents, sham arrangements and directors in n
 | [Australian Government, company structure](https://business.gov.au/planning/business-structures-and-types/business-structures/company) | Read for a member’s obligation on partly paid shares | 2026-12-13 |
 | [ASIC, becoming a company director](https://www.asic.gov.au/for-business-and-companies/small-business-director-essentials/becoming-a-company-director) | Read for guarantees, insolvent trading and director penalties | 2026-12-13 |
 | [ASIC, register a foreign company](https://www.asic.gov.au/for-business-and-companies/foreign-companies/register-a-foreign-company-in-australia) | Read for the subsidiary distinction, Form 402, local agent and registration number | 2026-12-13 |
-| [Corporations Act 2001, volume 1](https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub/OEBPS/document_1/document_1.html) | Sections 113 to 119, 134 to 135, 142 to 149, 168 to 169, 201A to 201D, 204A to 204C, 205B and 254B on formation, governance, notices and shares | 2026-12-13 |
+| [Corporations Act 2001, volume 1](https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub/OEBPS/document_1/document_1.html) | Sections 113 to 119, 134 to 136, 142 to 149, 168 to 169, 201A to 201D, 204A to 204C, 205B and 254B on formation, governance, notices and shares | 2026-12-13 |
 | [Corporations Act 2001, volume 3](https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub/OEBPS/document_3/document_3.html) | Sections 738G and 738H on eligibility at an offer and section 601AB on deregistration | 2026-12-13 |
 | [ABRS, who needs a director ID](https://www.abrs.gov.au/director-identification-number/who-needs-apply-and-when) | Read for ‘When you need to apply’ and extensions of time | 2026-12-13 |
 | [ABRS, apply for a director ID](https://www.abrs.gov.au/director-identification-number/apply-director-identification-number) | Read for personal application and proof of identity | 2026-12-13 |
@@ -149,7 +155,7 @@ Refuse false addresses, backdated consents, sham arrangements and directors in n
 | [ATO, PAYG withholding](https://www.ato.gov.au/businesses-and-organisations/starting-registering-or-closing-a-business/starting-your-own-business/registration-obligations-for-businesses/work-out-which-registrations-you-need/taxation-registrations/pay-as-you-go-withholding) | Read for ‘When to register’ and the first payment | 2026-12-13 |
 | [ATO, Payday Super](https://www.ato.gov.au/businesses-and-organisations/super-for-employers/about-payday-super) | Read for qualifying earnings, fund receipt and exceptions from 1 July 2026 | 2026-12-13 |
 | [ASIC, company annual review](https://www.asic.gov.au/for-business-and-companies/companies/company-annual-review) | Read for obligations 1 to 3 on payment, changes and solvency | 2026-12-13 |
-| [Corporations Act 2001, volume 2](https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub/OEBPS/document_2/document_2.html) | Sections 286, 292, 301, 345A and 347A to 347C on records, reporting, audit and solvency | 2026-12-13 |
+| [Corporations Act 2001, volume 2](https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub/OEBPS/document_2/document_2.html) | Sections 286, 292, 301, 345A, 346B to 346C and 347A to 347C on records, reporting, audit, annual statements and solvency | 2026-12-13 |
 | [ASIC, business names and trade marks](https://www.asic.gov.au/for-business-and-companies/business-names/register-a-business-name/business-names-vs-trademarks) | Read for protection of a trading name | 2026-12-13 |
 | [ASIC, company shares and shareholders](https://www.asic.gov.au/for-business-and-companies/companies/company-building-blocks/company-shares-and-shareholders) | Read for the register of members, ownership and trustee holdings | 2026-12-13 |
 | [ASIC service charter](https://www.asic.gov.au/servicecharter) | Read for the online registration service target for complete applications | 2026-12-13 |
