@@ -129,10 +129,11 @@ For the Northern Territory use the [Territory Revenue Office](https://treasury.n
 Separate the qualifying residential part from any other property. Check each buyer's eligibility, previous ownership, the required occupation period and any notice due if circumstances change. A deferral changes the payment date. Only an approved exemption or concession changes the duty.
 
 - **NSW.** From 1 July 2023 the [First Home Buyers Assistance Scheme](https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/exemptions-and-concessions/first-home-buyers) can exempt an eligible new or existing home up to $800,000 or vacant land up to $350,000. The concessional ranges are above those amounts and strictly below $1,000,000 and $450,000 respectively. Above the exemption limit use the scheme calculation before quoting.
-- **Victoria.** For a qualifying principal place of residence transfer, check [sections 57JA and 57JB](https://content.legislation.vic.gov.au/sites/default/files/2026-06/00-79a141.docx) and the [first home conditions](https://www.sro.vic.gov.au/buying-property/land-transfer-stamp-duty/concessions-exemptions-and-waivers/first-home-buyers/first-home-buyer-duty-exemption-or-concession). Up to $600,000, an eligible transfer is exempt. Above $600,000 through $750,000, multiply duty otherwise payable by (dutiable value less $600,000) divided by $150,000. At the upper limit the multiplier is one. Test the [principal residence concession](https://www.sro.vic.gov.au/buying-property/land-transfer-stamp-duty/concessions-exemptions-and-waivers/principal-place-residence-duty-concession) and [pensioner relief](https://www.sro.vic.gov.au/buying-property/land-transfer-stamp-duty/concessions-exemptions-and-waivers/pensioner-and-concession-cardholder-duty-reduction/pensioner-and-concession-cardholder-duty-reduction-contracts-1-july-2023) separately before combining any relief.
+- **Victoria.** For a qualifying principal place of residence transfer, check [sections 57JA and 57JB](https://content.legislation.vic.gov.au/sites/default/files/2026-06/00-79a141.docx) and the [first home conditions](https://www.sro.vic.gov.au/buying-property/land-transfer-stamp-duty/concessions-exemptions-and-waivers/first-home-buyers/first-home-buyer-duty-exemption-or-concession). Up to $600,000, an eligible transfer is exempt. Above $600,000 through $750,000, multiply duty otherwise payable by (dutiable value less $600,000) divided by $150,000. At the upper limit the multiplier is one. Test the [principal residence concession](https://www.sro.vic.gov.au/buying-property/land-transfer-stamp-duty/concessions-exemptions-and-waivers/principal-place-residence-duty-concession) and [pensioner relief](https://www.sro.vic.gov.au/buying-property/land-transfer-stamp-duty/concessions-exemptions-and-waivers/pensioner-and-concession-cardholder-duty-reduction/pensioner-and-concession-cardholder-duty-reduction-contracts-1-july-2023) separately. A first home buyer eligible for the pensioner reduction must choose between those two duty benefits.
 - **Queensland.** Check the [home rate and concession table](https://qro.qld.gov.au/duties/transfer-duty/calculate/concession-rates/). For an [established first home](https://qro.qld.gov.au/duties/transfer-duty/concessions/homes/first-home/) under an eligible agreement from 9 June 2024, the first home concession can reduce duty to nil to $700,000. Check the declining relief below $800,000. From 1 May 2025 check the separate [new home](https://qro.qld.gov.au/duties/transfer-duty/concessions/homes/first-home-new-home/) and [vacant land](https://qro.qld.gov.au/duties/transfer-duty/concessions/homes/first-home-vacant-land/) concessions. Eligible residential property may receive full relief. Check non-residential parts separately.
-- **Western Australia.** For the [first home owner rate](https://www.wa.gov.au/organisation/department-of-treasury-and-finance/transfer-duty-assessment) from 7 May 2026, eligible homes up to $600,000 and vacant land up to $450,000 attract nil duty. For homes above $600,000 through $800,000, apply $16.15 per $100 or part of the excess over $600,000. For vacant land above $450,000 through $550,000, apply $20.14 per $100 or part over $450,000. Confirm the commencement date and first owner conditions.
+- **Western Australia.** Before applying the general rate, check the [concessional rate](https://www.wa.gov.au/organisation/department-of-treasury-and-finance/transfer-duty-assessment) for a principal place of residence or WA business asset where the **entire property** is worth no more than $200,000. It can apply without first home status. For an eligible purchase, charge $1.50 per $100 or part up to $120,000. Above that through $200,000, charge $1,800 plus $4.04 per $100 or part over $120,000. For the [first home owner rate](https://www.wa.gov.au/organisation/department-of-treasury-and-finance/transfer-duty-assessment) from 7 May 2026, eligible homes up to $600,000 and vacant land up to $450,000 attract nil duty. For homes above $600,000 through $800,000, apply $16.15 per $100 or part of the excess over $600,000. For vacant land above $450,000 through $550,000, apply $20.14 per $100 or part over $450,000. Confirm the commencement date and first owner conditions.
 - **South Australia.** Check [new home and vacant land relief](https://www.revenuesa.sa.gov.au/stampduty/first-home-buyer-relief/relief-available). Value limits applied from 15 June 2023 to 5 June 2024. Eligible contracts from 6 June 2024 qualify for full relief regardless of value. From 13 February 2025 the relief does not cover the foreign ownership surcharge.
+- **SA seniors downsizing.** For replacement contracts from 25 March 2026, check [RevenueSA's separate relief](https://www.revenuesa.sa.gov.au/stampduty/seniors-downsizing-stamp-duty-relief). All applicants must be individuals. At least one must be 60 or older at contract and at least one must meet the citizenship or residence test. Check both SA properties, the smaller land area, each applicant's prior occupation and ownership, sale timing, the partner's circumstances and any prior relief. Test the replacement type and value, the occupation dates and the notification rules. Full relief can apply up to $2 million for a new home or off-the-plan apartment and $1.2 million for vacant land to build a home. Check partial relief above these limits and below $2.1 million or $1.3 million respectively. Test foreign ownership separately.
 - **Tasmania.** Do not apply the [established home exemption](https://www.sro.tas.gov.au/property-transfer-duties/concessions-exemptions/first-home-buyers-of-established-homes-duty-relief) to a transaction settling after 30 June 2026. Check the current concession list for other relief.
 - **ACT.** For transactions from 1 July 2026 the [Home Buyer Concession Scheme](https://www.revenue.act.gov.au/home-buyer-assistance/home-buyer-concession-scheme/about-the-home-buyer-concession-scheme) exempts eligible buyers without an income threshold or property price cap. Check each buyer is an individual aged at least 18. Test buyers and domestic partners for property interests in the previous five years, including overseas interests and exceptions. At least one buyer must ordinarily occupy the home continuously for a year, starting within a year of settlement or the relevant certificate for vacant land. Check earlier dates under the previous rules.
 - **Northern Territory.** Check the [house and land package exemption](https://treasury.nt.gov.au/dtf/territory-revenue-office/stamp-duty) for qualifying contracts signed from 1 July 2022 to 30 June 2027. Check grant eligibility separately.
@@ -214,6 +215,24 @@ steps:
 expected:
   units: 4130
   ordinary: 30187
+```
+
+For a separate, wholly residential purchase of $3,870,001, assume the [NSW premium rate](https://www.revenue.nsw.gov.au/property-professionals-resource-centre/guides-rulings-cpns/topics/contracts-for-sale-of-land-and-transfers/premium-property-duty) applies to the entire excess. The extra dollar counts as one $100 unit. Use $194,137 plus $7, or $194,144. Do not add general duty again.
+
+```oa-check
+name: NSW premium on the first partial unit over the residential threshold
+tolerance: 0
+inputs:
+  value: 3870001
+  threshold: 3870000
+  premium_base: 194137
+  rate_per_hundred: 7
+steps:
+  - units: ceil((value - threshold) / 100)
+  - premium_duty: premium_base + rate_per_hundred * units
+expected:
+  units: 1
+  premium_duty: 194144
 ```
 
 ### 2. Victorian first home within the concession band
@@ -311,6 +330,52 @@ expected:
   duty: 129787
 ```
 
+### 6. WA principal residence without first home status
+
+In July 2026 the buyer acquires an entire property worth $100,000. Assume it qualifies for the [WA concessional rate](https://www.wa.gov.au/organisation/department-of-treasury-and-finance/transfer-duty-assessment) as a principal place of residence and no other relief applies. Duty is $1,500. Using the general rate would overstate duty by $400.
+
+```oa-check
+name: WA eligible principal residence without the first home owner rate
+tolerance: 0
+inputs:
+  value: 100000
+  general_rate: 1.90
+  concessional_rate: 1.50
+steps:
+  - units: ceil(value / 100)
+  - general: general_rate * units
+  - concessional: concessional_rate * units
+  - difference: general - concessional
+expected:
+  units: 1000
+  general: 1900
+  concessional: 1500
+  difference: 400
+```
+
+### 7. SA senior buying a new replacement home
+
+In July 2026 a sole applicant aged 65, an Australian citizen, contracts for a new $1 million SA home on a smaller lot. Assume the existing home, sale, ownership, residence and partner tests are met and [full downsizing relief](https://www.revenuesa.sa.gov.au/stampduty/seniors-downsizing-stamp-duty-relief) is approved. The [ordinary calculation](https://www.revenuesa.sa.gov.au/stampduty/rate-of-stamp-duty) gives $48,830. Full relief reduces it to nil. Keep evidence that the buyer meets the continuing occupation condition.
+
+```oa-check
+name: SA replacement home with full approved downsizing relief
+tolerance: 0
+inputs:
+  value: 1000000
+  lower: 500000
+  fixed: 21330
+  rate_per_hundred: 5.50
+  approved_fraction: 1
+steps:
+  - ordinary: fixed + ceil((value - lower) / 100) * rate_per_hundred
+  - relief: ordinary * approved_fraction
+  - duty: ordinary - relief
+expected:
+  ordinary: 48830
+  relief: 48830
+  duty: 0
+```
+
 ## When to refuse or refer
 
 Stop the calculation when an unresolved fact could change liability, the dutiable base or the due date. Give the client the verified inputs, the missing evidence and the next deadline. Use these referral reasons.
@@ -402,6 +467,7 @@ Use the version effective for the transaction. The Victorian statutory reference
 | RevenueSA | Read for Prescribed interests and removal of the former threshold | https://www.revenuesa.sa.gov.au/stampduty/land-holder | 2026-12-13 |
 | RevenueSA | Read for Online lodgement | https://www.revenuesa.sa.gov.au/stampduty/RevenueSA-online | 2026-12-13 |
 | RevenueSA | Read for Real property rates | https://www.revenuesa.sa.gov.au/stampduty/rate-of-stamp-duty | 2026-12-13 |
+| RevenueSA | Read for seniors downsizing relief, limits and continuing conditions | https://www.revenuesa.sa.gov.au/stampduty/seniors-downsizing-stamp-duty-relief | 2026-12-13 |
 | State Revenue Office Tasmania | Read for End of the established home exemption | https://www.sro.tas.gov.au/property-transfer-duties/concessions-exemptions/first-home-buyers-of-established-homes-duty-relief | 2026-12-13 |
 | State Revenue Office Tasmania | Read for Foreign investor surcharge rates | https://www.sro.tas.gov.au/property-transfer-duties/foreign-investor-duty-surcharge/rates-of-surcharge | 2026-12-13 |
 | State Revenue Office Tasmania | Read for Landholdings of linked entities | https://www.sro.tas.gov.au/property-transfer-duties/dutiable-transactions/landholder-provisions | 2026-12-13 |
