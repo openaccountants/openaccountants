@@ -104,7 +104,7 @@ Check the employer's Australian taxable wages, group membership, local wages and
 | Victoria | $1,000,000 maximum deduction. Reduce it by 50% of Australian taxable wages above $3 million to nil at $5 million. | 4.85% generally or 1.2125% for eligible regional employers. Combined surcharges on the Victorian share of excess wages are 1% above $10 million and 2% above $100 million of national payroll. | [State Revenue Office](https://www.sro.vic.gov.au/about-us/rates-and-statistics/current-rates/payroll-tax-current-rates) |
 | Queensland | $1,300,000 maximum deduction. Reduce it by $1 per $7 of Australian taxable wages above that amount to nil at $10.4 million. | 4.75% up to $6.5 million of Australian taxable wages and 4.95% above. Eligible regional employers may get a 1 percentage point discount until 30 June 2030. The mental health levy adds 0.25% above $10 million and a further 0.5% above $100 million, apportioned to Queensland wages. | [Rates](https://qro.qld.gov.au/payroll-tax/calculate/rates-thresholds/), [deduction](https://qro.qld.gov.au/payroll-tax/calculate/deductions/) and [levy thresholds](https://www.payrolltax.gov.au/harmonisation/payroll-tax-rates-and-thresholds) |
 | WA | $1,000,000. The deduction tapers to nil at $7,500,000 of Australian taxable wages. Check grouping and apportionment. | 5.5% on WA taxable wages after the available deduction | [WA Department of Treasury and Finance](https://www.wa.gov.au/government/multi-step-guides/Payroll%20Tax%20Employer%20Guide/calculation-payroll-tax-employer-guide) |
-| SA | $1,500,000 threshold. Maximum deduction of $600,000. | Rate rises from 0% to 4.95% above $1.5 million up to $1.7 million, then stays at 4.95%. | [Payroll Tax Australia](https://www.payrolltax.gov.au/harmonisation/payroll-tax-rates-and-thresholds) |
+| SA | $1,500,000 threshold. Maximum deduction of $600,000. | Rate rises from 0% to 4.95% above $1,500,000 up to $1,700,000, then stays at 4.95%. | [Payroll Tax Australia](https://www.payrolltax.gov.au/harmonisation/payroll-tax-rates-and-thresholds) |
 | Tasmania | $1,250,000 | 4% above the threshold up to $2 million and 6.1% above $2 million | [Payroll Tax Australia](https://www.payrolltax.gov.au/harmonisation/payroll-tax-rates-and-thresholds) |
 | ACT | $1,750,000 | For Australia-wide wages above the threshold, use 6.75% up to $20 million, 6.85% over $20 million to $50 million, 7.35% over $50 million to $100 million, 7.85% over $100 million to $150 million and 8.75% over $150 million. Eligible universities have a 6.85% cap. | [ACT Revenue Office](https://www.revenue.act.gov.au/payroll-tax) and [Payroll Tax Australia](https://www.payrolltax.gov.au/harmonisation/payroll-tax-rates-and-thresholds) |
 | NT | [$2,500,000 from 1 July 2025](https://treasury.nt.gov.au/dtf/territory-revenue-office/whats-new/changes-to-payroll-tax-from-1-july-2025) | 5.5% generally. From 1 July 2026 the rate is 6.5% for employers or groups with Australia-wide wages of $100 million or more. | [Territory Revenue Office](https://treasury.nt.gov.au/dtf/territory-revenue-office/payroll-tax/payroll-changes-from-1-july-2026) |
@@ -159,7 +159,7 @@ For a covered employee, use the [award classification or registered agreement](h
 | Averaging under a modern award or enterprise agreement | Follow the period specified by the instrument. Section 63 does not impose the 26-week limit in section 64. | [Fair Work Act 2009 s 63](http://www.austlii.edu.au/au/legis/cth/consol_act/fwa2009114/s63.html) and [s 64](http://www.austlii.edu.au/au/legis/cth/consol_act/fwa2009114/s64.html) |
 | Averaging without an award or agreement | Employer and employee must agree in writing on a period of no more than 26 weeks. | [Fair Work Act s 64](http://www.austlii.edu.au/au/legis/cth/consol_act/fwa2009114/s64.html) |
 
-Under sections 63 and 64, start with an average of 38 hours per week for a full-time employee. For other employees use the lesser of 38 hours and their ordinary weekly hours. An averaging term or written arrangement can exceed that limit only if the extra hours are reasonable under [section 62 of the Fair Work Act](https://www.legislation.gov.au/C2009A00028/latest).
+Under sections 63 and 64, start with an average of 38 hours per week for a full-time employee. For other employees use the lesser of 38 hours and their ordinary weekly hours. An averaging term or written arrangement can exceed that limit only if the extra hours are reasonable under [section 62 of the Fair Work Act](https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub/OEBPS/document_1/document_1.html).
 
 ### Leave and public holidays
 
@@ -252,7 +252,7 @@ For paydays from 1 July 2026, allow time for the **employee's fund** to receive 
 | ATO exceptional circumstances determination covering the employer and payday | Before the later of 20 business days after payday and 20 business days after the determination | [ATO determinations](https://www.ato.gov.au/businesses-and-organisations/super-for-employers/paying-super-on-payday/payment-deadlines-for-payday-super) |
 | The next payday's deadline falls before an extended deadline for the preceding payday | Both contributions fall due on the later date | [ATO overlapping due dates](https://www.ato.gov.au/businesses-and-organisations/super-for-employers/paying-super-on-payday/payment-deadlines-for-payday-super) |
 
-Under [section 5 of the 2026 determination](https://www.legislation.gov.au/F2026L00784/asmade/2026-06-24/text/original/pdf#page=6), check the payment type, the established pay pattern and whether the next scheduled regular payment actually occurs. Irregular or intermittent pay alone cannot support the extension. If employment ends without that next payment, apply the ordinary deadline unless another exception applies. If the next payment is uncertain, arrange receipt by the ordinary deadline.
+Under [section 5 of the 2026 determination](https://www.legislation.gov.au/F2026L00784/asmade/2026-06-24/text/original/epub/OEBPS/document_1/document_1.html), the payment must be an allowance, bonus, commission, loading, advance or back payment outside the established schedule. The next regular payment must actually be made on the next scheduled day. Irregular or intermittent pay alone cannot support the extension. If employment ends without that next payment, apply the ordinary deadline unless another exception applies. If the next payment is uncertain, arrange receipt by the ordinary deadline.
 
 For [earnings paid up to 30 June 2026](https://www.ato.gov.au/businesses-and-organisations/super-for-employers/about-payday-super) only, quarterly deadlines were 28 October, 28 January, 28 April and 28 July. The final quarter was due on 28 July 2026. The Small Business Superannuation Clearing House closed on 1 July 2026.
 
@@ -305,7 +305,7 @@ Check [Schedule 15](https://www.ato.gov.au/tax-rates-and-codes/schedule-15-tax-t
 
 For an employee seconded to Australia by a non-resident entity with all or part of their remuneration paid offshore and reported through a shadow payroll, check [ATO inbound assignee concessions](https://www.ato.gov.au/businesses-and-organisations/hiring-and-paying-your-workers/single-touch-payroll/concessional-reporting). The concession excludes payments through Australian payroll. Check any PAYG variation and the reporting method before finalising. Use the actual payment date for PAYG withholding even if the shadow payroll records the payment later.
 
-## 10. Four worked examples
+## 10. Two worked examples that recompute
 
 ### Pattern 1. Monthly PAYG and SG on $85,000
 
@@ -370,6 +370,8 @@ expected:
   net: 788.75
   super_guarantee: 106.89
 ```
+
+## Further checks on super and loan repayments
 
 ### Pattern 3. Salary sacrifice to super
 
@@ -523,13 +525,13 @@ expected:
 | ATO | Read for WPN reporting exemption | https://www.ato.gov.au/businesses-and-organisations/hiring-and-paying-your-workers/single-touch-payroll/deferrals-and-exemptions/exemptions-from-stp-reporting | 2026-12-13 |
 | ATO | Read for IAS forms and obligations | https://www.ato.gov.au/forms-and-instructions/approved-forms-consolidated-list-by-tax-topic/instalment-activity-statement | 2026-12-13 |
 | GST Act 1999 | Read for s 9-20(2)(a), employees | https://www.legislation.gov.au/C2004A00446/2025-11-01/2025-11-01/text/original/epub/OEBPS/document_1/document_1.html | 2026-12-13 |
-| LI 2026/20 | Read for s 5, subsequent scheduled payment | https://www.legislation.gov.au/F2026L00784/asmade/2026-06-24/text/original/pdf#page=6 | 2026-12-13 |
+| LI 2026/20 | Read for s 5, subsequent scheduled payment | https://www.legislation.gov.au/F2026L00784/asmade/2026-06-24/text/original/epub/OEBPS/document_1/document_1.html | 2026-12-13 |
 | ATO | Read for amount of the withholding penalty | https://www.ato.gov.au/individuals-and-families/paying-the-ato/interest-and-penalties/penalties/failure-to-withhold | 2026-12-13 |
 | ATO | Read for deduction conditions | https://www.ato.gov.au/businesses-and-organisations/hiring-and-paying-your-workers/payg-withholding/payg-withholding-compliance/removing-tax-deductibility-of-non-compliant-payments | 2026-12-13 |
 | ATO | Read for overdue amounts | https://www.ato.gov.au/individuals-and-families/paying-the-ato/interest-and-penalties/interest-we-charge/general-interest-charge | 2026-12-13 |
 | ATO | Read for Schedule 15 and employer registration | https://www.ato.gov.au/tax-rates-and-codes/schedule-15-tax-table-for-working-holiday-makers | 2026-12-13 |
 | ATO | Read for contributions tax and employer super | https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/how-to-save-more-in-your-super/salary-sacrificing-super | 2026-12-13 |
-| Fair Work Act 2009 | Read with ss 62 to 64, 87, 99, 535, 536, 539 and 546 for the applicable period | https://www.legislation.gov.au/C2009A00028/latest | 2026-12-13 |
+| Fair Work Act 2009 | Read for ss 62 to 64, 87 and 99, compilation 73 from 7 July 2026 | https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub/OEBPS/document_1/document_1.html | 2026-12-13 |
 
 Not yet confirmed: 2026-27 Medicare levy low-income thresholds. For case-specific amounts, obtain the workers' compensation policy and declaration date, the applicable overtime and leave loading terms and the relevant long service leave rules before calculating pay.
 
