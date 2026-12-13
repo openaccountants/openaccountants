@@ -37,7 +37,7 @@ Before the first payment subject to withholding, [register for PAYG withholding]
 | Income year | [1 July 2026 to 30 June 2027](https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee). All amounts are in Australian dollars. |
 | Pay as you go (PAYG) withholding | Use the [Australian Taxation Office (ATO) tables](https://www.ato.gov.au/tax-rates-and-codes/tax-tables-overview) for the payment date, pay frequency and declaration. |
 | Super guarantee (SG) | Budget [12% of qualifying earnings](https://www.ato.gov.au/businesses-and-organisations/super-for-employers/about-payday-super) for eligible employees, subject to the [annual maximum contribution base](https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee). |
-| Pay slip | Give each employee a [pay slip within one working day of payday](http://www.austlii.edu.au/au/legis/cth/consol_act/fwa2009114/s536.html). |
+| Pay slip | Give each employee a [pay slip within one working day of payday](https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub/OEBPS/document_2/document_2.html). |
 | Skill version | 3.0 |
 
 ## 2. Rates, bands and thresholds
@@ -96,7 +96,7 @@ For [repayment income](https://www.ato.gov.au/tax-rates-and-codes/study-and-trai
 
 ### State and territory payroll tax for 2026-27
 
-Check the employer's Australian taxable wages, group membership, local wages and period of employment in each jurisdiction. [Interstate or part-year employment can reduce the threshold or deduction](https://www.payrolltax.gov.au/harmonisation/payroll-tax-rates-and-thresholds). For example, [NSW apportions its threshold](https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/payroll-tax/lodge-and-pay-returns/thresholds-and-rates) according to the NSW share of Australian wages. Check registration, wage allocation and contractor rules locally before calculating tax.
+Allocate taxable wages to each jurisdiction and calculate its tax on the wages taxable there. Check grouping, the period of employment and Australia-wide wages when determining the rate and any available threshold or deduction. [Interstate or part-year employment can reduce the threshold or deduction](https://www.payrolltax.gov.au/harmonisation/payroll-tax-rates-and-thresholds). For example, [NSW apportions its threshold](https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/payroll-tax/lodge-and-pay-returns/thresholds-and-rates) according to the NSW share of Australian wages. Check local registration and contractor rules.
 
 | Jurisdiction | Annual threshold or maximum deduction | Rates and conditions | Source |
 | --- | --- | --- | --- |
@@ -106,8 +106,10 @@ Check the employer's Australian taxable wages, group membership, local wages and
 | WA | $1,000,000. The deduction tapers to nil at $7,500,000 of Australian taxable wages. Check grouping and apportionment. | 5.5% on WA taxable wages after the available deduction | [WA Department of Treasury and Finance](https://www.wa.gov.au/government/multi-step-guides/Payroll%20Tax%20Employer%20Guide/calculation-payroll-tax-employer-guide) |
 | SA | $1,500,000 threshold. Maximum deduction of $600,000. | Rate rises from 0% to 4.95% above $1,500,000 up to $1,700,000, then stays at 4.95%. | [Payroll Tax Australia](https://www.payrolltax.gov.au/harmonisation/payroll-tax-rates-and-thresholds) |
 | Tasmania | $1,250,000 | 4% above the threshold up to $2 million and 6.1% above $2 million | [Payroll Tax Australia](https://www.payrolltax.gov.au/harmonisation/payroll-tax-rates-and-thresholds) |
-| ACT | $1,750,000 | 6.75% for Australia-wide wages above the threshold up to $20 million, 6.85% over $20 million to $50 million, 7.35% over $50 million to $100 million, 7.85% over $100 million to $150 million and 8.75% over $150 million. Eligible universities have a 6.85% cap. | [ACT Revenue Office](https://www.revenue.act.gov.au/payroll-tax) and [Payroll Tax Australia](https://www.payrolltax.gov.au/harmonisation/payroll-tax-rates-and-thresholds) |
+| ACT | $1,750,000 | 6.75% above the threshold up to $20 million, 6.85% over $20 million to $50 million, 7.35% over $50 million to $100 million, 7.85% over $100 million to $150 million and 8.75% over $150 million. Use the employer's annual Australia-wide wages or the combined annual Australia-wide wages of the group. Eligible universities have a 6.85% cap. | [ACT rates](https://www.revenue.act.gov.au/business-taxes-and-levies/payroll-tax/about-payroll-tax) and [Payroll Tax Australia](https://www.payrolltax.gov.au/harmonisation/payroll-tax-rates-and-thresholds) |
 | NT | $2,500,000 | 5.50% generally. From 1 July 2026 the rate is 6.5% for employers or groups with Australia-wide wages of $100 million or more. | [Threshold from 1 July 2025](https://treasury.nt.gov.au/dtf/territory-revenue-office/whats-new/changes-to-payroll-tax-from-1-july-2025) and [2026 rates](https://treasury.nt.gov.au/dtf/territory-revenue-office/payroll-tax/payroll-changes-from-1-july-2026) |
+
+In the ACT, [apply the selected rate to ACT taxable wages](https://www.revenue.act.gov.au/business-taxes-and-levies/payroll-tax/calculating-payroll-tax) after any allowable threshold. A group member that is not an approved designated group employer cannot claim its own threshold. Adjust any available threshold for part-year and interstate wages.
 
 ## 3. The base
 
@@ -158,8 +160,8 @@ For a covered employee, use the [award classification or registered agreement](h
 | Adult in the national system without an award or agreement | From the first full pay period starting on or after 1 July 2026 the national minimum wage is $26.44 an hour or $1,004.90 per 38 ordinary hours a week. Check the special rates for juniors, apprentices, trainees and employees with disability. | [FWO 2026 wage review](https://www.fairwork.gov.au/about-us/workplace-laws/annual-wage-review/annual-wage-review-2026) and [Fair Work Commission, National Minimum Wage Order 2026](https://fwc.gov.au/work-conditions/minimum-wages-and-conditions/national-minimum-wage) |
 | Casual without an award or agreement on the national minimum wage | Add 25% to the national minimum wage. For a covered casual, check the applicable loading or specific casual rate. | [Commission](https://fwc.gov.au/work-conditions/minimum-wages-and-conditions/national-minimum-wage) and [Fair Work Ombudsman (FWO)](https://www.fairwork.gov.au/starting-employment/types-of-employees/casual-employees) |
 | Maximum weekly hours | The NES limit for full-time employees is 38 hours, plus reasonable additional hours. Check the employee's ordinary hours and whether additional hours are reasonable. | [FWO hours of work](https://www.fairwork.gov.au/employment-conditions/hours-of-work-breaks-and-rosters/hours-of-work) |
-| Averaging under a modern award or enterprise agreement | Follow the period specified by the instrument. Section 63 does not impose the 26-week limit in section 64. | [Fair Work Act 2009 s 63](http://www.austlii.edu.au/au/legis/cth/consol_act/fwa2009114/s63.html) and [s 64](http://www.austlii.edu.au/au/legis/cth/consol_act/fwa2009114/s64.html) |
-| Averaging without an award or agreement | Employer and employee must agree in writing on a period of no more than 26 weeks. | [Fair Work Act s 64](http://www.austlii.edu.au/au/legis/cth/consol_act/fwa2009114/s64.html) |
+| Averaging under a modern award or enterprise agreement | Follow the period specified by the instrument. Section 63 does not impose the 26-week limit in section 64. | [Fair Work Act 2009 s 63](https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub/OEBPS/document_1/document_1.html) and [s 64](https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub/OEBPS/document_1/document_1.html) |
+| Averaging without an award or agreement | Employer and employee must agree in writing on a period of no more than 26 weeks. | [Fair Work Act s 64](https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub/OEBPS/document_1/document_1.html) |
 
 Under sections 63 and 64, start with an average of 38 hours per week for a full-time employee. For other employees use the lesser of 38 hours and their ordinary weekly hours. An averaging term or written arrangement can exceed that limit only if the extra hours are reasonable under [section 62 of the Fair Work Act](https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub/OEBPS/document_1/document_1.html).
 
@@ -198,7 +200,7 @@ Check [NES exclusions](https://www.fairwork.gov.au/ending-employment/redundancy/
 
 ## 6. Pay slips and records
 
-Give each employee an electronic or paper pay slip within one working day of payday, even if they are on leave or paid in cash. [Fair Work Act s 536](http://www.austlii.edu.au/au/legis/cth/consol_act/fwa2009114/s536.html) and [Fair Work Regulations 2009 regs 3.45 to 3.48](https://www.fairwork.gov.au/pay-and-wages/paying-wages/pay-slips) govern pay slips. Never issue a slip you know is false or misleading.
+Give each employee an electronic or paper pay slip within one working day of payday, even if they are on leave or paid in cash. [Fair Work Act s 536](https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub/OEBPS/document_2/document_2.html) and [Fair Work Regulations 2009 regs 3.45 to 3.48](https://www.fairwork.gov.au/pay-and-wages/paying-wages/pay-slips) govern pay slips. Never issue a slip you know is false or misleading.
 
 Use the [FWO pay slip checklist](https://www.fairwork.gov.au/tools-and-resources/fact-sheets/pay-and-employment-conditions/record-keeping-pay-slips) for each pay period.
 
@@ -291,15 +293,15 @@ The employer can [deduct SGC paid for paydays from 1 July 2026](https://www.ato.
 
 ### Fair Work pay slip and record-keeping penalties
 
-[Fair Work Act s 539(2), item 29](http://www.austlii.edu.au/au/legis/cth/consol_act/fwa2009114/s539.html) covers breaches of ss 535(1), (2) and (4) and 536(1), (2) and (3). The individual maximum is 60 penalty units, or 600 for a serious contravention. The [Commonwealth penalty unit is $364 from 1 July 2026](https://www.afsa.gov.au/professionals/resource-hub/penalty-units). [Section 12](http://www.austlii.edu.au/au/legis/cth/consol_act/fwa2009114/s12.html) includes item 29 among the selected civil remedy provisions. [Section 546(2) and (2AA)](http://www.austlii.edu.au/au/legis/cth/consol_act/fwa2009114/s546.html) apply a factor of 5 for a body corporate and a further factor of 5 if it is not a small business employer when the application is made.
+[Fair Work Act s 539(2), item 29](https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub/OEBPS/document_3/document_3.html) covers breaches of ss 535(1), (2) and (4) and 536(1), (2) and (3). The individual maximum is 60 penalty units, or 600 for a serious contravention. The [Commonwealth penalty unit is $364 from 1 July 2026](https://www.afsa.gov.au/professionals/resource-hub/penalty-units). [Section 12](https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub/OEBPS/document_1/document_1.html) includes item 29 among the selected civil remedy provisions. [Section 546(2) and (2AA)](https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub/OEBPS/document_3/document_3.html) apply a factor of 5 for a body corporate and a further factor of 5 if it is not a small business employer when the application is made.
 
 | Respondent | Ordinary maximum per contravention | Serious maximum per contravention | Source |
 | --- | --- | --- | --- |
 | Individual | $21,840 | $218,400 | [FWO civil penalties](https://www.fairwork.gov.au/about-us/compliance-and-enforcement/litigation) |
 | Body corporate that is a small business employer | $109,200 | $1,092,000 | [FWO civil penalties](https://www.fairwork.gov.au/about-us/compliance-and-enforcement/litigation) |
-| Other body corporate, before the underpayment comparison | $546,000 | $5,460,000 | [FWO civil penalties](https://www.fairwork.gov.au/about-us/compliance-and-enforcement/litigation) and [s 546](http://www.austlii.edu.au/au/legis/cth/consol_act/fwa2009114/s546.html) |
+| Other body corporate, before the underpayment comparison | $546,000 | $5,460,000 | [FWO civil penalties](https://www.fairwork.gov.au/about-us/compliance-and-enforcement/litigation) and [s 546](https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub/OEBPS/document_3/document_3.html) |
 
-For the last row, [s 546(2A)](http://www.austlii.edu.au/au/legis/cth/consol_act/fwa2009114/s546.html) sets the maximum at the **greater of the applicable amount above and 3 times the underpayment** if the contravention is associated with an underpayment, the applicant seeks that calculation and liability does not arise under s 550 for involvement in another's contravention. The [court determines the penalty](https://www.fairwork.gov.au/about-us/compliance-and-enforcement/litigation). A serious contravention requires knowledge or recklessness.
+For the last row, [s 546(2A)](https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub/OEBPS/document_3/document_3.html) sets the maximum at the **greater of the applicable amount above and 3 times the underpayment** if the contravention is associated with an underpayment, the applicant seeks that calculation and liability does not arise under s 550 for involvement in another's contravention. The [court determines the penalty](https://www.fairwork.gov.au/about-us/compliance-and-enforcement/litigation). A serious contravention requires knowledge or recklessness.
 
 ## 9. Cross-border points
 
@@ -481,13 +483,14 @@ expected:
 | Queensland Revenue Office | Read for rates, regional discount and levy | https://qro.qld.gov.au/payroll-tax/calculate/rates-thresholds/ | 2026-12-13 |
 | Queensland Revenue Office | Read for deduction calculation | https://qro.qld.gov.au/payroll-tax/calculate/deductions/ | 2026-12-13 |
 | ACT Revenue Office | Read for registration and Australia-wide wages | https://www.revenue.act.gov.au/payroll-tax | 2026-12-13 |
+| ACT Revenue Office | Read for group wage bands and the university cap | https://www.revenue.act.gov.au/business-taxes-and-levies/payroll-tax/about-payroll-tax | 2026-12-13 |
+| ACT Revenue Office | Read for ACT taxable wages, designated group employers and threshold apportionment | https://www.revenue.act.gov.au/business-taxes-and-levies/payroll-tax/calculating-payroll-tax | 2026-12-13 |
 | FWO | Read for coverage of the National Employment Standards | https://www.fairwork.gov.au/employment-conditions/national-employment-standards | 2026-12-13 |
 | FWO | Read for award and agreement rates and commencement | https://www.fairwork.gov.au/pay-and-wages/minimum-wages | 2026-12-13 |
 | Fair Work Commission | Read for national minimum wage and casual loading | https://fwc.gov.au/work-conditions/minimum-wages-and-conditions/national-minimum-wage | 2026-12-13 |
 | FWO | Read for casual rates and entitlements | https://www.fairwork.gov.au/starting-employment/types-of-employees/casual-employees | 2026-12-13 |
 | FWO | Read for ordinary hours, spread of hours and additional hours | https://www.fairwork.gov.au/employment-conditions/hours-of-work-breaks-and-rosters/hours-of-work | 2026-12-13 |
-| Fair Work Act 2009 s 63 | Read for averaging under an award or agreement | http://www.austlii.edu.au/au/legis/cth/consol_act/fwa2009114/s63.html | 2026-12-13 |
-| Fair Work Act 2009 s 64 | Read for written averaging agreements | http://www.austlii.edu.au/au/legis/cth/consol_act/fwa2009114/s64.html | 2026-12-13 |
+| Fair Work Act 2009, compilation 73 from 7 July 2026, vol 1 | Read for ss 12, 62 to 64, 87 and 99 | https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub/OEBPS/document_1/document_1.html | 2026-12-13 |
 | FWO | Read for annual leave, accrual and shiftworkers | https://www.fairwork.gov.au/leave/annual-leave | 2026-12-13 |
 | FWO | Read for sick and carer's leave and unpaid leave | https://www.fairwork.gov.au/leave/sick-and-carers-leave | 2026-12-13 |
 | FWO | Read for paid sick and carer's leave accrual | https://www.fairwork.gov.au/leave/sick-and-carers-leave/paid-sick-and-carers-leave | 2026-12-13 |
@@ -501,13 +504,11 @@ expected:
 | FWO | Read for reasonable requests and payment for public holidays | https://www.fairwork.gov.au/employment-conditions/public-holidays/not-working-on-public-holidays | 2026-12-13 |
 | FWO | Read for redundancy pay scale and ordinary hours | https://www.fairwork.gov.au/ending-employment/redundancy/redundancy-pay-and-entitlements | 2026-12-13 |
 | FWO | Read for redundancy exclusions and small business headcount | https://www.fairwork.gov.au/ending-employment/redundancy/who-doesnt-get-redundancy-pay | 2026-12-13 |
-| Fair Work Act 2009 s 536 | Read for employer obligations for pay slips | http://www.austlii.edu.au/au/legis/cth/consol_act/fwa2009114/s536.html | 2026-12-13 |
+| Fair Work Act 2009, compilation 73 from 7 July 2026, vol 2 | Read for ss 535 and 536, records and pay slips | https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub/OEBPS/document_2/document_2.html | 2026-12-13 |
 | FWO | Read for pay slips, Fair Work Regulations 2009 regs 3.45 to 3.48 | https://www.fairwork.gov.au/pay-and-wages/paying-wages/pay-slips | 2026-12-13 |
 | FWO | Read for employment records, pay slip particulars and deductions | https://www.fairwork.gov.au/tools-and-resources/fact-sheets/pay-and-employment-conditions/record-keeping-pay-slips | 2026-12-13 |
 | Australian Financial Security Authority | Read for Commonwealth penalty units | https://www.afsa.gov.au/professionals/resource-hub/penalty-units | 2026-12-13 |
-| Fair Work Act 2009 s 539(2) | Read for item 29, records and pay slips | http://www.austlii.edu.au/au/legis/cth/consol_act/fwa2009114/s539.html | 2026-12-13 |
-| Fair Work Act 2009 s 12 | Read for selected civil remedy provisions | http://www.austlii.edu.au/au/legis/cth/consol_act/fwa2009114/s12.html | 2026-12-13 |
-| Fair Work Act 2009 s 546(2) | Read for (2A) and (2AA), penalty limits | http://www.austlii.edu.au/au/legis/cth/consol_act/fwa2009114/s546.html | 2026-12-13 |
+| Fair Work Act 2009, compilation 73 from 7 July 2026, vol 3 | Read for s 539(2) item 29 and s 546, penalty limits | https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub/OEBPS/document_3/document_3.html | 2026-12-13 |
 | FWO | Read for litigation, maximum penalties and serious contraventions | https://www.fairwork.gov.au/about-us/compliance-and-enforcement/litigation | 2026-12-13 |
 | business.gov.au | Read for employer registration before withholding | https://business.gov.au/registrations/register-for-taxes/register-for-pay-as-you-go-payg-withholding | 2026-12-13 |
 | ATO | Read for WPN on the registration advice | https://www.ato.gov.au/businesses-and-organisations/super-for-employers/paying-super-on-payday/superstream-for-employers | 2026-12-13 |
@@ -533,7 +534,6 @@ expected:
 | ATO | Read for overdue amounts | https://www.ato.gov.au/individuals-and-families/paying-the-ato/interest-and-penalties/interest-we-charge/general-interest-charge | 2026-12-13 |
 | ATO | Read for Schedule 15 and employer registration | https://www.ato.gov.au/tax-rates-and-codes/schedule-15-tax-table-for-working-holiday-makers | 2026-12-13 |
 | ATO | Read for contributions tax and employer super | https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/how-to-save-more-in-your-super/salary-sacrificing-super | 2026-12-13 |
-| Fair Work Act 2009 | Read for ss 62 to 64, 87 and 99, compilation 73 from 7 July 2026 | https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub/OEBPS/document_1/document_1.html | 2026-12-13 |
 | Treasury Laws Amendment (Delivering an Efficient and Trusted Tax System) Act 2026 | Schedule 5, items 2 to 14, low-income thresholds and application | https://www.legislation.gov.au/C2026A00058/asmade/2026-06-30/text/original/epub/OEBPS/document_1/document_1.html | 2026-12-13 |
 | Medicare Levy Act 1986 | Sections 3, 7 and 8, individual and family tests, compilation 53 from 1 July 2026 | https://www.legislation.gov.au/C2004A03351/2026-07-01/2026-07-01/text/original/epub/OEBPS/document_1/document_1.html | 2026-12-13 |
 | ATO | Read for effective salary sacrifice, timing and assessable income | https://www.ato.gov.au/businesses-and-organisations/hiring-and-paying-your-workers/fringe-benefits-tax/salary-sacrificing | 2026-12-13 |
