@@ -85,7 +85,7 @@ For GST, check [Divisions 31 and 33 of the GST Act](https://www.legislation.gov.
 
 Under sections 268-10 and 269-10(4) check registration, the written estimate given to the company and the obligation to pay. Identify the underlying unpaid and overdue liability. The estimate must be what the Commissioner considers reasonable. For SGC and GST, check the amount still unassessed when estimated. Record any earlier estimate and whether it remains in force.
 
-Verify the underlying liability, estimate date, amount, payment obligation and how to seek reduction or revocation for each estimate in a combined notice. The estimate is due **when notice is given**. The time it was left or posted is the giving time (sections 268-15 and 268-20). The estimate is separate and can be payable even if the underlying liability never existed, was fully discharged or is smaller. The director's obligation can predate notice.
+Verify the underlying liability, estimate date, amount, payment obligation and how to seek reduction or revocation for each estimate in a combined notice. The estimate is due **when notice is given**. Use the time it was left or posted under sections 268-15 and 268-20, subject to the supervising entity rules below. The estimate is separate and can be payable even if the underlying liability never existed, was fully discharged or is smaller. The director's obligation can predate notice.
 
 | Estimate | Timing to check | Source |
 |---|---|---|
@@ -96,17 +96,24 @@ Verify the underlying liability, estimate date, amount, payment obligation and h
 
 For section 269-10(5) assume the underlying liability identified in the notice exists. Paragraph (c) deems the company's obligation to begin the day **after** the initial day identified in (a) or (b). It does not name (ba). Section 269-15(2A)(c) refers specifically to paragraph (5)(b). Keep the statutory initial day, any deemed commencement and the actual estimate due day separate. Refer any cross-reference or tenure issue. Do not assume the estimate starts all periods afresh.
 
-**Preserve the company's challenge immediately.** Under section 268-40 check each available route. A DPN does not restart these periods.
+**Check a supervising entity first.** Section 268-95 covers a liquidator, receiver, trustee in bankruptcy, administrator, deed administrator or an entity in which the taxpayer's property vests or which controls it. Confirm capacity and timing. In Division 268 a notice to the supervising entity counts as notice to the taxpayer. If the Commissioner gives notice to both at different times, use the later time for both. The company must pass on a copy of any Division 268 notice it receives as soon as practicable and within 7 days after the relevant day. For a notice given before the day of vesting or transfer of control, count after that transition day. Otherwise count after the day the Commissioner gives the notice. Check all recipients if there are several supervisors.
+
+Check whether the supervisor gave a declaration, filed an affidavit or took the first procedural step in recovery proceedings. Section 268-95 attributes those acts to the taxpayer for the specified purposes. Preserve separate service requirements. Refer any uncertainty immediately.
+
+**Protect each available route.** A DPN does not restart the company's section 268-40 periods. Check the separate proof of debt procedure even if a section 268-40 period has elapsed.
 
 | Event | Evidence and period | Source |
 |---|---|---|
 | Estimate given | Give the Commissioner a compliant statutory declaration within 7 days after notice is given, unless the Commissioner allows longer. | [Section 268-40(1) item 1](https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub/OEBPS/document_2/document_2.html) |
 | Party to relevant recovery proceedings for the estimate | File the affidavit and serve a copy on the Commissioner within 14 days after the first procedural step as a party, unless the court allows longer. An appearance can count. | [Section 268-40(1) item 2](https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub/OEBPS/document_2/document_2.html) |
 | Statutory demand on the company about the estimate and a specified winding-up application | Verify the section 234, 459P, 462 or 464 application. The company files the affidavit and serves the applicant within 14 days after service of notice of the application on the company, unless the court allows longer. | [Section 268-40(1) item 3](https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub/OEBPS/document_2/document_2.html) |
+| Commissioner lodges a proof of debt for an unpaid estimate and section 268-95 applies | A supervising entity may give the Commissioner a compliant statutory declaration and reject the proof wholly or partly on the ground established. Refer the proof and any review deadline immediately. | [Sections 268-45, 268-90 and 268-95](https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub/OEBPS/document_2/document_2.html) |
 
-Check the required facts and proper maker under section 268-90. For a company check the director, secretary or public officer provisions and authority, especially in liquidation. In [Mandalinic v Stone (Liquidator)](https://www.ato.gov.au/law/view/document?DocID=LIT%2FICD%2Fnsd1022of2022%2F00001&PiT=99991231235958) the Full Court distinguished recovery of the director's penalty from recovery of the company's estimate. A director cannot use the personal penalty proceeding as the company's item 2 route.
+**Proof of debt.** Under section 268-45 check full discharge, a specified smaller unpaid amount or non-existence of the underlying liability. On appeal or review by the Commissioner, contrary evidence can be led. Use the outcome after all appeals and reviews, or the original decision if none. Under item 1 of subsection (5), whole rejection on the specified full discharge ground reduces the unpaid estimate to nil. Partial rejection reduces it by the unpaid amount rejected. Whole rejection because the underlying liability never existed revokes it. Check the exact rejection ground. Do not equate every rejection with revocation.
 
-A compliant statutory declaration or affidavit may reduce the unpaid estimate to a specified lesser amount, including nil if discharged, or revoke it if the underlying liability never existed. Under section 268-35 the Commissioner also has a discretion to reduce or revoke without a duty to consider doing so. Record evidence of the outcome. Under section 268-55 a reduction applies from the outset for Division 269 and a revoked estimate is treated as never made. Recalculate affected penalties. For GST keep outstanding returns on the worklist. A return alone does not guarantee reduction or revocation.
+Check the required facts and proper maker under section 268-90. Distinguish who gives a document from who makes or swears it. Check the table for eligible individuals, including the applicable company director, secretary or public officer. Subsection (3)(b) separately names the liquidator, receiver or trustee in bankruptcy as applicable. Supervising status alone does not settle who can sign. Refer authority in insolvency. In [Mandalinic v Stone (Liquidator)](https://www.ato.gov.au/law/view/document?DocID=LIT%2FICD%2Fnsd1022of2022%2F00001&PiT=99991231235958) the Full Court distinguished recovery of the director's penalty from recovery of the company's estimate. A director cannot use the personal penalty proceeding as the company's item 2 route.
+
+Under section 268-40 a compliant statutory declaration or affidavit may reduce the unpaid estimate to a specified lesser amount, including nil if discharged, or revoke it if the underlying liability never existed. Under section 268-35 the Commissioner also has a discretion to reduce or revoke without a duty to consider doing so. Record evidence of the outcome. Under section 268-55 a reduction applies from the outset for Division 269 and a revoked estimate is treated as never made. Recalculate affected penalties. For GST keep outstanding returns on the worklist. A return alone does not guarantee reduction or revocation.
 
 ### 4. Test each director's position
 
@@ -310,6 +317,25 @@ expected:
 
 The 60th day is 4 December 2026. Preserve earlier deadlines for any actual process. Check service and obtain legal advice immediately.
 
+### Case 8. A liquidator rejects part of a GST proof of debt
+
+Separately, the Commissioner lodges a proof for the unpaid $42,000 GST estimate against a company in liquidation. Assume no payments. After verifying the GST facts under section 268-90, the liquidator gives the Commissioner a compliant statutory declaration establishing a $30,000 unpaid underlying liability. The liquidator rejects $12,000 on that ground. Assume no appeal or review.
+
+```oa-check
+name: Partial rejection of an unpaid GST estimate proof under section 268-45
+inputs:
+  unpaid_estimate: 42000
+  admitted_amount: 30000
+steps:
+  - rejected_amount: unpaid_estimate - admitted_amount
+  - revised_unpaid_estimate: unpaid_estimate - rejected_amount
+expected:
+  rejected_amount: 12000
+  revised_unpaid_estimate: 30000
+```
+
+The unpaid estimate reduces to $30,000. Reconcile that reduction from the outset under section 268-55. A successful challenge to the rejection could change the outcome. This procedure is separate from a director's personal penalty proceeding.
+
 ## When to refuse or refer
 
 Stop the affected work where evidence is missing or disputed. Return Needs Input or refer for qualified review. Alert the lawyer to any live notice immediately.
@@ -345,12 +371,12 @@ Stop the affected work where evidence is missing or disputed. Return Needs Input
 - [ ] Payments by the company and each director are reconciled across the parallel liabilities.
 - [ ] Remission options are conditional and no insolvency recommendation is made.
 - [ ] Defence evidence is dated and covers the whole period.
-- [ ] Each estimate has its own due day, initial day, statutory challenge dates and current balance.
+- [ ] Each estimate has its own due day, initial day, statutory challenge dates and current balance. Supervisors, notices, declarations, proof of debt outcomes and review status are recorded where applicable.
 - [ ] The lawyer has the earliest protective dates, evidence gaps and separate recovery triggers.
 
 ## Change log
 
-- Version 0.2, 14 December 2026. Updated dates, super, estimate challenges, tenure, remission, balances and defences. Added a separate deadline example.
+- Version 0.2, 14 December 2026. Updated dates, super, estimate challenges, tenure, remission, balances and defences. Added separate deadline and proof of debt examples.
 - Version 0.1, 2 November 2026. First draft from Division 269, the Payday Super Act and ATO guidance.
 
 ## Sources
