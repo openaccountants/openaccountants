@@ -1,55 +1,59 @@
 ---
 name: au-nonresident-cgt-2
-description: "Australian CGT for foreign residents: taxable Australian property, rates, discounts, the former home and purchaser withholding."
+description: "Route Australian capital gains tax and purchaser withholding questions for foreign residents to au-nonresident-cgt. Check the event, contract and payment dates separately."
 jurisdiction: AU
-last_updated: 2026-09-08
+tax_year: 2026
+tax_year_notes: "Check the law at the event and the withholding rules for the contract. Separate earlier years from 2026-27 and later changes."
+last_updated: 2026-12-13
+version: "2.0"
+category: international
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 reviewed_by: "Ryan Duguid"
 reviewed_on: 2026-11-03
 tier: 1
 domain: income-tax
+type: router
+depends_on:
+  - au-nonresident-cgt
 ---
 
-# Australian CGT for foreign residents
+# Australian capital gains tax for foreign residents
 
-## Australian CGT for foreign residents
+## Scope and who this is for
 
-Foreign residents generally disregard capital gains and losses on assets that are not taxable Australian property. For assets within Australia's CGT rules, the tax depends on the taxpayer, the transaction and any treaty. Individuals do not pay a universal 30% flat CGT rate. This guide covers ordinary investment disposals, with sources checked on 8 September 2026.
+Load `au-nonresident-cgt` for a foreign resident selling an investment or a purchaser checking foreign resident capital gains withholding. Run the purchaser checks before settlement even if the seller expects a loss. Keep the settlement calculation separate from the seller's return.
 
-## Classify the asset
+## Ask the client first
 
-- **Five categories of taxable Australian property (TAP)** — Section 855-15 has five categories of taxable Australian property (TAP): 1. Taxable Australian real property, including relevant Australian land and mining, quarrying or prospecting rights. 2. Indirect Australian real property interests. 3. Certain assets used in carrying on business through an Australian permanent establishment. 4. Options or rights to acquire assets in the preceding categories. 5. Assets retained within the CGT rules through an individual's choice on ceasing Australian residency.  _([[ITAA 1997, section 855-15](https://www.ato.gov.au/law/view/document?docid=PAC/19970038/855-15)](https://www.ato.gov.au/law/view/document?docid=PAC/19970038/855-15))_
-- **Share is not automatically TAP** — An Australian company name, listing or place of incorporation does not by itself make a share TAP. Check each relevant category and any departure choice.  _([[ITAA 1997, section 855-15](https://www.ato.gov.au/law/view/document?docid=PAC/19970038/855-15)](https://www.ato.gov.au/law/view/document?docid=PAC/19970038/855-15))_
-- **Indirect Australian real property interest — non-portfolio interest test** — An indirect Australian real property interest must meet both the non-portfolio interest test and the principal asset test. The non-portfolio test considers the holder and associates and generally requires at least 10%. It can also be met through the statutory 12-month holding period within the preceding 24 months.  _([[ITAA 1997, section 855-25](https://www.ato.gov.au/law/view/document?docid=PAC/19970038/855-25), [section 960-195](https://www.ato.gov.au/law/view/document?docid=PAC/19970038/960-195)](https://www.ato.gov.au/law/view/document?docid=PAC/19970038/855-25))_
-- **Principal asset test** — The principal asset test is satisfied where the market value of taxable Australian real property exceeds that of other assets, applying the statutory look-through and integrity rules. Use market values rather than book values or the entity's business description.  _([[ITAA 1997, section 855-30](https://www.ato.gov.au/law/view/document?docid=PAC/19970038/855-30)](https://www.ato.gov.au/law/view/document?docid=PAC/19970038/855-30))_
+Obtain the contract, settlement instructions, ownership records, residence history, treaty position and any departure choice. Record the event date, the contract date, when ownership passes and any payment already made to the ATO. Ask for valuations, each seller's share and documents, past use of the asset and the acquisition and improvement costs.
 
-Record the asset, ownership and associate interests, valuations, holding history, residency history and any treaty analysis. Profits on revenue account, permanent establishment income and trust distributions may require rules beyond this direct-disposal guide.
+## The method, step by step
 
-## Work out the gain and tax
+1. Start with sections 2, 3 and 8. Test each category of taxable Australian property under the law at the event. Check land, associated rights, water entitlements, Australian permanent establishment assets, options and any departure choice. Check the applicable treaty before concluding that a gain or loss counts.
+2. For shares or units, check direct participation interests including associates, holding periods and the principal asset test. Obtain market values through the ownership chain. Check the testing period on the correct side of 1 October 2026 and any alternative test time. Listing or incorporation alone cannot settle the analysis.
+3. For a former home, use section 4 and check section 118-110 at the event. Document continuous foreign residence, the qualifying life event, its timing, any child's age and the ordinary exemption conditions. Do not rely on citizenship or the absence rule alone.
+4. For withholding, use sections 5 and 6. Distinguish contracts before and from 1 January 2025. Check exclusions, the statutory base, the seller's status and when the buyer learned of any approved variation.
+5. For a clearance certificate or vendor declaration, check the asset, coverage at contract and receipt before the buyer pays the ATO. Test any declaration against what the buyer knows or should know up to the transfer. For a declaration that an interest is not an indirect Australian real property interest, check related transactions, whether notice to the ATO is required and when the buyer must receive evidence of it.
+6. For the return, check proceeds, cost base or reduced cost base, losses and concessions in order. Check residence periods and the acquisition and valuation history around 8 May 2012 before using any discount. Match rates and Medicare levy treatment to the taxpayer and year. Use the enacted transitional provisions for events from 1 July 2027. Do not carry an earlier example forward.
+7. Use section 7 to check lodgement for the entity and year. Reconcile the purchaser's payment evidence, any credit and the assessment. Return the classification, dates, source documents, calculations and unresolved items to the preparer.
 
-- **Calculating the gain or loss** — Calculate each gain using capital proceeds and adjusted cost base. Calculate a loss using reduced cost base. Apply eligible capital losses and concessions in the statutory order. An asset that is not TAP can produce a disregarded loss as well as a disregarded gain.
+## When to refuse or refer
 
-**Foreign-resident ordinary income tax rates 2025–26**  _([[ATO: foreign resident tax rates](https://www.ato.gov.au/tax-rates-and-codes/tax-rates-foreign-residents)](https://www.ato.gov.au/tax-rates-and-codes/tax-rates-foreign-residents))_
+Stop if the detailed guide or material records are missing. Do not calculate from this entry. Refer unresolved residence, treaty or valuation issues, revenue account sales, trust distributions and transactions outside the guide's dates or entity rules. If payment has already occurred or documents conflict, verify the available remedy before changing the settlement figures or claiming a credit.
 
-| Taxable income | Income tax before applicable offsets |
-| --- | --- |
-| $0–$135,000 | 30% |
-| $135,001–$190,000 | $40,500 plus 37% of the excess over $135,000 |
-| Above $190,000 | $60,850 plus 45% of the excess over $190,000 |
+## Sources
 
-- **Net capital gain and Medicare levy** — The net capital gain enters taxable income. These rates are expressly for 2025–26; use the rates and status applicable to another year. Full-year foreign residents do not pay the Medicare levy. Companies and trusts require their own tax calculation.  _([[ATO: foreign resident tax rates](https://www.ato.gov.au/tax-rates-and-codes/tax-rates-foreign-residents)](https://www.ato.gov.au/tax-rates-and-codes/tax-rates-foreign-residents))_
-- **Partial CGT discount for foreign residents** — For CGT events before 1 July 2027, foreign and temporary residents can sometimes obtain a partial CGT discount. Acquisition on or before 8 May 2012 and periods of Australian residency affect the calculation. A person who acquired an asset after 8 May 2012 and was foreign or temporary resident throughout ownership cannot claim the discount. Do not deny a partial discount without checking the history.  _([[ATO: CGT discount for foreign residents](https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/foreign-residents-and-capital-gains-tax/cgt-discount-for-foreign-residents)](https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/foreign-residents-and-capital-gains-tax/cgt-discount-for-foreign-residents))_
-- **2026 tax reform Act changes from 1 July 2027** — The 2026 tax reform Act changes CGT arrangements for events and assessments from 1 July 2027. This guide does not calculate those later transactions.  _([[Treasury Laws Amendment (Tax Reform No. 1) Act 2026](https://www.legislation.gov.au/C2026A00049/asmade/text)](https://www.legislation.gov.au/C2026A00049/asmade/text))_
+| Official source | What to check | Read on |
+|---|---|---|
+| [Income Tax Assessment Act 1997, Division 855](https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub/OEBPS/document_9/document_9.html) | Property and indirect interest tests from 1 October 2026 | 2026-12-13 |
+| [Income Tax Assessment Act 1997, section 960-195](https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub/OEBPS/document_10/document_10.html) | Participation interests and associates | 2026-12-13 |
+| [Income Tax Assessment Act 1997, sections 115-115 and 118-110](https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub/OEBPS/document_3/document_3.html) | Discount, main residence and life events | 2026-12-13 |
+| [2026 foreign resident amendments, section 2 and Schedule 2](https://www.legislation.gov.au/C2026A00086/asmade/2026-09-15/text/original/epub/OEBPS/document_1/document_1.html) | Commencement and transaction dates | 2026-12-13 |
+| [Taxation Administration Act 1953, Schedule 1, Subdivision 14-D and Division 18](https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub/OEBPS/document_1/document_1.html) | Withholding, declarations, payment and credits | 2026-12-13 |
+| [ATO, foreign resident capital gains withholding](https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/foreign-residents-and-capital-gains-tax/foreign-resident-capital-gains-withholding/foreign-resident-capital-gains-withholding-overview) | Contract periods and settlement | 2026-12-13 |
+| [ATO, CGT discount for foreign residents](https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/foreign-residents-and-capital-gains-tax/cgt-discount-for-foreign-residents) | Residence history and acquisition date | 2026-12-13 |
+| [Treasury Laws Amendment (Tax Reform No. 1) Act 2026, Schedule 1](https://www.legislation.gov.au/C2026A00049/asmade/2026-06-26/text/original/epub/OEBPS/document_1/document_1.html) | Application and transitional provisions from July 2027 | 2026-12-13 |
 
-## Check a former home's exemption
-
-- **Main residence exemption for foreign residents** — Being an Australian citizen or permanent visa holder does not preserve the main residence exemption while foreign resident. The life events exception requires a continuous foreign-resident period of six years or less and a specified event: relevant terminal illness, death of a spouse or child, or a qualifying relationship breakdown. Check the precise conditions, including the child's age. The ordinary six-year absence rule alone does not override the foreign-resident restriction.  _([[ITAA 1997, section 118-110](https://www.ato.gov.au/law/view/document?docid=PAC/19970038/118-110)](https://www.ato.gov.au/law/view/document?docid=PAC/19970038/118-110))_
-
-## Address withholding before settlement
-
-- **Foreign resident capital gains withholding — contracts from 1 January 2025** — 15% and the previous $750,000 property threshold is removed % (For property contracts signed from 1 January 2025)  _([[ATO: FRCGW overview](https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/foreign-residents-and-capital-gains-tax/foreign-resident-capital-gains-withholding/foreign-resident-capital-gains-withholding-overview)](https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/foreign-residents-and-capital-gains-tax/foreign-resident-capital-gains-withholding/foreign-resident-capital-gains-withholding-overview))_
-- **Foreign resident capital gains withholding — contracts 1 July 2017 to 31 December 2024** — 12.5% rate and $750,000 threshold apply % (For relevant contracts signed from 1 July 2017 to 31 December 2024)  _([[ATO: FRCGW overview](https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/foreign-residents-and-capital-gains-tax/foreign-resident-capital-gains-withholding/foreign-resident-capital-gains-withholding-overview)](https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/foreign-residents-and-capital-gains-tax/foreign-resident-capital-gains-withholding/foreign-resident-capital-gains-withholding-overview))_
-- **Clearance certificates, variations and declarations** — Australian-resident vendors need a valid ATO clearance certificate for transactions covered by that process. Foreign residents may apply for a variation. Other relevant interests and options use vendor declaration rules; excluded transactions include qualifying stock-exchange transactions. Withholding does not apply identically to every TAP asset. Obtain the right document before settlement and arrange payment of required withholding to the ATO at or before settlement.  _([[ATO: FRCGW overview](https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/foreign-residents-and-capital-gains-tax/foreign-resident-capital-gains-withholding/foreign-resident-capital-gains-withholding-overview)](https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/foreign-residents-and-capital-gains-tax/foreign-resident-capital-gains-withholding/foreign-resident-capital-gains-withholding-overview))_
-- **Withholding is a credit, not final tax** — Withholding is a credit towards the vendor's tax, not a calculation of the final gain or tax. Reconcile it with the Australian return and retain the purchaser's payment evidence. Confirm lodgement obligations and the applicable deadline for the taxpayer's entity and circumstances.
+Not yet confirmed: the client's residence, asset classification, withholding documents and entitlement to any credits depend on their records.
 
 > Contributed by Ryan Duguid.
