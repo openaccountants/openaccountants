@@ -431,7 +431,9 @@ From **1 May 2026 to 30 April 2028**, the [ACT interest freeze](https://www.reve
 
 ## Sources
 
-Read on: 2026-12-12
+Read on the dates in the table.
+
+**Not yet confirmed for an individual assessment.** Check the actual land values, ownership shares, exemption decisions and payment dates against the assessment notice before relying on an estimate.
 
 | Authority and scope read | Official URL | Read on |
 | --- | --- | --- |
@@ -479,6 +481,8 @@ Read on: 2026-12-12
 | State Revenue Office Tasmania, resident owners, shareholders and trust beneficiaries | https://www.sro.tas.gov.au/land-tax/land-classifications/principal-residence-land | 2026-12-12 |
 | State Revenue Office Tasmania, residential use, acquisition and foreign status changes | https://www.sro.tas.gov.au/land-tax/foreign-investor-land-tax-surcharge | 2026-12-12 |
 | State Revenue Office Tasmania, FILTS rate and liability below the ordinary threshold | https://www.sro.tas.gov.au/land-tax/foreign-investor-land-tax-surcharge/rate-of-surcharge | 2026-12-12 |
+| Tasmania, Land Tax Act 2000 s 16C(2), further interests acquired by dutiable transaction or survivorship | https://www.legislation.tas.gov.au/view/whole/html/inforce/current/act-2000-074 | 2026-12-13 |
+| State Revenue Office Tasmania, FILTS guideline, pre-July 2022 holdings and later interests | https://www.sro.tas.gov.au/Documents/foreign-investor-land-tax-surcharge-guideline.pdf | 2026-12-13 |
 | State Revenue Office Tasmania, 2026-27 land tax guideline on aggregation, changes in use, objections and instalments | https://www.sro.tas.gov.au/Documents/land-tax-guideline.pdf | 2026-12-12 |
 | ACT Revenue Office, residential liability, commercial property and secondary dwellings | https://www.revenue.act.gov.au/rates-and-property-charges/land-tax/about-land-tax | 2026-12-12 |
 | ACT Revenue Office, 2026-27 fixed charge, AUV bands, quarters and unit entitlements | https://www.revenue.act.gov.au/rates-and-property-charges/land-tax/how-land-tax-is-calculated | 2026-12-12 |
