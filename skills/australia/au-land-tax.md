@@ -488,3 +488,5 @@ Read on: 2026-12-12
 | ACT Revenue Office, assessment and valuation objections and conditional interest freeze | https://www.revenue.act.gov.au/help-and-resources/object-to-an-assessment-or-decision | 2026-12-12 |
 | ATO, Rental properties 2026, land tax and other state and territory charges | https://www.ato.gov.au/forms-and-instructions/rental-properties-2026/rental-expenses | 2026-12-12 |
 | ATO, vacant land holding costs, construction, exceptions and CGT cost base | https://www.ato.gov.au/individuals-and-families/investments-and-assets/property-and-land/land-vacant-land-and-subdividing/deductions-for-vacant-land | 2026-12-12 |
+
+> Contributed by Ryan Duguid.
