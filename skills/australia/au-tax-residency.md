@@ -21,7 +21,7 @@ Use this guide when a person arrives, leaves or regularly moves between countrie
 
 | Review | Status |
 |---|---|
-| Verified by | Pending — Australian CPA/CA sign-off required |
+| Verified by | Pending (Australian CPA/CA sign-off required) |
 
 ## Ask the client first
 
@@ -156,6 +156,9 @@ Stop if travel dates, scheme evidence, valuations or material facts are missing.
 | [Income Tax Assessment Act 1997, volume 9](https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub/OEBPS/document_9/document_9.html) | Sections 768-910, 768-915 and 855-15 to 855-30 on temporary residents and asset classification | 2026-12-13 |
 | [2026 foreign resident amendments](https://www.legislation.gov.au/C2026A00086/asmade/2026-09-15/text/original/epub/OEBPS/document_1/document_1.html) | Section 2 and Schedule 2 item 39 on the date of the CGT event | 2026-12-13 |
 | [Income Tax Assessment Act 1997, volume 9 before October 2026](https://www.legislation.gov.au/C2004A05138/2026-08-27/2026-08-27/text/original/epub/OEBPS/document_9/document_9.html) | Sections 855-15 to 855-30 on the earlier property tests | 2026-12-13 |
+| [Income Tax Assessment Act 1936, April 2025 compilation](https://www.legislation.gov.au/C1936A00027/2025-04-01/2025-04-01/text/original/epub/OEBPS/document_1/document_1.html) | Section 6(1) for the first half of 2025-26 | 2026-12-13 |
+| [Income Tax Rates Act 1986, March 2025 compilation](https://www.legislation.gov.au/C2004A03348/2025-03-28/2025-03-28/text/original/epub/OEBPS/document_1/document_1.html) | Sections 18 and 20 for the 2025-26 threshold example | 2026-12-13 |
+| [Income Tax Assessment Act 1997, January 2026 compilation](https://www.legislation.gov.au/C2004A05138/2026-01-22/2026-01-22/text/original/epub/OEBPS/document_3/document_3.html) | Sections 104-160 and 104-165 for the March 2026 share case | 2026-12-13 |
 
 Not yet confirmed: the client's residence timeline, treaty terms, exemptions, valuations and election history require evidence for the period.
 
