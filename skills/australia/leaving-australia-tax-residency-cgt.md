@@ -6,7 +6,7 @@ tax_year: 2026
 tax_year_notes: "Individual departures in 2025-26 and 2026-27. Check the dates of cessation, contracts, payments, assessments and any return separately."
 version: "0.2"
 last_updated: 2026-12-13
-category: international
+category: cross-border
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
 domain: cross-border
@@ -84,8 +84,15 @@ Identify outstanding Higher Education Loan Program (HELP), VET Student Loan (VSL
 1. **Intended absence.** If leaving with an outstanding debt and intending to remain outside Australia for at least 183 days, notify the ATO within 7 days after leaving and update contact details. Check the exception for a previous departure notice under the same provision where the person has not been an Australian resident since giving it.
 2. **Actual absence.** If the departure notice was not required for this absence, check actual days abroad. With an outstanding debt and at least 183 days outside Australia in any 12 months, give the approved notice within 7 days after the end of those 183 days. Missing a required departure notice does not restart the clock.
 3. **Income notice.** Check foreign residence and whether the person had an accumulated debt of that type on 1 June immediately before the income year. Check the approved period. The ATO's usual self-reporting date is 31 October after year end. Check any weekend, holiday, agent or extension arrangements. Check the Australian tax return separately.
-4. **What to report.** For an affected borrower whose income including foreign income does not exceed 25% of minimum repayment income, check the required declaration and lodge the applicable non-lodgement advice. Above that level report worldwide income. For 2025-26 the minimum is $67,000 and the quarter amount is $16,750. For 2026-27 the minimum is $69,528 and a quarter is $17,382. Check currency conversion, the permitted method and the applicable form. Do not treat this reporting boundary as the repayment threshold.
+4. **What to report.** For an affected borrower whose income including foreign income does not exceed 25% of minimum repayment income, check the required declaration and lodge the applicable non-lodgement advice. Above that level report worldwide income. Check currency conversion, the permitted method and the applicable form. Do not treat this reporting boundary as the repayment threshold.
 5. **Overseas levy.** Check foreign residence during the year, assessed worldwide income above the year's minimum and accumulated debt on 1 June immediately before the assessment. Reconcile the statutory calculation with any compulsory repayment. The assessment test and income notice test can use different June dates.
+
+| Income year | Minimum repayment income threshold (AUD) | Official source |
+|---|---|---|
+| 2025-26 | $67,000 | [ATO, compulsory repayment changes](https://www.ato.gov.au/individuals-and-families/study-and-training-support-loans/study-and-training-loans-what-s-new) |
+| 2026-27 | $69,528 | [StudyAssist, loan repayments](https://www.studyassist.gov.au/managing-and-repaying-your-loan/loan-repayments) |
+
+At 25% of the respective minimums, the low income declaration limits are $16,750 in 2025-26 and $17,382 in 2026-27. The worked cases show both calculations.
 
 ### 7. Review income and super whilst away
 
