@@ -58,9 +58,9 @@ The rate in the first taxable band fell from 16% to 15% on 1 July 2026. The [fur
 
 ### Medicare levy
 
-The [standard levy is 2%](https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents). The low-income thresholds below apply to **2025-26**. Use them only for that year. For 2026-27 payroll, follow the [current withholding tables and Medicare adjustments](https://www.ato.gov.au/tax-rates-and-codes/tax-tables-overview).
+The [standard levy is 2%](https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents). [Schedule 5, item 14 of Act No. 58 of 2026](https://www.legislation.gov.au/C2026A00058/asmade/2026-06-30/text/original/epub/OEBPS/document_1/document_1.html) applies the thresholds to assessments for **2025-26 and later years**, including 2026-27 under the law at 13 December 2026. Check for any subsequent amendment before assessment. For each pay run, use the [withholding tables and Medicare adjustments](https://www.ato.gov.au/tax-rates-and-codes/tax-tables-overview) for that payday.
 
-| 2025-26 taxable income test | No levy up to | Reduced levy above the lower limit and up to | Source |
+| Annual taxable income test | No levy up to | Upper threshold for reduction | Source |
 | --- | --- | --- | --- |
 | Single, general | $28,011 | $35,013 | [ATO individual thresholds](https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy/medicare-levy-reduction/medicare-levy-reduction-for-low-income-earners) |
 | Single, entitled to the seniors and pensioners tax offset (SAPTO) | $44,268 | $55,335 | [ATO individual thresholds and note 1](https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy/medicare-levy-reduction/medicare-levy-reduction-for-low-income-earners) |
@@ -68,7 +68,7 @@ The [standard levy is 2%](https://www.ato.gov.au/tax-rates-and-codes/tax-rates-a
 | Family, entitled to SAPTO | $61,623 | $77,028 | [ATO family thresholds](https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy/medicare-levy-reduction/medicare-levy-reduction-family-income) |
 | Add for each dependent child under either family test | $4,338 | $5,423 | [ATO dependent child rules](https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy/medicare-levy-reduction/medicare-levy-reduction-family-income) |
 
-Check actual SAPTO entitlement. For singles it ends at [rebate income of $52,759](https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy/medicare-levy-reduction/medicare-levy-reduction-for-low-income-earners). Use the general family limits if SAPTO falls to nil before the upper limit. Where individual taxable income exceeds the relevant upper limit, check [family eligibility and dependent children](https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy/medicare-levy-reduction/medicare-levy-reduction-family-income). Use combined taxable income for spouses and the sole parent's taxable income for a sole parent.
+Check actual SAPTO entitlement. For singles it ends at [rebate income of $52,759](https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy/medicare-levy-reduction/medicare-levy-reduction-for-low-income-earners). Use the general family limits if SAPTO falls to nil before the upper limit. Where individual taxable income exceeds the relevant upper limit, check [family eligibility and dependent children](https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy/medicare-levy-reduction/medicare-levy-reduction-family-income). Use combined taxable income for spouses and the sole parent's taxable income for a sole parent. The table shows the ATO's published whole-dollar limits. For the exact reduction use [sections 7 and 8 of the Medicare Levy Act 1986](https://www.legislation.gov.au/C2004A03351/2026-07-01/2026-07-01/text/original/epub/OEBPS/document_1/document_1.html), including the rules for qualifying dependants and allocation between spouses. Do not calculate the reduction from rounded upper limits.
 
 ### Medicare levy surcharge for 2026-27
 
@@ -532,8 +532,10 @@ expected:
 | ATO | Read for Schedule 15 and employer registration | https://www.ato.gov.au/tax-rates-and-codes/schedule-15-tax-table-for-working-holiday-makers | 2026-12-13 |
 | ATO | Read for contributions tax and employer super | https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/how-to-save-more-in-your-super/salary-sacrificing-super | 2026-12-13 |
 | Fair Work Act 2009 | Read for ss 62 to 64, 87 and 99, compilation 73 from 7 July 2026 | https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub/OEBPS/document_1/document_1.html | 2026-12-13 |
+| Treasury Laws Amendment (Delivering an Efficient and Trusted Tax System) Act 2026 | Schedule 5, items 2 to 14, low-income thresholds and application | https://www.legislation.gov.au/C2026A00058/asmade/2026-06-30/text/original/epub/OEBPS/document_1/document_1.html | 2026-12-13 |
+| Medicare Levy Act 1986 | Sections 3, 7 and 8, individual and family tests, compilation 53 from 1 July 2026 | https://www.legislation.gov.au/C2004A03351/2026-07-01/2026-07-01/text/original/epub/OEBPS/document_1/document_1.html | 2026-12-13 |
 
-Not yet confirmed: 2026-27 Medicare levy low-income thresholds. For case-specific amounts, obtain the workers' compensation policy and declaration date, the applicable overtime and leave loading terms and the relevant long service leave rules before calculating pay.
+Not yet confirmed for an individual employer or employee: the workers' compensation premium and declaration date, applicable overtime and leave loading terms and the long service leave rules for the employment. Obtain the policy, industrial instrument and service record before using case-specific amounts.
 
 Have a qualified professional review and sign off on the payroll results before you lodge, pay or act on them.
 
