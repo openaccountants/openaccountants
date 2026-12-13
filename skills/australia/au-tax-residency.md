@@ -1,86 +1,162 @@
 ---
 name: au-tax-residency
-description: "Use this skill for any question about Australian tax residency. Trigger on: \"am I an Australian tax resident\", \"Australian residency test\", \"leaving Australia tax\", \"ceasing Australian residency\", \"domicile test Australia\", \"183-day test Australia\", \"resides test Australia\", \"exit CGT Australia\", \"Australian resident abroad\", \"dual resident Australia\", \"moving from Australia\", \"Australian expat tax status\". Covers the four residency tests, how to formally cease Australian residency, exit CGT consequences, and partial-year residency."
-version: 1.1
+description: "Apply the 4 Australian tax residence tests for an individual. Check the change date, dual and temporary residence, the part-year threshold, Medicare and departure CGT."
+version: "1.2"
 jurisdiction: AU
-tax_year: 2025
-last_updated: 2026-09-27
+tax_year: 2026
+tax_year_notes: "Individual residence in 2025-26 and 2026-27. Use the law on each event date. Return labels and examples are for 2025-26."
+last_updated: 2026-12-13
 category: international
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
 domain: cross-border
+type: situation-rules
 ---
 
-# AU Tax Residency
+# Australian tax residence for individuals
 
-## Section 1 — Quick Reference
+## Scope and who this is for
 
-**Section 1 — Quick Reference**
+Use this guide when a person arrives, leaves or regularly moves between countries. Establish the period of Australian residence before calculating tax. Record domestic residence, treaty treatment and temporary resident status separately. The ordinary examples use Australian dollars. Refer companies, trusts, special rate schedules and disputed cases.
 
-| Field | Value |
-| --- | --- |
-| Country | Australia |
-| Residency tests | 4 tests — resident if ANY test is satisfied |
-| Key test for most individuals | Resides test (facts and circumstances) |
-| Exit CGT | Deemed disposal of most non-TAP CGT assets on departure |
-| Primary legislation | ITAA 1936 s.6(1) definition of "resident" |
-| Tax authority | ATO (ato.gov.au) |
+| Review | Status |
+|---|---|
 | Verified by | Pending — Australian CPA/CA sign-off required |
 
-## Section 2 — The Four Residency Tests
+## Ask the client first
 
-A person is an Australian tax resident if they satisfy **any one** of these:
+Build a timeline by income year, including the periods before and after each move. Obtain travel and visa records, the homes available, family arrangements, work locations, contracts, assets, belongings and social ties. Compare plans at each date with what actually happened. Ask about domicile, Commonwealth service, scheme membership, spouse and dependants, any foreign tax assessment and past claims to temporary residence.
 
-- **Source of the tests** — The four tests come from the definition of resident in subsection 6(1) of the Income Tax Assessment Act 1936, as explained in Taxation Ruling TR 2023/1, which replaced the withdrawn TR 98/17 and IT 2650. Consider all four before concluding that a person is a foreign resident.  _([TR 2023/1](https://www.ato.gov.au/law/view/document?docid=TXR/TR20231/NAT/ATO/00001))_
+Obtain a schedule of income by date and source, withholding and study loan records. For a possible departure, request ownership and acquisition details, valuations, cost bases, reduced cost bases and earlier capital gains tax (CGT) choices.
 
-### Test 1: Resides Test (Ordinary Concepts)
+## The method, step by step
 
-- **Resides Test** — The primary test. A person "resides" in Australia under ordinary concepts — considers: Intention and purpose of stay; Family and business ties; Maintenance of a home in Australia; Frequency, regularity, and duration of visits; Social and living arrangements. No single factor is determinative. Short-term visitors may satisfy this test; long-term absentees may not.
+### 1. Test domestic residence for each period
 
-### Test 2: Domicile Test
+Under section 6(1) of the Income Tax Assessment Act 1936, meeting any one of the following tests establishes residence. Before concluding the person is a foreign resident, account for all 4. Apply the Commissioner's guidance in TR 2023/1 to the facts, including the exceptions that require the Commissioner to be satisfied. Record what evidence supports each conclusion and what would change it.
 
-- **Domicile Test** — A person domiciled in Australia is a resident UNLESS the ATO is satisfied they have a permanent place of abode outside Australia. Domicile in Australia is acquired by birth (domicile of origin) or by living in Australia with intent to remain permanently. "Permanent place of abode" requires more than temporary accommodation — established overseas home, settled intention to remain, family ties overseas. Applies to Australians living abroad who have not established a clear permanent place of abode elsewhere.
-- **Permanent place of abode** — A permanent place of abode can be a town or country rather than a particular dwelling, and it does not require ownership of a home or a promise never to return. Domicile is a legal concept distinct from tax residency, nationality and a mailing address.  _([TR 2023/1](https://www.ato.gov.au/law/view/document?docid=TXR/TR20231/NAT/ATO/00001))_
+1. **Ordinary residence.** Decide whether life in Australia is usual and settled. Weigh the duration and pattern of presence, purpose, conduct, family, work, assets and living arrangements together. A temporary absence can leave a continuing association with Australia. A visa, a job abroad or a retained home alone cannot decide this test.
+2. **Domicile.** Establish the person's legal domicile, including any change by choice or operation of law. For a domicile of choice check lawful physical presence and an intention to make a home there indefinitely. An Australian domicile gives residence unless the Commissioner is satisfied the person's permanent place of abode is overseas. Examine whether they have abandoned living here and settled overseas, how long they stay, their accommodation and the durability of their ties. A settled life in a town or country can suffice without one fixed dwelling. An eventual plan to return can coexist with a permanent place of abode overseas.
+3. **Presence in Australia.** Add distinct days across all visits from 1 July to 30 June. The ATO counts any part of a day as a day. The test requires more than half the income year, at least 183 days in a 365-day year or 184 in a 366-day year (TR 2023/1, paragraphs 83 and 86 to 87, footnote 51). Even then the test does not apply if the Commissioner is satisfied **both** that the usual place of abode is outside Australia **and** that the person has no intention of taking up residence here. Check the overseas home, possessions, purpose and travel arrangements. A lower day count does not decide the other tests.
+4. **Commonwealth superannuation.** Check membership under the Superannuation Act 1990 scheme or eligible employee status under the Superannuation Act 1976. The ATO identifies active PSS and CSS members. The test extends to their spouses and children under 16. Government employment alone and membership of PSSap alone are insufficient. Verify the scheme and dates.
 
-### Test 3: 183-Day Test
+Identify the change in facts that starts or ends residence. Someone can remain resident after leaving or become resident after an initial visit begins. Do not automatically use the flight date, the day the count crosses half the year or the whole income year.
 
-- **183-Day Test** — A person who is present in Australia for 183 days or more during an income year is a resident UNLESS: Their usual place of abode is outside Australia, AND They have no intention of taking up residence in Australia. This test can catch short-term workers and frequent visitors.
+### 2. Check treaty and temporary resident status
 
-### Test 4: Superannuation Test
+If both countries claim residence, check whether a treaty applies for that period. Read its residence article, modifications and allocation rules for each receipt or gain. A treaty allocating residence overseas for its purposes can limit Australian taxation whilst domestic residence continues. Do not infer a domestic departure CGT event from the treaty outcome alone.
 
-- **Superannuation Test** — Australian Government employees contributing to a Commonwealth public sector superannuation scheme are residents. Rarely relevant outside government employment.
-- **Scope of the superannuation test** — The test covers members of the PSS and CSS Commonwealth schemes, and their spouses and children under 16. Membership of another Australian fund, including PSSap, or government employment on its own is not enough.  _([TR 2023/1, paragraphs 96 to 97](https://www.ato.gov.au/law/view/document?docid=TXR/TR20231/NAT/ATO/00001))_
+Temporary residence for tax is a separate question. Check the temporary visa under the Migration Act 1958 and whether the person or their spouse is an Australian resident under the Social Security Act 1991. Neither may meet that social security definition. Examine the history after 6 April 2006. A period of Australian tax residence after that date in which any of the temporary resident conditions failed can prevent later qualification. Resolve this before using concessions.
 
-## Section 3 — Ceasing Australian Tax Residency
+### 3. Classify income and prepare the return
 
-- **Ceasing residency** — There is no formal departure filing or "exit application" required. Residency ceases when the facts show you have left Australia and established residency elsewhere. The ATO looks at: You have left Australia; You have established a home (permanent place of abode) in another country; Your family ties, bank accounts, memberships, etc. have moved; You do not intend to return to live in Australia. Date of cessation: the day you departed Australia (if that departure is the clear break), or a later date if you maintained strong Australian ties after departure.
-- **Arrival or departure during a year** — Identify when the facts changed. A person can remain resident after physically leaving, or become resident after arriving as a visitor, and a retained bank account or home is a fact to weigh rather than an automatic answer. Record travel dates and days in Australia for each income year, then the homes available in each country, family arrangements, employment terms, visas, belongings, social commitments and contemporaneous intentions, and explain any gap between stated intentions and actual conduct.  _([TR 2023/1](https://www.ato.gov.au/law/view/document?docid=TXR/TR20231/NAT/ATO/00001))_
+- For resident periods start with worldwide ordinary and statutory income. For foreign resident periods check Australian sources and any other amounts specifically included. Establish derivation and source, then apply exemptions, non-assessable non-exempt treatment, treaty provisions and withholding.
+- For a temporary resident, section 768-910 generally excludes foreign ordinary and statutory income other than a net capital gain. Check exceptions for employment undertaken or services provided whilst a temporary resident and Division 86 amounts. Test capital gains separately.
+- For Australian interest, dividends and royalties paid to a foreign resident check final withholding, payer records and any shortfall. Notify payers of foreign residence and the overseas address. Avoid including income already dealt with by final withholding in the ordinary assessment.
+- For a move from resident to foreign resident during the year, the ATO directs the individual to answer yes to the Australian residence question. Check resident rates for the ordinary part-year case, the residence dates and the applicable return instructions. Check overseas travel and worldwide income notices separately for study loans.
 
-## Section 4 — Exit CGT: The Departure Tax
+### 4. Separate threshold months from Medicare days
 
-- **Exit CGT deemed disposal** — When you cease to be an Australian tax resident, you are treated as having disposed of most CGT assets at market value on the day before you stopped being a resident. This triggers CGT on any unrealised gains in those assets.
-- **Exceptions — no deemed disposal on exit** — Taxable Australian Property (TAP): Australian real property, shares deriving value from Australian real property. Australia retains taxing rights on TAP when actually sold. Assets used in an Australian permanent establishment.
-- **Election to defer** — You can elect to NOT trigger exit CGT and instead remain subject to Australian CGT when the assets are eventually sold (even as a non-resident). This defers the tax but means ongoing Australian filing obligations.
-- **Which assets I1 covers** — Section 104-160 excludes taxable Australian real property, assets of an Australian permanent establishment, and options or rights over those assets. It does not exclude every category of taxable Australian property: an indirect Australian real property interest can remain within the event. Compare cessation-date market value with the cost base or reduced cost base for each asset within I1.  _([ITAA 1997 (Cth) s 104-160](https://www.ato.gov.au/law/view/document?docid=PAC/19970038/104-160))_
-- **The choice applies to every affected asset** — An individual may choose under section 104-165 to disregard all I1 gains and losses. The choice covers the whole set of affected assets, not selected winners or losers, and those assets are then taxable Australian property until a CGT event ends ownership or the person resumes Australian residency.  _([ITAA 1997 (Cth) s 104-165](https://www.ato.gov.au/law/view/document?docid=PAC/19970038/104-165))_
+For a qualifying part-year resident use sections 18 and 20 of the Income Tax Rates Act 1986. For a single eligible period include the month residence starts and the month it ends. Check the statutory periods before counting. Exclude eligible pensioners and periods spanning the whole year from this formula. For 2025-26 follow question A2, including its pension and allowance questions. Refer multiple changes, a start and end in one month or an uncertain entitlement.
 
-## Section 5 — Dual Residency
+| Part-year threshold component | Amount (AUD) | Official source |
+|---|---|---|
+| Fixed amount | $13,464 | [ATO, departure year](https://www.ato.gov.au/individuals-and-families/coming-to-australia-or-going-overseas/living-overseas-and-becoming-a-foreign-tax-resident) |
+| Amount apportioned by eligible months out of 12 | $4,736 | [ATO, departure year](https://www.ato.gov.au/individuals-and-families/coming-to-australia-or-going-overseas/living-overseas-and-becoming-a-foreign-tax-resident) |
 
-- **Dual residency tie-breaker rules** — Australia's DTAs with 45+ countries contain tie-breaker rules for individuals resident in both Australia and the treaty country: 1. Permanent home: resident of the country where permanent home is available. 2. Centre of vital interests: if homes in both, resident where personal/economic ties are closer. 3. Habitual abode: if still unclear, where person habitually abides. 4. Nationality: if still unclear, by nationality. 5. Competent authority agreement.
-- **Read the actual treaty** — Domestic residence and treaty residence are separate findings. Where both countries treat the person as resident, apply the residence article of the treaty in force and any modifying provisions, and record its effect on each class of income. Temporary resident concessions need a separate assessment: an Australian tax resident on a temporary visa may qualify, but the visa alone does not answer the tax conditions.  _([ATO, Foreign residents and capital gains tax](https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/foreign-residents-and-capital-gains-tax))_
+Add the fixed amount to the apportioned amount. For Medicare, count actual exempt days. A full-year foreign resident can claim a full levy exemption. For the foreign resident part of a split year, check that the person had no dependants for that period or that all dependants were in an exemption category for it. If neither holds, stop before claiming the full exemption for that period. For 2025-26 check category 2 at M1.
 
-## Section 6 — Partial-Year Residency
+### 5. If domestic residence ends, test CGT event I1
 
-- **Partial-year residency treatment** — In the year of departure or arrival, a person may be a resident for only part of the year. Australian-source income: always taxable in Australia, regardless of residency status. Foreign-source income: only taxable during the period of Australian residency. CGT assets: exit CGT applies to non-TAP assets from the date residency ceases; any subsequent gains on those assets (if sold after) generally not taxable in Australia (unless TAP).
-- **Part-year threshold and withholding income** — Apply the part-year tax-free threshold and the Medicare levy rules for the resident months. Classify each receipt by source, timing, exemption and treaty treatment: some Australian-source investment income of a foreign resident, such as interest and unfranked dividends, has final withholding treatment rather than assessment at marginal rates.  _([ATO, Your tax residency](https://www.ato.gov.au/individuals-and-families/coming-to-australia-or-going-overseas/your-tax-residency))_
+The event occurs **when Australian residence ends**. Section 104-160 starts with CGT assets owned immediately beforehand. Use market value at the event. Do not exclude all taxable Australian property (TAP).
 
-## Section 7 — Sources
+- Apply section 855-15 at the event date. Exclude item 1 taxable Australian real property, item 3 qualifying Australian permanent establishment assets and item 4 acquisition rights or options over item 1 or 3 assets. An indirect Australian real property interest can still be within I1.
+- For events from 1 October 2026 use the amended property tests. Check section 855-20 for land, things fixed or installed, resource rights, water entitlements and acquisition rights. Before that date use the earlier definitions and option categories. Refer indirect interests for the participation, principal asset and timing tests, and check the first cost base and reduced cost base element adjustment and exceptions in section 104-160(4A) and (4B).
+- A value above cost base gives a gain equal to the excess. Below reduced cost base the shortfall is a loss. Check the disregard for assets acquired before 20 September 1985. For a temporary resident at or immediately before the event, apply the foreign resident comparison in section 768-915 and check the start-up employee share exception.
+- An individual may choose under section 104-165 to disregard **all** I1 gains and losses. The event still occurs. Each affected asset is then treated as TAP until the earlier of a CGT event ending their ownership or renewed Australian residence. Check its status independently at that point. Compare both paths, including losses, future sale and possible return.
+- Make the choice by the day of lodgement of the return for the event year unless the Commissioner allows further time. The way the return is prepared can evidence the choice. Retain the valuations, calculation, decision and lodgement record.
 
-- ITAA 1936, section 6(1) — definition of "resident of Australia"
-- ATO: ato.gov.au/individuals-and-families/coming-to-australia-or-going-overseas/your-tax-residency
-- ATO Taxation Ruling TR 2023/1, Income tax: residency tests for individuals (TR 98/17 and IT 2650 are withdrawn), https://www.ato.gov.au/law/view/document?docid=TXR/TR20231/NAT/ATO/00001
-- ATO: Capital gains tax (CGT) and ceasing to be an Australian resident
+## Worked cases
 
-> **Working paper only.** Residency determination is highly fact-specific. Engage an Australian tax adviser for a formal residency opinion before making decisions that rely on non-resident status.
+### A visitor crosses the ordinary-year day count
+
+In 2025-26 a visitor spends 100 distinct days here and later another 83. That meets the presence count. Assume the Commissioner is satisfied the visitor's usual home is abroad and they have no intention of taking up residence here. The exception applies. With no Australian domicile, qualifying superannuation connection or ordinary residence, the visitor is a foreign resident. A settled move on the second trip would require a fresh assessment.
+
+```oa-check
+name: Days present in separate visits in 2025-26
+inputs:
+  first_visit: 100
+  second_visit: 83
+steps:
+  - days_present: first_visit + second_visit
+expected:
+  days_present: 183
+```
+
+### Departure in December
+
+Assume an ordinary eligible resident from 1 July through 15 December 2025, then a foreign resident for the rest of 2025-26. There are no dependants. Count 6 months for the threshold, giving $15,832. Count the 197 days from 16 December to 30 June for the foreign resident Medicare exemption. These tests use different periods.
+
+```oa-check
+name: Part-year threshold and foreign resident exemption days in 2025-26
+inputs:
+  fixed: 13464
+  variable: 4736
+  eligible_months: 6
+  days_in_year: 365
+  resident_days: 168
+steps:
+  - threshold: fixed + variable * eligible_months / 12
+  - exempt_days: days_in_year - resident_days
+expected:
+  threshold: 15832
+  exempt_days: 197
+```
+
+### Two assets when residence ends
+
+At cessation in March 2026 a non-temporary resident individual owns 2 post-1985 share parcels within I1. Assume no exclusions or other disregards. The first is worth $55,000 against a $40,000 cost base. The second is worth $17,000 against a $20,000 reduced cost base. Before netting or discounts the results are a $15,000 gain and a $3,000 loss. The choice disregards both and treats both assets as TAP. It cannot preserve the loss whilst disregarding the gain.
+
+```oa-check
+name: Separate gross I1 results at cessation
+inputs:
+  first_value: 55000
+  first_cost_base: 40000
+  second_value: 17000
+  second_reduced_cost_base: 20000
+steps:
+  - capital_gain: first_value - first_cost_base
+  - capital_loss: second_reduced_cost_base - second_value
+expected:
+  capital_gain: 15000
+  capital_loss: 3000
+```
+
+## When to refuse or refer
+
+Stop if travel dates, scheme evidence, valuations or material facts are missing. Refer contested domicile, treaty conflicts, special rates, temporary status disputes, complex assets, employee shares and late choices. Do not assume a default residence status to complete a return. Check this point with one of our partner accountants.
+
+## Sources
+
+| Official source | Provisions checked | Read on |
+|---|---|---|
+| [Income Tax Assessment Act 1936](https://www.legislation.gov.au/C1936A00027/2026-10-01/2026-10-01/text/original/epub/OEBPS/document_1/document_1.html) | Section 6(1), individual residence and the specified superannuation arrangements | 2026-12-13 |
+| [ATO, Taxation Ruling TR 2023/1](https://www.ato.gov.au/law/view/document?DocID=TXR%2FTR20231%2FNAT%2FATO%2F00001) | Read for paragraphs 3 to 25, 55 to 97 and 105 to 110, footnotes 51 and 58 and paragraph 170 on application | 2026-12-13 |
+| [ATO, your tax residency](https://www.ato.gov.au/individuals-and-families/coming-to-australia-or-going-overseas/your-tax-residency) | Read for the departure return and separate study loan obligations | 2026-12-13 |
+| [Income Tax Assessment Act 1997, volume 10](https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub/OEBPS/document_10/document_10.html) | Section 995-1, definition of temporary resident | 2026-12-13 |
+| [ATO, foreign and temporary residents](https://www.ato.gov.au/individuals-and-families/coming-to-australia-or-going-overseas/your-tax-residency/foreign-and-temporary-residents) | Read for the history test after 6 April 2006 | 2026-12-13 |
+| [Income Tax Assessment Act 1997, volume 1](https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub/OEBPS/document_1/document_1.html) | Sections 6-5, 6-10 and 6-15 on ordinary and statutory income and exclusions | 2026-12-13 |
+| [ATO, foreign and temporary resident income](https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/income-you-must-declare/foreign-and-worldwide-income/foreign-and-temporary-resident-income) | Read for withholding on investments and advice to payers | 2026-12-13 |
+| [Income Tax Rates Act 1986](https://www.legislation.gov.au/C2004A03348/2026-07-01/2026-07-01/text/original/epub/OEBPS/document_1/document_1.html) | Sections 18 and 20 on part-year periods, exceptions and calculation | 2026-12-13 |
+| [ATO, question A2 for 2025-26](https://www.ato.gov.au/individuals-and-families/your-tax-return/instructions-to-complete-your-tax-return/paper-tax-return-instructions/2026/adjustment-questions-a1-a4-individual-tax-return-2026/a2-part-year-tax-free-threshold-2026) | Read for change dates, month counts and pension or allowance questions | 2026-12-13 |
+| [ATO, becoming a foreign resident](https://www.ato.gov.au/individuals-and-families/coming-to-australia-or-going-overseas/living-overseas-and-becoming-a-foreign-tax-resident) | Read for both amounts and the departure month | 2026-12-13 |
+| [ATO, foreign residents and Medicare](https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy/medicare-levy-exemption/foreign-residents-medicare-levy-exemption) | Read for the full-year and part-year exemption conditions | 2026-12-13 |
+| [ATO, question M1 for 2025-26](https://www.ato.gov.au/individuals-and-families/your-tax-return/instructions-to-complete-your-tax-return/paper-tax-return-instructions/2026/medicare-levy-questions-m1-m2-individual-tax-return-2026/m1-medicare-levy-reduction-or-exemption-2026) | Read for category 2 and exempt days | 2026-12-13 |
+| [Income Tax Assessment Act 1997, volume 3](https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub/OEBPS/document_3/document_3.html) | Sections 103-25, 104-160 and 104-165 on choices, timing, valuation and exclusions | 2026-12-13 |
+| [Income Tax Assessment Act 1997, volume 9](https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub/OEBPS/document_9/document_9.html) | Sections 768-910, 768-915 and 855-15 to 855-30 on temporary residents and asset classification | 2026-12-13 |
+| [2026 foreign resident amendments](https://www.legislation.gov.au/C2026A00086/asmade/2026-09-15/text/original/epub/OEBPS/document_1/document_1.html) | Section 2 and Schedule 2 item 39 on the date of the CGT event | 2026-12-13 |
+| [Income Tax Assessment Act 1997, volume 9 before October 2026](https://www.legislation.gov.au/C2004A05138/2026-08-27/2026-08-27/text/original/epub/OEBPS/document_9/document_9.html) | Sections 855-15 to 855-30 on the earlier property tests | 2026-12-13 |
+
+Not yet confirmed: the client's residence timeline, treaty terms, exemptions, valuations and election history require evidence for the period.
 
 > Contributed by Ryan Duguid.
