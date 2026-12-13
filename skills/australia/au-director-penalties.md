@@ -36,7 +36,7 @@ Use `workflow-base` to assemble the evidence for the director's lawyer, insolven
 Apply Schedule 1 to the *Taxation Administration Act 1953* (TAA), compilation 228 from 27 November 2026. Section numbers below refer to that Schedule unless another Act is named. Use the applicable version for each event. For super, the *Treasury Laws Amendment (Payday Superannuation) Act 2025* commenced on 1 July 2026. Check Schedule 1 items 181 to 183 before using the superseded quarterly law.
 
 - Use `au-super-guarantee` for contributions, disclosures and charge calculations. Use `au-bas-preparation`, `australia-payroll`, `au-gst-bas` and `australia-gst` for amounts and reporting.
-- Use `au-lodgment-deadlines-penalties` for general interest charge, other penalties and collection. Use `au-objections` for the company's assessment rights. A DPN is a notice about a director penalty. Keep the section 269-35 defence and Division 268 estimate procedures separate from objections to assessments.
+- Use `au-lodgment-deadlines-penalties` for general interest charge, other penalties and collection. Use `au-objections` for the company's assessment rights. Division 269 does not provide a Part IVC objection against a DPN. Check section 14ZL of the TAA before assuming any objection right. Keep the section 269-35 defence and Division 268 estimate procedures separate from objections to assessments.
 - Refer PAYG withholding non-compliance tax, insolvent trading, other directors' duties, external administration and contested proceedings separately. Do not assume Division 269 displaces company law.
 
 ## Ask the client first
@@ -85,7 +85,7 @@ For GST, check [Divisions 31 and 33 of the GST Act](https://www.legislation.gov.
 
 Under sections 268-10 and 269-10(4) check registration, the written estimate given to the company and the obligation to pay. Identify the underlying unpaid and overdue liability. The estimate must be what the Commissioner considers reasonable. For SGC and GST, check the amount still unassessed when estimated. Record any earlier estimate and whether it remains in force.
 
-Verify the underlying liability, estimate date, amount, payment obligation and how to seek reduction or revocation for each estimate in a combined notice. The estimate is due **when notice is given**. Check when it was left or posted (sections 268-15 and 268-20). The estimate is separate and can be payable even if the underlying liability never existed, was fully discharged or is smaller. The director's obligation can predate notice.
+Verify the underlying liability, estimate date, amount, payment obligation and how to seek reduction or revocation for each estimate in a combined notice. The estimate is due **when notice is given**. The time it was left or posted is the giving time (sections 268-15 and 268-20). The estimate is separate and can be payable even if the underlying liability never existed, was fully discharged or is smaller. The director's obligation can predate notice.
 
 | Estimate | Timing to check | Source |
 |---|---|---|
@@ -106,7 +106,7 @@ For section 269-10(5) assume the underlying liability identified in the notice e
 
 Check the required facts and proper maker under section 268-90. For a company check the director, secretary or public officer provisions and authority, especially in liquidation. In [Mandalinic v Stone (Liquidator)](https://www.ato.gov.au/law/view/document?DocID=LIT%2FICD%2Fnsd1022of2022%2F00001&PiT=99991231235958) the Full Court distinguished recovery of the director's penalty from recovery of the company's estimate. A director cannot use the personal penalty proceeding as the company's item 2 route.
 
-A compliant statement or affidavit may reduce the unpaid estimate to a specified lesser amount, including nil if discharged, or revoke it if the underlying liability never existed. Under section 268-35 the Commissioner also has a discretion to reduce or revoke without a duty to consider doing so. Record evidence of the outcome. Under section 268-55 a reduction applies from the outset for Division 269 and a revoked estimate is treated as never made. Recalculate affected penalties. For GST keep outstanding returns on the worklist. A return alone does not guarantee reduction or revocation.
+A compliant statutory declaration or affidavit may reduce the unpaid estimate to a specified lesser amount, including nil if discharged, or revoke it if the underlying liability never existed. Under section 268-35 the Commissioner also has a discretion to reduce or revoke without a duty to consider doing so. Record evidence of the outcome. Under section 268-55 a reduction applies from the outset for Division 269 and a revoked estimate is treated as never made. Recalculate affected penalties. For GST keep outstanding returns on the worklist. A return alone does not guarantee reduction or revocation.
 
 ### 4. Test each director's position
 
@@ -142,7 +142,7 @@ A DPN affects recovery and remission. Liability can already exist. Under section
 
 Test each director and each unpaid component. Under section 269-30(1), subject to subsection (2), remission is available if the directors stop being under the obligation before the DPN is given or within 21 days after it is given. An appointment outside that window cannot satisfy this test. Record payments separately.
 
-**Lockdown** describes the restriction on remission through administration, restructuring or winding up. First test whether that event ended the obligation **after** the applicable cut-off in column 2. If so, determine the amount excluded from remission in column 3. The restriction can apply even before a DPN. If the event was on or before the cut-off, still test the notice window.
+**Lockdown** describes the restriction on remission through administration, restructuring or winding up. First test whether that event ended the obligation **after** the applicable cut-off in column 2 of the statutory table in section 269-30(2). If so, determine the amount excluded under column 3 of that statutory table. The restriction can apply even before a DPN. If the event was on or before the cut-off, still test the notice window.
 
 | Liability | Cut-off and amount excluded if the event was later | Source |
 |---|---|---|
@@ -151,7 +151,7 @@ Test each director and each unpaid component. Under section 269-30(1), subject t
 | QE day SGC | Division 269 due day. With a qualifying disclosure lodged by then, exclude any excess of the charge payable over the charge worked out from it. Otherwise exclude the whole amount. | [Section 269-30(2) item 3](https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub/OEBPS/document_2/document_2.html) |
 | Saved quarterly SGC | Statement due day. For the 2026 quarters above, exclude the shortfall against the section 35(1)(e) sum if the section 33 statement was lodged by then, otherwise the whole amount. | [Saved section 269-30(2) item 3](https://www.legislation.gov.au/C1953A00001/2026-06-30/2026-06-30/text/original/epub/OEBPS/document_2/document_2.html) |
 | SGC estimate | Day by which the underlying charge had to be paid. Exclude the whole amount. Verify the underlying due day under the applicable law. Keep the estimate notice and Division 268 timing separate. | [Section 269-30(2) item 4](https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub/OEBPS/document_2/document_2.html) and [saved item 4](https://www.legislation.gov.au/C1953A00001/2026-06-30/2026-06-30/text/original/epub/OEBPS/document_2/document_2.html) |
-| GST assessed net amount | Last day of the 3 months after the payment due day. Without a timely return exclude the whole amount. Otherwise exclude the positive excess of the assessed amount over the net amount worked out from the return and all other information the company gave the Commissioner by that cut-off. | [Section 269-30(2) item 5](https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub/OEBPS/document_2/document_2.html) |
+| GST assessed net amount | Last day of the 3 months after the payment due day. Without a return lodged by that cut-off, exclude the whole amount. Otherwise exclude the positive excess of the assessed amount over the net amount worked out from the return and all other information the company gave the Commissioner by that cut-off. | [Section 269-30(2) item 5](https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub/OEBPS/document_2/document_2.html) |
 | GST estimate | Last day of the 3 months after the GST return due day. Exclude the whole amount. | [Section 269-30(2) item 6](https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub/OEBPS/document_2/document_2.html) |
 | GST instalment | Subsection (2) does not restrict remission. Test subsection (1). | [Section 269-30(2) note 3](https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub/OEBPS/document_2/document_2.html) |
 
@@ -176,7 +176,7 @@ For other recovery by the Commissioner, subsections (1) and (2) require informat
 - For section 260-5 recovery check when the Commissioner gave **the director** the subsection 260-5(6) copy concerning the penalty. Distinguish the notice to the third party.
 - Otherwise check when the Commissioner notified the director in writing that any penalty amount had been recovered.
 
-The DPN alone does not start this 60-day period. Subsections (4) and (4A) name the first 2 defences. Do not apply their specific proof and timing tests automatically to subsection (3A). Refer all defences immediately. The ATO asks for a written submission identifying the defence and may consider material outside the period. Check timely provision even if evidence was sent early. The ATO warns of limits on judicial review outside the period. Refer reasons, review rights and litigation deadlines to the lawyer.
+The DPN alone does not start this 60-day period. Subsections (4) and (4A) name the first 2 defences. Do not apply their specific proof and timing tests automatically to subsection (3A). Refer all defences immediately. The ATO asks for a written submission identifying the defence and may consider material outside the period. Check timely provision even if evidence was sent early. The ATO warns of limits on review under the *Administrative Decisions (Judicial Review) Act 1977* outside the period. Refer reasons, review rights and litigation deadlines to the lawyer.
 
 ### 8. Reconcile parallel balances
 
@@ -186,7 +186,7 @@ Check any amount paid on an estimate in excess of the underlying balance under s
 
 ### Missing facts and working papers
 
-Return **Needs Input** for missing amounts, tenure, notification dates, dispatch, service, lodgments, earlier assessments, reported amounts or defence evidence. Use the earliest plausible deadline for protective action only. Keep unknown reporting status unresolved and show the maximum potential exposure separately. Never present a provisional assumption as a legal date or a finding of lockdown.
+Return **Needs Input** for missing amounts, tenure, notification dates, dispatch, service, lodgments, earlier assessments, reported amounts or defence evidence. Use the earliest plausible deadline for protective action only. Never assume a resignation, unverified return or payment removes the exposure. Keep unknown reporting status unresolved and show the maximum potential exposure separately. Never present a provisional assumption as a legal date or a finding of lockdown.
 
 Add 7 records to the base outputs. Supply the reconciled liability schedule, reporting tests and sources, director timelines, notice register and dates, parallel payment reconciliation, conditional options and dated defence evidence. Highlight each outstanding record, who must supply it and the earliest action required.
 
@@ -218,7 +218,7 @@ expected:
   total_collected_and_owing: 48000
 ```
 
-Each balance is $24,000. The aggregate remaining principal on these linked liabilities is $24,000. Give the lawyer the payment record for any contribution or indemnity claim.
+Each balance is $24,000. The ATO can collect at most another $24,000 of principal in total across these linked balances. Give the lawyer the payment record for any contribution or indemnity claim.
 
 ### Case 2. A timely return understates GST
 
@@ -240,7 +240,7 @@ expected:
   remitted_by_administration: 30000
 ```
 
-On these facts $30,000 can be remitted through the appointment and $12,000 cannot. With a timely return and other information given by 28 October supporting $35,000, the restricted amount would instead be $7,000. Without a return by then the entire $42,000 would be restricted. An appointment by the cut-off would avoid that restriction, still subject to subsection (1).
+On these facts $30,000 can be remitted through the appointment and $12,000 cannot. If the return and other information given by 28 October supported $35,000, the restricted amount would instead be $7,000. Without a return by then the entire $42,000 would be restricted. An appointment by the cut-off would avoid that restriction, still subject to subsection (1).
 
 ### Case 3. A QE day and a voluntary disclosure
 
@@ -358,7 +358,7 @@ Stop the affected work where evidence is missing or disputed. Return Needs Input
 | Official source | Provisions checked | Read on |
 |---|---|---|
 | [Taxation Administration Act 1953, volume 2](https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub/OEBPS/document_2/document_2.html) | Schedule 1, sections 155-80, 155-90, 255-15 and 260-5 and Divisions 268 and 269. Read for assessments, collection, estimates and all director penalty tests. | 2026-12-13 |
-| [Taxation Administration Act 1953, volume 1](https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub/OEBPS/document_1/document_1.html) | Schedule 1, sections 16-70, 16-75 and 16-150. Read for withholding and notification. | 2026-12-13 |
+| [Taxation Administration Act 1953, volume 1](https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub/OEBPS/document_1/document_1.html) | Part IVC section 14ZL and Schedule 1 sections 16-70, 16-75 and 16-150. Read for withholding and notification. | 2026-12-13 |
 | [Taxation Administration Act 1953, volume 3](https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub/OEBPS/document_3/document_3.html) | Schedule 1, section 389-5. Read for employer reporting and exemptions. | 2026-12-14 |
 | [Acts Interpretation Act 1901](https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub/OEBPS/document_1/document_1.html) | Sections 2G, 28A and 36. Read for periods, service and non-business days. | 2026-12-13 |
 | [Corporations Act 2001, volume 1](https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub/OEBPS/document_1/document_1.html) | Sections 9AC, 203A, 203AA and 203AB. Read for director status and resignation. Compilation at 1 December 2026, read with later amendments. | 2026-12-13 |
