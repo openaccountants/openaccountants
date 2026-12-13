@@ -8,7 +8,7 @@ description: >
 version: "2.0"
 jurisdiction: AU
 tax_year: 2026
-last_updated: 2026-12-12
+last_updated: 2026-12-13
 category: international
 type: computation
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
@@ -279,6 +279,8 @@ Group related companies. Under the [trustee aggregation rules](https://www.sro.t
 
 Under Part 2 of the *Land Tax Act 2000* (Tas), test General Land lawfully usable solely or mainly for residential purposes. [FILTS](https://www.sro.tas.gov.au/land-tax/foreign-investor-land-tax-surcharge) can apply if a foreign person acquired the land or a further interest on or after 1 July 2022, or the owning company or trust became foreign on or after that date. Charge [2% of the assessed land value of the foreign-owned portion](https://www.sro.tas.gov.au/land-tax/foreign-investor-land-tax-surcharge/rate-of-surcharge). There is **no tax-free threshold** for FILTS. It can apply below $125,000 even when ordinary tax is nil.
 
+For a foreign owner who acquired an interest before 1 July 2022, check [sections 16C(2) to (4)](https://www.legislation.tas.gov.au/view/whole/html/inforce/current/act-2000-074). If that owner acquires a further interest in the same land by a dutiable transaction or survivorship on or after 1 July 2022, treat **all of that owner's interest** as acquired on or after that date for this test. At the start of the financial year, include the qualifying foreign shares. A non-foreign co-owner's share stays outside the surcharge calculation. Under section 14, joint owners are jointly and severally liable for payment. See the [Tasmanian surcharge guideline](https://www.sro.tas.gov.au/Documents/foreign-investor-land-tax-surcharge-guideline.pdf) on mixed ownership.
+
 ### Australian Capital Territory (ACT), 2026-27
 
 Under the *Land Tax Act 2004* (ACT), [assess each residential property separately](https://www.revenue.act.gov.au/rates-and-property-charges/land-tax/about-land-tax). Crown leasehold does not exempt residential land. Rented and vacant dwellings and properties held by companies or trustees are generally taxable. Commercial properties are exempt. There is no portfolio aggregation or general tax-free threshold.
@@ -393,6 +395,26 @@ expected:
   reduction: 515
 ```
 
+### 4. Tasmania, a foreign owner acquires a further interest
+
+A foreign individual bought 25% of a Tasmanian rental property in 2021 and a further 25% by a dutiable transfer in May 2026. At 1 July 2026 a non-foreign co-owner holds the other 50%. Assume the whole parcel is taxable residential General Land, with an assessed land value of $300,000 and no exclusion. Under [section 16C](https://www.legislation.tas.gov.au/view/whole/html/inforce/current/act-2000-074), both of the foreign owner's interests count. The surcharge for 2026-27 is [2%](https://www.sro.tas.gov.au/land-tax/foreign-investor-land-tax-surcharge/rate-of-surcharge) of $150,000, or **$3,000**. Calculate ordinary land tax separately.
+
+```oa-check
+name: Tasmania 2026-27 foreign owner's further acquisition
+inputs:
+  assessed: 300000
+  original: 0.25
+  additional: 0.25
+steps:
+  foreign_share: original + additional
+  taxable_portion: assessed * foreign_share
+  surcharge: taxable_portion * 0.02
+expected:
+  foreign_share: 0.5
+  taxable_portion: 150000
+  surcharge: 3000
+```
+
 ## When to refuse or refer
 
 - If the valuation, ownership shares, taxing date or property use is missing, explain which fact prevents an estimate. Refer disputed valuations to the relevant valuation authority and obtain comparable sales evidence.
@@ -481,7 +503,7 @@ Read on the dates in the table.
 | State Revenue Office Tasmania, resident owners, shareholders and trust beneficiaries | https://www.sro.tas.gov.au/land-tax/land-classifications/principal-residence-land | 2026-12-12 |
 | State Revenue Office Tasmania, residential use, acquisition and foreign status changes | https://www.sro.tas.gov.au/land-tax/foreign-investor-land-tax-surcharge | 2026-12-12 |
 | State Revenue Office Tasmania, FILTS rate and liability below the ordinary threshold | https://www.sro.tas.gov.au/land-tax/foreign-investor-land-tax-surcharge/rate-of-surcharge | 2026-12-12 |
-| Tasmania, Land Tax Act 2000 s 16C(2), further interests acquired by dutiable transaction or survivorship | https://www.legislation.tas.gov.au/view/whole/html/inforce/current/act-2000-074 | 2026-12-13 |
+| Tasmania, Land Tax Act 2000 ss 14 and 16C, joint liability and the taxable share after a further acquisition | https://www.legislation.tas.gov.au/view/whole/html/inforce/current/act-2000-074 | 2026-12-13 |
 | State Revenue Office Tasmania, FILTS guideline, pre-July 2022 holdings and later interests | https://www.sro.tas.gov.au/Documents/foreign-investor-land-tax-surcharge-guideline.pdf | 2026-12-13 |
 | State Revenue Office Tasmania, 2026-27 land tax guideline on aggregation, changes in use, objections and instalments | https://www.sro.tas.gov.au/Documents/land-tax-guideline.pdf | 2026-12-12 |
 | ACT Revenue Office, residential liability, commercial property and secondary dwellings | https://www.revenue.act.gov.au/rates-and-property-charges/land-tax/about-land-tax | 2026-12-12 |
