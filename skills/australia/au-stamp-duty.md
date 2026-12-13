@@ -1,373 +1,434 @@
 ---
 name: au-stamp-duty
-description: Use this skill whenever asked about Australian stamp duty (transfer duty, conveyance duty, land transfer duty) in any state or territory. Trigger on phrases like "stamp duty", "transfer duty", "conveyance duty", "duty on purchase", "first home buyer duty exemption", "off the plan concession", "foreign purchaser surcharge", "surcharge purchaser duty", "AFAD", "landholder duty", "land rich", "business asset duty", "insurance duty", "motor vehicle duty", "dutiable value", "contract date", or any question about duty payable on acquiring property, businesses, shares or units in Australia. Covers rates by jurisdiction, concessions, surcharges, GL coding and the CGT cost base link.
-version: "1.0"
+description: >
+  Estimate Australian transfer duty on land, including first home relief,
+  land transfer duty and conveyance duty. Check the relevant state or
+  territory, transaction date, dutiable value, aggregation, occupation
+  conditions and foreign purchaser surcharges. Screen share or unit
+  acquisitions for landholder duty, business asset transfers, motor
+  vehicle duty and insurance duty. Reconcile the assessment to settlement
+  and the cost records. Refer unresolved eligibility or valuation questions
+  before giving a figure.
+version: "2.0"
 jurisdiction: AU
 tax_year: 2026
-last_updated: 2026-10-14
+tax_year_notes: "2026-27. Use the rules for the transaction date in each jurisdiction."
+last_updated: 2026-12-13
 category: international
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 reviewed_by: "Ryan Duguid"
 reviewed_on: 2026-11-03
 tier: 1
+type: computation
 ---
 
-# AU Stamp Duty
+# Australian stamp duty on property and other transactions
 
-## AU Stamp Duty
+## Scope
 
-## Australia Stamp Duty (Transfer Duty) -- State & Territory Skill v1.0
+For a purchase of land, give the purchaser an estimate in Australian dollars. Show the jurisdiction, date, base duty, relief, surcharge, total and payment deadline separately. For a company or trust interest, screen for landholder duty before estimating anything. Obtain a separate assessment for each jurisdiction affected.
 
-## Section 1 -- Quick Reference
+The tables cover transactions in 2026-27 under the law and schedules checked on 13 December 2026. Dates below identify earlier commencements, changes and expired relief. Check the applicable schedule again before exchange or settlement. Stop if the date, property, purchaser or concession falls outside the selected rules.
 
-**Section 1 -- Quick Reference**
+## Ask the client first
 
-| Field | Value |
-| --- | --- |
-| Country | Australia -- eight separate state/territory duty regimes |
-| Tax | Stamp duty / transfer duty / conveyance duty / land transfer duty |
-| Currency | AUD only |
-| Duty year | Set per jurisdiction; NSW indexes annually from 1 July. Figures below verified 20 August 2026 (2026-27 rate year) |
-| Primary legislation | *Duties Act 1997* (NSW); *Duties Act 2000* (VIC); *Duties Act 2001* (QLD); *Duties Act 2008* (WA); *Stamp Duties Act 1923* (SA); *Duties Act 2001* (TAS); *Duties Act 1999* (ACT); *Stamp Duty Act 1978* (NT) |
-| Tax authorities | Revenue NSW; SRO Victoria; Queensland Revenue Office; RevenueWA; RevenueSA; SRO Tasmania; ACT Revenue Office; Territory Revenue Office (NT) |
-| Not a Commonwealth tax | The ATO has no role. Do not confuse with FRCGW (15%, no threshold, from 1 Jan 2025) or payroll tax (NSW 5.45% over $1.2m) |
-| Skill version | 1.0 |
+- Where is the property? Obtain the contract, options, nomination or assignment, transfer, date of exchange, expected settlement, registration date and any assessment.
+- What is included in the price? Obtain the valuation, GST clauses, land and goods allocation, assumed liabilities, related contracts, side agreements and any relationship between the parties.
+- Who acquires each interest? Obtain the shares acquired, residency and visa evidence, prior holdings, associated parties, company ownership records and the complete trust deed, including amendments.
+- Is this a home, vacant land, a development, a farm, a commercial property or a mixed use site? Confirm prior ownership by buyers and partners, occupation dates, plans, construction stage and earlier relief.
+- What was lodged or paid? Ask for the transaction reference, the authority's calculation and a settlement statement. Keep the purchaser's duty separate from [foreign resident capital gains withholding](https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/foreign-residents-and-capital-gains-tax/foreign-resident-capital-gains-withholding/foreign-resident-capital-gains-withholding-overview) and recurring land tax.
 
-### Core Principles and Conservative Defaults
+## The method, step by step
 
-**Core Principles and Conservative Defaults**
+### 1. Establish the transaction and dutiable value
 
-| Principle / ambiguity | Rule / default |
-| --- | --- |
-| Who pays | The transferee/purchaser, in almost every jurisdiction |
-| Dutiable value | The **greater of** consideration paid and the **unencumbered** market value -- a mortgage, lease or caveat does not reduce it |
-| Liability event | Generally the **contract/agreement date**, not settlement; the contract date also sets the rate year |
-| Concession vs exemption | A **concession reduces** duty; an **exemption eliminates** it (often replaced by nominal duty of $20--$100) |
-| Not deductible | Duty on a capital acquisition is a **CGT cost base** item, not an income-tax deduction (§8.2) |
-| Jurisdiction not stated | STOP -- duty is state-specific; ask where the land/asset is |
-| Contract date unknown | Do not compute -- rate year and concession eligibility both turn on it |
-| Related-party transfer, no valuation | Do not compute -- duty is on unencumbered value, not the stated price |
-| Foreign person status unclear | Assume the surcharge applies and flag for confirmation |
-| Landholder/corporate structure involved | Refuse and escalate (R-AU-SD-2) |
-| GST treatment of the price unclear | Assume duty is charged on the **GST-inclusive** amount |
+Start with the liability event under the local law. Record contract, transfer, settlement and registration as separate dates. For example, Victoria's [Duties Act 2000, sections 11 and 16](https://content.legislation.vic.gov.au/sites/default/files/2026-06/00-79a141.docx) measures the default period from liability on the dutiable transaction. An ACT registration date can control the payment deadline. Do not copy a deadline between jurisdictions.
 
-## Section 2 -- What Is Dutiable
+Check consideration against an independent unencumbered valuation. In [Victoria](https://www.sro.vic.gov.au/buying-property/land-transfer-stamp-duty/dutiable-value-property/understanding-dutiable-value-property), start with the higher value and include GST payable on the transaction in the consideration. In [NSW](https://www.revenue.nsw.gov.au/help-centre/resources-library/rulings/duties/dut012v4), check the valuation evidence required for the transaction. For a gift, related transfer or sale below market value, stop if the necessary evidence is missing. Never use a token price or net equity as a substitute for the valuation. Check how local law treats chattels, linked dealings, GST, a going concern and any farm exemption.
 
-### 2.1 The Duty Base by Jurisdiction
+Before quoting a family transfer, check relief under the local law. For example, in NSW, distinguish [transfers of a home between spouses or de facto partners](https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/exemptions-and-concessions/spouses-and-de-facto-partners) from [property transfers after a relationship breakdown](https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/exemptions-and-concessions/marriage-or-relationship-break-ups). For the former, check residence and equal ownership after transfer. For the latter, obtain the order or agreement and check the required evidence.
 
-**Dutiable Heads by Jurisdiction**
+For Victorian commercial or industrial property, check whether and when the property entered the [commercial and industrial property tax reform](https://sro.vic.gov.au/businesses-and-organisations/commercial-and-industrial-property-tax/dealings-properties-have-entered-reform). Record qualifying use, the original interest, later dealings and the interest now acquired. Test a possible duty exemption or landholder exclusion before using the ordinary scale.
 
-| Head of duty | NSW | VIC | QLD | WA | SA | TAS | ACT | NT |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Real property transfer | Yes | Yes | Yes | Yes | Residential/primary production only | Yes | Yes (phasing out) | Yes |
-| Business assets (goodwill, IP, licences) | Abolished 1 Jul 2016 | Limited | Yes | Limited | Abolished | Abolished 1 Jul 2008 | Abolished | Tangible business property only |
-| Unlisted shares/units (direct transfer) | Abolished | Abolished | Abolished | Abolished | Abolished | Abolished | Abolished | Abolished |
-| Landholder duty (indirect land acquisition) | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
-| Motor vehicle registration/transfer | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
-| General insurance | Yes | Yes | Yes | Yes | Yes | Yes | Abolished | Yes |
+For a South Australian transaction, classify the land **before** applying the scale. Under [section 105A and RevenueSA Circular 103](https://www.revenuesa.sa.gov.au/resources/publications/information-circulars/information-circulars/ic_103), qualifying land is exempt for contracts from 1 July 2018. Check residential use and primary production. A land use code alone does not settle classification.
 
-Mortgage duty is abolished in every jurisdiction. Direct transfers of shares and units are no longer dutiable anywhere in Australia -- land held through an entity is instead caught by the **landholder** regimes (§7.1). Never tell a client "there is no duty on the share sale" without running the landholder test.
+- For vacant land or land with only minor improvements, check the zone and subzone. Under the amended test, permission for a residence or other accommodation can bring even a mixed use zone within residential treatment. The Commissioner determines the classification.
+- The amendments commenced on 15 September 2026. The retrospective test alone does not reopen an earlier decision or entitle the buyer to a refund. Check a proposed development separately under sections 60D and 60E. Obtain approval before relying on the upfront exemption. Check the three-year period and any approved extension to five years against the [circular](https://www.revenuesa.sa.gov.au/resources/publications/information-circulars/information-circulars/ic_103).
 
-**SA's qualifying-land carve-out**: South Australia abolished duty on **non-residential, non-primary-production** land ("qualifying land" -- commercial, industrial, institutional, most vacant non-residential lots, per s 71DC *Stamp Duties Act 1923*), decided by land use code. An Adelaide warehouse purchase attracts **nil** conveyance duty; the same purchase in Sydney or Melbourne is fully dutiable. Confirm the land use code before quoting SA duty.
+### 2. Calculate the general duty
 
-### 2.2 Related-Party and Non-Arm's-Length Transfers
+Select the schedule for the property and purchaser. For NSW residential land above the applicable premium threshold, use the premium row in place of the ordinary top row for a wholly qualifying property. Check apportionment first. Use one row for each applicable calculation. The Queensland home scale replaces the general scale only for a qualifying home. Each band runs above the preceding limit up to and including the stated upper limit. Apply a marginal charge only to the excess specified. Where the source charges for each $100 or part, count a part as another unit. Keep full precision and apply the local rounding and minimum rules. Check the authority's calculator for fractional amounts, premium rates and mixed use.
 
-There is **no market-value relief**. A transfer to a spouse, child, family trust or related company is assessed on the **unencumbered value** even if the stated consideration is $1 or nil. Revenue offices require formal valuation evidence where parties are related, there is no selling agent, consideration is non-monetary, or the same firm acts for both sides (Revenue NSW Ruling DUT 012 v4). Statutory exceptions: matrimonial/de facto property settlements, spouse transfers of the principal place of residence (several jurisdictions), and deceased-estate transfers under a will (§11.1).
-
-## Section 3 -- The Assessment Event
-
-- **Liability date** — Duty is imposed when the dutiable transaction occurs: the date the contract or agreement for sale is entered into. Settlement is generally only the *payment* trigger, not the *liability* trigger.
-- **Rate year** — Set by the contract date. A contract signed 28 June is assessed on the old-year scale even if it settles in September (explicit in Revenue NSW guidance). A rate change or new concession announced after contract date does not apply unless the legislation says so — check the transitional rule before promising a saving.
-- **Payment deadlines** — NSW: 3 months from the liability date (on settlement for e-conveyancing; off-the-plan owner-occupiers may defer up to 12 months). VIC: 30 days from settlement via Duties Online. QLD: 30 days from the liability date. WA: 1 month from assessment. SA: on settlement via RevenueSA Online. TAS: 3 months from the transaction. ACT: generally 14 days from settlement. NT: 60 days from the transaction or settlement, whichever is earlier. Late payment attracts interest plus penalty tax under each jurisdiction's Taxation Administration Act. Confirm the current lodgement rule before advising.
-
-## Section 4 -- Rates by Jurisdiction (verified 20 August 2026)
-
-### 4.1 New South Wales (2026-27 rate year)
-
-**NSW Transfer Duty**
-
-| Dutiable value | Duty |
-| --- | --- |
-| $0 -- $38,000 | $1.25 per $100 (minimum $20); then $225 + $1.50 per $100 over $18,000 |
-| $38,001 -- $103,000 | $525 + $1.75 per $100 over $38,000 |
-| $103,001 -- $387,000 | $1,662 + $3.50 per $100 over $103,000 |
-| $387,001 -- $1,290,000 | $11,602 + $4.50 per $100 over $387,000 |
-| Over $1,290,000 | $52,237 + $5.50 per $100 over $1,290,000 |
-| Premium (residential only) over $3,870,000 | $194,137 + $7.00 per $100 over $3,870,000 |
-
-Thresholds are CPI-indexed each 1 July. Premium duty applies to **residential** land only; on land over 2 hectares it applies to the first 2 hectares proportionally, remainder at general rates.
-
-### 4.2 Victoria (contracts on or after 1 July 2021)
-
-**VIC Land Transfer Duty -- general (non-PPR)**
-
-| Dutiable value | Duty |
-| --- | --- |
-| $0 -- $25,000 | 1.4% of dutiable value |
-| $25,001 -- $960,000 | $350 + 2.4% over $25,000; then $2,870 + 6% over $130,000 |
-| $960,001 -- $2,000,000 | **5.5% of the whole dutiable value** (not marginal) |
-| Over $2,000,000 | $110,000 + 6.5% over $2,000,000 |
-
-The $960,001--$2,000,000 band is a **flat rate on the entire value** — a notch, not a margin. Crossing $960,000 by one dollar increases duty. Model both sides of the threshold before advising on an offer price.
-
-### 4.3 Queensland
-
-**QLD Transfer Duty -- general**
-
-| Dutiable value | Duty |
-| --- | --- |
-| Not more than $5,000 | Nil |
-| $5,001 -- $540,000 | $1.50 per $100 over $5,000; then $1,050 + $3.50 per $100 over $75,000 |
-| $540,001 -- $1,000,000 | $17,325 + $4.50 per $100 over $540,000 |
-| Over $1,000,000 | $38,025 + $5.75 per $100 over $1,000,000 |
-
-**QLD home concession rate** (occupied as your home): $1.00 per $100 to $350,000; $3,500 + $3.50 per $100 to $540,000; $10,150 + $4.50 per $100 to $1,000,000; $30,850 + $5.75 per $100 above. The general scale above is also used for **corporate trustee duty and landholder duty**.
-
-### 4.4 Western Australia
-
-**WA Transfer Duty -- general rate**
-
-| Dutiable value | Duty |
-| --- | --- |
-| $0 -- $120,000 | $1.90 per $100 |
-| $120,001 -- $360,000 | $2,280 + $2.85 per $100 over $120,000; then $3,135 + $3.80 per $100 over $150,000 |
-| $360,001 -- $725,000 | $11,115 + $4.75 per $100 over $360,000 |
-| Over $725,000 | $28,453 + $5.15 per $100 over $725,000 |
-
-WA also has a separate concessional **residential rate** for lower-value homes and the first home owner rate (§5.1) — check which scale applies before computing.
-
-### 4.5 SA, TAS, ACT and NT
-
-**SA / TAS / ACT / NT Duty Scales**
-
-| Jurisdiction | Dutiable value | Duty |
-| --- | --- | --- |
-| SA (residential/primary production only) | $250,001 -- $300,000 | $8,955 + $4.75 per $100 over $250,000 |
-| SA | $300,001 -- $500,000 | $11,330 + $5.00 per $100 over $300,000 |
-| SA | Over $500,000 | $21,330 + $5.50 per $100 over $500,000 |
-| TAS (chattels included in value) | Not more than $3,000 | $50 |
-| TAS | $3,001 -- $75,000 | $50 + $1.75 per $100 over $3,000; then $435 + $2.25 per $100 over $25,000 |
-| TAS | $75,001 -- $375,000 | $1,560 + $3.50 per $100 over $75,000; then $5,935 + $4.00 per $100 over $200,000 |
-| TAS | $375,001 -- $725,000 | $12,935 + $4.25 per $100 over $375,000 |
-| TAS | Over $725,000 | $27,810 + $4.50 per $100 over $725,000 |
-| ACT (eligible owner-occupier, non-commercial) | Up to $260,000 | $0.28 per $100 |
-| ACT | $260,001 -- $500,000 | $728 + $2.20 per $100 over $260,000; then $1,608 + $3.40 per $100 over $300,000 |
-| ACT | $500,001 -- $1,000,000 | $8,408 + $4.32 per $100 over $500,000; then $19,208 + $5.90 per $100 over $750,000 |
-| ACT | $1,000,001 -- $1,455,000 | $33,958 + $6.40 per $100 over $1,000,000 |
-| ACT | Over $1,455,000 | Flat $4.54 per $100 of the **whole** transaction value |
-| NT | Up to $525,000 | D = (0.06571441 × V²) + 15V, where V = dutiable value ÷ 1,000 |
-| NT | $525,001 -- $3,000,000 | 4.95% of dutiable value |
-| NT | $3,000,001 -- $5,000,000 | 5.75% of dutiable value |
-| NT | Over $5,000,000 | 5.95% of dutiable value |
-
-ACT rates above are the eligible owner-occupier scale (unchanged from 1 July 2025); non-owner-occupiers pay a higher scale. ACT is phasing conveyance duty out over 20 years in favour of general rates -- from 1 July 2026 commercial property with a dutiable value of $2,100,000 or less pays **no** conveyance duty, with a flat 5% above that.
-
-## Section 5 -- Concessions and Exemptions
-
-### 5.1 First Home Buyer Relief (verified 20 August 2026)
-
-**First Home Buyer Duty Relief**
-
-| Jurisdiction | Full exemption | Tapered concession |
-| --- | --- | --- |
-| NSW (FHBAS) | New or existing home to $800,000; vacant land to $350,000 | Home $800,001--$1,000,000; land $350,001--$450,000 |
-| VIC | Dutiable value to $600,000 | $600,001--$750,000, phased by (value − $600,000) ÷ $150,000 |
-| QLD | Established home to $700,000; **new home or vacant land — full concession, no value cap**, contracts from 1 May 2025 | Established home $700,000--$799,999.99 (concession tapers from $17,350 to nil at $800,000) |
-| WA | Home to $600,000 (from 7 May 2026); vacant land to $450,000 | Home $600,001--$800,000 at $16.15 per $100 over $600,000; land $450,001--$550,000 at $20.14 per $100 over $450,000 |
-| SA | New home, off-the-plan apartment or vacant land — relief for contracts from 15 June 2023 (value caps depend on contract date) | Per RevenueSA calculator. Note: for contracts from 13 February 2025, FHB relief no longer extends to the foreign ownership surcharge — a foreign first home buyer pays the 7% surcharge even when the base duty is relieved |
-| TAS | **Expired** — the 100% established-home exemption (to $750,000) is unavailable for transfers settling after 30 June 2026 | None currently |
-| ACT | Home Buyer Concession Scheme — income-tested, full exemption to $1,020,000 property value (from 1 July 2025), maximum concession $35,238 | Above $1,020,000 |
-| NT | No general first home duty concession currently; territory home-owner grants operate separately | — |
-
-All FHB schemes impose residence requirements (typically 6--12 months' continuous occupation starting within 12 months of settlement), a natural-person requirement (no companies or trusts), and a prior-ownership bar covering spouses.
-
-### 5.2 Off-the-Plan and Residence Concessions
-
-- **NSW off-the-plan** — No value deduction, but owner-occupiers may **defer** duty up to 12 months or until settlement, whichever is earlier. Deferral is cash flow, not a saving.
-- **VIC off-the-plan** — Deducts outstanding **construction and refurbishment costs** from dutiable value. The temporarily expanded version (all buyers including investors and companies, strata apartments and townhouses, no value threshold) runs from 21 October 2024 and is extended to **21 April 2027**. QLD, SA and NT have no dedicated off-the-plan concession — ordinary rates apply to the full contract price.
-- **Residence concessions** — VIC PPR concession: dutiable value up to $550,000 with 12 continuous months' occupation, not combinable with the FHB exemption. VIC City of Melbourne: 50% concession or full exemption for new residential property in the LGA up to $1 million (different contract-date windows). QLD home concession: available to any buyer occupying the property as a home, not just first home buyers (§4.3 scale).
-- **Pensioner/concession-card relief** — VIC (to $750,000), SA seniors downsizing relief, and jurisdiction-specific equivalents. One benefit per transaction: an eligible pensioner who is also a first home buyer must choose.
-
-## Section 6 -- Foreign Purchaser Surcharges
-
-**Foreign Purchaser Additional Duty (residential land)**
-
-| Jurisdiction | Surcharge | Notes |
-| --- | --- | --- |
-| NSW | **9%** (from 1 Jan 2025) | Surcharge purchaser duty, flat on dutiable value, on top of transfer duty |
-| VIC | **8%** (from 1 Jul 2019) | Foreign purchaser additional duty (FPAD), applied before concessions |
-| QLD | **8%** | Additional foreign acquirer duty (AFAD); includes foreign companies and trusts |
-| WA | **7%** | Foreign buyers duty; includes landholder acquisitions |
-| SA | **7%** | Foreign ownership surcharge, applied to the foreign interest only |
-| TAS | **8%** | Foreign investor duty surcharge (residential, from 1 Apr 2020); lower rate for primary production |
-| ACT | Nil on conveyance duty | A separate land tax foreign ownership surcharge applies |
-| NT | Nil | — |
-
-- The surcharge is **in addition to** ordinary duty and is generally not reduced by first home or PPR concessions.
-- NSW's international tax treaty exemption (New Zealand, Finland, Germany, India, Japan, Norway, South Africa, Switzerland) was **removed for agreements entered on or after 8 April 2024** following the Commonwealth *Treasury Laws Amendment (Foreign Investment) Act 2024*. Older advice claiming a treaty exemption is out of date.
-- A discretionary trust with a potential foreign beneficiary is generally treated as a foreign person unless the deed irrevocably excludes them. This is the most common accidental surcharge trigger — flag it, do not fix it (R-AU-SD-5).
-- Separate from **FRCGW** (15% vendor withholding, no threshold, from 1 Jan 2025) and from Commonwealth FIRB fees.
-
-## Section 7 -- Landholder, Business Asset and Other Duties
-
-### 7.1 Landholder Duty
-
-Acquiring shares or units in an entity whose land exceeds the threshold is taxed as if the land itself were transferred.
-
-**Landholder Duty Thresholds**
-
-| Jurisdiction | Land value threshold | Significant interest -- private | Public/listed |
+| Schedule | Upper limit | Duty | Source |
 | --- | --- | --- | --- |
-| NSW | $2,000,000 | 50% (private company); **20%** (private unit trust, from 1 Feb 2024) | 90% |
-| VIC | $1,000,000 | 50% (private company / wholesale unit trust); 20% (private unit trust) | 90% |
-| QLD | $2,000,000 | 50% | 90% |
-| WA | $2,000,000 | 50% | 90% |
-| SA / TAS / ACT / NT | Per each Duties Act | Generally 50% | Generally 90% |
+| NSW | $18,000 | $1.25 per $100 or part of the whole value, minimum $20 | [Scale](https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/understanding-transfer-duty/calculate-transfer-duty) |
+| NSW | $38,000 | $225 plus $1.50 per $100 or part over $18,000 | [Scale](https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/understanding-transfer-duty/calculate-transfer-duty) |
+| NSW | $103,000 | $525 plus $1.75 per $100 or part over $38,000 | [Scale](https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/understanding-transfer-duty/calculate-transfer-duty) |
+| NSW | $387,000 | $1,662 plus $3.50 per $100 or part over $103,000 | [Scale](https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/understanding-transfer-duty/calculate-transfer-duty) |
+| NSW | $1,290,000 | $11,602 plus $4.50 per $100 or part over $387,000 | [Scale](https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/understanding-transfer-duty/calculate-transfer-duty) |
+| NSW | Above $1,290,000 | $52,237 plus $5.50 per $100 or part over $1,290,000 | [Scale](https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/understanding-transfer-duty/calculate-transfer-duty) |
+| NSW premium residential | Above $3,870,000 | $194,137 plus $7.00 per $100 or part over $3,870,000 | [Scale](https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/understanding-transfer-duty/calculate-transfer-duty) |
+| Victoria | $25,000 | 1.4% of the whole value | [Scale](https://www.sro.vic.gov.au/about-us/rates-and-statistics/current-rates/land-transfer-duty-non-principal-place-residence-current-rates) |
+| Victoria | $130,000 | $350 plus 2.4% over $25,000 | [Scale](https://www.sro.vic.gov.au/about-us/rates-and-statistics/current-rates/land-transfer-duty-non-principal-place-residence-current-rates) |
+| Victoria | $960,000 | $2,870 plus 6% over $130,000 | [Scale](https://www.sro.vic.gov.au/about-us/rates-and-statistics/current-rates/land-transfer-duty-non-principal-place-residence-current-rates) |
+| Victoria | $2,000,000 | 5.5% of the whole value | [Scale](https://www.sro.vic.gov.au/about-us/rates-and-statistics/current-rates/land-transfer-duty-non-principal-place-residence-current-rates) |
+| Victoria | Above $2,000,000 | $110,000 plus 6.5% over $2,000,000 | [Scale](https://www.sro.vic.gov.au/about-us/rates-and-statistics/current-rates/land-transfer-duty-non-principal-place-residence-current-rates) |
+| Queensland | $5,000 | Nil | [Scale](https://qro.qld.gov.au/duties/transfer-duty/calculate/rates/) |
+| Queensland | $75,000 | $1.50 per $100 or part over $5,000 | [Scale](https://qro.qld.gov.au/duties/transfer-duty/calculate/rates/) |
+| Queensland | $540,000 | $1,050 plus $3.50 per $100 or part over $75,000 | [Scale](https://qro.qld.gov.au/duties/transfer-duty/calculate/rates/) |
+| Queensland | $1,000,000 | $17,325 plus $4.50 per $100 or part over $540,000 | [Scale](https://qro.qld.gov.au/duties/transfer-duty/calculate/rates/) |
+| Queensland | Above $1,000,000 | $38,025 plus $5.75 per $100 or part over $1,000,000 | [Scale](https://qro.qld.gov.au/duties/transfer-duty/calculate/rates/) |
+| Queensland home | $350,000 | $1.00 per $100 or part of the whole value | [Scale](https://qro.qld.gov.au/duties/transfer-duty/calculate/concession-rates/) |
+| Queensland home | $540,000 | $3,500 plus $3.50 per $100 or part over $350,000 | [Scale](https://qro.qld.gov.au/duties/transfer-duty/calculate/concession-rates/) |
+| Queensland home | $1,000,000 | $10,150 plus $4.50 per $100 or part over $540,000 | [Scale](https://qro.qld.gov.au/duties/transfer-duty/calculate/concession-rates/) |
+| Queensland home | Above $1,000,000 | $30,850 plus $5.75 per $100 or part over $1,000,000 | [Scale](https://qro.qld.gov.au/duties/transfer-duty/calculate/concession-rates/) |
+| WA | $120,000 | $1.90 per $100 or part of the whole value | [Scale](https://www.wa.gov.au/organisation/department-of-treasury-and-finance/transfer-duty-assessment) |
+| WA | $150,000 | $2,280 plus $2.85 per $100 or part over $120,000 | [Scale](https://www.wa.gov.au/organisation/department-of-treasury-and-finance/transfer-duty-assessment) |
+| WA | $360,000 | $3,135 plus $3.80 per $100 or part over $150,000 | [Scale](https://www.wa.gov.au/organisation/department-of-treasury-and-finance/transfer-duty-assessment) |
+| WA | $725,000 | $11,115 plus $4.75 per $100 or part over $360,000 | [Scale](https://www.wa.gov.au/organisation/department-of-treasury-and-finance/transfer-duty-assessment) |
+| WA | Above $725,000 | $28,453 plus $5.15 per $100 or part over $725,000 | [Scale](https://www.wa.gov.au/organisation/department-of-treasury-and-finance/transfer-duty-assessment) |
+| SA | $12,000 | $1.00 per $100 or part of the whole value | [Scale](https://www.revenuesa.sa.gov.au/stampduty/rate-of-stamp-duty) |
+| SA | $30,000 | $120 plus $2.00 per $100 or part over $12,000 | [Scale](https://www.revenuesa.sa.gov.au/stampduty/rate-of-stamp-duty) |
+| SA | $50,000 | $480 plus $3.00 per $100 or part over $30,000 | [Scale](https://www.revenuesa.sa.gov.au/stampduty/rate-of-stamp-duty) |
+| SA | $100,000 | $1,080 plus $3.50 per $100 or part over $50,000 | [Scale](https://www.revenuesa.sa.gov.au/stampduty/rate-of-stamp-duty) |
+| SA | $200,000 | $2,830 plus $4.00 per $100 or part over $100,000 | [Scale](https://www.revenuesa.sa.gov.au/stampduty/rate-of-stamp-duty) |
+| SA | $250,000 | $6,830 plus $4.25 per $100 or part over $200,000 | [Scale](https://www.revenuesa.sa.gov.au/stampduty/rate-of-stamp-duty) |
+| SA | $300,000 | $8,955 plus $4.75 per $100 or part over $250,000 | [Scale](https://www.revenuesa.sa.gov.au/stampduty/rate-of-stamp-duty) |
+| SA | $500,000 | $11,330 plus $5.00 per $100 or part over $300,000 | [Scale](https://www.revenuesa.sa.gov.au/stampduty/rate-of-stamp-duty) |
+| SA | Above $500,000 | $21,330 plus $5.50 per $100 or part over $500,000 | [Scale](https://www.revenuesa.sa.gov.au/stampduty/rate-of-stamp-duty) |
+| Tasmania | $3,000 | $50 | [Scale](https://www.sro.tas.gov.au/property-transfer-duties/rates-of-duty) |
+| Tasmania | $25,000 | $50 plus $1.75 per $100 or part over $3,000 | [Scale](https://www.sro.tas.gov.au/property-transfer-duties/rates-of-duty) |
+| Tasmania | $75,000 | $435 plus $2.25 per $100 or part over $25,000 | [Scale](https://www.sro.tas.gov.au/property-transfer-duties/rates-of-duty) |
+| Tasmania | $200,000 | $1,560 plus $3.50 per $100 or part over $75,000 | [Scale](https://www.sro.tas.gov.au/property-transfer-duties/rates-of-duty) |
+| Tasmania | $375,000 | $5,935 plus $4.00 per $100 or part over $200,000 | [Scale](https://www.sro.tas.gov.au/property-transfer-duties/rates-of-duty) |
+| Tasmania | $725,000 | $12,935 plus $4.25 per $100 or part over $375,000 | [Scale](https://www.sro.tas.gov.au/property-transfer-duties/rates-of-duty) |
+| Tasmania | Above $725,000 | $27,810 plus $4.50 per $100 or part over $725,000 | [Scale](https://www.sro.tas.gov.au/property-transfer-duties/rates-of-duty) |
+| ACT owner-occupier | $260,000 | $0.28 per $100 or part of the whole value | [Scale](https://www.revenue.act.gov.au/rates-and-property-charges/conveyance-duty-stamp-duty/conveyance-duty-for-non-commercial-property) |
+| ACT owner-occupier | $300,000 | $728 plus $2.20 per $100 or part over $260,000 | [Scale](https://www.revenue.act.gov.au/rates-and-property-charges/conveyance-duty-stamp-duty/conveyance-duty-for-non-commercial-property) |
+| ACT owner-occupier | $500,000 | $1,608 plus $3.40 per $100 or part over $300,000 | [Scale](https://www.revenue.act.gov.au/rates-and-property-charges/conveyance-duty-stamp-duty/conveyance-duty-for-non-commercial-property) |
+| ACT owner-occupier | $750,000 | $8,408 plus $4.32 per $100 or part over $500,000 | [Scale](https://www.revenue.act.gov.au/rates-and-property-charges/conveyance-duty-stamp-duty/conveyance-duty-for-non-commercial-property) |
+| ACT owner-occupier | $1,000,000 | $19,208 plus $5.90 per $100 or part over $750,000 | [Scale](https://www.revenue.act.gov.au/rates-and-property-charges/conveyance-duty-stamp-duty/conveyance-duty-for-non-commercial-property) |
+| ACT owner-occupier | $1,455,000 | $33,958 plus $6.40 per $100 or part over $1,000,000 | [Scale](https://www.revenue.act.gov.au/rates-and-property-charges/conveyance-duty-stamp-duty/conveyance-duty-for-non-commercial-property) |
+| ACT owner-occupier | Above $1,455,000 | $4.54 per $100 of the whole value | [Scale](https://www.revenue.act.gov.au/rates-and-property-charges/conveyance-duty-stamp-duty/conveyance-duty-for-non-commercial-property) |
+| ACT other non-commercial | $200,000 | $1.20 per $100 or part of the whole value | [Scale](https://www.revenue.act.gov.au/rates-and-property-charges/conveyance-duty-stamp-duty/conveyance-duty-for-non-commercial-property) |
+| ACT other non-commercial | $300,000 | $2,400 plus $2.20 per $100 or part over $200,000 | [Scale](https://www.revenue.act.gov.au/rates-and-property-charges/conveyance-duty-stamp-duty/conveyance-duty-for-non-commercial-property) |
+| ACT other non-commercial | $500,000 | $4,600 plus $3.40 per $100 or part over $300,000 | [Scale](https://www.revenue.act.gov.au/rates-and-property-charges/conveyance-duty-stamp-duty/conveyance-duty-for-non-commercial-property) |
+| ACT other non-commercial | $750,000 | $11,400 plus $4.32 per $100 or part over $500,000 | [Scale](https://www.revenue.act.gov.au/rates-and-property-charges/conveyance-duty-stamp-duty/conveyance-duty-for-non-commercial-property) |
+| ACT other non-commercial | $1,000,000 | $22,200 plus $5.90 per $100 or part over $750,000 | [Scale](https://www.revenue.act.gov.au/rates-and-property-charges/conveyance-duty-stamp-duty/conveyance-duty-for-non-commercial-property) |
+| ACT other non-commercial | $1,455,000 | $36,950 plus $6.40 per $100 or part over $1,000,000 | [Scale](https://www.revenue.act.gov.au/rates-and-property-charges/conveyance-duty-stamp-duty/conveyance-duty-for-non-commercial-property) |
+| ACT other non-commercial | Above $1,455,000 | $4.54 per $100 of the whole value | [Scale](https://www.revenue.act.gov.au/rates-and-property-charges/conveyance-duty-stamp-duty/conveyance-duty-for-non-commercial-property) |
 
-Duty is charged at the ordinary transfer duty scale on the proportion of the landholder's land (and, in some jurisdictions, goods) acquired. Acquisitions **aggregate**: moving from 45% to 50% is a relevant acquisition on the whole 50% interest, not the 5% step. NSW requires payment within 3 months of the relevant acquisition, and foreign surcharges can apply to landholder acquisitions of residential land. Anything beyond identifying that the regime is *engaged* is out of scope (R-AU-SD-2).
+In NSW, apply [sections 32 to 32C of the Duties Act 1997](https://legislation.nsw.gov.au/view/whole/html/inforce/current/act-1997-123) with the indexed amounts for the liability date. Apply the [premium rate](https://www.revenue.nsw.gov.au/property-professionals-resource-centre/guides-rulings-cpns/topics/contracts-for-sale-of-land-and-transfers/premium-property-duty) only to the qualifying excess. For mixed use or a large residential holding, check the [residential component, two-hectare rule and apportionment](https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/understanding-transfer-duty/calculate-transfer-duty). For Victoria, the band just above $960,000 uses the whole value. Do not extend the marginal calculation through it.
 
-### 7.2 Business Asset Duty
+For ACT transactions from 1 July 2025, the owner-occupier schedule requires at least one buyer to own and occupy the home continuously for at least one year, starting within 12 months of settlement or the occupancy certificate date as applicable. Check [other non-commercial purchases](https://www.revenue.act.gov.au/rates-and-property-charges/conveyance-duty-stamp-duty/conveyance-duty-for-non-commercial-property) against their own schedule. For both schedules above $1,455,000 the published rate applies to the whole transaction. Confirm any partial $100 and rounding on the assessment. Do not extrapolate the preceding band. For [commercial transactions](https://www.revenue.act.gov.au/rates-and-property-charges/conveyance-duty-stamp-duty/conveyance-duty-for-commercial-property) from 1 July 2026 the nil band extends to $2,100,000. Above it, obtain the commercial whole-value assessment before quoting.
 
-- **NSW** abolished business asset duty, marketable securities duty and mortgage duty from **1 July 2016**. A NSW business sale is dutiable only to the extent it includes land.
-- **QLD** still taxes Queensland **business assets** — goodwill, business names, IP, statutory business licences, debts and some personal property (s 35 *Duties Act 2001*).
-- **NT** taxes tangible business property (land, buildings, plant acquired with other dutiable property, chattels, certain statutory licences) but **not** intangibles such as goodwill, trademarks, stock-in-trade, work in progress or livestock.
-- **TAS** abolished duty on goodwill and other non-real business assets from 1 July 2008; **SA** and **ACT** have abolished it.
-- In a multi-state business sale, apportion the price by jurisdiction and asset class before assuming a duty outcome.
+For the Northern Territory use the [Territory Revenue Office](https://treasury.nt.gov.au/dtf/territory-revenue-office/stamp-duty) and the applicable version of Schedule 1 to the Stamp Duty Act 1978. Do not use a rate for a neighbouring band or an earlier calculator while the effective text is unavailable.
 
-### 7.3 Motor Vehicle and Insurance Duty
+### 3. Check relief and its continuing conditions
 
-- **Motor vehicle duty** — Payable on registration or transfer of registration. NSW: $3 per $100 of value (higher above the luxury threshold). QLD: $2--$4 per $100 by cylinder count, with hybrid and electric vehicles at $2 per $100 up to $100,000. Each jurisdiction has its own scale and EV settings.
-- **Insurance duty** — Charged on the **premium**. NSW: 9% (Type A general), 5% (Type B — motor vehicle, aviation, disability income, occupational indemnity, health); crop and livestock exempt from 1 January 2018; a small business exemption applies to CGT small businesses. QLD: 9% of the premium **including GST** for class 1 and class 2 general insurance, 5% of the first year's premium for term life. SA: 11% general insurance. ACT has abolished insurance duty. Insurance duty is embedded in the premium and shows on the tax invoice, not as a separate assessment.
+Separate the qualifying residential part from any other property. Check each buyer's eligibility, previous ownership, the required occupation period and any notice due if circumstances change. A deferral changes the payment date. Only an approved exemption or concession changes the duty.
 
-## Section 8 -- Interactions
+- **NSW.** From 1 July 2023 the [First Home Buyers Assistance Scheme](https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/exemptions-and-concessions/first-home-buyers) can exempt an eligible new or existing home up to $800,000 or vacant land up to $350,000. The concessional ranges are above those amounts and strictly below $1,000,000 and $450,000 respectively. Above the exemption limit use the scheme calculation before quoting.
+- **Victoria.** For a qualifying principal place of residence transfer, check [sections 57JA and 57JB](https://content.legislation.vic.gov.au/sites/default/files/2026-06/00-79a141.docx) and the [first home conditions](https://www.sro.vic.gov.au/buying-property/land-transfer-stamp-duty/concessions-exemptions-and-waivers/first-home-buyers/first-home-buyer-duty-exemption-or-concession). Up to $600,000, an eligible transfer is exempt. Above $600,000 through $750,000, multiply duty otherwise payable by (dutiable value less $600,000) divided by $150,000. At the upper limit the multiplier is one. Test the [principal residence concession](https://www.sro.vic.gov.au/buying-property/land-transfer-stamp-duty/concessions-exemptions-and-waivers/principal-place-residence-duty-concession) and [pensioner relief](https://www.sro.vic.gov.au/buying-property/land-transfer-stamp-duty/concessions-exemptions-and-waivers/pensioner-and-concession-cardholder-duty-reduction/pensioner-and-concession-cardholder-duty-reduction-contracts-1-july-2023) separately before combining any relief.
+- **Queensland.** Check the [home rate and concession table](https://qro.qld.gov.au/duties/transfer-duty/calculate/concession-rates/). For an [established first home](https://qro.qld.gov.au/duties/transfer-duty/concessions/homes/first-home/) under an eligible agreement from 9 June 2024, the first home concession can reduce duty to nil to $700,000. Check the declining relief below $800,000. From 1 May 2025 check the separate [new home](https://qro.qld.gov.au/duties/transfer-duty/concessions/homes/first-home-new-home/) and [vacant land](https://qro.qld.gov.au/duties/transfer-duty/concessions/homes/first-home-vacant-land/) concessions. Eligible residential property may receive full relief. Check non-residential parts separately.
+- **Western Australia.** For the [first home owner rate](https://www.wa.gov.au/organisation/department-of-treasury-and-finance/transfer-duty-assessment) from 7 May 2026, eligible homes up to $600,000 and vacant land up to $450,000 attract nil duty. For homes above $600,000 through $800,000, apply $16.15 per $100 or part of the excess over $600,000. For vacant land above $450,000 through $550,000, apply $20.14 per $100 or part over $450,000. Confirm the commencement date and first owner conditions.
+- **South Australia.** Check [new home and vacant land relief](https://www.revenuesa.sa.gov.au/stampduty/first-home-buyer-relief/relief-available). Value limits applied from 15 June 2023 to 5 June 2024. Eligible contracts from 6 June 2024 qualify for full relief regardless of value. From 13 February 2025 the relief does not cover the foreign ownership surcharge.
+- **Tasmania.** Do not apply the [established home exemption](https://www.sro.tas.gov.au/property-transfer-duties/concessions-exemptions/first-home-buyers-of-established-homes-duty-relief) to a transaction settling after 30 June 2026. Check the current concession list for other relief.
+- **ACT.** For transactions from 1 July 2026 the [Home Buyer Concession Scheme](https://www.revenue.act.gov.au/home-buyer-assistance/home-buyer-concession-scheme/about-the-home-buyer-concession-scheme) exempts eligible buyers without an income threshold or property price cap. Check each buyer is an individual aged at least 18. Test buyers and domestic partners for property interests in the previous five years, including overseas interests and exceptions. At least one buyer must ordinarily occupy the home continuously for a year, starting within a year of settlement or the relevant certificate for vacant land. Check earlier dates under the previous rules.
+- **Northern Territory.** Check the [house and land package exemption](https://treasury.nt.gov.au/dtf/territory-revenue-office/stamp-duty) for qualifying contracts signed from 1 July 2022 to 30 June 2027. Check grant eligibility separately.
 
-### 8.1 GST
+For a Victorian off-the-plan sale, establish construction and refurbishment costs after the contract under the [ordinary concession](https://www.sro.vic.gov.au/buying-property/land-transfer-stamp-duty/concessions-exemptions-and-waivers/plan-duty-concession-0/understanding-plan-duty-concession). For contracts from 21 October 2024 and before 21 April 2027, check whether the [temporary strata concession](https://www.sro.vic.gov.au/buying-property/land-transfer-stamp-duty/concessions-exemptions-and-waivers/plan-duty-concession-0/strata-apartments-and-townhouses-temporary-concession) covers the property and purchaser, including investors, companies and trusts. The [City of Melbourne relief](https://www.sro.vic.gov.au/buying-property/land-transfer-stamp-duty/concessions-exemptions-and-waivers/residential-property-1-million/concession-or-exemption-city-melbourne-residential-property) covered contracts from 21 May 2021 to 30 June 2022. Do not apply it to a current sale.
 
-- Dutiable value is the **GST-inclusive** consideration. A commercial property sold for $1.1m including GST is assessed on $1.1m, not $1m. The margin scheme does not reduce dutiable value.
-- Where the sale is a **GST-free going concern** or **farmland**, there is no GST in the price, so dutiable value is simply the price.
-- Duty **itself** carries no GST — it is an Australian tax, not consideration for a supply. Code duty payments as BAS-excluded/no-GST; never claim an input tax credit on a duty payment.
-- The VIC Digital Duties Form requires GST-exclusive price, GST payable and total to be entered separately; duty is assessed on the total.
+### 4. Test aggregation, substitutions and foreign ownership
 
-### 8.2 CGT Cost Base -- cross-reference `au-capital-gains`
+For ordinary Victorian land transfers on sale, [section 24](https://content.legislation.vic.gov.au/sites/default/files/2026-06/00-79a141.docx) tests whether contracts made within 12 months are substantially one arrangement. Look for linked completion, shared negotiations, cross-defaults and an essential combined use. Adjoining titles alone do not establish the result. Check exceptions, including those affecting builders and agricultural land. Refer fixtures separately. Disclose linked transactions to the assessor. Check [sub-sale duty](https://www.sro.vic.gov.au/buying-property/land-transfer-stamp-duty/transaction-types/sub-sales-and-duty) before a nomination, additional consideration or development work.
 
-- Transfer duty on acquiring a CGT asset is an **incidental cost** forming part of the **second element** of the cost base (ss 110-25(3), 110-35 ITAA 1997).
-- It is **not** an immediate deduction for a capital acquisition and not a rental property deduction (contrast land tax and council rates, which are deductible while the property is income-producing — see `au-rental-property`).
-- Duty on a **leasehold** acquisition or a lease premium may be deductible or amortisable in narrow cases — escalate rather than assume.
-- Keep the duty assessment notice with the contract for the life of the asset: it is primary evidence of the cost base, and CGT records must be kept until 5 years after disposal.
+Identify all buyers, beneficial interests and foreign controllers. Check the relevant interests at the local liability date, including associates, exemptions and any change before transfer. Record ordinary duty and any additional duty separately. Apply the surcharge to the base defined by the local rule. Do not multiply the ordinary duty by the surcharge percentage.
 
-### 8.3 Objections and Reassessment
-
-- Every jurisdiction allows a written **objection** to a duty assessment, generally within **60 days** of the assessment notice, under its Taxation Administration Act; late objections require the Commissioner's discretion. Common grounds: valuation, misclassification of land use (critical in SA), incorrect application of a concession, and aggregation disputes.
-- **Refunds/reassessment** — A cancelled contract, corrected concession claim, or a first home buyer who paid at settlement can usually be reassessed; SA allows FHB relief refund applications within 5 years of settlement. Deadlines vary — verify before relying on one. Objection is administrative review, but drafting the objection is legal work (R-AU-SD-1).
-
-## Section 9 -- GL Sweep
-
-**Bookkeeping Patterns -- Duty**
-
-| Bank/ledger pattern | Classification | Treatment |
+| Jurisdiction | Additional duty in 2026-27, subject to eligibility and exemptions | Source |
 | --- | --- | --- |
-| REVENUE NSW DUTY, SRO VIC DUTIES ONLINE, QRO TRANSFER DUTY, REVENUEWA, REVENUESA, ACT REVENUE | Transfer duty on property purchase | **Capitalise** to the property asset account; add to CGT cost base. No GST |
-| PEXA / SETTLEMENT DISBURSEMENT (duty line on settlement statement) | Duty within a settlement bundle | Split the statement: duty → asset cost; rates/water adjustments → expense; agent and legal fees → cost base |
-| LANDHOLDER DUTY ASSESSMENT | Duty on a share/unit acquisition | Capitalise to the **cost of the shares/units**, not to the underlying land. No GST |
-| DUTY -- BUSINESS ASSETS (QLD/NT) | Duty on a business acquisition | Allocate across acquired assets on the same basis as the purchase price allocation; goodwill portion → goodwill cost base |
-| SURCHARGE PURCHASER DUTY / AFAD / FPAD | Foreign purchaser surcharge | Same treatment as the underlying duty — capitalise. Never expense to "taxes" |
-| MOTOR VEHICLE DUTY / REGO DUTY | Vehicle registration duty | Capitalise into the vehicle's cost for depreciation. No GST |
-| STAMP DUTY ON INSURANCE (line within a premium) | Insurance duty | Part of the insurance expense; not itself subject to GST, so GST on the premium is computed on base premium plus levies, not on the duty |
-| DUTY PENALTY TAX / INTEREST | Penalty and interest on late duty | Expense. Penalty tax is **not** deductible; general interest may be — flag for review |
-| DUTY REFUND RECEIVED | Reassessment refund | Credit against the original capitalised amount (reduces cost base), not to income |
+| NSW | 9% of residential dutiable value in proportion to foreign interests | [Revenue NSW](https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/surcharge-purchaser-duty/what-is-surcharge-purchaser-duty) |
+| Victoria | 8% on affected residential transactions under agreements or arrangements from 1 July 2019 | [State Revenue Office](https://www.sro.vic.gov.au/about-us/rates-and-statistics/current-rates/foreign-purchaser-additional-duty-current-rates) |
+| Queensland | 8% on the foreign interest in additional foreign acquirer duty (AFAD) residential land | [Queensland Revenue Office](https://qro.qld.gov.au/duties/investors/afad/assessing/) |
+| WA | 7% on affected residential purchases and landholder acquisitions | [RevenueWA](https://www.wa.gov.au/service/financial-management/taxation-and-duty/about-foreign-buyers-duty) |
+| SA | 7% on the affected interest in residential land | [RevenueSA](https://www.revenuesa.sa.gov.au/stampduty/FOS) |
+| Tasmania | For agreements or, without a written agreement, transactions from 1 April 2020, 8% on the foreign share of residential property and 1.5% on the foreign share of primary production property | [State Revenue Office](https://www.sro.tas.gov.au/property-transfer-duties/foreign-investor-duty-surcharge/rates-of-surcharge) |
 
-**Never** post transfer duty to a "Taxes and licences" expense account for a property or share purchase. It is a capital cost, and mis-posting it silently understates the CGT cost base years later.
+For a [NSW discretionary trust](https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/surcharge-purchaser-duty/trusts), check named and potential beneficiaries, the power to amend and any statutory exception. A trustee's current distribution plan does not settle the question. For a [Queensland company](https://qro.qld.gov.au/duties/investors/afad/foreign-persons/), check overseas incorporation and the control test, including related persons. Check [transfer, landholder and corporate trustee duty](https://qro.qld.gov.au/duties/investors/afad/) before deciding whether AFAD applies. Obtain advice for the ACT and NT before reporting a nil surcharge.
 
-## Section 10 -- Worked Examples
+### 5. Screen acquisitions of companies and trusts
 
-### Example 1 -- NSW first home buyer at the exemption cap
+Get the capital table before and after each change, distribution rights on winding up, related interests and local landholdings at unencumbered value. Ask for details of linked entities, fixtures, goods, prior acquisitions and acquisitions in concert. Use the table to identify potential liabilities. A small further acquisition may matter even when it falls below the initial percentage.
 
-Contract 15 August 2026, existing home in Newcastle, price **$800,000**, both buyers eligible under FHBAS.
+| Jurisdiction | Initial screen for the 2026-27 transaction | Source |
+| --- | --- | --- |
+| NSW | NSW land of at least $2 million. From 1 February 2024, test 50% for a private company, 20% for a private unit trust other than a registered or imminent wholesale scheme and 90% for a public landholder. | [Revenue NSW](https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/landholder-duty/what-is-landholder-duty) |
+| Victoria | Start with Victorian land of at least $1 million. | [Landholder duty](https://www.sro.vic.gov.au/landholder-duty) |
+| Victoria | Check 20% for a private unit trust, 50% for a private company or wholesale unit trust and 90% for a listed company or public unit trust. | [Relevant acquisitions](https://www.sro.vic.gov.au/buying-property/landholder-duty/interests-and-relevant-acquisitions/relevant-acquisitions) |
+| Queensland | Queensland land of at least $2 million. Check 50% for a private landholder and 90% for a public landholder. | [Queensland Revenue Office](https://qro.qld.gov.au/duties/investors/landholder/relevant-acquisitions/) |
+| WA | WA land assets of at least $2 million. Check 90% for an entity listed on the ASX or another prescribed market and 50% otherwise. | [RevenueWA](https://www.wa.gov.au/government/publications/landholder-duty) |
+| SA | Check the prescribed interest and land classification. The former $1 million threshold was removed from 1 July 2018. | [RevenueSA](https://www.revenuesa.sa.gov.au/stampduty/land-holder) |
+| Tasmania | Include linked entities when testing the $500,000 threshold. | [State Revenue Office](https://www.sro.tas.gov.au/property-transfer-duties/dutiable-transactions/landholder-provisions) |
+| ACT | Check private entities with an ACT landholding, including constructive ownership. Test rights to at least 50% of the distribution on winding up. | [ACT Revenue Office](https://www.revenue.act.gov.au/rates-and-property-charges/landholder-duty) |
+| NT | Land of at least $500,000. Check 50% for an unlisted entity or 90% for a listed entity. Review the exception for avoidance arrangements. | [NT Government](https://nt.gov.au/employ/money-and-taxes/taxes-royalties-and-grants/stamp-duty/examples-of-duty-and-rates) |
 
-- General duty: $11,602 + 4.5% × ($800,000 − $387,000) = $11,602 + $18,585 = **$30,187**. FHBAS gives a full exemption at $800,000 or less → duty payable **$0**.
-- **Saving: $30,187.** At $800,001 the concessional (not exempt) scale begins — one dollar of price is worth tens of thousands.
+Escalate a positive or uncertain screen. Confirm the rate, dutiable base, goods exclusions, treatment of prior duty and any foreign surcharge under the local rules. Do not report a percentage of the share price as landholder duty.
 
-### Example 2 -- VIC first home buyer, tapered concession
+### 6. Identify other dutiable property and reconcile the records
 
-Contract 3 July 2026, established home in Geelong, dutiable value **$650,000**, eligible first home buyer.
+- For a business sale, split the consideration by jurisdiction and asset. In [NSW](https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/understanding-transfer-duty/business-purchases), identify leases, fixtures and goods sold with land. Do not include goodwill as land. In [Queensland](https://qro.qld.gov.au/duties/investors/business/assessing/), identify any transfer of goodwill even when the contract does not mention it. In the [NT](https://nt.gov.au/employ/money-and-taxes/taxes-royalties-and-grants/stamp-duty/examples-of-duty-and-rates), separate tangible assets from excluded intangibles such as goodwill. [Tasmania](https://www.sro.tas.gov.au/property-transfer-duties/rates-of-duty) abolished duty on goodwill and other non-real business assets from 1 July 2008.
+- For a vehicle, separate registration charges from duty. Record the class, price, market value, jurisdiction and any concession. For example, in [NSW](https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/motor-vehicle-duty) check the different rate at $45,000 and the vehicle exclusions. Use the state calculator for the actual class and value. [Queensland](https://www.qld.gov.au/transport/registration/costs/duty/rates) has its own vehicle rates.
+- Match insurance duty to the policy, risk location, premium, class, dates and exemptions. [NSW](https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/insurance-duty/types-of-insurance) generally charges 9% of the premium for type A and 5% for type B. In [Queensland](https://qro.qld.gov.au/duties/insurance-duty/rates/), classes 1 and 2 of general insurance attract 9% of premium including GST. Temporary or term life attracts 5% of the first year's premium. In [SA](https://www.revenuesa.sa.gov.au/stamp-duty-insurance/rates), check the 11% general insurance rate against the premium subject to duty.
+- Match the assessment and settlement statement to the bank, conveyancer's trust statement and acquisition ledger. Eliminate duplicate disbursements. Record each surcharge, refund, interest charge and penalty separately. Reconcile a refund to the original assessment and revisit any affected asset costs.
+- Separate the property's GST treatment from duty. Do not infer an input tax credit from a duty line. For an asset on capital account, consider duty as an [incidental acquisition cost for CGT](https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/calculating-your-cgt/cost-base-of-asset). For a share or unit purchase, identify the acquired shares or units in the purchaser's records. Keep them separate from the underlying land on the entity's books. Check the nature of the acquisition, deductibility and any recoupment before posting. Refer trading stock, leases, business combinations and subsequent changes for separate treatment.
 
-- General duty: $2,870 + 6% × ($650,000 − $130,000) = $2,870 + $31,200 = **$34,070**. Phase-in factor: ($650,000 − $600,000) ÷ $150,000 = 0.3333.
-- Duty payable: $34,070 × 0.3333 = **$11,357** (rounded). **Saving: $22,713.** Nil at $600,000, full duty at $750,000.
+## Boundary and exception table
 
-### Example 3 -- VIC aggregation across two lots
+| Transaction | Check before proceeding |
+| --- | --- |
+| Deceased estate | Compare the will or intestacy entitlement, administration, beneficiary, consideration and any variation. The [NSW deceased estate concession](https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/exemptions-and-concessions/deceased-estate) has conditions. Check the [Victorian executor rules](https://www.sro.vic.gov.au/buying-property/land-transfer-stamp-duty/transaction-types/deceased-estates-and-duty) separately. A family agreement or intestacy does not establish a blanket exemption. |
+| Trust dealing | Check beneficial interests, deed variations, changes of trustee, in-specie distributions and possible resettlement. Seek a ruling where uncertain. |
+| Restructure | Identify every entity and step. Test exemptions or concessions, applications, continued ownership and clawback dates before relying on relief. |
+| Rescission or changed facts | Preserve the original assessment, replacement contracts and supporting evidence. Check the authority's notice, reassessment, objection and refund processes separately. Record the actual deadlines. |
+| Cross-border buyer | Distinguish the purchaser's duty and surcharge from federal withholding on the vendor's sale. Obtain clearance or variation evidence where required and check the [ATO's current withholding rules](https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/foreign-residents-and-capital-gains-tax/foreign-resident-capital-gains-withholding/foreign-resident-capital-gains-withholding-overview). |
 
-One purchaser buys two adjoining vacant lots from the same vendor under one arrangement, **$480,000 each**.
+## Worked cases
 
-- Assessed separately: $2,870 + 6% × $350,000 = $23,870 each → **$47,740**. Aggregated at $960,000: $2,870 + 6% × ($960,000 − $130,000) = $2,870 + $49,800 = **$52,670**.
-- **Extra duty from aggregation: $4,930.** Watch the notch immediately above: at $960,001 the flat 5.5% band applies to the *whole* value ($52,800), so a small price rise costs more than the increment.
+The inputs below are hypothetical. Each calculation assumes the authority accepts the stated base and no unstated concession, exemption, previous duty or surcharge applies.
 
-### Example 4 -- QLD foreign purchaser, investment property
+### 1. NSW home at the first home exemption limit
 
-A foreign-owned company contracts on 10 August 2026 to buy a Brisbane residential unit for **$1,300,000**. No home concession (not a residence).
+On 15 August 2026 an eligible buyer contracts for an existing Newcastle home with dutiable value $800,000. Assume all [first home conditions](https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/exemptions-and-concessions/first-home-buyers) are met, including moving in within 12 months of settlement and living there as a principal home for at least 12 continuous months. [Ordinary duty](https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/understanding-transfer-duty/calculate-transfer-duty) is $11,602 plus $4.50 for each $100 over $387,000, or $30,187. The exemption reduces this to nil. At $800,001 check the concession instead. At $1,000,000 there is no home concession under this scheme.
 
-- Transfer duty: $38,025 + 5.75% × ($1,300,000 − $1,000,000) = $38,025 + $17,250 = **$55,275**. AFAD: 8% × $1,300,000 = **$104,000**.
-- **Total duty: $159,275** — the surcharge adds 65% again on top of base duty. An Australian resident individual occupying the unit would instead use the home concession scale: $30,850 + 5.75% × $300,000 = **$48,100**.
+```oa-check
+name: NSW ordinary transfer duty before the first home exemption
+tolerance: 0
+inputs:
+  value: 800000
+  lower: 387000
+  fixed: 11602
+  rate_per_hundred: 4.50
+steps:
+  - units: (value - lower) / 100
+  - ordinary: fixed + units * rate_per_hundred
+expected:
+  units: 4130
+  ordinary: 30187
+```
 
-### Example 5 -- NSW landholder duty, 60% share acquisition
+### 2. Victorian first home within the concession band
 
-A private company holds NSW land with an unencumbered value of **$4,000,000** plus goods of **$500,000**. An investor acquires **60%** of the shares on 1 August 2026 — a relevant acquisition (50%+ in a private landholder; land above the $2m threshold).
+A buyer qualifying under [section 57JB](https://content.legislation.vic.gov.au/sites/default/files/2026-06/00-79a141.docx) acquires an established home in Geelong for a dutiable value of $650,000 in July 2026. This exceeds the [principal place of residence rate limit](https://www.sro.vic.gov.au/about-us/rates-and-statistics/current-rates/land-transfer-duty-principal-place-residence-current-rates). [General duty](https://www.sro.vic.gov.au/about-us/rates-and-statistics/current-rates/land-transfer-duty-non-principal-place-residence-current-rates) is $2,870 plus 6% of $520,000, or $34,070. Under section 57JA(3) the fraction is ($650,000 less $600,000) divided by $150,000, exactly one third. The result before assessment rounding is $11,356⅔. Retain the fraction and confirm the final assessed amount before payment.
 
-- Dutiable value: 60% × ($4,000,000 + $500,000) = **$2,700,000**. Duty: $52,237 + 5.5% × ($2,700,000 − $1,290,000) = $52,237 + $77,550 = **$129,787**, payable within 3 months of the acquisition. Surcharge purchaser duty may also apply if the land is residential and the acquirer is foreign.
-- **This illustrates the threshold test only.** Real landholder calculations trace linked entities, prior acquisitions in the aggregation window and constructive interests — refuse and escalate (R-AU-SD-2).
+```oa-check
+name: Victorian first home concession using an exact fraction before assessment rounding
+tolerance: 0
+inputs:
+  value: 650000
+  lower: 130000
+  fixed: 2870
+  rate: 0.06
+  exempt_limit: 600000
+  band_width: 150000
+steps:
+  - ordinary: fixed + (value - lower) * rate
+  - numerator: (value - exempt_limit) * ordinary
+  - three_times_unrounded_duty: numerator * 3 / band_width
+expected:
+  ordinary: 34070
+  numerator: 1703500000
+  three_times_unrounded_duty: 34070
+```
 
-## Section 11 -- Edge Cases
+### 3. Victorian lots bought under one arrangement
 
-### 11.1 Deceased Estates
+A purchaser signs contracts on the same day in August 2026 for two adjoining vacant lots at $480,000 each. Assume the Commissioner treats them as one arrangement under [section 24](https://content.legislation.vic.gov.au/sites/default/files/2026-06/00-79a141.docx) and no exception applies. The combined $960,000 is at the top of the [6% marginal band](https://www.sro.vic.gov.au/about-us/rates-and-statistics/current-rates/land-transfer-duty-non-principal-place-residence-current-rates). Duty is $52,670. Separate assessments would give $23,870 each, or $47,740. Aggregation adds $4,930. Above $960,000 reselect the band before calculating.
 
-- **Deceased estate transfer duty** — A transfer from a deceased estate to a beneficiary in conformity with the will or on intestacy is generally exempt or attracts only nominal duty. NSW charges a concessional $100; Victoria treats it as exempt under s 42(1) Duties Act 2000 and extends the same treatment to the first transfer into a testamentary trust.  _(s 42(1) Duties Act 2000)_
-- **Concession fragility** — The concession is fragile: a transfer for valuable consideration, an unequal distribution settled with cash between beneficiaries, or a transfer that does not conform to the will can be assessed at full ad valorem rates. Put the grant of probate and the will in front of the revenue office.
+```oa-check
+name: Victorian aggregation at the upper limit of the marginal band
+tolerance: 0
+inputs:
+  lot: 480000
+  lower: 130000
+  fixed: 2870
+  rate: 0.06
+steps:
+  - separate: 2 * (fixed + (lot - lower) * rate)
+  - combined: fixed + (2 * lot - lower) * rate
+  - difference: combined - separate
+expected:
+  separate: 47740
+  combined: 52670
+  difference: 4930
+```
 
-CGT rollover on death is a separate question — see `au-capital-gains`.
+### 4. Queensland foreign company buying an investment property
 
-### 11.2 Trust Distributions and Trust Dealings
+On 10 August 2026 a [foreign corporation](https://qro.qld.gov.au/duties/investors/afad/foreign-persons/) contracts for the whole interest in a Brisbane residential investment property. Dutiable value is $1,300,000. Assume the entire value attracts [AFAD](https://qro.qld.gov.au/duties/investors/afad/assessing/). [General transfer duty](https://qro.qld.gov.au/duties/transfer-duty/calculate/rates/) is $38,025 plus $5.75 for each $100 over $1 million, or $55,275. AFAD is 8% of $1,300,000, or $104,000. Total duty is $159,275. The surcharge is about 65.30% of the total or 188.15% of the ordinary duty.
 
-- **In-specie distribution of real property** — An in-specie distribution of real property from a trust to a beneficiary is generally a dutiable transfer, even with no money changing hands. Some jurisdictions provide narrow relief for distributions to a beneficiary of a fixed trust where no consideration passes and the beneficiary's existing interest is being satisfied.
-- **Trust resettlements and dealings** — Trust resettlements, deed variations, changes of trustee and changes of beneficial ownership are separate dutiable heads in several jurisdictions (NT charges nominal $20 duty on a trust deed). These need jurisdiction-specific advice before the deed is signed — after the fact there is usually no fix. Refuse and escalate (R-AU-SD-5).
+```oa-check
+name: Queensland transfer duty and AFAD on the full foreign interest
+tolerance: 0
+inputs:
+  value: 1300000
+  lower: 1000000
+  fixed: 38025
+  rate_per_hundred: 5.75
+  afad_rate: 0.08
+steps:
+  - ordinary: fixed + (value - lower) / 100 * rate_per_hundred
+  - surcharge: value * afad_rate
+  - total: ordinary + surcharge
+  - share_of_total: round(surcharge * 100 / total, 2)
+  - increase_on_ordinary: round(surcharge * 100 / ordinary, 2)
+expected:
+  ordinary: 55275
+  surcharge: 104000
+  total: 159275
+  share_of_total: 65.30
+  increase_on_ordinary: 188.15
+```
 
-### 11.3 Corporate Reconstruction and Consolidation Relief
+### 5. NSW interest in a private company
 
-- **Corporate reconstruction/consolidation relief** — All jurisdictions offer some form of corporate reconstruction/consolidation relief for transfers within a wholly-owned group, but the tests (group composition, pre- and post-association periods, clawback on group exit) differ materially and several require an application before the transaction. Relief is discretionary in some jurisdictions and a statutory exemption in others, ranging from full exemption to a 90% reduction. Do not model a restructure assuming relief will be granted (R-AU-SD-3).
+In September 2026 a domestic buyer acquires a 60% interest in a private company with $4 million of NSW land and $500,000 of goods. Check [landholder duty](https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/landholder-duty/what-is-landholder-duty), including linked entities, excluded goods and acquisitions in the three-year statement period. Assume the assessor confirms that the entire goods amount is included, the interest is the only relevant acquisition and the ordinary scale applies. The assessed base is 60% of $4.5 million, or $2.7 million. The [ordinary rate](https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/understanding-transfer-duty/calculate-transfer-duty) gives $52,237 plus $5.50 for each $100 over $1,290,000, or $129,787. The calculation depends on those assumptions. Refer the legal determination.
 
-### 11.4 Other Traps
+```oa-check
+name: NSW duty on an assessed interest including specified goods
+tolerance: 0
+inputs:
+  land: 4000000
+  included_goods: 500000
+  interest: 0.60
+  lower: 1290000
+  fixed: 52237
+  rate_per_hundred: 5.50
+steps:
+  - base: (land + included_goods) * interest
+  - duty: fixed + (base - lower) / 100 * rate_per_hundred
+expected:
+  base: 2700000
+  duty: 129787
+```
 
-- **Nominations and sub-sales / Options** — Nominations and sub-sales — Naming a different purchaser before settlement can create a second dutiable transaction (double duty), particularly under Victoria's sub-sale provisions. Options: granting or assigning a call option over land is dutiable in several jurisdictions (call option assignment duty in NSW).
-- **Chattels / Partnership interests** — Chattels — Chattels sold with land are dutiable in TAS and several others; allocating price to chattels rarely reduces duty and invites reassessment. Partnership interests: acquiring an interest in a land-holding partnership can be dutiable as an indirect land acquisition.
+## When to refuse or refer
 
-## Section 12 -- Refusal Catalogue
+Stop the calculation when an unresolved fact could change liability, the dutiable base or the due date. Give the client the verified inputs, the missing evidence and the next deadline. Use these referral reasons.
 
-- **R-AU-SD-1 -- Duty clause drafting** — Trigger: request to draft, review or amend a duty clause, special condition, objection letter or contract term. Message: "Drafting or reviewing contractual duty clauses is legal work. Refer to a property solicitor or licensed conveyancer in the relevant jurisdiction."
-- **R-AU-SD-2 -- Complex landholder duty structures** — Trigger: multi-entity groups, linked or tracing interests, staged acquisitions, unit trust conversions, or any landholder analysis beyond confirming the threshold is engaged. Message: "Landholder duty across linked entities requires specialist state taxes advice. This skill can identify that the regime is engaged, not compute the liability."
-- **R-AU-SD-3 -- Corporate reconstruction and consolidation relief** — Trigger: intra-group restructure, demerger, group consolidation, or a request to confirm relief eligibility. Message: "Corporate reconstruction relief has jurisdiction-specific pre-approval and clawback conditions. Escalate before executing any transaction."
-- **R-AU-SD-4 -- Cross-border and interstate share/unit transfers** — Trigger: acquisition of shares or units in an entity holding land in more than one jurisdiction, or a non-resident acquirer. Message: "Multi-jurisdiction and cross-border acquisitions require concurrent analysis under each Duties Act plus FIRB. Escalate to a state taxes specialist."
-- **R-AU-SD-5 -- Trust distributions and dealings in dutiable property** — Trigger: in-specie distribution, resettlement, deed variation, change of trustee, or discretionary-trust foreign-beneficiary questions. Message: "Duty on trust dealings in dutiable property is jurisdiction-specific and depends on the deed. Obtain advice before the deed is executed."
-- **R-AU-SD-6 -- Valuation disputes and objections** — Trigger: client disputes the Commissioner's valuation or land-use classification. Message: "Valuation objections require a qualified valuer's report and a formal objection within the statutory period. Escalate."
+- **R-AU-SD-1.** Refer drafting or reviewing duty clauses, contracts and objection letters to a property lawyer.
+- **R-AU-SD-2.** Refer tracing, staged acquisitions, conversion of trusts and complex landholder questions to a duties specialist.
+- **R-AU-SD-3.** Obtain specialist advice on relief for a restructure, demerger or consolidation.
+- **R-AU-SD-4.** Refer cross-border and interstate share or unit transfers, including non-resident acquisitions, for separate jurisdictional assessments.
+- **R-AU-SD-5.** Refer trust distributions, trustee changes, variations and foreign beneficiary questions to a trust lawyer.
+- **R-AU-SD-6.** Obtain a valuation and specialist advice on disputed classifications or values. Preserve the objection deadline while evidence is gathered.
 
-## Section 13 -- Provenance
+## Filing and payment
 
-**Primary legislation** — *Duties Act 1997* (NSW): Ch 2 transfer duty, Ch 4 landholder, Ch 8 insurance. *Duties Act 2000* (Vic): Ch 2 land transfer duty (s 42(1) deceased estates), Ch 3 landholder. *Duties Act 2001* (Qld): Ch 2 transfer duty, s 35 business assets, Ch 3 landholder, Ch 8 insurance. *Duties Act 2008* (WA). *Stamp Duties Act 1923* (SA): s 71DC qualifying land. *Duties Act 2001* (Tas): Ch 2. *Duties Act 1999* (ACT). *Stamp Duty Act 1978* (NT). Commonwealth: ITAA 1997 ss 110-25, 110-35 (cost base); *Treasury Laws Amendment (Foreign Investment) Act 2024*.
+Identify the liable party and who will lodge. Record liability, lodgement, payment, title registration and continuing conditions separately. Use an earlier settlement funding date where required.
 
-**Revenue office sources verified 20 August 2026**
+| Jurisdiction | Timing and document to check | Source |
+| --- | --- | --- |
+| NSW | For an ordinary purchase, pay by settlement or within 3 months of signing, whichever is earlier. | [Revenue NSW](https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/paying-duties/who-pays-and-when) |
+| NSW | For an approved off-the-plan deferral, pay at the earliest of 15 months after signing, completion and settlement or assignment of any part. Confirm the occupation and notification conditions. | [Deferral](https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/understanding-transfer-duty/off-the-plan-property-purchases) |
+| NSW | For landholder duty, payment is due within 3 months of the relevant acquisition. | [Landholder duty](https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/landholder-duty/what-is-landholder-duty) |
+| Victoria | Identify when liability arises. Payment within 30 days after liability arises avoids default under section 16. Check any earlier settlement or registration requirement. | [Duties Act 2000, ss 11 and 16](https://content.legislation.vic.gov.au/sites/default/files/2026-06/00-79a141.docx) |
+| Queensland | Lodge within 30 days after liability arises. Check the contract and conditions. Confirm the payment date on the assessment. | [Queensland Revenue Office](https://qro.qld.gov.au/duties/transfer-duty/lodging-paying/) |
+| WA | Lodge documents within two months after liability arises. | [RevenueWA lodgement](https://www.wa.gov.au/service/financial-management/taxation-and-duty/lodge-duty-transactions) |
+| WA | Check which rule applies. RevenueWA lists one month after issue of the assessment, 12 months after entering a land or mining tenement transaction and three years for subdivision or issue of title agreements. Obtain the duty certificate for registration. | [RevenueWA](https://www.wa.gov.au/service/financial-management/taxation-and-duty/pay-duty) |
+| SA | Confirm the lodgement channel and assessment requirements with RevenueSA. Obtain the payment deadline for the transaction before completion. | [RevenueSA Online](https://www.revenuesa.sa.gov.au/stampduty/RevenueSA-online) |
+| Tasmania | For a current land transfer pay within three months of transfer, ordinarily settlement. | [State Revenue Office](https://www.sro.tas.gov.au/property-transfer-duties/lodging-transactions-via-mail) |
+| ACT | Lodge the transfer for registration within 14 days after settlement. Duty is payable 14 days after title registration. | [ACT Revenue Office](https://www.revenue.act.gov.au/rates-and-property-charges/conveyance-duty-stamp-duty/about-conveyance-duty-stamp-duty) |
+| NT | Generally pay within 60 days of entering the transaction or at settlement, whichever comes first. | [NT Government](https://nt.gov.au/property/buying-and-selling-a-home/settle-the-sale/stamp-duty-buying-or-selling-a-home) |
 
-- Revenue NSW — "How to calculate transfer duty" (2026/27 thresholds, premium duty, FHBAS, 9% surcharge); "What is landholder duty"; "Types of insurance"; "Transfer duty concession for deceased estate transfers"; "Off the plan property purchases"; Revenue Ruling DUT 012 v4.
-- SRO Victoria — "Land transfer duty – non-principal place of residence (current rates)"; "First home buyer duty exemption or concession"; "Principal place of residence duty concession"; "Strata apartments and townhouses temporary concession" (extended to 21 April 2027); "Understanding foreign purchaser additional duty"; "Deceased estates and duty".
-- Queensland Revenue Office — "Transfer duty rates"; "Transfer duty home concession rates"; "Additional foreign acquirer duty"; "Insurance duty rates"; "Assessing if business asset transfers are dutiable"; qld.gov.au vehicle registration duty rates.
-- Government of WA (Treasury/Finance) — "Transfer duty assessment" (general and first home owner rates); "Duties Fact Sheet – First Home Owner Rate"; "About foreign buyers duty".
-- RevenueSA — "Stamp Duty on Land"; "Calculate stamp duty" (qualifying land use codes, IC 103); "Stamp Duty Relief for Eligible First Home Buyers"; "Foreign Ownership Surcharge".
-- SRO Tasmania — "Rates of duty"; "First home buyers of established homes duty relief"; "Foreign investor duty surcharge".
-- ACT Revenue Office — "Conveyance duty for non-commercial property"; "About conveyance duty (stamp duty)".
-- Territory Revenue Office (NT) — "Stamp duty: buying or selling a home"; "Examples of duty and rates"; conveyance calculator formula.
+## Completion checklist
 
-**Cross-references**: `au-capital-gains` (cost base), `au-rental-property` (which property outgoings are deductible), `au-nonresident-cgt` (FRCGW — separate from duty), `australia-bookkeeping` (capitalisation and chart of accounts), `australia-payroll` (payroll tax — a different state tax, do not conflate).
+- [ ] Reconcile dates, interests, valuations and transaction documents to the assessment.
+- [ ] Save the applicable rate schedule and eligibility evidence. Recalculate each component and resolve differences.
+- [ ] Document any reason a surcharge or concession does not apply. Diary occupation, change of use and notification dates.
+- [ ] Record the lodgement reference, amount, payee, payment receipt, registration evidence and accounting treatment.
+- [ ] List outstanding advice, exemptions, objection periods and unanswered questions. Obtain professional sign-off before acting.
 
-## Disclaimer
+## Sources
 
-This skill and its outputs are provided for informational and computational purposes only and do not constitute tax, legal, or financial advice. Open Accountants and its contributors accept no liability for any errors, omissions, or outcomes arising from the use of this skill. All outputs must be reviewed and signed off by a qualified professional (such as a CPA, CA, registered tax agent, or equivalent licensed practitioner in your jurisdiction) before filing or acting upon.
+Use the version effective for the transaction. The Victorian statutory references use the [official version 141](https://content.legislation.vic.gov.au/sites/default/files/2026-06/00-79a141.docx) of the Duties Act 2000 in force from 24 June 2026.
 
-Duty rates, thresholds and concessions change frequently, and several are indexed annually or set by budget announcement. Always re-verify against the relevant revenue office before quoting a figure to a client.
+| Source | Scope | URL | Read on |
+| --- | --- | --- | --- |
+| Revenue NSW | Read for home transfers between spouses and de facto partners | https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/exemptions-and-concessions/spouses-and-de-facto-partners | 2026-12-13 |
+| Revenue NSW | Read for relationship breakdown and required documents | https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/exemptions-and-concessions/marriage-or-relationship-break-ups | 2026-12-13 |
+| Revenue NSW | Read for residential premium and apportionment | https://www.revenue.nsw.gov.au/property-professionals-resource-centre/guides-rulings-cpns/topics/contracts-for-sale-of-land-and-transfers/premium-property-duty | 2026-12-13 |
+| RevenueWA | Read for lodgement after liability arises | https://www.wa.gov.au/service/financial-management/taxation-and-duty/lodge-duty-transactions | 2026-12-13 |
+| State Revenue Office Victoria | Read for commercial and industrial property tax reform and subsequent dealings | https://sro.vic.gov.au/businesses-and-organisations/commercial-and-industrial-property-tax/dealings-properties-have-entered-reform | 2026-12-13 |
+| NSW legislation | Read for Duties Act 1997, ss 32 to 32C, indexation and minimum duty | https://legislation.nsw.gov.au/view/whole/html/inforce/current/act-1997-123 | 2026-12-13 |
+| ACT Revenue Office | Read for Transfer registration and payment dates | https://www.revenue.act.gov.au/rates-and-property-charges/conveyance-duty-stamp-duty/about-conveyance-duty-stamp-duty | 2026-12-13 |
+| ACT Revenue Office | Read for Commercial threshold | https://www.revenue.act.gov.au/rates-and-property-charges/conveyance-duty-stamp-duty/conveyance-duty-for-commercial-property | 2026-12-13 |
+| ACT Revenue Office | Read for Home Buyer Concession Scheme | https://www.revenue.act.gov.au/home-buyer-assistance/home-buyer-concession-scheme/about-the-home-buyer-concession-scheme | 2026-12-13 |
+| ACT Revenue Office | Read for Constructive ownership and significant interests | https://www.revenue.act.gov.au/rates-and-property-charges/landholder-duty | 2026-12-13 |
+| ACT Revenue Office | Read for Non-commercial schedules and occupation requirements | https://www.revenue.act.gov.au/rates-and-property-charges/conveyance-duty-stamp-duty/conveyance-duty-for-non-commercial-property | 2026-12-13 |
+| ATO | Read for Incidental costs of acquiring a CGT asset | https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/calculating-your-cgt/cost-base-of-asset | 2026-12-13 |
+| ATO | Read for Federal withholding on a property disposal | https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/foreign-residents-and-capital-gains-tax/foreign-resident-capital-gains-withholding/foreign-resident-capital-gains-withholding-overview | 2026-12-13 |
+| Revenue NSW | Read for Sale of business including goods and leases | https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/understanding-transfer-duty/business-purchases | 2026-12-13 |
+| Revenue NSW | Read for General scale, residential premium and apportionment | https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/understanding-transfer-duty/calculate-transfer-duty | 2026-12-13 |
+| Revenue NSW | Read for Deceased estate conditions | https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/exemptions-and-concessions/deceased-estate | 2026-12-13 |
+| Revenue NSW | Read for Evidence of dutiable value | https://www.revenue.nsw.gov.au/help-centre/resources-library/rulings/duties/dut012v4 | 2026-12-13 |
+| Revenue NSW | Read for First home assistance and occupation conditions | https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/exemptions-and-concessions/first-home-buyers | 2026-12-13 |
+| Revenue NSW | Read for Insurance premium classes | https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/insurance-duty/types-of-insurance | 2026-12-13 |
+| Revenue NSW | Read for Landholders, thresholds, valuation, goods and deadlines | https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/landholder-duty/what-is-landholder-duty | 2026-12-13 |
+| Revenue NSW | Read for Vehicle classes and rates | https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/motor-vehicle-duty | 2026-12-13 |
+| Revenue NSW | Read for Off-the-plan deferral | https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/understanding-transfer-duty/off-the-plan-property-purchases | 2026-12-13 |
+| Revenue NSW | Read for Discretionary trusts and foreign beneficiaries | https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/surcharge-purchaser-duty/trusts | 2026-12-13 |
+| Revenue NSW | Read for Foreign buyer share and surcharge | https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/surcharge-purchaser-duty/what-is-surcharge-purchaser-duty | 2026-12-13 |
+| Revenue NSW | Read for Ordinary payment deadline | https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/paying-duties/who-pays-and-when | 2026-12-13 |
+| NT Government | Read for Business property and land-holding entities | https://nt.gov.au/employ/money-and-taxes/taxes-royalties-and-grants/stamp-duty/examples-of-duty-and-rates | 2026-12-13 |
+| NT Government | Read for General payment timing | https://nt.gov.au/property/buying-and-selling-a-home/settle-the-sale/stamp-duty-buying-or-selling-a-home | 2026-12-13 |
+| NT Government | Read for Stamp duty and house and land package exemption | https://treasury.nt.gov.au/dtf/territory-revenue-office/stamp-duty | 2026-12-13 |
+| Queensland Revenue Office | Read for Transactions subject to AFAD | https://qro.qld.gov.au/duties/investors/afad/ | 2026-12-13 |
+| Queensland Revenue Office | Read for AFAD calculation and ownership share | https://qro.qld.gov.au/duties/investors/afad/assessing/ | 2026-12-13 |
+| Queensland Revenue Office | Read for Foreign corporations | https://qro.qld.gov.au/duties/investors/afad/foreign-persons/ | 2026-12-13 |
+| Queensland Revenue Office | Read for Business assets and goodwill | https://qro.qld.gov.au/duties/investors/business/assessing/ | 2026-12-13 |
+| Queensland Revenue Office | Read for Home concession rate and first home reductions | https://qro.qld.gov.au/duties/transfer-duty/calculate/concession-rates/ | 2026-12-13 |
+| Queensland Revenue Office | Read for First home vacant land | https://qro.qld.gov.au/duties/transfer-duty/concessions/homes/first-home-vacant-land/ | 2026-12-13 |
+| Queensland Revenue Office | Read for New first home | https://qro.qld.gov.au/duties/transfer-duty/concessions/homes/first-home-new-home/ | 2026-12-13 |
+| Queensland Revenue Office | Read for Established first home | https://qro.qld.gov.au/duties/transfer-duty/concessions/homes/first-home/ | 2026-12-13 |
+| Queensland Revenue Office | Read for General insurance and term life | https://qro.qld.gov.au/duties/insurance-duty/rates/ | 2026-12-13 |
+| Queensland Revenue Office | Read for Liability date and lodgement | https://qro.qld.gov.au/duties/transfer-duty/lodging-paying/ | 2026-12-13 |
+| Queensland Revenue Office | Read for General transfer rates | https://qro.qld.gov.au/duties/transfer-duty/calculate/rates/ | 2026-12-13 |
+| Queensland Revenue Office | Read for Landholder and interest thresholds | https://qro.qld.gov.au/duties/investors/landholder/relevant-acquisitions/ | 2026-12-13 |
+| Queensland Revenue Office | Read for Vehicle classifications | https://www.qld.gov.au/transport/registration/costs/duty/rates | 2026-12-13 |
+| RevenueSA | Read for First home relief and foreign ownership surcharge | https://www.revenuesa.sa.gov.au/stampduty/first-home-buyer-relief/relief-available | 2026-12-13 |
+| RevenueSA | Read for Foreign ownership surcharge | https://www.revenuesa.sa.gov.au/stampduty/FOS | 2026-12-13 |
+| RevenueSA | Read for Qualifying land, classification and vacant land changes from 15 September 2026 | https://www.revenuesa.sa.gov.au/resources/publications/information-circulars/information-circulars/ic_103 | 2026-12-13 |
+| RevenueSA | Read for General insurance rate | https://www.revenuesa.sa.gov.au/stamp-duty-insurance/rates | 2026-12-13 |
+| RevenueSA | Read for Prescribed interests and removal of the former threshold | https://www.revenuesa.sa.gov.au/stampduty/land-holder | 2026-12-13 |
+| RevenueSA | Read for Online lodgement | https://www.revenuesa.sa.gov.au/stampduty/RevenueSA-online | 2026-12-13 |
+| RevenueSA | Read for Real property rates | https://www.revenuesa.sa.gov.au/stampduty/rate-of-stamp-duty | 2026-12-13 |
+| State Revenue Office Tasmania | Read for End of the established home exemption | https://www.sro.tas.gov.au/property-transfer-duties/concessions-exemptions/first-home-buyers-of-established-homes-duty-relief | 2026-12-13 |
+| State Revenue Office Tasmania | Read for Foreign investor surcharge rates | https://www.sro.tas.gov.au/property-transfer-duties/foreign-investor-duty-surcharge/rates-of-surcharge | 2026-12-13 |
+| State Revenue Office Tasmania | Read for Landholdings of linked entities | https://www.sro.tas.gov.au/property-transfer-duties/dutiable-transactions/landholder-provisions | 2026-12-13 |
+| State Revenue Office Tasmania | Read for Payment after settlement | https://www.sro.tas.gov.au/property-transfer-duties/lodging-transactions-via-mail | 2026-12-13 |
+| State Revenue Office Tasmania | Read for Transfer bands and business asset changes | https://www.sro.tas.gov.au/property-transfer-duties/rates-of-duty | 2026-12-13 |
+| Victorian legislation | Read for Liability, deadlines, aggregation and first home formula in ss 11, 16, 24 and 57JA to 57JB | https://content.legislation.vic.gov.au/sites/default/files/2026-06/00-79a141.docx | 2026-12-13 |
+| State Revenue Office Victoria | Read for Historical city relief | https://www.sro.vic.gov.au/buying-property/land-transfer-stamp-duty/concessions-exemptions-and-waivers/residential-property-1-million/concession-or-exemption-city-melbourne-residential-property | 2026-12-13 |
+| State Revenue Office Victoria | Read for Executor transfers and intestacy | https://www.sro.vic.gov.au/buying-property/land-transfer-stamp-duty/transaction-types/deceased-estates-and-duty | 2026-12-13 |
+| State Revenue Office Victoria | Read for Consideration, GST and unencumbered value | https://www.sro.vic.gov.au/buying-property/land-transfer-stamp-duty/dutiable-value-property/understanding-dutiable-value-property | 2026-12-13 |
+| State Revenue Office Victoria | Read for First home transfer eligibility | https://www.sro.vic.gov.au/buying-property/land-transfer-stamp-duty/concessions-exemptions-and-waivers/first-home-buyers/first-home-buyer-duty-exemption-or-concession | 2026-12-13 |
+| State Revenue Office Victoria | Read for Foreign purchaser rate | https://www.sro.vic.gov.au/about-us/rates-and-statistics/current-rates/foreign-purchaser-additional-duty-current-rates | 2026-12-13 |
+| State Revenue Office Victoria | Read for Landholder definition | https://www.sro.vic.gov.au/landholder-duty | 2026-12-13 |
+| State Revenue Office Victoria | Read for Relevant acquisitions and interest percentages | https://www.sro.vic.gov.au/buying-property/landholder-duty/interests-and-relevant-acquisitions/relevant-acquisitions | 2026-12-13 |
+| State Revenue Office Victoria | Read for General land transfer rates | https://www.sro.vic.gov.au/about-us/rates-and-statistics/current-rates/land-transfer-duty-non-principal-place-residence-current-rates | 2026-12-13 |
+| State Revenue Office Victoria | Read for Construction costs after contract | https://www.sro.vic.gov.au/buying-property/land-transfer-stamp-duty/concessions-exemptions-and-waivers/plan-duty-concession-0/understanding-plan-duty-concession | 2026-12-13 |
+| State Revenue Office Victoria | Read for Pensioner relief | https://www.sro.vic.gov.au/buying-property/land-transfer-stamp-duty/concessions-exemptions-and-waivers/pensioner-and-concession-cardholder-duty-reduction/pensioner-and-concession-cardholder-duty-reduction-contracts-1-july-2023 | 2026-12-13 |
+| State Revenue Office Victoria | Read for Principal residence relief | https://www.sro.vic.gov.au/buying-property/land-transfer-stamp-duty/concessions-exemptions-and-waivers/principal-place-residence-duty-concession | 2026-12-13 |
+| State Revenue Office Victoria | Read for Upper limit for the residence rate | https://www.sro.vic.gov.au/about-us/rates-and-statistics/current-rates/land-transfer-duty-principal-place-residence-current-rates | 2026-12-13 |
+| State Revenue Office Victoria | Read for Temporary off-the-plan concession | https://www.sro.vic.gov.au/buying-property/land-transfer-stamp-duty/concessions-exemptions-and-waivers/plan-duty-concession-0/strata-apartments-and-townhouses-temporary-concession | 2026-12-13 |
+| State Revenue Office Victoria | Read for Sub-sales, nominations and development | https://www.sro.vic.gov.au/buying-property/land-transfer-stamp-duty/transaction-types/sub-sales-and-duty | 2026-12-13 |
+| RevenueWA | Read for General and first home owner schedules | https://www.wa.gov.au/organisation/department-of-treasury-and-finance/transfer-duty-assessment | 2026-12-13 |
+| RevenueWA | Read for Foreign buyers duty | https://www.wa.gov.au/service/financial-management/taxation-and-duty/about-foreign-buyers-duty | 2026-12-13 |
+| RevenueWA | Read for Linked land assets and acquisition thresholds | https://www.wa.gov.au/government/publications/landholder-duty | 2026-12-13 |
+| RevenueWA | Read for Assessment timing and duty certificate | https://www.wa.gov.au/service/financial-management/taxation-and-duty/pay-duty | 2026-12-13 |
+
+**Not yet confirmed:** The current NT general transfer duty scale, including how the upper bands treat their endpoints, requires the applicable legislation or a written assessment. Confirm the ACT calculation for partial units above the non-commercial ceiling. Obtain the ACT commercial assessment above the nil band. Confirm the SA payment deadline from the applicable transaction process. Check any unverified foreign surcharge, exemption or rounding decision with the authority before stating a payable amount.
+
+Qualified professional review and sign-off are required before filing or acting on the result.
 
 > Contributed by Ryan Duguid.
