@@ -81,6 +81,8 @@ For covered Australian land contracts from 1 January 2025, the general purchaser
 
 Identify outstanding Higher Education Loan Program (HELP), VET Student Loan (VSL) and Australian Apprenticeship Support Loan (AASL) debts. Check the approved forms for each liability. These tests are separate from the tax residence day count.
 
+**Check the rules for the notice date.** The Federal Register lists 1 April 2027 as the scheduled sunset for both the Overseas Debtors Repayment Guidelines 2017 (HELP) and the VET Student Loans Rules 2016. Use the notice exceptions, declaration rules and income methods below only for obligations settled under the instruments in force before that date. For a deadline or action on or after 1 April 2027, a period crossing that date or any 2026-27 annual report, check each loan's current rules, any deferral, replacement or transitional provisions and the applicable form before relying on an exception or calculating a limit. Refer unresolved cases promptly. Do not wait for the deadline.
+
 1. **Intended absence.** If leaving with an outstanding debt and intending to remain outside Australia for at least 183 days, notify the ATO within 7 days after leaving and update contact details. Check the exception for a previous departure notice under the same provision where the person has not been an Australian resident since giving it.
 2. **Actual absence.** If the departure notice was not required for this absence, check actual days abroad. With an outstanding debt and at least 183 days outside Australia in any 12 months, give the approved notice within 7 days after the end of those 183 days. Missing a required departure notice does not restart the clock.
 3. **Income notice.** Check foreign residence and whether the person had an accumulated debt of that type on 1 June immediately before the income year. Check the approved period. The ATO's usual self-reporting date is 31 October after year end. Check any weekend, holiday, agent or extension arrangements. Check the Australian tax return separately.
@@ -92,7 +94,7 @@ Identify outstanding Higher Education Loan Program (HELP), VET Student Loan (VSL
 | 2025-26 | $67,000 | [ATO, compulsory repayment changes](https://www.ato.gov.au/individuals-and-families/study-and-training-support-loans/study-and-training-loans-what-s-new) |
 | 2026-27 | $69,528 | [StudyAssist, loan repayments](https://www.studyassist.gov.au/managing-and-repaying-your-loan/loan-repayments) |
 
-At 25% of the respective minimums, the low income declaration limits are $16,750 in 2025-26 and $17,382 in 2026-27. The worked cases show both calculations.
+For 2025-26 reporting under these rules, 25% of $67,000 gives a low income declaration limit of $16,750. The 2026-27 figure in the table is the minimum repayment income only. Recheck the reporting rules before using it for any declaration.
 
 ### 7. Review income and super whilst away
 
@@ -149,16 +151,13 @@ expected:
 For 2025-26, a borrower had no accumulated HELP debt on 1 June 2025. They took out their first loan later, became a foreign resident during the year and had an accumulated debt on 1 June 2026. For an August 2026 assessment, the earlier debt condition for the section 154-18(3) income notice fails. The later debt condition for the section 154-16 levy is met. Still test assessed worldwide income, the amount payable, return requirements and travel notices. At exactly $67,000 the income test for this levy is not met. The $16,750 reporting boundary is a different test.
 
 ```oa-check
-name: Compare low income declaration amounts for each year
+name: Low income declaration limit under the 2025-26 reporting rules
 inputs:
   minimum_2025_26: 67000
-  minimum_2026_27: 69528
 steps:
   - declaration_2025_26: pct(minimum_2025_26, 25)
-  - declaration_2026_27: pct(minimum_2026_27, 25)
 expected:
   declaration_2025_26: 16750
-  declaration_2026_27: 17382
 ```
 
 ## When to refuse or refer
@@ -197,6 +196,8 @@ Stop if the residency history, ownership, values or critical dates are unsupport
 | [ATO, dividends paid to foreign residents](https://www.ato.gov.au/businesses-and-organisations/international-tax-for-business/in-detail/income/withholding-from-dividends-paid-to-foreign-residents) | Read for fully franked dividends and conduit foreign income | 2026-12-13 |
 | [Overseas Debtors Repayment Guidelines 2017](https://www.legislation.gov.au/F2017L00157/2018-07-01/2018-07-01/text/original/epub/OEBPS/document_1/document_1.html) | Sections 6 to 15 on HELP foreign income, prior notices and declarations | 2026-12-13 |
 | [VET Student Loans Rules 2016](https://www.legislation.gov.au/F2016L02030/2023-10-19/2023-10-19/text/original/epub/OEBPS/document_1/document_1.html) | Sections 12B to 12D on VETSL prior notices and declarations | 2026-12-13 |
+| [Federal Register, Overseas Debtors Repayment Guidelines 2017](https://www.legislation.gov.au/F2017L00157/latest/details) | Read for the scheduled sunset on 1 April 2027 | 2026-12-13 |
+| [Federal Register, VET Student Loans Rules 2016](https://www.legislation.gov.au/F2016L02030/latest/details) | Read for the scheduled sunset on 1 April 2027 | 2026-12-13 |
 | [Australian Apprenticeship Support Loans Rules 2023](https://www.legislation.gov.au/F2023L01729/2025-01-30/2025-01-30/text/original/epub/OEBPS/document_1/document_1.html) | Sections 24 to 26 on AASL prior notices and declarations | 2026-12-13 |
 | [ATO, study and training loan changes](https://www.ato.gov.au/individuals-and-families/study-and-training-support-loans/study-and-training-loans-what-s-new) | Read for 2025-26 minimum repayment income | 2026-12-13 |
 | [Australian Government, StudyAssist](https://www.studyassist.gov.au/managing-and-repaying-your-loan/loan-repayments) | Read for the 2026-27 minimum repayment income | 2026-12-13 |
