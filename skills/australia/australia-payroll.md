@@ -535,6 +535,8 @@ expected:
 
 Not yet confirmed: 2026-27 Medicare levy low-income thresholds. For case-specific amounts, obtain the workers' compensation policy and declaration date, the applicable overtime and leave loading terms and the relevant long service leave rules before calculating pay.
 
+Have a qualified professional review and sign off on the payroll results before you lodge, pay or act on them.
+
 > Contributed by Ryan Duguid.
 
 > Contributed by Ryan Duguid.
