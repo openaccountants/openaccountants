@@ -139,9 +139,9 @@ Use day 0 for the application. Check that the event in the first column occurred
 
 For a valuation record the referral itself as well as both notices. Refer a missing endpoint, a trigger only in an extended period or disputed service. Under [section 36 of the Acts Interpretation Act 1901](https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub/OEBPS/document_1/document_1.html) periods starting **on** and ending **on** a day include that day. A period beginning **after** a day excludes it. Check whether a last day for doing an act falls on a Saturday, Sunday or holiday, including a relevant local public holiday or full-day office closure. Where subsection 36(2) applies the act may be done on the next day outside those categories. Confirm its application to each step before giving a notice.
 
-1. **Demand.** If at the end of the adjusted period the Commissioner has neither made the ruling nor told the applicant of a refusal, the applicant may give written notice requiring the ruling. Check for intervening events and prove when notice was given.
-2. **Failure objection.** If no ruling is made within 30 days of giving that notice and the Commissioner has not otherwise declined by the end of that period, the applicant may object to the failure. Under sections 14ZU and 14ZW(1)(ba) lodge in the approved form with full detailed grounds within **60 days after the end of those 30 days**. Lodge a draft private ruling with the objection. The draft has no effect by itself.
-3. **Decision on that objection.** Section 14ZY(1A) requires the Commissioner to make a ruling in the draft terms or a different ruling. Under section 14ZYB, if no objection decision is made by the end of 60 days after lodgment or, if later, the decision agreeing to an extension under section 14ZX, the objection is deemed disallowed at that point. **No further demand under section 14ZYA applies.** Do not wait for a letter. Refer a different ruling or deemed decision immediately to check review, appeal and service dates under Part IVC.
+1. **Demand.** If at the end of the adjusted period the Commissioner has neither made the ruling nor told the applicant of a refusal, the applicant may give written notice requiring the ruling. Confirm when any decision was made and communicated. Check for intervening events and prove when notice was given.
+2. **Failure objection.** If no ruling is made within 30 days of giving that notice and the Commissioner has not otherwise declined by the end of that period, the applicant may object to the failure. Under sections 14ZU and 14ZW(1)(ba) lodge in the approved form with full detailed grounds within **60 days after the end of those 30 days**. Here the test is whether the Commissioner declined by the deadline. Check that fact even if notification reached the applicant later. Lodge a draft private ruling with the objection. The draft has no effect by itself.
+3. **Decision on that objection.** Section 14ZY(1A) requires the Commissioner to make a ruling in the draft terms or a different ruling. Under section 14ZYB, if no objection decision is made by the end of 60 days after lodgment or, if later, the decision agreeing to an extension under section 14ZX, the objection is deemed disallowed at that point. **No further demand under section 14ZYA applies.** Record the decision and notification separately. Do not wait for a letter. Refer a different ruling or deemed decision immediately to check review, appeal and service dates under Part IVC.
 
 ### 9. Deal with the outcome
 
@@ -154,11 +154,11 @@ For a valuation record the referral itself as well as both notices. Refer a miss
 For an ordinary income tax ruling relating to a year of income, subject to those bars, take the later end date under section 14ZW(1A).
 
 - Count 60 days after the ruling was made.
-- Count from the last day allowed for lodging the income tax return for that year. Use 2 years if item 1, 2, 3 or 3A in section 170(1) of the *Income Tax Assessment Act 1936* applies to the person's assessment, otherwise 4 years. Confirm the item and return date. Refer other taxes and periods separately.
+- Count from the last day allowed for lodging the income tax return for that year. Use 2 years if item 1, 2, 3 or 3A in section 170(1) of the *Income Tax Assessment Act 1936* applies to the person's assessment, otherwise 4 years. Confirm the item and return date. Check the individual, company and trustee qualifications. Item 3A is in the 2-year group for this test even though it concerns an extended amendment route. Refer other taxes and periods separately.
 
 Give `au-objections` the decision, periods, notices, calculations, full grounds and evidence. Under section 14ZVA an earlier ruling objection limits a later objection against the related assessment to grounds that were neither raised nor available in the first objection.
 
-Under section 359-65 the Commissioner may consider new information on objection and must disclose information the taxpayer lacks and allow a reasonable opportunity to respond. If the Commissioner considers the application scheme materially different from the ruled scheme in light of that information, the Commissioner must request a new application and the objection is treated as never made. Under section 359-70 an objection allowed wholly or partly alters the ruling once the review or appeal period expires without either proceeding. Refer contested cases.
+Under section 359-65 the Commissioner may consider new information on objection and must disclose information the taxpayer lacks and allow a reasonable opportunity to respond. If the Commissioner considers that the additional information shows the scheme to which the application related was materially different from the scheme in the ruling, the Commissioner must request a new application and the objection is treated as never made. Under section 359-70 an objection allowed wholly or partly alters the ruling once the review or appeal period expires without either proceeding. Refer contested cases.
 
 ### Factual defaults and working papers
 
@@ -175,7 +175,7 @@ These are hypothetical. Assume the stated law continues for the 2027 calculation
 The application is made on 1 March 2027 (day 0). Assume an effective request on 21 March and receipt by the Commissioner on 19 April. There is no other extension. First calculate calendar days **before** any weekend or holiday adjustment.
 
 ```oa-check
-name: Private ruling 60-day period with a further-information extension 2027 day numbers
+name: Private ruling unadjusted days assuming valid Monday notice and no ruling or refusal
 inputs:
   application_day: 0
   statutory_days: 60
@@ -185,18 +185,18 @@ inputs:
 steps:
   - extension_days: information_received_day - information_requested_day + 1
   - extended_period_last_day: application_day + statutory_days + extension_days
-  - earliest_notice_day: extended_period_last_day + 1
-  - ruling_window_last_day: earliest_notice_day + notice_response_days
-  - earliest_objection_day: ruling_window_last_day + 1
+  - assumed_valid_notice_day: extended_period_last_day + 1
+  - ruling_window_last_day: assumed_valid_notice_day + notice_response_days
+  - conditional_first_objection_day: ruling_window_last_day + 1
 expected:
   extension_days: 30
   extended_period_last_day: 90
-  earliest_notice_day: 91
+  assumed_valid_notice_day: 91
   ruling_window_last_day: 121
-  earliest_objection_day: 122
+  conditional_first_objection_day: 122
 ```
 
-The 30 inclusive days bring the unadjusted end date to **Sunday 30 May**, day 90. The block does not establish that notice on Monday is valid. If a notice validly given on Monday 31 May starts the next period, it ends on 30 June and a failure objection can first arise on 1 July.
+The 30 inclusive days bring the unadjusted end date to **Sunday 30 May**, day 90. The block does not establish that notice on Monday is valid. If a notice validly given on Monday 31 May starts the next period, it ends on 30 June and a failure objection can first arise on 1 July. Its unadjusted last day is Sunday 29 August. Check section 36(2) before relying on Monday 30 August.
 
 Check whether section 36(2) allows action on Monday instead. If it does, assuming no other holiday or closure, allow that day and recheck the position on Tuesday 1 June. If notice is then validly given, the 30 days run to 1 July. If there is still no ruling or refusal, the objection window opens on 2 July and runs to 30 August 2027. Confirm the actual notice date and protect the earliest possible deadline.
 
@@ -313,8 +313,9 @@ Stop the affected work where a fact, condition or source is unresolved. Return N
 | Official source | Provisions checked | Read on |
 |---|---|---|
 | [Taxation Administration Act 1953, volume 3](https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub/OEBPS/document_3/document_3.html) | Schedule 1, sections 357-55 to 357-125, 359-5 to 359-70 and 388-50 to 388-75. Read for provisions, applications, binding effect, delay, valuations, objections and declarations. | 2026-12-14 |
-| [Taxation Administration Act 1953, volume 1](https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub/OEBPS/document_1/document_1.html) | Part IVC. Sections 14ZU, 14ZVA, 14ZW, 14ZY, 14ZYA, 14ZYB and 14ZZ. Read for grounds, periods, failure objections and review. | 2026-12-13 |
+| [Taxation Administration Act 1953, volume 1](https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub/OEBPS/document_1/document_1.html) | Part IVC. Sections 14ZU, 14ZVA, 14ZW, 14ZX, 14ZY, 14ZYA, 14ZYB and 14ZZ. Read for grounds, periods, failure objections and review. | 2026-12-13 |
 | [Acts Interpretation Act 1901](https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub/OEBPS/document_1/document_1.html) | Section 36. Read for inclusion of start and end dates, periods after an event and non-business days. | 2026-12-13 |
+| [Income Tax Assessment Act 1936](https://www.legislation.gov.au/C1936A00027/2026-10-01/2026-10-01/text/original/epub/OEBPS/document_3/document_3.html) | Section 170(1), items 1, 2, 3 and 3A. Read for classification and qualifications in the income tax ruling objection test. | 2026-12-14 |
 | [ATO application instructions](https://www.ato.gov.au/about-ato/ato-advice-and-guidance/ato-advice-products-rulings/early-engagement-for-advice/applying-for-a-private-ruling) | Read for specific forms, letters, facts, professional submissions, authority, lodgment channels and separate filing. | 2026-12-14 |
 | [ATO form instructions](https://www.ato.gov.au/about-ato/ato-advice-and-guidance/ato-advice-products-rulings/early-engagement-for-advice/applying-for-a-private-ruling/reference-guide-for-private-rulings/how-to-complete-the-private-ruling-application-form) | Sections A to F. Read for taxpayers, agents, ATO dealings, questions, assumptions, reasons and declarations. | 2026-12-14 |
 | [ATO private ruling application form](https://www.ato.gov.au/forms-and-instructions/private-ruling-application-form) | Read for the current form number, multiple applicant roles and the letter option. | 2026-12-14 |
