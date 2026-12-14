@@ -127,9 +127,9 @@ Under [PS LA 2011/4](https://www.ato.gov.au/law/view/document?Docid=PSR%2FPS2011
 
 | Check | Amount or rate | Source |
 |---|---|---|
-| Minimum disputed payment, plus all undisputed debt | 50% of disputed principal | [PS LA 2011/4 paragraph 27](https://www.ato.gov.au/law/view/document?Docid=PSR%2FPS20114%2FNAT%2FATO%2F00001&PiT=99991231235958) |
-| Ordinary GIC remission | 50% of eligible GIC | [PS LA 2011/4 paragraph 33](https://www.ato.gov.au/law/view/document?Docid=PSR%2FPS20114%2FNAT%2FATO%2F00001&PiT=99991231235958) |
-| Test Case Litigation Program | 75% of eligible GIC | [PS LA 2011/4 paragraph 33](https://www.ato.gov.au/law/view/document?Docid=PSR%2FPS20114%2FNAT%2FATO%2F00001&PiT=99991231235958) |
+| Minimum disputed payment, plus all undisputed debt | 50% of disputed principal | [PS LA 2011/4 paragraph 27](https://www.ato.gov.au/law/view/document?Docid=PSR%2FPS20114%2FNAT%2FATO%2F00001&PiT=99991231235958) ([archived 14 Dec 2026](https://web.archive.org/web/20261214105750/https://www.ato.gov.au/law/view/document?Docid=PSR%2FPS20114%2FNAT%2FATO%2F00001&PiT=99991231235958)) |
+| Ordinary GIC remission | 50% of eligible GIC | [PS LA 2011/4 paragraph 33](https://www.ato.gov.au/law/view/document?Docid=PSR%2FPS20114%2FNAT%2FATO%2F00001&PiT=99991231235958) ([archived 14 Dec 2026](https://web.archive.org/web/20261214105750/https://www.ato.gov.au/law/view/document?Docid=PSR%2FPS20114%2FNAT%2FATO%2F00001&PiT=99991231235958)) |
+| Test Case Litigation Program | 75% of eligible GIC | [PS LA 2011/4 paragraph 33](https://www.ato.gov.au/law/view/document?Docid=PSR%2FPS20114%2FNAT%2FATO%2F00001&PiT=99991231235958) ([archived 14 Dec 2026](https://web.archive.org/web/20261214105750/https://www.ato.gov.au/law/view/document?Docid=PSR%2FPS20114%2FNAT%2FATO%2F00001&PiT=99991231235958)) |
 
 1. Confirm risk acceptance. Exclude a debt under the *Superannuation Guarantee (Administration) Act 1992*, a diverted profits tax assessment, an objection the responsible officer considers frivolous or without merit and arrangements inappropriate or adverse to revenue. A disputed debt of at least $50 million requires specific ATO approvals. Never promise acceptance.
 2. Separate principal from penalties, SIC and GIC. Use the minimum in the table and any higher amount required under the terms. Security does not substitute for payment. Check the special treatment of withholding tax already remitted under paragraph 32.
