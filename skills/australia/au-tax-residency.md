@@ -61,8 +61,8 @@ For a qualifying part-year resident use sections 18 and 20 of the Income Tax Rat
 
 | Part-year threshold component | Amount (AUD) | Official source |
 |---|---|---|
-| Fixed amount | $13,464 | [ATO, departure year](https://www.ato.gov.au/individuals-and-families/coming-to-australia-or-going-overseas/living-overseas-and-becoming-a-foreign-tax-resident) |
-| Amount apportioned by eligible months out of 12 | $4,736 | [ATO, departure year](https://www.ato.gov.au/individuals-and-families/coming-to-australia-or-going-overseas/living-overseas-and-becoming-a-foreign-tax-resident) |
+| Fixed amount | $13,464 | [ATO, departure year](https://www.ato.gov.au/individuals-and-families/coming-to-australia-or-going-overseas/living-overseas-and-becoming-a-foreign-tax-resident) ([archived 5 Dec 2026](https://web.archive.org/web/20261205233055/https://www.ato.gov.au/individuals-and-families/coming-to-australia-or-going-overseas/living-overseas-and-becoming-a-foreign-tax-resident)) |
+| Amount apportioned by eligible months out of 12 | $4,736 | [ATO, departure year](https://www.ato.gov.au/individuals-and-families/coming-to-australia-or-going-overseas/living-overseas-and-becoming-a-foreign-tax-resident) ([archived 5 Dec 2026](https://web.archive.org/web/20261205233055/https://www.ato.gov.au/individuals-and-families/coming-to-australia-or-going-overseas/living-overseas-and-becoming-a-foreign-tax-resident)) |
 
 Add the fixed amount to the apportioned amount. For Medicare, count actual exempt days. A full-year foreign resident can claim a full levy exemption. For the foreign resident part of a split year, check that the person had no dependants for that period or that all dependants were in an exemption category for it. If neither holds, stop before claiming the full exemption for that period. For 2025-26 check category 2 at M1.
 
