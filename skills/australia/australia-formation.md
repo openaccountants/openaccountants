@@ -87,7 +87,7 @@ Taxi and limousine travel for passengers, including ride-sourcing, requires regi
 
 Register for PAYG withholding before first being required to make a payment subject to withholding, even if the amount withheld is nil. Check worker classification, awards, leave, workers compensation, state payroll tax and reporting. For eligible employees from 1 July 2026, generally calculate super guarantee at 12% of qualifying earnings for each payday. Check the applicable cap and exceptions. The fund generally needs the money and allocation information within 7 business days after payday. Check exceptions such as new employees. Report qualifying earnings and super liability through Single Touch Payroll where applicable. Check earlier quarters and any shortfall separately.
 
-**R-AU-F4 -- Super guarantee rate:** employers must contribute at least 12% (2025-26 onwards), the charge percentage in section 19(2) of the Superannuation Guarantee (Administration) Act 1992 for a year starting on or after 1 July 2025. It applies to ordinary time earnings in 2025-26 and to qualifying earnings for each payday from 1 July 2026.
+**R-AU-F4 -- Super guarantee rate:** employers must contribute at least 12% (2025-26 onwards). For each quarter of 2025-26, the charge percentage in section 19(2) of the Superannuation Guarantee (Administration) Act 1992 is 12. For each payment of qualifying earnings from 1 July 2026, section 17A(2) sets the charge percentage at 12.
 
 ### 7. Set up the first year
 
