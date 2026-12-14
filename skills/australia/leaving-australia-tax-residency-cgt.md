@@ -92,7 +92,7 @@ Identify outstanding Higher Education Loan Program (HELP), VET Student Loan (VSL
 | Income year | Minimum repayment income threshold (AUD) | Official source |
 |---|---|---|
 | 2025-26 | $67,000 | [ATO, compulsory repayment changes](https://www.ato.gov.au/individuals-and-families/study-and-training-support-loans/study-and-training-loans-what-s-new) ([archived 28 Oct 2026](https://web.archive.org/web/20261028070739/https://www.ato.gov.au/individuals-and-families/study-and-training-support-loans/study-and-training-loans-what-s-new)) |
-| 2026-27 | $69,528 | [StudyAssist, loan repayments](https://www.studyassist.gov.au/managing-and-repaying-your-loan/loan-repayments) |
+| 2026-27 | $69,528 | [StudyAssist, loan repayments](https://www.studyassist.gov.au/managing-and-repaying-your-loan/loan-repayments) ([archived 23 Oct 2026](https://web.archive.org/web/20261023121904/https://www.studyassist.gov.au/managing-and-repaying-your-loan/loan-repayments)) |
 
 For 2025-26 reporting under these rules, 25% of $67,000 gives a low income declaration limit of $16,750. The 2026-27 figure in the table is the minimum repayment income only. Recheck the reporting rules before using it for any declaration.
 
