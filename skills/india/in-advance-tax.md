@@ -28,6 +28,7 @@ This skill covers advance tax in India: who must pay it during the year, the ins
 - What income do you expect for the whole year, and how much tax will be deducted or collected at source on it?
 - Do you expect capital gains, dividends, winnings or a new business during the year?
 - What have you already paid for tax year 2026-27, on which dates, and under which payment type?
+- Whether you have filed your return of income for tax year 2026-27?
 
 ## The method, step by step
 
@@ -55,7 +56,7 @@ Read this whole section before computing anything. Internal Tier 1/2/3 reference
 | Tax | Advance tax on income tax (Income-tax Act, 2025, Chapter XIX-C) | https://egazette.gov.in/WriteReadData/2025/265620.pdf |
 | Primary legislation | Income-tax Act, 2025 (30 of 2025): sections 403 to 410 (liability, computation, payment, instalments, credit); sections 423, 424 and 425 (interest) | https://egazette.gov.in/WriteReadData/2025/265620.pdf |
 | Supporting legislation | Section 58 (presumptive income); section 266 (self-assessment tax); section 263 as substituted by the Finance Act, 2026 (return due dates); Income-tax Rules, 2026, rule 223 (Form No. 152) | https://egazette.gov.in/WriteReadData/2025/265620.pdf ; https://egazette.gov.in/WriteReadData/2026/271439.pdf ; https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf |
-| Tax authority | Income Tax Department | https://egazette.gov.in/WriteReadData/2025/265620.pdf |
+| Tax authority | Central Board of Direct Taxes (CBDT) | https://egazette.gov.in/WriteReadData/2025/265620.pdf |
 | Payment and filing portal | e-Filing portal, e-Pay Tax service | https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/e-pay-tax |
 | Tax year | Tax year 2026-27: 1 April 2026 to 31 March 2027 | https://egazette.gov.in/WriteReadData/2025/265620.pdf |
 | Instalment dates for tax year 2026-27 | 15 June 2026, 15 September 2026, 15 December 2026, 15 March 2027 | https://egazette.gov.in/WriteReadData/2025/265620.pdf |
@@ -244,8 +245,8 @@ All amounts in these examples are hypothetical and in INR. For C, assume the INR
 | Example | Hypothetical amount (INR) | How it is computed | Official source |
 | --- | --- | --- |---|
 | A. Advance tax for tax year 2026-27 (assumed) | 240,000 | Assumed input for the computed cases below | https://egazette.gov.in/WriteReadData/2025/265620.pdf |
-| A. Paid by 15 June 2026, at least | 36,000 | Computed: 15% of 240,000 | https://egazette.gov.in/WriteReadData/2025/265620.pdf |
-| A. Paid by 15 September 2026, at least (cumulative) | 108,000 | Computed: 45% of 240,000 | https://egazette.gov.in/WriteReadData/2025/265620.pdf |
+| A. Paid by 15 June 2026, at least | 28,800 | Computed: 12% of 240,000 | https://egazette.gov.in/WriteReadData/2025/265620.pdf |
+| A. Paid by 15 September 2026, at least (cumulative) | 86,400 | Computed: 36% of 240,000 | https://egazette.gov.in/WriteReadData/2025/265620.pdf |
 | A. Paid by 15 December 2026, at least (cumulative) | 180,000 | Computed: 75% of 240,000 | https://egazette.gov.in/WriteReadData/2025/265620.pdf |
 | A. Paid by 15 March 2027 | 240,000 | Computed: The whole amount | https://egazette.gov.in/WriteReadData/2025/265620.pdf |
 | B. Nothing paid before 15 March 2027; 240,000 paid on 15 March 2027: section 425 interest for June | 1,080 | Computed: 3% of 36,000 | https://egazette.gov.in/WriteReadData/2025/265620.pdf |
