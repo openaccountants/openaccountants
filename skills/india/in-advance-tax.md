@@ -26,7 +26,6 @@ This skill covers advance tax in India: who must pay it during the year, the ins
 - Do you have any business or profession income, including freelance or consulting fees?
 - Do you declare presumptive income under section 58(2), and under which serial (business, goods carriages or profession)?
 - What income do you expect for the whole year, and how much tax will be deducted or collected at source on it?
-- Do you expect capital gains, dividends, winnings or a new business during the year? 
 - Do you have capital gains, dividends, winnings from lotteries, crossword puzzles, races, card games, gambling, betting or online games, or business or profession income that started for the first time this year? For each item, give the type, the amount and the date it arose, so it can be placed in the windows in section 4.4A.
 - What have you already paid for tax year 2026-27, on which dates, and under which payment type?
 - Whether you have filed your return of income for tax year 2026-27?
@@ -291,6 +290,16 @@ All amounts in these examples are hypothetical and in INR. For C, assume the INR
 | C. Section 425 interest for March | 600 | Computed: 1% of 60,000 | https://egazette.gov.in/WriteReadData/2025/265620.pdf |
 | D. As C, but 216,000 paid by 15 March 2027: section 424 | nil | Computed: 216,000 is not less than 90% of 240,000 | https://egazette.gov.in/WriteReadData/2025/265620.pdf |
 | D. Section 425 interest for March | 240 | Computed: 1% of 24,000 (240,000 - 216,000) | https://egazette.gov.in/WriteReadData/2025/265620.pdf |
+| E. Tax due on returned income for tax year 2026-27 (assumed), of which tax on a long-term capital gain at 12.5% under section 198 arising on 10 January 2027 (window W4) is 60,000 (assumed) | 240,000 | Assumed input | https://egazette.gov.in/WriteReadData/2025/265620.pdf |
+| E. Adjusted tax due at 15 June, 15 September and 15 December 2026 (section 4.4A) | 180,000 | Computed: 240,000 - 60,000 | https://egazette.gov.in/WriteReadData/2025/265620.pdf |
+| E. Paid by 15 June 2026, at least | 27,000 | Computed: 15% of 180,000 | https://egazette.gov.in/WriteReadData/2025/265620.pdf |
+| E. Paid by 15 September 2026, at least (cumulative) | 81,000 | Computed: 45% of 180,000 | https://egazette.gov.in/WriteReadData/2025/265620.pdf |
+| E. Paid by 15 December 2026, at least (cumulative) | 135,000 | Computed: 75% of 180,000 | https://egazette.gov.in/WriteReadData/2025/265620.pdf |
+| E. Paid by 15 March 2027 (includes the 60,000 tax on the gain) | 240,000 | Computed: 100% of 240,000 | https://egazette.gov.in/WriteReadData/2025/265620.pdf |
+| E. Section 425 interest if exactly these amounts are paid on time | nil | Computed: no shortfall at any date against the adjusted tax due | https://egazette.gov.in/WriteReadData/2025/265620.pdf |
+| E. Section 425 interest wrongly computed without the windows, on the same payments | 2,430 | Computed: June 3% of 9,000 = 270 (27,000 is 11.25% of 240,000, below 12%); September 3% of 27,000 = 810 (81,000 is 33.75%, below 36%); December 3% of 45,000 = 1,350 | https://egazette.gov.in/WriteReadData/2025/265620.pdf |
+
+If the extra amount in Example D is paid between 16 and 31 March instead, section 424 still does not apply (section 408(3)), but the 15 March shortfall is the same as in Example C, and so is the March interest under section 425.
 
 **Case E: capital gain arising in window W4.** Tax due on returned income is INR 240,000, of which INR 60,000 is tax on a long-term capital gain arising on 10 January 2027. The tax on the gain is left out at the June, September and December dates, so the amounts due are INR 27,000, 81,000 and 135,000, and INR 240,000 by 15 March. Paid on time, these amounts give no section 425 interest. Without the windows, the same payments would wrongly attract INR 2,430.
 
@@ -320,9 +329,6 @@ expected:
   wrong_december_interest: 1350
   wrong_total_interest: 2430
 ```
-
-
-If the extra amount in Example D is paid between 16 and 31 March instead, section 424 still does not apply (section 408(3)), but the 15 March shortfall is the same as in Example C, and so is the March interest under section 425.
 
 ### Section 5: Payment procedure (e-Pay Tax)
 
