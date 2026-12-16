@@ -26,7 +26,8 @@ This skill covers advance tax in India: who must pay it during the year, the ins
 - Do you have any business or profession income, including freelance or consulting fees?
 - Do you declare presumptive income under section 58(2), and under which serial (business, goods carriages or profession)?
 - What income do you expect for the whole year, and how much tax will be deducted or collected at source on it?
-- Do you expect capital gains, dividends, winnings or a new business during the year?
+- Do you expect capital gains, dividends, winnings or a new business during the year? 
+- Do you have capital gains, dividends, winnings from lotteries, crossword puzzles, races, card games, gambling, betting or online games, or business or profession income that started for the first time this year? For each item, give the type, the amount and the date it arose, so it can be placed in the windows in section 4.4A.
 - What have you already paid for tax year 2026-27, on which dates, and under which payment type?
 - Whether you have filed your return of income for tax year 2026-27?
 
@@ -36,7 +37,7 @@ This skill covers advance tax in India: who must pay it during the year, the ins
 
 1. Fix the year and the law: tax year 2026-27 (1 April 2026 to 31 March 2027), Income-tax Act, 2025 (https://egazette.gov.in/WriteReadData/2025/265620.pdf). For 2025-26 or earlier, refer (R-IN-AT-3).
 2. Check the senior citizen exemption under section 403(3): resident, 60 or more at any time in the tax year, AND no business or profession income. If both hold, stop: no advance tax (https://egazette.gov.in/WriteReadData/2025/265620.pdf).
-3. Estimate current income and compute the tax for the year under the chosen regime (rates in `india-income-tax`). Deduct the tax deductible or collectible at source on income in the estimate (section 405(1)) (https://egazette.gov.in/WriteReadData/2025/265620.pdf).
+3. Estimate current income and compute the tax for the year under the chosen regime (rates in `india-income-tax`). Deduct the tax deductible or collectible at source on income in the estimate (section 405(1)). Work out separately the tax on each item of section 425(4) income (capital gains, winnings, first-time business or profession income, dividends) and place each item in the window in which it arose (section 4.4A) (https://egazette.gov.in/WriteReadData/2025/265620.pdf).
 4. Compare the net figure with the section 404 threshold in the Section 1 table. At or above it, advance tax is payable (https://egazette.gov.in/WriteReadData/2025/265620.pdf).
 5. Pick the schedule under section 408: four instalments, or one payment by 15 March for a section 58(2) serial 1 or 3 presumptive taxpayer. Set the cumulative amounts from the Section 1 table (https://egazette.gov.in/WriteReadData/2025/265620.pdf).
 6. Pay each instalment through e-Pay Tax with a CRN under the 2025 Act, tax year 2026-27, advance tax; keep the Challan Receipt (https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/e-pay-tax).
@@ -126,6 +127,7 @@ Before computing any advance tax figure, you must know:
 5. Estimated total income for the tax year and the regime (the default regime under section 202 or the old regime). The regime changes the tax, not the instalment dates. Rates, slabs and the rebate are in `india-income-tax`.
 6. Tax deductible or collectible at source during the year on income included in the estimate (section 405(1), item C).
 7. Any order from the Assessing Officer under section 407 to pay advance tax.
+8. For each item of section 425(4) income, the type, amount and window in which it arose (section 4.4A). Capital gains are split by type as the e-Filing portal's Income & Tax Calculator splits them: short-term capital gains at applicable (slab) rates; short-term capital gains at 20% under section 196; short-term capital gains at 30% under section 210(1) (Table: Sl. No. 2); long-term capital gains at 12.5% under section 198; long-term capital gains at 12.5% other than section 198; long-term capital gains at 12.5% under section 210(1) (Table: Sl. No. 4 and Sl. No. 5). Dividends and winnings are split by rate in the same way. For business or profession income arising for the first time, give the date the business or profession started.
 
 If the tax for the year, after the tax deductible or collectible at source, is below the threshold in the Section 1 table, no advance tax is payable (section 404).
 
@@ -228,6 +230,36 @@ Legislation: Income-tax Act, 2025, section 425 (https://egazette.gov.in/WriteRea
 - Sections 424 and 425 are separate. Both can apply to the same person for the same year.
 - Both sections say the assessee "shall be liable to pay" the interest. Section 239(3)(a) authorises the CBDT to relax sections 424 and 425 by order for classes of income or cases. Check the applicable order and facts before applying any waiver or reduction. Section 411(7) concerns interest on unpaid demands under section 411(3).
 
+#### 4.4A Instalment-wise tax due: income that is hard to foresee (Tier 1)
+
+Legislation: Income-tax Act, 2025, section 425(4) (https://egazette.gov.in/WriteReadData/2025/265620.pdf). Window layout: e-Filing portal, Income & Tax Calculator, Advance Calculator (https://eportal.incometax.gov.in/iec/foservices/#/TaxCalc/calculator).
+
+Section 425(4) income means: (i) capital gains; (ii) winnings from lotteries, crossword puzzles, races, card games, gambling or betting (section 2(49)(n)), including winnings from online games; (iii) business or profession income arising for the first time; (iv) dividend income (not a dividend under section 2(40)(e)). Each item is placed in the window in which it arose.
+
+**Accrual windows for tax year 2026-27**
+
+| Window | Period in which the income arose | First instalment date at which its tax counts | Official source |
+| --- | --- | --- |---|
+| W1 | 1 April 2026 to 15 June 2026 | 15 June 2026 | https://eportal.incometax.gov.in/iec/foservices/#/TaxCalc/calculator |
+| W2 | 16 June 2026 to 15 September 2026 | 15 September 2026 | https://eportal.incometax.gov.in/iec/foservices/#/TaxCalc/calculator |
+| W3 | 16 September 2026 to 15 December 2026 | 15 December 2026 | https://eportal.incometax.gov.in/iec/foservices/#/TaxCalc/calculator |
+| W4 | 16 December 2026 to 15 March 2027 | 15 March 2027 | https://eportal.incometax.gov.in/iec/foservices/#/TaxCalc/calculator |
+| W5 | 16 March 2027 to 31 March 2027 | None. No section 425 interest on it if its tax is paid by 31 March 2027 | https://eportal.incometax.gov.in/iec/foservices/#/TaxCalc/calculator |
+
+**Rule**
+
+1. Compute the tax due on returned income for the whole year (section 425(5)).
+2. For each instalment date, compute the adjusted tax due: the tax due on returned income, less the tax on section 425(4) income that arose in a window after that date.
+   - 15 June: less the tax on W2, W3, W4 and W5 income.
+   - 15 September: less the tax on W3, W4 and W5 income.
+   - 15 December: less the tax on W4 and W5 income.
+   - 15 March: less the tax on W5 income.
+3. The amount due by each date is the share in the section 4.4 table (15%, 45%, 75%, 100%) of the adjusted tax due at that date. The shortfall is that amount less the advance tax paid by that date. The conditional section 425(2) comparison in section 4.4 (12% at 15 June, 36% at 15 September) uses the same adjusted tax due.
+4. Condition: the relief for an item holds only if the full tax on it is paid in the remaining instalments, or by 31 March 2027 for W5 income (section 425(4)). If it is not, use the full tax due on returned income at every date for that item.
+5. Section 424 is not affected. Its 90% test is on the assessed tax for the whole year, paid by 31 March.
+
+**Tax on each item.** Capital gains, dividends and winnings taxed at a special rate: the amount of the item times that rate. Items taxed at slab rates (short-term capital gains at applicable rates, dividends at normal rates, first-time business income): tax on total income less tax on total income excluding the item. Not yet confirmed: obtain professional confirmation of this slab-rate method before relying on it for filing.
+
 #### 4.5 Presumptive taxpayers (Tier 1)
 
 Legislation: section 58(2) and section 408(2) of the 2025 Act (https://egazette.gov.in/WriteReadData/2025/265620.pdf).
@@ -245,8 +277,8 @@ All amounts in these examples are hypothetical and in INR. For C, assume the INR
 | Example | Hypothetical amount (INR) | How it is computed | Official source |
 | --- | --- | --- |---|
 | A. Advance tax for tax year 2026-27 (assumed) | 240,000 | Assumed input for the computed cases below | https://egazette.gov.in/WriteReadData/2025/265620.pdf |
-| A. Paid by 15 June 2026, at least | 28,800 | Computed: 12% of 240,000 | https://egazette.gov.in/WriteReadData/2025/265620.pdf |
-| A. Paid by 15 September 2026, at least (cumulative) | 86,400 | Computed: 36% of 240,000 | https://egazette.gov.in/WriteReadData/2025/265620.pdf |
+| A. Paid by 15 June 2026, at least | 36,000 | Computed: 15% of 240,000 | https://egazette.gov.in/WriteReadData/2025/265620.pdf |
+| A. Paid by 15 September 2026, at least (cumulative) | 108,000 | Computed: 45% of 240,000 | https://egazette.gov.in/WriteReadData/2025/265620.pdf |
 | A. Paid by 15 December 2026, at least (cumulative) | 180,000 | Computed: 75% of 240,000 | https://egazette.gov.in/WriteReadData/2025/265620.pdf |
 | A. Paid by 15 March 2027 | 240,000 | Computed: The whole amount | https://egazette.gov.in/WriteReadData/2025/265620.pdf |
 | B. Nothing paid before 15 March 2027; 240,000 paid on 15 March 2027: section 425 interest for June | 1,080 | Computed: 3% of 36,000 | https://egazette.gov.in/WriteReadData/2025/265620.pdf |
@@ -259,6 +291,36 @@ All amounts in these examples are hypothetical and in INR. For C, assume the INR
 | C. Section 425 interest for March | 600 | Computed: 1% of 60,000 | https://egazette.gov.in/WriteReadData/2025/265620.pdf |
 | D. As C, but 216,000 paid by 15 March 2027: section 424 | nil | Computed: 216,000 is not less than 90% of 240,000 | https://egazette.gov.in/WriteReadData/2025/265620.pdf |
 | D. Section 425 interest for March | 240 | Computed: 1% of 24,000 (240,000 - 216,000) | https://egazette.gov.in/WriteReadData/2025/265620.pdf |
+
+**Case E: capital gain arising in window W4.** Tax due on returned income is INR 240,000, of which INR 60,000 is tax on a long-term capital gain arising on 10 January 2027. The tax on the gain is left out at the June, September and December dates, so the amounts due are INR 27,000, 81,000 and 135,000, and INR 240,000 by 15 March. Paid on time, these amounts give no section 425 interest. Without the windows, the same payments would wrongly attract INR 2,430.
+
+```oa-check
+name: Section 425(4) window split
+inputs:
+  tax_due: 240000
+  tax_on_w4_gain: 60000
+steps:
+  adjusted_due: tax_due - tax_on_w4_gain
+  june: adjusted_due * 0.15
+  september: adjusted_due * 0.45
+  december: adjusted_due * 0.75
+  march: tax_due
+  wrong_june_interest: (tax_due * 0.15 - june) * 0.03
+  wrong_september_interest: (tax_due * 0.45 - september) * 0.03
+  wrong_december_interest: (tax_due * 0.75 - december) * 0.03
+  wrong_total_interest: wrong_june_interest + wrong_september_interest + wrong_december_interest
+expected:
+  adjusted_due: 180000
+  june: 27000
+  september: 81000
+  december: 135000
+  march: 240000
+  wrong_june_interest: 270
+  wrong_september_interest: 810
+  wrong_december_interest: 1350
+  wrong_total_interest: 2430
+```
+
 
 If the extra amount in Example D is paid between 16 and 31 March instead, section 424 still does not apply (section 408(3)), but the 15 March shortfall is the same as in Example C, and so is the March interest under section 425.
 
@@ -315,7 +377,7 @@ Interest: sections 424 and 425 charge interest on an assessee "liable to pay adv
 #### EC1: Income mainly from capital gains realised late in the year (Tier 1)
 
 Situation: the client's main income for tax year 2026-27 is a capital gain realised in January 2027. Nothing was paid in June or September 2026.
-Resolution: section 425(4) removes section 425 interest on the shortfall caused by the capital gain, provided the full tax on that gain is paid in the remaining instalments (here, by 15 March 2027) or by 31 March 2027. Tax on other income still follows the normal schedule. Section 424 can still apply if total advance tax paid by 31 March is below the share of assessed tax in the Section 1 table.
+Resolution: the gain arose in window W4 (section 4.4A). Leave its tax out of the adjusted tax due at 15 June, 15 September and 15 December, and include it at 15 March. No section 425 interest arises on the gain if its full tax is paid by 15 March 2027. If the gain had arisen between 16 and 31 March 2027 (window W5), it is left out at every instalment date, provided its tax is paid by 31 March 2027. Tax on other income still follows the normal schedule. Section 424 can still apply if total advance tax paid by 31 March is below the share of assessed tax in the Section 1 table. See Example E in section 4.7.
 
 #### EC2: TDS covers most of the liability (Tier 1)
 
@@ -325,7 +387,7 @@ Resolution: compare the NET figure with the threshold (section 405(1), item C). 
 #### EC3: Presumptive taxpayer who also has capital gains (Tier 2)
 
 Situation: the client declares business income under section 58(2) Table serial 1 and also has a capital gain.
-Resolution: section 408(2) puts the WHOLE advance tax on the current income of a serial 1 or 3 presumptive taxpayer on one date, 15 March. The capital gain is part of that current income. Section 425(4) still protects a shortfall caused by the gain if its tax is paid in full by 31 March. Flag for the reviewer.
+Resolution: section 408(2) puts the WHOLE advance tax on the current income of a serial 1 or 3 presumptive taxpayer on one date, 15 March. The capital gain is part of that current income. Only the 15 March date applies, so only windows W4 and W5 matter: a gain in W1 to W4 counts at 15 March; a gain in W5 (16 to 31 March 2027) is left out at 15 March if its tax is paid by 31 March (section 4.4A). Flag for the reviewer.
 
 #### EC4: Senior citizen with rent and freelance income (Tier 1)
 
@@ -425,6 +487,16 @@ Expected: section 424 interest as in Example C, plus section 425 March interest 
 Input: Example B in Section 4.7.
 Expected: section 425 interest for June, September and December as in Example B; no section 424 interest.
 
+#### Test 9: Capital gain arising in a later window
+
+Input: Example E in Section 4.7.
+Expected: amounts due of 27,000, 81,000, 135,000 and 240,000; no section 425 interest when these are paid on time; no section 424 interest.
+
+#### Test 10: Capital gain arising between 16 and 31 March
+
+Input: as Example E, but the gain arises on 20 March 2027 (window W5) and its tax of 60,000 is paid on 25 March 2027.
+Expected: the gain's tax is left out at all four instalment dates; no section 425 interest on it; section 424 test met if total advance tax paid by 31 March is at least 90% of assessed tax.
+
 ### Section 10: Prohibitions
 
 - Never compute advance tax without the estimated total income, the regime and the TDS/TCS on income in the estimate.
@@ -434,6 +506,7 @@ Expected: section 425 interest for June, September and December as in Example B;
 - Never test age on a fixed date: the condition is 60 or more at ANY time during the tax year.
 - Never tell a section 58(2) serial 1 or 3 presumptive taxpayer to pay four instalments; never tell a serial 2 goods carriage owner to pay only once.
 - Never compute section 425 interest on assessed tax: its base is the tax due on returned income.
+- Never compute section 425 interest without first placing capital gains, dividends, winnings and first-time business income in their windows (section 4.4A).
 - Never treat self-assessment tax under section 266 as advance tax.
 - Never tell a client that section 424 or 425 interest will be waived.
 - Never quote 1961 Act section numbers as the law for tax year 2026-27.
