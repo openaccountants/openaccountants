@@ -618,6 +618,7 @@ The most up-to-date version of this Guide is maintained on the OpenAccountants s
 | https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf | Read for rules222-223: Form151 demand and Form152 lower estimate; rule75-76 separately read for cross-border referral context | 2026-11-14 |
 | https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/e-pay-tax | Read for Q4-15 and Q38: access, CRN, modes, restricted bank-counter use, mistaken payments, validity, receipt and cash limit | 2026-11-14 |
 | https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/challan-correction-request-UM | PAN login, eligible challans and the 7-day and 30-day correction windows | 2026-11-24 |
+| https://eportal.incometax.gov.in/iec/foservices/#/TaxCalc/calculator | Advance Calculator: accrual windows (1 Apr–15 Jun, 16 Jun–15 Sep, 16 Sep–15 Dec, 16 Dec–15 Mar, 16 Mar–31 Mar) for capital gains by type, dividends and winnings | 2026-12-16 |
 
 | Income-tax Act 2025 Gazette, targeted reread | Read for section 408 in full and sections 424-425 in full; existing hypothetical cases retain their assumptions, arithmetic and section 425 construction hold. Labels distinguish assumed inputs and computed results from statutory figures | 2026-11-16; https://egazette.gov.in/WriteReadData/2025/265620.pdf |
 
