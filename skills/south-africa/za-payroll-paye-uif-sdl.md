@@ -1,10 +1,10 @@
 ---
 name: za-payroll-paye-uif-sdl
 description: "South African payroll for the 2027 tax year (1 March 2026 to 28 February 2027): employees' tax (PAYE) under the Fourth Schedule to the Income Tax Act 58 of 1962, Unemployment Insurance Fund contributions under the Unemployment Insurance Contributions Act 4 of 2002, and the Skills Development Levy under the Skills Development Levies Act 9 of 1999. Covers the 2027 tax bands, rebates, thresholds, medical scheme fees tax credits, the annual-equivalent method, the retirement fund deduction, UIF at 1% + 1% up to R17 712 a month and its exclusions, SDL at 1% with the R500 000 exemption, the EMP201 seven-day rule, directors, penalties and interest. Trigger on: South Africa PAYE, payroll South Africa, UIF contribution, UIF ceiling, SDL levy, EMP201, employees' tax, IRP5, medical tax credit, tax rebate 2027. Out of scope: EMP501 reconciliation (za-emp501-reconciliation-and-irp5-corrections-syfile), the Employment Tax Incentive, lump sums and directives, foreign employment exemption (za-foreign-employment-exemption)."
-version: 0.3
+version: 0.4
 jurisdiction: ZA
 tax_year: 2026
-last_updated: 2026-12-01
+last_updated: 2026-12-17
 category: payroll
 tier: 2
 domain: payroll
@@ -260,6 +260,7 @@ expected:
 | Taxation Laws Amendment Act 17 of 2023, s13, for the enacted short-year retirement cap from 1 March 2024. | https://www.sars.gov.za/wp-content/uploads/Legal/AmendActs/Legal-LPrim-AA-2023-03-Taxation-Laws-Amendment-Act-17-of-2023-GG-49894-Notice-4226-22-December-2023.pdf | 2026-12-01 |
 | Tax Administration Laws Amendment Act 18 of 2023, s13, for the PAYE withholding and payment provisions. | https://www.sars.gov.za/wp-content/uploads/Legal/AmendActs/Legal-LPrim-AA-2023-02-Tax-Administration-Laws-Amendment-Act-18-of-2023-GG-49947-Notice-4227-22-December-2023.pdf | 2026-12-01 |
 | Parliament, B34–2026, and clause 7 of the proposed retirement deduction change | https://www.parliament.gov.za/bill/2335584 and https://www.sars.gov.za/legal-lprep-bills-2026-03-rates-and-monetary-amounts-and-amendment-of-revenue-laws-bill-b34-2026-21-october-2026/ | 2026-11-30 |
+| SARS, Guide on the Determination of Medical Tax Credits (Issue 18), sections 3.6.1 and 4, for the payroll additional medical tax credit for employees aged 65 or older (33.3% of qualifying scheme fees above 3 times the ordinary medical credit, excluding out-of-pocket expenses). | https://www.sars.gov.za/wp-content/uploads/Ops/Guides/Legal-Pub-Guide-IT07-Guide-on-the-Determination-of-Medical-Tax-Credits.pdf | 2026-12-17 |
 
 Not yet confirmed:
 - The text of GN 475 (GG 44641 of 28 May 2021) setting the UIF ceiling under UIC Act s6(2). The consolidation names the notice, but its subordinate legislation is behind a login. The R17 712 figure is SARS's own (UIF page and guide G21).
