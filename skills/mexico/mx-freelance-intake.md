@@ -1,17 +1,17 @@
 ---
 name: mx-freelance-intake
 description: Use this skill when onboarding a Mexican persona física con actividad empresarial or RESICO freelancer. Trigger on phrases like "Mexico freelance", "SAT registration", "persona física", "actividad empresarial", "RESICO", "régimen fiscal México", "RFC", "CFDI", "ISR provisional", "declaración anual México", or any initial client conversation involving a Mexican self-employed individual. This skill collects essential information to determine the correct tax régimen, validates SAT compliance, and routes to the appropriate computation skill. ALWAYS read this skill before beginning any Mexican freelance intake.
-version: 2.2
+version: 2.3
 jurisdiction: MX
 tax_year: 2026
-last_updated: 2026-12-03
+last_updated: 2026-12-18
 depends_on: []
 category: orchestrator
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
 domain: income-tax
 type: situation-rules
-tax_year_notes: "2026 onboarding and monthly compliance. Historical 2025 annual FAQ is explicitly identified; unverified authenticated 2027 annual portal procedures are not supplied."
+tax_year_notes: "2026 onboarding and monthly compliance, plus the 2027 individual RESICO ceiling and top monthly band only. Historical 2025 annual FAQ is explicitly identified; unverified authenticated 2027 annual portal procedures are not supplied."
 ---
 
 # Mexico freelance intake
@@ -20,7 +20,7 @@ tax_year_notes: "2026 onboarding and monthly compliance. Historical 2025 annual 
 
 Establish the actual tax position of a Mexican-resident self-employed **persona física** before calculating or filing anything. This Guide covers 2026 onboarding, the ordinary business/professional regime (**AEP**, LISR Title IV, Chapter II, Section I), and individual RESICO eligibility and monthly compliance. Currency is MXN; SAT administers ISR and IVA. A Mexican resident's ISR scope includes foreign-source income (LISR art. 1); a foreign customer does not by itself make a receipt exempt.
 
-**Quick reference:** determine the regime and its effective dates from the Constancia de Situación Fiscal and change acknowledgements; reconcile actual receipts to CFDI and bank records; classify IVA separately; then send a dated, documented file to [Mexico return assembly](mx-return-assembly.md). Do not turn a registration label into proof of legal eligibility. For ordinary AEP computations, use [Mexico income tax](mx-income-tax.md) and [estimated payments](mx-estimated-tax.md), checking the source period. For RESICO annual relief and exits, follow the current rules below wherever an older pack paragraph conflicts.
+**Quick reference:** determine the regime and its effective dates from the Constancia de Situación Fiscal and change acknowledgements; reconcile actual receipts to CFDI and bank records; classify IVA separately; then send a dated, documented file to [Mexico return assembly](mx-return-assembly.md). Do not turn a registration label into proof of legal eligibility. For ordinary AEP computations, use [Mexico income tax](mx-income-tax.md) and [estimated payments](mx-estimated-tax.md), checking the source period. The RESICO rules below cover 2026, including annual relief, payment credits, exits and re-entry. Apply separately dated filing and authentication dates as stated. Only the two limits specifically marked 2027 in step 3 extend the income comparison to that year.
 
 This intake does not complete corporate returns, legacy RIF calculations, maquiladora/IMMEX work, nonresident or permanent-establishment returns, platform-regime filings, or treaty claims. It identifies them and preserves the documents for the correct specialist. A hold on computation does not prevent fact gathering or regularisation planning.
 
@@ -48,7 +48,7 @@ Complete: `Client ___; RFC ___; residence ___; year/months ___; regime by effect
 | Situation | Rule and next action | Official source |
 |---|---|---|
 | Ordinary AEP | No RESICO revenue ceiling applies to this section. Business/professional receipts and authorised deductions feed cumulative provisional ISR and annual progressive ISR; use the actual year, not an accrual election. | LISR arts. 100, 102–106, 109, 152: https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf |
-| Existing or proposed RESICO | The prior-year qualifying income ceiling is **MXN 3,500,000**; new activity uses a supported estimate. A short prior operating period is annualised: receipts ÷ activity days × **365**. Test all exclusions and combined permitted income, not merely turnover. | LISR art. 113-E: https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf · [Decree introducing art. 113-E](https://sidof.segob.gob.mx/notas/docFuente/5635286) |
+| Existing or proposed RESICO | For 2026 only, the ceiling on qualifying prior-year income is **MXN 3,500,000**; new activity uses a supported estimate. A short prior operating period is annualised: receipts ÷ activity days × **365**. Test all exclusions and combined permitted income, not merely turnover. | LISR art. 113-E: https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf · [Decree introducing art. 113-E](https://sidof.segob.gob.mx/notas/docFuente/5635286) |
 | RESICO plus salary or interest | Permitted only under art. 113-E's conditions, including the **combined** prior-year income ceiling. Annual salary/interest tax is determined independently; RESICO annual relief does not relieve a separate chapter's annual obligation. | LISR art. 113-E; RMF 2026 rule 3.13.8: https://sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/rmf/RMF_2026-DOF-28122025.pdf |
 | Shareholder/member or related party | The statutory exclusion applies without an invented percentage-of-sales test. RMF 3.13.9 has narrow exceptions described below; obtain the evidence and required clarification before applying one. | LISR arts. 90, 113-E; RMF 3.13.9: https://sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/rmf/RMF_2026-DOF-28122025.pdf |
 | RESICO exclusion | Foreign resident with Mexican PE, preferential-regime income, or art. 94 III–VI assimilated salary income: do not place the person in individual RESICO. | LISR art. 113-E: https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf |
@@ -72,7 +72,7 @@ The separate income chapters and annual aggregation are in [LISR Title IV, arts.
 
 ### 2. Validate RFC, credentials and CFDI [RMF 3.13.1–2, 3.13.5](https://sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/rmf/RMF_2026-DOF-28122025.pdf)
 
-If the person has no RFC, complete the appropriate SAT registration before filing; the enacted RESICO rule points to **Anexo 2 ficha 1/CFF**. The SAT's **26 November 2026 fourth advance version of the fifth RMF amendment** adds **3/CFF, registration through oficina virtual**, as an alternative to 1/CFF. This is an advance publication: its transitory clause distinguishes the later DOF commencement from advance effects under RMF 1.3; confirm the applicable procedure and effective date for the actual application. [Fifth amendment, fourth advance version, 3.13.1 and transitory](https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/anticipadas/5aRM_RMF2026_Cuartaversion_anticipada_26112026.pdf). On resumption, use **32/CFF**, and for activity/obligation changes **28/CFF**. Obtain the resulting updated Constancia and acuse, including effective dates. These current references supersede older SAT pages calling the update procedure 71/CFF. Do not assume every registration requires the same office appointment or that SAT ID is a filing credential. [RMF 3.13.1–2, 3.13.5](https://sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/rmf/RMF_2026-DOF-28122025.pdf).
+If the person has no RFC, complete the appropriate SAT registration before filing; the enacted RESICO rule points to **Anexo 2 ficha 1/CFF**. The SAT's **26 November 2026 fourth advance version of the fifth RMF amendment** shows **3/CFF, registration through oficina virtual**, as an alternative to 1/CFF. This is an advance publication: its transitory clause distinguishes the later DOF commencement from advance effects under RMF 1.3; confirm the applicable procedure and effective date for the actual application. [Fifth amendment, fourth advance version, 3.13.1 and transitory](https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/anticipadas/5aRM_RMF2026_Cuartaversion_anticipada_26112026.pdf). On resumption, use **32/CFF**, and for activity/obligation changes **28/CFF**. Obtain the resulting updated Constancia and acuse, including effective dates. These current references supersede older SAT pages calling the update procedure 71/CFF. Do not assume every registration requires the same office appointment or that SAT ID is a filing credential. [RMF 3.13.1–2, 3.13.5](https://sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/rmf/RMF_2026-DOF-28122025.pdf).
 
 For an ordinary voluntary restart, SAT describes **Personas → Trámites del RFC → Actualización en el RFC → Presenta tu aviso de reanudación de actividades**, then authentication, completion and the saved acuse. Check the actual service shown to the taxpayer. [SAT restart service](https://wwwmat.sat.gob.mx/tramites/00354/presenta-tu-aviso-de-reanudacion-de-actividades-como-persona-fisica). For obligation updates, use SAT's **Aviso de actualización de actividades económicas y obligaciones**, enter the actual activities and dates, review, submit through the official service and save both the notice and acuse. Its general notice timing is within the following month; use the specific regime rule where it prescribes a different condition. [SAT procedure](https://www.sat.gob.mx/gobmx/Paginas/ficha_71_cff.html).
 
@@ -88,7 +88,7 @@ For full, partial or missing invoicing, compare actual work/collections to XML a
 
 Both ordinary AEP under art. 102 and individual RESICO use actual receipt rules for the activities covered here. Exclude IVA from the ISR base, include qualifying cash/advance/noncash receipts, and analyse debt satisfaction and cheque collection; the ordinary AEP export-of-goods rule has its own collection/long-stop provision. Do not total invoice subtotals and assume the result is taxable revenue. Reconcile net deposits back to gross fees and separately evidenced withholding/commissions.
 
-The RESICO monthly table applies one rate to the **whole month's** qualifying receipts, without ISR deductions; it is not a progressive marginal tariff. The statutory top monthly band extends to the annual ceiling, not a ceiling obtained by dividing that annual ceiling by twelve. [LISR art. 113-E](https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf).
+The 2026 RESICO monthly table applies one rate to the **whole month's** qualifying receipts, without ISR deductions; it is not a progressive marginal tariff. The statutory top monthly band extends to the annual ceiling, not a ceiling obtained by dividing that annual ceiling by twelve. [LISR art. 113-E](https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf).
 
 | Monthly receipts excluding IVA, 2026 | Rate on all qualifying receipts in that month | Official source |
 |---|---|---|
@@ -96,7 +96,11 @@ The RESICO monthly table applies one rate to the **whole month's** qualifying re
 | Above MXN 25,000.00 to 50,000.00 | 1.10% | LISR art. 113-E: https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf |
 | Above MXN 50,000.00 to 83,333.33 | 1.50% | LISR art. 113-E: https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf |
 | Above MXN 83,333.33 to 208,333.33 | 2.00% | LISR art. 113-E: https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf |
-| Above MXN 208,333.33, up to MXN 3,500,000.00, subject to annual eligibility/exit | 2.50% | LISR art. 113-E: https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf · [Decree introducing art. 113-E](https://sidof.segob.gob.mx/notas/docFuente/5635286) |
+| 2026 only, above MXN 208,333.33, up to MXN 3,500,000.00, subject to annual eligibility/exit | 2.50% | LISR art. 113-E: https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf · [Decree introducing art. 113-E](https://sidof.segob.gob.mx/notas/docFuente/5635286) |
+
+**From 1 January 2027, individual RESICO.** For an individual with a full prior year solely in ordinary business or professional activities, compare qualifying 2026 income with **MXN 5,000,000**. Equality passes this income test. Check the election, recorded regime and all other eligibility conditions separately. Someone above the 2026 ceiling may already have exited. The higher limit cannot establish continuity or re-entry. For an eligible taxpayer remaining in the regime, the 2027 monthly table applies **2.50%** to the whole qualifying amount collected and documented by CFDI, excluding IVA, when it exceeds **MXN 208,333.33** and is at most **MXN 5,000,000**. [LISR reform, art. 113-E and sole commencement article](https://dof.gob.mx/nota_detalle_popup.php?codigo=5803758)
+
+Test cumulative receipts separately for a breach during the year. This 2027 comparison covers only those two limits. Keep the 2026 filing and exit procedures below in their own year. For a 2027 start, resumption, re-entry, mixed income, special activities, breach, exit or annual filing, establish the applicable rules separately before acting. Filing a 2026 return in 2027 leaves the income in 2026.
 
 Mexican legal persons paying covered RESICO business/professional/rental receipts withhold **1.25% of the payment excluding IVA**, considered in the individual's monthly payment. Ordinary professional fees paid by legal persons instead engage the **10% ISR** withholding in art. 106; do not apply that percentage automatically to every sale of goods. Preserve the gross income and each credit separately. [LISR arts. 106, 113-J](https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf).
 
@@ -108,11 +112,11 @@ Check every due month against filing and actual payment, including any lawful no
 
 ### 4. Resolve an exit or RIF history [LISR art. 113-E; RMF 3.13.5](https://sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/rmf/RMF_2026-DOF-28122025.pdf)
 
-Crossing the RESICO income ceiling triggers general-regime taxation from the **following month**. Update the obligations and select the actual RMF 3.13.5 branch:
+For 2026, crossing the RESICO income ceiling triggers general-regime taxation from the **following month**. Update the obligations and select the actual RMF 3.13.5 branch:
 
 - If the person complied with the RESICO section in the immediately preceding exercise, option I permits general provisional and annual treatment only for the remaining months, leaving earlier monthly payments definitive; it does not demand earlier complementary returns solely because of the exit.
 - If prior RESICO payments are not treated as definitive, option II uses the relevant cumulative general regime, allowing the earlier RESICO payments to reduce the computation; reconcile rather than deduct or credit them twice.
-- Separately test why the person left. Art. 113-E allows return after an income-ceiling exit where the immediately preceding year's income is within the ceiling and compliance is current; an obligations-default exit has a statutory no-return rule. Do not invent a single waiting period for both.
+- Separately test why the person left. For 2026, art. 113-E allows return after an income-ceiling exit where the immediately preceding year's income is within the ceiling and compliance is current; an obligations-default exit has a statutory no-return rule. Do not invent a single waiting period for both.
 
 The SAT **2025 annual FAQ** still tells a 2025 excess-income filer to reconstruct January–December general payments. That instruction names the 2025 exercise. It cannot replace the enacted 2026 alternatives above. Save both the exercise and the basis for the selected route. [SAT FAQ, RESICO question 5](https://sat.gob.mx/minisitio/DeclaracionAnual/Personas/documentos/PreguntasFrecuentes_AnualPF2025.pdf).
 
@@ -271,7 +275,8 @@ Read on **2026-11-17** means the specified provisions were actually read, not me
 | Source / provisions actually read | Short native wording and application | Official URL | Read date |
 |---|---|---|---|
 | Fifth RMF amendment, fourth advance version, 3.13.1 and transitory | “podrán realizarlo conforme a las fichas de trámite 1/CFF” / “o 3/CFF”; advance status and separate commencement/effects clause retained. | https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/anticipadas/5aRM_RMF2026_Cuartaversion_anticipada_26112026.pdf | 2026-12-01 |
-| LISR, current text, last reform 1 April 2024: arts. 1, 92, 102–106, 108–110, 113-A/B, 113-E–J, 150–152 | “en el momento en que sean efectivamente percibidos”; art. 113-E: “a partir del mes siguiente”; actual monthly table, exclusions, representative and annual-base rules read. Official HTML mirror read alongside PDF. | https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf; https://www.ordenjuridico.gob.mx/Documentos/Federal/html/wo25.html | 2026-11-17 |
+| Individual RESICO change from 1 January 2027 | Art. 113-E, opening paragraph and monthly table, with the sole commencement article. | https://dof.gob.mx/nota_detalle_popup.php?codigo=5803758 | 2026-12-18 |
+| LISR, historical text consulted for the 2026 method: arts. 1, 92, 102–106, 108–110, 113-A/B, 113-E–J, 150–152 | “en el momento en que sean efectivamente percibidos”; art. 113-E: “a partir del mes siguiente”; actual monthly table, exclusions, representative and annual-base rules read. Official HTML mirror read alongside PDF. | https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf; https://www.ordenjuridico.gob.mx/Documentos/Federal/html/wo25.html | 2026-11-17 |
 | Enacted RMF 2026: 2.8.1.17; 3.13.1–9, 12, 17–21, 32–34; 4.5.1; Transitories XV–XVII | “será definitivo”; “únicamente por los ingresos que correspondan”; “a partir del 1o. de enero de 2027”. Eligibility, actual exit alternatives, annual relief, DIOT and credential conditions read. | https://sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/rmf/RMF_2026-DOF-28122025.pdf | 2026-11-17 |
 | RMF fourth amendment, 30 October 2026: amendment list, 2.1.6, 2.5.20/25, 2.8.1.6 and commencement | “SUSPENSION_RFC_POR_AUT”; “PF O PM_NO SOCIO_ACCIONISTA”; “el día de su publicación”. Read for changed RFC/record duties; core 3.13 rules not amended by this act. | https://dof.gob.mx/nota_detalle.php?codigo=5802597&fecha=30/10/2026 | 2026-11-17 |
 | CFF arts. 21, 22, 31, 73, 76, 81–84, current text last reform 9 April 2026 | “únicamente tendrá carácter informativo”; “no se prejuzgará”. Certificates are not a reconciliation or correctness assurance; penalties read for the assembly cross-reference. | https://www.diputados.gob.mx/LeyesBiblio/pdf/CFF.pdf | 2026-11-17 |
