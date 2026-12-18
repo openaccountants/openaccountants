@@ -9,10 +9,10 @@ description: >
   PAYG instalments, or bucket companies receiving trust distributions. Trigger on phrases like
   "company tax rate", "base rate entity", "franking credits", "franking account", or "company
   losses". ALWAYS read this skill before touching any company tax work.
-version: 1.2
+version: 1.3
 jurisdiction: AU
 tax_year: 2026
-last_updated: 2026-11-27
+last_updated: 2026-12-08
 category: international
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 reviewed_by: "Ryan Duguid"
@@ -64,6 +64,16 @@ Start with accounting profit, reconcile each income/deduction difference, deduct
 GIC/SIC deductions are denied for assessments for income years starting on or after 1 July 2025. For a normal 30 June balancer, remove GIC/SIC incurred from 1 July 2025; an old underlying debt does not preserve a deduction. Check the SAP's starting date rather than applying the calendar cutoff to every SAP. See [s 26-5(1A)](https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub/OEBPS/document_1/document_1.html) and [ATO fact sheet, application and SAP examples](https://www.ato.gov.au/law/view/document?docid=AFS/deductions-for-ato-interest/00001).
 
 For franked distributions received, gross-up and offset depend on Division 207 entitlement, residency and integrity conditions, including qualified-person/holding-period rules. Trust entitlement must also be established; a tax statement alone does not settle every entitlement issue. Ordinary company franking offsets are non-refundable; excess franking offsets convert to a tax loss under the statutory method, including the net-exempt-income adjustment, rather than a cash refund. See [Div 207](https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub/OEBPS/document_5/document_5.html) and [s 36-55](https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub/OEBPS/document_1/document_1.html).
+
+### 2A. Company home-office and motor-vehicle expenses
+
+**Home-based company:** establish who owns or rents the home, what the company actually uses, which costs it incurs and the owner's capacity as landlord, employee or shareholder. The company should have a genuine, market-rate rental contract or similar agreement with the property owner; the agreement determines which expenses the business pays and can claim. Do not copy a sole trader's hourly home-working claim into the company return without establishing the company's expense and applicable method. An area with the character of a place of business may support occupancy and running expenses; without a specifically set-aside business area, running expenses may still be available. PSI rules can restrict occupancy deductions. [ATO company/trust home-business guidance](https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/income-and-deductions-for-business/deductions/deductions-for-home-based-business-expenses/home-based-businesses-expenses-company-or-trust).
+
+Allocate the actual business portion using a reasonable, evidenced basis, excluding ordinary private living costs. Where GST credits are available, the income-tax deduction uses the GST-exclusive expense. Keep the agreement, invoices, payment/reimbursement records and business-use calculation. If the company pays or reimburses its owner-employee, that person cannot also deduct the reimbursed expenses in their individual return. Screen FBT, including possible exemptions/concessions and required records; do not assume a reimbursement is automatically FBT-free. A non-genuine arrangement, PSI, rental-income/CGT consequences, or unresolved employee/shareholder classification requires its own treatment before the affected result is usable. [ATO home-business overview](https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/income-and-deductions-for-business/deductions/deductions-for-home-based-business-expenses); [company/trust guidance](https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/income-and-deductions-for-business/deductions/deductions-for-home-based-business-expenses/home-based-businesses-expenses-company-or-trust).
+
+**Company vehicle:** use the **actual costs method regardless of vehicle type**, with receipts and records separating business and private use. The sole-trader/individual-partnership choice between cents per kilometre and the logbook method is not the company's deduction choice. A journey log may substantiate business use; that does not make the statutory logbook method available to the company. Determine the business percentage from actual records and apply it to the relevant actual expenses. [ATO calculation methods](https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/income-and-deductions-for-business/deductions/deductions-for-motor-vehicle-expenses/motor-vehicle-expense-calculation-methods); [actual costs](https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/income-and-deductions-for-business/deductions/deductions-for-motor-vehicle-expenses/actual-costs-method).
+
+Keep acquisition and running costs separate: vehicle purchase cost generally follows decline-in-value rules, and cars have a depreciation cost limit; any immediate or accelerated deduction needs its own eligibility and year-specific limit. Employee/shareholder/associate provision can have separate tax consequences. Resolve FBT/Division7A and any relevant treatment of private use before finalising; this ordinary business-use method does not certify those outcomes or a depreciation allowance. [ATO actual costs](https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/income-and-deductions-for-business/deductions/deductions-for-motor-vehicle-expenses/actual-costs-method); existing company/shareholder boundary below.
 
 ### 3. Keep the separate dividend and franking-account calculations
 
@@ -290,6 +300,20 @@ Retain T2 controls: $45m–$55m grouping review, borderline BREPI classification
 
 The working paper must show: each current BRE limb and prior-year imputation limb; profit-to-tax adjustments and eligibility holds; losses/net exempt income and offsets in statutory order; PAYG/ICA reconciliation; opening franking balance, each dated credit/debit and closing balance; benchmark and distribution statements; FDT attribution/offset and confirmed deadlines; all R-AU-CT-1..6 flags. If only statements/trial balance are supplied, label the result provisional and list missing grouping, trust, ownership, franking and instalment evidence; no return or distribution statement is ready while a material hold remains.
 
+## Company return preparation and completion checklist
+
+Use this alongside the applicable year's final company return and every required schedule, with the company's actual balancing period. It is a review sequence; unresolved form-year or specialist treatments prevent completion.
+
+1. Confirm entity, residency, balancing period, agent status, prior lodgments and actual ATO due dates; identify every applicable R-AU-CT-1..6 boundary.
+2. Reconcile the trial balance to financial statements and opening balances. Classify revenue, trust/partnership statements, foreign amounts, gains, grants and tax offsets; resolve grouping and BREPI evidence before selecting the rate.
+3. Reconcile each book-to-tax difference with supporting records. Review home/vehicle costs under2A, private or shareholder items, capital versus revenue, depreciation, trading stock, provisions, prepayments, entertainment, fines and ATO interest. An account label or payment does not prove deductibility; unresolved treatments stay held.
+4. Roll forward assets, liabilities, shareholder accounts and tax balances. Reconcile tax depreciation to the asset register and verify any relevant schedule or election against its own current instructions; do not infer an immediate deduction from an accounting expense.
+5. Reconcile every carried-forward tax/capital loss to prior returns, utilisation and current ownership/business tests; check the applicable losses-schedule triggers already stated above and other required schedules for the company's actual activities.
+6. Compute taxable income, the established company rate and eligible offsets in order. Reconcile PAYG/ICA credits, withholding and payments to the return calculation; distinguish tax expense, instalments and the actual amount payable/refundable.
+7. Reconcile franking credits/debits, dividends, benchmark, distribution statements, FDT and offset workings separately from current-year income tax. Resolve any Division7A/FBT/payroll/BAS interface indicated by the records.
+8. Review all final return questions, labels, declarations and attachment requirements against the applicable final edition. Keep an issue list identifying each unsupported amount, missing record and required specialist schedule; this Guide does not supply unverified form fields.
+9. Obtain the required review and actual signing/lodgment authority, retain the filed version and acceptance evidence, and confirm the actual payment obligation and deadline. Record carryovers and the evidence supporting every material choice. Do not mark a return or distribution statement ready while a material hold remains.
+
 ## Disclaimer
 
 This skill and its outputs are provided for informational and computational purposes only and do not constitute tax, legal, or financial advice. Open Accountants and its contributors accept no liability for any errors, omissions, or outcomes arising from the use of this skill. All outputs must be reviewed and signed off by a qualified professional (such as a CPA, CA, tax agent, or equivalent licensed practitioner in your jurisdiction) before filing or acting upon.
@@ -304,6 +328,8 @@ Read 2026-11-27: the provisions and substantive ATO sections identified in each 
 
 | Source and material read | Official URL | Read date |
 |---|---|---|
+| Home-business structure, reasonable business-use allocation, GST-exclusive expenses and company agreement/owner-employee boundaries | [Home-business overview](https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/income-and-deductions-for-business/deductions/deductions-for-home-based-business-expenses); [company/trust](https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/income-and-deductions-for-business/deductions/deductions-for-home-based-business-expenses/home-based-businesses-expenses-company-or-trust) | 2026-12-08 |
+| Company actual-vehicle-cost method, evidence/apportionment and separate capital/provision consequences | [Calculation methods](https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/income-and-deductions-for-business/deductions/deductions-for-motor-vehicle-expenses/motor-vehicle-expense-calculation-methods); [actual costs](https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/income-and-deductions-for-business/deductions/deductions-for-motor-vehicle-expenses/actual-costs-method) | 2026-12-08 |
 | Rates, BRE and BREPI (s 23(2), ss 23AA–23AB) | [Rates, BRE and BREPI (s 23(2), ss 23AA–23AB)](https://www.legislation.gov.au/C2004A03348/2026-07-01/2026-07-01/text/original/epub/OEBPS/document_1/document_1.html) | 2026-11-27 |
 | Grouping and annual turnover (ss 328-115–328-130) | [Grouping and annual turnover (ss 328-115–328-130)](https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub/OEBPS/document_7/document_7.html) | 2026-11-27 |
 | Prior-year imputation and gross-up definitions (s 995-1) | [Prior-year imputation and gross-up definitions (s 995-1)](https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub/OEBPS/document_10/document_10.html) | 2026-11-27 |
