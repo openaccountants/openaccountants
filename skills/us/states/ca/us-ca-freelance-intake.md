@@ -1,10 +1,10 @@
 ---
 name: us-ca-freelance-intake
-description: Intake for a full-year California resident freelancer, sole proprietor or single-member LLC owner before the 2026 federal and California returns are prepared. Decides whether the client is in scope, which documents to collect, and which skill each answer routes to. California items covered here are the ABC test for anyone the client paid, the EDD DE 542 independent contractor report ($600, 20 calendar days, $24 and $490 penalties), the CDTFA seller's permit trigger, local permits through CalGold, the same-classification rule for an LLC, health coverage by month, and the California estimated tax test. Federal figures are routed by slug, not restated. Trigger on "help me do my taxes", "I'm a freelancer in California", "self-employed California", "I have an LLC in California", "contractor taxes California", "prepare my 2026 return". Load first, then us-ca-return-assembly.
-version: "1.2"
+description: Intake for a full-year California resident freelancer, sole proprietor or single-member LLC owner before the 2026 federal and California returns are prepared. Decides whether the client is in scope, which documents to collect, and which skill each answer routes to. California items covered here are the legally applicable ABC worker test and its exception screen, and conditional EDD DE 542 reporting ($600, earlier-event 20 calendar days and good-cause/conspiracy penalty conditions), the CDTFA seller's permit trigger, local permits through CalGold, the same-classification rule for an LLC, health coverage by month, and the California estimated tax test. Federal figures are routed by slug, not restated. Trigger on "help me do my taxes", "I'm a freelancer in California", "self-employed California", "I have an LLC in California", "contractor taxes California", "prepare my 2026 return". Load first, then us-ca-return-assembly.
+version: "1.3"
 jurisdiction: US-CA
 tax_year: 2026
-last_updated: 2026-12-03
+last_updated: 2026-12-11
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 1
 reviewed_by: "Raz Gasparyan"
@@ -15,9 +15,9 @@ type: situation-rules
 
 # California freelancer intake: scoping a sole proprietor or single-member LLC before the federal and California returns, tax year 2026
 
-> **Source-cited, accountant-approved.** Built from the FTB limited liability company page, the 2025 Schedule CA (540) instructions, the 2026 Form 540-ES instructions, the 2025 FTB 3853 instructions, the EDD independent contractor reporting page, the Labor and Workforce Development Agency ABC test page, the CDTFA permits and licenses page and 26 CFR 1.401(k)-1 (eCFR), read on 2026-11-13. Reviewed and approved by Raz Gasparyan on 2026-12-03. All outputs must be reviewed by a qualified tax professional before filing.
+> **Source and review history.** Built from the FTB limited liability company page, the 2025 Schedule CA (540) instructions, the 2026 Form 540-ES instructions, the 2025 FTB 3853 instructions, the EDD independent contractor reporting page, the Labor and Workforce Development Agency ABC test page, the CDTFA permits and licenses page and 26 CFR 1.401(k)-1 (eCFR), read on 2026-11-13. The earlier recorded review was by Raz Gasparyan on 2026-12-03; that history is not a new attestation of this update. All outputs must be reviewed by a qualified tax professional before filing.
 
-**Answer first.** Intake does not compute the return. It answers three questions: is the client in scope (full-year California resident; sole proprietor or single-member LLC disregarded for federal tax; tax year 2026, or 2025 on extension), which documents are needed, and where each answer goes. The California points to settle at intake are: anyone the client paid is an employee unless all three parts of the ABC test hold; a contractor who is an individual, sole proprietor or single-member LLC paid or contracted $600 or more must be reported to the EDD on form DE 542 within 20 calendar days; selling or leasing taxable goods needs a CDTFA seller's permit; an LLC owes the $800 annual tax and files Form 568 (`ca-llc-fee-and-tax`); and California does not follow the One Big Beautiful Bill Act.
+**Answer first.** Intake does not compute or file the return. Establish the full-year California resident, actual sole-proprietor/disregarded single-member LLC classification and requested year, collect evidence, and route each issue. Worker classification requires the legally applicable test and any statutory exception; a payee label is insufficient. DE 542 requires the California-connected recipient/individual-provider and federal-return gateway before its separate $600/20-day rule. A business selling or leasing taxable tangible property needs its actual seller-permit profile checked. An eligible ordinary LLC may owe the $800 annual tax and Form 568 duties subject to classification and statutory exceptions; neither every entity called an LLC nor every first-year entity has the same result. Federal/California conformity must be established provision by provision and year by year; a general OBBBA statement does not decide every adjustment.
 
 ## Scope and who this is for
 
@@ -40,7 +40,7 @@ In scope: a full-year California resident who works for themselves as a sole pro
 
 ## Ask the client first
 
-1. **Residency.** In California for the whole tax year? A part-year resident or nonresident files Form 540NR: route to `ca-residency-leaving-california`.
+1. **Residency.** In California for the whole tax year? A part-year resident or nonresident routes to the actual Form 540NR regime in `ca-residency-leaving-california`. Separately establish federal citizenship, tax-residency and any dual-status regime; California residence alone does not award the ordinary federal resident package. Hold package selection if that legal classification is unresolved.
 2. **Entity.** Sole proprietor, single-member LLC or something else? Any Form 8832 or 2553 election, any W-2 from the client's own business, any co-owner or spouse owner?
 3. **Tax year and filing status.** 2025 on extension or 2026; filing status and dependents. Keep the two years' figures apart.
 4. **What the business does.** Services only, or does it also sell or lease physical goods (seller's permit)?
@@ -53,20 +53,23 @@ Then also ask, before the documents: other income and assets (wages, rental, K-1
 
 1. **Confirm scope.** Full-year residency, entity and classification, tax year. Stop and refer on any out-of-scope answer.
 2. **Collect the documents** (list below).
-3. **Reconcile gross receipts** from bank deposits and invoices to every 1099-NEC, 1099-MISC and 1099-K. Income is reportable whether or not a form arrived; personal transfers on a 1099-K are excluded with a reason recorded. Thresholds: `us-1099-k-and-payment-processors`.
-4. **Digital assets.** Answer the federal digital asset question from the facts. Any receipt as payment or any disposal routes to capital-gains work.
-5. **Classify everyone the client paid (California ABC test).** A worker is an employee "unless the hiring entity satisfies all three" conditions: (A) free from the hiring entity's control and direction, under the contract and in fact; (B) the work is outside the usual course of the hiring entity's business; (C) the worker is customarily engaged in an independently established trade, occupation or business of the same nature. Any employee means payroll registration: refer (`ca-payroll`).
+3. **Reconcile gross receipts** from bank deposits and invoices to every 1099-NEC, 1099-MISC and 1099-K. Obtain evidence for the actual income or non-income classification of each receipt; neither a missing form nor a personal-transfer label decides it. Do not exclude a receipt merely from that label. Route unresolved classifications and actual reporting thresholds to `us-1099-k-and-payment-processors` and the relevant income Guide; intake does not award the amount.
+4. **Digital assets.** Answer the federal question from actual transactions. Route compensation or business receipts to the appropriate income work and any later disposal to the relevant gain/loss work; intake does not classify every receipt as capital gain.
+5. **Classify everyone the client paid.** First establish the legally applicable California employment test and any statutory exception. Where the ABC test applies, the hiring entity must demonstrate ALL three: (A) freedom from control/direction under the contract AND in fact; (B) work outside the usual course of its business; (C) an independently established trade, occupation or business of the same nature. A statutory exception can require a different test, including Borello; it does not automatically make the person a contractor. An unresolved exception/test is a legal hold, not a classification supplied by a W-9 or a bank line. Route an established employment relationship to payroll and resolve any registration obligations there (`ca-payroll`).
 6. **Information returns the client owes as a payer.**
-   - Federal Form 1099-NEC: threshold, corporation exception, card and payment-app exclusion and the January 31 due date are in `us-1099-nec-issuance`. A bank-to-bank transfer (Zelle, an app from the client's bank) is not a third party settlement organization payment, so it is treated like a check.
-   - California DE 542: report to the EDD when **all** hold: the client must file a federal Form 1099-NEC or 1099-MISC for the services; it paid $600 or more, or entered into a contract for $600 or more, in a calendar year; and the contractor is an individual, sole proprietor or single-member LLC. Due within 20 calendar days of the payment or contract reaching $600. Penalty $24 per failure without good cause, $490 if intentional or false.
-   - The DE 542 condition (a) depends on the federal filing requirement. The EDD page still prints $600; where the federal 1099-NEC threshold for 2026 payments is higher than the amount paid (`us-1099-nec-issuance`), confirm with the EDD before concluding that no DE 542 is due.
-7. **Seller's permit.** "If you are doing business in California and intend to sell or lease tangible personal property subject to sales tax sold at retail, you are required to have a seller's permit" (CDTFA). A services-only freelancer does not meet that trigger. Goods sellers route to `california-sales-tax`; do not decide at intake whether a digital product or bundle is taxable.
-8. **Local permits.** City and county business licences and business taxes are local; the CDTFA points to CalGold. Record the city and licence number.
-9. **Single-member LLC.** An LLC doing business in California, organized here or registered with the Secretary of State pays the $800 annual tax by the 15th day of the 4th month of its tax year, may owe the LLC fee, and files Form 568. Route all of it to `ca-llc-fee-and-tax`; a sole proprietor with no LLC owes none of it.
-10. **California differences to flag.** "In general, California R&TC does not conform to the OBBBA" (Schedule CA (540) instructions). Flag for `ca-540-individual-return`: any asset expensed federally under bonus depreciation or section 179 (separate California depreciation record), HSA contributions and earnings, and the QBI deduction (none in California).
-11. **Health coverage.** If full-year coverage for every household member cannot be confirmed, route to `ca-form-3853-coverage`. Covered California with advance premium tax credit also needs federal Form 8962.
-12. **Estimated tax.** Test 2026 California estimates with `ca-estimated-tax-540es` (30%, 40%, nothing, 30%) and federal estimates with `us-quarterly-estimated-tax` (four dates). Do not copy one pattern to the other.
-13. **Retirement plan timing.** A self-employed person's cash or deferred election for a 401(k) must be made by the last day of the tax year: "a self-employed individual may not make a cash or deferred election with respect to compensation for a partnership or sole proprietorship taxable year after the last day of that year" (26 CFR 1.401(k)-1(a)(6)(iii)). Only the deposit can follow. A new solo 401(k) adopted after year end, employer contributions and SEPs: `us-secure-2-and-retirement-updates`.
+   - Federal Form 1099-NEC: the ordinary service-compensation threshold for payments made after December 31, 2025 is **$2,000**, subject to the actual recipient, exceptions and withholding rules in `us-1099-nec-issuance`. The ordinary 2026 filing deadline is **February 1, 2027**, applying the weekend rule to January 31. Do not use the historical $600 federal threshold for 2026.
+   - Credit/payment-card and legally qualifying third-party-network transactions are excluded from the payer's NEC/MISC reporting under the quoted IRS rule, even if the settlement entity's threshold means no 1099-K arrives. Establish actual transaction status; a payment-app brand alone is insufficient. Direct bank transfers need their own reporting classification rather than assuming every app is a qualifying network.
+   - DE 542: establish a California-connected service recipient who **makes OR is required to make** an IRC 6041A(a) return, and an individual who is not its employee for California purposes. Within that legal scope, report within **20 calendar days of the EARLIER** of aggregate payments reaching $600 in a year OR entering a contract/contracts providing aggregate payments of at least $600 in a year. A later invoice/payment does not restart an earlier contract deadline. An SMLLC label alone does not establish the legal individual-provider classification.
+   - The federal $2,000 rule and the California $600 event are different predicates. Do not infer either a DE 542 duty or an exemption merely from $600 being reached, or from the federal threshold not being reached: determine the actual makes/is-required gateway. Where its application is unresolved, hold that outcome and check it with one of our partner accountants.
+   - The department MAY assess $24 for failure fully to comply, unless due to good cause. The $490 branch requires conspiracy between recipient and provider not to supply the required report or to supply a false/incomplete report; it is not every intentional error. No actual penalty assessment is made here.
+
+7. **Seller's permit.** Establish the actual taxable tangible-property retail sale or qualifying lease and California business-location profile under CDTFA Regulation 1699. The rule covers places where sales are customarily negotiated and specified in-state fulfillment locations; a storage-only warehouse maintained with a permitted business has a different rule. Exclusively interstate/foreign-commerce sales have the stated seller-permit exclusion, but this does not settle any other use-tax/registration duty. Services-only activity does not satisfy this tangible-property trigger by that label alone. Route actual product/bundle/lease, place-of-business and taxability questions to `california-sales-tax`; no permit or taxability award occurs at intake.
+8. **Local permits.** Record the actual city/county and any licence number. Use the official local authority and CalGold as discovery routes; a search result or tool listing does not establish the actual local licence, business-tax duty or exemption. Hold that legal outcome if unverified.
+9. **Single-member LLC.** First establish actual California/federal classification, California nexus/organization/registration and statutory exceptions. The ordinary eligible LLC annual tax is $800, generally due by the fourth-month 15th; the special first-year waiver applied to the specified 2021–2023 period, not every new 2026 LLC. Corporation-classified/exempt organizations and other special exceptions need their actual rules. Form 568 filing dates also depend on classification/owner; do not extend the annual-tax deadline to every LLC filing. Route the annual tax, separate fee, return and actual dates to `ca-llc-fee-and-tax`/`ca-smllc-form-568`; an individual sole proprietor with no LLC is not charged this LLC tax merely for freelancing.
+10. **California differences to flag.** Record federal bonus depreciation/section 179, HSA contributions/earnings and QBI treatment as specific verification flags for `ca-540-individual-return`, with separate federal/California asset records where applicable. Do not turn the old general Schedule CA OBBBA statement into a universal current conformity rule, a final add-back or a deduction denial. The actual provision, effective year, California modifications and correct-year forms must be established; unresolved adjustments remain non-usable.
+11. **Health coverage.** Establish actual applicable household members and membership months, then coverage/offers/exemptions. Route to `ca-form-3853-coverage`; a person need not have twelve membership months, and a 1095 label alone does not decide MEC. That Guide’s verified 2025 procedure is not a 2026 amount/code/field fallback. Actual 2026 outcomes remain held until the applicable package is established. Federal premium-assistance reconciliation is separate.
+12. **Estimated tax.** Use the actual 2026 California two-part test: expected balance at least $500 ($250 separate) AND withholding/credits below the smaller applicable percentage amount. Ordinary percentages are 90% current tax/100% eligible prior-year tax; prior California AGI over $150,000 ($75,000 separate) generally uses 110% prior tax, while current AGI at least $1,000,000 ($500,000 separate) removes the prior-year route. Establish prior-return eligibility and independent exceptions, including the actual new/nonresident rule, before a result. Farmers/fishermen and special circumstances need their own route. The regular 30%/40%/0%/30% applies to the **required annual payment**, not automatically the full tax-minus-withholding balance. Use `ca-estimated-tax-540es` for the actual installment worksheet, credit allocation and payment dates; the federal pattern is separate.
+13. **Retirement plan timing.** For an existing owner plan, employee deferrals generally must be elected by year end and can be deposited by the return deadline including extensions. Do not impose a universal December 31 prohibition: an independently qualifying sole owner of an unincorporated business who is its only employee can use the special first-plan-year rule under IRC 401(b)(2), with actual qualifying retroactive adoption and deferrals made by the individual’s UNEXTENDED filing deadline. Establish the actual plan, first-year/owner/only-employee conditions and legal adoption before using that exception; unknown conditions remain held. Employer contributions, SEPs, deposit rules and other exceptions route to `us-self-employed-retirement`/`us-secure-2-and-retirement-updates`.
 14. **Hand off** the scope answers, reconciled receipts, the payee list with filings and dates, open flags and the payment history to `us-ca-return-assembly`.
 
 ### Documents to collect
@@ -85,33 +88,35 @@ Then also ask, before the documents: other income and assets (wages, rental, K-1
 
 | Item | Figure | Conditions | Source |
 | --- | --- | --- | --- |
-| DE 542 reporting trigger | $600 or more paid, or a contract for $600 or more, in a calendar year | Contractor is an individual, sole proprietor or single-member LLC, and a federal 1099-NEC or 1099-MISC is required | [EDD independent contractor reporting](https://edd.ca.gov/en/payroll_taxes/independent_contractor_reporting/) |
-| DE 542 due | Within 20 calendar days of reaching $600 | Payment or contract, whichever is first | same |
-| DE 542 penalty | $24 per failure without good cause; $490 if intentional or false | Per report | same |
-| ABC test | All three parts must hold, or the worker is an employee | California employment status | [LWDA ABC test](https://www.labor.ca.gov/employmentstatus/abctest/) |
-| LLC annual tax | $800 | Doing business, organized or registered in California; detail in `ca-llc-fee-and-tax` | [FTB limited liability company](https://www.ftb.ca.gov/file/business/types/limited-liability-company/index.html) |
-| California estimates required | Expected 2026 tax of at least $500 ($250 separate) after withholding and credits | Detail in `ca-estimated-tax-540es` | [2026 Form 540-ES instructions](https://www.ftb.ca.gov/forms/2026/2026-540-es-instructions.pdf) |
-| Health coverage penalty | Any month without coverage or an exemption | Detail in `ca-form-3853-coverage` | [2025 FTB 3853 instructions](https://www.ftb.ca.gov/forms/2025/2025-3853-instructions.pdf) |
+| DE 542 reporting trigger | $600 aggregate payments or qualifying contracts in a year | ONLY after the California-recipient/individual-provider/makes-or-required federal-return gateway above; federal 2026 ordinary threshold is separately $2,000 | [UIC1088.8](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=1088.8.&lawCode=UIC) |
+| DE 542 due | Within 20 calendar days of the earlier qualifying payment/contract event | Earlier contracts can control; apply only within the established statutory scope | [UIC1088.8](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=1088.8.&lawCode=UIC) |
+| DE 542 penalty | $24; $490 only on the stated conspiracy branch | Department may assess; ordinary branch excludes good cause; no actual assessment awarded | [UIC1088.8](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=1088.8.&lawCode=UIC) |
+| ABC test | All three prongs where legally applicable | First establish statutory exceptions and actual governing test; exception is not automatic contractor status | [Labor Code2775](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=2775.&lawCode=LAB) |
+| LLC annual tax | Ordinary $800 | Actual eligible classification/nexus and exceptions; not an unconditional charge on every LLC | [2026 FTB3522](https://www.ftb.ca.gov/forms/2026/2026-3522.pdf) |
+| California estimates screen | At least $500 ($250 separate) after withholding/credits AND the applicable percentage test | Actual prior-return/AGI/exception rules above; not a balance-only final decision | [2026 FTB540-ES](https://www.ftb.ca.gov/forms/2026/2026-540-es-instructions.html) |
+| Health coverage | Actual household/monthly coverage and exemptions first | Actual 2026 amounts/codes/fields unverified; 2025 procedure never a 2026 fallback | [2025 FTB3853 historical procedure](https://www.ftb.ca.gov/forms/2025/2025-3853-instructions.pdf) |
 
 ## Boundary and exception table
 
 | Situation | Treatment |
 | --- | --- |
-| Contractor paid by Zelle or bank-to-bank transfer | Not a payment-app (TPSO) payment: treat like a check for 1099-NEC (`us-1099-nec-issuance`) and test DE 542 |
-| Contractor paid by card or through a payment app that settles the payment | No 1099-NEC from the client; the platform reports on 1099-K if its threshold is met |
-| Contractor is an S corporation per the W-9, paid by check | Generally no 1099-NEC (corporation exception, except legal services) and no DE 542 (not an individual, sole proprietor or single-member LLC) |
-| Contractor is a single-member LLC owned by an individual | Not a corporation: 1099-NEC test applies, and the DE 542 test applies |
-| Payments to one contractor reach $600 only with the third invoice | DE 542 is due 20 calendar days after that third payment |
-| Desk in a shared living room | Fails exclusive use: no home office deduction |
-| Business owned by spouses as community property | Sole proprietorship or partnership is a reporting choice: refer |
-| Two foreign accounts with highest balances of $6,000 and $5,000 | Together over $10,000: treat the FBAR test as met and route to `us-fbar-fatca-reporting` |
+| Contractor paid by Zelle or bank-to-bank transfer | Establish actual direct-transfer/settlement status, then assess payer reporting and the separate DE 542 gateway; do not classify by app name alone |
+| Contractor paid by card or a payment app | The NEC exclusion requires an actual card or qualifying third-party-network transaction; no K arriving does not by itself undo that exclusion |
+| Contractor is an S corporation per the W-9, paid by check | Establish actual tax/payee classification and the applicable corporation/attorney reporting exceptions in the NEC Guide; a W-9 label alone does not award all federal or California exemptions |
+| Contractor is a single-member LLC owned by an individual | Establish actual disregarded/corporation/provider classification; apply the NEC and DE 542 tests, not an automatic result from the LLC name |
+| Payments to one contractor reach $600 only with the third invoice | If the statutory gateway is established, test the earlier qualifying contract event as well; the third payment controls only if no earlier contract event exists |
+| Desk in a shared living room | No automatic deduction or refusal from that description. Collect actual area/use evidence and route the unresolved home-office legal tests; intake does not award the outcome |
+| Business owned by spouses as community property | Potential special-entity reporting choice only: independently establish the actual federal/California eligibility and classification; ownership or community-property labels alone do not award an election. Refer the unresolved legal outcome |
+| Two foreign accounts with highest balances of $6,000 and $5,000 | Preserve both amounts as an intake flag; establish the actual applicable aggregation/timing and other FBAR conditions in `us-fbar-fatca-reporting` before concluding a filing duty. Do not award it from two unrelated peak numbers alone |
 | Moved to California mid-year | Part-year resident, Form 540NR: stop and refer |
 
 ## Worked cases
 
 ### Case 1: when the DE 542 falls due
 
-In 2026 the client pays an individual designer, who passes the ABC test, $250 on March 2 (day 61), $250 on April 1 (day 91) and $200 on May 1 (day 121). The running total first reaches $600 with the May 1 payment ($700). The DE 542 is due within 20 calendar days of that date: by May 21 (day 141). The federal 1099-NEC for the year is tested separately in `us-1099-nec-issuance`; condition (a) of the DE 542 needs that federal filing requirement, so confirm both together.
+**Conditional illustration.** Assume the California-recipient/individual-provider and makes-or-required federal-return gateway is independently established, the legally applicable worker test is resolved, and there is no earlier qualifying contract event. The $700 payment total alone does not establish the 2026 federal-return gateway. The unchanged arithmetic below illustrates the timing ONLY within those assumptions.
+
+In 2026 the client pays an individual designer, who passes the ABC test, $250 on March 2 (day 61), $250 on April 1 (day 91) and $200 on May 1 (day 121). The running total first reaches $600 with the May 1 payment ($700). The DE 542 is due within 20 calendar days of that date: by May 21 (day 141). The federal 1099-NEC duty is tested separately in `us-1099-nec-issuance`; DE 542 needs the actual makes-OR-is-required statutory gateway, rather than a federal filing obligation in every case. Confirm that gateway before using this timing illustration.
 
 ```oa-check
 name: CA DE 542 due date from cumulative payments (2026)
@@ -134,7 +139,7 @@ expected:
 
 ### Case 2: does the client need California estimates for 2026? (decision)
 
-A freelancer with a part-time W-2 job expects 2026 California tax of $4,000 and California withholding of $3,700. The balance is $300, under the $500 threshold in `ca-estimated-tax-540es`, so no 2026 California estimates are required. If a new contract lifts expected tax to $6,000, the balance is $2,300, so estimates are needed; at the 30% and 40% shares that is $690 by April 15 and $920 by June 15 (on the balance, before the 90%/100% test narrows it).
+**Conditional arithmetic, not payment instructions.** Assume the ordinary $500 threshold applies (not separate-return $250), with actual credits and legal exception facts separately established. A freelancer with a part-time W-2 job expects 2026 California tax of $4,000 and withholding of $3,700: the balance is $300, below $500. If expected tax rises to $6,000, the balance is $2,300; that passes the balance screen ONLY. The statutory percentage/prior-year test and actual installment worksheet still decide whether/what to pay. The original simple balance weights are $690 at 30% and $920 at 40%, but they are NOT established April 15/June 15 payments and must not be used to populate vouchers. The unchanged block preserves those arithmetic outputs, not a tax-payment award.
 
 ```oa-check
 name: CA 2026 estimates required or not, intake test
@@ -163,7 +168,7 @@ expected:
 
 - Part-year resident or nonresident (Form 540NR), or income taxed by another state.
 - A multi-member LLC or partnership, a corporation or S corporation election, or a spouse-owned business where the partnership or community-property choice is open.
-- Employees, or any worker who fails the ABC test.
+- Established employees, or workers whose legally applicable ABC/alternative-test/exception status is unresolved. A statutory exception does not itself settle employment status.
 - Foreign accounts over the FBAR level, foreign income, or rental property.
 - Disposals of digital assets or crypto received as payment, beyond simple reporting.
 - Sales of goods where the sales tax treatment is unclear, or an existing CDTFA account with unfiled returns.
@@ -176,8 +181,8 @@ expected:
 | --- | --- | --- |
 | California estimated payments | 30% April 15, 2026; 40% June 15, 2026; none September 15; 30% January 15, 2027 | `ca-estimated-tax-540es` |
 | Federal estimated payments | Four dates | `us-quarterly-estimated-tax` |
-| DE 542 | Within 20 calendar days of reaching $600 paid or contracted | [EDD](https://edd.ca.gov/en/payroll_taxes/independent_contractor_reporting/) |
-| Form 1099-NEC for 2026 payments | January 31, 2027 | `us-1099-nec-issuance` |
+| DE 542 | Within 20 calendar days of the earlier qualifying $600 payment/contract event, only within the established legal gateway | [EDD](https://edd.ca.gov/en/payroll_taxes/independent_contractor_reporting/) |
+| Form 1099-NEC for 2026 payments | Ordinary February 1, 2027 after the January 31 weekend rule | `us-1099-nec-issuance` |
 | LLC annual tax and fee, Form 568 | 15th day of the 4th month (annual tax); see the LLC skill | `ca-llc-fee-and-tax` |
 | Federal and California returns | April 15, 2027; California extends filing (not paying) automatically to October 15, 2027 | `ca-540-individual-return` |
 
@@ -189,13 +194,17 @@ expected:
 - [ ] Tax year fixed; 2025 and 2026 figures kept apart.
 - [ ] Gross receipts reconciled to deposits, invoices and every 1099; excluded deposits explained.
 - [ ] Digital asset question answered from the facts.
-- [ ] Every person paid classified under the ABC test; 1099-NEC and DE 542 obligations listed with dates.
+- [ ] Every payee classified under the legally applicable ABC or alternative test, including statutory-exception checks; federal and DE 542 gateways assessed separately with actual dates.
 - [ ] Seller's permit trigger tested; city and county permits noted.
 - [ ] LLC items routed to `ca-llc-fee-and-tax`.
 - [ ] Home office and vehicle tested; health coverage recorded by month.
 - [ ] California and federal estimates tested separately.
 - [ ] California non-conformity items flagged for `ca-540-individual-return`.
 - [ ] Out-of-scope items referred; handed to `us-ca-return-assembly`.
+
+## Mistakes to avoid
+
+- **11 December 2026:** A $600 payment does not alone establish DE 542, a statutory worker exception does not award contractor status, and simple 30%/40% balance weights are not actual estimated-payment instructions. Apply the first-plan-year retirement exception only after its complete legal profile is established.
 
 ## Sources
 
@@ -210,4 +219,10 @@ expected:
 | CDTFA permits and licenses. Read for the seller's permit sentence and CalGold. | https://www.cdtfa.ca.gov/services/permits-licenses.htm | 2026-11-13 |
 | 26 CFR 1.401(k)-1 (eCFR). Read for (a)(6)(iii), the self-employed election deadline. | https://www.ecfr.gov/current/title-26/section-1.401(k)-1 | 2026-11-13 |
 
-Not yet confirmed: whether the EDD will apply the DE 542 condition (a) by the federal 2026 1099-NEC threshold or keep $600 for every payee (the EDD page still prints $600 on 2026-11-13); the Borello exceptions to the ABC test (the EDD AB 5 page was not re-read).
+| Reused 27 November native worker/DE542 gateway and penalty clauses: canonical ca-payroll CAP19/22/23. No new Source fetch or old case replay. | https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=2775.&lawCode=LAB ; https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=1088.8.&lawCode=UIC | 2026-11-27 |
+| Reused 27 November federal2026 reporting threshold, qualifying-settlement exclusion and ordinary weekend deadline; exact canonical us-1099-nec-issuance NEC02/09/24. | https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm ; https://www.irs.gov/instructions/i1099mec | 2026-11-27 |
+| Reused 27 November complete California estimates and LLC clauses; actual applicability/classification remains required. | https://www.ftb.ca.gov/forms/2026/2026-540-es-instructions.html ; https://www.ftb.ca.gov/forms/2026/2026-3522.pdf | 2026-11-27 |
+| Reused 27 November ordinary employer-plan election and first-plan-year statutory exception. | https://uscode.house.gov/us/usc/t26/s401/ ; https://www.irs.gov/publications/p560 | 2026-11-27 |
+| Reused 27 November CDTFA1699 actual registration profile; local permits remain discovery/verification only. | https://www.cdtfa.ca.gov/lawguides/vol1/sutr/1699.html | 2026-11-27 |
+
+Not yet confirmed here: actual special worker/Borello classifications; actual individual-provider/makes-or-required gateway where disputed; each California conformity adjustment/year/form; actual 2026 health penalty/codes/fields; special LLC/retirement/foreign/local/home-office outcomes; actual estimate worksheet credit allocation/payment amount and any exceptional deadline. Hold the dependent result and check it with one of our partner accountants. The ordinary statutory DE 542 gateway and separate $600 event are supplied above; no unresolved-policy claim about the federal $2,000 threshold is substituted for that law. No actual taxpayer filing, payment, permit or penalty is awarded.
