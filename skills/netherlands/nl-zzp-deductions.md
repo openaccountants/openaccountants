@@ -1,10 +1,10 @@
 ---
 name: nl-zzp-deductions
 description: "Compute 2026 Dutch self-employed business-profit deductions: hours test, zelfstandigenaftrek, startersaftrek, unpaid-partner meewerkaftrek, KIA and MKB-winstvrijstelling. Screen restricted costs, private-vehicle mileage, disinvestment, unused relief and existing FOR balances; refer specialist and cross-border applications. Trigger on zzp deductions, urencriterium, ondernemersaftrek, KIA and Dutch freelancer relief. Full personal tax and credits: nl-income-tax."
-version: 2.6
+version: 2.7
 jurisdiction: NL
 tax_year: 2026
-last_updated: 2026-12-10
+last_updated: 2026-12-18
 depends_on:
   - income-tax-workflow-base
 category: international
@@ -16,7 +16,7 @@ type: computation
 
 # Netherlands: self-employed deductions and business reliefs (2026)
 
-Calculate taxable enterprise profit after business adjustments, ondernemersaftrek and MKB-winstvrijstelling. This working paper does not submit a return or calculate the full personal tax bill. Figures below concern 2026; the expressly labelled historical case retains its original 2025 inputs.
+Calculate taxable enterprise profit after business adjustments, ondernemersaftrek and MKB-winstvrijstelling. This working paper does not submit a return or calculate the full personal tax bill. Except for the separate 2027 non-starter calculation in step 5, figures below concern 2026. The historical case retains its 2025 inputs.
 
 ## Who this applies to
 
@@ -70,9 +70,11 @@ The annual table applies only after eligibility is established. Land (including 
 
 **4. Disinvestment.** Where aggregate annual disposal proceeds exceed EUR 2,900 and a disposal is within five years from the start of the investment year, add the original investment-deduction percentage of disposal proceeds back to profit, using a proceeds base no higher than the investment amount that received relief. Private withdrawals and changes to third-party or foreign-business use can be deemed disposals at market value. Reversal of an investment or a reduction/refund/reimbursement also counts. Failure to pay at least 25% within twelve months of commitment, unless already in use, or failure to put the asset in use within three years from the start of the investment year, counts as reversal. Ministerial exceptions or unusual transactions: **Check this point with one of our partner accountants.** [Art. 3.47](https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0011353/2026-02-21_0/xml/BWBR0011353_2026-02-21_0.xml)
 
-**5. Zelfstandigenaftrek and startersaftrek.** The ordinary EUR 1,200 requires entrepreneur status and the hours test. Add EUR 2,123 if the taxpayer was not an entrepreneur in at least one of the preceding five years and zelfstandigenaftrek applied no more than twice in those years. Exclude a business continued under Wet Vpb art. 14c where continuation began in the current or any of the preceding five years. Starter entitlement is an increase to the ordinary deduction, not an amount to save by choice. Halve the applicable ordinary amount including the increase if AOW age was reached at the start of the year. [Art. 3.76(1)–(4)](https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0011353/2026-02-21_0/xml/BWBR0011353_2026-02-21_0.xml)
+**5. Zelfstandigenaftrek and startersaftrek (2026).** The ordinary EUR 1,200 requires entrepreneur status and the hours test. Add EUR 2,123 if the taxpayer was not an entrepreneur in at least one of the preceding five years and zelfstandigenaftrek applied no more than twice in those years. Exclude a business continued under Wet Vpb art. 14c where continuation began in the current or any of the preceding five years. Starter entitlement is an increase to the ordinary deduction, not an amount to save by choice. Halve the applicable ordinary amount including the increase if AOW age was reached at the start of the year. [Art. 3.76(1)–(4)](https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0011353/2026-02-21_0/xml/BWBR0011353_2026-02-21_0.xml)
 
 For a non-starter the current deduction cannot exceed aggregate entrepreneur profit; for a qualifying starter this cap does not apply, so it may create a loss. Profit-cap reductions become unused zelfstandigenaftrek. A nil deduction through this cap still counts as an application for the starter lookback. The inspector establishes unused amounts and utilisation by appealable decisions, separately shown on the assessment. In the following nine years, use the oldest amount first, only up to profit above that year's zelfstandigenaftrek and with current eligibility established. Obtain the decisions; do not assume utilisation is automatic. Death/cessation exceptions: **Check this point with one of our partner accountants.** [Art. 3.76(5)–(10)](https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0011353/2026-02-21_0/xml/BWBR0011353_2026-02-21_0.xml)
+
+**Ordinary zelfstandigenaftrek for non-starters in 2027.** From 1 January 2027, use EUR 900 for an eligible income-tax entrepreneur who meets the hours test, or EUR 450 if they had reached AOW age at the start of the year. For a confirmed non-starter with positive profit, deduct the lower of this amount and profit before ondernemersaftrek. Establish 2027 eligibility separately. If starter status is positive or uncertain, leave the 2027 deduction unresolved. Do not carry the 2026 supplement or other rates into 2027. [Wet IB 2001 art. 3.76(2), as amended](https://zoek.officielebekendmakingen.nl/stb-2022-532.html) · [Belastingdienst 2027 §8.4](https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/ondernemersaftrek_en_investeringsaftrek)
 
 **6. Other ondernemersaftrek.** For the uncomplicated unpaid-partner branch, the entrepreneur must meet the hours test and the fiscal partner must work without remuneration. Qualifying profit is the aggregate profit of enterprises in which that partner works unpaid, excluding expropriation compensation, cessation (including death), foreign-transfer and final-settlement profits. [Art. 3.78](https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0011353/2026-02-21_0/xml/BWBR0011353_2026-02-21_0.xml)
 
@@ -207,6 +209,8 @@ Obtain income year, legal form, residence, activity/status evidence; reconciled 
 
 ## Mistakes to avoid
 
+- **18 December 2026** In step 5, select the income year before applying the ordinary deduction. The filing date does not select the rate.
+
 - 10 December 2026: the 20%-of-cost annual depreciation cap is not a universal five-year useful-life assumption. Keep residual value, actual use, the small-asset test and building floor separate.
 
 - 8 December 2026: cessation profit can arise on private withdrawals without a sale; the closing tax computation and a later private-asset box 3 assessment are separate decisions and dates.
@@ -215,6 +219,8 @@ Obtain income year, legal form, residence, activity/status evidence; reconciled 
 
 | Official source and passage read | URL | Read on |
 |---|---|---|
+| Belastingplan 2023, change to Wet IB 2001 art. 3.76(2) effective 1 January 2027 | https://zoek.officielebekendmakingen.nl/stb-2022-532.html | 2026-12-18 |
+| Belastingdienst 2027 §8.4, eligibility, age at the start of the year and profit cap | https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/ondernemersaftrek_en_investeringsaftrek | 2026-12-18 |
 | Wet IB 2001, exact manifest-discovered 21 February 2026 edition; arts. 3.2/3.4–3.6, 3.15–3.17, 3.25, 3.41/3.43–3.47, 3.74–3.79a, 3.150, 10a.29 and 2.10 read for the retained computation and boundaries | https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0011353/2026-02-21_0/xml/BWBR0011353_2026-02-21_0.xml | 2026-11-26 |
 | Urencriterium, read for annual threshold/part-year, actual work/evidence, pregnancy and connected-person exclusions | https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/inkomstenbelasting_voor_ondernemers/voorwaarden_urencriterium | 2026-11-26 |
 | Staatscourant policy, read for part 2.2 income-tax travel approval and part 3 retroactivity/expiry | https://zoek.officielebekendmakingen.nl/stcrt-2026-18302.html | 2026-11-26 |
