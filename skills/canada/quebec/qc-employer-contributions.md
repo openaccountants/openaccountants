@@ -5,18 +5,18 @@ description: >
   QPP, QPIP, HSF, CNESST, labour standards and WSDRF. Prepare a working paper
   with separate employee deductions and employer costs, RL-1 reporting and
   explicit referrals for special coverage, sector exemptions and cessation.
-version: 1.3
+version: 1.4
 jurisdiction: CA
 category: payroll
 tax_year: 2026
-last_updated: 2026-11-26
+last_updated: 2026-12-08
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
 domain: payroll
 type: computation
 ---
 
-# Quebec employer contributions v1.3
+# Quebec employer contributions v1.4
 
 ## Scope
 
@@ -33,6 +33,16 @@ Obtain employee-level pay dates, pay frequency, cash and non-cash remuneration, 
 Determine the province of employment before selecting QPP or CPP; do not infer it from the employee's home address. [Province instructions](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/set-up-new-employee/determine-province-employment.html)
 
 Keep separate columns for QPP pensionable wages, QPIP eligible wages, HSF subject remuneration, labour standards remuneration, WSDRF payroll and CNESST insurable wages. Establish each base from its own rules; matching totals in a cash-only example do not establish matching treatment of benefits or excluded employment.
+
+### Taxable benefits: QPP pensionable earnings are not the CPP base
+
+For the selected pensionable employment and period, classify the actual benefit separately under Quebec and federal rules before adding its established taxable value to the relevant base. QPP generally includes taxable benefits provided in cash or in kind; CPP generally includes federally taxable cash, non-cash and near-cash benefits, subject to employment coverage and specific exceptions. Do not copy federal taxable income or a CPP benefit flag into the QPP base. An unknown benefit classification or value remains pending. [RQ benefit rule](https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/calculating-source-deductions-and-contributions/special-cases-source-deductions-and-employer-contributions/in-certain-situations/taxable-benefits/benefit-provided-to-an-employee/), [CRA cash and non-cash rules](https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4130/employers-guide-taxable-benefits-allowances.html).
+
+A material difference is an employer contribution to an independently established private health services plan, such as a qualifying medical or dental plan: CRA says this creates no federal taxable benefit, whereas its Quebec-employee guidance expressly identifies employer-paid private health benefit premiums as QPP pensionable. Do not generalize this result to every insurance product or to cash reimbursement of medical costs. For a Quebec employee, T4 box 26 can exceed box 14 because of Quebec-only pensionable benefits; do not reduce pensionable earnings merely to make the boxes match. [CRA private health plan premiums](https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4130/employers-guide-taxable-benefits-allowances.html), [CRA Quebec-only benefits](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/calculating-deductions/determining-tax-treatment/quebec-employee.html).
+
+Keep pensionability separate from source withholding. For a taxable benefit in kind, RQ's no-cash test applies to the pay period: if no sum is paid for that period, do not withhold QPP on that benefit. It nevertheless remains pensionable for the employee; report its value as G-1 rather than in RL-1 box G. If cash is insufficient for income-tax and employee-QPP source deductions, withhold only up to the sum paid, include in box G the pensionable portion including the exemption on which QPP was withheld, and use G-1 for the benefit portion on which QPP could not be withheld. For tipped employees, QPP is withheld before Quebec income tax. Do not turn a withholding limitation into a non-pensionable benefit. [RQ pay-period limitation and G-1](https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/calculating-source-deductions-and-contributions/special-cases-source-deductions-and-employer-contributions/in-certain-situations/taxable-benefits/benefit-provided-to-an-employee/).
+
+For CPP, CRA's distinct exception concerns a non-cash taxable benefit that is the only remuneration provided in the year: except for security options, no CPP withholding or employer CPP remittance is required, although the benefit remains pensionable and its value is reported in T4 boxes 14 and 26. Do not substitute this annual test for RQ's pay-period rule. Cash shortages, recovery of earlier deductions, security options, clergy exceptions, plan classification and actual withholding or contribution amounts require their own established rules before calculation. QPIP, EI, HSF, labour standards and WSDRF retain separate bases; a QPP result does not settle them. [CRA non-cash-only remuneration](https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4130/employers-guide-taxable-benefits-allowances.html), [RQ separate bases](https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/calculating-source-deductions-and-contributions/special-cases-source-deductions-and-employer-contributions/in-certain-situations/taxable-benefits/benefit-provided-to-an-employee/).
 
 ### 2. Select the 2026 rates and caps
 
@@ -202,6 +212,10 @@ For permanently stopping payroll, business cessation, a responsible person's dea
 - Employee deductions and employer costs are separate; filing, employee delivery and payment confirmations are retained.
 - Unresolved cases use the partner-accountant referral above.
 
+## Mistakes to avoid
+
+- 8 December 2026: a benefit can be pensionable for QPP without being federally taxable. Keep the QPP pay-period cash limitation, CPP non-cash-only annual exception and slip reporting separate; do not force all pensionable bases to equal cash wages or T4 box 14.
+
 ## Sources
 
 Retained 2026 authority passages were read on 2026-11-23 and their applicability checked on 2026-11-26. The 2026 principal-changes page moved: its explicit 2026 successor was read on 2026-11-26. Labour standards and WSDRF guidance was also read on 2026-11-26. The other rows reuse the saved substantive reads, not a claim of a new whole-source review. CNESST evidence is digital text. These instructions do not claim a separate reading of every consolidated Act.
@@ -220,5 +234,9 @@ Retained 2026 authority passages were read on 2026-11-23 and their applicability
 | Notice before changing frequency | https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/remitting-source-deductions-and-employer-contributions/frequency-of-remittances/ | 2026-11-23 |
 | 2026 guide: annual surplus, periodic rate/calculation, assessment | https://www.cnesst.gouv.qc.ca/sites/default/files/documents/periodic-payment-calculation-2026.pdf | 2026-11-23 |
 | Province-of-employment determination | https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/set-up-new-employee/determine-province-employment.html | 2026-11-23 |
+
+| Ordinary cash/in-kind benefit, QPP pay-period limitation and RL-1 G/G-1 | https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/calculating-source-deductions-and-contributions/special-cases-source-deductions-and-employer-contributions/in-certain-situations/taxable-benefits/benefit-provided-to-an-employee/ | 2026-12-08 |
+| CPP cash/non-cash rules and private health services plan premiums | https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4130/employers-guide-taxable-benefits-allowances.html | 2026-12-08 |
+| Province-specific pension plan and Quebec-only pensionable benefits | https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/calculating-deductions/determining-tax-treatment/quebec-employee.html | 2026-12-08 |
 
 Not yet confirmed: specialist cases listed above are referred and are not calculation instructions. Check this point with one of our partner accountants.

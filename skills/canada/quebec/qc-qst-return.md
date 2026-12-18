@@ -5,10 +5,10 @@ description: >
   supported sales and ITRs, reconcile the actual return fields, calculate an
   eligible quick-method service example and distinguish filing from payment.
   Refer unresolved registration, supply, import and specialist applications.
-version: 3.2
+version: 3.3
 jurisdiction: CA-QC
 tax_year: 2026
-last_updated: 2026-11-26
+last_updated: 2026-12-08
 depends_on:
   - vat-workflow-base
 category: international
@@ -18,7 +18,7 @@ domain: vat-gst
 type: computation
 ---
 
-# Quebec QST return v3.2
+# Quebec QST return v3.3
 
 ## Scope
 
@@ -48,9 +48,21 @@ A single-quarter excess ends small-supplier status immediately, including the cr
 | Ordinary meals: 50% of eligible tax | Current-half method; actual commercial use, expense ceiling and exceptions still apply | [RQ meals](https://www.revenuquebec.ca/fr/entreprises/taxes/tpstvh-et-tvq/situations-particulieres-liees-a-la-tpstvh-et-a-la-tvq/frais-de-repas-et-de-representation-cti-et-rti/) |
 | Meals expense ceiling: revenue ≤$32,500: 2%; >$32,500 and <$52,000: $650; ≥$52,000: 1.25% | Ceiling on expenses supporting QST ITRs, not a maximum refund in dollars | [RQ meals expense limits](https://www.revenuquebec.ca/fr/entreprises/taxes/tpstvh-et-tvq/situations-particulieres-liees-a-la-tpstvh-et-a-la-tvq/frais-de-repas-et-de-representation-cti-et-rti/) |
 
-Round half a cent or more up to the next cent; when several items are sold, taxes may be calculated on their total price before rounding. Reconcile actual invoice rounding rather than substitute a rounded tax rate. Currency conversion and other calculation methods are referred below. [RQ rounding](https://www.revenuquebec.ca/en/businesses/consumption-taxes/gsthst-and-qst/collecting-gst-and-qst/calculating-the-taxes/).
+Round half a cent or more up to the next cent; when several items are sold, taxes may be calculated on their total price before rounding. A two-step register uses 9.975% QST on the sale price, separately from GST; a one-step register uses 14.975% for the combined GST and QST. Only if the register cannot process three-decimal numbers may those calculation rates be rounded to 9.97% and 14.97%, respectively. The 9.97%, 14.97% and 14.975% rates must not appear on the sales document. These are conditional register calculation methods, not alternative statutory QST rates. Currency conversion remains referred below. [RQ rounding](https://www.revenuquebec.ca/en/businesses/consumption-taxes/gsthst-and-qst/collecting-gst-and-qst/calculating-the-taxes/).
 
 ### Inputs and return fields
+
+### Specified-system suppliers: no ITR on their QST charge
+
+Establish the supplier's actual QST registration system and transaction date. A specified-system supplier outside Quebec or relevant digital-platform operator has an NR registration number rather than the ordinary TQ number. Under Revenu Québec's stated rule, QST paid on property or a service purchased from such a supplier or operator cannot be claimed as an ITR, even for commercial use. Do not put that charge in field 206 or create an offsetting ITR merely because software labels it QST. [RQ specified-system purchase rule](https://www.revenuquebec.ca/en/businesses/consumption-taxes/gsthst-and-qst/itcs-and-itrs/).
+
+If the purchaser is a QST registrant doing business with that supplier or operator as part of its commercial activities, give its TQ registration number before completing the transaction so the supplier or operator need not collect QST. If QST has already been paid to that supplier or operator, deal directly with it to obtain a refund; an ITR is not the recovery route. Record an actual supplier refund separately and prevent duplicate recovery. Unknown supplier status, exceptional registration/import facts and actual refund entitlement or receipt remain unresolved until established; this does not determine federal GST/HST treatment. [RQ purchaser identification and supplier-refund route](https://www.revenuquebec.ca/en/businesses/consumption-taxes/gsthst-and-qst/itcs-and-itrs/).
+
+### Invoice tax versus software rounding
+
+For an ordinary general-system purchase otherwise eligible for an ITR, start with the documented QST paid or payable and apply the Guide's commercial-use, timing and restriction rules. Compare the supplier's actual taxable base, separate or combined calculation, permitted register precision, and item-by-item versus total-price rounding before treating a difference as an error. Purchase invoices and other supporting documents must justify the claim; software's recomputation alone does not establish a different amount of tax. This reconciliation procedure applies RQ's entitlement, calculation and documentary rules together. [RQ entitlement](https://www.revenuquebec.ca/en/businesses/consumption-taxes/gsthst-and-qst/itcs-and-itrs/), [calculation](https://www.revenuquebec.ca/en/businesses/consumption-taxes/gsthst-and-qst/collecting-gst-and-qst/calculating-the-taxes/), [supporting documents](https://www.revenuquebec.ca/en/businesses/consumption-taxes/gsthst-and-qst/collecting-gst-and-qst/preparing-invoices/).
+
+Where the supported invoice QST is correctly calculated and rounded, use that amount as the starting tax input; adjust the software workpaper to it rather than claim an extra cent solely because software calculates more. For example, an otherwise eligible $100 tax-exclusive ordinary purchase with correctly rounded invoice QST of $9.98 starts with $9.98, even if software shows $9.97. Conversely, a substantiated permitted two-decimal register calculation can produce $9.97; software's $9.98 recomputation does not create another cent paid or payable. If the actual calculation method, required documents, supplier status or discrepancy cannot be resolved, hold the disputed amount and seek the supplier's explanation or corrected document. Do not invent a rounding tolerance, automatically choose the higher amount, or treat every invoice amount as legally correct. The NR supplier exclusion above takes priority even if the arithmetic matches. [RQ calculation](https://www.revenuquebec.ca/en/businesses/consumption-taxes/gsthst-and-qst/collecting-gst-and-qst/calculating-the-taxes/), [entitlement](https://www.revenuquebec.ca/en/businesses/consumption-taxes/gsthst-and-qst/itcs-and-itrs/), [documents](https://www.revenuquebec.ca/en/businesses/consumption-taxes/gsthst-and-qst/collecting-gst-and-qst/preparing-invoices/).
 
 For the general method, establish registrant status in the period tax was paid or became payable and eligible commercial use. Personal/exempt-use purchases do not create ordinary ITRs. Supporting-document, supplier-status and special-input issues go to the referral table. [RQ ITR entitlement](https://www.revenuquebec.ca/en/businesses/consumption-taxes/gsthst-and-qst/itcs-and-itrs/).
 
@@ -194,12 +206,12 @@ For each point below, use: **Check this point with one of our partner accountant
 
 | Point | Action |
 |---|---|
-| Currency conversion; alternative invoice/cash-register calculation methods | Check this point with one of our partner accountants. |
+| Currency conversion; calculation methods outside the supported register/rounding rules above | Check this point with one of our partner accountants. |
 | Voluntary/mandatory registration, taxi/admission/specified-product exceptions, public service bodies, gambling and business disposals | Check this point with one of our partner accountants. |
 | Place of supply, exports and HST interaction; basic groceries, prescription drugs, residential rent, financial services, printed books/ISBN/electronic bundles, children's clothing versus diapers/accessories | Check this point with one of our partner accountants. |
 | Discounts, returns, credit notes, bad-debt write-offs/recoveries, their timing and duplicate-recovery prevention | Check this point with one of our partner accountants. |
 | Invoice-information thresholds, supplier validation, special/two-year claimants, capital assets, vehicles and home office | Check this point with one of our partner accountants. |
-| Foreign SaaS/imports, non-residents, platforms, specified-system tax and general-system ITR treatment (R-QC-QST-3); financial-institution status and allocations (R-QC-QST-1) | Check this point with one of our partner accountants. |
+| Foreign SaaS/imports, non-residents, platforms, specified-system cases beyond the supported purchaser exclusion/refund route above (R-QC-QST-3); financial-institution status and allocations (R-QC-QST-1) | Check this point with one of our partner accountants. |
 | Full-current-year meals method, later adjustment and truck-driver/charity/public-institution exceptions | Check this point with one of our partner accountants. |
 | Property/self-supply, housing rebates, change of use, emission allowances (R-QC-QST-2); return rebates, fields 211/213/214/216, VD-403.E vehicle-export rebate and cross-tax offsets | Check this point with one of our partner accountants. |
 | Quick election/revocation deadlines and history, new registrants, capital transactions, 3.4% goods route and its defined 40% numerator/period/base | Check this point with one of our partner accountants. |
@@ -210,6 +222,10 @@ For each point below, use: **Check this point with one of our partner accountant
 ## Completion checklist
 
 Reconcile the two taxes separately, preserve source documents and every original example input, identify pending classifications, prevent duplicate claims and distinguish proposed journals from authorised postings. Obtain professional review and actual human filing authority. An account login or saved workpaper is not a filing or payment receipt.
+
+## Mistakes to avoid
+
+- 8 December 2026: commercial use does not turn an NR specified-system supplier charge into an ITR. Reconcile an invoice/software rounding difference from the supported invoice and actual permitted method; do not claim the higher number by default.
 
 ## Sources
 
@@ -229,5 +245,9 @@ Completed unchanged official HTML reads from 23 November are reused; new reads r
 | Read for Act 294–295; 458.0.1–458.0.3, selected 15 October 2026 consolidation | https://www.legisquebec.gouv.qc.ca/fr/document/lc/T-0.1 | 2026-11-23 |
 | Read for Regulation 434R0.8/.11/.13/.15, selected 1 July 2026 consolidation | https://www.legisquebec.gouv.qc.ca/fr/document/rc/T-0.1,%20r.%202 | 2026-11-23; 2026-11-25; 2026-11-26 |
 | Read for Detailed form: net-tax field 209 | https://www.revenuquebec.ca/documents/en/formulaires/fpz/FPZ-2034.CD-V(2026-09).pdf | 2026-11-26 |
+
+| Read for Specified-system purchaser exclusion, TQ disclosure and direct supplier refund | https://www.revenuquebec.ca/en/businesses/consumption-taxes/gsthst-and-qst/itcs-and-itrs/ | 2026-12-08 |
+| Read for Conditional two-/one-step register rates, sales-document restriction and rounding | https://www.revenuquebec.ca/en/businesses/consumption-taxes/gsthst-and-qst/collecting-gst-and-qst/calculating-the-taxes/ | 2026-12-08 |
+| Read for Supporting-document justification and applicable-tax information | https://www.revenuquebec.ca/en/businesses/consumption-taxes/gsthst-and-qst/collecting-gst-and-qst/preparing-invoices/ | 2026-12-08 |
 
 Not yet confirmed: all applications routed to partner accountants above, including later changes affecting specialist provisions. No actual registration, election, filing, payment, refund approval or professional sign-off is inferred.
