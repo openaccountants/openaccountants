@@ -12,18 +12,19 @@
 5. `at-corporate-income-tax.md`
 6. `at-cross-border.md`
 7. `at-income-tax.md`
-8. `at-payroll-and-social-insurance.md`
-9. `at-svs-contributions.md`
-10. `at-tax-overview.md`
-11. `at-transfer-pricing.md`
-12. `at-vat-return.md`
-13. `eu-vat-base.md`
-14. `eu-vat-directive.md`
-15. `payroll-workflow-base.md`
-16. `company-formation-workflow-base.md`
-17. `transfer-pricing-workflow-base.md`
-18. `workflow-base.md`
-19. `income-tax-workflow-base.md`
+8. `at-land-register-entry-fee.md`
+9. `at-payroll-and-social-insurance.md`
+10. `at-svs-contributions.md`
+11. `at-tax-overview.md`
+12. `at-transfer-pricing.md`
+13. `at-vat-return.md`
+14. `eu-vat-base.md`
+15. `eu-vat-directive.md`
+16. `payroll-workflow-base.md`
+17. `company-formation-workflow-base.md`
+18. `transfer-pricing-workflow-base.md`
+19. `workflow-base.md`
+20. `income-tax-workflow-base.md`
 
 ## Also known as
 

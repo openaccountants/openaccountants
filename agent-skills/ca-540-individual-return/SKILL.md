@@ -8,6 +8,7 @@ metadata:
   jurisdiction: "US-CA"
   tax_year: "2026"
   last_updated: "2026-11-27"
+  reviewed_by: "Raz Gasparyan"
 ---
 
 # California Form 540 for a resident business owner – tax year 2026

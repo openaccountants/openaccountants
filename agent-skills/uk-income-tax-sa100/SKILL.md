@@ -7,7 +7,7 @@ metadata:
   openaccountants_url: "https://www.openaccountants.com/skills/uk-income-tax-sa100"
   jurisdiction: "GB"
   tax_year: "2026"
-  last_updated: "2026-11-26"
+  last_updated: "2026-12-08"
 ---
 
 # UK Income Tax for individuals: the SA100 Self Assessment return (2026-27)
@@ -69,6 +69,18 @@ These whole-pound income ranges are a quick reference with the standard allowanc
 ## The taxable base
 
 **Step 1: total income, split into three kinds.** Employment, pensions, trade and property profits are non-savings income; interest is savings income; dividends are separate. Compute profits with `uk-self-employment-sa103` and `uk-rental-sa105`. ISA interest and dividends are not taxable. HMRC splits joint-account interest equally; contact HMRC if a different split is appropriate ([interest](https://www.gov.uk/apply-tax-free-interest-on-savings); [dividends](https://www.gov.uk/tax-on-dividends)).
+
+### Pension withdrawals and State Pension
+
+Classify each payment from the provider's records: ordinary drawdown income, a pension commencement lump sum and an uncrystallised funds pension lump sum (UFPLS) have different tax rules. A one-off payment is not automatically UFPLS or tax-free cash. For an ordinary drawdown pension from a registered scheme, bring the full taxable pension into non-savings income; do not automatically deduct 25% from each drawdown withdrawal. A separately identified tax-free lump sum needs its own conditions. Check the pension accruing in the tax year and any advance/arrears timing rather than substituting the net bank receipt. [HMRC EIM75400, payment identification and taxation](https://www.gov.uk/hmrc-internal-manuals/employment-income-manual/eim75400).
+
+**Ordinary UFPLS:** establish a payment from the member's uncrystallised rights under a registered scheme's money-purchase arrangement that is not a collective money-purchase arrangement. Immediately before entitlement, the assets must still represent uncrystallised rights; the payment must not be a pension commencement lump sum or a lump sum treated as trivial commutation. For an ordinary 2026–27 access case the member has reached 55; earlier access requires an independently established ill-health or protected-age route. This ordinary profile assumes no disqualifying pension credit and no primary/enhanced protection. A pension credit from a pension already in payment when shared is disqualifying even if no tax-free cash was actually taken. Protected cases require the specific exclusions to be checked, rather than treating every protected pension as ineligible. Scheme rules and actual payment classification still govern. [HMRC PTM063300, conditions and exclusions](https://www.gov.uk/hmrc-internal-manuals/pensions-tax-manual/ptm063300).
+
+For a qualifying UFPLS, calculate its tax-free amount as the **lowest of 25% of the gross lump sum, available lump sum allowance and available lump sum-and-death-benefit allowance**. The rest is pension income: normally 75%, plus any excess of the first 25% over that permitted maximum. Obtain the provider's allowance history; unused allowances cannot be inferred from this withdrawal alone. The taxable part is subject to PAYE. This is not a flat 75% tax rate or a fresh 25% exemption for State Pension or ordinary drawdown income. [HMRC PTM063300, taxation](https://www.gov.uk/hmrc-internal-manuals/pensions-tax-manual/ptm063300).
+
+**State Pension:** include the relevant year's taxable State Pension together with taxable private pensions and other income before applying the individual's allowances and rates. It is paid without tax deducted, which does not make it exempt. Tax is usually collected through employment/private-pension PAYE where available; someone with State Pension as their only income who owes tax normally receives a Simple Assessment bill. A person already sending Self Assessment must include State and private pension income. Reconcile actual PAYE/P60 amounts as payments against the annual liability, not as the final rate on a withdrawal. Large withdrawals can move income into higher bands. [HMRC taxable pensions](https://www.gov.uk/tax-on-pension/taxed); [how tax is paid](https://www.gov.uk/tax-on-pension/how-your-tax-is-paid).
+
+Actual scheme/payment status, available allowances and protections, age/ill-health entitlement, pension-credit origin, tax-year timing, residence and Scottish/Welsh status must be established. Death benefits, unauthorised/overseas payments, special deferral/arrears, protection calculations and contribution/MPAA charges remain separate non-usable outcomes where unresolved; this section does not select a withdrawal strategy or award scheme benefits.
 
 **Step 2: reliefs deducted from income.** Deduct only reliefs to which the individual is entitled, such as eligible trading losses or pension payments made gross without prior relief. Do not deduct net-pay pension contributions twice. Eligibility, limits, loss ordering and unusual allowance allocation: Check this point with one of our partner accountants.
 
@@ -247,6 +259,9 @@ These compact cases retain the earlier Guide's numbers and years. Assume ordinar
 
 | Source and purpose | URL | Read on |
 |---|---|---|
+| Registered pension/drawdown identification, taxable pension accrual and PAYE; visible public clauses only | https://www.gov.uk/hmrc-internal-manuals/employment-income-manual/eim75400 | 2026-12-08 |
+| UFPLS authorised-payment conditions/exclusions and25%/available-allowance taxation | https://www.gov.uk/hmrc-internal-manuals/pensions-tax-manual/ptm063300 | 2026-12-08 |
+| State/private pension taxable income and collection/SA distinction | https://www.gov.uk/tax-on-pension/taxed; https://www.gov.uk/tax-on-pension/how-your-tax-is-paid | 2026-12-08 |
 | FA 2026 ss.2-4: current main, savings and dividend rates | https://www.legislation.gov.uk/ukpga/2026/11/section/4 | 2026-11-26 |
 | FA 2026 s.9: starting savings band freeze | https://www.legislation.gov.uk/ukpga/2026/11/section/9 | 2026-11-26 |
 | FA 2026 s.10: allowance/basic-limit freeze | https://www.legislation.gov.uk/ukpga/2026/11/section/10 | 2026-11-26 |
@@ -294,4 +309,4 @@ Not yet confirmed: none within the conditional computations above. Referred spec
 
 ## Today's figures and who stands behind this skill
 
-This file is an AI skill (tax rules your AI follows) from OpenAccountants, copied on 2026-11-26. Rates, thresholds and deadlines change. For the current version of this skill, its official sources and the named accountant (if any) who stands behind it, call `get_skill` with slug `uk-income-tax-sa100` on the OpenAccountants connector (https://www.openaccountants.com/connect), or read https://www.openaccountants.com/skills/uk-income-tax-sa100. If neither is available, confirm every figure against the official source pages cited above before relying on it.
+This file is an AI skill (tax rules your AI follows) from OpenAccountants, copied on 2026-12-08. Rates, thresholds and deadlines change. For the current version of this skill, its official sources and the named accountant (if any) who stands behind it, call `get_skill` with slug `uk-income-tax-sa100` on the OpenAccountants connector (https://www.openaccountants.com/connect), or read https://www.openaccountants.com/skills/uk-income-tax-sa100. If neither is available, confirm every figure against the official source pages cited above before relying on it.
