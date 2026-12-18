@@ -4,7 +4,7 @@ description: "Use this skill whenever asked about Malta income tax for self-empl
 version: 2.4
 jurisdiction: MT
 tax_year: 2026
-last_updated: 2026-11-26
+last_updated: 2026-12-04
 depends_on:
   - income-tax-workflow-base
 category: international
@@ -54,7 +54,7 @@ Marital and family status is tested "in the year immediately preceding the year 
 6. **Pick the rate table** for the basis year and status, then apply: chargeable income × rate − subtraction. A table does not apply unless every one of its conditions is met.
 7. **Credit tax already paid.** This means FSS tax deducted by employers, provisional tax, and part-time tax paid on income the person opted to declare. The balance is due on the tax settlement date, normally the individual return date; article 12 electors have the prescribed notice-based settlement rule, and companies are outside this Guide.
 8. **File the return** by 30 June of the year of assessment. Pay the final taxes and file their statements by their own dates, most of them 30 April.
-9. **Add interest and additional tax** for anything late. For tax due on/after 31 August 2022, interest is 0.6% per month or part capped at tax, subject to article 44(2B) exceptions (specified FSS collection direction, additional tax, mutual-agreement procedure) ([ITMA art. 44(2A)](https://legislation.mt/getpdf/69c65a5c7da36921dcc4f04b)). Late-return additional tax follows Table A ([ITA art. 56(12)(c) and Schedule, item 2](https://legislation.mt/getpdf/69d8a9187da37f0580d5140c)).
+9. **Add interest and additional tax** for anything late. For tax payable on 31 August 2022 or a later date, late-payment interest is 0.6% for every month or part month, and the total interest is capped at the tax ([ITMA art. 44(2A)](https://legislation.mt/eli/cap/372/eng), third proviso; [S.L. 372.28 rule 2](https://legislation.mt/eli/sl/372.28/eng); [MTCA tax return cycle](https://mtca.gov.mt/personal-tax/individual/tax-return-cycle), which states the rate from 1 September 2022 as 0.6% per month). The same article's earlier proviso set 0.75% per month for a period commencing on or after 1 January 2009, and allowed the Minister to prescribe a lower rate from 1 January 2014. That 0.75% proviso is the historical rate. It is not the rate for tax payable on or after 31 August 2022. A separate 0.75% a month is additional tax on an omission corrected after an enquiry notice and before assessment (ITA Schedule, items 5–9). That charge is not late-payment interest, and no interest runs on it. Article 44(2B) still excepts a specified FSS collection direction, additional tax, and a mutual-agreement procedure. Late-return additional tax follows Table A ([ITA art. 56(12)(c) and Schedule, item 2](https://legislation.mt/getpdf/69d8a9187da37f0580d5140c)).
 10. **Set up next year's provisional tax.** The benchmark comes from the specified benchmark year, normally the basis year two years before the payment year. Ordinary payments 20%/30%/50% are due 30 April/31 August/21 December, rounded to nearest euro. Increased benchmarks need cumulative catch-up, and a late benchmark return can revise earlier instalments. A reduction requires a prescribed statement by the relevant instalment date, with underestimation consequences. See `mt-estimated-tax`. ([P.T. Rules](https://legislation.mt/getpdf/62220f5fe3d8c541c4ac85d4))
 
 Order matters. If you apply the rate table before removing final-tax income, that income is taxed twice. If you pick a table without checking nationality and custody, the tax can be understated.
@@ -378,7 +378,7 @@ expected:
 | Part-time self-employed tax | 30 April after the basis year | ITMA art. 42(4)(a) |
 | 15% rental tax | 30 April after the basis year | ITMA art. 42(4)(c) |
 | Provisional tax | 30 April, 31 August and 21 December of the basis year | S.L. 372.18 rule 4 |
-| Interest on late tax | 0.6% for each month or part month, where the tax was payable on or after 31 August 2022; capped at the tax | ITMA art. 44(2A) |
+| Interest on late tax | 0.6% for each month or part month, where the tax was payable on or after 31 August 2022; capped at the tax. The 0.75% figure in article 44(2A) is the proviso for periods from 1 January 2009, before this rule. The 0.75% a month in the ITA Schedule is additional tax on an omission after an enquiry notice, not this interest | [ITMA art. 44(2A)](https://legislation.mt/eli/cap/372/eng); [S.L. 372.28 rule 2](https://legislation.mt/eli/sl/372.28/eng); [MTCA tax return cycle](https://mtca.gov.mt/personal-tax/individual/tax-return-cycle) |
 | Late return, individuals (Table A) | €10 within 6 months; €50 within 12; €100 within 18; €150 within 24; €200 within 36; €300 within 48; €400 within 60; €500 after 60 months | ITA Schedule, item 2 |
 | Omission from a return | 1.5% a month of endangered tax, capped at 60 times the applicable monthly rate. Fully remitted if corrected within 12 months of the return date and before an enquiry notice. Otherwise 0.1% a month if corrected before an enquiry notice, or 0.75% a month after the notice but before assessment. No interest runs on this additional tax | ITA Schedule, items 5-9 |
 

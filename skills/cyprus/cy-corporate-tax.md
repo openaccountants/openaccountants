@@ -5,7 +5,7 @@ version: 0.3
 type: computation
 jurisdiction: CY
 tax_year: 2026
-last_updated: 2026-11-14
+last_updated: 2026-12-04
 category: international
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
@@ -83,6 +83,14 @@ Start from the profit in the financial statements and adjust:
 | Extensions | The Council of Ministers may extend filing or payment dates by decree; the Commissioner may announce a later filing date, in which case no late-filing charge applies | Article 5(1A), second proviso; article 50A(a) proviso |
 
 The return is filed electronically with the Tax Department. Check the Tax Department's current announcements for any extension before the deadline.
+
+For a company and tax year 2026 these are three different dates.
+
+- Provisional tax is paid in the tax year itself: one half on 31 July 2026 and one half on 31 December 2026. A company incorporated or becoming resident after 30 June pays the whole estimate on 31 December 2026.
+- The self-assessment balance, with the IR4, is due on 31 January 2028. Interest on that balance runs from 1 February 2028.
+- 1 August of the following year is the final-payment rule for tax year 2025 and earlier. For tax year 2025 that date was 1 August 2026. The Assessment and Collection of Taxes Law, as amended by Law 243(I)/2025 from 1 January 2026, moves the company self-assessment balance to 31 January of the second year after the tax year.
+
+Law text: [Assessment and Collection of Taxes Law, articles 5(1A), 24, 38 and 39](https://www.cylaw.org/nomoi/enop/non-ind/1978_1_4/full.html). On 4 December 2026 https://www.tax.gov.cy returned an error page, so these dates are taken from that consolidated statute, which the Tax Department administers, rather than from a live department notice.
 
 ## Penalties and interest
 
