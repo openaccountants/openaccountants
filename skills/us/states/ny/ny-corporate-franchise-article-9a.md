@@ -52,14 +52,6 @@ For ordinary eligible corporations combine a unitary business with more than 50%
 
 ### Rates, bands and thresholds
 
-Under [§210](https://www.nysenate.gov/legislation/laws/TAX/210) take the highest of these three amounts before credits.
-
-- For general corporations use 6.5% through exactly $5 million of final apportioned business income base. For tax years beginning 2021–29, above that threshold apply 7.25% to the **whole base**.
-- Apply 0.1875% to apportioned business capital in 2021–29, capped at $5 million for general corporations. The statutory general rate becomes zero for years starting January 1, 2030 or later. Reconcile assets excluding own stock and investment capital, subtract eligible liabilities once and add back failed investment holdings. [Part 4](https://www.tax.ny.gov/forms/html-instructions/2026/ct/ct3i-2026.htm).
-- Use the minimum by New York receipts below. For combined tax compare the agent minimum with the two combined taxes and then **add** each other taxable member’s minimum. [§210-C](https://www.nysenate.gov/legislation/laws/TAX/210-C).
-
-For full-year 2026 use the first inclusive upper bound reached. The preferred column covers qualified New York manufacturers and qualified emerging technology companies (QETCs).
-
 | NY receipts up to | Ordinary | Preferred | Source |
 |---|---|---|---|
 | $100,000 | $25 | $19 | [CT-3](https://www.tax.ny.gov/forms/html-instructions/2026/ct/ct3i-2026.htm) |
@@ -74,6 +66,14 @@ For full-year 2026 use the first inclusive upper bound reached. The preferred co
 | $500,000,000 | $50000 | $3750 | [CT-3](https://www.tax.ny.gov/forms/html-instructions/2026/ct/ct3i-2026.htm) |
 | $1,000,000,000 | $100000 | $3750 | [CT-3](https://www.tax.ny.gov/forms/html-instructions/2026/ct/ct3i-2026.htm) |
 | Above $1 billion | $200000 | $3750 | [CT-3](https://www.tax.ny.gov/forms/html-instructions/2026/ct/ct3i-2026.htm) |
+
+Under [§210](https://www.nysenate.gov/legislation/laws/TAX/210) take the highest of these three amounts before credits.
+
+- For general corporations use 6.5% through exactly $5 million of final apportioned business income base. For tax years beginning 2021–29, above that threshold apply 7.25% to the **whole base**.
+- Apply 0.1875% to apportioned business capital in 2021–29, capped at $5 million for general corporations. The statutory general rate becomes zero for years starting January 1, 2030 or later. Reconcile assets excluding own stock and investment capital, subtract eligible liabilities once and add back failed investment holdings. [Part 4](https://www.tax.ny.gov/forms/html-instructions/2026/ct/ct3i-2026.htm).
+- Use the minimum by New York receipts above. For combined tax compare the agent minimum with the two combined taxes and then **add** each other taxable member’s minimum. [§210-C](https://www.nysenate.gov/legislation/laws/TAX/210-C).
+
+For the full-year 2026 table above use the first inclusive upper bound reached. The preferred column covers qualified New York manufacturers and qualified emerging technology companies (QETCs).
 
 ### Boundary and exception table
 
