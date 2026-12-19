@@ -1,10 +1,10 @@
 ---
 name: ny-sales-tax
-description: New York State and local sales and use tax for 2026 (Tax Law Articles 28 and 29). Registration and the Certificate of Authority, economic nexus (more than $500,000 and more than 100 sales of goods delivered into New York in the preceding four sales tax quarters, counting marketplace sales), the 4% state rate plus local rates and the 0.375% MCTD tax (New York City 8.875%), destination sourcing, what is taxable (clothing under $110 per item, food, prewritten software and SaaS, information services, enumerated services), marketplace providers, use tax, resale and exemption certificates (ST-120), filing frequency (ST-100, ST-101, ST-809, ST-810, PrompTax), due dates 20 days after each period, the vendor collection credit and penalties. Trigger on "New York sales tax", "NY sales tax", "NYC sales tax", "Certificate of Authority", "ST-100", "ST-120", "New York clothing exemption", "New York nexus", "SaaS sales tax New York". New York only.
-version: "3.1"
+description: New York State and local sales and use tax for 2026 (Tax Law Articles 28 and 29). Registration and the Certificate of Authority, economic nexus (more than $500,000 and more than 100 sales of goods delivered into New York in the preceding four sales tax quarters, counting marketplace sales), the 4% state rate plus local rates and the 0.375% MCTD tax (New York City 8.875%), destination sourcing, what is taxable (clothing under $110 per item, food, prewritten software and SaaS, information services, enumerated services), marketplace providers, use tax, resale and exemption certificates (ST-120), filing frequency (ST-100, ST-101, ST-809, ST-810, PrompTax), ordinary due dates adjusted for weekends and holidays, the vendor collection credit and penalties. Trigger on "New York sales tax", "NY sales tax", "NYC sales tax", "Certificate of Authority", "ST-100", "ST-120", "New York clothing exemption", "New York nexus", "SaaS sales tax New York". New York only.
+version: "3.2"
 jurisdiction: US-NY
 tax_year: 2026
-last_updated: 2026-11-14
+last_updated: 2026-12-19
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
 domain: vat-gst
@@ -15,7 +15,7 @@ type: situation-rules
 
 > **Source-cited draft.** Built from the Tax Department's sales tax rates page, Publications 718, 718-C and 750, its nexus page and Tax Bulletins ST-122, ST-128, ST-175, ST-240, ST-275, ST-283, ST-360, ST-740, ST-805, ST-910 and ST-925, TSB-M-10(7)S, TSB-M-19(2.1)S and Form ST-120, read on 2026-11-13. No accountant has reviewed it. All outputs must be reviewed by a qualified tax professional before filing.
 
-**Answer first.** New York sales tax is the **4%** state rate plus the local rate for the delivery address, plus **0.375%** in the MCTD (New York City and Dutchess, Nassau, Orange, Putnam, Rockland, Suffolk and Westchester counties). New York City is **8.875%**. A seller with no place of business or representatives in New York must register once, in the four most recent sales tax quarters, it **both** had more than **USD 500,000** of receipts from goods delivered into New York **and** made more than **100** such sales, counting marketplace, exempt and resale sales. Sales tax quarters run March to May, June to August, September to November and December to February, and every return is due **20 days** after its period ends. Clothing and footwear under **USD 110** an item is exempt from the state tax everywhere and from local tax only where the locality has elected it (New York City has). Prewritten software, including SaaS, is taxable; grocery food and prescription and over-the-counter drugs are exempt.
+**Answer first.** New York sales tax is the **4%** state rate plus the local rate for the delivery address, plus **0.375%** in the MCTD (New York City and Dutchess, Nassau, Orange, Putnam, Rockland, Suffolk and Westchester counties). New York City is **8.875%**. For a remote seller without another New York connection, presume registration is required once, in the four most recent sales tax quarters, it **both** had more than **USD 500,000** of receipts from goods delivered into New York **and** made more than **100** such sales, counting marketplace, exempt and resale sales. Sales tax quarters run March to May, June to August, September to November and December to February, and ordinary returns are due **20 days** after each period, moving to the next business day for weekends and legal holidays. Clothing and footwear under **USD 110** an item is exempt from the state tax everywhere and from local tax only where the locality has elected it (New York City has). The ordinary rules tax prewritten software licenses, including remote access, and exempt qualifying grocery food and medicines for people.
 
 ## Scope and who this is for
 
@@ -34,7 +34,7 @@ type: situation-rules
 - What does it sell? Goods, clothing or footwear (price per item), food or drinks (and how they are sold), prewritten software or SaaS, custom software, information or data services, or services to goods or buildings?
 - Where does the customer take delivery? The delivery address decides the local rate, whether the 0.375% MCTD tax applies, and whether the local clothing exemption applies ([rates page](https://www.tax.ny.gov/bus/st/rates.htm)).
 - What filing frequency has the Tax Department assigned: annual, quarterly, part-quarterly (monthly) or PrompTax? What were its taxable receipts in the last quarter?
-- Does it hold a properly completed ST-120 (or other exemption certificate) for every sale made without tax?
+- Which sales are exempt for all buyers? For sales relying on a certificate, is the correct document complete and on file?
 - Has it used anything in New York bought without New York tax, and were any returns filed or paid late?
 
 ## The method, step by step
@@ -62,22 +62,22 @@ type: situation-rules
 | Late return with no tax due | USD 50 | [TB-ST-805](https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/sales_and_use_tax_penalties.htm) |
 | Late return or payment: first month / each further month / maximum | 10% / 1% / 30% of the tax due (not less than USD 50 for a late return) | [TB-ST-805](https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/sales_and_use_tax_penalties.htm) |
 
-Rates are set by each county, city and school district. Look up every delivery address with the Tax Department's Jurisdiction/Rate Lookup By Address or Publication 718 (effective 1 March 2025); never use ZIP codes. The Department's locality rate change notices list no change for 2026 ([locality rate change notices](https://www.tax.ny.gov/forms/locality_rate_changes.htm)).
+Local rates vary by taxing jurisdiction. Look up every delivery address with the Tax Department's Jurisdiction/Rate Lookup By Address or Publication 718 (effective 1 March 2025); never use ZIP codes. The latest change in the Department’s locality notice list at this review was Suffolk County in 2025 ([locality rate change notices](https://www.tax.ny.gov/forms/locality_rate_changes.htm)).
 
 ### Steps
 
-1. **Decide whether the business must register.** It must register if it sells taxable goods or services and has a place of business in New York, solicits there through employees, contractors or other representatives, solicits by catalog with some other connection to New York, regularly delivers (at least 12 times a year) in its own vehicles, or passes the economic test: in the immediately preceding four sales tax quarters, gross receipts from goods delivered into New York **exceeded $500,000 and** it made **more than 100** such sales ([nexus page](https://www.tax.ny.gov/pubs_and_bulls/publications/sales/nexus.htm)). Both parts are needed.
-2. **Get the Certificate of Authority first.** Apply at least 20 days before starting business, through New York Business Express. No taxable sale may be made until the certificate has arrived ([TB-ST-360](https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/how_to_register_for_nys_sales_tax.htm)).
+1. **Decide whether the business must register.** It must register if it sells taxable goods or services and has a place of business in New York, solicits there through employees, contractors or other representatives, solicits by catalog with some other connection to New York, regularly delivers (at least 12 times a year) in its own vehicles, or passes the economic test: in the immediately preceding four sales tax quarters, gross receipts from goods delivered into New York **exceeded $500,000 and** it made **more than 100** such sales ([nexus page](https://www.tax.ny.gov/pubs_and_bulls/publications/sales/nexus.htm)). Both parts are needed for that presumption. Under [Tax Law §1101(b)(8)](https://www.nysenate.gov/legislation/laws/TAX/1101), a seller can rebut it by demonstrating to the Commissioner’s satisfaction that the statutory thresholds cannot reasonably be expected in the next four quarters. Refer disputed cases and follow the registration timetable unless that showing succeeds.
+2. **Get the Certificate of Authority first.** For a regular start-up, apply at least 20 days before starting business through New York Business Express. Use the separate economic-nexus timetable below for a remote seller newly crossing the thresholds. No taxable sale may be made until the certificate has arrived ([TB-ST-360](https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/how_to_register_for_nys_sales_tax.htm)).
 3. **Classify each sale.** Goods are taxable unless an exemption applies. Services are exempt unless the law lists them ([TB-ST-175](https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/do_i_need_to_register_for_sales_tax.htm)). Use the boundary tables below.
 4. **Find the rate for the delivery address.** Take the 4% state rate plus the local rate, including the 0.375% MCTD tax where it applies. Use the Tax Department's Jurisdiction/Rate Lookup By Address or Publication 718 ([rates page](https://www.tax.ny.gov/bus/st/rates.htm)). Do not use ZIP codes.
-5. **Hold a valid certificate** for every sale made without tax: in hand within 90 days, properly completed, and accepted in good faith ([ST-120](https://www.tax.ny.gov/pdf/current_forms/st/st120_fill_in.pdf)).
+5. **Identify the reason for exemption.** A sale [exempt for all purchasers](https://www.tax.ny.gov/bus/st/subject.htm) needs no certificate. For an otherwise taxable sale relying on a certificate, obtain the correct, completed form in good faith within 90 days of delivery or performance ([ST-120](https://www.tax.ny.gov/pdf/current_forms/st/st120_fill_in.pdf)).
 6. **Accrue use tax** on taxable purchases used in New York that were not taxed ([TB-ST-910](https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/use_tax_for_businesses.htm)).
-7. **File every period, even with no sales,** no later than 20 days after the period ends, and pay in full. The vendor collection credit is only available on quarterly and annual returns that are filed on time and paid in full ([TB-ST-275](https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/filing_requirements_for_sales_and_use_tax_returns.htm)).
+7. **File every period, even with no sales,** and pay by the adjusted due date below. The vendor collection credit is only available on quarterly and annual returns that are filed on time and paid in full ([TB-ST-275](https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/filing_requirements_for_sales_and_use_tax_returns.htm)).
 
 ### Rates, nexus and filing frequency in detail
 
 - **The MCTD** is New York City and the counties of Dutchess, Nassau, Orange, Putnam, Rockland, Suffolk and Westchester ([Publication 718-C](https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf)). The combined rates Publication 718 shows for those places already include the MCTD tax.
-- **Where to find local rates.** Publication 718 (effective 1 March 2025) lists the combined rate and reporting code for every county and taxing city. The Tax Department says to identify customer location by its reporting codes, not ZIP codes, because postal zones usually do not match political boundaries and ZIP codes lead to inaccurate reporting. Its locality rate change notices list no change for 2026 ([locality rate change notices](https://www.tax.ny.gov/forms/locality_rate_changes.htm)). Check them again before relying on a rate for a later period.
+- **Where to find local rates.** Publication 718 (effective 1 March 2025) lists the combined rate and reporting code for every county and taxing city. The Tax Department says to identify customer location by its reporting codes, not ZIP codes, because postal zones usually do not match political boundaries and ZIP codes lead to inaccurate reporting. The latest listed notice is ST-25-1 ([locality rate change notices](https://www.tax.ny.gov/forms/locality_rate_changes.htm)). Check them again before relying on a rate for a later period.
 - **Example used in the worked cases.** Publication 718 shows Albany County at a combined 8% (reporting code 0181). New York City is shown as 8⅞.
 
 #### Economic nexus ([nexus page](https://www.tax.ny.gov/pubs_and_bulls/publications/sales/nexus.htm); [TB-ST-175](https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/do_i_need_to_register_for_sales_tax.htm))
@@ -100,12 +100,12 @@ The test covers sales of goods (tangible personal property, which includes prewr
 
 | Frequency | Who | Return and period | Due |
 | --- | --- | --- | --- |
-| Annual | Owes $3,000 or less in tax during an annual filing period. New registrants who expect to collect no tax and describe themselves as a manufacturer or wholesaler start as annual filers | ST-101, 1 March to 28/29 February | 20 March |
+| Annual | Assigned annual filing at $3,000 or less due for an annual period. New registrants whose main business is manufacturing or wholesaling, with no retail sales and no expected sales or use tax to pay or collect, start as annual filers | ST-101, 1 March to 28/29 February | 20 March |
 | Quarterly | Everyone else. Taxable receipts, purchases subject to use tax, rents and amusement charges below $300,000 in the previous quarter, and not notified as an annual filer | ST-100, the four sales tax quarters | 20 days after the quarter ends: 20 June, 20 September, 20 December, 20 March |
-| Part-quarterly (monthly) | Those items total $300,000 or more in a quarter. Monthly filing starts with the first month of the next sales tax quarter | ST-809 (return for part-quarterly filers) and ST-810 (quarterly return for part-quarterly filers) | 20 days after each month or quarter |
-| PrompTax | Sales and use tax liability of more than $500,000 for the June 1 to May 31 period immediately preceding the previous June 1 to May 31. The Tax Department notifies participants by mail ([PrompTax](https://www.tax.ny.gov/bus/prompt/)) | Electronic payments; ST-810 must be filed through Sales Tax Web File | Three business days following the 22nd of the month; if that falls on a Saturday, Sunday or legal holiday, the next business day ([PrompTax sales and use tax](https://www.tax.ny.gov/bus/prompt/sales_tax/stpthome.htm)) |
+| Part-quarterly (monthly) | Those items total $300,000 or more in a quarter. Monthly filing starts with the first month of the next sales tax quarter | ST-809 (return for part-quarterly filers) and ST-810 (quarterly return for part-quarterly filers) | 20 days after each month or quarter, adjusted as below |
+| PrompTax | Sales and use tax liability of more than $500,000 for the June 1 to May 31 period immediately preceding the previous June 1 to May 31. The Tax Department notifies participants by mail ([PrompTax](https://www.tax.ny.gov/bus/prompt/)) | Electronic payments, with initiation deadlines by payment method. File ST-810 through Sales Tax Web File | Three business days following the 22nd of the month; if that falls on a Saturday, Sunday or legal holiday, the next business day ([PrompTax sales and use tax](https://www.tax.ny.gov/bus/prompt/sales_tax/stpthome.htm)) |
 
-- **Moving between frequencies.** These moves are not automatic: the Tax Department may reclassify a quarterly filer as annual if tax for the four most recently filed quarters is $3,000 or less, and may reclassify an annual filer as quarterly (from the next quarter) if tax in the annual period exceeds $3,000. It notifies each change. A monthly filer stays monthly until taxable sales are less than $300,000 each quarter for four consecutive quarters, and may then ask to return to quarterly.
+- **Moving between frequencies.** For annual and quarterly reassignment, wait for notice. The Tax Department may reclassify a quarterly filer as annual if tax for the four most recently filed quarters is $3,000 or less, and may reclassify an annual filer as quarterly (from the next quarter) if tax in the annual period exceeds $3,000. It notifies each change. A monthly filer stays monthly until taxable sales and purchases subject to tax total less than $300,000 each quarter for four consecutive quarters, and may then ask to return to quarterly.
 - **E-file mandate.** A vendor must Web File if it prepares its own returns without a professional, uses a computer to do so (or is under the corporation tax e-file mandate), and has broadband.
 
 ## Boundary and exception table
@@ -135,7 +135,7 @@ The exemption is year-round (TB-ST-122 cites TSB-M-06(6)S, "Year-Round Sales and
 | Hot or cold coffee or tea served in a cup | Taxable |
 | Milk and dairy drinks, 70%-100% non-carbonated fruit juice, vegetable juice, unheated coffee and tea products | Exempt |
 | Food and drink sold by restaurants, bars and similar establishments | Taxable ([TB-ST-175](https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/do_i_need_to_register_for_sales_tax.htm)) |
-| Prescription **and** nonprescription (over-the-counter) drugs and medicines for people | Exempt |
+| Prescription **and** nonprescription medicines for internal or external use in people to diagnose, cure, treat or prevent illness or disease | Exempt |
 | Dietary foods | "Most dietary foods are not taxable" (TB-ST-283; details in TB-ST-160) |
 
 ### Prewritten software, SaaS and custom software ([TB-ST-128](https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/computer_software.htm))
@@ -144,11 +144,11 @@ The exemption is year-round (TB-ST-122 cites TSB-M-06(6)S, "Year-Round Sales and
 | --- | --- |
 | Prewritten (canned) software, on a disk, by download, or "by remote access" | Taxable as goods. SaaS is a license to remotely access software, and "is subject to state and local sales tax" |
 | Where remote-access software is taxed | "the location from which the purchaser uses or directs the use of the software". If users are both in and outside New York, collect on "the portion of the receipt attributable to the users located in New York" |
-| Custom software designed to one purchaser's specifications | Not taxable. It becomes taxable if later sold or transferred to someone else, except a transfer to a member of the purchaser's affiliated group of corporations, or to a partnership in which the group has at least a 50% interest, unless the transfer is part of a tax-avoidance plan, or the software is prewritten software available to be sold to customers in the ordinary course of business |
+| Custom software designed to one purchaser's specifications | Not taxable. It becomes taxable if later sold or transferred to someone else, except a transfer to a member of the purchaser's affiliated group of corporations, or to a partnership in which the group has at least a 50% interest in capital or profits, unless the transfer has tax avoidance or evasion as its principal purpose, or the software is prewritten software available to be sold to customers in the ordinary course of business |
 | Prewritten software modified for one purchaser | Taxable, but a reasonable, separately stated charge for the modification is not |
 | Training, consulting, installing, programming, repairing | Exempt. When sold with prewritten software they are exempt only if the charge is reasonable and separately stated on the invoice |
 | Maintenance agreement including upgrades | All taxable, unless the non-taxable elements are reasonable, separately stated in the agreement, and billed separately |
-| Software used directly and predominantly in production for sale, or in research and development | Exempt with Form ST-121 |
+| Software used directly and predominantly in production of tangible goods for sale or directly and predominantly in research and development | Exempt with Form ST-121 |
 
 ### Information services ([TSB-M-10(7)S](https://www.tax.ny.gov/pdf/memos/sales/m10_7s.pdf))
 
@@ -185,35 +185,40 @@ Other exemptions in the TB-ST-740 chart: newspapers and qualified periodicals (n
   - it holds a properly completed Form ST-150, received in good faith, or the provider's publicly available agreement contains the required collection statement; and
   - any under-collection was not caused by incorrect or insufficient information from the seller.
   
-  This relief does not apply where seller and provider are affiliated (an ownership interest of more than five percent).
+  This relief does not apply where seller and provider are affiliated (more than five percent ownership directly or indirectly, including qualifying common ownership under the memo).
 - **Still the seller's job.** Direct sales outside the marketplace, and facilitated sales that are not sales of goods (for example, hotel occupancy or admissions).
 
 ### Use tax ([TB-ST-910](https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/use_tax_for_businesses.htm))
 
-A business owes use tax when it uses taxable goods or services in New York and no New York sales tax was paid: for example goods bought out of state or online from a seller that did not collect, purchases on an Indian reservation, goods used in a different local taxing jurisdiction in the state from where they were bought or delivered, and goods taken from inventory or made for its own use. Taxable services bought out of state and used in New York, such as information services, are included. The tax is based on the cost including shipping and handling, at the rate for the place of use. A registered vendor reports it as "purchases subject to tax" on its sales tax return ([TB-ST-275](https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/filing_requirements_for_sales_and_use_tax_returns.htm)).
+Check use tax on taxable property and services used in New York when sales tax was missing or insufficient, for example goods bought out of state or online from a seller that did not collect, purchases on an Indian reservation, goods used in a different local taxing jurisdiction in the state from where they were bought or delivered, and goods taken from inventory or made for its own use. Taxable services bought out of state and used in New York, such as information services, are included. For ordinary purchases, include the seller’s shipping and handling. Use the rate at delivery or the higher rate at the place of use. If a lower New York local rate was collected, pay the difference. Check reciprocal credit eligibility separately for taxes paid elsewhere.
+
+- For items made by the business, first check whether it sells similar items in the ordinary course. If so, use the selling price for similar items or the average price charged if there is no catalog price or price list. Use material cost including supplier shipping if similar items are not offered for sale or if the item is used solely in business operations on the business’s own premises and remains tangible personal property.
+- For property or services used outside the state for more than six months first, use the lower of purchase price and fair market value at entry. For tangible property brought in for contract work for less than six months, fair rental value for the period of use is an option if the property is neither consumed completely nor incorporated into New York realty.
+
+A vendor registered or required to register reports purchases or uses subject to tax on its sales and use tax return ([TB-ST-275](https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/filing_requirements_for_sales_and_use_tax_returns.htm)).
 
 ### Resale and exemption certificates ([ST-120](https://www.tax.ny.gov/pdf/current_forms/st/st120_fill_in.pdf); [TB-ST-240](https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/exemption_certificates_for_sales_tax.htm))
 
-- **Who may issue ST-120.** A purchaser that holds a valid New York Certificate of Authority and is buying goods (other than motor fuel) or services to resell. An out-of-state business that is not required to register in New York may also issue it, if it is registered for sales tax or VAT where it is based (or is based where no registration is required), and only for goods delivered by the seller to the purchaser's customer or to an unaffiliated New York fulfillment service provider, or delivered in New York but resold from a business located outside the state. Contractors cannot use ST-120: they use ST-120.1 or a direct payment permit.
+- **Who may issue ST-120.** A purchaser that holds a valid New York Certificate of Authority and is buying goods (excluding motor fuel and diesel motor fuel) or services to resell. An out-of-state business neither registered nor required to register in New York may also issue it, if it is registered for sales tax or VAT where it is based (or is based where no registration is required), and only for resale goods other than motor or diesel motor fuel delivered by the seller to the purchaser's customer or to an unaffiliated New York fulfillment service provider, or delivered in New York but resold from a business located outside the state. Contractors cannot use ST-120: they use ST-120.1 when eligible, provide direct payment permit AU-297 or pay tax at purchase.
 - **Seller protection: all three conditions.** The seller is protected only if the certificate was:
   1. accepted in good faith;
-  2. in the seller's possession within 90 days of the transaction; and
+  2. in the seller's possession within 90 days of delivery of the property or performance of the service; and
   3. properly completed, with every required entry made.
 - **Good faith** means the seller had no knowledge that the certificate was false or fraudulent, and used "reasonable ordinary due care" in accepting it. A seller that knew the purchase was not for an exempt purpose is liable.
 - **After 90 days.** If the certificate arrives late, the seller and the purchaser both carry the burden of proving the sale was exempt, and more documents may be needed. A certificate received on time but incomplete is accepted if the gap is fixed within a reasonable period.
 - **Other states' certificates** "are not valid to claim exemption from New York State and local sales and use tax." Most sellers must themselves hold a Certificate of Authority to accept exemption certificates.
-- **Records.** Link each exempt invoice to its certificate. Keep the certificate for at least three years after the due date of the return it relates to, or the date that return was filed, if later. A sale without a valid certificate is treated as a taxable retail sale.
-- **Misuse.** A purchaser who misuses the certificate faces a penalty equal to 100% of the tax due, $50 for each fraudulent certificate issued, possible felony prosecution, and revocation of its Certificate of Authority.
+- **Records.** Link each exempt invoice to its certificate. Keep the certificate for at least three years after the due date of the return it relates to, or the date that return was filed, if later. Where certificate protection is needed and the document is missing, collect tax unless another basis for exemption is established.
+- **Misuse.** A purchaser who fraudulently issues the certificate to evade tax faces a penalty equal to 100% of the tax due, $50 for each fraudulent certificate issued, possible felony prosecution, and possible revocation of its Certificate of Authority if required to register.
 
 ### Common errors to avoid
 
-- Apply the USD 110 clothing test per item, never per transaction: a USD 109 shirt and a USD 115 jacket in one sale are exempt and taxable respectively.
+- Apply the USD 110 clothing test per item, never per transaction: a USD 109 shirt and a USD 115 jacket in one sale are exempt and taxable respectively for state tax. Apply the local election separately.
 - Never use calendar quarters: New York sales tax quarters start on 1 March.
-- Never accept another state's resale certificate or a Streamlined Sales Tax certificate: New York is not a Streamlined member and out-of-state certificates "are not valid".
+- Use New York’s designated documents. Another state’s resale certificate cannot establish New York exemption. Do not rely on a Streamlined membership assumption.
 - Never apply only one half of the nexus test: both the receipts and the sales count must be passed.
-- Never treat SaaS as nontaxable, or restaurant food and drink (including bottled water) as exempt.
+- Check whether SaaS grants use of prewritten software and whether a specific exemption applies. Include ordinary restaurant food and beverages, including bottled water.
 - Never assume the clothing exemption applies to local tax everywhere: check Publication 718-C.
-- Never treat over-the-counter drugs for people as taxable: they are exempt, like prescription drugs.
+- Apply the human medicine test above to both prescription and over-the-counter items.
 - Never leave marketplace sales out of the seller's own nexus count.
 - Sales delivered outside New York State are exempt; a sale picked up in New York is taxed at the pickup location's rate ([Tax Department, sales tax rates](https://www.tax.ny.gov/bus/st/rates.htm)).
 
@@ -223,8 +228,8 @@ A business owes use tax when it uses taxable goods or services in New York and n
 | --- | --- |
 | Delivery address | Do not pick a rate; ask, and look it up by address |
 | Locality's clothing election | Treat local tax as due on clothing under USD 110 unless Publication 718-C lists the locality |
-| Filing frequency | Quarterly, unless the Tax Department has notified annual, monthly or PrompTax |
-| Certificate for an untaxed sale | Treat the sale as taxable until a valid certificate is held |
+| Filing frequency | Check the initial assignment and mandatory monthly transition before assuming quarterly filing |
+| Missing exemption document | Check whether a certificate is needed. Collect on otherwise taxable sales if exemption cannot be established |
 | Marketplace sales in the nexus count | Include them |
 
 ## Worked cases
@@ -261,7 +266,7 @@ expected:
   saas_tax_albany: 48.00
 ```
 
-2. **A decision: economic nexus with marketplace sales.** An Ohio seller has no New York presence. In the four sales tax quarters ended 31 August 2026 it made $350,000 of direct sales to New York in 60 orders, and $250,000 through a marketplace provider in 70 orders. Its total is $350,000 + $250,000 = $600,000 in 130 sales. Both limits are passed, and marketplace sales count. It must file its registration within 30 days and start collecting 20 days after that. It collects on its direct sales and files returns; the provider collects on the marketplace sales. With only 90 sales in total, it would not have to register, even with receipts over $500,000.
+2. **A decision: economic nexus with marketplace sales.** An Ohio seller has no New York presence. Assume no successful rebuttal and a compliant, unaffiliated marketplace provider with the required documentation. In the four sales tax quarters ended 31 August 2026 it made $350,000 of direct sales to New York in 60 orders, and $250,000 through a marketplace provider in 70 orders. Its total is $350,000 + $250,000 = $600,000 in 130 sales. Both limits are passed, and marketplace sales count. It must file its registration within 30 days and start collecting 20 days after that. It collects on its direct sales and files returns; the provider collects on the marketplace sales. With only 90 sales in total and no other connection, it would not have to register, even with receipts over $500,000.
 
 ```oa-check
 name: Must a remote seller register in New York (decision)
@@ -286,23 +291,30 @@ expected:
   must_register_if_90_sales: 0
 ```
 
-3. **SaaS used in two states.** An Albany company pays $1,000 a month for a prewritten SaaS license. It has 30 users: 18 in Albany and 12 in Ohio. The seller collects on the New York share: $1,000 × 18 / 30 = $600, and $600 × 8% = $48.00 a month. If the seller also charges for consulting, that charge is exempt only if it is reasonable and separately stated.
+3. **SaaS used in two states.** An Albany company pays $1,000 a month for a prewritten SaaS license. It has 30 users: 18 in Albany and 12 in Ohio. Assuming equal per-user pricing, the seller collects on the New York share: $1,000 × 18 / 30 = $600, and $600 × 8% = $48.00 a month. If the seller also charges for consulting, that charge is exempt only if it is reasonable and separately stated.
 4. **Filing frequency.** A quarterly filer's taxable receipts for 1 March to 31 May 2026 are $320,000. That is $300,000 or more, so it becomes a part-quarterly (monthly) filer from June 2026, the first month of the next sales tax quarter. Its June return is the monthly ST-809, due 20 July 2026; its July return is also an ST-809, due 20 August 2026; the ST-810 quarterly return then covers the June to August quarter. Publication 750 says that if the Tax Department's notice has not arrived, the vendor must tell the Tax Department itself and file the first monthly return ([Publication 750](https://www.tax.ny.gov/pdf/publications/sales/pub750.pdf)). It can no longer claim the vendor collection credit, and it stays monthly until it has four consecutive quarters under $300,000.
 5. **Vendor collection credit.** A quarterly filer reports $3,000 of tax for the June to August 2026 quarter and files and pays in full on time: $3,000 × 5% = $150. Another reports $6,000: $6,000 × 5% = $300, capped at $200. If either return is late or not paid in full, there is no credit, and the credit cannot be carried forward or claimed on an amended return ([TB-ST-925](https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/vendor_collection_credit.htm)).
 6. **Late return.** A quarterly return showing $1,000 of tax is filed and paid 10 days late. That is within 60 days, and the lateness falls in the first month, so the penalty is $1,000 × 10% = $100. This is above the $50 minimum. Interest runs from the due date, compounded daily, and no vendor collection credit is allowed. A return with no tax due filed late costs $50 ([TB-ST-805](https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/sales_and_use_tax_penalties.htm)).
 7. **Use tax.** An Albany business buys $2,000 of equipment online from an out-of-state seller that charges no New York tax. It owes use tax: $2,000 × 8% = $160.00, reported as purchases subject to tax on its return ([TB-ST-910](https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/use_tax_for_businesses.htm)).
 8. **Resale certificate received late.** A wholesaler sells stock without tax to a registered retailer, but receives the retailer's ST-120 100 days after the sale. It is past 90 days, so the wholesaler is not protected by the certificate alone. Both must be able to prove the sale was for resale. A New Jersey resale certificate would not help at all ([ST-120](https://www.tax.ny.gov/pdf/current_forms/st/st120_fill_in.pdf)).
 
+### Additional examples
+
+- In Manhattan, qualifying $95 shoes are exempt. A $200 jacket carries $17.75 in tax at 8.875%. A supermarket purchase of $100 of bread, milk and produce is exempt. For a $100 monthly prewritten software license used entirely in NYC, tax rounds to $8.88. A $50 NYC restaurant dinner gives $4.44.
+- A remote seller with $600,000 of qualifying receipts and 80 sales fails the count test. At 150 sales it meets both tests. Apply the presumption above.
+- For a $200,000 Buffalo machine, confirm direct production of goods for sale and more than 50% production use by operating time. A machine shaping the goods during production qualifies with ST-121. Administration and distribution do not. Tax is zero if exempt. Otherwise the Erie general rate of 8.75% gives $17,500. See [production machinery](https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/manufacturing_equipment.htm).
+- A New York City business using $5,000 of furniture bought from a New Hampshire retailer without tax owes $443.75 on that base. A $10,000 inventory purchase for genuine resale with a valid ST-120 carries zero tax at purchase. Test the subsequent retail sale separately.
+
 ## When to refuse or refer
 
 - Audits, assessments, refund claims (Form AU-11) and appeals. Refer to a New York CPA, EA or tax attorney. This skill does not give limitation periods.
-- Unregistered past sales, or a seller that passed the nexus test in earlier quarters without registering. Refer before filing anything. Voluntary disclosure may be available.
+- Unregistered past sales, or a seller that passed the nexus test in earlier quarters without registering. Refer before filing anything. Refer any voluntary disclosure question.
 - Construction: capital improvement versus repair, ST-124 and ST-120.1, and contractors' purchases.
 - Downloaded music, video and e-books, streaming services, and bundles of software with data or services. This skill does not cover digital media; get a Tax Department advisory opinion or refer.
 - Whether a data or research product is a taxable information service when the facts are mixed (primary function), or whether its content is "personal or individual in nature".
 - Manufacturing, production and research and development exemptions (ST-121), and the Empire State film production and similar programs.
 - Sales where the seller is affiliated with its marketplace provider, since the ST-150 relief does not apply.
-- Manufacturing and production equipment, farm production and other exemptions claimed on ST-121 or ST-125 beyond the software rule above: refer, with the Tax Department's bulletins for that exemption.
+- Manufacturing and production equipment, farm production and other exemption claims beyond the examples above: refer, with the Tax Department's bulletins for that exemption.
 - Limitation periods for assessments and refunds: not on the pages read; refer.
 
 ## Filing and payment
@@ -320,14 +332,14 @@ expected:
 | Period | Return | Due |
 | --- | --- | --- |
 | 1 December 2025 to 28 February 2026 | ST-100 | 20 March 2026 |
-| 1 March to 31 May 2026 | ST-100 | 20 June 2026 |
-| 1 June to 31 August 2026 | ST-100 | 20 September 2026 |
-| 1 September to 30 November 2026 | ST-100 | 20 December 2026 |
-| 1 December 2026 to 28 February 2027 | ST-100 | 20 March 2027 |
-| Annual, 1 March 2026 to 28 February 2027 | ST-101 | 20 March 2027 |
+| 1 March to 31 May 2026 | ST-100 | 22 June 2026 |
+| 1 June to 31 August 2026 | ST-100 | 21 September 2026 |
+| 1 September to 30 November 2026 | ST-100 | 21 December 2026 |
+| 1 December 2026 to 28 February 2027 | ST-100 | 22 March 2027 |
+| Annual, 1 March 2026 to 28 February 2027 | ST-101 | 22 March 2027 |
 | Part-quarterly months and quarters | ST-809 / ST-810 | 20 days after each period |
 
-When a 20th falls on a weekend or holiday (20 June, 20 September and 20 December 2026 and 20 March 2027 all do), check the Tax Department's due dates calendar for the date it will accept.
+The frequency table gives nominal dates. The [2026 calendar](https://www.tax.ny.gov/help/calendar/2026.htm) and [2027 calendar](https://www.tax.ny.gov/help/calendar/2027.htm) move Saturday, Sunday and legal holiday deadlines to the next business day. The dates above reflect those adjustments. See the [quarterly forms](https://www.tax.ny.gov/forms/quarterly_filer_forms_st100_series.htm) and [monthly forms](https://www.tax.ny.gov/forms/monthly_filer_forms_st809_series.htm) for the dates in Case 4.
 
 ### Vendor collection credit ([TB-ST-925](https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/vendor_collection_credit.htm))
 
@@ -360,10 +372,10 @@ Interest runs on any amount not paid by the due date, from the due date until pa
 - [ ] Each sale classified: clothing per item and per locality, food and drinks, prewritten or custom software and separately stated services, information services, enumerated services and NYC-only services.
 - [ ] Rate taken from the delivery address using the rate lookup or Publication 718 reporting codes, with the MCTD tax where it applies.
 - [ ] Marketplace sales: ST-150 or the provider's agreement statement on file, seller registered and filing, and direct sales taxed.
-- [ ] A valid ST-120 or other certificate held for each untaxed sale: good faith, within 90 days, complete, and kept three years.
+- [ ] Identify inherent exemptions. Where certificates are required, check good faith, completeness, receipt within 90 days and retention for at least three years after the later of return deadline or filing.
 - [ ] Use tax accrued on untaxed purchases used in New York.
 - [ ] Filing frequency checked against the $3,000 and $300,000 thresholds and any PrompTax notice.
-- [ ] Returns filed within 20 days of each period, zero returns included, and Web Filed where the mandate applies.
+- [ ] Returns filed by adjusted deadlines, zero returns included, and Web Filed where the mandate applies.
 - [ ] Vendor collection credit taken only on a timely, fully paid quarterly or annual return, at 5% up to $200.
 - [ ] Any late period costed with the TB-ST-805 penalties and daily compounded interest.
 
@@ -394,5 +406,11 @@ Interest runs on any amount not paid by the due date, from the due date until pa
 | TSB-M-10(7)S, Information services. Read for the primary function test and exclusions. | https://www.tax.ny.gov/pdf/memos/sales/m10_7s.pdf | 2026-11-13 |
 | Form ST-120, Resale certificate. Read for who may issue it. | https://www.tax.ny.gov/pdf/current_forms/st/st120_fill_in.pdf | 2026-11-13 |
 | Publication 750, A Guide to Sales Tax in New York State. Read for records and the move to monthly filing. | https://www.tax.ny.gov/pdf/publications/sales/pub750.pdf | 2026-11-13 |
+| Purchaser-independent exemptions and certificates | https://www.tax.ny.gov/bus/st/subject.htm | 2026-12-19 |
+| 2026 filing dates | https://www.tax.ny.gov/help/calendar/2026.htm | 2026-12-19 |
+| 2027 filing dates including March annual and quarterly returns | https://www.tax.ny.gov/help/calendar/2027.htm | 2026-12-19 |
+| ST-100 adjusted dates | https://www.tax.ny.gov/forms/quarterly_filer_forms_st100_series.htm | 2026-12-19 |
+| ST-809 June and July periods | https://www.tax.ny.gov/forms/monthly_filer_forms_st809_series.htm | 2026-12-19 |
+| Direct and predominant production use | https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/manufacturing_equipment.htm | 2026-12-19 |
 
-Not yet confirmed: the 2026 and 2027 weekend due dates (the Department's due-date calendar was not checked); any rate change notice issued after this read.
+Check the applicable rate publication and later notices for the transaction date.
