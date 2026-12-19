@@ -17,12 +17,12 @@ category: cross-border
 domain: cross-border
 type: situation-rules
 tax_year: 2026
-version: 0.3
+version: 0.4
 tier: 2
 last_updated: 2026-12-19
 ---
 
-# Brazil cross-border income tax in 2026 v0.3
+# Brazil cross-border income tax in 2026 v0.4
 
 > **General reference only.** This skill is general tax/accounting reference material for AI-assisted workflows. It has not been reviewed for any specific person's facts, documents, elections, deadlines, residency, filing status, or local procedures. Do not rely on it to file, pay, amend, or take a tax position without review by a qualified professional in the relevant jurisdiction.
 
@@ -81,7 +81,7 @@ For qualifying foreign-financial-income credits, art. 4 requires a treaty provid
 
 Income is classified by the contract's substance, source and legal availability: payment, credit, employment, delivery or remittance may be relevant before cash reaches a foreign bank. **Non-usable source hold for the unquoted technical-service geography/classification clause.** The original proposition is retained below for specialist review; the current RIR source timed out and no alternate body was read. For technical services, [RIR art. 765](https://www2.camara.leg.br/legin/fed/decret/2018/decreto-9580-22-novembro-2018-787360-normaatualizada-pe.html) states the rate is independent of where services were performed or contracted. Treaty business-profits/royalty/technical-service provisions and protocols may change the result; geography alone does not.
 
-**Non-usable source hold for the unquoted gross-up and failed-withholding liability clauses (RIR786/782).** Do not settle a payer-borne-tax contract using an unverified gross-up or liability conclusion. The original topic remains: for a net-of-tax contract where the Brazilian payer bears the recipient's income tax, gross up the taxable amount under [RIR art. 786](https://www2.camara.leg.br/legin/fed/decret/2018/decreto-9580-22-novembro-2018-787360-normaatualizada-pe.html) before applying withholding. Do not subtract other import taxes from the IRRF base without the governing provision. Import services may separately require CIDE, PIS/Cofins-import, ISS and the CBS/IBS transition analysis; IRRF is not the full tax cost.
+For an ordinary taxable service fee, first determine who bears the recipient’s income tax. If the payer assumes it, treat the amount paid, credited, applied, remitted or delivered as net and reconstruct the gross taxable amount before applying the tax. [Lei 4.154 art. 5](https://www2.camara.leg.br/legin/fed/lei/1960-1969/lei-4154-28-novembro-1962-353943-normaatualizada-pl.html) reserves the capital increases addressed by [Decree 47.373 arts. 100–101](https://www2.camara.leg.br/legin/fed/decret/1950-1959/decreto-47373-7-dezembro-1959-386641-publicacaooriginal-1-pe.html). Do not use this service-fee rule for capital increases. Hold settlement until the service classification, applicable rate, treaty and contractual allocation are established. The prior [RIR art. 786 citation](https://www2.camara.leg.br/legin/fed/decret/2018/decreto-9580-22-novembro-2018-787360-normaatualizada-pe.html) remains unverified. Do not subtract other import taxes from the IRRF base without the governing provision. Import services may separately require CIDE, PIS/Cofins-import, ISS and the CBS/IBS transition analysis; IRRF is not the full tax cost.
 
 For a nonresident selling a Brazilian asset, check for an express treaty rule first. Under the ordinary domestic rule, subtract documented acquisition cost from consideration. Apply the IN SRF 84 table only through 31 December 1995 for older assets. Do not index acquisitions from 1 January 1996. Use zero if the cost cannot be substantiated. Resident exemptions and reductions are unavailable. [Receita, IRPF 2026 question 655](https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/perguntas-e-respostas/dirpf/p-r-irpf-2026-v1-00-2026-04-23.pdf).
 
@@ -114,7 +114,7 @@ For other foreign remittances, identify the income-specific DARF code and statut
 
 The DSDP late-return penalty in IN 208 art. 13 is distinct from late tax payment. [Lei 9.430 art. 61](https://www.planalto.gov.br/ccivil_03/leis/l9430.htm#art61) provides 0.33% daily late-payment penalty capped at 20%, plus SELIC from the month after the due month to the month before payment and 1% in the payment month. Use actual monthly factors, not an annual estimate. An assessed withholding shortfall can attract separate penalties under art. 44 and the applicable reporting provision.
 
-The RIR782 liability clause shares the non-usable source hold above. Under [RIR art. 782](https://www2.camara.leg.br/legin/fed/decret/2018/decreto-9580-22-novembro-2018-787360-normaatualizada-pe.html), a payer remains responsible for withholding tax even if it failed to retain the money from the payee. Review treaty evidence and net/gross clauses before release. Declaration-specific penalties and special-case relief require the current official assessment rules, not an assumed universal fixed fine.
+**Failed withholding remains on hold.** Separate final withholding from a payment on account. For final withholding, [Cosit 49/2022, section 11, quoting PN 1/2002 paragraphs 8–10](https://normas.receita.fazenda.gov.br/sijut2consulta/anexoOutros.action?idArquivoBinario=68193) describes continuing payer responsibility even without deduction, expressly reserving paragraphs 18–22. The consultation concerns a judicial deposit. Do not assign liability on a remittance until the exception and the applicable regime have been verified. The [RIR art. 782 reference](https://www2.camara.leg.br/legin/fed/decret/2018/decreto-9580-22-novembro-2018-787360-normaatualizada-pe.html) remains unverified. Review treaty evidence and net/gross clauses before release. Declaration-specific penalties and special-case relief require the current official assessment rules, not an assumed universal fixed fine.
 
 ## Cross-border points
 
@@ -200,6 +200,9 @@ The original11November reading history below remains unchanged. The completed in
 | RFB official treaty directory; routing to instruments and protocols, no treaty rate asserted from the directory | https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/legislacao/acordos-internacionais/acordos-para-evitar-a-dupla-tributacao | 2026-11-11 |
 | LC 214/2025 arts. 343-348; 2026 consumption-tax transition and conditions | https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm | 2026-11-11 |
 
+| Lei 4.154 arts. 1 and 5, payer bears tax | https://www2.camara.leg.br/legin/fed/lei/1960-1969/lei-4154-28-novembro-1962-353943-normaatualizada-pl.html | 2026-12-19 |
+| Decree 47.373 arts. 100–101, identity of reserved transactions only | https://www2.camara.leg.br/legin/fed/decret/1950-1959/decreto-47373-7-dezembro-1959-386641-publicacaooriginal-1-pe.html | 2026-12-19 |
+| Cosit 49/2022, distinction between withholding regimes, exception unresolved | https://normas.receita.fazenda.gov.br/sijut2consulta/anexoOutros.action?idArquivoBinario=68193 | 2026-12-19 |
 | RFB IRPF 2026 questions 121 and 655, resident months and nonresident disposals | https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/perguntas-e-respostas/dirpf/p-r-irpf-2026-v1-00-2026-04-23.pdf | 2026-12-19 |
 | Lei 10.833 art. 26, withholding responsibility | https://www2.camara.leg.br/legin/fed/lei/2003/lei-10833-29-dezembro-2003-497045-normaatualizada-pl.html | 2026-12-19 |
 | RFB CSDP service, own deadline/separate-return/single-quota and taxpayer-declaration procedure | https://www.gov.br/pt-br/servicos/comunicar-saida-definitiva-do-pais | 2026-12-01 |
