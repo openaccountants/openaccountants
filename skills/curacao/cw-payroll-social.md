@@ -106,7 +106,7 @@ The [SVB table](https://svbcur.org/wp-content/uploads/2026/01/Tabel-2026.pdf) su
 
 Premium amounts depend on the appropriate insured base. The following percentages and limits are for 2026. [SVB 2026](https://svbcur.org/wp-content/uploads/2026/01/Tabel-2026.pdf)
 
-- **ZV and OV.** For a regular employee working five or six days a week, check November 1 pay against the following year’s limit. The [SVB employer leaflet, §2B](https://svbcur.org/wp-content/uploads/Werkgevers-werknemers-en-loon.pdf) includes workers at or below it for the whole following year despite a subsequent rise. The [ZV page](https://svbcur.org/werknemers/zv/) says below it. Refer equality and special groups including public servants and casual workers. Working fewer than five days gives OV only under the ZV page. Above the limit on the measurement date or hire, and remaining above, means OV only for an otherwise covered employee. The SVB table identifies **OV** as having a premium wage cap. Check SVB wage components separately. The leaflet excludes overtime from this wage.
+- **ZV and OV.** The [SVB ZV page](https://svbcur.org/werknemers/zv/) covers regular five- or six-day workers below the limit, uses November 1 as the test date and gives OV only for fewer than five days. Check exclusions for public servants and casual workers. The [SVB wage guide, p. 8](https://svbcur.org/wp-content/uploads/Berekening-Loonsommen-2015.pdf) explains the test. Compare daily pay on November 1 with the following year’s limit. It describes continued cover despite a later rise and a fresh test on joining, rejoining or changing employers. Use the current SVB table for amounts. Confirm actual coverage with SVB before applying the older guidance to a change in pay or service. Refer equality because the wage guide includes it but the ZV page says below. Verify overtime classification separately. The table caps the OV premium wage.
 - **BVZ.** The [Tax Office](https://belastingdienst.cw/particulier/themas/basisverzekering-ziektekosten-bvz/) uses gross annual income excluding domestic bank interest and the interest element of a lump sum from a domestic life insurer. Personal and exceptional expenses and loss offsets do not reduce it. The page lists no premium at ANG 12,000 or less and sliding relief above ANG 12,000 and below ANG 18,000. Prorate the scale amounts for part-year residence. Refer the precise transition, low-income calculation and payroll adjustments before relying on the ordinary split.
 
 | Item | Total | Employer | Employee | Ceiling or condition (2026) | Source |
@@ -217,7 +217,7 @@ expected:
 - **Case 3: a high earner and the ceilings.** An employee earns XCG 120,000 in 2026 (XCG 10,000 a month) ([SVB Tabel 2026](https://svbcur.org/wp-content/uploads/2026/01/Tabel-2026.pdf)). Assume full ordinary AOV and BVZ coverage and that the annual amount is the relevant premium base.
   - AOV (annual view): 6% applies up to the XCG 100,000 ceiling, giving XCG 6,000. The table's 1% above the ceiling gives 1% of XCG 20,000 = XCG 200; whether that is withheld in payroll or charged on the assessment is a check item ([SVB Tabel 2026](https://svbcur.org/wp-content/uploads/2026/01/Tabel-2026.pdf)).
   - BVZ: income is below the XCG 150,000 ceiling, so 4,3% of XCG 120,000 = XCG 5,160 (employee) and 9,3% = XCG 11,160 (employer) ([SVB Tabel 2026](https://svbcur.org/wp-content/uploads/2026/01/Tabel-2026.pdf)).
-  - **Check ZV coverage first.** If the wage was already above the applicable limit on November 1 or on hire and stayed above it, this otherwise covered worker has OV only. Monthly ZV is zero. Multiplying XCG 7,146.10 by 1.9% gives XCG 135.78 arithmetically but no ZV charge on those facts. If the salary instead rose after the measurement date, check actual coverage before calculating. [SVB §2B](https://svbcur.org/wp-content/uploads/Werkgevers-werknemers-en-loon.pdf)
+  - **Check ZV coverage first.** Assume pay was above the applicable limit on November 1 or at hire and remained above it, with SVB confirming OV only. Monthly ZV is zero. Applying 1.9% to XCG 7,146.10 would give XCG 135.78, but that calculation does not establish coverage. If pay rose after the test date, confirm the applicable status before calculating. [SVB test and OV-only category, p. 8](https://svbcur.org/wp-content/uploads/Berekening-Loonsommen-2015.pdf) · [Current coverage](https://svbcur.org/werknemers/zv/)
   - How an annual ceiling is spread over monthly payrolls is not stated on any page read for this skill. Ask the SVB.
 
 ```oa-check
@@ -234,14 +234,14 @@ steps:
   - bvz_employee: min(annual_income, bvz_ceiling) * 0.043
   - bvz_employer: min(annual_income, bvz_ceiling) * 0.093
   - rejected_zv_cap_arithmetic: min(monthly_pay, zv_month_ceiling) * 0.019
-  - zv_month_if_above_at_test_and_since: 0
+  - zv_month_if_ov_only_confirmed: 0
 expected:
   aov_employee: 6000.00
   aov_above_ceiling: 200.00
   bvz_employee: 5160.00
   bvz_employer: 11160.00
   rejected_zv_cap_arithmetic: 135.78
-  zv_month_if_above_at_test_and_since: 0
+  zv_month_if_ov_only_confirmed: 0
 ```
 
 - **Case 4: penalties for late payment** ([Tax Office Curacao, Loonbelasting](https://belastingdienst.cw/ondernemer/themas/loonbelasting/)):
@@ -354,7 +354,7 @@ expected:
 | [Overtime extension 2025](https://belastingdienst.cw/uiterste-indieningsdatum-vrijstelling-overwerkloon-verlengd/) | Read for the September filing extension. | 2026-12-19 |
 | [Algemeen 2026](https://belastingdienst.cw/wp-content/uploads/2026/01/Algemeen-2026.pdf) | Read for column 13, basic credit exclusion and the top rate on excess. | 2026-12-19 |
 | [SVB ZV](https://svbcur.org/werknemers/zv/) | Read for covered workweeks, measurement date and exclusions. | 2026-12-19 |
-| [SVB Werkgevers, Werknemers en Loon](https://svbcur.org/wp-content/uploads/Werkgevers-werknemers-en-loon.pdf) | Read for sections 2 and 3 on coverage and wage components. | 2026-12-19 |
+| [SVB Berekening Loonsommen 2015](https://svbcur.org/wp-content/uploads/Berekening-Loonsommen-2015.pdf) | Page 8, test date and OV-only category. Historical explanation only. | 2026-12-19 |
 | [Tax Office FAQ](https://belastingdienst.cw/meest-gestelde-vragen/) | Read for the effective date of Lei di Bion. | 2026-12-19 |
 | [P.B. 2025 no. 226](https://gobiernu.cw/wp-content/uploads/2025/12/226.-Min-reg-vaststelling-bedragen-ib-2026.pdf) | Read for the 2026 statutory brackets, credits and commencement in articles 1–3. | 2026-12-19 |
 | [SVB AWW](https://svbcur.org/werknemers/aww/) | Read for nonresident and resident coverage in section 1. | 2026-12-19 |
