@@ -1,10 +1,10 @@
 ---
 name: luxembourg-bookkeeping
 description: "Luxembourg bookkeeping duties for 2026 for sole traders, SARL / SARL-S and ASBL. Covers who must keep which books (Commercial Code arts. 8 to 16, law of 19 December 2002), the EUR 100,000 line for simplified books, the standard chart of accounts (plan comptable normalisé, PCN) and who is exempt, 10-year retention, VAT entries (input, output, reverse charge), a car and private use, the balance sheet and profit and loss layouts, size limits for abridged accounts, approval and RCS filing through eCDF and LBR, late filing surcharges, and ASBL accounting under the law of 7 August 2023. Trigger phrases: Luxembourg bookkeeping, comptabilité, Buchhaltung, Buchführung, PCN, Kontenplan, comptes annuels, Jahresabschluss, dépôt des comptes, eCDF, RCS, bilan, compte de profits et pertes. It does not compute tax: see luxembourg-vat-return, luxembourg-income-tax, lu-corporate-tax, luxembourg-payroll."
-version: 0.1
+version: 0.2
 jurisdiction: LU
 tax_year: 2026
-last_updated: 2026-12-04
+last_updated: 2026-12-11
 depends_on:
   - bookkeeping-workflow-base
 category: bookkeeping
@@ -19,7 +19,7 @@ type: situation-rules
 
 **Answer layer.** Every trader and every commercial company keeps double-entry books. A sole trader whose turnover of the last financial year, excluding VAT, was not above EUR 100,000 may keep simplified books, need not follow the standard chart of accounts (PCN) and does not file accounts with the RCS. A SARL or SARL-S always keeps double-entry books on the PCN, has its accounts approved within 6 months of year-end and files them within 1 month of approval, at the latest 7 months after year-end. Books and supporting documents are kept 10 years from the end of the financial year. An ASBL follows its own three size classes. Ask first: legal form, last year's turnover excluding VAT, year-end date, VAT status, and for an ASBL its staff, income and assets.
 
-Checked against the official texts on 2026-12-04. It applies to bookkeeping done in 2026: accounts for financial year 2025 filed in 2026, and the books of financial year 2026.
+The core official texts were read on 2026-12-04. The 11 December corrections preserve that research and distinguish conditional accounting illustrations from unresolved legal treatments; they do not certify every possible later legal change. It applies to bookkeeping done in 2026: accounts for financial year 2025 filed in 2026, and the books of financial year 2026.
 
 ## Scope
 
@@ -100,7 +100,7 @@ Source for every row: [Regulation of 12 September 2019, annex](https://data.legi
 
 ### Step 3. Book VAT at entry level
 
-First decide the VAT treatment with luxembourg-vat-return (rate, right to deduct, who owes the tax). Then book it. The chart names the accounts; the entries below apply double entry to them. Amounts are an illustration: EUR 1,000 net with EUR 170 of VAT.
+First establish the actual VAT treatment with luxembourg-vat-return: the rate, right to deduct, person liable, tax point and applicable invoice or cash-accounting treatment. The chart names the accounts; the entries below are conditional double-entry illustrations, not official prescriptions or authority for deduction, recognition or an asset cost. Use them only once the actual amounts and expense-versus-asset treatment are established. If a necessary treatment is unresolved, hold that entry and its dependent return result and check it with one of our partner accountants. Amounts are stipulated for illustration: EUR 1,000 net with EUR 170 of VAT.
 
 | Case | Debit | Credit |
 | --- | --- | --- |
@@ -109,7 +109,7 @@ First decide the VAT treatment with luxembourg-vat-return (rate, right to deduct
 | Purchase with Luxembourg VAT, no right to deduct | Class 6 expense 1,000; 6462 TVA non récupérable 170 | 44111 Fournisseurs 1,170 |
 | Purchase under reverse charge (the buyer owes the VAT), VAT fully deductible | Class 6 expense 1,000; 421611 TVA en amont 170 | 44111 Fournisseurs 1,000; 461411 TVA en aval 170 |
 | Purchase under reverse charge, no right to deduct | Class 6 expense 1,000; 6462 TVA non récupérable 170 | 44111 Fournisseurs 1,000; 461411 TVA en aval 170 |
-| Paying a supplier | 44111 Fournisseurs | 5131 Banques |
+| Paying the supplier for an invoice already recognised under the illustrated ordinary treatment; not an unresolved cash-accounting or advance-payment rule | 44111 Fournisseurs | 5131 Banques |
 | Closing a VAT period, output above input | 461411 for its balance | 421611 for its balance; 461412 TVA à payer for the difference |
 | Closing a VAT period, input above output | 461411 for its balance; 421612 TVA à recevoir for the difference | 421611 for its balance |
 | Paying the AED / refund received | 461412 / 5131 | 5131 / 421612 |
@@ -125,7 +125,7 @@ The tax questions (how much of the cost is deductible, the VAT on a car, a compa
 | Event | Debit | Credit |
 | --- | --- | --- |
 | Buying a car as a business asset, VAT deductible | 2232 Véhicules de transport (net price); 421611 TVA en amont | 44111 Fournisseurs |
-| Buying it with no right to deduct VAT | 2232 Véhicules de transport, or 6462 for the VAT: see "Not yet confirmed" | 44111 Fournisseurs |
+| Buying it with no right to deduct VAT | Non-usable until the asset-cost versus separate-expense treatment of that VAT is established. The chart names 2232 and 6462 but does not itself settle that choice: see "Not yet confirmed" | Hold the unresolved entry; no automatic alternative posting |
 | Depreciation of the year | 6333 DCV sur autres installations, outillage et mobilier (y compris matériel roulant) | 2232 |
 | Fuel | 6036 Carburants (and 421611 if deductible) | 44111 or 5131 |
 | Repairs and servicing | 61223 Matériel roulant | 44111 or 5131 |
@@ -136,8 +136,8 @@ The tax questions (how much of the cost is deductible, the VAT on a car, a compa
 
 - The annex to the chart names no account in class 2 for accumulated depreciation. Depreciation is therefore shown here as a credit to the asset account; a business may open its own sub-account under it (regulation art. 8). The notes must still show, for each fixed asset heading, cost, additions, disposals and cumulative value adjustments. [2002 law art. 39(3)](https://lbrcontent.public.lu/dam-assets/code-legal/legislation/rcs/fr/rcs-loi-19-12-2002-2025.pdf)
 - **Sole trader, private use.** The chart gives the owner's account three car lines: 106166 "Voiture" under 10616 "Prélèvements en nature (quote-part privée dans les frais généraux)" for the private share of running costs; 106172 "Voiture privée" under 10617 "Acquisitions" for a private car paid by the business; 10629 "Quote-part professionnelle de frais privés" for the business share of costs paid privately. [Regulation of 12 September 2019, annex n° 1](https://data.legilux.public.lu/filestore/eli/etat/leg/rgd/2019/09/12/a631/jo/fr/pdfa/eli-etat-leg-rgd-2019-09-12-a631-jo-fr-pdfa.pdf)
-- **Take the private share out once.** Either post it in the books (debit 106166, credit the cost accounts) or adjust it on the tax return, never both.
-- **Company.** A SARL has no owner's account. Private use of a company car by a manager or employee is a benefit in kind: luxembourg-payroll.
+- **Take the private share out once.** Avoid a duplicate adjustment, but do not choose a books-versus-tax-return route from this illustration. The amount and the legally correct route remain unverified here: hold the affected entry or tax adjustment until the owning method settles them. Account 106166 identifies a possible private-car-cost posting account; it does not prove a deduction, percentage or return treatment. Check this point with one of our partner accountants.
+- **Company.** Do not use the sole trader's account 106 as a generic SARL owner account. Actual private use by a manager or employee needs its own legal classification; send a possible benefit-in-kind case to luxembourg-payroll. No benefit, deductible amount or alternative distribution/loan treatment is determined here.
 
 ### Step 5. Keep the owner's account (sole traders)
 
@@ -163,6 +163,8 @@ Illustration: the owner pays a private life insurance premium of EUR 450 from th
 | Paper or electronic; place | Guichet.lu states that accounting documents may be kept on paper or electronically and that the place of retention is Luxembourg. For a Luxembourg branch of a foreign business, the Code says the books and documents of the branch are kept in Luxembourg | [Guichet.lu, accounting obligations](https://guichet.public.lu/fr/entreprises/gestion-juridique-comptabilite/comptable/enregistrement/obligations-comptables.html); [Commercial Code art. 8](https://data.legilux.public.lu/filestore/eli/etat/leg/code/commerce/20260803/fr/pdf/eli-etat-leg-code-commerce-20260803-fr-pdf.pdf) |
 | Chart of accounts | Kept at the registered office at all times, available to those concerned by it | [Commercial Code art. 12](https://data.legilux.public.lu/filestore/eli/etat/leg/code/commerce/20260803/fr/pdf/eli-etat-leg-code-commerce-20260803-fr-pdf.pdf) |
 | ASBL | 10 years from the end of the financial year, in a methodical filing system | [Law of 7 August 2023 art. 18(7)](https://data.legilux.public.lu/filestore/eli/etat/leg/loi/2023/08/07/a592/jo/fr/pdfa/eli-etat-leg-loi-2023-08-07-a592-jo-fr-pdfa.pdf) |
+
+The ordinary retention rows are not permission to destroy records when another applicable duty remains unresolved. VAT-specific retention and storage, and the relationship between the ordinary period and liquidation retention for the actual records, must be settled separately before disposal.
 
 Good practice, not law: a separate bank account for the business, one folder of documents per year, and a monthly match of payments to invoices. No official text read for this skill requires a sole trader to hold a separate business bank account.
 
@@ -325,13 +327,17 @@ Source: [Guichet.lu, filing annual accounts with the RCS](https://guichet.public
 
 - Legal form, last year's turnover excluding VAT and year-end confirmed.
 - Bookkeeping method chosen and, for a first or short year, the scaled EUR 100,000 limit computed.
-- PCN used, or an internal chart with a documented mapping.
+- Applicable PCN duty or exemption documented; where required, PCN used or an internal chart maintained with the documented mapping.
 - VAT treatment taken from luxembourg-vat-return before each VAT entry; VAT accounts agreed to the returns.
-- Private movements of a sole trader posted to account 106, and the private share of the car taken out once.
+- Private movements of a sole trader use the applicable posting sub-account under 106; any private-car amount and books-versus-return route independently established, applied once, or explicitly held.
 - Inventory done and agreed to the accounts.
 - Size limits tested on two years; abridged layouts and audit decided.
 - Approval within 6 months, eCDF validation, RCS filing within 1 month of approval and no later than 7 months after year-end.
 - Records filed in date order and kept 10 years.
+
+## Mistakes to avoid
+
+- **11 December 2026:** a PCN account name does not settle VAT deductibility, an asset's cost, a cash-accounting tax point or a private-car adjustment. Keep the unresolved result non-usable; do not treat the journal illustrations as legal permission or remove a private share twice.
 
 ## Sources
 
@@ -358,5 +364,7 @@ Source: [Guichet.lu, filing annual accounts with the RCS](https://guichet.public
 | Grand-Ducal regulation of 13 March 1970 executing art. 116 LIR. Art. 8: accounts attached to the tax return | https://data.legilux.public.lu/filestore/eli/etat/leg/rgd/1970/03/13/n2/jo/fr/html/eli-etat-leg-rgd-1970-03-13-n2-jo-fr-html.html | 2026-12-04 |
 
 Topic outline adapted from the Luxembourg skills by BravoLisa (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/; text rewritten and every figure re-read from the official sources above). Tax and accounting knowledge: BravoLisa - https://bravolisa.lu
+
+**Not yet confirmed: non-usable holds.** Do not choose an unresolved legal classification, posting, exemption, retention/disposal period or filing outcome from the examples or an account label. Stop the affected result and its dependencies, and check this point with one of our partner accountants. Established ordinary rules above remain conditional on their actual scope and facts.
 
 Not yet confirmed: (1) the current wording of § 161 of the Abgabenordnung was not read in a consolidated official text; the EUR 100,000 tax line and its start and end rules are taken from ACD circular L.G.-A n° 63 of 15 September 2017. (2) No official text prescribes the journal entries in Steps 3 and 4: the chart names the accounts, and the entries apply double entry to them. In particular it is not settled by an official source whether non-deductible VAT on a fixed asset is added to the asset's cost or booked to 6462, which account holds VAT on invoices from suppliers on cash accounting, or how advance payments and imports cleared at customs are booked. (3) How the yearly private share of a business car, a private car used for business, a car loan, a trade-in or a finance lease is booked, whether the private share is taken out in the books or on the tax return, and how a disposal exactly at book value is booked. (4) VAT-specific retention and storage rules in the VAT law (invoices, storage abroad) were not read for this skill: see luxembourg-vat-return. (5) Whether a sole trader must hold a separate business bank account: no rule found either way. (6) Whether the late filing surcharges are applied to ASBL filings in the same way as to companies. (7) The content of the regulation that sets the conditions for copies under art. 16 of the Commercial Code, and the detailed content of "simplified books" for a small sole trader. (8) The "place of retention is Luxembourg" statement for businesses other than branches rests on a Guichet.lu page last modified on 19 December 2019; no article of law was found for it. The 5 years after liquidation were read in art. 1100-15 of the 1915 law for companies only; no rule was read for a sole trader who stops trading. (9) The valuation rules of the 2002 law (arts. 51 onward), the content of the notes and the management report. (10) Whether the Ministry of Justice transition statement on ASBL accounts has been superseded for 2026 year-ends. (11) Annex B of the regulation of 17 February 2025 (medium and large ASBL) was not read line by line. (12) Whether a sole trader in a first year who is within the forecast test of art. 13 may keep simplified books instead of double entry: art. 11 of the Commercial Code gives that option to the sole traders of the first paragraph of art. 13 (turnover of the last financial year), and the first-year paragraph lifts only art. 12.
