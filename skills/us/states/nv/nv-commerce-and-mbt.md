@@ -105,13 +105,13 @@ Compute max(0, Nevada revenue less allowed adjustments less $4,000,000) x catego
 
 | Item | Amount or rule | Official source |
 | --- | --- | --- |
-| Commerce filing/base threshold | $4,000,000 Nevada gross revenue; strictly over for annual filing | [Official source](https://tax.nv.gov/faqs/commerce-tax-faqs/) |
+| Commerce filing/base threshold | $4,000,000 Nevada gross revenue; strictly over for annual filing | [Commerce return, p. 2](https://tax.nv.gov/wp-content/uploads/2025/07/EXC-F025-COM-Tax-Return.pdf) |
 | Commerce year/due | July 1–June 30, due 45 days later on August 14 unless a weekend or holiday moves it to the next business day | [Official source](https://tax.nv.gov/faqs/commerce-tax-faqs/) |
-| General MBT | 1.17% after health offset and $50,000 quarterly floor | [Official source](https://tax.nv.gov/wp-content/uploads/2025/12/TAX-F003-MBT-Return-General-Business.pdf); [MBT FAQ](https://tax.nv.gov/faqs/modified-business-tax-faqs/) |
-| Financial/mining MBT | 1.554%; no $50,000 floor (the floor is a line on the general-business return only) | [Official source](https://tax.nv.gov/wp-content/uploads/2025/12/TAX-F002-MBT-Return-Financial-Institution.pdf); [Official source](https://tax.nv.gov/wp-content/uploads/2025/12/TAX-F004-MBT-Return-Mining.pdf); [general-business return](https://tax.nv.gov/wp-content/uploads/2025/12/TAX-F003-MBT-Return-General-Business.pdf); [MBT FAQ](https://tax.nv.gov/faqs/modified-business-tax-faqs/) |
-| Employer health deduction | Full qualifying employer-paid amount, not 50%; excess offset carries forward | [Official source](https://tax.nv.gov/faqs/modified-business-tax-faqs/) |
-| Commerce-to-MBT credit | 50% of Commerce Tax actually paid; four quarters after June 30 | [Official source](https://tax.nv.gov/faqs/commerce-tax-faqs/) |
-| Commerce extension interest | 0.75% per month despite the extension | [Official source](https://tax.nv.gov/faqs/commerce-tax-faqs/) |
+| General MBT | 1.17% after health offset and $50,000 quarterly floor | [General return, lines 7–9](https://tax.nv.gov/wp-content/uploads/2025/12/TAX-F003-MBT-Return-General-Business.pdf) and [Tax Notes 197](https://tax.nv.gov/wp-content/uploads/2024/05/10-2023-Tax-Notes-Issue-197-compressed.pdf) |
+| Financial/mining MBT | 1.554%; no $50,000 floor (the floor is a line on the general-business return only) | [Official source](https://tax.nv.gov/wp-content/uploads/2025/12/TAX-F002-MBT-Return-Financial-Institution.pdf); [Official source](https://tax.nv.gov/wp-content/uploads/2025/12/TAX-F004-MBT-Return-Mining.pdf); [general-business return](https://tax.nv.gov/wp-content/uploads/2025/12/TAX-F003-MBT-Return-General-Business.pdf); [Tax Notes 197](https://tax.nv.gov/wp-content/uploads/2024/05/10-2023-Tax-Notes-Issue-197-compressed.pdf) |
+| Employer health deduction | Deduct all qualifying employer-paid costs. Carry forward the excess over wages. | [General return, lines 2–6](https://tax.nv.gov/wp-content/uploads/2025/12/TAX-F003-MBT-Return-General-Business.pdf) |
+| Commerce-to-MBT credit | 50% of Commerce Tax actually paid; four quarters after June 30 | [General return, line 10](https://tax.nv.gov/wp-content/uploads/2025/12/TAX-F003-MBT-Return-General-Business.pdf) and [Commerce year, p. 2](https://tax.nv.gov/wp-content/uploads/2025/07/EXC-F025-COM-Tax-Return.pdf) |
+| Commerce extension interest | 0.75% per month despite the extension | [Commerce return, p. 2](https://tax.nv.gov/wp-content/uploads/2025/07/EXC-F025-COM-Tax-Return.pdf) |
 | Commerce return and payment both late | 2% days 1-10; 4% days 11-15, 6% days 16-20, 8% days 21-30; 10% from day 31 | [Official source](https://tax.nv.gov/wp-content/uploads/2025/07/EXC-F025-COM-Tax-Return.pdf) |
 
 ### 5. Compute MBT from gross wages, not UI-capped wages
@@ -265,6 +265,7 @@ Keep source invoices/contracts, use/delivery evidence, July-June bridge, NAICS r
 | Read for V2026.1 chart, sourcing, entity exclusions, line sequence and penalties | https://tax.nv.gov/wp-content/uploads/2025/07/EXC-F025-COM-Tax-Return.pdf | 2026-12-19 |
 | Read for entity threshold, filing and credit rules | https://tax.nv.gov/faqs/commerce-tax-faqs/ | 2026-12-19 |
 | Read for MBT history, health and classification | https://tax.nv.gov/faqs/modified-business-tax-faqs/ | 2026-12-19 |
+| Nevada Tax Notes 197, Modified Business Tax rates from July 2023 | https://tax.nv.gov/wp-content/uploads/2024/05/10-2023-Tax-Notes-Issue-197-compressed.pdf | 2026-12-19 |
 | Read for general employer formula and coverage | https://tax.nv.gov/wp-content/uploads/2025/12/TAX-F003-MBT-Return-General-Business.pdf | 2026-12-19 |
 | Read for financial calculation and credit | https://tax.nv.gov/wp-content/uploads/2025/12/TAX-F002-MBT-Return-Financial-Institution.pdf | 2026-12-19 |
 | Read for mining calculation and credit | https://tax.nv.gov/wp-content/uploads/2025/12/TAX-F004-MBT-Return-Mining.pdf | 2026-12-19 |
