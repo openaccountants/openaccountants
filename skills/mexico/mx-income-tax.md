@@ -4,7 +4,7 @@ description: Use this skill whenever asked about Mexican individual income tax (
 version: "2.6"
 jurisdiction: MX
 tax_year: 2026
-last_updated: 2026-12-03
+last_updated: 2026-12-19
 type: computation
 review_status: pending_review
 trust_label: Built by Michael Cutajar and the OpenAccountants team
@@ -44,7 +44,9 @@ RESICO eligibility/monthly table: LISR Art. 113-E; statutory annual table: Art. 
 
 ### RESICO (Régimen Simplificado de Confianza): Alternative
 
-**RESICO statutory annual rate schedule (Art. 113-F), not the default 2026 settlement method**
+**2026 RESICO statutory annual rate schedule (Art. 113-F)**
+
+RMF 2026 rule 3.13.7 relieves eligible taxpayers of the annual return for RESICO income. The table alone does not establish a filing obligation.
 
 | Annual Income (MXN) | RESICO Rate | Source |
 | --- | --- | --- |
@@ -52,15 +54,17 @@ RESICO eligibility/monthly table: LISR Art. 113-E; statutory annual table: Art. 
 | Over 300,000.00 up to 600,000.00 | 1.10% | same |
 | Over 600,000.00 up to 1,000,000.00 | 1.50% | same |
 | Over 1,000,000.00 up to 2,500,000.00 | 2.00% | same |
-| Over 2,500,000.00 up to 3,500,000.00 | 2.50% | same |
+| Over 2,500,000.00 up to 3,500,000.00 | 2.50% | [LISR Art. 113-F](https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf) · [2021 decree, Art. 113-F, TABLA ANUAL](https://sidof.segob.gob.mx/notas/docFuente/5635286) |
 
-The statute (LISR Art. 113-F, TABLA ANUAL) states each band as "Hasta" (up to) the upper limit shown: Hasta 300,000.00 at 1.00%, Hasta 600,000.00 at 1.10%, Hasta 1,000,000.00 at 1.50%, Hasta 2,500,000.00 at 2.00%, Hasta 3,500,000.00 at 2.50%. The lower bounds in the table above are the complement of the previous row, not separate statutory figures.
+For 2026, the statutory table (LISR Art. 113-F, TABLA ANUAL) states each band as "Hasta" (up to) the upper limit shown: Hasta 300,000.00 at 1.00%, Hasta 600,000.00 at 1.10%, Hasta 1,000,000.00 at 1.50%, Hasta 2,500,000.00 at 2.00%, Hasta 3,500,000.00 at 2.50%. The lower bounds in the table above are the complement of the previous row, not separate statutory figures.
 
-- **Eligibility:** Art. 113-E permits qualifying business, professional or leasing individuals whose relevant prior-year income did not exceed MXN 3,500,000. New starters estimate the limit and annualise a short operating period by income ÷ days × 365. Salary and interest may coexist only within the statutory combined-income condition. Shareholders, related parties, nonresident permanent establishments, preferential-regime income and Art. 94 III–VI assimilated income have exclusions; RMF 3.13.9 has narrowly specified nonprofit/cooperative/credit-union exceptions with an evidenced clarification procedure. Income alone does not establish eligibility.
-- **Monthly cash basis:** receipts covered by actually collected CFDI, excluding IVA, with no expense deduction. The monthly Art. 113-E table is 1% up to MXN 25,000; 1.1% to 50,000; 1.5% to 83,333.33; 2% to 208,333.33; 2.5% to 3,500,000, subject to the annual eligibility/exit rules. Apply the rate for that month's actual receipts to that whole month's base, not its excess and not an annual-income-derived rate.
-- **Current settlement distinction:** RMF 2026 rule 3.13.7 treats these monthly payments as definitive and relieves the annual return for RESICO income only. Salary/interest annual tax is determined independently under rule 3.13.8; the stated copropietario options and PTU calculation are separate. The statutory Art. 113-F table remains above for its actual applicable scope, not as a substitute for definitive monthly payments.
+- **2026 eligibility.** Art. 113-E permits qualifying business, professional or leasing individuals whose relevant prior-year income did not exceed MXN 3,500,000. New starters estimate the limit and annualise a short operating period by income ÷ days × 365. Salary and interest may coexist only within the statutory combined-income condition. Shareholders, related parties, nonresident permanent establishments, preferential-regime income and Art. 94 III–VI assimilated income have exclusions; RMF 3.13.9 has narrowly specified nonprofit/cooperative/credit-union exceptions with an evidenced clarification procedure. Income alone does not establish eligibility.
+- **2026 monthly cash basis.** Use receipts actually collected and documented by CFDI, excluding IVA, with no expense deduction. The monthly Art. 113-E table is 1% up to MXN 25,000; 1.1% to 50,000; 1.5% to 83,333.33; 2% to 208,333.33; 2.5% to 3,500,000, subject to the annual eligibility/exit rules. Apply the rate for that month's actual receipts to that whole month's base, not its excess and not an annual-income-derived rate.
+- **2026 settlement.** RMF 2026 rule 3.13.7 treats these monthly payments as definitive and relieves the annual return for RESICO income only. Salary/interest annual tax is determined independently under rule 3.13.8; the stated copropietario options and PTU calculation are separate. The statutory Art. 113-F table remains above for its actual applicable scope, not as a substitute for definitive monthly payments.
 - **Company withholding:** Art. 113-J requires a persona moral to withhold 1.25% of the payment excluding IVA; that withholding is creditable against the monthly payment. Separate IVA retention may also apply.
-- **Exit/re-entry:** exceeding MXN 3,500,000 during the year causes the statutory next-month move to the appropriate general/letting section. RMF 3.13.5 specifies the resulting cumulative computation and credit for earlier RESICO payments. This disproves a blanket “never both regimes in the same year” rule. Re-entry after an income-limit exit requires the prior-year limit and compliance conditions; exit for breached obligations has a different statutory bar. Verify the actual reason, notices and period before computing.
+- **2026 exit and re-entry.** If receipts exceed MXN 3,500,000, file the 28/CFF update and switch to the applicable business or letting regime from the following month. Under RMF 3.13.5 option I, taxpayers who complied with RESICO obligations the previous year may keep earlier definitive payments and report only the remaining months in their provisional and annual returns for the new regime. Under option II, if earlier payments are not treated as definitive, calculate from January through the payment month using the corresponding deductions and Art. 106 tariff, crediting earlier RESICO payments once. Apply the appropriate business or letting rules in subsequent months. Re-entry after an income-limit exit requires compliance and meeting the prior-year limit. Exit for breach of tax obligations bars re-entry.
+
+**From 1 January 2027**, the [reform decree, Art. Primero and Transitorio Único](https://dof.gob.mx/nota_detalle_popup.php?codigo=5803758) amends Art. 113-F. Use the table above only for 2026. Establish the 2027 annual calculation, eligibility, monthly payments, relief and exit rules separately.
 
 ### Retenciones (Withholding by Clients)
 
@@ -68,7 +72,7 @@ The statute (LISR Art. 113-F, TABLA ANUAL) states each band as "Hasta" (up to) t
 |---|---|---|
 | Persona moral, professional payee in Régimen General | 10% ISR on the professional payment before IVA, as a provisional credit; actual evidence required | [LISR Art. 106](https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf) |
 | Persona moral, eligible RESICO payee | 1.25% ISR excluding IVA, credited monthly | [LISR Art. 113-J](https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf) |
-| Persona moral paying qualifying personal independent services supplied by a persona física | Separately, two thirds of the IVA actually transferred/paid under RLIVA Art. 3; at 16% this is a derived 10.666…% of the fee base | [RLIVA Art. 3](https://www.ordenjuridico.gob.mx/Documentos/Federal/pdf/wo88442.pdf) |
+| Persona moral paying qualifying personal independent services supplied by a persona física | Separately, two thirds of the IVA actually transferred/paid under RLIVA Art. 3; at 16% this is a derived 10.666…% of the fee base | [SAT, RLIVA Arts. 1 III and 3 I(a)](https://wwwmat.sat.gob.mx/cs/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1461173823897&ssbinary=true) |
 | Persona física with business activity | Arts. 106/113-J do not impose the same professional-fee withholding merely because the customer carries on business; identify any distinct applicable provision | [LISR Arts. 106/113-J](https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf) |
 | Persona física consumer | No withholding under these professional-fee provisions | [LISR Arts. 106/113-J](https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf) |
 
@@ -135,9 +139,11 @@ Narrations below are classification prompts, not proof of income or deduction. G
 | DP-02 | Primas de seguros de gastos médicos | Overall cap; beneficiary taxpayer/spouse/concubine/direct-line relatives (Art. 151 VI) |
 | DP-03 | Gastos funerarios | No funeral allowance calculation is supplied. The indexed sublimit and relative-income dependency are not established here; retain payment and beneficiary facts without claiming a deduction |
 | DP-04 | Donativos (donations to authorized entities) | Nononerous authorised donations: 7% of prior-year taxable income before personal deductions; government portion 4% within that 7%, also within overall cap; related-party reversal condition |
-| DP-05 | Crédito hipotecario interest | Real interest actually paid (interest above statutory inflation adjustment), qualifying home/system loan with total credit not above 750,000 UDI; lender certificate, overall cap. Not a 750,000-UDI deduction |
+| DP-05 | Crédito hipotecario interest | Own-home acquisition through a financial-system institution. Art. 151 IV sets a 750,000 UDI limit on total credit for the property. Apply the balance and proportional interest rules below. [LISR art. 151 IV](https://wwwmatnp.sat.gob.mx/articulo/82615/articulo-151) and [RLISR art. 254](https://wwwmat.sat.gob.mx/articulo/22623/articulo-254) |
 | DP-06 | Colegiaturas (education) | No tuition benefit, level-specific cap or higher-level rule is supplied. Record education costs separately; do not deduct them using this Guide |
 | DP-07 | Aportaciones complementarias / voluntarias de retiro (AFORE, planes personales) | Art. 151 V contains a 10%-of-taxable-income limit and a separate indexed subcap; no final retirement allowance is calculated here because that subcap is not established. The qualified-plan conditions below remain relevant; this item is outside the overall cap |
+
+**Mortgage interest for 2026.** For a single peso mortgage on your own home, with one borrower and a positive balance at the end of 2025, use the lender’s fiscal receipt for real interest accrued and paid in 2026. Exclude principal. The lender’s real-interest figure already reflects inflation, so do not deduct that adjustment again. Compare the outstanding balance on 31 December 2025 with the peso value of 750,000 UDI on that date. At or below the limit, use the full qualifying real interest. Above it, multiply that interest by the peso limit divided by the outstanding balance. Apply the overall personal deduction cap separately. Establish the treatment separately for new loans without a prior balance, multiple loans, joint borrowers, UDI loans or rental use. Do not assume a zero balance or repeat the limit for each loan. [LISR art. 151 IV](https://wwwmatnp.sat.gob.mx/articulo/82615/articulo-151) and [RLISR art. 254](https://wwwmat.sat.gob.mx/articulo/22623/articulo-254).
 
 - **Total deducciones personales cap:** lower of 15% of total income including exempt income or five times annual UMA (Art. 151). Retirement V is excluded. Qualifying incapacity/disability medical expenses have a separate express exception: public-system certificate, relevant disability/incapacity threshold of at least 50% where specified, and CFDI linking the expense to that condition. Ordinary medical and insurance expenses are not uncapped. No peso UMA value is supplied here.
 - Art. 151 I/II requires actual calendar-year payment to Mexican-resident providers and deducting only the unrecovered portion. Medical professional qualification, eligible relative and relative-income conditions must be established. This Guide supplies neither the current indexed relative-income threshold nor a funeral or retirement subcap. It therefore supplies no final allowance for those affected items. The general overall cap does not fill that dependency.
@@ -163,7 +169,7 @@ Obtain the qualifying domestic CFDI or applicable RMF foreign-document evidence 
 
 ### T1-MX-3: RESICO prohibits expense deductions
 
-RESICO ISR uses actually collected CFDI receipts excluding IVA, without expense deductions. Monthly rates and definitive treatment follow the RESICO section above. Verify eligibility and actual exit/re-entry conditions; the law permits a required move during a year.
+For 2026, RESICO ISR uses actually collected CFDI receipts excluding IVA, without expense deductions. Monthly rates and definitive treatment follow the RESICO section above. Verify eligibility and actual exit/re-entry conditions; the law permits a required move during a year.
 
 ### T1-MX-4: 10% ISR retenido is a credit, not income reduction
 
@@ -187,7 +193,7 @@ Ordinary eligible restaurant consumption has a derived 8.5% deductible portion w
 
 | Code | Situation | Escalation Reason | Suggested Treatment |
 | --- | --- | --- | --- |
-| T2-MX-1 | RESICO vs. Régimen General comparison | Eligibility, actual monthly receipts, election and exit reason matter | Compare only eligible periods/methods; apply statutory next-month exit and RMF 3.13.5 cumulative adjustment where required |
+| T2-MX-1 | 2026 RESICO vs. Régimen General comparison | Eligibility, actual monthly receipts, election and exit reason matter | Compare only eligible periods/methods; apply statutory next-month exit and RMF 3.13.5 cumulative adjustment where required |
 | T2-MX-2 | Foreign income without retention | Resident worldwide-income rule; source/withholding and FX require evidence | Include eligible cash receipts in the actual monthly regime; verify any actual withholding/foreign-credit conditions |
 | T2-MX-3 | Subcontractor payments (honorarios a terceros) | Supplier issues qualifying invoice; payer meets deduction/payment/retention conditions | Obtain the subcontractor's invoice and payment evidence; do not invent a second outward invoice from the customer |
 | T2-MX-4 | Rental income (arrendamiento) alongside professional | Capítulo III income; different pago provisional regime and deductions | Flag, separate the two income streams in Declaración Anual |
@@ -231,7 +237,7 @@ Penalty, recargo and interest computations and correction procedures are outside
 
 | Flag | Threshold |
 | --- | --- |
-| Relevant RESICO income > MXN 3,500,000 | Apply actual prior/current-year limit, following-month exit, proper general/letting section and compliance/re-entry conditions |
+| 2026 RESICO screen for relevant income > MXN 3,500,000 | Apply actual prior/current-year limit, following-month exit, proper general/letting section and compliance/re-entry conditions |
 | No CFDI emitted for services | Establish actual invoice obligation for all relevant receipts, not only PJ clients |
 | No pagos provisionales | Reconcile the actual monthly obligation, filing/payment record and notices; no sanction amount or correction procedure is determined here |
 | Cash income without CFDI | Investigate missing income/invoice evidence; cash is not automatically tax-exempt or universally nondeductible to the payer |
@@ -615,7 +621,7 @@ Before computing Mexican ISR, collect:
 ### Onboarding fallback
 
 **RESICO vs. Régimen General:**
-> “Confirm the actual RFC regime, prior/current-year receipts, exclusions, election and any exit reason. BelowMXN3,500,000 alone does not establish eligibility. A general-regime liability comparison also needs an independently established applicable tariff, not supplied here. Eligible RESICO uses actual definitive monthly receipts/credits.”
+> “Confirm the actual RFC regime, prior/current-year receipts, exclusions, election and any exit reason. Meeting the MXN 3,500,000 income limit alone does not establish eligibility for 2026. A general-regime liability comparison also needs an independently established applicable tariff, not supplied here. Eligible RESICO uses actual definitive monthly receipts/credits.”
 
 **Missing CFDI:**
 > “Provide the supplier's qualifying CFDI/XML or applicable foreign-supplier document, payment and business-purpose evidence. A bank statement alone is insufficient; the >MXN2,000 payment-method condition is separate from invoice requirements, and fuel is stricter.”
@@ -632,6 +638,11 @@ Current-update actual scopes (1December2026 unless explicitly reused):
 
 | Source/scope | URL | Read date |
 |---|---|---|
+| LISR Art. 113-F — Original annual table and credits | https://sidof.segob.gob.mx/notas/docFuente/5635286 | 2026-12-19 |
+| Reform to Art. 113-F — Commencement only, from the prior decree reading | https://dof.gob.mx/nota_detalle_popup.php?codigo=5803758 | 2026-12-18 |
+| LISR Art. 151 IV — Property limit, real interest and fiscal receipt | https://wwwmatnp.sat.gob.mx/articulo/82615/articulo-151 | 2026-12-19 |
+| RLISR Art. 254 — Prior balance and proportional interest | https://wwwmat.sat.gob.mx/articulo/22623/articulo-254 | 2026-12-19 |
+| RLIVA Arts. 1 III and 3 I(a) — Ordinary IVA rate and withholding by legal entities | https://wwwmat.sat.gob.mx/cs/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1461173823897&ssbinary=true | 2026-12-19 |
 | LISR targeted90/94IV/102–106/109/113E–J/151–152;5foreigncredit;27III/28I,V,XV/31/34VI; not a whole-law read | https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf | 2026-12-01 |
 | RMF2026:2.7.1.14 foreign documents;3.13.5/7/8/9;RIFtransitories16/17; actual operative amending lists1–4 and26Nov5thadvance checked for3.13.7, not a whole-amendment review | https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/rmf/RMF_2026-DOF-28122025.pdf | 2026-12-01 |
 | Applicable LIVA/RLIVA and LISR restaurant/car/fuel quotations reused once from completed mexico-iva proof; actual source dates retained | https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf | 2026-11-27 |
