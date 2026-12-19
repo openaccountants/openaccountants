@@ -52,14 +52,14 @@ Check filing for a corporation transacting business or owning property in Minnes
 
 Use the [2027 indexed schedule](https://www.revenue.state.mn.us/sites/default/files/2026-12/inflation-adjusted-amounts-2027.pdf) for 2027 income years. A return filed in 2027 for 2026 still uses the 2026 table.
 
-| Adjusted Minnesota total | Fee in USD |
-| --- | --- |
-| Below 1,320,000 | 0 |
-| 1,320,000 to below 2,650,000 | 270 |
-| 2,650,000 to below 13,240,000 | 790 |
-| 13,240,000 to below 26,470,000 | 2,650 |
-| 26,470,000 to below 52,940,000 | 5,300 |
-| 52,940,000 or more | 13,240 |
+| Adjusted Minnesota total | Fee in USD | Official source |
+| --- | --- | --- |
+| Below 1,320,000 | 0 | [2027 indexing](https://www.revenue.state.mn.us/sites/default/files/2026-12/inflation-adjusted-amounts-2027.pdf) |
+| 1,320,000 to below 2,650,000 | 270 | [2027 indexing](https://www.revenue.state.mn.us/sites/default/files/2026-12/inflation-adjusted-amounts-2027.pdf) |
+| 2,650,000 to below 13,240,000 | 790 | [2027 indexing](https://www.revenue.state.mn.us/sites/default/files/2026-12/inflation-adjusted-amounts-2027.pdf) |
+| 13,240,000 to below 26,470,000 | 2,650 | [2027 indexing](https://www.revenue.state.mn.us/sites/default/files/2026-12/inflation-adjusted-amounts-2027.pdf) |
+| 26,470,000 to below 52,940,000 | 5,300 | [2027 indexing](https://www.revenue.state.mn.us/sites/default/files/2026-12/inflation-adjusted-amounts-2027.pdf) |
+| 52,940,000 or more | 13,240 | [2027 indexing](https://www.revenue.state.mn.us/sites/default/files/2026-12/inflation-adjusted-amounts-2027.pdf) |
 
 ## The base
 
@@ -194,25 +194,25 @@ expected:
 
 | Source and scope | URL | Read on |
 | --- | --- | --- |
-| 2025 M4 instructions, annual computation, fee, estimates, penalties and filing | https://www.revenue.state.mn.us/sites/default/files/2026-07/m4-inst-25.pdf | 2026-12-19 |
-| 2026 corporate fee thresholds | https://www.revenue.state.mn.us/sites/default/files/2025-12/inflation-adjusted-amounts-2026.pdf | 2026-12-19 |
-| 290.17 unitary reporting and foreign entities | https://www.revisor.mn.gov/statutes/cite/290.17 | 2026-12-19 |
-| 290.095 NOL limitations | https://www.revisor.mn.gov/statutes/cite/290.095 | 2026-12-19 |
-| 290.0921 AMT, exemption and preferences | https://www.revisor.mn.gov/statutes/cite/290.0921 | 2026-12-19 |
-| 290.21 dividend deduction tests | https://www.revisor.mn.gov/statutes/cite/290.21 | 2026-12-19 |
-| 290.068 Minnesota research credit, refund election and carryover | https://www.revisor.mn.gov/statutes/cite/290.068 | 2026-12-19 |
-| 289A.08 qualifying owners and income allocation | https://www.revisor.mn.gov/statutes/cite/289A.08 | 2026-12-19 |
-| 289A.26 corporate installments | https://www.revisor.mn.gov/statutes/cite/289A.26 | 2026-12-19 |
-| 289A.25 installment dates | https://www.revisor.mn.gov/statutes/cite/289A.25 | 2026-12-19 |
-| Revenue PTE election, duration, owner credit, estimates and NIIT | https://www.revenue.state.mn.us/pass-through-entity-pte-tax | 2026-12-19 |
-| Foreign income classification and federal adjustments | https://www.revenue.state.mn.us/foreign-income | 2026-12-19 |
-| 2026 law changes, research expenses, depreciation and amendments | https://www.revenue.state.mn.us/2026_tax_law_change_faq | 2026-12-19 |
-| Fee exceptions and 2026 ranges | https://www.revenue.state.mn.us/minimum-fee | 2026-12-19 |
-| 2027 indexed corporate amounts | https://www.revenue.state.mn.us/sites/default/files/2026-12/inflation-adjusted-amounts-2027.pdf | 2026-12-19 |
-| 2025 Form M4 series, factor, fee and credit sequence | https://www.revenue.state.mn.us/sites/default/files/2025-12/m4-series-25.pdf | 2026-12-19 |
-| M3 filing calendar | https://www.revenue.state.mn.us/partnership-due-dates | 2026-12-19 |
-| M8 filing calendar | https://www.revenue.state.mn.us/s-corporation-due-dates | 2026-12-19 |
-| 290.06 corporate rate | https://www.revisor.mn.gov/statutes/cite/290.06 | 2026-12-19 |
-| 290.0131 individual tax additions | https://www.revisor.mn.gov/statutes/cite/290.0131 | 2026-12-19 |
+| Read for 2025 M4 instructions, annual computation, fee, estimates, penalties and filing | https://www.revenue.state.mn.us/sites/default/files/2026-07/m4-inst-25.pdf | 2026-12-19 |
+| Read for 2026 corporate fee thresholds | https://www.revenue.state.mn.us/sites/default/files/2025-12/inflation-adjusted-amounts-2026.pdf | 2026-12-19 |
+| Read for 290.17 unitary reporting and foreign entities | https://www.revisor.mn.gov/statutes/cite/290.17 | 2026-12-19 |
+| Read for 290.095 NOL limitations | https://www.revisor.mn.gov/statutes/cite/290.095 | 2026-12-19 |
+| Read for 290.0921 AMT, exemption and preferences | https://www.revisor.mn.gov/statutes/cite/290.0921 | 2026-12-19 |
+| Read for 290.21 dividend deduction tests | https://www.revisor.mn.gov/statutes/cite/290.21 | 2026-12-19 |
+| Read for 290.068 Minnesota research credit, refund election and carryover | https://www.revisor.mn.gov/statutes/cite/290.068 | 2026-12-19 |
+| Read for 289A.08 qualifying owners and income allocation | https://www.revisor.mn.gov/statutes/cite/289A.08 | 2026-12-19 |
+| Read for 289A.26 corporate installments | https://www.revisor.mn.gov/statutes/cite/289A.26 | 2026-12-19 |
+| Read for 289A.25 installment dates | https://www.revisor.mn.gov/statutes/cite/289A.25 | 2026-12-19 |
+| Read for Revenue PTE election, duration, owner credit, estimates and NIIT | https://www.revenue.state.mn.us/pass-through-entity-pte-tax | 2026-12-19 |
+| Read for Foreign income classification and federal adjustments | https://www.revenue.state.mn.us/foreign-income | 2026-12-19 |
+| Read for 2026 law changes, research expenses, depreciation and amendments | https://www.revenue.state.mn.us/2026_tax_law_change_faq | 2026-12-19 |
+| Read for Fee exceptions and 2026 ranges | https://www.revenue.state.mn.us/minimum-fee | 2026-12-19 |
+| Read for 2027 indexed corporate amounts | https://www.revenue.state.mn.us/sites/default/files/2026-12/inflation-adjusted-amounts-2027.pdf | 2026-12-19 |
+| Read for 2025 Form M4 series, factor, fee and credit sequence | https://www.revenue.state.mn.us/sites/default/files/2025-12/m4-series-25.pdf | 2026-12-19 |
+| Read for M3 filing calendar | https://www.revenue.state.mn.us/partnership-due-dates | 2026-12-19 |
+| Read for M8 filing calendar | https://www.revenue.state.mn.us/s-corporation-due-dates | 2026-12-19 |
+| Read for 290.06 corporate rate | https://www.revisor.mn.gov/statutes/cite/290.06 | 2026-12-19 |
+| Read for 290.0131 individual tax additions | https://www.revisor.mn.gov/statutes/cite/290.0131 | 2026-12-19 |
 
 Not yet confirmed: final 2026 M4, M3, M8, PTE, PTE-RP, DIV, AMTI, AMTT, M4NC and RD line mappings, catch-up deductions, NCTI, QBAI, specialist computations, detailed owner limits and the 2027 business interest rate. Obtain current instructions before filing.
