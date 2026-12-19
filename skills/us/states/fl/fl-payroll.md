@@ -95,7 +95,7 @@ Out of scope, and where it goes:
 | Successor that chooses to adopt the predecessor's rate | Rate from the predecessor's record; it also takes on any outstanding tax liabilities |
 | Employer delinquent more than one year, or failing to provide records on audit | May be assigned 5.4% |
 | Two related employers wanting to combine payrolls | Not allowed ("payrolling"); each reports its own unless an approved common paymaster or employee leasing company |
-| Secondary units with 10 or more employees in total | File Form BLS-3020 (Multiple Worksite Report) with the Department of Commerce |
+| Multiple Florida locations | The [Employer Guide, p. 11](https://floridarevenue.com/Forms_library/current/guides/rt800002.pdf) requires quarterly BLS-3020 reporting for multiple locations, mailed separately from the quarterly return. For an employer operating two business units, [DOR](https://floridarevenue.com/taxes/taxesfees/Pages/rt_return_pay.aspx) says the employer should submit the Multiple Worksite Report to the Department of Commerce if the secondary units have at least 10 employees in total. Confirm any exception before omitting a report. |
 | Last day of the month falls on a weekend or legal holiday | The filing period runs to the end of the next working day |
 
 ### Defaults when a fact is missing
