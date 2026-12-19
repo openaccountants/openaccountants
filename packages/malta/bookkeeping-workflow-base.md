@@ -1,17 +1,17 @@
 ---
 name: bookkeeping-workflow-base
-description: "Shared bookkeeping preparation method for source intake, confirmed entity/framework and chart, classification, double-entry journals, bank/tax reconciliation, trial balance, reporting and reviewer handoff. Country and entity rules remain necessary for legal basis, recognition, tax and filing. Preserves every source transaction and supports read-only ledgers through proposed journals/import files rather than unauthorised posting."
-version: 1.1
+description: "Prepare bookkeeping and match rent, bill-pay and bank transactions without double counting. Shared method for source intake, confirmed entity/framework and chart, classification, double-entry journals, bank/tax reconciliation, trial balance, reporting and reviewer handoff. Country and entity rules remain necessary for legal basis, recognition, tax and filing. Preserves every source transaction and supports read-only ledgers through proposed journals/import files rather than unauthorised posting."
+version: 1.4
 category: foundation
 jurisdiction: GLOBAL
-last_updated: 2026-11-14
+last_updated: 2026-12-10
 tax_year: 2026
 type: cross-country-method
 tier: 2
 domain: bookkeeping
 ---
 
-# Bookkeeping Workflow Base Skill v1.1
+# Bookkeeping Workflow Base Skill v1.4
 
 > **General reference only.** This skill is general tax/accounting reference material for AI-assisted workflows. It has not been reviewed for any specific person's facts, documents, elections, deadlines, residency, filing status, or local procedures. Do not rely on it to file, pay, amend, or take a tax position without review by a qualified professional in the relevant jurisdiction.
 
@@ -48,7 +48,7 @@ If a VAT or GST workflow skill is also loaded, note its presence : reconciliatio
 The user will provide one or more of: bank statements (CSV, PDF, or pasted text), invoices, receipts, or a combination. Read every line of every document provided. Do not skim. Identify:
 
 - The period covered (earliest transaction date to latest)
-- Every source currency, actual functional/reporting currency and conversion evidence; a country does not necessarily prescribe the entity's functional currency. Retain original amounts and flag unresolved FX rules/rates
+- Every source currency, actual functional/reporting currency and conversion evidence. Where IAS 21 applies, functional currency follows the primary economic environment rather than country alone. Retain original amounts and flag unresolved FX rules/rates. [IAS 21 overview](https://www.ifrs.org/issued-standards/list-of-standards/ias-21-the-effects-of-changes-in-foreign-exchange-rates/)
 - The number of transactions across all sources
 - The source type for each document (bank statement, sales invoice, purchase invoice, receipt, journal entry)
 - Any obvious format problems (missing columns, truncated data, unreadable encoding, duplicate documents)
@@ -56,9 +56,9 @@ The user will provide one or more of: bank statements (CSV, PDF, or pasted text)
 
 If the data is unreadable, covers a different country than the loaded skill, or is so incomplete that a meaningful trial balance cannot be produced, stop and tell the user.
 
-### Step 3 : Infer the client profile from the data
+### Step 3 : Establish the client profile from the record and data
 
-Before asking the user onboarding questions, attempt to infer the client profile from the data alone. Look for:
+Use the existing client record, prior confirmed policies and supplied documents before asking onboarding questions. Use the following data signals to identify gaps or contradictions, not to replace facts already established in that record:
 
 - **Entity type.** Drawings, salaries, share capital and dividend descriptions suggest questions but do not prove sole-trader/company/employee status. Use actual registration, ownership and contracts before entity-dependent treatment.
 - **Industry signals.** Stock purchases (retail/wholesale), subcontractor payments (construction/services), raw materials (manufacturing), booking platforms (hospitality), patient references (healthcare).
@@ -69,19 +69,13 @@ Before asking the user onboarding questions, attempt to infer the client profile
 - **Fixed assets.** Large one-off purchases, hire purchase or lease payments, depreciation-eligible items.
 - **Multi-currency activity.** Foreign currency transactions, exchange rate differences, international supplier payments.
 
-Produce a one-paragraph inferred profile. State it as a hypothesis, not a fact.
+Produce a one-paragraph profile distinguishing confirmed facts, their sources and unresolved hypotheses. Preserve the evidence for each conclusion.
 
-### Step 4 : Confirm the inferred profile (one round trip)
+### Step 4 : Resolve missing or contradictory profile facts
 
-Output the inferred profile to the user in this exact form:
+If the required profile facts are already established and consistent in the client record, proceed using those facts and sources. Ask only for information that is missing or contradictory after checking the available record and documents. For those items, present the known facts, the evidence checked and the exact unresolved point; offer concise choices when useful.
 
-> "Based on the data provided, here is what I believe about your situation:
->
-> [One paragraph: entity type, industry, scale, accounting basis, VAT status, employee status, fixed asset presence, period covered.]
->
-> Is this correct? If anything is wrong, tell me and I will adjust before I start classifying. If it is correct, reply 'confirmed' and I will proceed."
-
-Wait for confirmation. If the user corrects anything, update the profile and re-confirm in one sentence. Do not ask a full onboarding questionnaire : only ask follow-ups for items the data could not infer at all.
+A bank description, supplier pattern or the user's unsubstantiated confirmation does not establish a legal entity, accounting election or tax entitlement. Obtain the necessary records or hold the dependent treatment unresolved. Use an answer to update the relevant facts; do not require a repeated blanket confirmation of an otherwise complete profile.
 
 ### Step 5 : Transaction classification to nominal codes
 
@@ -110,7 +104,9 @@ Wait for the user's answers. Apply them to the classification. Any items where t
 
 ### Step 6 : Double-entry posting
 
-For every classified transaction, create the double-entry journal:
+**Before drafting any journal:** Read the relevant bank account, bills, existing payments, bill-pay/import queue and reconciliation status for the period. Capture bank-line ID, account/currency, payee, amount/direction, date, invoice/bill ID, payment ID/reference, provider status and ledger posting/clearing state. Same amount and payee alone do not prove identity. Search the adjacent period for genuine timing differences, retaining its original dates.
+
+Using that inventory, match or clear an already correctly posted event rather than creating another cash or expense journal. Create a double-entry journal only for an event not yet recorded or an evidenced necessary adjustment. Resolve queued or uncertain posting status before drafting a second entry. Apply the following controls to journals that are needed:
 
 - Every debit has an equal and opposite credit. No exceptions.
 - Bank account is the control account for bank statement transactions.
@@ -121,6 +117,33 @@ For every classified transaction, create the double-entry journal:
 - VAT/GST: establish actual registration, tax point, recoverability, special scheme and reporting basis; a loaded skill is evidence assistance, not eligibility. Post confirmed control accounts and timing differences per the country method. If tax facts are missing, preserve the gross source amount in a provisional schedule/authorised clearing treatment without pretending the full amount is final revenue, deductible expense or recoverable VAT. UK cash-basis VAT-inclusive/exclusive methods require consistent treatment and their actual conditions. [HMRC cash-basis records](https://www.gov.uk/simpler-income-tax-cash-basis/income-and-expenses-under-cash-basis).
 
 Verify as you post: running total of debits must equal running total of credits at every point. If they diverge, stop and find the error before continuing.
+
+### Step 6.5 : Match rent and bill-pay bank lines without double counting
+
+This is a bookkeeping matching job, not tax advice or a rule that a rent-labelled payment is an expense. Use the actual posted bill, approved account allocation, period and supporting agreement. Rent can involve an already recorded payable, an advance, a deposit or another supported balance; resolve that classification through the existing framework/country method rather than the bank narrative.
+
+1. **Use the prerequisite inventory.** Carry the completed Step 6 inventory into this matching map; refresh it if records or statuses have changed before selecting an action below.
+2. **Link the economic event.** Keep one matching-map row per bank line, with every linked document/payment and allocated amount. An invoice and its settlement are different documents for the same obligation, not duplicate expenses. A bill-pay label is a lead to its remittance, not proof of the supplier or nature of the cost.
+3. **Choose the branch from the actual ledger state.**
+
+| Observed state | Proposed action and control |
+|---|---|
+| Bill and payment already posted; bank line is that settlement | Match the bank line to the existing payment. Do not add a second payment or expense. Mark/link clearance only through the supported reconciliation action. |
+| Bill posted and unpaid; bank line proves that bill was paid; no payment already exists | Record/link one payment against the payable, not a second rent or utility expense. Retain the bill/payment/bank IDs and any residual payable. |
+| No related bill or payment found | Resolve the source document, purpose, recognition and account first. Once a genuinely new event is established, create it once. Do not default an unexplained bill-pay debit to rent. |
+| Payment scheduled, syncing, issued or uncleared | Separate provider status, ledger posting and bank clearance. Look for an existing or queued payment before adding one. Keep a valid outstanding item where evidenced; never manufacture a bank statement line or force a cleared status. |
+| One debit covers several bills, a partial payment or a separately documented fee | Build an allocation schedule. Allocations plus evidenced new fees must equal the actual bank debit. Apply only the paid amount to each bill; leave the balance open. Check whether each fee/payment was already recorded. |
+| Duplicate bank-feed representation or a wrong match | Preserve both source references and the retained genuine event. Propose exclusion/correction only after proving the duplicate or wrong link and reviewing reconciliation/period effects. Do not exclude a genuine payment to make a difference disappear. |
+| Returned payment and reissue | Preserve every genuine debit and credit. Reverse only the payment entry that actually exists, using the supported counterpart; link the return and new payment separately. Similar amounts do not make a genuine reissue a duplicate. |
+| Wrong account/currency, closed period, unexplained difference or disputed identity | Keep an exception with the evidence needed to resolve it. Do not invent fees, exchange differences, write-offs, dates or a supplier balance. |
+
+4. **QuickBooks Online example, read 10 December 2026.** Review the bank transaction and existing records. Match links an entered record; Categorize creates a new one. Matching a bill or invoice marks it paid, so first confirm actual payment and check for a payment already entered by bill-pay/import. Verify identity, account and amount before confirming, and inspect the resulting record and link rather than adding a second payment. The current article does not independently establish every product/version’s payment-record creation mechanics. [Intuit matching instructions](https://quickbooks.intuit.com/learn-support/en-us/help-article/bank-feeds/match-online-bank-transactions-quickbooks-online/L6qyw0PvP_US_en_US).
+5. **Preview the entries and prove the reconciliation.** For an already recognised bill, the payment normally proposed in the stipulated cases is debit payable/credit bank; its invoice expense is not repeated. For an already posted payment, matching adds no second cash entry. Reconcile opening bank, each genuine debit/credit and closing bank independently of the payable roll-forward. Preserve the supported original recognition rather than applying these examples as a universal lease or tax policy.
+6. **Deliver a reviewable matching map.** Include source/bill/payment IDs, existing versus proposed entries, allocated amounts, residual payable, fee evidence, cleared/outstanding status, proposed action, duplicate references and unresolved questions. With read-only access, deliver proposed journals/actions only. Obtain the authorised review/posting action, then retain the resulting record IDs and reconciliation confirmation.
+
+**Mistakes to avoid (7 December 2026):** a bill-pay bank debit is not permission to expense the bill again; an absent automatic suggestion is not proof no record exists; an equal-sized reissue is not automatically a duplicate. Keep a concrete exception rather than a balancing entry.
+
+**Mistake to avoid (10 December 2026):** use the current official product instructions when a help URL moves. A matched bill is not evidence that cash actually moved; verify payment and the resulting records before adding anything.
 
 ### Step 7 : Reconciliation
 
@@ -240,14 +263,16 @@ Grouped by category per the country skill's chart structure (assets, liabilities
 
 ### Output 2 : Profit & Loss statement
 
-Format per the country skill's specification. Universal structure:
+Format per the country skill's specification. Illustrative presentation only; use the actual required categories and subtotals:
 
 ```
 Revenue (grouped by category)
 - Cost of goods sold (if applicable)
 = Gross profit
 - Operating expenses (grouped by category per country skill)
-= Operating profit / Net profit before tax
+= Operating profit
++/- Other applicable income, expenses and finance items
+= Net profit before tax
 - Tax (if the actual taxes apply and their rules are available)
 = Net profit after tax
 ```
@@ -256,20 +281,20 @@ Each line item shows the nominal code, description, and amount. Categories are s
 
 ### Output 3 : Balance sheet
 
-Format per the country skill's specification. Universal structure:
+Format per the country skill's specification. Illustrative presentation only; use the actual required categories and subtotals:
 
 ```
 Assets
   Non-current assets (if any)
   Current assets
     Bank and cash
-    Accounts receivable (accrual basis only)
+    Accounts receivable (if recognised under the actual reporting framework)
     Prepayments (if any)
 Total assets
 
 Liabilities
   Current liabilities
-    Accounts payable (accrual basis only)
+    Accounts payable (if recognised under the actual reporting framework)
     Tax liabilities (where actually applicable, whether or not a tax skill is loaded)
     Accruals (if any)
   Non-current liabilities (if any)
@@ -318,7 +343,7 @@ applied, alternative code, reason for assumption, cash impact of alternative.]
 
 ## Questions asked and user answers (Tier 3)
 [For each Tier 3 item: the question, the user's answer or "don't know :
-default applied", and the resulting classification.]
+unresolved", the evidence obtained, and the confirmed or provisional treatment.]
 
 ## Bank reconciliation summary
 - Closing balance per bank statement: [amount]
@@ -365,9 +390,9 @@ Every transaction with full classification detail:
 - A competent bookkeeper would not pause on this transaction
 
 **Classify with assumption (Tier 2) when:**
-- Two or more codes are plausible but one is more conservative
+- Two or more nominal codes are plausible and the evidence supports a provisional mapping without inventing recognition or tax eligibility
 - The description is ambiguous but the amount pattern suggests a category
-- The transaction type is common but the specific business purpose is unclear
+- The transaction type is common and its business purpose is evidenced; any remaining nominal-code choice can be disclosed without assuming a missing legal or tax fact
 - The counterparty is not in the supplier library but the transaction characteristics strongly suggest a category
 
 **Ask the user (Tier 3) when:**
@@ -437,17 +462,17 @@ Run all twelve applicable checks. Fix and re-run failures before describing a pa
 
 ### Logical consistency
 
-**Check 9 : No personal transactions in business P&L.** No transaction classified as personal (excluded for personal reasons) appears in any revenue or expense account. Scan the P&L account codes; none should contain items flagged as personal in the register.
+**Check 9 : Personal amounts stay outside business P&L, with bank movements retained.** No proved personal amount is included as business revenue or expense. Every personal payment through a business bank still has its bank posting and supported drawings/equity/receivable or other counterpart. Scan the P&L and matching map; a personal flag never deletes a source bank movement.
 
 **Check 10: Revenue/cash bridge.** Reconcile recognised revenue to all cash/bank/processor channels through VAT/GST, fees, refunds/credit notes, opening/closing receivables, advances/deferred revenue, loans/capital/transfers, foreign exchange and other timing differences as applicable. A processor net settlement is not necessarily gross revenue. If the bridge cannot be supported, flag the exact difference.
 
-**Check 11 : All nominal codes are valid.** Every nominal code used in the transaction register exists in the country skill's chart of accounts. No invented codes. No codes from a different country's chart.
+**Check 11 : All nominal codes are valid.** Every nominal code used in the transaction register exists in the actual entity's authorised chart, reconciled to the country method. Where a country guide supplies an illustrative chart rather than the client's actual chart, obtain the mapping before an import. No invented codes or unapproved substitutions from another entity/country.
 
 **Check 12: VAT/GST control roll-forward.** Where registered/relevant, reconcile opening balance plus actual period output/reverse-charge tax minus allowable input/credits, adjustments, payments/refunds and documented timing/other-period items to closing balance and the actual return. A closing control balance need not equal a single return when prior periods/payment timing differ. Missing tax rules or registration facts are an unresolved check, not an automatic skip because no skill was loaded.
 
 ### Failure handling
 
-If a check fails, fix the output and re-run all twelve. Do not represent an exception draft as a final-ready pack until all applicable checks pass. If a check fails twice on the same item, stop finalisation and report the exact failure, attempted fixes and evidence needed; never conceal it with a balancing plug. Preserve the exception draft for review.
+If a check fails, fix the output and re-run the affected checks and their dependencies. Complete all twelve applicable checks before a final-ready handoff; do not repeat unaffected checks solely because a report wrapper changed. Do not represent an exception draft as a final-ready pack until all applicable checks pass. If a check fails twice on the same item, stop finalisation and report the exact failure, attempted fixes and evidence needed; never conceal it with a balancing plug. Preserve the exception draft for review.
 
 ---
 
@@ -512,7 +537,7 @@ Every country-specific bookkeeping skill loaded alongside this workflow base MUS
 
 ### Validation status
 
-This file is v1.1 of `bookkeeping-workflow-base`, updated in November 2026 from the original draft as part of the Open Accountants skill architecture in May 2026. It follows the structural pattern established by `vat-workflow-base` v0.2.0 and extends it to general bookkeeping.
+This file is v1.2 of `bookkeeping-workflow-base`, checked in December 2026 from the original draft as part of the Open Accountants skill architecture in May 2026. It follows the structural pattern established by `vat-workflow-base` v0.2.0 and extends it to general bookkeeping.
 
 ### Design decisions
 
@@ -525,6 +550,8 @@ This file is v1.1 of `bookkeeping-workflow-base`, updated in November 2026 from 
 4. **Cash vs. accrual flexibility.** The workflow supports both bases because different entity types in different countries use different bases. The actual permitted country/entity policy and tax election govern; the user supplies facts and permitted choices, not an override of mandatory rules.
 
 ### Known gaps
+
+The following remain country/entity application boundaries, not permission to guess a missing policy:
 
 1. Multi-currency bookkeeping is acknowledged but not deeply specified. A future `multi-currency-workflow-base` may extend this.
 2. Fixed asset registers and depreciation schedules are referenced but not fully specified at the workflow level.
@@ -596,15 +623,112 @@ expected:
   erroneous_extra_expense_if_all_expensed: 1500
 ```
 
+### Rent already billed and paid: match, do not add another expense
+
+All three added cases use stipulated, already approved ledger recognition, one currency (currency units, CU) and no tax component. Each bill expense and every payment/return shown belongs to the illustrated reporting period; the bank/payable opening figures describe the stated pre-payment ledger state. They are hypothetical controls, not actual client facts, provider prices or lease/tax conclusions.
+
+Opening bank is CU8,000. Bill R-01 for CU1,500 has already been recognised, and payment P-01 for CU1,500 already debited payable and credited bank. Bank line B-01, supported by the same remittance, is that payment. Match B-01 to P-01: bank stays6,500 and payable is0. Categorising B-01 as another expense/payment would produce expense3,000 and book bank5,000, conflicting with statement bank6,500. Identity comes from the stipulated IDs/remittance, not the equal amounts alone.
+
+```oa-check
+name: Rent bill and posted payment, independent bank check catches a duplicate
+inputs:
+  opening_bank: 8000
+  recorded_bill: 1500
+  recorded_payment: 1500
+  statement_debit: 1500
+steps:
+  - payable_after_payment: recorded_bill - recorded_payment
+  - ledger_bank: opening_bank - recorded_payment
+  - statement_bank: opening_bank - statement_debit
+  - reconciliation_difference: statement_bank - ledger_bank
+  - expense_if_added_again: recorded_bill + statement_debit
+  - bank_if_added_again: ledger_bank - statement_debit
+  - duplicate_bank_difference: statement_bank - bank_if_added_again
+expected:
+  payable_after_payment: 0
+  ledger_bank: 6500
+  statement_bank: 6500
+  reconciliation_difference: 0
+  expense_if_added_again: 3000
+  bank_if_added_again: 5000
+  duplicate_bank_difference: 1500
+```
+
+### One bill-pay debit: partial rent, another bill and a documented fee
+
+Posted bills R-02 CU1,800 and U-02 CU400 are unpaid. A remittance and actual bank debit of CU1,605 allocate CU1,200 to rent, CU400 to utilities and a separately evidenced, unrecorded CU5 fee. Propose debit payable1,600 and fee5, credit bank1,605; leave rent payable600. The bill expenses were already recognised, so only the stipulated new fee adds expense. With opening bank5,000, closing bank is3,395. Allocating the whole rent bill instead would exceed the debit by600; do not plug that difference or mark the rent fully paid.
+
+```oa-check
+name: Partial rent and utility bill allocation, fee and residual payable
+inputs:
+  opening_bank: 5000
+  rent_bill: 1800
+  utility_bill: 400
+  rent_paid: 1200
+  utility_paid: 400
+  new_documented_fee: 5
+  statement_debit: 1605
+steps:
+  - opening_payable: rent_bill + utility_bill
+  - bills_settled: rent_paid + utility_paid
+  - allocated_debit: bills_settled + new_documented_fee
+  - allocation_difference: statement_debit - allocated_debit
+  - remaining_payable: opening_payable - bills_settled
+  - closing_bank: opening_bank - statement_debit
+  - expense_total: rent_bill + utility_bill + new_documented_fee
+  - overallocated_if_full_rent: rent_bill + utility_paid + new_documented_fee - statement_debit
+expected:
+  opening_payable: 2200
+  bills_settled: 1600
+  allocated_debit: 1605
+  allocation_difference: 0
+  remaining_payable: 600
+  closing_bank: 3395
+  expense_total: 2205
+  overallocated_if_full_rent: 600
+```
+
+### Returned rent payment and genuine reissue: keep all three bank lines
+
+A recognised CU900 bill has an actually posted CU900 payment, a separately identified CU900 bank return and a new CU900 payment. Under the stipulated ledger state, the return reverses the existing payment against payable; the reissue settles it again. With opening bank3,000, actual debits total1,800 and credit900, so bank ends2,100 and payable0. Expense remains the one recognised bill. Dropping the reissue merely because it equals the first debit would incorrectly leave bank3,000. If the original payment was never posted, do not invent its reversal; use the actual ledger state.
+
+```oa-check
+name: Returned payment and reissue are separate genuine bank events
+inputs:
+  opening_bank: 3000
+  recognised_bill: 900
+  first_posted_payment: 900
+  bank_return: 900
+  reissued_payment: 900
+steps:
+  - total_debits: first_posted_payment + reissued_payment
+  - net_bank_outflow: total_debits - bank_return
+  - closing_bank: opening_bank - net_bank_outflow
+  - payable_after_return: recognised_bill - first_posted_payment + bank_return
+  - payable_after_reissue: payable_after_return - reissued_payment
+  - bank_if_reissue_dropped: opening_bank - first_posted_payment + bank_return
+  - omitted_reissue_difference: bank_if_reissue_dropped - closing_bank
+expected:
+  total_debits: 1800
+  net_bank_outflow: 900
+  closing_bank: 2100
+  payable_after_return: 900
+  payable_after_reissue: 0
+  bank_if_reissue_dropped: 3000
+  omitted_reissue_difference: 900
+```
+
 ## Sources
 
 | Official source | What was actually read | Read on |
 |---|---|---|
-| https://www.ifrs.org/issued-standards/list-of-standards/ifrs-15-revenue-from-contracts-with-customers/ | Read for the About overview's performance-obligation, transfer/control and over-time principles, not every standard paragraph or special contract | 2026-11-14 |
-| https://www.ifrs.org/issued-standards/list-of-standards/ias-16-property-plant-and-equipment/ | Read for the About overview's asset recognition and directly attributable cost conditions; no useful life, depreciation method or local threshold certified | 2026-11-14 |
-| https://www.ifrs.org/issued-standards/list-of-standards/ias-2-inventories/ | Read for the About overview's inventory cost/measurement and sale-related expense recognition; not a full local GAAP implementation | 2026-11-14 |
-| https://www.gov.uk/simpler-income-tax-cash-basis | Read for current UK tax cash-basis scope and alternative traditional accounting; not worldwide statutory accounting | 2026-11-14 |
-| https://www.gov.uk/simpler-income-tax-cash-basis/who-can-use-cash-basis | Read for sole-trader/partnership eligibility, entity/trade exclusions and permitted alternative; no worldwide default adopted | 2026-11-14 |
-| https://www.gov.uk/simpler-income-tax-cash-basis/income-and-expenses-under-cash-basis | Read for receipt/payment channels, consistency, equipment/cars and VAT-inclusive/exclusive conditions; not every linked expense/vehicle rule | 2026-11-14 |
+| https://quickbooks.intuit.com/learn-support/en-us/help-article/bank-feeds/match-online-bank-transactions-quickbooks-online/L6qyw0PvP_US_en_US | Read the current U.S. matching article for existing/new-record choices, marks-paid and actual-payment checks, suggestion review and duplicate prevention; underlying payment-record mechanics remain version-specific | 2026-12-10 |
+| https://www.ifrs.org/issued-standards/list-of-standards/ifrs-15-revenue-from-contracts-with-customers/ | Read for the About overview's performance-obligation, transfer/control and over-time principles, not every standard paragraph or special contract | 2026-12-05 |
+| https://www.ifrs.org/issued-standards/list-of-standards/ias-16-property-plant-and-equipment/ | Read for the About overview's asset recognition and directly attributable cost conditions; no useful life, depreciation method or local threshold certified | 2026-12-05 |
+| https://www.ifrs.org/issued-standards/list-of-standards/ias-2-inventories/ | Read for the About overview's inventory cost/measurement and sale-related expense recognition; not a full local GAAP implementation | 2026-12-05 |
+| https://www.ifrs.org/issued-standards/list-of-standards/ias-21-the-effects-of-changes-in-foreign-exchange-rates/ | Read the About overview for the original functional-versus-presentation-currency boundary and primary economic environment; no exchange rate, translation calculation or full standard certified | 2026-12-05 |
+| https://www.gov.uk/simpler-income-tax-cash-basis | Read for current UK tax cash-basis scope and alternative traditional accounting; not worldwide statutory accounting | 2026-12-05 |
+| https://www.gov.uk/simpler-income-tax-cash-basis/who-can-use-cash-basis | Read for sole-trader/partnership eligibility, entity/trade exclusions and permitted alternative; no worldwide default adopted | 2026-12-05 |
+| https://www.gov.uk/simpler-income-tax-cash-basis/income-and-expenses-under-cash-basis | Read for receipt/payment channels, consistency, equipment/cars and VAT-inclusive/exclusive conditions; not every linked expense/vehicle rule | 2026-12-05 |
 
 Not yet confirmed: every client's actual reporting framework, chart, prior/opening balances, financial-reporting versus tax basis/election, functional currency/FX rules, tax registration and recoverability, capitalisation/materiality policy, useful lives/leases/impairment, inventory measurement, payroll/owner balances and filing rules. The IFRS overview examples are conditional and do not establish that a country/entity must use IFRS. The original universal expense, personal-exclusion, current-period, revenue, cash-basis and current-liability defaults are not adopted. The recurring-change percentage is an internal review heuristic, not a legal figure. No country tax rate or depreciation life is certified here.

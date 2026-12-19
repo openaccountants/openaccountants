@@ -1,17 +1,17 @@
 ---
 name: bookkeeping-workflow-base
-description: "Shared bookkeeping preparation method for source intake, confirmed entity/framework and chart, classification, double-entry journals, bank/tax reconciliation, trial balance, reporting and reviewer handoff. Country and entity rules remain necessary for legal basis, recognition, tax and filing. Preserves every source transaction and supports read-only ledgers through proposed journals/import files rather than unauthorised posting."
-version: 1.2
+description: "Prepare bookkeeping and match rent, bill-pay and bank transactions without double counting. Shared method for source intake, confirmed entity/framework and chart, classification, double-entry journals, bank/tax reconciliation, trial balance, reporting and reviewer handoff. Country and entity rules remain necessary for legal basis, recognition, tax and filing. Preserves every source transaction and supports read-only ledgers through proposed journals/import files rather than unauthorised posting."
+version: 1.4
 category: foundation
 jurisdiction: GLOBAL
-last_updated: 2026-12-05
+last_updated: 2026-12-10
 tax_year: 2026
 type: cross-country-method
 tier: 2
 domain: bookkeeping
 ---
 
-# Bookkeeping Workflow Base Skill v1.2
+# Bookkeeping Workflow Base Skill v1.4
 
 > **General reference only.** This skill is general tax/accounting reference material for AI-assisted workflows. It has not been reviewed for any specific person's facts, documents, elections, deadlines, residency, filing status, or local procedures. Do not rely on it to file, pay, amend, or take a tax position without review by a qualified professional in the relevant jurisdiction.
 
@@ -104,7 +104,9 @@ Wait for the user's answers. Apply them to the classification. Any items where t
 
 ### Step 6 : Double-entry posting
 
-For every classified transaction, create the double-entry journal:
+**Before drafting any journal:** Read the relevant bank account, bills, existing payments, bill-pay/import queue and reconciliation status for the period. Capture bank-line ID, account/currency, payee, amount/direction, date, invoice/bill ID, payment ID/reference, provider status and ledger posting/clearing state. Same amount and payee alone do not prove identity. Search the adjacent period for genuine timing differences, retaining its original dates.
+
+Using that inventory, match or clear an already correctly posted event rather than creating another cash or expense journal. Create a double-entry journal only for an event not yet recorded or an evidenced necessary adjustment. Resolve queued or uncertain posting status before drafting a second entry. Apply the following controls to journals that are needed:
 
 - Every debit has an equal and opposite credit. No exceptions.
 - Bank account is the control account for bank statement transactions.
@@ -115,6 +117,33 @@ For every classified transaction, create the double-entry journal:
 - VAT/GST: establish actual registration, tax point, recoverability, special scheme and reporting basis; a loaded skill is evidence assistance, not eligibility. Post confirmed control accounts and timing differences per the country method. If tax facts are missing, preserve the gross source amount in a provisional schedule/authorised clearing treatment without pretending the full amount is final revenue, deductible expense or recoverable VAT. UK cash-basis VAT-inclusive/exclusive methods require consistent treatment and their actual conditions. [HMRC cash-basis records](https://www.gov.uk/simpler-income-tax-cash-basis/income-and-expenses-under-cash-basis).
 
 Verify as you post: running total of debits must equal running total of credits at every point. If they diverge, stop and find the error before continuing.
+
+### Step 6.5 : Match rent and bill-pay bank lines without double counting
+
+This is a bookkeeping matching job, not tax advice or a rule that a rent-labelled payment is an expense. Use the actual posted bill, approved account allocation, period and supporting agreement. Rent can involve an already recorded payable, an advance, a deposit or another supported balance; resolve that classification through the existing framework/country method rather than the bank narrative.
+
+1. **Use the prerequisite inventory.** Carry the completed Step 6 inventory into this matching map; refresh it if records or statuses have changed before selecting an action below.
+2. **Link the economic event.** Keep one matching-map row per bank line, with every linked document/payment and allocated amount. An invoice and its settlement are different documents for the same obligation, not duplicate expenses. A bill-pay label is a lead to its remittance, not proof of the supplier or nature of the cost.
+3. **Choose the branch from the actual ledger state.**
+
+| Observed state | Proposed action and control |
+|---|---|
+| Bill and payment already posted; bank line is that settlement | Match the bank line to the existing payment. Do not add a second payment or expense. Mark/link clearance only through the supported reconciliation action. |
+| Bill posted and unpaid; bank line proves that bill was paid; no payment already exists | Record/link one payment against the payable, not a second rent or utility expense. Retain the bill/payment/bank IDs and any residual payable. |
+| No related bill or payment found | Resolve the source document, purpose, recognition and account first. Once a genuinely new event is established, create it once. Do not default an unexplained bill-pay debit to rent. |
+| Payment scheduled, syncing, issued or uncleared | Separate provider status, ledger posting and bank clearance. Look for an existing or queued payment before adding one. Keep a valid outstanding item where evidenced; never manufacture a bank statement line or force a cleared status. |
+| One debit covers several bills, a partial payment or a separately documented fee | Build an allocation schedule. Allocations plus evidenced new fees must equal the actual bank debit. Apply only the paid amount to each bill; leave the balance open. Check whether each fee/payment was already recorded. |
+| Duplicate bank-feed representation or a wrong match | Preserve both source references and the retained genuine event. Propose exclusion/correction only after proving the duplicate or wrong link and reviewing reconciliation/period effects. Do not exclude a genuine payment to make a difference disappear. |
+| Returned payment and reissue | Preserve every genuine debit and credit. Reverse only the payment entry that actually exists, using the supported counterpart; link the return and new payment separately. Similar amounts do not make a genuine reissue a duplicate. |
+| Wrong account/currency, closed period, unexplained difference or disputed identity | Keep an exception with the evidence needed to resolve it. Do not invent fees, exchange differences, write-offs, dates or a supplier balance. |
+
+4. **QuickBooks Online example, read 10 December 2026.** Review the bank transaction and existing records. Match links an entered record; Categorize creates a new one. Matching a bill or invoice marks it paid, so first confirm actual payment and check for a payment already entered by bill-pay/import. Verify identity, account and amount before confirming, and inspect the resulting record and link rather than adding a second payment. The current article does not independently establish every product/version’s payment-record creation mechanics. [Intuit matching instructions](https://quickbooks.intuit.com/learn-support/en-us/help-article/bank-feeds/match-online-bank-transactions-quickbooks-online/L6qyw0PvP_US_en_US).
+5. **Preview the entries and prove the reconciliation.** For an already recognised bill, the payment normally proposed in the stipulated cases is debit payable/credit bank; its invoice expense is not repeated. For an already posted payment, matching adds no second cash entry. Reconcile opening bank, each genuine debit/credit and closing bank independently of the payable roll-forward. Preserve the supported original recognition rather than applying these examples as a universal lease or tax policy.
+6. **Deliver a reviewable matching map.** Include source/bill/payment IDs, existing versus proposed entries, allocated amounts, residual payable, fee evidence, cleared/outstanding status, proposed action, duplicate references and unresolved questions. With read-only access, deliver proposed journals/actions only. Obtain the authorised review/posting action, then retain the resulting record IDs and reconciliation confirmation.
+
+**Mistakes to avoid (7 December 2026):** a bill-pay bank debit is not permission to expense the bill again; an absent automatic suggestion is not proof no record exists; an equal-sized reissue is not automatically a duplicate. Keep a concrete exception rather than a balancing entry.
+
+**Mistake to avoid (10 December 2026):** use the current official product instructions when a help URL moves. A matched bill is not evidence that cash actually moved; verify payment and the resulting records before adding anything.
 
 ### Step 7 : Reconciliation
 
@@ -594,10 +623,106 @@ expected:
   erroneous_extra_expense_if_all_expensed: 1500
 ```
 
+### Rent already billed and paid: match, do not add another expense
+
+All three added cases use stipulated, already approved ledger recognition, one currency (currency units, CU) and no tax component. Each bill expense and every payment/return shown belongs to the illustrated reporting period; the bank/payable opening figures describe the stated pre-payment ledger state. They are hypothetical controls, not actual client facts, provider prices or lease/tax conclusions.
+
+Opening bank is CU8,000. Bill R-01 for CU1,500 has already been recognised, and payment P-01 for CU1,500 already debited payable and credited bank. Bank line B-01, supported by the same remittance, is that payment. Match B-01 to P-01: bank stays6,500 and payable is0. Categorising B-01 as another expense/payment would produce expense3,000 and book bank5,000, conflicting with statement bank6,500. Identity comes from the stipulated IDs/remittance, not the equal amounts alone.
+
+```oa-check
+name: Rent bill and posted payment, independent bank check catches a duplicate
+inputs:
+  opening_bank: 8000
+  recorded_bill: 1500
+  recorded_payment: 1500
+  statement_debit: 1500
+steps:
+  - payable_after_payment: recorded_bill - recorded_payment
+  - ledger_bank: opening_bank - recorded_payment
+  - statement_bank: opening_bank - statement_debit
+  - reconciliation_difference: statement_bank - ledger_bank
+  - expense_if_added_again: recorded_bill + statement_debit
+  - bank_if_added_again: ledger_bank - statement_debit
+  - duplicate_bank_difference: statement_bank - bank_if_added_again
+expected:
+  payable_after_payment: 0
+  ledger_bank: 6500
+  statement_bank: 6500
+  reconciliation_difference: 0
+  expense_if_added_again: 3000
+  bank_if_added_again: 5000
+  duplicate_bank_difference: 1500
+```
+
+### One bill-pay debit: partial rent, another bill and a documented fee
+
+Posted bills R-02 CU1,800 and U-02 CU400 are unpaid. A remittance and actual bank debit of CU1,605 allocate CU1,200 to rent, CU400 to utilities and a separately evidenced, unrecorded CU5 fee. Propose debit payable1,600 and fee5, credit bank1,605; leave rent payable600. The bill expenses were already recognised, so only the stipulated new fee adds expense. With opening bank5,000, closing bank is3,395. Allocating the whole rent bill instead would exceed the debit by600; do not plug that difference or mark the rent fully paid.
+
+```oa-check
+name: Partial rent and utility bill allocation, fee and residual payable
+inputs:
+  opening_bank: 5000
+  rent_bill: 1800
+  utility_bill: 400
+  rent_paid: 1200
+  utility_paid: 400
+  new_documented_fee: 5
+  statement_debit: 1605
+steps:
+  - opening_payable: rent_bill + utility_bill
+  - bills_settled: rent_paid + utility_paid
+  - allocated_debit: bills_settled + new_documented_fee
+  - allocation_difference: statement_debit - allocated_debit
+  - remaining_payable: opening_payable - bills_settled
+  - closing_bank: opening_bank - statement_debit
+  - expense_total: rent_bill + utility_bill + new_documented_fee
+  - overallocated_if_full_rent: rent_bill + utility_paid + new_documented_fee - statement_debit
+expected:
+  opening_payable: 2200
+  bills_settled: 1600
+  allocated_debit: 1605
+  allocation_difference: 0
+  remaining_payable: 600
+  closing_bank: 3395
+  expense_total: 2205
+  overallocated_if_full_rent: 600
+```
+
+### Returned rent payment and genuine reissue: keep all three bank lines
+
+A recognised CU900 bill has an actually posted CU900 payment, a separately identified CU900 bank return and a new CU900 payment. Under the stipulated ledger state, the return reverses the existing payment against payable; the reissue settles it again. With opening bank3,000, actual debits total1,800 and credit900, so bank ends2,100 and payable0. Expense remains the one recognised bill. Dropping the reissue merely because it equals the first debit would incorrectly leave bank3,000. If the original payment was never posted, do not invent its reversal; use the actual ledger state.
+
+```oa-check
+name: Returned payment and reissue are separate genuine bank events
+inputs:
+  opening_bank: 3000
+  recognised_bill: 900
+  first_posted_payment: 900
+  bank_return: 900
+  reissued_payment: 900
+steps:
+  - total_debits: first_posted_payment + reissued_payment
+  - net_bank_outflow: total_debits - bank_return
+  - closing_bank: opening_bank - net_bank_outflow
+  - payable_after_return: recognised_bill - first_posted_payment + bank_return
+  - payable_after_reissue: payable_after_return - reissued_payment
+  - bank_if_reissue_dropped: opening_bank - first_posted_payment + bank_return
+  - omitted_reissue_difference: bank_if_reissue_dropped - closing_bank
+expected:
+  total_debits: 1800
+  net_bank_outflow: 900
+  closing_bank: 2100
+  payable_after_return: 900
+  payable_after_reissue: 0
+  bank_if_reissue_dropped: 3000
+  omitted_reissue_difference: 900
+```
+
 ## Sources
 
 | Official source | What was actually read | Read on |
 |---|---|---|
+| https://quickbooks.intuit.com/learn-support/en-us/help-article/bank-feeds/match-online-bank-transactions-quickbooks-online/L6qyw0PvP_US_en_US | Read the current U.S. matching article for existing/new-record choices, marks-paid and actual-payment checks, suggestion review and duplicate prevention; underlying payment-record mechanics remain version-specific | 2026-12-10 |
 | https://www.ifrs.org/issued-standards/list-of-standards/ifrs-15-revenue-from-contracts-with-customers/ | Read for the About overview's performance-obligation, transfer/control and over-time principles, not every standard paragraph or special contract | 2026-12-05 |
 | https://www.ifrs.org/issued-standards/list-of-standards/ias-16-property-plant-and-equipment/ | Read for the About overview's asset recognition and directly attributable cost conditions; no useful life, depreciation method or local threshold certified | 2026-12-05 |
 | https://www.ifrs.org/issued-standards/list-of-standards/ias-2-inventories/ | Read for the About overview's inventory cost/measurement and sale-related expense recognition; not a full local GAAP implementation | 2026-12-05 |

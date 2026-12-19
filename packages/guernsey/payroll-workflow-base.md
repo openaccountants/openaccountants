@@ -1,17 +1,17 @@
 ---
 name: payroll-workflow-base
 description: Shared 2026 payroll computation workflow base that defines the gross-to-net calculation, statutory deduction handling, payslip generation, and payroll reporting runbook for all jurisdictions. Uses official authority guidance for workflow controls, without importing that country's tax brackets, contribution rates, minimum wages or forms as worldwide rules. This skill MUST be loaded alongside a country-specific payroll skill that provides the withholding tables, contribution rates, and local payroll rules. This skill alone cannot certify country payroll; an explicitly incomplete data inventory and working calculation may be produced.
-version: 1.1
+version: 1.2
 category: foundation
 jurisdiction: GLOBAL
-last_updated: 2026-11-14
+last_updated: 2026-12-05
 tax_year: 2026
 type: cross-country-method
 tier: 2
 domain: payroll
 ---
 
-# Payroll Workflow Base Skill v1.1
+# Payroll Workflow Base Skill v1.2
 
 > **General reference only.** This skill is general tax/accounting reference material for AI-assisted workflows. It has not been reviewed for any specific person's facts, documents, elections, deadlines, residency, filing status, or local procedures. Do not rely on it to file, pay, amend, or take a tax position without review by a qualified professional in the relevant jurisdiction.
 
@@ -23,7 +23,7 @@ domain: payroll
 
 **This file must always be loaded with a country-specific payroll skill** that provides the withholding tables, social security rates, employer contribution schedules, and local employment law parameters (e.g., `uk-payroll`, `au-payroll`, `de-payroll`). Without current country evidence, do not label a payslip, journal or filing calendar final. Preserve the employee inventory, proposed mappings and exact missing inputs as an incomplete workpaper rather than inventing local law. The official UK examples below demonstrate why the old global defaults are unsafe; they are not worldwide rules.
 
-**This file is the contract.** When a country payroll skill says it conforms to v1.1 of this base, it means: it fills the country slots specified in Section 6, it produces outputs in the format specified in Section 3, its computations can be validated by the self-checks in Section 5, and it participates in the workflow in Section 1.
+**This file is the contract.** When a country payroll skill says it conforms to v1.2 of this base, it means: it fills the country slots specified in Section 6, it produces outputs in the format specified in Section 3, its computations can be validated by the self-checks in Section 5, and it participates in the workflow in Section 1.
 
 ---
 
@@ -39,7 +39,7 @@ Execute these nine steps in order. Do not skip. Do not reorder. Resolve material
 
 This workflow base requires a country-specific payroll skill providing withholding tables, social security rates, employer contribution schedules, minimum wage, overtime rules, and filing deadlines.
 
-Identify the jurisdiction and actual work locations from the full records before asking. Establish employment/payroll jurisdiction, tax residence, social coverage and any different local/state obligations, current pay date/tax year and effective rule version. Load the relevant country method and official tables, preserving name/version/date and actual approval label. Missing country evidence holds the affected final result, not the complete inventory; a named author's method does not approve this new payroll run.
+Identify the jurisdiction and actual work locations from the full records before asking. Establish employment/payroll jurisdiction, tax residence, social coverage and any different local/state obligations, current pay date/tax year and effective rule version. Load the relevant country method and official tables, preserving name/version/date and actual approval label. Held, missing, ambiguous or out-of-period country content cannot supply a usable rule. Record the exact dependency/evidence gap and hold the affected final result, not the complete inventory; a named author's method does not approve this new payroll run.
 
 If a bookkeeping workflow skill is also loaded, note its presence , the payroll journal entries produced at Step 8 must conform to the bookkeeping skill's chart of accounts and posting conventions.
 
@@ -67,15 +67,9 @@ For each employee, produce a one-line summary:
 
 > "[Name] , [employment type], [base pay] [frequency], [overtime status], [benefits if any], [tax code/status if provided]"
 
-Present all summaries to the user:
+Reconcile the summaries to the full employee inventory and records. Continue supported preparation when the facts and authority to prepare are already established; a mandatory confirmation reply is unnecessary. Ask targeted questions only for remaining material gaps or contradictions, naming the affected employee, period and fact.
 
-> "Here are the employees I will compute payroll for this period:
->
-> [Numbered list of one-line summaries]
->
-> Is this correct? If anything is wrong, tell me and I will adjust before I start computing. If it is correct, reply 'confirmed' and I will proceed."
-
-Record actual confirmations/corrections without treating silence as approval. Resolve only the specific missing items after reading the full available records. Material uncertainty holds that employee's final calculation while evidenced employees/workpapers can proceed; do not repeatedly request confirmation already given in this engagement.
+Record actual confirmations/corrections without treating silence as approval. Material uncertainty holds that employee's final calculation while evidenced employees/workpapers can proceed. Keep every unresolved employee in the inventory and reviewer brief; do not silently omit them or repeatedly request confirmation already given in this engagement.
 
 ### Step 5 , Gross pay computation
 
@@ -159,9 +153,9 @@ The employee's contract, the country skill's rules, and the data provided all po
 
 **Action:** compute from the actual evidence and retain calculation inputs, source/table version, period, rounding and reconciliation. Avoid unnecessary narration, but do not hide evidence merely because the decision is straightforward.
 
-### Tier 2 , Assumed
+### Tier 2 , Uncertain
 
-The data provides clues but not certainty for a payroll computation decision. A competent payroll administrator would make an assumption and note it.
+The data provides clues but does not establish which payroll treatment applies. Retain the supported alternatives and the missing fact or operative country rule; a noted assumption alone does not make a treatment usable.
 
 **Action:** record bounded alternative scenarios and their cash/tax effect. Apply a provisional treatment only if an explicit current country rule permits it and its required facts are established. Higher tax, lower pay or assumed pension membership is not inherently lawful or conservative. Hold the affected final result until material uncertainty is resolved.
 
@@ -177,7 +171,7 @@ Resolution controls for every formerly proposed default:
 
 ### Tier 3 , Needs Input
 
-The computation cannot proceed without information only the user possesses. The data provides insufficient basis for even a conservative assumption.
+The computation cannot proceed without information only the user possesses. The data does not establish a required employee or pay-period fact.
 
 **Action:** Queue for user question in Step 4. Do not guess. A user answering "don't know" does not authorise a fabricated statutory default or underpayment. Preserve the unresolved field and the actual rule/evidence needed.
 
@@ -297,27 +291,30 @@ The country skill provides the specific form names, filing bodies, portals, and 
 - Total employer contributions: [amount]
 - Total payroll cost: [amount]
 - Tier 1 (confident): [count of computation decisions]
-- Tier 2 (assumed, flagged): [count]
-- Tier 3 (user-answered): [count]
+- Tier 2 (uncertain, flagged): [count]
+- Tier 3 (needs input): [count and unresolved fields]
 
 ## High-priority items (review first)
 [Numbered list: items with largest financial impact or highest
 uncertainty. Each: one sentence what, one sentence why it matters,
 one sentence what the reviewer should do.]
 
-## Assumptions made (Tier 2 defaults)
-[For each Tier 2 decision: employee name, the decision point,
-the default applied, the alternative, and the cash impact of
-the alternative.]
+## Uncertain treatments and supported provisional rules (Tier 2)
+[For each Tier 2 decision: employee name, decision point, missing
+fact or country rule, supported alternatives and their cash/tax
+impact. Name any actual permitted provisional rule and its conditions;
+otherwise retain the affected final-result hold.]
 
 ## Questions asked and user answers (Tier 3)
 [For each Tier 3 item: the question, the user's answer or
 "don't know, unresolved", the actual supported provisional rule if any, and the resulting hold/treatment.]
 
 ## Withholding verification
-[For each employee: gross pay, tax withheld, effective rate,
-and whether the effective rate falls within the expected range
-for that employee's tax code/bracket.]
+[For each employee: cash and taxable pay, actual issued code/method,
+country table/version, period and valid opening pay/tax, allowances,
+credits, rounding and recomputed deduction or refund. Reconcile the
+result to the payslip and journal. An effective rate alone does not
+validate withholding; supported cumulative refunds remain signed.]
 
 ## Items the reviewer should verify
 [Specific items: contracts to check, tax code confirmations to
@@ -343,7 +340,7 @@ The country skill specifies the annual tax-free amount and how it is distributed
 
 ### Multiple employment handling
 
-Apply the country skill's rules for secondary employment (often a higher tax rate or no personal allowance). If the country skill is silent, flag as Tier 3 and ask the user. Never apply the full personal allowance to multiple employments simultaneously unless the country skill explicitly permits splitting.
+Apply the actual country rules and issued code for each employment, including any authorised allocation of allowances and valid opening balances. Do not presume a higher rate or nil allowance. Search the records for missing employment/code facts before asking; missing operative rules require current official country evidence, rather than asking the user to supply tax law. Hold the affected final withholding result until supported, and prevent duplicate use of an allowance contrary to the applicable method.
 
 ### Year-to-date cumulative vs. period-based
 
@@ -383,7 +380,7 @@ Run all twelve checks with pass/fail/unresolved/not-applicable and evidence. Cor
 
 ### Disclosure and completeness
 
-**Check 10 , All employees accounted for.** Every employee confirmed in Step 4 has a payslip, appears in the journal entries, and appears in the employer cost summary. Count employees across all outputs; counts must match.
+**Check 10 , All employees accounted for.** Reconcile every employee in the Step 2/4 inventory across the payslips, journal and employer cost summary. Completed calculations appear consistently in all applicable outputs; unresolved employees remain explicitly identified with their affected amounts/fields and holds. Reconcile completed plus held counts to the full inventory; never count a held employee as completed or silently omit them.
 
 **Check 11 , Tier 2/3 disclosure complete.** Every computation decision marked as Tier 2 or Tier 3 has a corresponding entry in the reviewer brief. Count on both sides; they must match.
 
@@ -487,11 +484,11 @@ Do not certify a final payslip, payment-ready schedule or filed/posted status wh
 
 ### Validation status
 
-This file is v1.1 of `payroll-workflow-base`, updated for the shared 2026 workflow with actual bounded authority reads and recomputing examples. No country rate or live payroll submission is certified by this base. It follows the structural pattern established by `bookkeeping-workflow-base` v1.0.
+This file is v1.2 of `payroll-workflow-base`, updated for the shared 2026 workflow with bounded authority reads and the original recomputing examples. No country rate, completed professional review or live payroll submission is certified by this base. It follows the bookkeeping workflow's evidence, reconciliation and proposed-output controls.
 
 ### Design decisions
 
-1. **Three-tier model consistent with bookkeeping.** The same two meaningfully different "don't know" cases exist: "I can make a conservative assumption" (Tier 2) and "I genuinely cannot compute without user input" (Tier 3).
+1. **Three-tier model consistent with the evidence controls.** Tier 1 is supported computation; Tier 2 records uncertain treatments and any genuinely permitted provisional rule; Tier 3 identifies essential missing employee/pay-period facts. Neither uncertainty category permits invented rates, elections, facts or approval.
 
 2. **Employer contributions as separate step.** Step 7 exists separately from Step 6 because employer contributions are not deducted from pay, have different rates/ceilings, and appear in different outputs. Mixing them causes the most common payroll error: treating an employer contribution as an employee deduction.
 
@@ -509,6 +506,8 @@ This file is v1.1 of `payroll-workflow-base`, updated for the shared 2026 workfl
 
 ### Change log
 
+- **v1.2 (5 December 2026):** Retains the full nine-step payroll run, five outputs, twelve checks, fifteen country slots and both original cases. Reconciles record-first questions, held dependencies, uncertainty labels and reviewer withholding checks with the method's existing evidence and refund controls.
+
 - **v1.1 (14 November 2026):** Corrects cash/non-cash pay, unsupported lower-hours/higher-tax defaults, code-driven cumulative calculations, contribution periods/caps and reconciliation while retaining nine steps, five outputs, twelve checks and fifteen country slots.
 
 - **v1.0 (May 2026):** Initial release. Establishes the universal payroll workflow, three-tier classification system, five-output specification, 12 self-checks, and country skill contract.
@@ -521,18 +520,20 @@ This skill and its outputs are provided for informational and computational purp
 
 ## Sources
 
+The scopes below were read on 5 December 2026 for the stated workflow controls; the earlier 14 November assessment is retained in the v1.1 history. They do not establish a completed national payroll calculation. No displayed UK rate, threshold, deadline or form is adopted as a worldwide rule. The current benefits page was updated on 23 November; only the stated payrolling mechanics are used here.
+
 | Source and what was actually read | Official URL | Read on |
 |---|---|---|
-| HMRC payroll overview. Read for record, deduction, employer-cost, payslip and reporting workflow plus distinct filing/payment steps; no displayed numerical employer threshold is adopted | https://www.gov.uk/running-payroll/overview | 2026-11-14 |
-| HMRC employees pay. Read for ordinary wages, statutory sick/family/leave categories, tips, benefits and special non-cash payment distinctions; no current rate/threshold adopted | https://www.gov.uk/running-payroll/payments | 2026-11-14 |
-| HMRC payslips. Read for full operative timing/content/hours and secure delivery options | https://www.gov.uk/running-payroll/payslips | 2026-11-14 |
-| HMRC PAYE11090. Read for opening code instructions, suffix/prefix cases, cumulative allowance/band periods, refunds, non-cumulative basis and initial prefix-code discussion; not all later JSA material | https://www.gov.uk/hmrc-internal-manuals/paye-manual/paye11090 | 2026-11-14 |
-| HMRC voluntary payrolling benefits. Read for employee tax-code coordination, separate contribution duty, regular/irregular benefit allocation and taxable-pay examples, plus actual versus taxable-value distinction; not the entire later underpayment/cessation procedure | https://www.gov.uk/guidance/payrolling-tax-employees-benefits-and-expenses-through-your-payroll | 2026-11-14 |
-| HMRC contribution calculator guidance. Read for current-year limitation and period/pay-date/earnings/category inputs; the calculator was not run and no statutory rate is supplied here | https://www.gov.uk/guidance/work-out-an-employees-national-insurance-contributions | 2026-11-14 |
-| HMRC directors. Read for annual and alternative calculations, reconciliation, category changes and ceasing to be a director; not a universal employee annual cap | https://www.gov.uk/employee-directors | 2026-11-14 |
-| HMRC minimum wage employers. Read for pay inclusions/exclusions, underpayment/record duties and need for pay/hours records; no numerical wage rate adopted | https://www.gov.uk/national-minimum-wage/employers-and-the-minimum-wage | 2026-11-14 |
-| HMRC minimum-wage hours. Read for opening equivalent-hourly-rate and work-category distinctions, including mixed work types; not every specialist on-call/travel/salaried example | https://www.gov.uk/guidance/calculating-the-minimum-wage/working-hours-for-which-the-minimum-wage-must-be-paid | 2026-11-14 |
-| The Pensions Regulator. Read for assessment categories, automatic duty versus join/opt-in/opt-out, director and bonus assessment distinctions; no age/earnings/contribution figure adopted | https://www.thepensionsregulator.gov.uk/en/business-advisers/automatic-enrolment-guide-for-business-advisers/check-who-to-enrol-in-a-workplace-pension | 2026-11-14 |
-| HMRC payroll reporting. Read for opening FPS/EPS, nil-pay and employer-reference/related-year field distinctions; not all later return fields | https://www.gov.uk/guidance/what-payroll-information-to-report-to-hmrc | 2026-11-14 |
+| HMRC payroll overview. Read for record, deduction, employer-cost, payslip and reporting workflow plus distinct filing/payment steps; no displayed numerical employer threshold is adopted | https://www.gov.uk/running-payroll/overview | 2026-12-05 |
+| HMRC employees pay. Read for ordinary wages, statutory sick/family/leave categories, tips, benefits and special non-cash payment distinctions; no current rate/threshold adopted | https://www.gov.uk/running-payroll/payments | 2026-12-05 |
+| HMRC payslips. Read for full operative timing/content/hours and printed/electronic production options | https://www.gov.uk/running-payroll/payslips | 2026-12-05 |
+| HMRC PAYE11090. Read for opening code instructions, suffix/prefix cases, cumulative allowance/band periods, refunds, non-cumulative basis and initial prefix-code discussion; not all later JSA material | https://www.gov.uk/hmrc-internal-manuals/paye-manual/paye11090 | 2026-12-05 |
+| HMRC voluntary payrolling benefits. Read for employee tax-code coordination, separate contribution duty, regular/irregular benefit allocation and taxable-pay examples, plus actual versus taxable-value distinction; not the entire later underpayment/cessation procedure | https://www.gov.uk/guidance/payrolling-tax-employees-benefits-and-expenses-through-your-payroll | 2026-12-05 |
+| HMRC contribution calculator guidance. Read for current-year limitation and period/pay-date/earnings/category inputs; the calculator was not run and no statutory rate is supplied here | https://www.gov.uk/guidance/work-out-an-employees-national-insurance-contributions | 2026-12-05 |
+| HMRC directors. Read for annual and alternative calculations, reconciliation, category changes and ceasing to be a director; not a universal employee annual cap | https://www.gov.uk/employee-directors | 2026-12-05 |
+| HMRC minimum wage employers. Read for pay inclusions/exclusions, underpayment/record duties and need for pay/hours records; no numerical wage rate adopted | https://www.gov.uk/national-minimum-wage/employers-and-the-minimum-wage | 2026-12-05 |
+| HMRC minimum-wage hours. Read for opening equivalent-hourly-rate and work-category distinctions, including mixed work types; not every specialist on-call/travel/salaried example | https://www.gov.uk/guidance/calculating-the-minimum-wage/working-hours-for-which-the-minimum-wage-must-be-paid | 2026-12-05 |
+| The Pensions Regulator. Read for assessment categories, automatic duty versus join/opt-in/opt-out, director and bonus assessment distinctions; no age/earnings/contribution figure adopted | https://www.thepensionsregulator.gov.uk/en/business-advisers/automatic-enrolment-guide-for-business-advisers/check-who-to-enrol-in-a-workplace-pension | 2026-12-05 |
+| HMRC payroll reporting. Read for opening FPS/EPS, nil-pay and employer-reference/related-year field distinctions; not all later return fields | https://www.gov.uk/guidance/what-payroll-information-to-report-to-hmrc | 2026-12-05 |
 
 Not yet confirmed: every country's operative 2026 withholding tables/formula and issued-code basis; precise earnings/benefit/expense, social coverage, programme period/category/cap, pension enrolment/base/relief, minimum-wage pay/hours/award, overtime and statutory sick/family/leave entitlement; actual salary-sacrifice/benefit valuation, rounding and currency rules; cross-border/expatriate, equity compensation, leave accrual and correction-run treatment; actual current forms, remittance balances, filing/payment deadlines and acceptance evidence. No UK figure displayed on a cited page is imported as a worldwide rate or certified country computation; use each country's current law and dated primary tables.

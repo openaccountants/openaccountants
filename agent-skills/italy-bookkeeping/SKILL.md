@@ -1,27 +1,33 @@
 ---
 name: italy-bookkeeping
-description: "Use this skill whenever asked about bookkeeping, chart of accounts, Piano dei Conti, financial statements, P&L format, balance sheet layout, bank reconciliation, expense classification, asset capitalisation, or day-to-day accounting for an Italian entity. Trigger on phrases like \"piano dei conti\", \"chart of accounts Italy\", \"bilancio\", \"conto economico\", \"stato patrimoniale\", \"OIC principles\", \"Codice Civile accounting\", \"regime forfettario bookkeeping\", \"capitalise or expense Italy\", \"ammortamento\", \"depreciation Italy\", \"bank reconciliation Italy\", \"microimpresa\", \"bilancio abbreviato\", \"bookkeeping Italy\", or any question about recording transactions, classifying expenses, or preparing accounts under Italian law. ALWAYS read this skill before touching any bookkeeping work for Italy."
+description: "Use this skill whenever asked about bookkeeping, chart of accounts, Piano dei Conti, financial statements, P&L format, balance sheet layout, bank reconciliation, expense classification, asset capitalisation, or day-to-day accounting for an Italian entity. Trigger on phrases like \"piano dei conti\", \"chart of accounts Italy\", \"bilancio\", \"conto economico\", \"stato patrimoniale\", \"OIC principles\", \"Codice Civile accounting\", \"regime forfettario bookkeeping\", \"capitalise or expense Italy\", \"ammortamento\", \"depreciation Italy\", \"bank reconciliation Italy\", \"microimpresa\", \"bilancio abbreviato\", \"bookkeeping Italy\", or any question about recording transactions, classifying expenses, or preparing accounts under Italian law. Provides a working account map and supported Civil Code presentation rules; statutory-books compliance and unverified tax outcomes have explicit non-usable boundaries."
 license: "AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)"
 metadata:
   source: openaccountants
   openaccountants_url: "https://www.openaccountants.com/skills/italy-bookkeeping"
   jurisdiction: "IT"
   tax_year: "2026"
-  last_updated: "2026-11-14"
+  last_updated: "2026-12-03"
 ---
 
 # Bookkeeping in Italy: books, registers, accounting basis, chart of accounts and Civil Code formats
 
-Which books an Italian business or professional keeps, registers, retention, cash versus accrual, chart of accounts and Civil Code layouts. Figures are for tax year 2026; Italy's tax year is the calendar year. Statutes were read on Normattiva as in force on 30 June 2026 (the new TUIR, D.Lgs. 117/2026, applies only from 1 January 2027). One source is dated another year: the IRAP rate is from the Agenzia's 2026 IRAP instructions, for 2025. The depreciation decree (D.M. 31 December 1988) was not read, so no rates are printed.
+A working account map, transaction reconciliation and Civil Code layouts for the stated Italian accounting population. The original tax-year 2026 scope and two worked cases remain. Statutory-books compliance, unverified company tax adjustments and specialist measurement cannot be determined from this Guide; the two original worksheets are arithmetic only, not usable regime or tax decisions.
 
 
 Companion to `it-income-tax`, `italy-vat-return` and `italy-einvoice`.
 
 ## Scope
 
-This skill covers the books and registers an Italian business or professional keeps in tax year 2026: which accounting regime applies (forfettario, simplified, ordinary, professional), the registers each needs, cash versus accrual, a working chart of accounts (Piano dei Conti), the Civil Code layouts for the profit and loss account and balance sheet, the tax caps that turn bookkeeping into tax adjustments at year end, and how long records are kept. Italy's tax year is the calendar year; companies may use another 12-month period (TUIR art. 76 and art. 7).
+### Outcomes awaiting complete source proof
 
-Who is in: sole traders (ditta individuale), partnerships, S.r.l. and S.p.A. that are not listed, and self-employed professionals. Who is out: listed companies, banks, insurers and groups reporting under IFRS (D.Lgs. 38/2005 art. 2), agriculture, non-profit bodies and special IVA schemes. The income tax computation is in `it-income-tax` and `it-ires-corporate-tax`; VAT settlement is in `italy-vat-return`; e-invoices are in `italy-einvoice`; annual accounts are in `italy-financial-statements`.
+The working chart, document reconciliation and quoted Civil Code presentation/valuation rules remain usable within the actual reporting framework. This Guide does not determine the required statutory books/registers, their formalities or retention/destruction dates; simplified-regime entitlement or register elections; company expense, interest or depreciation deductions; or specialised revenue/deferred-tax measurement. Do not select a regime, certify a books checklist, post an unsupported measurement entry, calculate a final tax adjustment or destroy records from these withdrawn methods. Ordinary missing proof is not a rare referral.
+
+Read the existing entity records and actual accounting/tax period. No universal calendar-year or twelve-month company-period determination is supplied. The original 2026 scope does not resolve a changed or non-calendar period. Retain the actual period without assuming a statutory answer.
+
+Who is in: sole traders, partnerships, professionals and S.r.l./S.p.A. using the applicable methods stated below. For companies establish the actual IFRS duty/election under D.Lgs. 38/2005 articles 2, 2-bis, 3 and 4 before using the Civil Code/OIC chart. Being unlisted alone is insufficient. Listed companies, banks, insurers, consolidated/IFRS reporters, agriculture, non-profit bodies and special IVA schemes require their own applicable method.
+
+Income tax: `it-income-tax` and `it-ires-corporate-tax`; VAT settlement: `italy-vat-return`; e-invoices: `italy-einvoice`; accounts/approval/audit triggers: `italy-financial-statements`. Routing is not proof of an entitlement or a substitute for the missing operative conditions.
 
 ### Quick reference
 
@@ -29,9 +35,9 @@ Who is in: sole traders (ditta individuale), partnerships, S.r.l. and S.p.A. tha
 
 | Field | Value | Source |
 | --- | --- |---|
-| Financial year | Calendar year for individuals; companies may choose another 12-month period | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art76!vig=2026-06-30 and https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art7!vig=2026-06-30 |
-| Accounting standards | OIC principles for non-listed entities (D.Lgs. 38/2005 art. 9-bis); IFRS for listed and other entities named in D.Lgs. 38/2005 art. 2 | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-02-28;38~art2!vig=2026-06-30 |
-| Record retention | Ten years from the last entry (Civil Code art. 2220), and until the year's tax assessments are final (D.P.R. 600/1973 art. 22). the section "Books, registers and retention" | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2220!vig=2026-06-30 |
+| Accounting standards | Civil Code/OIC framework only after the actual IFRS duty/election test; article9-bis designates OIC as national issuer, rather than declaring every unlisted company in scope | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-02-28;38~art2!vig= |
+
+Obtain the actual individual/entity accounting and tax period; no statutory period determination is supplied here. Preserve the existing evidence while retention, assessment-finality and electronic-storage conditions remain unresolved; this Guide supplies no disposal date. These are workflow boundaries, not legal period or retention instructions.
 
 ## Ask the client first
 
@@ -44,31 +50,22 @@ Who is in: sole traders (ditta individuale), partnerships, S.r.l. and S.p.A. tha
 
 ## The method, step by step
 
-1. **Pick the regime**: company, ordinary; sole trader or partnership, simplified if last year's revenue is within the limits, unless it opts out (D.P.R. 600/1973 art. 18, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1973-09-29;600~art18!vig=); forfettario if its conditions are met (https://www.agenziaentrate.gov.it/portale/regime-forfetario-le-regole-2020-/semplificazioni-e-adempimenti).
-2. **Open the books** for that regime (see the section "Books, registers and retention"; D.P.R. 600/1973 art. 14, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1973-09-29;600~art14!vig=2026-06-30).
-3. **Record IVA documents on time** (D.P.R. 633/1972 art. 23, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1972-10-26;633~art23!vig=2026-06-30).
-4. **Year end**: apply the the section "Expense Classification" caps, update the asset register (D.P.R. 600/1973 art. 16, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1973-09-29;600~art16!vig=2026-06-30), sign the inventory (Civil Code art. 2217, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2217!vig=2026-06-30).
-5. **Prepare the financial statements** in the art. 2424 and 2425 schemes, then keep everything for the art. 2220 period (https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2220!vig=2026-06-30).
+1. Identify the actual entity, period and reporting framework. Keep regime selection and statutory-books compliance unresolved where their full conditions are missing; the forfettario figures below are selected conditions, not a complete eligibility decision.
+2. Inventory the actual books, invoices, contracts, bank exports, asset schedules and prior returns. Match each transaction to evidence and its real payer/recipient before using the suggested account map. The inventory is not a certified statutory checklist.
+3. Reconcile invoices and payments. Separate proposed account classification from VAT liability, deduction and registration timing; no automatic sales-net-of-IVA journal or filing result is supplied here.
+4. Apply only the quoted Civil Code accounting conditions and separately supported professional-income clauses below. Keep all withdrawn company-tax or specialised measurement amounts unresolved; an account number does not create a deduction.
+5. Prepare the applicable Civil Code layouts and comparatives within their full statutory requirements. Route approval/filing questions to `italy-financial-statements`; establish actual register/retention duties before certifying compliance or disposing of records.
 
 ### Rates, bands and thresholds
 
 | Item | Figure | Tax year | Source |
 | --- | --- | --- | --- |
-| Forfettario: prior-year revenue or fees, annualised, not above | EUR 85,000 | 2026 | https://www.agenziaentrate.gov.it/portale/regime-forfetario-le-regole-2020-/infogen-regime-forfetario-le-regole-2020- |
+| Forfettario: prior-year revenue or fees, annualised, not above | EUR 85,000 | 2026 | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2014-12-23;190~art1!vig=2026-11-27 |
 | Forfettario substitute tax (start-up rate 5% for the first five years if the conditions are met) | 15% | 2026 | same |
-| Simplified accounts: prior-year revenue, service businesses, not above | EUR 500,000 | 2026 | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1973-09-29;600~art18!vig= |
-| Simplified accounts: prior-year revenue, other businesses, not above | EUR 800,000 | 2026 | same |
-| Business asset deductible in full in year one, unit cost not above | EUR 516.46 | 2026 | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art102!vig=2026-06-30 |
-| Telephone equipment and services, deductible share | 80% | 2026 | same |
-| Professional's asset deductible in full, unit cost not above | EUR 516.40 | 2026 | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art54quinquies!vig=2026-06-30 |
-| Hotels, food and drink, deductible share | 75% | 2026 | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art109!vig=2026-06-30 |
-| Entertainment cap, revenue up to EUR 10 million / part to EUR 50 million / part above | 1.5% / 0.6% / 0.4% of revenue | 2026 | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art108!vig=2026-06-30 |
-| Cars not used only for the business / agents / cars given to staff for mixed use | 20% / 80% / 70% deductible | 2026 | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art164!vig=2026-06-30 |
-| Net interest deductible up to this share of the risultato operativo lordo | 30% | 2026 | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art96!vig=2026-06-30 |
-| IRES rate | 24% | 2026 | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art77!vig=2026-06-30 |
+| Professional's asset deductible in full, unit cost not above | EUR 516.40 | 2026 | https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1986-12-22;917~art54quinquies!vig=2026-11-27 |
+| IRES rate | 24% | 2026 | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art77!vig= |
 | Micro company (art. 2435-ter): total assets / revenue / average staff, not above two of | EUR 220,000 / EUR 440,000 / 5 | 2026 | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2435ter!vig= |
 | Abbreviated accounts (art. 2435-bis): total assets / revenue / average staff, not above two of | EUR 5,500,000 / EUR 11,000,000 / 50 | 2026 | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2435bis!vig= |
-| Retention of books, invoices and letters | 10 years from the last entry | 2026 | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2220!vig=2026-06-30 |
 
 IRAP is not restated here: its rate and base are in `it-irap`.
 
@@ -92,7 +89,7 @@ OpenAccountants' own suggestion, not an official chart; checked against Civil Co
 | 1170 | Materiali in corso | B.II.5 |
 | 1199 | Fondi ammortamento | Contra-asset |
 | 1210 | Partecipazioni | B.III.1 |
-| 1220 | Crediti (long-term) | B.III.2 |
+| 1220 | Crediti immobilizzati, classified by intended durable use; show amounts due within next year separately | B.III.2 |
 | 1310 | Materie prime | C.I.1 |
 | 1320 | Prodotti finiti e merci | C.I.4 |
 | 1400 | Crediti verso clienti | C.II.1 |
@@ -115,6 +112,7 @@ OpenAccountants' own suggestion, not an official chart; checked against Civil Co
 | 2220 | IVA a debito | D.12 |
 | 2230 | Debiti vs istituti previdenziali | D.13 |
 | 2240 | Altri debiti | D.14 |
+| 2250 | Acconti da clienti | D.6 |
 | 2300 | Ratei e risconti passivi | E |
 
 #### Equity (3xxx): Patrimonio Netto
@@ -177,17 +175,16 @@ OpenAccountants' own suggestion, not an official chart; checked against Civil Co
 
 **IRAP ordinary rate**
 
-| What | Value | Note | Source |
-| --- | --- | --- |---|
-| Source | all figures below | https://www.agenziaentrate.gov.it/portale/documents/20143/9765340/IRAP_2026_istruzioni.pdf/6cd3bc0e-e7bd-f449-c86b-03cc142c1b74?t=1772192055414 |  |
-| IRAP, ordinary rate (regions may vary it; some sectors pay more) | 3.9% | "l’aliquota del 3,9 per cento" | https://www.agenziaentrate.gov.it/portale/documents/20143/9765340/IRAP_2026_istruzioni.pdf/6cd3bc0e-e7bd-f449-c86b-03cc142c1b74?t=1772192055414 |
+The ordinary basic IRAP figure is 3.9%, supported by the historical article16 wording plus L. 190/2014 article 1(22) repealing the 2014 reduction, read with current article16. It is not a universal client rate or a deferred-tax measurement instruction. No entity-specific region/sector/base calculation is supplied; see `it-irap`.
+
+Sources read 1 December 2026: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1997-12-15;446~art16!vig=2013-12-31 ; https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2014-12-23;190~art1!vig= (comma22) ; https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1997-12-15;446~art16!vig= . The original 2025-instruction 3.9% figure is retained historically, not relied on as current proof.
 
 **Tax chart of accounts**
 
 | Code | Account | Notes |
 | --- | --- | --- |
 | 7000 | IRES dell'esercizio | Rate in the IRES table |
-| 7010 | IRAP dell'esercizio | Rate in the IRAP table; see `it-irap` |
+| 7010 | IRAP dell'esercizio | Account caption only; establish the actual entity/year/region/sector rate and base under `it-irap` before computing a charge |
 | 7020 | Imposte differite e anticipate | Art. 2425 item 20 |
 | 7030 | Acconti d'imposta | Credit against the tax liability |
 
@@ -197,124 +194,79 @@ OpenAccountants' own suggestion, not an official chart; checked against Civil Co
 
 | Scenario | Treatment |
 | --- | --- |
-| **Default (ordinary accounts)** | Accruals basis (competenza) |
-| **Regime forfettario** | No accounting records for income tax (see the section "Books, registers and retention"); income = revenue received times the sector coefficient (`it-income-tax`) |
-| **Regime ordinario** | Accruals, double entry |
-| **Regime semplificato** | Revenue received less expenses paid in the year, plus some accrual items (TUIR art. 66(1)) |
-| **Professionals** | Cash basis: fees received less costs paid (TUIR art. 54(1)); see `it-income-tax` |
-| **IVA on sales** | Revenue net of IVA; IVA to 2220 |
-| **Advance payments** | Risconti passivi (2300) until delivery |
+| **Company accounts under the Civil Code framework** | Accruals basis (competenza); not a universal tax-income or register rule |
+| **Regime forfettario** | No coefficient-income computation or record exemption is supplied here. Selected statutory rate/gate conditions below do not determine the complete regime method |
+| **Regime ordinario** | The company Civil Code accrual principle is stated separately; no statutory books/double-entry duty is determined by this regime label alone |
+| **Regime semplificato** | Full tax timing/components and interaction with asset registers are not supplied. Do not apply a receipts-minus-payments computation from this row |
+| **Professionals** | Cash basis subject to TUIR54 and its explicit exceptions; remuneration received in the following period after payment by a withholding agent follows that agent's withholding-obligation period. Separately reconcile excluded legal payer-borne contributions and analytic expense/shared-premises reimbursements with their deduction restrictions; see `it-income-tax`. |
+| **IVA on sales** | Suggested2220 is a liability account only after the actual VAT treatment is established. This Guide supplies no universal net-revenue/VAT posting or VAT registration deadline |
+| **Advance payments** | Establish the contract and the applicable accounting/tax basis. An actual customer advance is mapped to D.6 acconti (suggested2250); it is not automatically an E risconto. Ratei/risconti require costs or income common to two or more periods whose amount varies with time (art.2424-bis). A professional's cash-tax timing is separately tested. |
 
 #### Tax Regimes for Individuals/Small Businesses
+
+Forfettario is not selected by the EUR 85,000 threshold alone. The prior year's specified staff costs must also not exceed EUR 20,000 gross; combine activities for the receipts test and apply the statutory special-regime, residence, property/vehicle-sale, entity-interest/control and current/recent-employer exclusions. For 2026 the specified prior employment/similar-income exclusion threshold is EUR 35,000, subject to the ceased-employment exception. Receipts above EUR 100,000 cause the stated same-year exit and IVA from the crossing operation; ordinary loss of conditions instead normally affects the next year. The 5% start-year-plus-four rate requires no relevant business/art/profession in the preceding three years, no mere continuation except compulsory practice, and the inherited business's prior receipts within the ceiling. Ordinary election binds for at least three years. These are selected proved conditions, not a complete regime, coefficient-income or books-exemption decision. Obtain the complete applicable method from `it-income-tax` before a real entitlement or income calculation.
 
 **Forfettario**
 
 | What | Value | Note | Source |
 | --- | --- | --- |---|
-| Source | all figures below | https://www.agenziaentrate.gov.it/portale/regime-forfetario-le-regole-2020-/infogen-regime-forfetario-le-regole-2020- |  |
-| Prior-year revenue or fees, annualised, not above | EUR 85,000 | "non superiori a 85.000 euro" | https://www.agenziaentrate.gov.it/portale/regime-forfetario-le-regole-2020-/infogen-regime-forfetario-le-regole-2020- |
+| Source | all figures below | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2014-12-23;190~art1!vig=2026-11-27 |  |
+| Prior-year revenue or fees, annualised, not above | EUR 85,000 | "non superiori a 85.000 euro" | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2014-12-23;190~art1!vig=2026-11-27 |
 | Substitute tax | 15% | "nella misura del 15%" | same |
 | Start-up rate, first five years, if conditions met | 5% | "ridotta al 5% per i primi cinque anni" | same |
 
 **Simplified accounts limits**
 
-| What | Value | Note | Source |
-| --- | --- | --- |---|
-| Source | all figures below | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1973-09-29;600~art18!vig= |  |
-| Revenue in a full year, service businesses, not above | EUR 500,000 | "non abbiano superato l'ammontare di 500.000 euro per le imprese aventi per oggetto prestazioni di servizi" | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1973-09-29;600~art18!vig= |
-| Revenue in a full year, other businesses, not above | EUR 800,000 | "ovvero di 800.000 euro per le imprese aventi per oggetto altre attività" | same |
-
-- **Semplificata is decided on last year's revenue received** (for a business leaving ordinary accounts, on that year's accrued revenue). Sole traders and partnerships (D.P.R. 600/1973 art. 13 letters c and d) within the limit keep simplified books the next year. Mixed businesses use the limit of the main activity; without separate records they count as "other activities" (art. 18(1)). It rolls over while the limits are not exceeded (art. 18(7)); a new business may use it in year one if expected annualised revenue is within the limit (art. 18(9)).
-- **Companies always keep ordinary accounts**: art. 18 covers only letters c and d.
+The previous 500000 services / 800000 other figures remain only as numerical inputs to the original Case 1 worksheet. The complete population, revenue basis, mixed-activity, startup, election and continuation conditions were not established here. The prior automatic simplified/ordinary selection and statutory-books result are withdrawn. No statement that companies always keep a particular set of books is supplied by the incomplete article18 quotation.
 
 ### Expense Classification
 
-Business income (reddito d'impresa). Professionals follow TUIR art. 54 to 54-octies (`it-income-tax`).
+Company expense classification is separate from tax deductibility. The former company percentage/cap tables and automatic deduction instructions are withdrawn. Their legacy figures remain only in the non-usable Case 2 worksheet and Sources notes.
 
-**TUIR art. 102**
-
-| What | Value | Note | Source |
-| --- | --- | --- |---|
-| Source | all figures below | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art102!vig=2026-06-30 |  |
-| Telephone equipment and services, deductible share | 80% | "sono deducibili nella misura dell' 80 per cento" | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art102!vig=2026-06-30 |
-| Asset unit cost deductible in full in year one | EUR 516.46 | "non è superiore a 516,46 euro" | same |
-
-**TUIR art. 109(5)**
-
-| What | Value | Note | Source |
-| --- | --- | --- |---|
-| Source | all figures below | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art109!vig=2026-06-30 |  |
-| Hotel services and food and drink, deductible share (not employees' business trips under art. 95(3)) | 75% | "sono deducibili nella misura del 75 per cento" | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art109!vig=2026-06-30 |
-
-**TUIR art. 108(2), entertainment cap as a share of revenue**
-
-| What | Value | Note | Source |
-| --- | --- | --- |---|
-| Source | all figures below | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art108!vig=2026-06-30 |  |
-| Revenue up to 10 million euro | 1.5% | "all'1,5 per cento dei ricavi e altri proventi fino a euro 10 milioni" | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art108!vig=2026-06-30 |
-| Part over 10 and up to 50 million euro | 0.6% | "allo 0,6 per cento dei ricavi e altri proventi per la parte eccedente" | same |
-| Part over 50 million euro | 0.4% | "allo 0,4 per cento dei ricavi e altri proventi per la parte eccedente euro 50 milioni" | same |
-
-**TUIR art. 164, cars**
-
-| What | Value | Note | Source |
-| --- | --- | --- |---|
-| Source | all figures below | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art164!vig=2026-06-30 |  |
-| Cars not used exclusively as business assets | 20% | "nella misura del 20 per cento relativamente alle autovetture" | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art164!vig=2026-06-30 |
-| Agents and commercial representatives | 80% | "Tale percentuale è elevata all'80 per cento" | same |
-| Cars given to employees for mixed use for most of the tax period | 70% | "nella misura del 70 per cento per i veicoli dati in uso promiscuo ai dipendenti per la maggior parte del periodo d'imposta" | same |
-
-The share applies only to the part of the purchase cost, lease or hire charge within the limits in art. 164, which the statute still prints in lire. Professionals working alone may deduct costs for one vehicle only.
-
-**TUIR art. 96, interest**
-
-| What | Value | Note | Source |
-| --- | --- | --- |---|
-| Source | all figures below | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art96!vig=2026-06-30 |  |
-| Net interest deductible up to this share of the risultato operativo lordo | 30% | "il 30 per cento del risultato operativo lordo della gestione caratteristica" | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art96!vig=2026-06-30 |
-
-**Expense classification table**
-
-| Expense Type | Code | Tax Deductibility |
+| Expense Type | Suggested Code | Boundary |
 | --- | --- | --- |
-| Rent, utilities, fees, insurance, advertising, bank charges | 5200, 5100 | Fully deductible; apportion mixed use |
-| Travel and accommodation | 5100 | Hotels and meals at the art. 109 share, except employees' business trips, which follow art. 95(3). Costs incurred in Italy (meals, lodging, taxi) are deductible only if paid by bank or postal transfer or another traceable method (art. 109(5-bis)) |
-| Entertainment | 5800 | Within the art. 108 caps, and only if paid by bank or postal transfer or another traceable method (art. 108(2)) |
-| Telephone | 5170 | Art. 102 share |
-| Motor vehicle costs and fuel | 5100 | Art. 164 shares; agents at the higher share. |
-| Interest expense | 6200 | Art. 96 limit (companies) |
-| Fines and penalties | 5800 | NOT deductible |
-| Depreciation | 5400/5410 | Up to the ministerial coefficients, halved in year one (art. 102(2)) |
+| Rent, utilities, fees, insurance, advertising, bank charges | 5200,5100 | Classify the evidenced transaction under the actual accounting basis; no automatic full tax deduction |
+| Travel, accommodation, hotels, meals or employee trips | 5100 | No company deduction percentage, payment/place test or exception determination is supplied |
+| Entertainment | 5800 | No company revenue-slice cap, eligibility, payment or deduction result is supplied |
+| Telephone and electronic communications | 5170 | No company deduction share is supplied; the separately quoted professional rule is not an S.r.l. rule |
+| Vehicle costs, fuel, agents or mixed staff use | 5100 | No company/agent share or purchase/lease/hire/fuel deduction result is supplied |
+| Interest expense | 6200 | No net-interest/ROL definition, carry, exception or deduction computation is supplied |
+| Fines and penalties | 5800 | The account caption does not establish deductibility or a universal nondeduction rule |
+| Depreciation | 5400/5410 | Use the supported accounting useful-life conditions; no company tax coefficient, first-year or incentive result is supplied |
+
+Professionals follow the separate actually quoted TUIR54/54-ter/54-quinquies scopes. For qualifying terminal equipment for public electronic communications, the quoted professional rule covers depreciation, leasing/hire and use/maintenance expenses at 80%; it does not classify every software or online charge as that equipment. Mixed-use professional movable assets other than the specified article164vehicles have the quoted 50% limitation. Those statements do not prove any company expense deduction. The full professional paragraphs and exclusions remain in the claims; see `it-income-tax` for the complete applicable computation.
 
 ### Asset vs Expense Thresholds
 
 #### Capitalisation Rules
 
+For Civil Code accounts, intended durable use determines immobilisation under 2424-bis. Article 2426(1) uses purchase/production cost, including the specified incidental/directly attributable costs; finite-life assets are systematically depreciated over remaining useful use under 2426(2). A low tax-expensing ceiling does not by itself authorise immediate accounting expense or replace the useful-life schedule. Keep the accounting and tax-basis registers separate; an unverified sector coefficient is not supplied by an account label.
+
 **Capitalisation rules table**
 
 | Rule | Treatment |
 | --- | --- |
-| **Small assets, businesses** | Unit cost up to the art. 102(5) amount in the section "Expense Classification": deductible in full in the year bought |
+| **Small assets, businesses** | No company tax-expensing option or ceiling is supplied. The original 516.46 figure is non-usable history under Sources; accounting classification is separate |
 | **Small assets, professionals** | Separate limit, table below |
-| **Forfettario** | No depreciation; the coefficient covers costs |
-| **Tax** | First-year depreciation at half the coefficient (art. 102(2)) |
+| **Forfettario** | No coefficient-income/depreciation computation is established here |
+| **Tax** | No company first-year depreciation result is supplied; the separate professional paragraph below has its own population and conditions |
 
 **TUIR art. 54-quinquies**
 
 | What | Value | Note | Source |
 | --- | --- | --- |---|
-| Source | all figures below | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art54quinquies!vig=2026-06-30 |  |
-| Professional: asset unit cost deductible in full | EUR 516.40 | "il cui costo unitario non sia superiore a euro 516,40" | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art54quinquies!vig=2026-06-30 |
+| Source | all figures below | https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1986-12-22;917~art54quinquies!vig=2026-11-27 |  |
+| Professional qualifying instrumental asset: permitted full deduction in the period of acquisition expenditure, unit cost not above | EUR 516.40 | Excludes immovable property and the specified art/antique/collectible assets; separate mixed-use limitations still apply | https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1986-12-22;917~art54quinquies!vig=2026-11-27 |
 
 #### Depreciation Rates (DM 31 December 1988: Coefficienti di Ammortamento)
 
-Rates come from the decree by sector and asset group, halved in year one (TUIR art. 102(2)). The decree was not read, so no rates are given; refer.
+No sector or asset-group coefficient is supplied. The ordinary company coefficient, tax starting date, first-year reduction, acceleration/repeal and special-incentive claims are withdrawn; do not produce a company tax schedule or deduction from them.
 
-- **Depreciation method** : straight-line within the coefficient. Accelerated depreciation (former art. 102(3)) was repealed by L. 244/2007. Any super-ammortamento is a separate law; check it first.
+For the qualifying professional instrumental assets in the complete quoted 54-quinquies paragraph, annual deductions cannot exceed the applicable ministerial coefficients, halved for the first tax period; the source itself excludes immovable property and the specified art/antique/collectible assets. No actual coefficient is established here. Neither this professional rule nor a low-cost tax option replaces the Civil Code useful-life schedule. No super-ammortamento or post-2026 replacement-law outcome is provided.
 
 ### P&L Format (Conto Economico)
 
-Art. 2425 Codice Civile, for years starting from 1 January 2016 (D.Lgs. 139/2015), costs by nature. Current wording, including the derivatives lines:
+Art.2425 Codice Civile, for years starting from 1 January 2016 (D.Lgs.139/2015), costs by nature. This outline retains the main groupings, including derivatives, rather than substituting for all applicable statutory subheadings:
 
 ~~~
 A) VALORE DELLA PRODUZIONE: items 1 to 5. Totale
@@ -331,7 +283,7 @@ Risultato prima delle imposte (A - B +/- C +/- D)
 
 ### Balance Sheet Format (Stato Patrimoniale)
 
-Art. 2424 Codice Civile, main headings:
+Art.2424 Codice Civile, main headings only. Retain every applicable statutory subheading and maturity split; durable-use classification is distinct from whether a receivable is due within or beyond next year. Prior comparatives are required, with non-comparability adjustments/explanations; do not net unrelated balances (art.2423-ter):
 
 ~~~
 ATTIVO: A crediti verso soci; B immobilizzazioni (I immateriali,
@@ -348,7 +300,7 @@ PASSIVO: A patrimonio netto (I capitale, II sovrapprezzo, III rivalutazione,
 
 #### Italian Bank Statement Formats
 
-**Bank statement formats table** (OpenAccountants' observation, not an official source)
+**Bank statement formats table** (retained export-discovery prompts; no guarantee that a named bank currently supplies each format)
 
 | Bank | Format | Key Fields |
 | --- | --- | --- |
@@ -360,16 +312,18 @@ PASSIVO: A patrimonio netto (I capitale, II sovrapprezzo, III rivalutazione,
 
 **Transaction descriptions table**
 
+Descriptions are evidence-discovery clues, not sufficient posting instructions. Match the actual invoice, contract, repayment schedule and entity before proposing an entry.
+
 | Pattern | Likely Classification |
 | --- | --- |
-| BONIFICO / BON | Transfer: income or expense |
+| BONIFICO / BON | Transfer description only; establish whether it is income, expense, financing or another balance-sheet movement |
 | ADDEBITO SDD / RID | Direct debit: utility, insurance |
 | POS / CARTA | Card: check merchant |
-| F24 / DELEGA UNICA | Tax payment: exclude from P&L |
-| INPS / CONTRIBUTI | Contributions (5310) |
-| CANONE / AFFITTO | Rent (5200) |
-| RATA MUTUO | Split capital (2100) and interest (6200) |
-| GIROCONTO | Internal transfer: exclude |
+| F24 / DELEGA UNICA | Reconcile each tax/contribution/code component to its actual liability or expense; do not exclude every F24 from P&L or book an already accrued expense twice. |
+| INPS / CONTRIBUTI | Identify employer liability/expense versus personal or owner contribution; do not automatically post every INPS payment to payroll5310. |
+| CANONE / AFFITTO | Obtain the contract; proposed rent caption5200 only if the underlying transaction supports it |
+| RATA MUTUO | Reconcile the actual repayment schedule and fees; proposed principal2100 and interest6200 only for the evidenced components |
+| GIROCONTO | Prove both sides are the same entity's own accounts before treating it as an internal transfer with no income/expense. |
 
 #### Fatturazione Elettronica (E-Invoicing)
 
@@ -379,7 +333,7 @@ Who must e-invoice through the SdI, and from when, forfettari included, is in `i
 
 #### Codice Civile Size Thresholds (updated by D.Lgs. 125/2024)
 
-The first year the raised limits apply is not settled: D.Lgs. 125/2024 art. 17 names no start year for small companies that are not listed. Test the company against both the raised and the earlier limits, as `italy-financial-statements` explains, and get advice if the results differ.
+Use the current statutory EUR 5.5m/EUR 11m/50 and EUR 220,000/EUR 440,000/5 values for the ordinary 2026 test. Do not run competing old and new 2026 tests merely because of the sustainability timetable in D.Lgs.125/2024 article 17. The precise first-application/comparative reconstruction for a disputed earlier year remains outside this established 2026 answer: Check this point with one of our partner accountants.
 
 **Art. 2435-ter (micro)**
 
@@ -407,7 +361,7 @@ The first year the raised limits apply is not settled: D.Lgs. 125/2024 art. 17 n
 | Revenue | Up to EUR 440,000 | Up to EUR 11,000,000 | Above EUR 11,000,000 |
 | Average employees | Up to 5 | Up to 50 | Above 50 |
 
-- **Two-of-three criteria rule** : in the first year, or afterwards for two consecutive years, not exceeding two of the three limits ("per due esercizi consecutivi, non abbiano superato due dei seguenti limiti", art. 2435-bis).
+- **Two-of-three criteria rule**: in the first year, or subsequently for two consecutive years, do not exceed at least two limits. Equality does not exceed a limit; crossing one criterion alone does not force ordinary accounts. The table's ordinary column is a criterion comparison, not a standalone classification. Abbreviated eligibility requires no securities issued on a regulated market. Exit is after the second consecutive year exceeding two limits. Investment entities and financial holding companies cannot use the micro simplifications and face the specified grouping exceptions.
 
 #### Simplifications by Size
 
@@ -416,20 +370,22 @@ The first year the raised limits apply is not settled: D.Lgs. 125/2024 art. 17 n
 | Requirement | Microimpresa | Bilancio abbreviato | Bilancio ordinario |
 | --- | --- | --- | --- |
 | Stato patrimoniale, conto economico | Abbreviated | Abbreviated | Full |
-| Nota integrativa | Exempt if key information is at the foot of the balance sheet | Simplified | Full |
-| Relazione sulla gestione | Exempt on the same condition | Exempt if the information is in the nota integrativa | Required |
+| Nota integrativa | Exempt only with art.2427(1) points9 and16 information at the foot of the balance sheet | Reduced statutory disclosures, including retained supplementary requirements | Full |
+| Relazione sulla gestione | Exempt only with art.2428 points3 and4 information at the foot of the balance sheet | Exempt only if art.2428 points3 and4 are in the nota integrativa | Required |
 | Rendiconto finanziario | Exempt | Exempt | Required |
 
 #### Individual Tax Regimes
 
 **Individual tax regimes table**
 
-| Regime | Who Qualifies | Bookkeeping Obligation |
-| --- | --- | --- |
-| Forfettario | the section "Revenue Recognition" table | None for income tax; keep purchase invoices (see the section "Books, registers and retention") |
-| Semplificato | the section "Revenue Recognition" table | Receipts and payments registers (see the section "Books, registers and retention") |
-| Ordinario | Companies, above the limits, or by option | Full books (see the section "Books, registers and retention") |
-| Professional | Arts and professions | Register of fees and expenses (see the section "Books, registers and retention") |
+| Regime topic | What remains to establish before a compliance decision |
+| --- | --- |
+| Forfettario | Complete entitlement, coefficient-income and income-tax/VAT/non-tax record exemptions and residual duties |
+| Semplificato | Complete population/revenue/election conditions and register contents, timing and substitution rules |
+| Ordinario | Actual statutory-book population and required books, registers and formalities |
+| Professional | The tax-income cash clauses do not establish chronological registers, their contents or asset-entry deadlines |
+
+These are unresolved evidence tasks, not supplied statutory duties or exemptions. Do not certify any regime's bookkeeping compliance from this matrix.
 
 ### Interaction with Tax Guides
 
@@ -438,21 +394,23 @@ The first year the raised limits apply is not settled: D.Lgs. 125/2024 art. 17 n
 | Tax Guide | How Bookkeeping Connects |
 | --- | --- |
 | **`it-income-tax`** | Professionals and forfettari |
-| **IRES (companies)** | Risultato dell'esercizio is the start; the section "Expense Classification" caps create permanent differences |
-| **`italy-vat-return`** | 1420 and 2220 feed the liquidazione and the LIPE |
-| **`it-irap`** | Base starts from the Differenza A-B |
-| **`it-inps-contributions`** | Account 5310; self-employed contributions |
+| **IRES (companies)** | Reconcile the accounting result to the complete tax method. Deduction restrictions and timing differences must be distinguished; they are not all permanent differences. Do not automatically recognise a deferred-tax asset or liability from this table. |
+| **`italy-vat-return`** | Reconcile proposed 1420/2220 balances to the actual applicable VAT method; the account labels do not establish liability, deduction or reporting timing |
+| **`it-irap`** | Preserve the A-B reconciliation, then apply the actual entity-specific statutory base adjustments; A-B alone is not a universal IRAP computation. |
+| **`it-inps-contributions`** | Separate actual employer payroll expense/liability from owner or self-employed payments; do not post the latter automatically to 5310 |
 
 ### Books, registers and retention
 
-- **Ordinary accounts.** Libro giornale, day by day (Civil Code art. 2216); libro degli inventari (art. 2214); IVA registers; auxiliary records by category; stock records where required; registro dei beni ammortizzabili; company books of art. 2421 (D.P.R. 600/1973 art. 14).
-- **Inventory.** At the start and every year, closed by the balance sheet and profit and loss account, signed within three months of the income tax return deadline (Civil Code art. 2217; D.P.R. 600/1973 art. 15).
-- **Registro dei beni ammortizzabili.** By the return deadline: year bought, cost, revaluations, accumulated depreciation, coefficient, the year's charge, disposals (art. 16). Under simplified accounts depreciation is deductible only if it is kept (TUIR art. 66(2)).
-- **Simplified accounts.** A register of revenue received and a separate register of expenses paid, in date order, with amount, counterparty and invoice reference (art. 18(2)). IVA registers can replace them if non-IVA items are noted separately; unpaid invoices are listed at year end and entered when settled (art. 18(4)). A three-year option lets IVA registers stand alone, with registration presumed to be payment (art. 18(5)). The ordinary-accounts option binds for that year and the next two (art. 18(8)).
-- **Professionals.** One chronological register of sums received (gross, net, withholding suffered, payer, invoice) and deductible expenses; depreciable assets entered by the return deadline (art. 19).
-- **Forfettari.** "esonerati dagli obblighi di registrazione e tenuta delle scritture contabili", but still keep registers required by non-tax laws, and number and keep purchase invoices and customs bills (Agenzia "Semplificazioni e adempimenti" page).
-- **IVA registers.** Sales invoices in number order by the 15th of the month after the operation (D.P.R. 633/1972 art. 23); purchases before the settlement that deducts them and by the annual return deadline (art. 25); numbered pages under Civil Code art. 2219 (art. 39).
-- **Form, timing, retention.** Tax books numbered page by page; chronological and stock entries within sixty days (D.P.R. 600/1973 art. 22). Keep ten years from the last entry, with invoices and letters, image copies allowed if always legible (Civil Code art. 2220); for tax, until the year's assessments are final, even beyond (D.P.R. 600/1973 art. 22); e-invoices stored electronically (D.P.R. 633/1972 art. 39). Same rule as `italy-einvoice`.
+This section preserves every original compliance topic as an evidence inventory. The legal checklist and deadlines previously stated here are withdrawn. Do not certify compliance, grant or deny a deduction because of a purported register duty, or authorise destruction using this Guide.
+
+- **Ordinary accounts/company books:** obtain the actual entity/population and complete requirements for the journal, inventory, VAT, auxiliary, stock, depreciable-asset and company books. No mandatory list is supplied here.
+- **Inventory:** obtain actual opening/year-end preparation, closing-statement and signature conditions. No signature deadline is supplied.
+- **Depreciable asset register:** establish required fields, entry date, substitution exceptions and interaction with the actual income regime. No register-based deduction determination is supplied.
+- **Simplified accounts:** establish chronological receipts/payments, unpaid-invoice handling, any VAT-register substitution and registration/payment or ordinary-election options. No option term, continuation or startup result is supplied.
+- **Professionals:** establish chronological register contents, gross/net/withholding and counterparty information, and asset-entry requirements separately from the quoted tax-income cash rule.
+- **Forfettari:** establish actual income-tax, VAT and non-tax record exemptions/residual duties, purchase-invoice/customs numbering and preservation. No blanket “no books” exemption is supplied.
+- **IVA registers:** establish invoice ordering, sales/purchase entry periods, deduction interaction and electronic preservation under the actual regime. Invoice issuance, deduction and register deadlines are different questions; none is determined here.
+- **Form, entry timing and retention:** establish numbering, chronology, retention start/extension, assessment finality, permitted reproduction and electronic-storage conditions. The old sixty-day, ten-year and return-linked figures are non-usable history in Sources. Preserve evidence pending that determination; no disposal date or safe-compliance result is supplied.
 
 ## Worked cases
 
@@ -460,9 +418,7 @@ The first year the raised limits apply is not settled: D.Lgs. 125/2024 art. 17 n
 
 Facts. Two clients start 2026. Bianchi, a sole trader running an IT services business, received EUR 480,000 of revenue in 2025. Rossi & C. s.n.c., a partnership selling furniture, received EUR 820,000 in 2025. Neither has opted for ordinary accounts.
 
-Rule. Sole traders and partnerships keep simplified accounts in the next year if last year's revenue did not exceed EUR 500,000 for services or EUR 800,000 for other activities (D.P.R. 600/1973 art. 18). The headroom below the limit decides it: positive means simplified, negative means ordinary.
-
-Answer. Bianchi has EUR 20,000 of headroom, so simplified accounts (receipts and payments registers) for 2026. Rossi is EUR 20,000 over, so ordinary accounts (libro giornale, libro degli inventari) from 1 January 2026. Neither can use the forfettario: both are far above EUR 85,000.
+Non-usable original comparison worksheet. The 500000 services / 800000 other and 85000 figures are retained as original numerical premises, not a complete regime entitlement or books obligation. The worksheet gives 20000 headroom for Bianchi, minus 20000 for Rossi and 395000 above the retained 85000 comparison for services. Zero headroom is numerically within an assumed limit. It does not decide simplified versus ordinary accounts, a 1 January 2026 change, receipts/payments registers, journal/inventory duties, or a full forfettario result. Those original legal conclusions are withdrawn until the complete population, revenue, activity and election conditions are established.
 
 ```oa-check
 name: Italy 2026, simplified accounts test for a services and a trading business
@@ -486,7 +442,7 @@ expected:
 
 Facts. Alfa S.r.l. has 2026 revenue of EUR 2,000,000. Its books show entertainment EUR 40,000 (paid by bank transfer), fuel and running costs for a car not used only for the business EUR 10,000, hotels and meals EUR 4,000 and telephone EUR 1,500.
 
-Working. Entertainment is deductible up to 1.5% of revenue up to EUR 10 million: EUR 30,000, so EUR 10,000 is added back (art. 108). Car running costs are deductible at 20%: EUR 2,000, EUR 8,000 added back (art. 164; the cost limits of art. 164 apply only to purchase, lease and hire). Hotels and meals at 75%: EUR 3,000, EUR 1,000 added back (art. 109). Telephone at 80%: EUR 1,200, EUR 300 added back (art. 102). Total add-back to the accounting profit: EUR 19,300, which costs EUR 4,632 of IRES at 24%.
+Non-usable original arithmetic worksheet. The original revenue, expenditure, payment fact, year and all numerical premises below remain unchanged. The retained 1.5% / 20% / 75% / 80% and 10 million premises are not established company deduction rules here. They produce an assumed 30000 entertainment cap, 10000 entertainment add-back, 8000 car add-back, 1000 hotel/meal add-back and 300 telephone add-back: 19300 in total and 4632 when multiplied by the supported nominal 24% IRES figure. None is supplied as Alfa's deductible amount, actual adjustment, extra liability or journal entry. No fuel-card, hotel-location/payment, business-purpose, vehicle population or other missing client fact is invented. The company eligibility, exception, cap and timing conditions must be established before any tax use.
 
 ```oa-check
 name: Italy 2026, year-end add-backs for entertainment, car, hotels and phone
@@ -515,40 +471,30 @@ expected:
 
 ## When to refuse or refer
 
-- Listed companies, groups, banks, insurers, IFRS: outside this Guide.
-- Audit limits and the first year of the raised size limits: not verified; refer.
-- Sector depreciation rates: decree not read; refer.
-- Tax audits, missing or destroyed books: refer to a commercialista.
-- Agriculture, non-profit bodies, special IVA schemes: outside this Guide.
+Listed/regulated companies, consolidated/IFRS reporting, agriculture, non-profit bodies and special IVA schemes need their own applicable method. Actual tax-audit/dispute execution, disputed pre-2026 transition reconstruction and specialist accounting transactions: Check this point with one of our partner accountants. No alternative result is supplied here.
+
+Ordinary missing/destroyed books, sector coefficients, company deductions and routine specialised-measurement quote gaps are not treated as rare referrals. Preserve the existing evidence and identify the missing operative conditions; no compliance, replacement-books, deduction or measurement result is supplied. Audit appointment/approval questions route to `italy-financial-statements` within its actual proved scope.
 
 ## Sources
 
-Every page below was opened on 2026-11-14 and the figures this skill takes from it were found in the text.
+Only the completed quoted scope below is relied on. Actual tax-source reads are27November2026; Civil/framework/rate reads are1December2026. This3Decemberrevision made no source request. The old 14 November index and fragments do not establish a current complete article.
 
-| Source | URL | Read on |
+| Source and relied scope | URL | Read on |
 | --- | --- | --- |
-| Civil Code (art. 2214 to 2220, 2424, 2425, 2435-bis, 2435-ter). Read for books, inventory, retention (arts 2214 to 2220) and the layouts (arts 2424, 2425) | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2220!vig=2026-06-30 | 2026-11-14 |
-| D.P.R. 600/1973 (art. 14 to 22). Read for the books of arts 14 to 22, the 60-day entry rule and retention for tax | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1973-09-29;600~art22!vig=2026-06-30 | 2026-11-14 |
-| D.P.R. 633/1972 (art. 23, 25, 39). Read for IVA registers (arts 23, 25) and electronic storage (art. 39) | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1972-10-26;633~art39!vig=2026-06-30 | 2026-11-14 |
-| TUIR (art. 54-quinquies, 66, 77, 96, 102, 108, 109, 164). Read for art. 66, simplified business income | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art66!vig=2026-06-30 | 2026-11-14 |
-| Agenzia, forfettario. Read for the EUR 85,000 limit, the 15% and 5% rates and the bookkeeping exemption | https://www.agenziaentrate.gov.it/portale/regime-forfetario-le-regole-2020-/infogen-regime-forfetario-le-regole-2020- | 2026-11-14 |
-| TUIR art. 76. Read for the company tax period | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art76!vig=2026-06-30 | 2026-11-14 |
-| TUIR art. 7. Read for the individual tax year | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art7!vig=2026-06-30 | 2026-11-14 |
-| TUIR art. 77. Read for the individual tax year | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art77!vig= | 2026-11-14 |
-| IRAP 2026 instructions. Read for the 3.9% ordinary IRAP rate | https://www.agenziaentrate.gov.it/portale/documents/20143/9765340/IRAP_2026_istruzioni.pdf/6cd3bc0e-e7bd-f449-c86b-03cc142c1b74?t=1772192055414 | 2026-11-14 |
-| D.P.R. 600/1973 art. 18. Read for the EUR 500,000 and EUR 800,000 simplified accounts limits | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1973-09-29;600~art18!vig= | 2026-11-14 |
-| TUIR art. 102. Read for the EUR 516.46 small-asset rule, the 80% telephone share and half depreciation in year one | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art102!vig=2026-06-30 | 2026-11-14 |
-| TUIR art. 109. Read for the 75% hotels and meals share and the traceable payment rule | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art109!vig=2026-06-30 | 2026-11-14 |
-| TUIR art. 108. Read for the entertainment caps 1.5%, 0.6% and 0.4% | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art108!vig=2026-06-30 | 2026-11-14 |
-| TUIR art. 164. Read for the 20%, 80% and 70% car shares | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art164!vig=2026-06-30 | 2026-11-14 |
-| TUIR art. 96. Read for the 30% interest limit | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art96!vig=2026-06-30 | 2026-11-14 |
-| TUIR art. 54-quinquies. Read for the EUR 516.40 professional small-asset rule | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art54quinquies!vig=2026-06-30 | 2026-11-14 |
-| Civil Code art. 2435-ter. Read for the micro company limits | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2435ter!vig= | 2026-11-14 |
-| Civil Code art. 2435-bis. Read for the abbreviated accounts limits | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2435bis!vig= | 2026-11-14 |
-| D.Lgs. 38/2005 art. 2. Read for which companies must use IFRS | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-02-28;38~art2!vig=2026-06-30 | 2026-11-14 |
-| D.Lgs. 38/2005 art. 9-bis. Read for the OIC as the body that issues the national accounting principles | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-02-28;38~art9bis!vig=2026-06-30 | 2026-11-14 |
+| Civil Code2423/2423-bis/2423-ter: presentation, principles, comparatives | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2423!vig= and https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2423bis!vig= and https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2423ter!vig= | 2026-12-01 |
+| Civil Code2424/2425: full layouts underlying suggested captions | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2424!vig= and https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2425!vig= | 2026-12-01 |
+| Civil Code2424-bis/2426: durable use, cost and finite-life depreciation; no missing OIC measurement method inferred | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2424bis!vig= and https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2426!vig= | 2026-12-01 |
+| Civil Code2435-bis/ter: ordinary2026size tests and conditional simplifications | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2435bis!vig= and https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2435ter!vig= | 2026-12-01 |
+| D.Lgs38/2005articles2,2-bis,3,4,9-bis: actual framework population/options and OIC role | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-02-28;38~art2!vig= and https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-02-28;38~art2bis!vig= and https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-02-28;38~art3!vig= and https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-02-28;38~art4!vig= and https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-02-28;38~art9bis!vig= | 2026-12-01 |
+| D.Lgs125/2024art16: replaced size limits;139/2015art12:2016commencement | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2024-09-06;125~art16!vig= and https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2015-08-18;139~art12!vig= | 2026-12-01 |
+| L190/2014art1 selected forfettario conditions/rates/exits; L207/2024art1 temporary2026employment threshold | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2014-12-23;190~art1!vig=2026-11-27 and https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2024-12-30;207~art1!vig=2026-11-27 | 2026-11-27 |
+| TUIR54/54-ter: professional cash/withholding-year bridge, exclusions and deduction restriction | https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1986-12-22;917~art54!vig=2026-11-27 and https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1986-12-22;917~art54ter!vig=2026-11-27 | 2026-11-27 |
+| TUIR54-quinquies: qualifying professional asset/communications conditions, not company deductions | https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1986-12-22;917~art54quinquies!vig=2026-11-27 | 2026-11-27 |
+| TUIR77: ordinary basic IRES rate, not actual tax liability/deferred tax | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art77!vig= | 2026-12-01 |
 
-Not yet confirmed: that no chart of accounts is mandated (no source states it; the chart below is a working layout only); the sector depreciation coefficients (D.M. 31 December 1988, not read).
+Not yet confirmed, and not usable: full company-period and statutory-books rules; simplified-regime population/revenue/election/timing; forfettario coefficient-income and record exemption/residual duties; sales-VAT posting/registration; company expense, interest and depreciation deductions; specialised recognition/measurement; and retention, reproduction, assessment-finality and electronic-storage conditions. No compliance determination, final tax adjustment, tax journal or record-destruction date is supplied for these withdrawn outcomes. Frozen units and original URLs remain privately recorded; none is followed through another route.
+
+Original numerical premises preserved only as non-usable history:500000/800000simplified comparisons; company low-cost516.46; company telephone80%; hotels/meals75%; entertainment1.5%/0.6%/0.4%across10million/50million slices; vehicle20%/80%/70%; net-interest30%ROL; company first-year half-coefficient; and register/signature/retention figures three months, three years, fifteenth day, sixty days and ten years. These are not supplied operative rules. The two complete original executable blocks below their case facts remain arithmetic-only. No unavailable sector coefficient, future replacement law or absence of a legally mandated account chart is inferred. The chart is an OA working suggestion only.
 
 ## Disclaimer
 
@@ -558,4 +504,4 @@ This Guide and its outputs are provided for informational and computational purp
 
 ## Today's figures and who stands behind this skill
 
-This file is an AI skill (tax rules your AI follows) from OpenAccountants, copied on 2026-11-14. Rates, thresholds and deadlines change. For the current version of this skill, its official sources and the named accountant (if any) who stands behind it, call `get_skill` with slug `italy-bookkeeping` on the OpenAccountants connector (https://www.openaccountants.com/connect), or read https://www.openaccountants.com/skills/italy-bookkeeping. If neither is available, confirm every figure against the official source pages cited above before relying on it.
+This file is an AI skill (tax rules your AI follows) from OpenAccountants, copied on 2026-12-03. Rates, thresholds and deadlines change. For the current version of this skill, its official sources and the named accountant (if any) who stands behind it, call `get_skill` with slug `italy-bookkeeping` on the OpenAccountants connector (https://www.openaccountants.com/connect), or read https://www.openaccountants.com/skills/italy-bookkeeping. If neither is available, confirm every figure against the official source pages cited above before relying on it.

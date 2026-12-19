@@ -695,8 +695,11 @@ jobs:
               held_rules=$(jq -c --arg f "/$D/tree/$p" '. + ["Edit(\($f))", "Write(\($f))"]' <<<"$held_rules")
             fi
           done < "$D/changed.txt"
+          # Sanctioned countries: one list, scripts/data/sanctioned.yml on main (checked out above).
+          sanct=$(sed -n 's/^[[:space:]]*folder:[[:space:]]*["'\'']\{0,1\}\([a-z0-9-]*\).*/\1/p' scripts/data/sanctioned.yml | jq -R . | jq -sc 'map("skills/" + ., "library/" + .)')
+          [ "$(jq length <<<"$sanct")" -ge 2 ] || { echo "::error::scripts/data/sanctioned.yml on main lists no folders."; exit 1; }
           T="/$D/tree"
-          jq -n --arg t "$T" --arg rt "/$RUNNER_TEMP" --argjson held "$held_rules" '{permissions: {deny: ([
+          jq -n --arg t "$T" --arg rt "/$RUNNER_TEMP" --argjson held "$held_rules" --argjson sanct "$sanct" '{permissions: {deny: ([
               "Bash", "NotebookEdit", "WebSearch", "Task", "Agent",
               "Read(//proc/**)", "Read(//sys/**)", "Read(//etc/**)", "Read(//root/**)",
               "Read(//home/runner/.claude/**)", "Read(\($rt)/_runner_file_commands/**)",
@@ -705,10 +708,9 @@ jobs:
               "Edit(//**/.git/**)", "Write(//**/.git/**)",
               "Edit(//**/.gitattributes)", "Write(//**/.gitattributes)",
               "Edit(//**/.gitmodules)", "Write(//**/.gitmodules)"
-            ] + ([
-              "skills/malta", "skills/australia", "library/malta", "library/australia",
-              "skills/iran", "skills/russia", "skills/syria", "skills/cuba", "skills/belarus", "skills/north-korea"
-            ] | map("Edit(\($t)/\(.)/**)", "Write(\($t)/\(.)/**)")) + $held)}}' > "$RUNNER_TEMP/fixer-settings.json"
+            ] + (([
+              "skills/malta", "skills/australia", "library/malta", "library/australia"
+            ] + $sanct) | map("Edit(\($t)/\(.)/**)", "Write(\($t)/\(.)/**)")) + $held)}}' > "$RUNNER_TEMP/fixer-settings.json"
 
           # Snapshot, so the fixer's edits come out as one exact diff.
           git -C "$D/tree" init -q
@@ -816,6 +818,13 @@ jobs:
             exit 0
           }
 
+          # Sanctioned countries: one list, scripts/data/sanctioned.yml on main. No list, no fix.
+          sanct_yml=$(gh api -H "Accept: application/vnd.github.raw" "repos/$REPO/contents/scripts/data/sanctioned.yml?ref=$DEFAULT_BRANCH") \
+            || refuse "cannot read scripts/data/sanctioned.yml from main."
+          SANCT_FOLDERS=$(sed -n 's/^[[:space:]]*folder:[[:space:]]*["'\'']\{0,1\}\([a-z0-9-]*\).*/\1/p' <<<"$sanct_yml" | paste -sd'|' -)
+          [[ "$SANCT_FOLDERS" =~ ^[a-z0-9-]+(\|[a-z0-9-]+)+$ ]] || refuse "scripts/data/sanctioned.yml on main lists no folders."
+          export SANCT_FOLDERS
+
           # Frontmatter guard, run on every file the bot would commit: refuses a
           # file in a held folder (Malta, Australia, sanctioned countries), a file
           # held for a person on the starting version, the new version or main
@@ -825,6 +834,7 @@ jobs:
           # so quoted keys, CRLF and repeated keys do not slip past. Every file
           # type is checked; a file with no frontmatter reads as {}.
           cat > "$RUNNER_TEMP/guard.py" <<'PY'
+          import os
           import re
           import sys
 
@@ -833,7 +843,7 @@ jobs:
           GUARDED = ("reviewed_by", "reviewed_on", "verified_by", "tier", "approved_by",
                      "drafted_by", "validation_status", "validated", "license", "jurisdiction")
           HELD_FOLDER = re.compile(
-              r"^(skills|library)/(malta|australia|iran|russia|syria|cuba|belarus|north-korea)/", re.I)
+              r"^(skills|library)/(malta|australia|" + os.environ["SANCT_FOLDERS"] + r")/", re.I)
           LEADING_JUNK = "\ufeff \t\r\n"
 
 
@@ -972,7 +982,7 @@ jobs:
 
           git apply --numstat "$PATCH" | cut -f3 > paths.txt
           [ -s paths.txt ] || refuse "the patch is empty."
-          SANCTIONED='^(skills|library)/(iran|russia|syria|cuba|belarus|north-korea)/'
+          SANCTIONED="^(skills|library)/($SANCT_FOLDERS)/"
           export GIT_INDEX_FILE="$RUNNER_TEMP/fix.index"
           git read-tree "$HEAD_SHA"
           git apply --cached "$PATCH" || refuse "the patch does not apply to the PR head."
