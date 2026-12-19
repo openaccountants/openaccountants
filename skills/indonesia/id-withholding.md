@@ -1,390 +1,292 @@
 ---
 name: id-withholding
-description: "Use this skill whenever asked to compute, classify, or review Indonesian withholding tax obligations payable by a business on its outgoing payments to suppliers, landlords, contractors, lenders, shareholders, or non-resident recipients. Trigger on phrases like \"Indonesia withholding tax\", \"PPh 23\", \"PPh 26\", \"PPh 4(2) Final\", \"PPh Final\", \"Bukti Potong\", \"Bupot\", \"e-Bupot Unifikasi\", \"SPT Masa Unifikasi\", \"potong pajak supplier Indonesia\", \"withhold tax on supplier Indonesia\", \"rental withholding Indonesia\", \"construction services withholding\", \"royalty withholding Indonesia\", \"interest withholding Indonesia\", \"DGT Form\", \"P3B\", \"tax treaty Indonesia\", \"Coretax withholding\". This skill covers the three main withholding regimes that businesses operate when paying their counterparties — PPh 23 (services and passive income to Indonesian residents), PPh 26 (payments to non-residents), and PPh 4(2) Final (rental of land/building, construction services, bank interest, lottery prizes, IDX share sales, government bonds, etc.). Out of scope: PPh 21 employee/personnel withholding (covered separately in id-payroll-pph21), PPh 22 import/luxury goods withholding, PPh 15 special sectors (shipping/airlines), and the transfer of land/building (PPh 4(2) on disposal — mention only). ALWAYS read this skill before withholding tax on any Indonesian supplier payment."
+description: "Calculate Indonesian withholding tax on 2026 payments to resident businesses, permanent establishments and non-residents. Use for PPh 23, PPh 26, PPh 4(2) final, potong pajak, royalties, interest, dividends, equipment hire, property rent and construction. Separate PPN from the invoice, check NPWP status and contractor certificates, test P3B relief with Form DGT and calculate cash payable. Identify the correct Coretax bukti potong (Bupot), payment deadline and SPT Masa PPh Unifikasi return. Route personal work and services to SPT Masa PPh 21/26."
 jurisdiction: ID
-tax_year: 2025
-last_updated: 2026-07-13
+category: cross-border
+tax_year: 2026
+tax_year_notes: "Calendar year 2026; incorporates UU HPP (UU 7/2021), PMK 131/2024 (effective 11% non-luxury PPN), PMK 81/2024 (Coretax deadlines and filing), and PMK 112/2025 (6-part single Form DGT)."
+last_updated: 2026-12-12
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 reviewed_by: "RILIA PUTRI"
 reviewed_on: 2026-11-03
 tier: 1
 domain: cross-border
+version: "2.0"
+type: computation
 ---
 
-# ID Withholding
-
-## Indonesia Withholding Tax — PPh 23, PPh 26, PPh 4(2) Final — Skill v1.0
-
-## Rates and thresholds
-
-Reviewed against the cited tax authorities by **RILIA PUTRI** on 2026-06-03.
-Items flagged for further clarification are tracked separately and excluded here.
-This block is generated from verified `skill_facts` — edit the facts, not the prose.
-
-### Withholding PPh 23-26-4(2)
-
-- **Services (PMK 141/2015)** — 2% gross (4% if no NPWP)  _(UU PPh Art. 23 as amended by UU HPP No. 7/2021.; PMK 141/2015 as amended by PMK 81/2024 Art. 48)_
-- **Rental — equipment/movable** — 2% gross (4% if no NPWP)  _(UU PPh Art. 23)_
-- **Dividend (non-exempt resident)** — 15% (30% if no NPWP)  _(UU PPh Art. 23)_
-- **Interest (non-bank)** — 15% (30% if no NPWP)  _(UU PPh Art. 23)_
-- **Royalty** — 15% (30% if no NPWP)  _(UU PPh Art. 23)_
-- **Prize (non-lottery)** — 15% (30% if no NPWP)  _(UU PPh Art. 23)_
-- **Character (PPh 23)** — Creditable (not final)  _(UU PPh Art. 23)_
-- **Standard rate (PPh 26)** — 20% of gross (or treaty rate if DGT Form held)  _(UU PPh Art. 26(1))_
-- **DGT Form requirement** — Original DGT-1/DGT-2 signed by foreign tax authority, before payment  _(PER-25/PJ/2018)_
-- **Character (PPh 26)** — Final  _(UU PPh Art. 26)_
-- **Land/building rental** — 10% — Final  _(UU PPh Art. 4(2); PP 34/2017)_
-- **Construction — small qualified** — 1.75% — Final  _(PP 9/2022)_
-- **Construction — medium/large qualified** — 2.65% — Final  _(PP 9/2022)_
-- **Construction — non-qualified** — 4% — Final  _(PP 9/2022)_
-- **Construction consulting — qualified** — 3.5% — Final  _(PP 9/2022)_
-- **Construction consulting — non-qualified** — 6% — Final  _(PP 9/2022)_
-- **Construction — medium/large qualified** — 2.65% — Final  _(PP 9/2022)_
-- **Integrated construction — non-qualified** — 4% — Final  _(PP 9/2022)_
-- **Bank deposit interest** — 20% — Final  _(UU PPh Art. 4(2); PP 131/2000 jo. PP 123/2015; note: UU PPh as amended by UU HPP No. 7/2021.)_
-- **Government bond (SUN/SBN) interest** — 10% — Final  _(PP 9/2021)_
-- **Lottery prize** — 25% — Final  _(UU PPh Art. 4(2) as amended by UU HPP No. 7/2021.; PP 132/2000 as amended by UU HPP No. 7/2021.)_
-- **Share sale on IDX — regular** — 0.1% gross — Final  _(UU PPh Art. 4(2)UU PPh as amended by UU HPP No. 7/2021.; PP 41/1994 as amended by PP 14/1997)_
-- **Founders' shares at IPO** — +0.5% on founder shares — Final  _(UU PPh Art. 4(2) as amended by UU HPP No. 7/2021.; PP 41/1994 as amended by PP 14/1997)_
-- **Transfer of land/building** — 2.5% gross — Final (mention only)  _(PP 34/2016)_
-- **Monthly payment** — 10th of following month  _(UU KUP Art. 9(1) as amended by UU HPP No. 7/2021.; PMK 81/2024 as amended by PMK 1/2026)_
-- **Monthly SPT Masa Unifikasi** — 20th of following month via Coretax  _(PMK 81/2024 as amended by PMK 1/2026)_
-- **Bukti Potong (Bupot)** — Must be issued to payee for every withholding  _(UU PPh Art. 21 as amended by UU HPP No. 7/2021., Art. 23, Art. 26; PMK 168/2023)_
-
-## Section 1 — Quick reference
-
-**Quick reference**
-
-| Field | Value |
-| --- | --- |
-| Country | Indonesia (Republik Indonesia) |
-| Taxes covered | PPh 23 (services/passive income — residents); PPh 26 (non-residents); PPh 4(2) Final (specified items) |
-| Currency | IDR (Indonesian Rupiah / Rp) only. Payments in foreign currency are converted at the Menteri Keuangan (KMK) reference rate on the date the tax becomes payable. |
-| Tax year | Calendar year (1 Jan – 31 Dec) |
-| Current tax year | 2025 |
-| Tax authority | Direktorat Jenderal Pajak (DJP) — Directorate General of Taxes |
-| Filing portal | Coretax DJP (https://coretaxdjp.pajak.go.id) — replaced the legacy DJP Online / e-Bupot 23/26 desktop from 1 January 2025 |
-| Withholding slip | Bukti Pemotongan PPh (Bupot) — must be issued to the payee for every withholding |
-| Monthly payment deadline | 10th of the month following the tax point (kode billing via SSP) |
-| Monthly return deadline | 20th of the month following the tax point (SPT Masa PPh Unifikasi via Coretax) |
-| Governing law | UU PPh No. 36/2008 as last amended by UU HPP No. 7/2021; PP 9/2021 (bond interest); PP 51/2008 jo. PP 9/2022 (construction services); PMK 141/PMK.03/2015 (services subject to PPh 23); PMK 34/PMK.010/2017 (land/building rental); PER-2/PJ/2024 (e-Bupot Unifikasi); P3B treaty network with ~70 countries |
-| Skill version | 1.0 |
-
-### Quick-look: payment type → article → rate
-
-**Quick-look: payment type → article → rate**
-
-| Payment type | Article | Rate (resident, with NPWP) | Rate (no NPWP) | Final? |
-| --- | --- | --- | --- | --- |
-| Services (jasa) listed in PMK 141/2015 | PPh 23 | 2% gross | 4% gross | No (creditable) |
-| Sewa — rental of equipment / movable property | PPh 23 | 2% gross | 4% gross | No |
-| Dividend to resident corporate (non-exempt) | PPh 23 | 15% | 30% | No |
-| Interest (non-bank) to resident | PPh 23 | 15% | 30% | No |
-| Royalty to resident | PPh 23 | 15% | 30% | No |
-| Hadiah / prize (non-lottery) to resident | PPh 23 | 15% | 30% | No |
-| Rental of land and/or building | PPh 4(2) | 10% | 10% | Yes — Final |
-| Construction services — small qualified contractor | PPh 4(2) | 1.75% | 1.75% | Yes — Final |
-| Construction services — medium / large qualified | PPh 4(2) | 2.65% | 2.65% | Yes — Final |
-| Construction services — non-qualified contractor | PPh 4(2) | 4% | 4% | Yes — Final |
-| Construction consulting — qualified | PPh 4(2) | 3.5% | 3.5% | Yes — Final |
-| Construction consulting — non-qualified | PPh 4(2) | 6% | 6% | Yes — Final |
-| Bank deposit interest, SBI, savings | PPh 4(2) | 20% | 20% | Yes — Final |
-| Government bond (SUN/SBN) interest — resident | PPh 4(2) | 10% | 10% | Yes — Final |
-| Lottery prize (hadiah undian) | PPh 4(2) | 25% | 25% | Yes — Final |
-| Share sale on IDX — regular | PPh 4(2) | 0.1% gross | 0.1% gross | Yes — Final |
-| Founders' shares additional levy at IPO | PPh 4(2) | +0.5% on founder shares | +0.5% | Yes — Final |
-| Transfer of land/building (sale by seller) | PPh 4(2) | 2.5% gross | 2.5% | Yes — Final — DEFERRED (mention only) |
-| Any payment to a non-resident (subject to treaty) | PPh 26 | 20% gross (treaty rate if DGT Form valid) | 20% | Yes — Final |
-
-- **Critical rule — no NPWP doubling** — When the recipient does not provide a valid NPWP (Nomor Pokok Wajib Pajak), the PPh 23 rate is doubled — i.e. 2% becomes 4%, 15% becomes 30%. This does not apply to PPh 4(2) Final or PPh 26.  _(Pasal 23 ayat (1a) UU PPh)_
-
-## Section 2 — Required inputs and refusal catalogue
-
-### 2.1 Mandatory inputs before any withholding computation
-
-**Mandatory inputs before any withholding computation**
+# Indonesia withholding tax for 2026
 
-| Input | Why it matters |
-| --- | --- |
-| Payer identity and NPWP | The withholding agent must be a registered Indonesian taxpayer; obligation depends on payer category (corporate, government, individuals appointed per KEP-50/PJ/1994) |
-| Recipient legal name and tax residence | Determines PPh 23 (resident) vs PPh 26 (non-resident); also whether DGT Form is required |
-| Recipient NPWP (if resident) | Determines whether PPh 23 doubles to 4% / 30% |
-| Nature of payment (jasa, sewa, royalti, bunga, dividen, etc.) | Determines article and whether final or creditable |
-| Gross contract value, VAT-exclusive | Base excludes PPN; if invoice is gross-of-VAT, strip the 12% PPN first |
-| Date of payment OR accrual, whichever is earlier | Tax point under Pasal 23 ayat (4) |
-| For PPh 26 treaty: original Form DGT-1/DGT-2 signed by foreign tax authority, dated before payment | Treaty relief denied if DGT Form not held at tax point |
-| For construction services: SBU qualification class | Determines 1.75% / 2.65% / 4% rate under PP 9/2022 |
-| For rental: land/building vs movable | Land/building → PPh 4(2) 10%. Movable (vehicle, machinery, equipment) → PPh 23 2%/4%. |
+## Scope
 
-Refuse to compute withholding tax without ALL of the following:
+For each payment by an Indonesian business from 1 January to 31 December 2026, identify who must account for income tax (PPh). Calculate the base in rupiah (IDR), tax withheld and cash due to the payee. Record whether the tax is final or creditable, the withholding slip, the tax period and the payment and filing dates.
 
-### 2.2 Refusal catalogue
+Use this method for resident suppliers, landlords, investors, Indonesian permanent establishments (bentuk usaha tetap, BUT) and foreign recipients. Check the specific final tax and sector rules before using the general PPh 23 or PPh 26 rates. A self-payment by the recipient leaves the payer's cash payment intact.
 
-**Refusal catalogue**
+## Ask the client first
 
-| # | Situation | Reason |
-| --- | --- | --- |
-| R-ID-WHT-1 | Payment to an employee/director under employment | PPh 21 — out of scope. Route to id-payroll-pph21. |
-| R-ID-WHT-2 | Import or luxury goods subject to PPh 22 | Import-stage regime collected by DGCE; out of scope. |
-| R-ID-WHT-3 | Shipping, airline, or oil & gas contractor (PPh 15) | Special sectoral final regime; out of scope. |
-| R-ID-WHT-4 | Sale of land/building (PPh 4(2) transfer at 2.5%) | Mention only; refer to PPAT/notaris. |
-| R-ID-WHT-5 | Withholding by individual payer not appointed under KEP-50/PJ/1994 | Most individuals are NOT withholding agents; do not impose obligation unless appointed. |
-| R-ID-WHT-6 | Treaty rate without valid DGT-1/DGT-2 before tax point | Per PER-25/PJ/2018 — no DGT, no treaty; default 20%. |
-| R-ID-WHT-7 | Crypto / e-commerce platform commission (PMK 68/2022, PMK 71/2022) | Bespoke final regimes — out of scope. |
-| R-ID-WHT-8 | UMKM final tax 0.5% under PP 55/2022 | Self-imposed seller turnover tax, NOT buyer withholding. Do not confuse with PPh 23. |
-| R-ID-WHT-9 | Partial-year withholding-agent appointments / branch nuances / split contracts | Refer to a Konsultan Pajak. |
-| R-ID-WHT-10 | Payments to a BUT (Indonesian PE of foreign company) | BUT is taxed as domestic (PPh 23 not PPh 26), but Pasal 26 ayat (4) Branch Profits Tax on after-tax profits is delicate — refer to a Konsultan Pajak. |
+1. Who pays, in what capacity and through which establishment? Confirm the payer's tax number (NPWP), legal form and any appointment as a withholding agent.
+2. Who earns the income? Obtain residence, entity or individual status, NPWP or applicable national identity number (NIK), foreign tax identity and any connection to an Indonesian BUT.
+3. What does the contract supply? Obtain the invoice, licence rights, lease terms, separately priced items, reimbursement evidence and any construction certificate.
+4. What amount is payable, in which currency and on what terms? Check whether the supplier charges VAT (PPN), whether the price includes it and who bears PPh. Establish when payment was due, made available and made.
+5. What changes the domestic treatment? Check any exemption or small business certificate, dividend resolution and investment records, bond terms or founder share status.
+6. For treaty relief, which tax treaty (P3B) and article apply? Obtain residence evidence, Form DGT or its receipt, beneficial ownership information and the facts about activities in Indonesia.
 
-- **R-ID-WHT-1** — Payment to an employee/director under employment  _(PPh 21 — out of scope. Route to id-payroll-pph21.)_
-- **R-ID-WHT-2** — Import or luxury goods subject to PPh 22  _(Import-stage regime collected by DGCE; out of scope.)_
-- **R-ID-WHT-3** — Shipping, airline, or oil & gas contractor (PPh 15)  _(Special sectoral final regime; out of scope.)_
-- **R-ID-WHT-4** — Sale of land/building (PPh 4(2) transfer at 2.5%)  _(Mention only; refer to PPAT/notaris.)_
-- **R-ID-WHT-5** — Withholding by individual payer not appointed under KEP-50/PJ/1994  _(Most individuals are NOT withholding agents; do not impose obligation unless appointed.)_
-- **R-ID-WHT-6** — Treaty rate without valid DGT-1/DGT-2 before tax point  _(Per PER-25/PJ/2018 — no DGT, no treaty; default 20%.)_
-- **R-ID-WHT-7** — Crypto / e-commerce platform commission (PMK 68/2022, PMK 71/2022)  _(Bespoke final regimes — out of scope.)_
-- **R-ID-WHT-8** — UMKM final tax 0.5% under PP 55/2022  _(Self-imposed seller turnover tax, NOT buyer withholding. Do not confuse with PPh 23.)_
-- **R-ID-WHT-9** — Partial-year withholding-agent appointments / branch nuances / split contracts  _(Refer to a Konsultan Pajak.)_
-- **R-ID-WHT-10** — Payments to a BUT (Indonesian PE of foreign company)  _(BUT is taxed as domestic (PPh 23 not PPh 26), but Pasal 26 ayat (4) Branch Profits Tax on after-tax profits is delicate — refer to a Konsultan Pajak.)_
+## The method, step by step
 
-## Section 3 — PPh 23 (Pajak Penghasilan Pasal 23)
+### 1. Identify the payer, recipient and period under [UU PPh arts. 23 and 26](https://jdih.kemenkeu.go.id/api/download/50e4f976-7d46-4bbc-9230-e213a1674197/SDSN%20Pajak.pdf)
 
-### 3.1 Statutory basis
+For PPh 23, check whether the payer is a government body, resident entity, event organiser, BUT, other foreign company representative or designated resident individual. For rent, [PER-11/PJ/2025 art. 16](https://jdih.kemenkeu.go.id/api/download/a94edee5-e585-4eeb-b9e7-a76f616c92fb/PER-11_PJ_2025.pdf) also designates resident individuals in independent practice or business who keep books. Check the payer rules for each other article separately. PPh 26 can also apply to a resident individual payer.
 
-- **Statutory basis** — Pasal 23 UU PPh No. 36/2008 as last amended by UU HPP No. 7/2021. Implementing rules in PMK 141/PMK.03/2015 (list of 62 services subject to 2% withholding). The withholding agent is any Indonesian-resident body (badan), government entity, permanent establishment, or appointed individual making a payment of the listed type to another Indonesian resident.  _(Pasal 23 UU PPh No. 36/2008; PMK 141/PMK.03/2015)_
+For PPh 23(1) and 26(1), use the earliest date the income is paid, made available for payment or falls due. Establish this from the contract, resolution and payment records. An invoice date alone does not decide the period. For foreign currency, document the applicable Ministry of Finance (KMK) tax exchange rate at the tax point and convert the gross amount to IDR.
 
-### 3.2 The 2% / 4% rate (services and rental of movable property)
+Check final PPh 4(2) first for an individual running a construction business (Step 5). It takes precedence over the general PPh 21 rule for personal services. Route other employment and personal service fees to the individual rules. For a foreign enterprise, establish whether the income belongs to its Indonesian BUT. Apply the relevant resident or final regime to income attributable to the BUT. Review head office receipts connected to the BUT under arts. 5 and 26(5) before treating a payment as final.
 
-- **Rate for rental and services (2% of gross)** — 2% of the gross amount for: Sewa dan penghasilan lain sehubungan dengan penggunaan harta — rental and other income from the use of property, except rental of land and building (which falls under PPh 4(2)); and Imbalan sehubungan dengan jasa — fees for services performed, covering the 62 categories listed in PMK 141/PMK.03/2015 including: jasa teknik, jasa manajemen, jasa konsultan (kecuali konsultan konstruksi), jasa akuntansi/pembukuan/atestasi, jasa hukum, jasa perancang/desain, jasa kebersihan, katering, maintenance and repair of non-vehicles, and jasa pengurusan transportasi (freight forwarding other than air freight).  _(Pasal 23 ayat (1) huruf c UU PPh)_
-- **No-NPWP doubling** — If the recipient has no NPWP, the rate is 100% higher — i.e. 4%.  _(Pasal 23 ayat (1a))_
+### 2. Recover the fee before PPN under [PMK 131/2024 arts. 2–4 and 6](https://jdih.kemenkeu.go.id/api/download/f128868e-3cf6-4596-8407-c34eeca0e7be/2024pmkeuangan131.pdf)
 
-### 3.3 The 15% / 30% rate (passive income)
+For ordinary taxable non-luxury goods (BKP) and services (JKP), the rule effective 1 January 2025 charges 12% on a VAT base (DPP) of 11/12 of the price. This gives **11% effective PPN**. For a wholly taxable invoice at that rate, use the following calculation.
 
-- **Rate for passive income (15% of gross)** — 15% of the gross amount for: Dividen — dividends paid to resident corporate shareholders, except dividends covered by the participation exemption under Pasal 4 ayat (3) huruf f (i.e. dividends from Indonesian companies to corporate shareholders holding ≥25% are exempt) and dividends reinvested under Pasal 4 ayat (3) huruf f UU HPP for individuals. Bunga — interest, premium, discount, and similar, except bank deposit interest (which falls under PPh 4(2) Final at 20%). Royalti — royalties for the right to use intellectual property, patents, trademarks, copyrights, know-how, and franchise/licence fees. Hadiah, penghargaan, bonus, dan sejenisnya — prizes and awards other than lottery prizes (which fall under PPh 4(2) Final at 25%) and other than those already taxed under PPh 21 (which would be employment-related awards).  _(Pasal 23 ayat (1) huruf a UU PPh)_
-- **No-NPWP surcharge** — No-NPWP surcharge doubles these to 30%.
+- Fee before PPN = VAT-inclusive total ÷ **1.11**.
+- PPN = invoice total less the fee, cross-checked as fee × 12% × 11/12.
+- Start PPh 23 or final PPh 4(2) on the full fee before PPN. The 11/12 adjustment belongs only to the VAT calculation.
 
-### 3.4 Tax base
+If PPN is itemised, reconcile it to the tax invoice. If no PPN was charged, use the fee as billed. Separate mixed supplies first. Luxury BKP subject to PPnBM generally carry 12% PPN on the full selling price or import value in 2026. Check any separate statutory VAT base, fixed amount, exemption or facility before reversing PPN.
 
-- **Withholding base calculation** — The withholding base is the gross amount excluding PPN. If the invoice shows IDR 110,000,000 inclusive of 12% PPN, the PPh 23 base is IDR 110,000,000 / 1.12 = IDR 98,214,286, not IDR 110,000,000.
-- **Reimbursements treatment** — For reimbursements (reimbursable expenses), if the reimbursement is supported by third-party invoices in the name of the payer, it is excluded from the withholding base per SE-53/PJ/2009. If it is in the name of the service provider, it is included.  _(SE-53/PJ/2009)_
+For other services under [PMK 141/PMK.03/2015 art. 1(3)–(5)](https://jdih.kemenkeu.go.id/api/download/fulltext/2015/141~PMK.03~2015Per.pdf), catering uses the entire charge excluding PPN. For other listed services, exclude only qualifying amounts supported by the prescribed evidence. Match outsourced wages to the employment contract and payroll list, materials to purchase invoices, third-party payments through the supplier to invoices and a written agreement, and reimbursements to third-party invoices or proof of payment. Keep unsupported amounts in the base.
 
-### 3.5 Exemptions
+### 3. Check domestic dividends before applying [UU PPh arts. 4(3)(f)(1), 17(2c)–(2d) and 23(4)](https://jdih.kemenkeu.go.id/api/download/50e4f976-7d46-4bbc-9230-e213a1674197/SDSN%20Pajak.pdf)
 
-- **PPh 23 exemptions** — PPh 23 does NOT apply to: income paid to a bank; finance lease payments (sewa guna usaha dengan hak opsi); dividends qualifying for participation exemption under Pasal 4 ayat (3) huruf f; distributions of profit to firm/CV/persekutuan partners; SHU (sisa hasil usaha) of a koperasi paid to members; income already subject to PPh Final under Pasal 4 ayat (2).  _(Pasal 23 ayat (4) UU PPh)_
+For an Indonesian dividend declared by a shareholders' meeting, an equivalent mechanism or a valid interim distribution, the company pays the resident shareholder without withholding. [PP 55/2022 art. 9(2)](https://www.pajak.go.id/id/peraturan/XD3LYwn1km-55-tahun-2022) distinguishes the recipients.
 
-### 3.6 Worked mini-example — PPh 23 on technical services
+- **Resident corporate shareholder.** The domestic dividend is 100% exempt regardless of the stake. There is no minimum shareholding or reinvestment test.
+- **Resident individual (orang pribadi, OP).** Exempt the portion invested in a qualifying Indonesian investment by the end of the third month after the receipt year. Maintain it for at least 3 tax years counting the receipt year. Switch only into another permitted investment. File the investment realisation report electronically through the taxpayer portal by the end of the third month after each year through the third tax year. Keep the investment and annual return records together. See [PP 55/2022 arts. 10–11](https://www.pajak.go.id/id/peraturan/XD3LYwn1km-55-tahun-2022) and [PMK 81/2024 arts. 370 and 374](https://jdih.kemenkeu.go.id/api/download/637047be-3dba-4347-aba1-98fa7fd5ab3f/2024pmkeuangan081.pdf).
+- **Uninvested or non-qualifying portion.** The OP owes **10% final tax** on this portion from receipt or acquisition. Article 17(2c) sets the final rate ceiling. [PP 9/2021 art. 10](https://jdih.kemenkeu.go.id/api/download/7ea693a8-4168-4919-b21c-c0db049b369e/9TAHUN2021PP.pdf) preserves the compatible rate rule in PP 19/2009 art. 1. The OP self-pays by the **15th of the following month** and reports the payment in **SPT Masa PPh Unifikasi** under [PMK 81/2024 arts. 372–373](https://jdih.kemenkeu.go.id/api/download/637047be-3dba-4347-aba1-98fa7fd5ab3f/2024pmkeuangan081.pdf). If the exemption fails later, revisit the original period and check interest.
 
-PT ABC engages PT XYZ (resident, NPWP valid) for technical engineering. Invoice IDR 220,000,000 incl. 12% PPN. PPN component IDR 23,571,429 (220M × 12/112); tax base IDR 196,428,571; PPh 23 at 2% = IDR 3,928,571; net to PT XYZ IDR 216,071,429. PT ABC deposits IDR 3,928,571 by the 10th of the next month and issues Bupot PPh 23. Without NPWP: 4% = IDR 7,857,143.
+### 4. Apply the [PPh 23 rules for residents and BUTs](https://jdih.kemenkeu.go.id/api/download/50e4f976-7d46-4bbc-9230-e213a1674197/SDSN%20Pajak.pdf)
 
-## Section 4 — PPh 26 (Pajak Penghasilan Pasal 26)
+| Income in 2026 | Creditable PPh 23 on gross income | Authority |
+|---|---|---|
+| Equipment hire and other use of property outside a final regime | 2% | [UU PPh art. 23(1)(c)](https://jdih.kemenkeu.go.id/api/download/50e4f976-7d46-4bbc-9230-e213a1674197/SDSN%20Pajak.pdf) |
+| Technical, management and consulting fees outside personal services and final tax | 2% | [UU PPh art. 23(1)(c)](https://jdih.kemenkeu.go.id/api/download/50e4f976-7d46-4bbc-9230-e213a1674197/SDSN%20Pajak.pdf) |
+| Listed other services including accounting, legal work, design, cleaning, catering and freight forwarding | 2% excluding PPN, subject to the documented exclusions above | [PMK 141/PMK.03/2015 art. 1(1)–(6)](https://jdih.kemenkeu.go.id/api/download/fulltext/2015/141~PMK.03~2015Per.pdf) |
+| Non-exempt dividends still within the article and ordinary non-bank interest | 15% | [UU PPh art. 23(1)(a) and (4)](https://jdih.kemenkeu.go.id/api/download/50e4f976-7d46-4bbc-9230-e213a1674197/SDSN%20Pajak.pdf) |
+| Royalties excluding PPN | 15% of gross. For a resident individual using NPPN, apply 15% to 40% of gross (6% effective) | [DJP Press Release SP-11/2023](https://www.pajak.go.id/id/siaran-pers/djp-permudah-administrasi-penerima-royalti) |
+| Non-lottery competition or activity prizes and awards paid to resident entities or BUTs | 15% | [UU PPh art. 23(1)(a)(4)](https://jdih.kemenkeu.go.id/api/download/50e4f976-7d46-4bbc-9230-e213a1674197/SDSN%20Pajak.pdf) |
+| Recipient has no NPWP and the NIK exception below does not apply | Increase the applicable rate by 100% | [UU PPh art. 23(1a)](https://jdih.kemenkeu.go.id/api/download/50e4f976-7d46-4bbc-9230-e213a1674197/SDSN%20Pajak.pdf) |
 
-### 4.1 Statutory basis
+**Royalties.** [DJP Press Release SP-11/2023](https://www.pajak.go.id/id/siaran-pers/djp-permudah-administrasi-penerima-royalti) describes individuals using the net income calculation norms (NPPN) as those in business or independent practice with annual gross turnover below IDR 4.8 billion. **Payer check.** Obtain the individual’s NPPN notification receipt (BPS) before withholding. **Example.** On IDR 100,000,000 excluding PPN, withhold IDR 100,000,000 × 40% × 15% = **IDR 6,000,000** with timely evidence or IDR 15,000,000 at the ordinary rate.
 
-- **Statutory basis** — Pasal 26 UU PPh No. 36/2008 as last amended by UU HPP No. 7/2021. PPh 26 is the withholding regime for payments from Indonesia to non-residents (Subjek Pajak Luar Negeri / SPLN). It is a final tax in the hands of the non-resident, unless the non-resident has a permanent establishment (BUT) in Indonesia, in which case the income flows to the BUT and is taxed as resident income (with PPh 23 applying instead, and Branch Profits Tax under Pasal 26 ayat (4) on after-tax profits).  _(Pasal 26 UU PPh No. 36/2008)_
+**Prizes and awards.** Withhold **PPh 21** on non-lottery competition or activity prizes and awards paid to a resident individual, even outside employment. See [PMK 168/2023 arts. 3(3), 5(f) and 16(4)](https://jdih.kemenkeu.go.id/api/download/e60a82e0-b218-40f5-9d18-b924aa1e11ce/2023pmkeuangan168.pdf).
 
-### 4.2 Standard rate — 20% gross
+Match the actual service to one of the 62 entries in art. 1(6)(a)–(bj) of PMK 141/PMK.03/2015. Legal services are in item (d). The residual item (bj) concerns services charged to a national or regional government budget.
 
-- **Standard PPh 26 rate** — 20% of the gross amount for: dividen; bunga (incl. premium, discount, guarantee fees); royalti, sewa, dan penghasilan lain sehubungan dengan penggunaan harta; imbalan sehubungan dengan jasa, pekerjaan, dan kegiatan (incl. services performed abroad for an Indonesian payer per SE-04/PJ/2017); hadiah dan penghargaan; pensiun dan pembayaran berkala lainnya; premi swap dan transaksi lindung nilai; keuntungan karena pembebasan utang (gain from debt forgiveness).  _(Pasal 26 ayat (1))_
+**NPWP and NIK.** A missing NPWP on the invoice alone does not justify doubling. Use the ordinary rate if the slip records a resident individual's NIK administered by Dukcapil and integrated with DJP, even if the individual has yet to activate it as an NPWP. See [PER-11/PJ/2025 arts. 18(2)(e) and 21(1)](https://jdih.kemenkeu.go.id/api/download/a94edee5-e585-4eeb-b9e7-a76f616c92fb/PER-11_PJ_2025.pdf) and [DJP PENG-6/PJ.09/2024 points 2 and 7–8](https://pajak.go.id/id/pengumuman/penggunaan-nomor-pokok-wajib-pajak-pada-sistem-administrasi-perpajakan). Only if the recipient lacks both an NPWP and a qualifying NIK does PPh 23 double from 2% to **4%** or from 15% to **30%**.
 
-### 4.3 Branch Profits Tax — Pasal 26 ayat (4)
+Exclude payments to banks, finance leases with a purchase option, the domestic dividends above, qualifying partnership profit shares, cooperative surplus distributed to members and qualifying financing intermediaries under [art. 23(4)](https://jdih.kemenkeu.go.id/api/download/50e4f976-7d46-4bbc-9230-e213a1674197/SDSN%20Pajak.pdf). Check separately for final tax and any valid exemption certificate. If withholding is nil, check the BPPU and Unifikasi reporting rules under Filing and payment.
 
-- **Branch Profits Tax** — After-tax profits of an Indonesian permanent establishment (BUT) repatriated abroad are subject to an additional 20% Branch Profits Tax on the after-tax profit, unless reduced by an applicable P3B (most treaties cap BPT at 10%–15%, some at 5%). BPT is waived if profits are reinvested in Indonesia subject to PMK 14/PMK.03/2011 conditions.  _(Pasal 26 ayat (4); PMK 14/PMK.03/2011)_
+### 5. Select the [final PPh 4(2) regime](https://jdih.kemenkeu.go.id/api/download/50e4f976-7d46-4bbc-9230-e213a1674197/SDSN%20Pajak.pdf)
 
-### 4.4 Treaty relief (P3B)
+For land or building rent, include related service, maintenance, security and facility charges even under separate agreements. Use the amounts paid or recognised as owed, excluding PPN. The tenant withholds if it is a withholding agent. Otherwise the landlord pays. Lodging with accommodation services falls outside this rental rule. See [PP 34/2017 arts. 2–4](https://www.pajak.go.id/id/peraturan/09lJ2gzlqL-34-tahun-2017).
 
-- **Treaty relief requirements** — Indonesia has tax treaties (Persetujuan Penghindaran Pajak Berganda / P3B) with approximately 70 countries. To claim the treaty-reduced rate, the non-resident recipient MUST provide the payer, before the tax point: Form DGT-1 (general) or Form DGT-2 (banks, pension funds, and other listed entities), per PER-25/PJ/2018 as amended by PER-08/PJ/2019. The form must be signed by the competent authority of the residence country (Part II) — not merely by the recipient. The form is valid for up to 12 months from the date of the foreign competent authority's signature. The form must be submitted electronically by the payer via Coretax (previously DJP Online) before filing the SPT Masa.  _(PER-25/PJ/2018 as amended by PER-08/PJ/2019)_
-- **No DGT form default** — Without a valid, attested DGT Form held by the payer at the tax point, the default 20% rate applies — even if a treaty exists. The non-resident can in theory claim a refund, but this is rarely practical.
+For construction, identify execution, integrated work or consultancy from the contract. Final PPh 4(2) covers qualifying individual construction businesses. To select the rate, check the individual contractor's competency certificate (SKK) or the business certificate (SBU) and its qualification and coverage.
 
-Common treaty rates (illustrative — verify against the specific P3B before applying). Singapore: dividends 10/15%, interest 10%, royalty 8/10%. Netherlands: dividends 5/10%, interest 0/5/10%, royalty 5/10%. United States: dividends 10/15%, interest 10%, royalty 10%. United Kingdom: dividends 10/15%, interest 10%, royalty 10/15%. Japan: dividends 10/15%, interest 10%, royalty 10%. Hong Kong: dividends 5/10%, interest 10%, royalty 5%. Australia: dividends 15%, interest 10%, royalty 10/15%.
+Under [PP 51/2008 art. 5(1)–(3)](https://www.pajak.go.id/id/peraturan/We1ozeM3rQ-51-tahun-2008), apply the rate to each construction payment excluding PPN. A customer who is a withholding agent deducts final PPh at payment. Otherwise the contractor self-pays on each amount received excluding PPN. Keep unrelated work separate.
 
-> Always verify the exact P3B text. Treaty rates differ between portfolio and substantial dividends, between specified and unspecified interest, and between cultural vs industrial royalties.
+| Payment in 2026 | Final rate and base | Authority |
+|---|---|---|
+| Land or building rent | 10% of gross rent including related charges | [PP 34/2017 art. 4(1)–(2)](https://www.pajak.go.id/id/peraturan/09lJ2gzlqL-34-tahun-2017) |
+| Construction execution by a small SBU holder or an individual with SKK | 1.75% of payment | [PP 9/2022 art. 3(1)(a)](https://www.pajak.go.id/id/peraturan/XD3LBXrdkm-9-tahun-2022) |
+| Construction execution without the required SBU or SKK | 4% of payment | [PP 9/2022 art. 3(1)(b)](https://www.pajak.go.id/id/peraturan/XD3LBXrdkm-9-tahun-2022) |
+| Other certified execution, including medium and large businesses | 2.65% of payment | [PP 9/2022 art. 3(1)(c)](https://www.pajak.go.id/id/peraturan/XD3LBXrdkm-9-tahun-2022) |
+| Integrated construction with SBU | 2.65% of payment | [PP 9/2022 art. 3(1)(d)](https://www.pajak.go.id/id/peraturan/XD3LBXrdkm-9-tahun-2022) |
+| Integrated construction without SBU | 4% of payment | [PP 9/2022 art. 3(1)(e)](https://www.pajak.go.id/id/peraturan/XD3LBXrdkm-9-tahun-2022) |
+| Construction consultancy with SBU or individual SKK | 3.5% of payment | [PP 9/2022 art. 3(1)(f)](https://www.pajak.go.id/id/peraturan/XD3LBXrdkm-9-tahun-2022) |
+| Construction consultancy without the required SBU or SKK | 6% of payment | [PP 9/2022 art. 3(1)(g)](https://www.pajak.go.id/id/peraturan/XD3LBXrdkm-9-tahun-2022) |
+| Ordinary deposit or savings interest and Bank Indonesia certificate (SBI) discounts | 20% of gross interest or discount, subject to the exceptions below | [PP 131/2000 arts. 1–4](https://www.pajak.go.id/id/peraturan/DVd7aYa3OM-131-tahun-2000) |
+| Qualifying bond interest of a resident or BUT, including government bonds | 10% of the coupon or discount base, subject to the holder exceptions below | [PP 91/2021 arts. 1–4](https://www.pajak.go.id/en/regulations/AMdwxzrl8z-91-tahun-2021) |
+| Lottery prize in cash or in kind | Organiser withholds 25% of gross cash or market value | [PP 132/2000 arts. 1–3](https://www.pajak.go.id/id/peraturan/j2lWaRo1am-132-tahun-2000) |
+| Share sale on the Indonesia Stock Exchange (IDX) | Exchange collects 0.1% of gross sale proceeds | [PP 41/1994 arts. 1–2](https://www.pajak.go.id/en/regulations/x6d2K0Dlze-41-tahun-1994) as amended by [PP 14/1997 art. I](https://www.pajak.go.id/en/regulations/oyl6e8adm6-14-tahun-1997) |
+| Founder shares under the additional final tax option for a new listing | Additional 0.5% of founder share value at the IPO price, once | [PP 14/1997 art. I, inserting arts. 1A, 2A and 3A](https://www.pajak.go.id/en/regulations/oyl6e8adm6-14-tahun-1997) |
 
-### 4.5 Worked mini-example — PPh 26 to non-resident software vendor
+**Deposits.** The bank normally withholds. Under [PP 131/2000 art. 3](https://www.pajak.go.id/id/peraturan/DVd7aYa3OM-131-tahun-2000), check the exemption for an unsplit balance of at most IDR 7,500,000, domestic banks and Indonesian branches of foreign banks, qualifying pension funds and designated housing savings. Check treaty entitlement for foreign depositors and refer special deposit schemes before using the ordinary rate.
 
-Indonesian PT ABC pays USD 50,000 to a Singapore-resident software company for a license fee. KMK exchange rate on payment date: IDR 16,000 / USD.
+**Bonds.** For debt securities with a term exceeding 12 months, use gross coupon interest for the holding period. Discount is the positive excess of the sale price or face value over cost, excluding accrued interest for a coupon bond. Under [PP 91/2021 arts. 2–4](https://www.pajak.go.id/en/regulations/AMdwxzrl8z-91-tahun-2021), a loss on sale of a coupon bond may offset running interest. Qualifying pension funds and banks fall outside this final regime. Banks use ordinary taxation. Check whether the issuer, custodian, intermediary or buyer withholds, or the holder must self-pay for government bonds administered through the specified central bank settlement system.
 
-**Scenario A — no DGT Form on file.**
+### 6. Test [PPh 26](https://jdih.kemenkeu.go.id/api/download/50e4f976-7d46-4bbc-9230-e213a1674197/SDSN%20Pajak.pdf) and [P3B relief](https://jdih.kemenkeu.go.id/api/download/8830a44a-12f5-4717-84c0-fed0e6239bdf/2025pmkeuangan112.pdf)
 
-- Gross IDR equivalent: USD 50,000 × IDR 16,000 = IDR 800,000,000
-- PPh 26 at 20%: IDR 160,000,000
-- Net remitted abroad: IDR 640,000,000 (USD 40,000)
-- PT ABC issues Bupot PPh 26 to the Singapore vendor and remits IDR 160,000,000 to DJP.
+| Non-resident income in 2026 | Domestic treatment before treaty relief | Authority |
+|---|---|---|
+| Dividends, ordinary interest including premiums, discounts and guarantee fees, royalties, rent, service or activity fees, prizes, pensions, periodic payments, swap premiums, other hedges and debt forgiveness gains | Generally final at 20% of gross for a non-resident outside a BUT, subject to special rules | [UU PPh art. 26(1) and (5)](https://jdih.kemenkeu.go.id/api/download/50e4f976-7d46-4bbc-9230-e213a1674197/SDSN%20Pajak.pdf) |
+| Qualifying bond interest of a non-resident other than a BUT | 10% of coupon interest for the holding period or the qualifying discount, subject to the applicable P3B | [PP 9/2021 art. 3(3)–(7)](https://jdih.kemenkeu.go.id/api/download/7ea693a8-4168-4919-b21c-c0db049b369e/9TAHUN2021PP.pdf) |
+| Branch profits tax on an Indonesian BUT | 20% of taxable income after income tax unless qualifying reinvestment in Indonesia or treaty relief applies | [UU PPh art. 26(4)](https://jdih.kemenkeu.go.id/api/download/50e4f976-7d46-4bbc-9230-e213a1674197/SDSN%20Pajak.pdf) |
+
+Calculate branch profits tax separately from invoice withholding. The tax attaches to after-tax profits even if the branch has yet to remit them. Check the exceptions to finality for income connected with a BUT and for a later change to resident or BUT status under art. 26(5).
+
+**Software and SaaS.** Start with the rights and activities in the agreement. Identify any grant to reproduce, modify, distribute or exploit intellectual property, hosted access, support and implementation. Test royalties under art. 26(1)(c) and services under art. 26(1)(d). Then read the relevant P3B definition of royalties, any separate services article and the business profits and permanent establishment articles. If the business profits article reserves taxation to the residence state absent an Indonesian permanent establishment, establish whether one exists and what income belongs to it. A subscription label alone cannot settle the classification.
+
+**Treaty evidence.** Use the **6-part Form DGT** under [PMK 112/2025 arts. 8–15, 28–29 and annex](https://jdih.kemenkeu.go.id/api/download/8830a44a-12f5-4717-84c0-fed0e6239bdf/2025pmkeuangan112.pdf). Under art. 29, the regulation took effect on 31 December 2025. A [PER-25/PJ/2018 Form DGT](https://www.pajak.go.id/id/peraturan/G61yn7kdRD-per-25-pj-2018) issued before that date remains valid through its stated period under [DJP PENG-2/PJ.09/2026 point 2](https://pajak.go.id/id/pengumuman/pelaksanaan-peraturan-menteri-keuangan-nomor-112-tahun-2025-tentang-tata-cara-penerapan).
+
+1. Verify treaty residence and the relevant article, income category, ownership conditions, beneficial ownership where required and entitlement to relief. Apply the Principal Purpose Test in art. 28 where applicable. Examine whether a principal purpose of the arrangement was to obtain the treaty benefit.
+2. Check Part I (recipient) and Part II (residence certification). Banks and pension funds complete Part III on the first page. For other recipients using the new 6-part Form DGT under PMK 112/2025, check Part IV (individuals) or Part V (entities), then the recipient declaration in Part VI. For other recipients using a grandfathered [7-part Form DGT under PER-25/PJ/2018](https://www.pajak.go.id/id/peraturan/G61yn7kdRD-per-25-pj-2018) issued before PMK 112/2025 was promulgated and valid through its stated period (DJP PENG-2/PJ.09/2026 point 2), check Part IV (individuals) or Parts V and VI (entities), including the Part VI beneficial ownership section where applicable to dividends, interest or royalties. Then check the recipient declaration in Part VII. Check the signatures and the stated period (maximum 12 months). It must cover the **withholding tax point in Step 1**, the earliest date the income is paid, made available for payment or falls due. The cash payment date alone is insufficient.
+3. An English certificate of domicile (CoD) can replace Part II certification. It must identify the recipient, issue date and competent official with signature or equivalent. Use its stated period or, if absent, only the month of issue. Check the separate evidence route for governments, central banks and other specified institutions in arts. 12–13.
+4. Match the form to the underlying records, enter its details and upload it through the taxpayer portal. Give the receipt to the recipient. For each later withholding tax point, verify coverage, match the receipt to the uploaded form and recheck eligibility.
+5. Apply the substantiated treaty result. If the required evidence or substantive conditions fail, use the applicable domestic rate. Issue a slip and report even when the treaty eliminates withholding. Review any excess through the refund procedure in art. 15.
+
+### 7. Calculate the deduction and cash payment
+
+For a gross contract, multiply the eligible base by the applicable rate. Keep self-paid taxes separate.
+
+- If the supplier receives the PPN, deduct only the withheld PPh from the VAT-inclusive invoice.
+- If a designated buyer (Pemungut PPN) collects and remits PPN directly under [UU PPN art. 16A(1)](https://jdih.kemenkeu.go.id/api/download/50e4f976-7d46-4bbc-9230-e213a1674197/SDSN%20Pajak.pdf), deduct that PPN as well. With the Case 1 figures, the firm would receive IDR 55,500,000 less IDR 5,500,000 PPN less IDR 1,000,000 PPh 23 = **IDR 49,000,000**.
+
+If the contract guarantees a net fee and the payer bears a proportional tax on the entire grossed-up fee, divide the guaranteed fee before PPN by one minus the rate expressed as a decimal. Reconcile the resulting gross amount to the tax invoice before paying.
+
+## Boundary and exception table
+
+| Transaction in 2026 | Action | Authority |
+|---|---|---|
+| Domestic shipping company carrying passengers or goods between Indonesian ports or between an Indonesian and a foreign port in either direction | Final PPh 15 is 1.2% of qualifying gross transport revenue. Check separately whether the payer withholds on hire or charter payments or the carrier self-pays | [KMK 416/KMK.04/1996 arts. 1–2](https://www.pajak.go.id/en/regulations/4N3QO8xdgK-416-kmk-04-1996) |
+| Foreign shipping company or airline carrying passengers or goods loaded in Indonesia for domestic or overseas destinations | Final PPh 15 is 2.64% of qualifying gross revenue. Check Indonesian BUT status, treaty relief and whether the charterer withholds or the carrier self-pays separately | [KMK 417/KMK.04/1996 arts. 1–2](https://www.pajak.go.id/en/regulations/0m3D6BBdMK-417-kmk-04-1996) |
+| Individual paid for work, services or activities | Apply final PPh 4(2) first for a qualifying construction business (Step 5). Otherwise report resident PPh 21 or applicable non-resident PPh 26 on SPT Masa PPh 21/26 | [PMK 81/2024 art. 171(2)](https://jdih.kemenkeu.go.id/api/download/637047be-3dba-4347-aba1-98fa7fd5ab3f/2024pmkeuangan081.pdf) |
+| Founder declines the additional final tax option | Check ordinary income tax on the founder's sale. Keep off-exchange sales outside the IDX calculation | [PP 14/1997 art. I, inserting art. 3A](https://www.pajak.go.id/en/regulations/oyl6e8adm6-14-tahun-1997) |
+
+## Worked cases
 
-**Scenario B — valid DGT-1 from IRAS Singapore on file.**
+### Case 1. Legal advice and office rent
 
-- Indonesia–Singapore treaty royalty rate (Article 12): 8% for use of equipment, 10% for general royalties. Software licence fees are commonly treated as royalties → 10%.
-- PPh 26 at 10%: IDR 80,000,000
-- Net remitted abroad: IDR 720,000,000
+An Indonesian company receives a **VAT-inclusive invoice of IDR 55,500,000** from a resident legal advisory firm with an NPWP. Both the firm and the office landlord charge ordinary PPN. The company is a withholding agent and pays the PPN to the suppliers.
 
-> **Software classification caveat.** Whether a payment for software is a "royalty" (per Article 12 of the treaty) or "business profits" (Article 7) is a persistent area of dispute. Default to royalty treatment for shrink-wrap, SaaS subscription, and licensed-use software; treat as business profits only with a robust legal opinion. Indonesia's interpretation under SE-03/PJ.03/2024 generally treats software payments as royalty.
+Divide IDR 55,500,000 by 1.11 to recover the IDR 50,000,000 fee. PPN is IDR 5,500,000 (12% × 11/12 of the fee). Under PMK 141/PMK.03/2015 art. 1(6)(d), PPh 23 at 2% is IDR 1,000,000. Pay the firm **IDR 54,500,000**. For comparison, if the same taxable fee were due to a vendor without an NPWP, the 4% deduction would be IDR 2,000,000.
 
-## Section 5 — PPh 4(2) Final — major categories
+The separate office lease costs IDR 100,000,000 excluding PPN. Add IDR 11,000,000 PPN at the effective 11% rate. Withhold IDR 10,000,000 final PPh 4(2) at 10% under PP 34/2017 art. 4. Pay the landlord **IDR 101,000,000**. The firm can credit its PPh 23. The landlord records final tax.
 
-- **Overview of PPh 4(2)** — PPh Pasal 4 ayat (2) UU PPh is the "final" withholding regime. Income subject to PPh 4(2) is taxed at a fixed rate and is not aggregated with other income in the annual return — the withholding is the final tax burden on that income.
-
-### 5.1 Rental of land and/or building — PMK 34/PMK.010/2017
-
-- **Rate for rental of land/building** — 10% of gross rental, applied to all forms of rental of tanah dan/atau bangunan (land, building, apartment, office, retail, warehouse, factory). Withholding agent: the tenant if a corporate/government body or appointed individual; otherwise the landlord self-deposits. Base: gross rental including service charges (biaya servis) but excluding PPN. Final — the landlord does not aggregate this in the SPT Tahunan.  _(PMK 34/PMK.010/2017)_
-
-> If the building owner provides significant operational services (hotel, serviced office), the entire stream may be re-characterised as business income (not rental) and fall outside PPh 4(2). Check substance.
-
-### 5.2 Construction services — PP 51/2008 jo. PP 9/2022, PMK 141/2015
-
-**Construction services rates**  _(PP 51/2008 jo. PP 9/2022, PMK 141/2015)_
-
-| Service | Contractor qualification | Rate |
-| --- | --- | --- |
-| Pelaksanaan konstruksi | Small (Kecil) qualified | 1.75% |
-| Pelaksanaan konstruksi | Medium (Menengah) or Large (Besar) qualified | 2.65% |
-| Pelaksanaan konstruksi | Without SBU qualification | 4% |
-| Pelaksanaan konstruksi | Individual (orang pribadi) qualified | 2.65% |
-| Perencanaan / pengawasan | Qualified (any class) | 3.5% |
-| Perencanaan / pengawasan | Without SBU qualification | 6% |
-| Integrated construction work (pekerjaan terintegrasi) | Qualified | 2.65% |
-| Integrated construction work | Without SBU | 4% |
-
-- **Construction rate basis and finality** — Construction services are split between construction execution (pelaksanaan konstruksi) and construction consultancy (perencanaan / pengawasan konstruksi). Rates depend on the contractor's qualification certificate (Sertifikat Badan Usaha / SBU) issued by LPJK. All rates are applied to gross contract value excluding PPN. Final — the contractor does not aggregate this with other income. The PPh 4(2) withheld is the contractor's final liability on that contract.
-
-### 5.3 Interest on bank deposits, savings, and SBI — PP 131/2000 jo. PP 123/2015
-
-- **Bank deposit/savings/SBI interest rate** — 20% of gross interest, final, withheld by the bank. Same 20% applies to non-resident depositors (treaty may reduce). Includes time deposits (deposito), savings (tabungan), and SBI; Bank Indonesia syariah instruments (SBIS) are treated equivalently.  _(PP 131/2000 jo. PP 123/2015)_
-
-### 5.4 Interest on government bonds (SBN) — PP 9/2021
-
-- **Government bond interest rate** — 10% final to both resident and non-resident holders (down from pre-2021 15%/20%). Withholding agent: the paying agent/custodian.  _(PP 9/2021)_
-
-### 5.5 Lottery prizes (hadiah undian) — PP 132/2000
-
-- **Lottery prize rate** — 25% of gross prize value, final, withheld by the lottery organiser. Includes cash and in-kind prizes (in-kind at market value). Distinct from PPh 23's 15% on non-lottery prizes (competition awards, loyalty prizes).  _(PP 132/2000)_
-
-### 5.6 Share sales on the Indonesia Stock Exchange (IDX) — PP 14/1997 jo. PP 41/1994
-
-- **IDX share sale rate** — Regular sales: 0.1% of gross transaction value, final, withheld by the broker. Founders' shares: additional +0.5% on saham pendiri at IPO, in addition to the 0.1% on the actual sale. Applies only to IDX-listed transactions. Off-exchange share transfers are NOT subject to PPh 4(2) (general progressive rates, or PMK 256/PMK.03/2008 narrow scope — defer to consultant).  _(PP 14/1997 jo. PP 41/1994)_
-
-### 5.7 Transfer of land/building by the seller — PP 34/2016 (mention only)
-
-- **Transfer of land/building rate** — 2.5% of gross transfer value, paid by the seller before the deed is signed by the PPAT/notaris. Reduced to 1% for transfers to Government for public-interest purposes and simple housing programs. DEFERRED — this is a real-estate transfer regime separate from supplier-payment withholding. Refer to a Konsultan Pajak / PPAT.  _(PP 34/2016)_
-
-### 5.8 Other PPh 4(2) Final categories (brief mention, not computed)
-
-Hadiah penjualan to consumers (25%, PP 132/2000); pengalihan saham mitra modal ventura (0.1%); dividends to resident individuals post UU HPP (Pasal 4 ayat (3) huruf f — exempt if reinvested in Indonesia, otherwise progressive — not 10% final as pre-HPP); turnkey/EPC contracts (use construction execution rate, not separate PPh 23).
-
-## Section 6 — Bukti Pemotongan (Bupot) and e-Bupot Unifikasi via Coretax
-
-### 6.1 What is e-Bupot Unifikasi?
-
-- **e-Bupot Unifikasi** — Per PER-2/PJ/2024, DJP unified the previously separate e-Bupot PPh 23/26 and e-Bupot PPh 21/26 systems into a single e-Bupot Unifikasi application, accessed since 1 January 2025 through Coretax DJP (https://coretaxdjp.pajak.go.id). The unified slip and unified SPT Masa cover PPh 21, 22, 23, 26, 4(2), and 15 in a single monthly filing. The earlier desktop e-SPT Masa PPh 23/26 and the web e-Bupot 23/26 were retired with the Coretax rollout.  _(PER-2/PJ/2024)_
-
-### 6.2 Issuance flow
-
-0. **Identify the transaction** — Identify the transaction — enter supplier NPWP/NIK (or passport for non-resident), gross amount, article (23/26/4(2)/15), and object code (kode objek pajak — e.g. 24-104-01 technical services, 27-100-99 foreign royalty).
-0. **System computes the tax** — System computes the tax — Coretax pre-populates the rate based on object code and NPWP status.
-0. **Generate the Bupot** — Generate the Bupot — system assigns a unique Nomor Bupot. The PDF is shareable with the recipient and serves as tax credit (non-final PPh 23) or tax receipt (PPh 26 / 4(2) Final).
-0. **Pay the tax** — Pay the tax — generate kode billing (ID Billing) and pay via bank/ATM/e-wallet by the 10th of the following month using SSP.
-0. **File SPT Masa Unifikasi** — File SPT Masa Unifikasi — submit by the 20th of the following month, reconciling Bupot issued with SSP paid.
-
-### 6.3 Bupot content
-
-- **Bupot content elements** — Identity of payer (NPWP, name, address); identity of recipient (NPWP/NIK for residents; passport/TIN for non-residents); article; object code; tax base (DPP); rate; tax amount; underlying invoice reference; DGT Form number and date (PPh 26 treaty); tax point date.
-
-### 6.4 Corrections
-
-- **Corrections process** — Pembetulan via Coretax triggers a revised SPT Masa Unifikasi. Under-deposited tax attracts ~1% per month interest under UU KUP Pasal 9 ayat (2a) (capped per UU HPP). Late-deposit interest is set by PMK 81/PMK.03/2024 at the benchmark-rate-linked monthly tariff.  _(UU KUP Pasal 9 ayat (2a); PMK 81/PMK.03/2024)_
-
-## Section 7 — Monthly mechanics
-
-### 7.1 Tax point
-
-- **Tax point determination** — The withholding obligation arises at the earlier of: Date of cash payment, or Date the cost/expense is accrued (booked as biaya) in the payer's accounting records, or Date of the invoice from the supplier. In practice for accrual-basis companies, the tax point is often the invoice date.  _(Pasal 8 PMK 242/PMK.03/2014)_
-
-### 7.2 Payment deadline — 10th of the following month
-
-- **Payment deadline** — The tax must be paid via SSP (Surat Setoran Pajak) using a kode billing generated in Coretax, by the 10th of the month following the tax point. Late payment triggers interest under UU KUP Pasal 9 ayat (2a) at the monthly tariff set by PMK (typically ~1% per month, capped at 24 months).  _(UU KUP Pasal 9 ayat (2a))_
-
-### 7.3 Filing deadline — 20th of the following month
-
-- **Filing deadline** — The unified return SPT Masa PPh Unifikasi is filed via Coretax by the 20th of the following month. The return must be filed even if zero (SPT nihil), unless the agent has been formally deregistered as a withholding agent. Late filing triggers a fixed administrative penalty of IDR 100,000 per month per type under UU KUP Pasal 7 (unchanged through 2025).  _(UU KUP Pasal 7)_
-
-### 7.4 Year-end reconciliation
-
-- **Year-end reconciliation** — There is no separate annual PPh 23/26/4(2) return. The annual SPT Tahunan PPh Badan (corporate income tax return) of the withholding agent will list the total PPh 23/26/4(2) withheld and remitted in the year, cross-checked with the 12 monthly Unifikasi returns. The recipient of PPh 23 withholding (non-final) credits the amount against its own annual PPh Badan / PPh OP — the Bupot is the credit evidence (kredit pajak). The recipient of PPh 26 / PPh 4(2) Final does NOT credit it — the tax is final.
-
-## Section 8 — Worked examples
-
-### 8.1 Consultant invoice (PPh 23, with NPWP)
-
-PT Klien Indonesia receives an invoice from CV Konsultan Hukum dated 15 March 2025 for legal advisory services — fee IDR 50,000,000 plus PPN 12% IDR 6,000,000, invoice total IDR 56,000,000. CV Konsultan Hukum is a registered resident PKP with a valid NPWP.
-
-- Article: PPh 23, object code 24-104-08 (jasa konsultan hukum)
-- Tax base: IDR 50,000,000 (excluding PPN); Rate: 2%
-- PPh 23 to withhold: IDR 1,000,000
-- Net payment to CV Konsultan Hukum: IDR 55,000,000; PPN of IDR 6,000,000 paid to CV Konsultan Hukum (who remits via its own PPN return — the buyer claims input VAT).
-- Timeline: tax point 15 March; deposit PPh 23 by 10 April via kode billing in Coretax; issue Bupot PPh 23; file SPT Masa Unifikasi for March 2025 by 20 April.
-
-### 8.2 Rental of office space (PPh 4(2) Final)
-
-PT Klien Indonesia rents an office floor from PT Properti Sentosa at IDR 90,000,000 per quarter, plus PPN 12% IDR 10,800,000 — invoice total IDR 100,800,000.
-
-- Article: PPh 4(2), object code 28-403-01 (sewa tanah dan/atau bangunan)
-- Tax base: IDR 90,000,000 (excluding PPN); Rate: 10% final per PMK 34/PMK.010/2017
-- PPh 4(2) to withhold: IDR 9,000,000; Net payment: IDR 91,800,000
-- Final — PT Properti does not aggregate this rental income in its annual SPT Tahunan (subject to the substance test in 5.1).
-- If the tenant were an individual not appointed under KEP-50/PJ/1994, the landlord self-deposits the 10% (see R-ID-WHT-5).
-
-### 8.3 Payment to non-resident software vendor (PPh 26 with and without treaty)
-
-PT Klien Indonesia subscribes to a SaaS platform from Acme Inc., a US-resident company with no Indonesian PE — annual licence USD 24,000, invoiced 1 February 2025, KMK rate IDR 16,200/USD (use the actual KMK rate). Gross: IDR 388,800,000.
-
-**Scenario A — no DGT Form on file.** Article PPh 26 (object 27-100-09 royalti luar negeri — software), rate 20% per Pasal 26 ayat (1) huruf c → PPh 26 IDR 77,760,000; net remitted IDR 311,040,000 (USD 19,200). PPN PMSE (12% on IDR 388,800,000 = IDR 46,656,000) collected separately under PMK 60/PMK.03/2022.
-
-**Scenario B — valid Form DGT-1 from IRS on file dated before 1 February 2025.** US–Indonesia P3B (1988) Article 13 royalty rate is 10% (incl. software) → PPh 26 IDR 38,880,000; net remitted IDR 349,920,000 (USD 21,600). DGT-1 number and date recorded on the Bupot PPh 26.
-
-> Verify the actual P3B Article and the SaaS-as-royalty position with the underlying treaty text and Indonesian practice. Indonesia's general position post SE-03/PJ.03/2024 is that SaaS / software access is royalty.
-
-## Section 9 — Conservative defaults
-
-When any input is ambiguous, missing, or contested, default to the conservative position that minimises the risk of under-withholding (since under-withholding makes the payer secondarily liable for the unpaid tax plus interest plus penalties under UU KUP Pasal 13 — and the recipient has no incentive to remediate):
-
-**Conservative defaults table**
-
-| Ambiguity | Conservative default |
-| --- | --- |
-| Recipient NPWP status unknown | Treat as no-NPWP → PPh 23 doubled to 4% / 30% |
-| Resident vs non-resident unclear | Treat as non-resident → PPh 26 at 20% (UNLESS recipient is clearly Indonesian) |
-| Service vs goods classification ambiguous | Treat as service → PPh 23 applies |
-| Construction contractor SBU unverified | Treat as non-qualified → 4% / 6% |
-| Software licence vs business profits | Treat as royalty → withhold per Pasal 26 / Pasal 23 |
-| Reimbursement of expenses unclear | Include in withholding base unless third-party invoices are in the payer's name |
-| Treaty rate claim without original DGT Form | Apply default 20% PPh 26 — no treaty relief |
-| Rental — land/building vs equipment unclear | If immovable property attached, PPh 4(2) 10% (final, broader) |
-| KMK exchange rate not yet published | Defer payment to next day; do NOT use Bank Indonesia mid-rate |
-| Mixed contract (goods + services) | Split if separately invoiced; if bundled, withhold on the full amount as services |
-| Multiple object codes possible | Pick the higher-rate code |
-
-The general principle: withhold the higher rate when in doubt and let the recipient claim a refund or credit. A refund claim from DJP is administratively heavy but available; making good an under-withholding from the payer's own pocket months after the supplier has been paid is much worse.
-
-## Section 10 — Sources
-
-**Primary legislation.** UU No. 36/2008 (Income Tax Law), as last amended by UU No. 7/2021 (UU HPP); UU No. 6/1983 (UU KUP), as last amended by UU HPP and PERPPU 2/2022.
-
-**Government Regulations (Peraturan Pemerintah).** PP 131/2000 jo. PP 123/2015 (bank deposit interest 20% Final); PP 132/2000 (lottery 25% Final); PP 14/1997 jo. PP 41/1994 (IDX shares 0.1% + 0.5% founder); PP 51/2008 jo. PP 9/2022 (construction services); PP 34/2016 (land/building transfer 2.5%, mention only); PP 9/2021 (bond interest 10% Final); PP 55/2022 (UMKM final 0.5%, out of scope — R-ID-WHT-8).
-
-**Ministerial Regulations (PMK).** PMK 141/PMK.03/2015 (62 services for PPh 23); PMK 34/PMK.010/2017 (rental of land/building 10%); PMK 242/PMK.03/2014 (PPh payment and tax point); PMK 14/PMK.03/2011 (BUT reinvestment to avoid BPT); PMK 60/PMK.03/2022 (PPN PMSE); PMK 81/PMK.03/2024 (late-payment interest tariff 2024–2025).
-
-**DJP Regulations (PER) and circulars.** PER-25/PJ/2018 as amended by PER-08/PJ/2019 (DGT-1/DGT-2); PER-2/PJ/2024 (e-Bupot Unifikasi via Coretax); PER-04/PJ/2017 and successors (kode objek pajak); SE-04/PJ/2017 (services performed abroad for an Indonesian payer); SE-53/PJ/2009 (reimbursements in PPh 23 base); SE-03/PJ.03/2024 (software / SaaS as royalty).
-
-**Decree.** KEP-50/PJ/1994 — appointment of certain individuals as withholding agents for rental of land/building.
-
-**Treaty network.** P3B (Persetujuan Penghindaran Pajak Berganda) — Indonesia's ~70 bilateral treaties. Always verify the specific treaty article text.
-
-**Portal.** Coretax DJP — https://coretaxdjp.pajak.go.id — operational from 1 January 2025; replaced DJP Online for withholding filings.
-
-## Section 11 — Cross-references
-
-- For PPh 21 (employee/personnel withholding) → see `id-payroll-pph21.md`.
-- For PPN (VAT, including how withholding base excludes PPN) → see `indonesia-vat.md`.
-- For Indonesian client intake and identity verification → see `intake.md`.
-- For Indonesia foundation (currency, calendar, authority, general principles) → see `foundation.md`.
-
-## Footer notice
-
-*Skill version 1.0. Tax year 2025. Pending sign-off by a qualified Indonesian Konsultan Pajak. Do not file a withholding tax return based solely on this skill without credentialed local review.*
+```oa-check
+name: Recover the legal fee and compare the separate office lease
+inputs:
+  invoice: 55500000
+  rent: 100000000
+steps:
+  - fee: invoice / 1.11
+  - ppn: fee * 0.12 * 11 / 12
+  - pph23: fee * 0.02
+  - cash_to_firm: invoice - pph23
+  - no_npwp: fee * 0.02 * 2
+  - rent_ppn: rent * 0.12 * 11 / 12
+  - rent_tax: rent * 0.10
+  - cash_to_landlord: rent + rent_ppn - rent_tax
+expected:
+  fee: 50000000
+  ppn: 5500000
+  pph23: 1000000
+  cash_to_firm: 54500000
+  no_npwp: 2000000
+  rent_ppn: 11000000
+  rent_tax: 10000000
+  cash_to_landlord: 101000000
+```
+
+### Case 2. Treaty evidence and contractor certification
+
+An Indonesian company owes a foreign company **IDR 200,000,000** gross for a royalty. The recipient has no Indonesian BUT and needs Form DGT to claim relief. The same domestic calculation applies to a covered service fee under art. 26(1)(d). Classify a service separately before applying any treaty.
+
+- Without valid Form DGT evidence, withhold 20% under PPh 26, or IDR 40,000,000. Remit **IDR 160,000,000**.
+- Assume the applicable royalty article permits 10% and eligibility is established with a valid 6-part Form DGT under PMK 112/2025. Withhold IDR 20,000,000 and remit **IDR 180,000,000**. The withholding saving is IDR 20,000,000. The treaty rate is illustrative only.
+
+For a separate domestic construction execution payment of IDR 500,000,000 excluding PPN, a small SBU holder or an individual with SKK incurs 1.75% final tax, or **IDR 8,750,000**. A medium or large certified contractor incurs 2.65%, or **IDR 13,250,000**. Without the required certificate, the tax is 4%, or **IDR 20,000,000**. Apply only the result matching the contractor under PP 9/2022 art. 3(1).
+
+```oa-check
+name: Compare royalty withholding and construction execution certificates
+inputs:
+  gross_royalty: 200000000
+  assumed_treaty_rate: 0.10
+  works: 500000000
+steps:
+  - statutory: gross_royalty * 0.20
+  - net_statutory: gross_royalty - statutory
+  - treaty: gross_royalty * assumed_treaty_rate
+  - net_treaty: gross_royalty - treaty
+  - saving: statutory - treaty
+  - small_or_skk: works * 0.0175
+  - medium_or_large: works * 0.0265
+  - uncertified: works * 0.04
+expected:
+  statutory: 40000000
+  net_statutory: 160000000
+  treaty: 20000000
+  net_treaty: 180000000
+  saving: 20000000
+  small_or_skk: 8750000
+  medium_or_large: 13250000
+  uncertified: 20000000
+```
+
+## When to refuse or refer
+
+- Pause the affected calculation if payer capacity, residence, tax point, exchange rate, PPN treatment, contract split or certificate status cannot be established. Request the missing document and show conditional outcomes only.
+- Refer disputed software rights, treaty eligibility, beneficial ownership, permanent establishment attribution, branch reinvestment and mixed construction contracts to a qualified Indonesian tax consultant (Konsultan Pajak).
+- Use `id-payroll-pph21` for payroll, `id-pph-final-umkm` for the small business turnover regime and `indonesia-vat` for VAT on imported services or digital supplies. Check withholding duties under a turnover certificate before using PPh 23.
+- Refer import collections, other PPh 22 transactions, extractive industries, crypto and platform-specific rules for separate assessment. For a land or building sale, obtain advice from a land deed official (PPAT) or Konsultan Pajak before signing. The rental calculation does not cover a transfer.
+
+## Filing and payment
+
+### Choose the Coretax return
+
+[PMK 81/2024 arts. 162(1)(a)(1) and 171(1)–(2)](https://jdih.kemenkeu.go.id/api/download/637047be-3dba-4347-aba1-98fa7fd5ab3f/2024pmkeuangan081.pdf) require separate returns. Classify the income before selecting the return.
+
+- **SPT Masa PPh 21/26** covers PPh 21 and PPh 26 on an individual's employment, services or activities.
+- **SPT Masa PPh Unifikasi** covers PPh 4(2), 15, 22, 23 and other PPh 26, including payments to non-individuals and passive income outside the individual work rules. Include reportable self-payments. Under art. 171(8), no Unifikasi return is required for a period with neither a transaction requiring a slip nor a required self-payment. A treaty result of nil can still require a slip.
+
+**Domestic nil withholding.** Under [PER-11/PJ/2025 arts. 15(1), 18(1)(a) and 20(2)(a)](https://jdih.kemenkeu.go.id/api/download/a94edee5-e585-4eeb-b9e7-a76f616c92fb/PER-11_PJ_2025.pdf), issue a **BPPU** to the resident or BUT and report it in **SPT Masa PPh Unifikasi** even when tax is nil because of an exemption certificate (SKB), a statutory withholding exemption, a qualifying goods purchase by a Surat Keterangan holder, an eligible individual UMKM supplier's turnover statement in place of that certificate or a 0% rate. Do not treat these periods as empty.
+
+### Issue, pay and file
+
+1. In Coretax DJP, open eBupot for the correct taxpayer and period. For standard Unifikasi slips use **BPPU** for residents and BUTs or **BPNR** for non-residents. Check whether an equivalent document applies, for example for specified bank interest or exchange transactions. Enter the tax identities, object code, invoice or contract reference, tax base, rate, relief and tax. Record the treaty evidence where relevant. Sign electronically, give the bukti potong to the recipient and retain its number. See [PER-11/PJ/2025 arts. 14–21](https://jdih.kemenkeu.go.id/api/download/a94edee5-e585-4eeb-b9e7-a76f616c92fb/PER-11_PJ_2025.pdf).
+2. **Pay by the 15th of the following month.** The ordinary monthly rule covers PPh 4(2), 15, 21, 22, 23, 25 and 26. Check the exceptions for import collections and additional founder tax. Confirm the account and payment codes (KAP/KJS), generate the billing code, pay through an authorised channel and retain the payment receipt and NTPN. See [PMK 81/2024 arts. 94(2)–(3), 100–101](https://jdih.kemenkeu.go.id/api/download/637047be-3dba-4347-aba1-98fa7fd5ab3f/2024pmkeuangan081.pdf).
+3. **File by the 20th of the following month.** Reconcile the Unifikasi main form with DAFTAR-I for standard slips, DAFTAR-II for self-payments or aggregate deposits and LAMPIRAN-I for equivalent documents. Match deposits to the liability, sign, submit and save the electronic receipt. The OP's taxable domestic dividend belongs with self-payments. See [PER-11/PJ/2025 arts. 22–23](https://jdih.kemenkeu.go.id/api/download/a94edee5-e585-4eeb-b9e7-a76f616c92fb/PER-11_PJ_2025.pdf) and [PMK 81/2024 arts. 171 and 373](https://jdih.kemenkeu.go.id/api/download/637047be-3dba-4347-aba1-98fa7fd5ab3f/2024pmkeuangan081.pdf).
+4. Move each deadline independently to the next working day if it falls on a Saturday, Sunday, national holiday, designated election holiday or national collective leave day under [PMK 81/2024 arts. 100 and 173](https://jdih.kemenkeu.go.id/api/download/637047be-3dba-4347-aba1-98fa7fd5ab3f/2024pmkeuangan081.pdf).
+
+### Corrections and late compliance
+
+Apply [PER-12/PJ/2026 arts. I–II](https://www.pajak.go.id/id/peraturan/yNdK4DJlB8-per-12-pj-2026) from **1 October 2026**, including its transition for corrections filed from that date for periods starting in January 2025. The withholding agent may appoint officers or employees through the portal to sign slips. Check the amended equivalent-document and return correction rules.
+
+Correct an erroneous slip, cancel one for a cancelled transaction or add an omitted slip. Check the audit, open preliminary examination, objection and refund restrictions before proceeding. Reconcile tax already paid and any applicable refund decisions, settle the shortfall and amend the affected return. Give the recipient the corrected record. See [PER-11/PJ/2025 arts. 24–25](https://jdih.kemenkeu.go.id/api/download/a94edee5-e585-4eeb-b9e7-a76f616c92fb/PER-11_PJ_2025.pdf) as amended.
+
+Under [UU KUP arts. 7(1)–(2) and 9(2a)–(2c)](https://jdih.kemenkeu.go.id/api/download/50e4f976-7d46-4bbc-9230-e213a1674197/SDSN%20Pajak.pdf), late filing generally costs **IDR 100,000 per late monthly PPh return**. The separate monthly PPN return carries **IDR 500,000**. Check statutory exceptions. For late monthly payment, multiply the unpaid amount by the applicable monthly KMK interest rate at the start of the penalty period and by the number of months from expiry of the due date to payment. Count a part month as a full month, capped at 24 months. The monthly rate varies with the benchmark plus 5 percentage points divided by 12. Check arts. 8 and 13 separately for an amendment or assessment.
+
+## Completion checklist
+
+- [ ] Record payer authority, recipient status, period, contract, exchange rate and any exemption, treaty or certification evidence.
+- [ ] Tie gross charges, PPN, withholding base, rate, PPh and net cash to the invoice and ledger. Separate supplier deductions from self-payments.
+- [ ] Match the slip or equivalent document to the correct monthly return, payment and filing receipts. Track any correction or investment report still due.
+- [ ] At year end, reconcile monthly records to the ledger. Use PPh 23 slips for the recipient's annual credit under [UU PPh art. 28(1)(c)](https://jdih.kemenkeu.go.id/api/download/50e4f976-7d46-4bbc-9230-e213a1674197/SDSN%20Pajak.pdf). Keep final taxes outside ordinary tax credits.
+
+## Sources
+
+| Source | URL | Read on |
+|---|---|---|
+| Consolidated UU PPh arts. 4–5, 17, 23, 26 and 28, UU KUP arts. 7–9 and 13 and UU PPN art. 16A, including UU HPP No. 7/2021 amendments. Prizes and awards under art. 23(1)(a)(4), tax base, credits, exemptions, penalties and PPN collectors | https://jdih.kemenkeu.go.id/api/download/50e4f976-7d46-4bbc-9230-e213a1674197/SDSN%20Pajak.pdf | 2026-12-12 |
+| PMK 131/2024 arts. 2–4 and 6. PPN bases, special rules and commencement | https://jdih.kemenkeu.go.id/api/download/f128868e-3cf6-4596-8407-c34eeca0e7be/2024pmkeuangan131.pdf | 2026-12-12 |
+| PMK 81/2024 arts. 94, 100–101, 162, 171, 173 and 370–374. Payments, returns and dividend reporting | https://jdih.kemenkeu.go.id/api/download/637047be-3dba-4347-aba1-98fa7fd5ab3f/2024pmkeuangan081.pdf | 2026-12-12 |
+| PER-11/PJ/2025 arts. 14–25. Payers, slip identities, nil withholding, Unifikasi schedules and corrections | https://jdih.kemenkeu.go.id/api/download/a94edee5-e585-4eeb-b9e7-a76f616c92fb/PER-11_PJ_2025.pdf | 2026-12-12 |
+| DJP PENG-6/PJ.09/2024 points 2 and 7–8. Integrated NIK and ordinary withholding rates before activation | https://pajak.go.id/id/pengumuman/penggunaan-nomor-pokok-wajib-pajak-pada-sistem-administrasi-perpajakan | 2026-12-12 |
+| PER-12/PJ/2026 arts. I–II. Amendments to arts. 17, 19 and 25, commencement and transition | https://www.pajak.go.id/id/peraturan/yNdK4DJlB8-per-12-pj-2026 | 2026-12-12 |
+| PMK 141/PMK.03/2015 art. 1 and annex. Other services, gross amounts and evidence | https://jdih.kemenkeu.go.id/api/download/fulltext/2015/141~PMK.03~2015Per.pdf | 2026-12-12 |
+| DJP Press Release SP-11/2023, 21 March 2023. NPPN turnover threshold, royalty base excluding PPN and effective PPh 23 rate | https://www.pajak.go.id/id/siaran-pers/djp-permudah-administrasi-penerima-royalti | 2026-12-12 |
+| PMK 168/2023 arts. 3(3), 5(f) and 16(4). PPh 21 on individual participants' prizes and awards | https://jdih.kemenkeu.go.id/api/download/e60a82e0-b218-40f5-9d18-b924aa1e11ce/2023pmkeuangan168.pdf | 2026-12-12 |
+| PMK 112/2025 arts. 2, 8–15, 18, 28–29 and annex. Form DGT, treaty eligibility, relief and refunds | https://jdih.kemenkeu.go.id/api/download/8830a44a-12f5-4717-84c0-fed0e6239bdf/2025pmkeuangan112.pdf | 2026-12-12 |
+| DJP PENG-2/PJ.09/2026 point 2. Continuing validity of earlier Forms DGT | https://pajak.go.id/id/pengumuman/pelaksanaan-peraturan-menteri-keuangan-nomor-112-tahun-2025-tentang-tata-cara-penerapan | 2026-12-12 |
+| PER-25/PJ/2018 arts. 4 and 13–14. Historical consolidation of the residence form | https://www.pajak.go.id/id/peraturan/G61yn7kdRD-per-25-pj-2018 | 2026-12-12 |
+| PP 55/2022 arts. 9–11. Domestic dividends, eligible investments and holding period | https://www.pajak.go.id/id/peraturan/XD3LYwn1km-55-tahun-2022 | 2026-12-12 |
+| PP 91/2021 arts. 1–4. Resident and BUT bond interest, discounts and exclusions | https://www.pajak.go.id/en/regulations/AMdwxzrl8z-91-tahun-2021 | 2026-12-12 |
+| PP 9/2021 arts. 3 and 10. Non-resident bond interest and continuing dividend rules | https://jdih.kemenkeu.go.id/api/download/7ea693a8-4168-4919-b21c-c0db049b369e/9TAHUN2021PP.pdf | 2026-12-12 |
+| PP 34/2017 arts. 2–4. Land and building rent, tenant obligations and associated charges | https://www.pajak.go.id/id/peraturan/09lJ2gzlqL-34-tahun-2017 | 2026-12-12 |
+| PP 51/2008 art. 5. Construction payments excluding PPN, withholding at payment and contractor self-payment | https://www.pajak.go.id/id/peraturan/We1ozeM3rQ-51-tahun-2008 | 2026-12-12 |
+| PP 9/2022 art. I amending PP 51/2008 arts. 2–3 and 7. Construction classifications and rates | https://www.pajak.go.id/id/peraturan/XD3LBXrdkm-9-tahun-2022 | 2026-12-12 |
+| PP 131/2000 arts. 1–4. Ordinary deposits, savings, SBI discounts and exemptions | https://www.pajak.go.id/id/peraturan/DVd7aYa3OM-131-tahun-2000 | 2026-12-12 |
+| PP 132/2000 arts. 1–3 and explanatory notes. Lottery prizes and valuation | https://www.pajak.go.id/id/peraturan/j2lWaRo1am-132-tahun-2000 | 2026-12-12 |
+| PP 41/1994 arts. 1–2. Exchange sales and collection mechanism | https://www.pajak.go.id/en/regulations/x6d2K0Dlze-41-tahun-1994 | 2026-12-12 |
+| PP 14/1997 art. I amending art. 1 and inserting arts. 1A, 2A and 3A. Share sales and founder election | https://www.pajak.go.id/en/regulations/oyl6e8adm6-14-tahun-1997 | 2026-12-12 |
+| KMK 416/KMK.04/1996 arts. 1–2. Domestic shipping routes and gross receipts | https://www.pajak.go.id/en/regulations/4N3QO8xdgK-416-kmk-04-1996 | 2026-12-12 |
+| KMK 417/KMK.04/1996 arts. 1–2. Foreign shipping and aviation routes and gross receipts | https://www.pajak.go.id/en/regulations/0m3D6BBdMK-417-kmk-04-1996 | 2026-12-12 |
+
+Not yet confirmed: Specific bilateral P3B treaty rate schedules, SaaS versus royalty or business profits characterisation under particular treaties and live Coretax KAP/KJS and tax object codes. Refer disputed SaaS characterisations to a qualified Indonesian tax consultant (Konsultan Pajak). Verify the applicable exchange rate, monthly interest rate and any special deposit, land transfer, off-exchange share, venture capital, crypto or platform regime separately before calculating.
