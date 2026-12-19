@@ -6,7 +6,7 @@ version: 1.0
 jurisdiction: ZA
 tax_year: 2026
 tax_year_notes: "2026-27, the 2027 year of assessment (1 March 2026 to 28 February 2027), the first year of the 39% threshold"
-last_updated: 2026-11-14
+last_updated: 2026-12-08
 depends_on:
   - workflow-base
 category: international
@@ -18,7 +18,7 @@ type: situation-rules
 
 # South Africa: ring-fencing of assessed losses, s 20A
 
-> **What changed.** For years of assessment commencing on or after **1 March 2026**, s 20A bites from the taxable income at which the **39%** marginal rate starts, not the 45% maximum marginal rate (Taxation Laws Amendment Act 5 of 2026, s 19). The threshold falls from about R1.8 million to under R700,000. Ring-fencing stops being a high-income edge case and becomes the default for a geared residential rental held by a reasonably paid employee. An accountant-approved file covers the same section: `ring-fencing-of-assessed-losses-under-section-20a`; it predates the 2026 Act's commencement, so check it against the threshold below.
+> **What changed.** For years of assessment commencing on or after **1 March 2026**, s 20A bites from the taxable income at which the **39%** marginal rate starts, not the 45% maximum marginal rate (Taxation Laws Amendment Act 5 of 2026, s 19). The threshold falls from about R1.8 million to under R700,000. The income gateway therefore covers more taxpayers; the trade tests, residential letting exception and evidence-based escape must still be applied. An older long-name Guide covers the same section: `ring-fencing-of-assessed-losses-under-section-20a`. Compare its assessment-year and threshold conditions with the current rules below; this update does not retire it.
 
 ## Scope
 
@@ -39,7 +39,7 @@ Not covered: assessed losses of trusts; the s 20 company rules beyond the summar
 
 ### Rates, bands and thresholds
 
-The threshold is defined by reference to a marginal rate, so it moves with the bracket table. Read it as the floor of the band carrying that rate for the year (`za-income-tax-tables`).
+The threshold is defined by reference to a marginal rate, so it moves with the bracket table. Distinguish the published band floor from the first whole-rand amount carrying that rate for the year (`za-income-tax-tables`).
 
 | Year of assessment | Rate the threshold keys off | Taxable income at which that rate starts | Source |
 | --- | --- | --- | --- |
@@ -54,7 +54,7 @@ A common error in commentary written during 2025 quotes the new threshold as R67
 
 ### Step 1: the income test
 
-s 20A applies only where the person's taxable income for the year, worked out **without** s 20A and **before** setting off any assessed loss or balance of assessed loss under s 20, **equals or exceeds** the amount at which the relevant marginal rate starts (table above). If this fails, s 20A does not apply, whatever the trade. Test this first.
+s 20A applies only where the person's taxable income for the year, worked out **without** s 20A and **before** setting off any assessed loss or balance of assessed loss under s 20, **equals or exceeds** the amount at which the relevant marginal rate starts (table above). If this fails, s 20A does not apply, whatever the trade. Test this first. For the published whole-rand 2027 table, R695,800 is the preceding band’s upper limit and R695,801 is the first amount in the 39% band. Equality with R695,800 itself does not pass; “equals or exceeds” attaches to the amount at which 39% starts. Do not confuse a subtraction floor used in a tax formula with this gateway.
 
 ### Step 2: the trade test
 
@@ -62,28 +62,28 @@ If the income test is met, the loss from a trade is ring-fenced where either:
 - the trade made an assessed loss in **at least three of the last five years** of assessment, counting the current year; or
 - the trade is a **listed suspect trade** (s 20A(2)(b)), which is caught on the income test alone, with no three-in-five count:
   - any sport practised by the person or a relative;
-  - any dealing in collectibles;
+  - any dealing in collectibles by the person or a relative;
   - the rental of residential accommodation, unless the letting exception applies;
-  - the rental of vehicles, aircraft or boats as defined in the Eighth Schedule, unless at least 80% of the asset is used by persons who are not relatives for at least half the year;
+  - the rental of vehicles, aircraft or boats as defined in the Eighth Schedule, unless at least 80% of the vehicles, aircraft or boats are used by persons who are not relatives for at least half the year;
   - animal showing by the person or a relative;
   - farming or animal breeding, unless carried on full-time (from 1 March 2026 the words "or activities of a similar nature" were removed from this item);
   - any form of performing or creative arts practised by the person or a relative;
   - any form of gambling or betting practised by the person or a relative;
-  - any trade in respect of which a tax benefit scheme applies (as the earlier version of this file listed; see Not yet confirmed).
+  - the acquisition or disposal of any crypto asset. This still requires the natural-person trade/loss and income gateway; capital losses are outside this assessed-loss rule. The earlier tax-benefit-scheme list entry is not in the current section 20A(2)(b) list; any separate avoidance issue remains a referral.
 
 ### Step 3: the escapes
 
 - **Residential letting exception.** Residential accommodation is not a suspect trade where **at least 80%** of it is used by persons who are **not relatives** of the person for **at least half** of the year of assessment. Both limbs must hold.
-- **Reasonable prospect of profit (s 20A(3)).** The trade escapes if it is a business with a reasonable prospect of deriving taxable income (other than taxable capital gains) within a reasonable period, having regard to: the proportion of gross income to allowable deductions; the level of activity and whether it is carried on in a commercial manner (hours, separate premises, staff, a business plan, advertising); the number of years of losses compared with the start-up period; the changes made to the business to make it profitable; whether assets are available for private use or for the use of relatives. This is a facts and evidence test. It is not available where the trade has made losses in **six or more of the last ten** years (s 20A(4)), other than farming, where the ten-year count does not apply.
+- **Reasonable prospect of profit (s 20A(3)).** The trade escapes if it is a business with a reasonable prospect of deriving taxable income (other than taxable capital gains) within a reasonable period, having regard to: the proportion of gross income to allowable deductions; the level of activity and whether it is carried on in a commercial manner (hours, separate premises, staff, a business plan, advertising); the number of years of losses compared with the start-up period; the changes made to the business to make it profitable; whether assets are available for private use or for the use of relatives. This is a facts and evidence test. For a **listed trade under section 20A(2)(b), other than farming**, this escape is unavailable where assessed losses arose in at least six of the ten years ending with the current year, before brought-forward balances. Do not apply this section 20A(4) bar automatically to an unlisted trade caught only by the three-in-five rule.
 
 ### Step 4: what ring-fencing does
 
-A ring-fenced loss is carried forward and may be set off only against income from **that same trade** in later years, not against salary or other trades. The cash effect is deferral, sometimes for ever: a rental that never makes a taxable profit carries its ring-fenced loss without ever relieving anything.
+A ring-fenced loss is carried forward and may be set off only against income from **that same trade** in later years, not against salary or other trades. Section 20A(6) includes the specified section 8 recoupments and income from disposal after cessation of assets used in that trade. Section 20A(7) treats all the person’s farming activities as a single trade for this section. Losses in years ending on or before 29 February 2004 are excluded from the three-in-five and six-in-ten counts. The cash effect is deferral, sometimes for ever: a rental that never makes a taxable profit carries its ring-fenced loss without ever relieving anything.
 
 ### Step 5: section 20 for context
 
-- An assessed loss carries forward and may be set off against income from any trade, subject to s 20(2A), which requires the person to have carried on a trade in the year of set-off.
-- Companies are separately limited, for years of assessment ending on or after 31 March 2023: the balance of assessed loss set off is capped at the **higher of R1 million and 80%** of taxable income before the set-off. From years ending on or after 31 December 2024 the cap does not apply to a company that has taken steps to liquidate, wind up or deregister under s 41(4) and not withdrawn them. This cap does not apply to natural persons.
+- Section 20(1) addresses trade income, but section 20(2A) expressly extends the rules for a person **other than a company** to income otherwise than from a trade and prevents loss of carry-forward merely because no income arose in a year, subject to the statutory provisos. It does not impose the blanket current-year-trade condition previously attributed to it. Apply section 20A’s same-trade restriction where it attaches; also check foreign-trade-loss, retirement/severance and sequestration restrictions before an actual set-off.
+- Companies are separately limited, for years of assessment ending on or after 31 March 2023: the balance of assessed loss set off is capped at the **higher of R1 million and 80%** of taxable income before the set-off. From years ending on or after 31 December 2024 the cap does not apply to a company that has taken steps to liquidate, wind up or deregister under s 41(4) and those steps have not been withdrawn or invalidated so that the company will not be liquidated, wound up or deregistered. This cap does not apply to natural persons.
 
 ## Boundary and exception table
 
@@ -95,13 +95,13 @@ A ring-fenced loss is carried forward and may be set off only against income fro
 | Not listed, losses in 3 of the last 5 years, no escape | Ring-fenced |
 | Bonded rental let at market rent to the person's child | Fails the letting exception: a relative occupies it |
 | Rental, 80% non-relative tenants for 5 months of 12 | Fails: the half-year limb is not met |
-| Full-time farming | Outside the list; First Schedule applies |
-| Losses in 6 or more of the last 10 years, not farming | s 20A(3) escape not available |
+| Full-time farming | Outside the section 20A(2)(b)(vi) list item, but the income gateway and three-in-five route can still apply; farming rules need separate analysis |
+| Listed trade under section 20A(2)(b), not farming, losses in at least 6 of the last 10 years | s 20A(3) escape barred by section 20A(4); do not extend this bar to every unlisted trade |
 | Applying the 39% threshold to a 2026 return, or 45% to a 2027 return | Both wrong: the year of assessment decides |
 
 ### Red flags
 
-- A salaried taxpayer above the 2027 threshold claiming a residential rental loss against salary: ring-fenced by default from 2026/27 unless an escape is proven.
+- A salaried taxpayer above the 2027 threshold claiming a residential rental loss against salary: test the listed-trade/letting exception and three-in-five routes; income above the gateway alone does not establish ring-fencing.
 - "Taxable income" taken after the loss, or remuneration taken instead of taxable income.
 - A prior-year rand threshold carried forward.
 
@@ -111,7 +111,7 @@ A ring-fenced loss is carried forward and may be set off only against income fro
 
 An employee has taxable income of R780,000 before any loss. A bonded flat let to an unrelated tenant for the whole year makes a loss of R60,000 after interest. It made losses in 2023, 2024, 2026 and 2027.
 
-- Income test: R780,000 equals or exceeds the 2027 39% band floor of R695,800, so the test is met. (Under the old 45% rule, R780,000 is far below R1,817,000 and s 20A would not have applied.)
+- Income test: R780,000 exceeds the R695,800 band floor and reaches the first published whole-rand amount in the 39% band, R695,801, so the gateway is met. (Under the old 45% rule, R780,000 is far below R1,817,000 and s 20A would not have applied.)
 - Residential letting: 100% non-relative occupation for the whole year, so the letting exception applies and the rental is **not** a listed suspect trade. Three-in-five test: losses in 4 of the last 5 years, so it is caught on that test, unless s 20A(3) applies.
 - With no proof of a reasonable prospect of profit, the R60,000 is ring-fenced: taxable income stays R780,000 and the loss carries forward against future rental profit.
 
@@ -137,8 +137,8 @@ expected:
 
 A person with taxable income of R900,000 before losses runs a photography side business (performing or creative arts is a listed trade, so it would be caught at once if it is "creative arts"; assume instead it is commercial event photography and not listed). It made losses in YoA 2026 and 2027 of R50,000 each. A third loss in YoA 2028 would bring it to 3 of the last 5 years.
 
-- Keep and lose again in 2028: the 2028 loss is ring-fenced (income test met, 3 of 5). Value of the set-off lost against salary at the 41% marginal rate on R50,000: R20,500 of tax deferred, possibly for ever.
-- Restructure to profit (or prove s 20A(3) prospects with a business plan and commercial pricing): the 2028 loss stays deductible against salary, saving R20,500 in that year.
+- Keep and lose again in 2028: three loss years would meet the three-in-five limb. A ring-fencing result still requires the actual 2028 income gateway, loss and absence of a section 20A(3) escape. The retained 41% assumption on R50,000 gives R20,500 arithmetically; it is not proof of an enacted 2028 rate or a loss remaining wholly within one marginal band.
+- Restructure to profit, or establish the section 20A(3) escape on complete facts: any remaining 2028 loss can be tested for ordinary set-off. R20,500 is only the stated 41% illustration, not an unconditional saving; a genuine profit would remove the assumed loss itself.
 - The figure that decides is the expected 2028 loss times the marginal rate, against the cost of the restructuring.
 
 ```oa-check
@@ -162,7 +162,7 @@ expected:
 
 ## Filing and payment
 
-The ring-fenced loss is shown on the ITR12 against the trade concerned and carried forward to the same trade's later results. Provisional taxpayers must reflect the ring-fencing in their IRP6 estimates, since a loss that cannot reduce salary-based taxable income does not reduce the provisional tax due (`za-provisional-tax`).
+Section 20A(8) requires the nature of the business to be indicated in the return where subsection (2) applies. The ring-fenced loss is tracked against the trade concerned and carried forward to the same trade’s later results; exact current ITR12 field/checkbox treatment is not cleared here. Provisional taxpayers must reflect the ring-fencing in their IRP6 estimates, since a loss that cannot reduce salary-based taxable income does not reduce the provisional tax due (`za-provisional-tax`).
 
 ## Completion checklist
 
@@ -180,7 +180,9 @@ The ring-fenced loss is shown on the ITR12 against the trade concerned and carri
 | SARS, Rates of Tax for Individuals: read for the 39% and 45% band floors for YoA 2023 to 2027 | https://www.sars.gov.za/tax-rates/income-tax/rates-of-tax-for-individuals/ | 2026-11-14 |
 | SARS Interpretation Note 33 (Issue 6), 4 July 2025: read for para 4.1.1 (company assessed loss limitation, higher of R1 million and 80%, years ending on or after 31 March 2023, and the s 41(4) liquidation carve-out) and s 20(2A) | https://www.sars.gov.za/legal-intr-in-33-assessed-losses-companies-trade-and-income-from-trade-requirements/ | 2026-11-14 |
 
-Not yet confirmed: the s 20A(2)(b) list other than item (vi), the vehicle, aircraft and boat 80% condition, the s 20A(3) factors and the s 20A(4) six-in-ten bar were not reread in the consolidated Income Tax Act today (the Act text did not open by script); they are carried from the earlier version of this file and the general wording of s 20A.
+Current source read, 8 December 2026: section 20(1)–(2A) and section 20A(1)–(10), including its 2026 amendment annotations, was actually read in the SARS-linked Income Tax Act consolidation (header Government Gazette 55220, 19 August 2026): https://sars.mylexisnexis.co.za/#/content-view;domainId=tm9if ; https://sars.mylexisnexis.co.za/#/content-view;domainId=sm9if . This resolves the earlier script-reading gap for the list, 80% rental conditions, escape factors, six-in-ten scope, farming and same-trade provisions. It does not establish any taxpayer’s actual trade classification, profit prospects or deductions.
+
+Not yet confirmed / NON-USABLE: actual classification of the photography business as outside creative arts; enacted 2028 rates and the actual 2028 gateway; taxpayer-specific escape evidence; exact current ITR12 fields and any separate avoidance treatment. Check these points with one of our partner accountants.
 
 ## Disclaimer
 
