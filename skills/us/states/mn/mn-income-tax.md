@@ -99,7 +99,7 @@ Use the authorized electronic or paper filing channel. With a paper return inclu
 
 - Late filing generally costs 5% of tax unpaid by October 15. Late payment generally costs 4% of tax unpaid by April 15. Revenue describes relief if at least 90% is paid by April 15, the return is filed by October 15 and the balance is paid with filing. The draft worksheet uses a stricter test. At exactly 90%, do not assume relief until the discrepancy is resolved. [Revenue penalty guidance](https://www.revenue.state.mn.us/penalties-and-interest-individuals) and [2026 draft, p. 23](https://www.revenue.state.mn.us/sites/default/files/2026-12/m1-inst-26_0.pdf)
 - Revenue lists an additional 5% on tax still unpaid 180 days after the later of filing or April 15. A request for a missing return has a separate response deadline and penalty. Check any notice before assessing extended delinquency. [Revenue penalty costs](https://www.revenue.state.mn.us/penalties-and-interest-individuals)
-- Apply the calendar-year interest rate to overdue tax and penalties. The 2026 rate is 7%. Do not carry it into 2027. Obtain the confirmed rate for that year before calculating interest. [Revenue interest table](https://www.revenue.state.mn.us/penalties-and-interest-individuals)
+- Minnesota charges interest on past-due tax and penalties until payment in full. Revenue lists **7% for both calendar years 2026 and 2027**. Check the applicable annual rate if the debt runs into another year. [Revenue interest table](https://www.revenue.state.mn.us/penalties-and-interest-individuals)
 
 ## Cross-border points
 
@@ -195,4 +195,4 @@ expected:
 | Revenue individual estimates. Read for net amount owed, closed days and special payment rules. | https://www.revenue.state.mn.us/estimated-tax | 2026-12-19 |
 | Penalties and interest. Read for relief conditions, penalty bases and annual interest. | https://www.revenue.state.mn.us/penalties-and-interest-individuals | 2026-12-19 |
 
-Not yet confirmed: final 2026 and 2027 filing forms, exact return tables, annual credit and AMT/NIIT computations, detailed nonconformity outside the adjustments above, 2027 interest and the penalty relief boundary. Do not use a draft worksheet for filing.
+Not yet confirmed: final 2026 and 2027 filing forms, exact return tables, annual credit and AMT/NIIT computations, detailed nonconformity outside the adjustments above and the penalty relief boundary. Do not use a draft worksheet for filing.
