@@ -35,7 +35,12 @@ Tax period: the calendar month, or the quarter by election. Currency: Czech koru
 
 Turnover (obrat v tuzemsku, § 4a) is the sum of consideration without VAT for supplies with a Czech place of supply: taxable supplies, supplies exempt with credit, and financial, insurance and property supplies exempt without credit when they are not occasional ancillary activity. Sales of the business's own long-term assets are left out unless they are part of its usual activity (§ 4a(3)). Since 2025 turnover is counted per calendar year, not over a rolling 12 months (Finanční správa, information on changes from 1 January 2025).
 
-A person making only supplies that would give no right to deduct (financial, insurance or property supplies exempt without credit) does not become a payer under § 6(1) or (2). It becomes a payer only if it also makes a supply in its turnover that would give a right to deduct, and must apply within 10 working days of that supply (§ 6(3), § 94(2)).
+If the first application gives a January start and turnover then exceeds CZK 2,536,500 that same year, file a new application within 10 working days of the second crossing. Even a January start already confirmed by the tax office gives way to the next-day start ([registration guidance, § 1.1.2](https://financnisprava.gov.cz/assets/cs/prilohy/d-seznam-dani/11977_25_Informace_ke_zmenam_v_platcovstv2025.pdf)).
+
+**Only supplies without deduction rights so far.** Crossing alone does not trigger registration under § 6(3). When a supply counted in domestic turnover would carry deduction rights, check both calendar years. Apply within 10 working days of that supply if the turnover test is met.
+
+- Above CZK 2,000,000 in the same year, the ordinary start is next January. For a qualifying supply after crossing that limit, a timely application can elect the day after the supply.
+- Start the day after the qualifying supply if turnover already exceeded CZK 2,536,500 this year or that supply takes it over. The next-day rule also applies if the immediately preceding year exceeded CZK 2,000,000. That lookback first applies in 2026 using 2025 turnover (§ 6(3)(b)(3), registration guidance § 1.2).
 
 Anyone with its seat or establishment in the Czech Republic who makes or will make supplies with a right to deduct can register voluntarily (§ 6f), unless it has been declared an unreliable person (§ 94a(1)).
 
@@ -106,6 +111,11 @@ A deadline on a Saturday, Sunday or public holiday moves to the next working day
 **Electronic filing only.** The return, the control statement, the EC sales list and the registration application must be filed electronically in the published format. An e-mail is not a valid filing, and a filing in the wrong format or structure has no effect (VAT Act § 101a). In practice that means the EPO portal or a data box (datová schránka).
 
 **Who files a control statement.** A payer that made or received domestic taxable supplies, self-assessed under domestic reverse charge, or declared tax on an acquisition or a service from a non-established supplier (§ 101c, § 108(2) and (3)). Domestic reverse charge goes in A.1 and B.1, acquisitions and services from abroad in A.2, other documents over CZK 10,000 including VAT one by one in A.4 and B.2, and the rest in totals in A.5 and B.3 (Control Statement Guidelines). A payer with nothing under § 101c in a period does not file one, but must still answer a tax office call within 5 days (§ 101g(1)).
+
+**Control statement corrections from 1 January 2027.** Use the reporting period, even for later amendments. For December 2026 filed in January 2027, use only N, P or A under the earlier instructions. For 2027 periods, report selected corrections individually regardless of the CZK 10,000 limit. Ordinary § 42 and § 43 corrections keep their existing treatment.
+
+- In A.4 use L for § 42a after payer or identified status ends, F for § 46fa bad debt after the creditor ceases to be a payer, and S for small bad debts under § 46(1)(i).
+- In B.2 use L for § 74a deductions after payer status ends and S for overdue debts under § 74b(3) and (4). There is no F in B.2. Match the code to your side of the transaction ([Financial Administration, Decree 254/2026](https://financnisprava.gov.cz/cs/dane/dane/dan-z-pridane-hodnoty/kontrolni-hlaseni-dph/aktuality/2026/informace-ke-zmenam-ve-vykazovani-udaju)).
 
 ## Penalties and interest
 
@@ -242,6 +252,7 @@ expected:
 
 | Source | URL | Read on |
 |---|---|---|
+| Financial Administration, 2027 correction codes, reporting periods and thresholds | https://financnisprava.gov.cz/cs/dane/dane/dan-z-pridane-hodnoty/kontrolni-hlaseni-dph/aktuality/2026/informace-ke-zmenam-ve-vykazovani-udaju | 2026-12-19 |
 | Act No. 235/2004 Coll., VAT Act, version in force 1 January to 31 December 2026: §§ 4a, 6, 6c, 6f to 6l, 47, 64, 71i, 72, 73, 92a to 92f, 94, 94a, 96, 99, 99a, 101, 101a, 101c to 101k, 102, 106a, 108, 109, 109a; Annexes 2, 3, 5, 6 | https://e-sbirka.gov.cz/sb/2004/235/2026-01-01 | 2026-11-14 |
 | Act No. 280/2009 Coll., Tax Code, version in force from 1 January 2026: §§ 33, 135, 136, 247a, 250, 251, 251a, 252 | https://e-sbirka.gov.cz/sb/2009/280/2026-01-01 | 2026-11-14 |
 | Act No. 349/2023 Coll., public budget consolidation, Part on the VAT Act, point 5 (§ 47(1)(b): reduced rate 12% from 2024) | https://e-sbirka.gov.cz/sb/2023/349 | 2026-11-14 |
@@ -255,6 +266,6 @@ expected:
 
 Not yet confirmed:
 - The control statement guidelines read are the version valid from 1 January 2024; no later version was listed on the Financial Administration page on 23 October 2026. The CZK 10,000 split comes from those guidelines, not from the Act.
-- Whether the temporary domestic reverse charge under § 92f and Regulation 361/2014 continues after 31 December 2026. Czech law sets no end date (§ 92f and Regulation 361/2014 as in force on 23 October 2026 contain none), but its EU basis, Article 199a of the VAT Directive, is reported to run to 31 December 2026 under Directive (EU) 2022/890, with a Commission proposal of 1 October 2026 to extend it to 30 June 2030; both were seen only in secondary reports, as EUR-Lex could not be read. It does not affect tax year 2026.
+- Do not carry the 2026 temporary domestic reverse charge into a 2027 calculation from this Guide. Check the operative text of Directive (EU) 2026/2653 and the Czech rules for the supply date.
 - The cash-payment limit that triggers recipient liability under § 109(2)(c)(4) is set in a separate act, which was not read.
 - The current Czech National Bank repo rate was not read; take it from the CNB for each half-year when computing interest.
