@@ -15,7 +15,7 @@ type: computation
 
 > **Source-cited draft.** Based on Florida Department of Revenue guidance and the wage statute. No accountant has reviewed it. All outputs must be reviewed by a qualified tax professional before filing.
 
-[Florida has no personal income tax](https://floridarevenue.com/faq/Pages/FAQDetails.aspx?FAQID=1466), so a Florida employer withholds no state income tax. The state payroll tax is **reemployment tax**, paid by the employer only, on the first **USD 7,000** of each employee's wages in 2026. An ordinary new employer uses **2.7%** until it has reported for 10 quarters. Ordinary experience rates range between **0.1%** (USD 7 per employee) and **5.4%** (USD 378 per employee) for 2026. Wages and tax are reported each quarter on **Form RT-6**. See the adjusted dates below.
+[Florida has no personal income tax](https://floridarevenue.com/faq/Pages/FAQDetails.aspx?FAQID=1466), so a Florida employer withholds no state income tax. This Guide covers **reemployment tax**, paid by the employer only, on the first **USD 7,000** of each employee's wages in 2026. An ordinary new employer uses **2.7%** until it has reported for 10 quarters. Ordinary experience rates range between **0.1%** (USD 7 per employee) and **5.4%** (USD 378 per employee) for 2026. Wages and tax are reported each quarter on **Form RT-6**. See the adjusted dates below.
 
 ## Scope and who this is for
 
@@ -48,11 +48,11 @@ Out of scope, and where it goes:
 | --- | --- | --- |
 | DOR FAQ on individual income tax. | https://floridarevenue.com/faq/Pages/FAQDetails.aspx?FAQID=1466 | 2026-12-19 |
 | Taxable wage base per employee per calendar year | USD 7,000 | [DOR, Florida Reemployment Tax](https://floridarevenue.com/taxes/taxesfees/Pages/reemployment.aspx); [F.S. 443.1217(2)(a)2](http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0443/Sections/0443.1217.html) |
-| Initial rate for a new employer (first 10 quarters) | 2.7% (0.0270) | [[DOR rate information](https://floridarevenue.com/taxes/taxesfees/Pages/rt_rate.aspx)](https://floridarevenue.com/taxes/taxesfees/Pages/rt_rate.aspx) |
+| Initial rate for a new employer (first 10 quarters) | 2.7% (0.0270) | [DOR rate information](https://floridarevenue.com/taxes/taxesfees/Pages/rt_rate.aspx) |
 | Minimum rate, wages paid in 2026 | 0.1% (0.0010), USD 7 per employee | [DOR, Reemployment Tax Rate Information](https://floridarevenue.com/taxes/taxesfees/Pages/rt_rate.aspx) |
 | Ordinary maximum outside Short Time Compensation, wages paid in 2026 | 5.4% (0.0540), USD 378 per employee | [DOR, Reemployment Tax Rate Information](https://floridarevenue.com/taxes/taxesfees/Pages/rt_rate.aspx) |
-| Liability test: wages in a calendar quarter of the current or preceding year | at least USD 1,500 | [F.S. 443.1215(1)(a)1](http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0443/Sections/0443.1215.html) |
-| Liability test: weeks with at least one worker, current or preceding year | 20 different calendar weeks | [F.S. 443.1215(1)(a)2](http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0443/Sections/0443.1215.html) |
+| Liability test: wages in a calendar quarter of the current or preceding year | at least USD 1,500 | [DOR Employer Guide](https://floridarevenue.com/Forms_library/current/guides/rt800002.pdf) |
+| Liability test: weeks with at least one worker, current or preceding year | 20 different calendar weeks | [DOR Employer Guide](https://floridarevenue.com/Forms_library/current/guides/rt800002.pdf) |
 | Electronic filing and payment required | 10 or more employees in any quarter of the preceding state fiscal year (1 July to 30 June) | [DOR, Report and Payment Information](https://floridarevenue.com/taxes/taxesfees/Pages/rt_return_pay.aspx) |
 | Late filing penalty | USD 25 for each 30 days or fraction late | [DOR, Report and Payment Information](https://floridarevenue.com/taxes/taxesfees/Pages/rt_return_pay.aspx) |
 | Erroneous or incomplete report penalty | greater of USD 50 or 10% of tax due, at most USD 300 per report | [DOR, Report and Payment Information](https://floridarevenue.com/taxes/taxesfees/Pages/rt_return_pay.aspx) |
@@ -143,7 +143,7 @@ expected:
 
 The RT-6 for the quarter shows total wages USD 54,000, excess wages USD 35,000, taxable wages USD 19,000 and tax USD 513.00, due by 30 April 2026. Employee B's remaining USD 2,000 of base is taxed in a later quarter as more wages are paid.
 
-**Case 2, a decision: is a small business liable, and should it pay by installments?** A shop paid one part-time worker USD 1,200 in its best quarter of 2025 and had the worker on 22 different calendar weeks. The wages test fails but the weeks test passes, so it is liable. Its first-quarter 2026 tax is USD 513.00 (as in case 1). Paying by installments, the first quarter's tax is divided into four equal payments, with the USD 5 fee paid once with the first.
+**Case 2, a decision: is a small business liable, and should it pay by installments?** A shop paid one part-time worker USD 1,200 in its best quarter of 2025 and had the worker on 22 different calendar weeks. The wages test fails but the weeks test passes, so it is liable. Assume it expands to the case 1 payroll in the first quarter of 2026 with tax of USD 513.00. Paying by installments, the first quarter's tax is divided into four equal payments, with the USD 5 fee paid once with the first. Each share is USD 128.25 and the initial payment totals USD 133.25.
 
 ```oa-check
 name: Florida liability test and first-quarter installment (2026)
@@ -214,4 +214,4 @@ The federal Form 940 and its credit for state reemployment tax paid are in `us-f
 | Florida Statutes 443.1217, Wages. Read for (1) the definition of wages and (2)(a)2 the $7,000 base from 1 January 2015. | http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0443/Sections/0443.1217.html | 2026-12-19 |
 | Florida Constitution, Article VII, section 5. Read for no tax on the income of natural persons who are residents. | https://www.flsenate.gov/Laws/Constitution | 2026-12-19 |
 
-Confirm the applicable late-payment interest rate and account-specific notices separately.
+Not yet confirmed: the applicable late-payment interest rate and account-specific notices separately.
