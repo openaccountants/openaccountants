@@ -43,7 +43,7 @@ Intake has asked these; confirm only if missing:
 | Texas individual net income tax | None | [Texas Constitution, article VIII §24-a, PDF p. 170](https://www.sos.texas.gov/sites/default/files/form-library/documents/TxConst.pdf) |
 | Franchise tax no tax due threshold, 2026 and 2027 reports | USD 2,650,000 annualized total revenue | [Texas Comptroller, franchise tax](https://comptroller.texas.gov/taxes/franchise/) |
 | Texas franchise reporting | Check annual report and payment separately from federal estimates. Refer unusual periods. | [Texas Tax Code §§171.152, 171.202](https://tcss.legis.texas.gov/resources/TX/htm/TX.171.htm) |
-| Federal personal SALT limit for 2026 before income phase-down | $40,400 or $20,200 married filing separately | [26 USC §164(b)(6)–(7)](https://uscode.house.gov/us/usc/t26/s164/) |
+| Federal personal SALT limit for 2026 before income phase-down | $40,400, or half that amount if married filing separately | [26 USC §164(b)(6)–(7)](https://uscode.house.gov/us/usc/t26/s164/) |
 
 Use the correct tax year for each working paper. The 2027 franchise report normally uses the 2026 federal accounting period for a continuing calendar-year business.
 
