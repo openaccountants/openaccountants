@@ -1,10 +1,10 @@
 ---
 name: mn-income-tax
-description: "Minnesota FormM1: federal AGI base, 2026 brackets and deductions, dependent exemption, state adjustments, independent itemization and annual filing-cycle limits."
-version: "0.3"
+description: "Minnesota Form M1 for residents, 2026 returns and 2027 estimates. Compare brackets, deductions, exemptions, state adjustments and filing dates."
+version: "0.4"
 jurisdiction: US-MN
 tax_year: 2026
-last_updated: 2026-11-14
+last_updated: 2026-12-19
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
 domain: income-tax
@@ -12,70 +12,104 @@ type: computation
 category: state-tax
 ---
 
-# Minnesota individual income tax, 2026
+# Minnesota individual income tax for 2026 and 2027
 
 > **General reference only.** Source-cited draft, not approved by an accountant. For US Treasury Circular 230 §10.37 purposes this is general reference material; a qualified professional must check the facts, current law and forms before filing or taking a position.
 
 ## Who this applies to
 
-Full-year Minnesota resident individuals, including employees, sole proprietors and disregarded single-member LLC owners, preparing Form M1. Use `us-form-1040-individual-return`, `us-schedule-c-and-se-computation` and `us-section-179-and-bonus-depreciation` for federal inputs. Minnesota begins with **federal adjusted gross income**, not federal taxable income. The old federal-taxable-income starting point and automatic QBI add-back workflow were wrong for this return. The published **2026** rate/indexing release supplies the amounts below. Annual line mapping and filing mechanics retained from the final **2025-2026 filing cycle** must be checked against final 2026 forms; the November 3,2026 M1 booklet is marked FINAL DRAFT and is not treated as final filing instructions. [Final 2025 booklet](https://www.revenue.state.mn.us/sites/default/files/2026-10/m1-inst-25.pdf); [2026 indexing](https://www.revenue.state.mn.us/sites/default/files/2025-12/inflation-adjusted-amounts-2026.pdf).
+Full-year Minnesota residents filing Form M1, including employees, sole proprietors and owners of disregarded single-member LLCs. Start with **federal adjusted gross income (FAGI)**. Use `us-form-1040-individual-return`, `us-schedule-c-and-se-computation` and `us-section-179-and-bonus-depreciation` to prepare federal inputs. [Revenue estimate instructions](https://www.revenue.state.mn.us/estimated-tax)
+
+**Choose the income year first.** For a 2026 return filed in 2027, use the [2026 amounts](https://www.revenue.state.mn.us/press-release/2025-12-16/minnesota-income-tax-brackets-standard-deduction-and-dependent-exemption). Use the [2027 amounts](https://www.revenue.state.mn.us/press-release/2026-12-15/minnesota-income-tax-brackets-standard-deduction-and-dependent-exemption) for 2027 estimates beginning in April 2027 and the return normally filed in 2028. The [December 2 revision of the 2026 M1 booklet](https://www.revenue.state.mn.us/sites/default/files/2026-12/m1-inst-26_0.pdf) is still a final draft. Use its worksheets for planning only. Check the final forms before filing.
 
 ## Rates, bands and thresholds
 
-Each rate applies only to income in its band. These are taxable-income amounts after state deductions/exemptions, not gross receipts.
+Apply each rate only to the portion of Minnesota taxable income in that band. MFJ means married filing jointly, QSS means qualifying surviving spouse, MFS means married filing separately and HOH means head of household.
 
-| Filing status | 5.35% band | 6.80% band | 7.85% band | 9.85% band | Official source |
+| Tax year and filing status | 5.35% | 6.80% | 7.85% | 9.85% | Official source |
 | --- | --- | --- | --- | --- | --- |
-| Single | 0-33,310 | over 33,310-109,430 | over 109,430-203,150 | over 203,150 | [2026 rates](https://www.revenue.state.mn.us/minnesota-income-tax-rates-and-brackets); [2026 indexing](https://www.revenue.state.mn.us/sites/default/files/2025-12/inflation-adjusted-amounts-2026.pdf) |
-| MFJ / qualifying surviving spouse | 0-48,700 | over 48,700-193,480 | over 193,480-337,930 | over 337,930 | [2026 rates](https://www.revenue.state.mn.us/minnesota-income-tax-rates-and-brackets); [2026 indexing](https://www.revenue.state.mn.us/sites/default/files/2025-12/inflation-adjusted-amounts-2026.pdf) |
-| MFS | 0-24,350 | over 24,350-96,740 | over 96,740-168,965 | over 168,965 | [2026 rates](https://www.revenue.state.mn.us/minnesota-income-tax-rates-and-brackets); [2026 indexing](https://www.revenue.state.mn.us/sites/default/files/2025-12/inflation-adjusted-amounts-2026.pdf) |
-| Head of household | 0-41,010 | over 41,010-164,800 | over 164,800-270,060 | over 270,060 | [2026 rates](https://www.revenue.state.mn.us/minnesota-income-tax-rates-and-brackets); [2026 indexing](https://www.revenue.state.mn.us/sites/default/files/2025-12/inflation-adjusted-amounts-2026.pdf) |
+| 2026 Single | Up to 33,310 | Over 33,310 through 109,430 | Over 109,430 through 203,150 | Over 203,150 | [Revenue rates](https://www.revenue.state.mn.us/press-release/2025-12-16/minnesota-income-tax-brackets-standard-deduction-and-dependent-exemption) |
+| 2026 MFJ / QSS | Up to 48,700 | Over 48,700 through 193,480 | Over 193,480 through 337,930 | Over 337,930 | [Revenue rates](https://www.revenue.state.mn.us/press-release/2025-12-16/minnesota-income-tax-brackets-standard-deduction-and-dependent-exemption) |
+| 2026 MFS | Up to 24,350 | Over 24,350 through 96,740 | Over 96,740 through 168,965 | Over 168,965 | [Revenue rates](https://www.revenue.state.mn.us/press-release/2025-12-16/minnesota-income-tax-brackets-standard-deduction-and-dependent-exemption) |
+| 2026 HOH | Up to 41,010 | Over 41,010 through 164,800 | Over 164,800 through 270,060 | Over 270,060 | [Revenue rates](https://www.revenue.state.mn.us/press-release/2025-12-16/minnesota-income-tax-brackets-standard-deduction-and-dependent-exemption) |
+| 2027 Single | Up to 34,390 | Over 34,390 through 112,980 | Over 112,980 through 209,740 | Over 209,740 | [Revenue indexing, pp. 2–3](https://www.revenue.state.mn.us/sites/default/files/2026-12/inflation-adjusted-amounts-2027.pdf) |
+| 2027 MFJ / QSS | Up to 50,280 | Over 50,280 through 199,750 | Over 199,750 through 348,890 | Over 348,890 | [Revenue indexing, pp. 2–3](https://www.revenue.state.mn.us/sites/default/files/2026-12/inflation-adjusted-amounts-2027.pdf) |
+| 2027 MFS | Up to 25,140 | Over 25,140 through 99,875 | Over 99,875 through 174,445 | Over 174,445 | [Revenue indexing, pp. 2–3](https://www.revenue.state.mn.us/sites/default/files/2026-12/inflation-adjusted-amounts-2027.pdf) |
+| 2027 HOH | Up to 42,340 | Over 42,340 through 170,140 | Over 170,140 through 278,810 | Over 278,810 | [Revenue indexing, pp. 2–3](https://www.revenue.state.mn.us/sites/default/files/2026-12/inflation-adjusted-amounts-2027.pdf) |
 
-| Deduction / boundary | 2026 amount in USD | Official source |
-| --- | --- | --- |
-| Standard deduction single/MFS | 15,300 | [2026 indexing,290.0123](https://www.revenue.state.mn.us/sites/default/files/2025-12/inflation-adjusted-amounts-2026.pdf) |
-| Standard deduction MFJ/QSS | 30,600 | [2026 indexing,290.0123](https://www.revenue.state.mn.us/sites/default/files/2025-12/inflation-adjusted-amounts-2026.pdf) |
-| Standard deduction HOH | 23,000 | [2026 indexing,290.0123](https://www.revenue.state.mn.us/sites/default/files/2025-12/inflation-adjusted-amounts-2026.pdf) |
-| Additional standard deduction for each qualifying age/blind condition | 1,600 married/QSS;2,000 single/HOH | [2026 indexing](https://www.revenue.state.mn.us/sites/default/files/2025-12/inflation-adjusted-amounts-2026.pdf) |
-| Dependent taxpayer's standard-deduction inputs | Greater of 1,300 or earned income+350, limited to applicable standard deduction under worksheet | [2026 indexing](https://www.revenue.state.mn.us/sites/default/files/2025-12/inflation-adjusted-amounts-2026.pdf); [annual worksheet](https://www.revenue.state.mn.us/sites/default/files/2026-10/m1-inst-25.pdf) |
-| Dependent exemption | 5,300 per qualifying dependent; reduces income, not tax; no taxpayer/spouse personal exemption | [2026 indexing,290.0121](https://www.revenue.state.mn.us/sites/default/files/2025-12/inflation-adjusted-amounts-2026.pdf) |
-| Exemption reduction starts above AGI | Single 244,500; MFJ/QSS366,700; HOH305,600; MFS183,350 | [2026 indexing](https://www.revenue.state.mn.us/sites/default/files/2025-12/inflation-adjusted-amounts-2026.pdf) |
-| Deduction limitation AGI thresholds | First 244,400; second 337,800; MFS122,200/168,900;80% limitation at 1,107,750 | [2026 indexing](https://www.revenue.state.mn.us/sites/default/files/2025-12/inflation-adjusted-amounts-2026.pdf) |
-| Estimate trigger | Expected tax due after withholding/credits 500 or more | [Final annual booklet, p.22](https://www.revenue.state.mn.us/sites/default/files/2026-10/m1-inst-25.pdf) |
+The [2027 announcement](https://www.revenue.state.mn.us/press-release/2026-12-15/minnesota-income-tax-brackets-standard-deduction-and-dependent-exemption) has inconsistent MFS figures. The [official inflation schedule under section 290.06, subdivision 2c](https://www.revenue.state.mn.us/sites/default/files/2026-12/inflation-adjusted-amounts-2027.pdf) matches the [statutory rule in chapter 128, article 1, section 24](https://www.revisor.mn.gov/laws/2026/0/128/). Halve each adjusted joint breakpoint for separate returns. The joint schedule also covers surviving spouses.
+
+| State deduction or exemption (USD) | 2026 | 2027 | Official sources |
+| --- | --- | --- | --- |
+| Base standard deduction, single or MFS | 15,300 | 15,800 | [2026 amounts](https://www.revenue.state.mn.us/press-release/2025-12-16/minnesota-income-tax-brackets-standard-deduction-and-dependent-exemption) and [2027 schedule](https://www.revenue.state.mn.us/sites/default/files/2026-12/inflation-adjusted-amounts-2027.pdf) |
+| Base standard deduction, MFJ or QSS | 30,600 | 31,600 | [2026 amounts](https://www.revenue.state.mn.us/press-release/2025-12-16/minnesota-income-tax-brackets-standard-deduction-and-dependent-exemption) and [2027 schedule](https://www.revenue.state.mn.us/sites/default/files/2026-12/inflation-adjusted-amounts-2027.pdf) |
+| Base standard deduction, HOH | 23,000 | 23,750 | [2026 amounts](https://www.revenue.state.mn.us/press-release/2025-12-16/minnesota-income-tax-brackets-standard-deduction-and-dependent-exemption) and [2027 schedule](https://www.revenue.state.mn.us/sites/default/files/2026-12/inflation-adjusted-amounts-2027.pdf) |
+| Exemption per qualifying dependent before reduction | 5,300 | 5,500 | [2026 amounts](https://www.revenue.state.mn.us/press-release/2025-12-16/minnesota-income-tax-brackets-standard-deduction-and-dependent-exemption) and [2027 schedule](https://www.revenue.state.mn.us/sites/default/files/2026-12/inflation-adjusted-amounts-2027.pdf) |
+| Additional amount per qualifying age or blindness condition, married or QSS / single or HOH | 1,600 / 2,000 | 1,650 / 2,100 | [2026 draft, pp. 3–4 and 13–14](https://www.revenue.state.mn.us/sites/default/files/2026-12/m1-inst-26_0.pdf) and [2027 schedule](https://www.revenue.state.mn.us/sites/default/files/2026-12/inflation-adjusted-amounts-2027.pdf) |
+| Dependent filer, minimum / amount added to earned income | $1,300 / $350 | $1,350 / $400 | [2026 draft, pp. 3–4 and 13–14](https://www.revenue.state.mn.us/sites/default/files/2026-12/m1-inst-26_0.pdf) and [2027 schedule](https://www.revenue.state.mn.us/sites/default/files/2026-12/inflation-adjusted-amounts-2027.pdf) |
+| Exemption reduction thresholds, single / MFJ or QSS / HOH / MFS | 244,500 / 366,700 / 305,600 / 183,350 | 252,400 / 378,600 / 315,500 / 189,300 | [2026 draft, pp. 3–4 and 13–14](https://www.revenue.state.mn.us/sites/default/files/2026-12/m1-inst-26_0.pdf) and [2027 schedule](https://www.revenue.state.mn.us/sites/default/files/2026-12/inflation-adjusted-amounts-2027.pdf) |
+| Deduction reduction, first / second threshold except MFS | 244,400 / 337,800 | 252,350 / 348,750 | [2026 draft, pp. 3–4 and 13–14](https://www.revenue.state.mn.us/sites/default/files/2026-12/m1-inst-26_0.pdf) and [2027 schedule](https://www.revenue.state.mn.us/sites/default/files/2026-12/inflation-adjusted-amounts-2027.pdf) |
+| Deduction reduction, first / second threshold for MFS | 122,200 / 168,900 | 126,175 / 174,375 | [2026 draft, pp. 3–4 and 13–14](https://www.revenue.state.mn.us/sites/default/files/2026-12/m1-inst-26_0.pdf) and [2027 schedule](https://www.revenue.state.mn.us/sites/default/files/2026-12/inflation-adjusted-amounts-2027.pdf) |
+| Upper threshold for mandatory 80% reduction | 1,107,750 | 1,143,700 | [2026 draft, pp. 3–4 and 13–14](https://www.revenue.state.mn.us/sites/default/files/2026-12/m1-inst-26_0.pdf) and [2027 schedule](https://www.revenue.state.mn.us/sites/default/files/2026-12/inflation-adjusted-amounts-2027.pdf) |
 
 ## The base
 
-Begin with FAGI. Schedule C/1099-NEC profit, rents, interest and capital gains flow through the federal computation; federal SE-tax and self-employed health-insurance deductions already reflected in FAGI are not deducted a second time. The federal QBI deduction is below FAGI, so it is not a deduction to subtract again or add back to FAGI. Minnesota uses its own standard or itemized deduction and dependent exemptions. A federal standard deduction does not prohibit Minnesota itemization; MFS standard deduction is unavailable if the spouse itemizes. [Final annual instructions, lines 1-6](https://www.revenue.state.mn.us/sites/default/files/2026-10/m1-inst-25.pdf).
+Use the federal return for net Schedule C income (including 1099-NEC receipts), rents, interest and gains. Do not duplicate self-employment tax or health-insurance deductions already in FAGI. The [federal Form 1040](https://www.irs.gov/pub/irs-pdf/f1040.pdf) takes the qualified business income deduction after AGI. Starting from FAGI avoids adding it back or subtracting it again. Use the actual state additions and subtractions. Minnesota updated federal conformity to May 1, 2026 with exceptions. Check Schedule M1NC where applicable. [Revenue conformity guidance](https://www.revenue.state.mn.us/tax-law-changes) and [2026 Schedule M1M](https://www.revenue.state.mn.us/sites/default/files/2026-12/m1m-26_0.pdf)
 
-Use Schedule M1M for additions/subtractions and applicable nonconformity schedules. Non-Minnesota municipal bond interest excluded federally can require an addition; U.S.-obligation interest and an included state income-tax refund may qualify for subtraction. Do not say non-Minnesota municipal interest is already in federal taxable income. Track actual bond/fund composition. Minnesota itemized deductions are computed on Schedule M1SA rather than by automatically carrying federal ScheduleA or adding every state tax to FAGI. [M1M/M1SA instructions in final annual booklet](https://www.revenue.state.mn.us/sites/default/files/2026-10/m1-inst-25.pdf).
+- Review federally exempt municipal interest from other states for addition. For a bond fund, check the issuer breakdown. Qualifying U.S. obligation interest may be subtracted net of related expenses. Check for any state income-tax refund included in federal income. [M1M, lines 1, 2 and 16](https://www.revenue.state.mn.us/sites/default/files/2026-12/m1m-26_0.pdf) and [2025 M1, line 6](https://www.revenue.state.mn.us/sites/default/files/2026-10/m1-inst-25.pdf)
+- For 2026 onward, check employer educational assistance excluded under IRC section 127. Add the covered student loan principal and interest payments, plus the combined qualifying tuition and course assistance above $5,250. Apply the threshold only to the second category. Check qualified transportation fringe benefits separately. [Chapter 128, article 1, section 6](https://www.revisor.mn.gov/laws/2026/0/128/) and [M1M, lines 7 and 9](https://www.revenue.state.mn.us/sites/default/files/2026-12/m1m-26_0.pdf)
+- For calendar 2026 only, subtract supplemental wage payments made under Minnesota section 256R.60 to eligible nursing home workers. Exclude ordinary wages from this subtraction. Do not carry it into 2027. [Chapter 128, article 2, section 15](https://www.revisor.mn.gov/laws/2026/0/128/), [chapter 121 (S.F. 4476)](https://www.revisor.mn.gov/laws/2026/0/Session%2BLaw/Chapter/121/) and [Revenue’s expiration guidance](https://www.revenue.state.mn.us/tax-law-changes)
+- For bonus depreciation, exclude IRC section 168(n) qualified production property from the add-back. Generally add 80% of other allowable federal bonus on M1MB. Adjust for federally suspended losses and track each year separately. For qualifying additions, subtract 20% of the addition in each of the next five taxable years, even after disposal. Do not substitute straight-line depreciation or assume a historical section 179 cap. [Revenue bonus depreciation guidance](https://www.revenue.state.mn.us/bonus-depreciation)
 
-Federal bonus depreciation requires the applicable Minnesota addition and subsequent recovery, not a wholesale replacement with straight-line MACRS. Maintain vintage schedules and suspended-loss adjustments; `us-section-179-and-bonus-depreciation` owns federal amounts. State conformity changed during the 2026 session and requires current Minnesota nonconformity schedules, not an assumed historical USD25,000 section 179 cap. Final 2026 details are pending below. [2025 annual booklet, lines 2/7](https://www.revenue.state.mn.us/sites/default/files/2026-10/m1-inst-25.pdf); [updated corporate booklet for entity distinction](https://www.revenue.state.mn.us/sites/default/files/2026-07/m4-inst-25.pdf).
+**Opportunity zones from 2027.** For taxable years beginning after December 31, 2026, add gains excluded or deferred under IRC section 1400Z-2(a) because of a subsection (b)(1) deferral. On a gain from an investment, also add the basis increase under subsection (b)(2)(B) or (c). When the deferred gain is recognized federally, subtract only the amount already added under this rule. The basis increase gets no such subtraction. Increase or reduce Minnesota net investment income by the corresponding adjustment. Keep this rule out of 2026. [Chapter 128, article 1, sections 9, 12 and 21](https://www.revisor.mn.gov/laws/2026/0/128/)
 
-Choose the larger allowed Minnesota standard deduction or M1SA deduction after limitations. In the indexed standard-deduction worksheet the first AGI layer above 244,400 through 337,800 is reduced at 3%, the next excess at 10%, limited to 80% of the deduction; use half the first two AGI boundaries for MFS. At the indexed upper limitation of 1,107,750 the statutory 80% limit applies. Use the current worksheet for boundaries, additions for age/blindness and dependent restrictions. Exemption reduction uses its own filing-status thresholds, not these deduction thresholds. [2026 indexing](https://www.revenue.state.mn.us/sites/default/files/2025-12/inflation-adjusted-amounts-2026.pdf); [annual worksheets](https://www.revenue.state.mn.us/sites/default/files/2026-10/m1-inst-25.pdf).
+### Deductions and exemptions
 
-Tax the resulting taxable income, then check Schedule M1MT state alternative minimum tax, Schedule NIIT if applicable, nonrefundable credits and refundable credits separately. Capital gains have no preferential ordinary Minnesota rate, but the separate net-investment-income tax is not eliminated by using the ordinary brackets. Do not claim a USD5,300 “personal credit” or compute a state credit simply as a percentage of federal EIC. Working Family/Child credits use Minnesota Schedule M1CWFC; K-12 education uses M1ED and the education-subtraction rules; dependent-care credit uses M1CD; marriage credit uses M1MA. Each needs actual qualifying children, expenses, income and residency facts. State credit formulas and 2026 changes are unresolved below rather than guessed. [Annual booklet](https://www.revenue.state.mn.us/sites/default/files/2026-10/m1-inst-25.pdf).
+Compare the allowed Minnesota standard deduction with Schedule M1SA after limitations. A federal standard deduction still permits Minnesota itemization. MFS spouses must coordinate the state choice. If one itemizes, the other cannot take the standard deduction. Starting in 2026 the charitable deduction covers only eligible contributions above 1% of the contribution base. The nonitemizer subtraction also has this floor and its own worksheet. [Minnesota itemization](https://www.revenue.state.mn.us/minnesota-itemized-deductions) and [section 290.0122](https://www.revisor.mn.gov/statutes/2026/cite/290.0122) and [Revenue changes](https://www.revenue.state.mn.us/tax-law-changes) and [2026 draft, p. 3](https://www.revenue.state.mn.us/sites/default/files/2026-12/m1-inst-26_0.pdf)
 
-Social Security subtraction is not automatic for every recipient and is not the old one-line provisional-income assertion. Minnesota has simplified and alternate methods; choose the allowable result using M1M. Published 2026 simplified phase-out thresholds are 110,780 MFJ/QSS,86,410 single/HOH,55,390 MFS. Alternate maximum inputs are 5,840/4,560/2,920, with their own 88,630/69,250/44,315 phase-out thresholds. These are state subtraction amounts, not federal benefit limits. [2026 indexing,290.0132 subd. 26](https://www.revenue.state.mn.us/sites/default/files/2025-12/inflation-adjusted-amounts-2026.pdf).
+For the standard deduction, check age 65 or older and blindness separately for each eligible person. For a dependent filer compare the minimum with earned income plus the annual increment. Apply the single deduction ceiling and check qualifying additional amounts on the annual worksheet. Refer dependent filers with age or blindness adjustments for a final worksheet check. [Section 290.0123, subdivisions 1–4 and 6](https://www.revisor.mn.gov/statutes/cite/290.0123) and [2026 draft, p. 13](https://www.revenue.state.mn.us/sites/default/files/2026-12/m1-inst-26_0.pdf)
+
+For either deduction, reduce the affected amount by 3% of AGI between the first and second thresholds plus 10% of excess AGI above the second. Cap the reduction at 80% of the affected amount. Above the upper threshold the reduction is 80%. Use the MFS row for the first two thresholds only. Exclude investment interest, medical expenses and qualifying losses under subdivision 8 from the itemized amount subject to reduction. [Section 290.0123, subdivision 5](https://www.revisor.mn.gov/statutes/cite/290.0123) and [section 290.0122, subdivision 2](https://www.revisor.mn.gov/statutes/2026/cite/290.0122)
+
+Multiply qualifying dependents by the exemption amount. Above the separate exemption threshold, reduce that total by two percentage points for each $2,500 or fraction of excess FAGI ($1,250 for MFS), capped at 100%. This reduces income. Claim no personal exemption for the filer or spouse. [Section 290.0121](https://www.revisor.mn.gov/statutes/cite/290.0121) and [section 290.0132, subdivision 20](https://www.revisor.mn.gov/statutes/cite/290.0132)
+
+### Social Security and credits
+
+Use the larger permitted Social Security subtraction. In the table each cell lists **MFJ or QSS / single or HOH / MFS**, in that order.
+
+| Method and input (USD) | 2026 | 2027 | Official sources |
+| --- | --- | --- | --- |
+| Simplified, AGI threshold | 110,780 / 86,410 / 55,390 | 114,370 / 89,210 / 57,185 | [2026 M1M, line 14](https://www.revenue.state.mn.us/sites/default/files/2026-12/m1m-26_0.pdf) and [2027 schedule, p. 2](https://www.revenue.state.mn.us/sites/default/files/2026-12/inflation-adjusted-amounts-2027.pdf) |
+| Alternate, maximum | 5,840 / 4,560 / 2,920 | 5,840 / 4,560 / 2,920 | [2026 M1M, line 14](https://www.revenue.state.mn.us/sites/default/files/2026-12/m1m-26_0.pdf) and [2027 schedule, p. 2](https://www.revenue.state.mn.us/sites/default/files/2026-12/inflation-adjusted-amounts-2027.pdf) |
+| Alternate, provisional income threshold | 88,630 / 69,250 / 44,315 | 88,630 / 69,250 / 44,315 | [2026 M1M, line 14](https://www.revenue.state.mn.us/sites/default/files/2026-12/m1m-26_0.pdf) and [2027 schedule, p. 2](https://www.revenue.state.mn.us/sites/default/files/2026-12/inflation-adjusted-amounts-2027.pdf) |
+
+The simplified method reduces taxable benefits by 10% per $4,000 or fraction of excess AGI ($2,000 for MFS), down to zero. The alternate method reduces the maximum by 20% of excess provisional income, bounded by zero and taxable benefits. Use the state worksheet for provisional income and any railroad benefit adjustment. [Section 290.0132, subdivision 26](https://www.revisor.mn.gov/statutes/cite/290.0132) and [M1M worksheet](https://www.revenue.state.mn.us/sites/default/files/2026-12/m1m-26_0.pdf)
+
+Use the ordinary brackets for taxable gains. Check alternative minimum tax (M1MT), net investment income tax (NIIT), nonrefundable and refundable credits separately. Screen for the Minnesota child and working family credits (M1CWFC), education credit (M1ED) or subtraction, dependent care (M1CD) and marriage credit (M1MA). Obtain qualifying child, expense, income and residency records. Do not estimate credits by scaling federal EIC. From 2026 the state dependent care credit is independent of the federal credit. [Revenue credit changes](https://www.revenue.state.mn.us/tax-law-changes), [2026 draft, pp. 16–19](https://www.revenue.state.mn.us/sites/default/files/2026-12/m1-inst-26_0.pdf) and [M1M education instructions](https://www.revenue.state.mn.us/sites/default/files/2026-12/m1m-26_0.pdf)
 
 ## Deadlines and filing
 
-Ordinary calendar-year M1 filing/payment is April 15 following the tax year, adjusted for closed days or published relief. For the verified 2025-2026 filing cycle, 2025 payment was due April 15,2026 and filing by October 15,2026 avoided the ordinary late-filing penalty. Filing later does not extend payment; a federal extension is not a condition for the state's ordinary six-month filing allowance. Final 2026 instructions are pending, so April 15,2027 is the ordinary statutory date, subject to official changes. [Annual instructions, p.10](https://www.revenue.state.mn.us/sites/default/files/2026-10/m1-inst-25.pdf).
+For ordinary calendar-year returns, pay by April 15 and file by October 15 to avoid the late filing penalty, subject to calendar adjustments and relief. Filing later does not extend payment. The 2025 return and payment were due April 15, 2026, with the filing allowance through October 15, 2026. For 2026 plan on April 15, 2027 and October 15, 2027 respectively. Check the final dates before filing. [2025 booklet, p. 10](https://www.revenue.state.mn.us/sites/default/files/2026-10/m1-inst-25.pdf), [Revenue deadlines](https://www.revenue.state.mn.us/penalties-and-interest-individuals) and [2026 draft, p. 10](https://www.revenue.state.mn.us/sites/default/files/2026-12/m1-inst-26_0.pdf)
 
-Use Minnesota e-Services/payment system or the authorized return channel; paper filing includes required federal return and state schedules. Reconcile M1W withholding, estimated payments/extension payments and M1REF refundable credits against actual records. Use M15 for estimate underpayment; “M14” is not the current all-purpose quarterly return. The usual individual estimate schedule is April 15, June 15, September 15, January 15 following year, subject to closed days and special annualization/farmer rules; use the actual-year voucher and M15 instructions. Do not apply corporation installment dates. Retain confirmations and receipts for deduction/credit claims. [Annual booklet, pp.10,18,21-23](https://www.revenue.state.mn.us/sites/default/files/2026-10/m1-inst-25.pdf); [individual estimates statute](https://www.revisor.mn.gov/statutes/cite/289A.25).
+Use the authorized electronic or paper filing channel. With a paper return include the federal return and required Minnesota schedules. Reconcile withholding (M1W), estimates, extension payments and refundable credits (M1REF). Retain the e-Services confirmation or payment receipt along with the credit records. [2025 booklet, pp. 10 and 18](https://www.revenue.state.mn.us/sites/default/files/2026-10/m1-inst-25.pdf) and [2026 draft, pp. 10 and 18](https://www.revenue.state.mn.us/sites/default/files/2026-12/m1-inst-26_0.pdf)
+
+**Individual estimates.** Plan payments if you expect to owe at least $500 after withholding and refundable credits. Ordinary calendar-year installments fall on April 15, June 15, September 15 and January 15 of the following year. Weekend and legal holiday dates move to the next business day. Use the individual payment channel for the correct year. Do not use M14 as a quarterly return or copy corporate deadlines. Use M15 to check underpayment even with a refund. Check annualization and farming or fishing exceptions separately. [Revenue estimated tax](https://www.revenue.state.mn.us/estimated-tax) and [section 289A.25, subdivisions 3–5](https://www.revisor.mn.gov/statutes/cite/289A.25) and [2025 booklet, p. 21](https://www.revenue.state.mn.us/sites/default/files/2026-10/m1-inst-25.pdf)
 
 ## Penalties and interest
 
-The verified 2025-2026 annual booklet gives 4% late-payment penalty,5% late-filing penalty after the filing allowance, and an additional 5% extended-delinquency charge under its conditions. Its worksheet can waive the first late-payment charge where less than 10% remains unpaid and filing is timely within the allowance; apply the exact worksheet, not a generic filing-extension rule. Interest in calendar 2026 is 7% on the relevant unpaid tax/penalty balance; later calendar rates must be obtained separately. Estimate underpayment is a separate M15 computation and can arise despite a refund. [Annual booklet, pp.21-23](https://www.revenue.state.mn.us/sites/default/files/2026-10/m1-inst-25.pdf).
+- Late filing generally costs 5% of tax unpaid by October 15. Late payment generally costs 4% of tax unpaid by April 15. Revenue describes relief if at least 90% is paid by April 15, the return is filed by October 15 and the balance is paid with filing. The draft worksheet uses a stricter test. At exactly 90%, do not assume relief until the discrepancy is resolved. [Revenue penalty guidance](https://www.revenue.state.mn.us/penalties-and-interest-individuals) and [2026 draft, p. 23](https://www.revenue.state.mn.us/sites/default/files/2026-12/m1-inst-26_0.pdf)
+- Revenue lists an additional 5% on tax still unpaid 180 days after the later of filing or April 15. A request for a missing return has a separate response deadline and penalty. Check any notice before assessing extended delinquency. [Revenue penalty costs](https://www.revenue.state.mn.us/penalties-and-interest-individuals)
+- Apply the calendar-year interest rate to overdue tax and penalties. The 2026 rate is 7%. Do not carry it into 2027. Obtain the confirmed rate for that year before calculating interest. [Revenue interest table](https://www.revenue.state.mn.us/penalties-and-interest-individuals)
 
 ## Cross-border points
 
-Minnesota domicile and statutory residency are distinct tests. A nondomiciliary can be resident when maintaining a Minnesota abode and physically present 183 days or more, subject to actual statutory exceptions;183 days alone is not a universal presumption. Full-year residents generally report worldwide income. M1CR credit for tax paid to another state needs the other return and limitations. Michigan and North Dakota wage reciprocity exists; Wisconsin reciprocity has not been reinstated. [Annual booklet, pp.6-8](https://www.revenue.state.mn.us/sites/default/files/2026-10/m1-inst-25.pdf); [2026 withholding booklet, pp.4-5](https://www.revenue.state.mn.us/sites/default/files/2025-12/wh-inst-26.pdf).
+Check domicile separately from the statutory test. For a nondomiciliary, check both physical presence of at least 183 days and a qualifying Minnesota abode maintained by the taxpayer or spouse. Establish the period of the abode and check exceptions. Inventory worldwide income for full-year residents. Obtain other state returns before considering a credit for income taxed by both states (M1CR, or M1RCR for Wisconsin). For a Minnesota resident working in Michigan or North Dakota, check personal service income and a return home at least monthly. For reciprocal wages seek a refund of the other state's withholding there instead of claiming M1CR. Do not treat Wisconsin wages as reciprocal. [Reciprocity](https://www.revenue.state.mn.us/reciprocity) and [credit conditions](https://www.revenue.state.mn.us/taxes-paid-another-state-credit). [2025 booklet, pp. 7–8, 26 and 39](https://www.revenue.state.mn.us/sites/default/files/2026-10/m1-inst-25.pdf) and [2026 draft, p. 17](https://www.revenue.state.mn.us/sites/default/files/2026-12/m1-inst-26_0.pdf)
 
-Refer full M1NR part-year/nonresident allocation, M1X amendments, military/split-residence cases, M706 estate tax, MinnesotaCare and specialized state AMT/NIIT or business credits beyond supported facts. Entity/PTE work belongs to `mn-corporate-and-pte`; employer collections belong to `mn-payroll`. Referrals preserve these distinct jobs rather than inventing missing slugs.
+Refer part-year or nonresident allocation (M1NR), amendments (M1X), military or split-residence cases, estate tax (M706), MinnesotaCare, business credits and detailed AMT, NIIT or credit computations. Use `mn-corporate-and-pte` for entity and PTE questions and `mn-payroll` for employer collections.
 
-## Two worked examples that recompute
+## Worked examples
 
-**Resident standard-deduction estimate.** Invented single resident, FAGI100,000, no additions/subtractions/dependents, no credits or preferences, standard deduction 15,300. Taxable income 84,700; bracket arithmetic is 1,782.085+(84,700-33,310)x.068=5,276.605, approximately 5,276.61. Annual filing uses the published tax table below the table cutoff, so this rate-schedule planning illustration can differ slightly from return-table tax. It is not payroll withholding.
+**Resident standard-deduction estimate.** Invented single resident, 2026 FAGI of 100,000, no additions/subtractions/dependents, no credits or preferences, standard deduction 15,300. Taxable income 84,700; bracket arithmetic is 1,782.085 + (84,700 − 33,310) × 0.068 = 5,276.605, approximately 5,276.61. Annual filing uses the published tax table below the table cutoff, so this rate-schedule planning illustration can differ slightly from return-table tax. Calculate payroll withholding separately. [2025 booklet, p. 16](https://www.revenue.state.mn.us/sites/default/files/2026-10/m1-inst-25.pdf)
 
 ```oa-check
 name: Minnesota single 2026 rate schedule estimate
@@ -91,7 +125,7 @@ expected:
   tax: 5276.61
 ```
 
-**State itemization decision independent of federal choice.** Same single taxpayer, allowed Minnesota itemized expenses 20,000 after applicable limits. Assume federal standard deduction was chosen. Minnesota can still itemize. State taxable income becomes 80,000, bracket tax 4,957.01 versus 5,276.61 with the state standard deduction, saving 319.60 before credits. The USD5,300 dependent exemption is not claimed merely for the taxpayer themselves.
+**State itemization decision independent of federal choice.** Same 2026 single taxpayer, allowed Minnesota itemized expenses 20,000 after applicable limits. Assume federal standard deduction was chosen. Minnesota can still itemize. State taxable income becomes 80,000, bracket tax 4,957.01 versus 5,276.61 with the state standard deduction, saving 319.60 before credits. The $5,300 dependent exemption is not claimed merely for the taxpayer themselves.
 
 ```oa-check
 name: Minnesota independent itemization decision
@@ -111,6 +145,22 @@ expected:
   saving: 319.6
 ```
 
+**2027 standard deduction.** Keep the same single resident and $100,000 FAGI. Use the 2027 standard deduction of $15,800. The first $34,390 of taxable income falls in the first band and the remaining $49,810 in the second. Round only the final estimate. [2027 schedule](https://www.revenue.state.mn.us/sites/default/files/2026-12/inflation-adjusted-amounts-2027.pdf) and [2027 rates](https://www.revenue.state.mn.us/press-release/2026-12-15/minnesota-income-tax-brackets-standard-deduction-and-dependent-exemption)
+
+```oa-check
+name: Minnesota single 2027 rate schedule estimate
+inputs:
+  agi: 100000
+  standard: 15800
+steps:
+  - taxable: agi - standard
+  - first_band: 34390 * 0.0535
+  - tax: round(first_band + (taxable - 34390) * 0.068, 2)
+expected:
+  taxable: 84200
+  tax: 5226.95
+```
+
 ## Ask the client first
 
 1. Tax year, domicile/abode/day count, moves and all states where income arose?
@@ -123,11 +173,26 @@ expected:
 
 | Source | URL | Read on |
 | --- | --- | --- |
-| 2026 inflation-adjusted amounts. Read for all individual brackets/deduction/exemption/phase-out and Social Security state inputs. | https://www.revenue.state.mn.us/sites/default/files/2025-12/inflation-adjusted-amounts-2026.pdf | 2026-11-13 |
-| 2026 rate schedules. Read for four filing-status marginal-rate schedules. | https://www.revenue.state.mn.us/minnesota-income-tax-rates-and-brackets | 2026-11-13 |
-| Final 2025 M1 booklet. Read for 2025-2026 filing cycle: residency, federal AGI, deductions, schedules, credits, filing, payments, penalties and estimates. | https://www.revenue.state.mn.us/sites/default/files/2026-10/m1-inst-25.pdf | 2026-11-13 |
-| 2026 withholding booklet. Read for Michigan/North Dakota reciprocity and withholding versus return distinction. | https://www.revenue.state.mn.us/sites/default/files/2025-12/wh-inst-26.pdf | 2026-11-13 |
-| Individual estimates statute. Read for individual estimate rule and distinction from corporations. | https://www.revisor.mn.gov/statutes/cite/289A.25 | 2026-11-13 |
-| Updated 2025 corporate booklet. Read for 2026-session conformity update and entity distinction only. | https://www.revenue.state.mn.us/sites/default/files/2026-07/m4-inst-25.pdf | 2026-11-13 |
+| Federal Form 1040, AGI and QBI | https://www.irs.gov/pub/irs-pdf/f1040.pdf | 2026-12-19 |
+| Minnesota Laws 2026, chapter 121, section 256R.60 | https://www.revisor.mn.gov/laws/2026/0/Session%2BLaw/Chapter/121/ | 2026-12-19 |
+| State credit and Wisconsin exception | https://www.revenue.state.mn.us/taxes-paid-another-state-credit | 2026-12-19 |
+| Personal service income reciprocity | https://www.revenue.state.mn.us/reciprocity | 2026-12-19 |
+| Revenue 2026 rates and basic deductions | https://www.revenue.state.mn.us/press-release/2025-12-16/minnesota-income-tax-brackets-standard-deduction-and-dependent-exemption | 2026-12-19 |
+| Revenue 2027 timing and rates, see MFS correction above | https://www.revenue.state.mn.us/press-release/2026-12-15/minnesota-income-tax-brackets-standard-deduction-and-dependent-exemption | 2026-12-19 |
+| 2027 statutory inflation adjustments, pp. 1–3 | https://www.revenue.state.mn.us/sites/default/files/2026-12/inflation-adjusted-amounts-2027.pdf | 2026-12-19 |
+| Minnesota Laws 2026, chapter 128, articles 1 and 2 | https://www.revisor.mn.gov/laws/2026/0/128/ | 2026-12-19 |
+| Final 2025 M1 filing cycle | https://www.revenue.state.mn.us/sites/default/files/2026-10/m1-inst-25.pdf | 2026-12-19 |
+| 2026 M1 final draft dated December 2, planning only | https://www.revenue.state.mn.us/sites/default/files/2026-12/m1-inst-26_0.pdf | 2026-12-19 |
+| 2026 M1M additions and subtractions | https://www.revenue.state.mn.us/sites/default/files/2026-12/m1m-26_0.pdf | 2026-12-19 |
+| Revenue tax law changes | https://www.revenue.state.mn.us/tax-law-changes | 2026-12-19 |
+| Revenue bonus depreciation | https://www.revenue.state.mn.us/bonus-depreciation | 2026-12-19 |
+| Standard deduction | https://www.revisor.mn.gov/statutes/cite/290.0123 | 2026-12-19 |
+| Minnesota itemization | https://www.revenue.state.mn.us/minnesota-itemized-deductions | 2026-12-19 |
+| Itemized deductions and limitations | https://www.revisor.mn.gov/statutes/2026/cite/290.0122 | 2026-12-19 |
+| Dependent exemption | https://www.revisor.mn.gov/statutes/cite/290.0121 | 2026-12-19 |
+| Subtractions including Social Security | https://www.revisor.mn.gov/statutes/cite/290.0132 | 2026-12-19 |
+| Individual estimates statute | https://www.revisor.mn.gov/statutes/cite/289A.25 | 2026-12-19 |
+| Revenue individual estimates | https://www.revenue.state.mn.us/estimated-tax | 2026-12-19 |
+| Revenue penalties and interest | https://www.revenue.state.mn.us/penalties-and-interest-individuals | 2026-12-19 |
 
-Not yet confirmed: final 2026 M1/M1M/M1SA/M1MT/M1CWFC/M1CD/M1ED/M1MA/M15 forms and all credit/NIIT/AMT computations, detailed 2026 nonconformity, final return-table amounts and 2027 interest rate; full nonresident/part-year/military/amended cases. Draft 2026 form line numbers are not final filing instructions.
+Not yet confirmed: final 2026 and 2027 filing forms, exact return tables, annual credit and AMT/NIIT computations, detailed nonconformity outside the adjustments above, 2027 interest and the penalty relief boundary. Do not use a draft worksheet for filing.
