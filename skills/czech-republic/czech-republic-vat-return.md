@@ -84,11 +84,13 @@ What is at 21%: everything not listed in Annex 2 or 3. Since the 2024 consolidat
 - **Passenger cars (M1)** held as long-term assets: input VAT is capped at CZK 420,000 (§ 72(3)). Private use is deducted in proportion (§ 72(9), § 75).
 - **Mixed use** in general: only the business share (§ 72(9)).
 
-**Reverse charge on services and goods received from abroad.** The payer or identified person self-assesses output tax and, where the use gives a right to deduct, claims the same amount as input tax in the same return. The net effect is zero for a fully taxable business.
+**Reverse charge on services and goods received from abroad.** When reverse charge applies, self-assess the output VAT. Only a payer meeting the deduction conditions can offset eligible input VAT. An identified person has no input deduction.
+
+For a Czech-established taxable business that is neither a payer nor already identified, check the date of receipt of a taxable service with Czech place of supply from a non-established supplier. An earlier advance that triggers VAT can bring identification forward. Apply electronically within 15 days of becoming identified. Report the service or taxable advance within 25 days after the calendar month ends. An identified person files only for months when tax must be declared. Keep monitoring turnover for full registration ([Financial Administration, page 4](https://financnisprava.gov.cz/assets/cs/prilohy/Informace_GFR_k_danovemu_posouzeni_povinnosti_poskytovatelu_.pdf)).
 
 **Domestic reverse charge (§ 92a onward)** between two payers: construction and assembly work under CZ-CPA 41 to 43 and supply of workers for it (§ 92e); waste and scrap in Annex 5 (§ 92c); unwrought gold of 333 thousandths or more, and investment gold the supplier has opted to tax (§ 92b); property supplies the supplier has opted to tax (§ 92d); and, under § 92f with Government Regulation 361/2014, emission allowances, electricity and gas to traders, electricity certificates, wholesale electronic communications and the selected goods over CZK 100,000. The supplier invoices without VAT and reports the sale on line 25; the customer self-assesses on lines 10 and 11 and deducts on lines 43 and 44.
 
-**Return lines (form 25 5401, specimen no. 26).** Domestic supplies: lines 1 (21%) and 2 (12%). Intra-EU acquisitions of goods: 3 and 4. Services received from EU businesses under § 9(1): 5 and 6. Imports where the payer self-assesses (§ 23): 7 and 8. Domestic reverse charge as customer: 10 and 11. Other receipts where the recipient declares tax (§ 108), such as services from outside the EU: 12 and 13. Intra-EU supplies of goods: 20. Services to EU businesses: 21. Exports: 22. Domestic reverse charge as supplier: 25. Input VAT from domestic payers: 40 (21%) and 41 (12%); on imports through customs: 42; on lines 3 to 13: 43 and 44. Output tax: 62. Deduction: 63. Tax due: 64. Excess deduction (refund): 65.
+**Return lines (form 25 5401, specimen no. 26).** Domestic supplies: lines 1 (21%) and 2 (12%). Intra-EU acquisitions of goods: 3 and 4. Services received from EU businesses under § 9(1): 5 and 6. Imports where the payer self-assesses (§ 23): 7 and 8. Domestic reverse charge as customer: 10 and 11. Other receipts where the recipient declares tax (§ 108), such as services from outside the EU: 12 and 13. Intra-EU supplies of goods: 20. Services to EU businesses: 21. Exports: 22. Domestic reverse charge as supplier: 25. Input VAT from domestic payers: 40 (21%) and 41 (12%); on imports through customs: 42; on lines 3 to 13: 43 and 44. Output tax goes on 62 and the deduction on 63. Report a positive 62 minus 63 on 64, or a positive 63 minus 62 on 65. The [2027 forms catalogue](https://financnisprava.gov.cz/cs/dane/danove-tiskopisy?rok=2027) also lists specimen 26.
 
 ## Deadlines and filing
 
@@ -153,8 +155,8 @@ Check each supplier in the VAT register (Registr DPH) on the day of payment.
 
 - **Intra-EU supply of goods.** Exempt with credit if the customer is registered in another member state, gave its VAT number, and the goods leave the Czech Republic (§ 64(1)). Report on line 20 and in the EC sales list.
 - **Services to EU businesses (§ 9(1) general rule).** No Czech VAT; the customer reverse-charges. Report on line 21 and in the EC sales list (§ 102(1)(d)).
-- **Services received from abroad.** A Czech payer or identified person accounts for the tax (§ 108(3)(a)). From EU suppliers: lines 5 and 6. From outside the EU: lines 12 and 13. Deduct on lines 43 and 44.
-- **Intra-EU acquisitions of goods.** Self-assessed on lines 3 and 4, deducted on lines 43 and 44 (§ 108(2)).
+- **Services received from abroad.** A Czech payer or identified person accounts for the tax (§ 108(3)(a)). From EU suppliers: lines 5 and 6. From outside the EU: lines 12 and 13. Only a payer with deduction rights uses lines 43 and 44.
+- **Intra-EU acquisitions of goods.** Self-assessed on lines 3 and 4, with lines 43 and 44 only for eligible payer deductions (§ 108(2)).
 - **Non-established suppliers.** A business with no Czech seat becomes a payer from its first Czech taxable supply that the customer does not reverse-charge (§ 6c), and must apply within 10 working days (§ 94(4)). It files returns only for periods with something to declare (§ 101(4)) and must give an e-mail address in its application (§ 96(3)).
 - **Distance sales to consumers and digital services.** Through the one-stop shop (§§ 110a onward). Not covered here.
 - **EU small-business scheme.** From 2025 a Czech business can use the small-business exemption in other member states, and EU businesses can use it in the Czech Republic (§§ 109bb onward). Not covered here.
@@ -252,6 +254,8 @@ expected:
 
 | Source | URL | Read on |
 |---|---|---|
+| Financial Administration, identification, registration, filing and deduction, page 4 | https://financnisprava.gov.cz/assets/cs/prilohy/Informace_GFR_k_danovemu_posouzeni_povinnosti_poskytovatelu_.pdf | 2026-12-19 |
+| Financial Administration, 2027 forms catalogue, VAT return | https://financnisprava.gov.cz/cs/dane/danove-tiskopisy?rok=2027 | 2026-12-19 |
 | Financial Administration, 2027 correction codes, reporting periods and thresholds | https://financnisprava.gov.cz/cs/dane/dane/dan-z-pridane-hodnoty/kontrolni-hlaseni-dph/aktuality/2026/informace-ke-zmenam-ve-vykazovani-udaju | 2026-12-19 |
 | Act No. 235/2004 Coll., VAT Act, version in force 1 January to 31 December 2026: §§ 4a, 6, 6c, 6f to 6l, 47, 64, 71i, 72, 73, 92a to 92f, 94, 94a, 96, 99, 99a, 101, 101a, 101c to 101k, 102, 106a, 108, 109, 109a; Annexes 2, 3, 5, 6 | https://e-sbirka.gov.cz/sb/2004/235/2026-01-01 | 2026-11-14 |
 | Act No. 280/2009 Coll., Tax Code, version in force from 1 January 2026: §§ 33, 135, 136, 247a, 250, 251, 251a, 252 | https://e-sbirka.gov.cz/sb/2009/280/2026-01-01 | 2026-11-14 |
