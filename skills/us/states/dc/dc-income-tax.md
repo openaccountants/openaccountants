@@ -21,7 +21,7 @@ category: state-tax
 
 This skill covers the District of Columbia (DC) individual income tax return, **Form D-40**, for **tax year 2026** (returns filed in 2027), with a dated section for **2025 returns**. It is for DC residents and part-year residents, including sole proprietors and single-member LLC owners whose business profit reaches DC through federal adjusted gross income (AGI).
 
-**For 2026 and 2027** Use [D.C. Law 26-189, §§7112–7113](https://code.dccouncil.gov/us/dc/council/laws/26-189), effective 2 October 2026. A DC basic deduction still applies in 2027. Separate federal amounts apply for age or blindness. The qualifying-child EITC match is 85% for both years. Use the actual year’s forms to settle indexed figures and filing mechanics.
+**For 2026 and 2027** use [D.C. Law 26-189, §§7112–7113](https://code.dccouncil.gov/us/dc/council/laws/26-189), effective 2 October 2026. A DC basic deduction still applies in 2027. Separate federal amounts apply for age or blindness. The qualifying-child EITC match is 85% for both years. Use the actual year’s forms to settle indexed figures and filing mechanics.
 
 It does **not** cover the unincorporated business franchise tax return (Form D-30) beyond a pointer, the corporate franchise tax (D-20), fiduciary returns (D-41), withholding, real property tax, or estate tax. See "When to refuse or refer".
 
@@ -188,7 +188,7 @@ Add the applicable IRC §63(c)(3) age or blindness amount. The [2026 federal inc
 [Law 26-189 §§7112–7113 and 9003](https://code.dccouncil.gov/us/dc/council/laws/26-189) became effective on 2 October 2026. The conformity subtitle generally applies from 1 January 2025. It supersedes reliance on the February interpretation, temporary act, April proposal and August emergency legislation for these rules.
 
 - For calendar 2025, restore excluded §1202(a) income or gain where the stock sale or exchange occurred on or after 3 December 2025. This specific adjustment does not extend to 2026 or 2027.
-- For years beginning before 2026 DC disallows the federal qualified tips, overtime, personal car-loan interest and enhanced senior deductions under the new §47-1803.04(d)(6)–(9). For years beginning after 2025 subsection (e)(3)–(6) allows federally permitted amounts. Use the federal eligibility and limits for each year. Resolve annual placement and any standard-deduction interaction under subsections (a) and (b) before entering these amounts. Do not duplicate them in AGI.
+- For 2025 DC disallows the federal qualified tips, overtime, personal car-loan interest and enhanced senior deductions under the new §47-1803.04(d)(6)–(9). For years beginning after 2025 subsection (e)(3)–(6) allows federally permitted amounts. Use the federal eligibility and limits for each year. Resolve annual placement and any standard-deduction interaction under subsections (a) and (b) before entering these amounts. Do not duplicate them in AGI.
 
 - Apply §47-1803.04(d)(5) to business deductions. For years beginning in 2022 through 2027, capitalize domestic §174A research and amortize over five years from the midpoint of the year paid or incurred. Section 7112(d)(2)(A) applies from 1 January 2022 and bars the §70302(f)(1)–(2) federal transition elections.
 - For years beginning in 2025 through 2029, exclude §163(j)(8)(A)(v) from adjusted taxable income for the business-interest limit and do not apply §163(j)(9) floor-plan financing interest. Disallow §168(n) production-property depreciation for those years. DC also bars §168(k) bonus depreciation. Reconcile federal depreciation against the DC basis schedule.
@@ -262,7 +262,7 @@ expected:
 Client facts: the Case 2 couple were DC residents for all of 2025, with a 2025 DC tax of $8,600. They expect 2026 DC tax of $9,000 and have no DC withholding.
 - Current-year route: 90% of $9,000 = $8,100.
 - Prior-year route assuming a filed 12-month DC return, no other credits and the ordinary equal-installment method. 110% of $8,600 = $9,460.
-- Meet the smaller required amount by each due date. A later catch-up alone may leave interest.
+- This example assumes the tax recomputed from the prior return’s facts matches the tax shown and annualization gives no lower installment. Meet the smaller required amount by each due date. A later catch-up alone may leave interest.
 - The 2026 tax is unknown in April, so the safe plan is the prior-year route: $9,460 divided by 4 = $2,365 on each of 15 April, 15 June and 15 September 2026 and 15 January 2027.
 
 
@@ -400,7 +400,7 @@ expected:
   - Full-year 2026 vouchers fall due 15 April, 15 June and 15 September 2026 and 15 January 2027. Move weekend or legal holiday dates to the next business day.
   - If the D-40 is filed and the balance paid by 15 January, do not send the last voucher.
 - **Underpayment interest.** [§47-4203](https://code.dccouncil.gov/us/dc/council/code/titles/47/chapters/42/index.full.html) tests each installment. Use tax after credits other than wage withholding. Count withholding equally on each due date unless all actual dates are established. Apply payments to oldest unpaid installments first. Use the §47-4201 rate of 10% compounded daily on the shortfall from each due date until payment or the 15th day of the fourth month after year end, whichever is earlier. Apply the statutory month-end convention to a partial month.
-  - For ordinary installments take 25% of the smaller of 90% of current tax or 110% of tax shown on a filed 12-month prior return. Check §47-4203(b)(1)(B)(iii) separately for tax recomputed from prior facts. Require evidence of full prior-year DC residence for reliance on the prior route under the 2025 D-2210 instructions. Confirm the current form if facts differ.
+  - For ordinary installments take 25% of the lowest applicable amount under §47-4203(b)(1)(B). Compare 90% of current tax with both prior-year measures where a return was filed for a full 12-month prior year. Those measures are 110% of the tax shown on that return and 110% of tax computed from the facts shown on it. Require evidence of full prior-year DC residence for reliance on the prior route under the 2025 D-2210 instructions. Confirm the current form if facts differ.
   - Compare the lower applicable annualized-income calculation. Cumulative targets use 22.5%, 45% and 67.5% of tax on income annualized from months 1–3, 1–5 and 1–8 respectively, then 90% of actual annual tax. Do not apply to a short return without applicable regulations.
 
   Section 47-4203(e) exempts amounts below $100 after credits and timely estimates, prior-year zero liability and death during the year. For prior-year zero tax check the additional full-year residency condition in the [2025 D-2210](https://otr.cfo.dc.gov/sites/default/files/dc/sites/otr/publication/attachments/2025_D-2210_021226.pdf). Seek a determination for qualifying retirement after age 62 or disability in the current or prior year with reasonable cause and no willful neglect, or inequitable casualty, disaster or other unusual circumstances.
