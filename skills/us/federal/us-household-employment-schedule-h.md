@@ -92,7 +92,7 @@ For 2026 calendar-year filers, [Schedule H instructions, line 23 and Worksheets 
 
 ### Step 4: federal income tax withholding
 
-7. Not required. Withhold only if the employee asks (Form W-4) and the client agrees, using Pub. 15-T.
+7. Federal income tax withholding is voluntary. Require a request, employer agreement and completed Form W-4. Use Pub. 15-T on taxable cash and noncash wages before other withholding. Either party may terminate the agreement in writing.
 
 ### Step 5: forms and payment
 
@@ -100,7 +100,7 @@ For 2026 calendar-year filers, [Schedule H instructions, line 23 and Worksheets 
 9. **Form W-2:** give Copies B, C and 2 to each qualifying employee and send Copy A with Form W-3 to the SSA by 1 February 2027, if the employee's social security and Medicare wages were USD 3,000 or more or any federal income tax was withheld. For an early departure and request, supply the form within 30 days of the request or last wage payment, whichever is later.
 10. **Schedule H (Form 1040):** on the household return route file if any employee has at least USD 3,000 in social security and Medicare wages, FUTA wages of any amount or wages from which federal income tax was withheld. Attach to Form 1040, or file separately when no return is required. File by 15 April 2027 unless extended and pay the balance by that date.
 11. **Pay during the year** to avoid an estimated tax penalty: extra withholding from the client's own job (new Form W-4) or Form 1040-ES payments (15 April, 15 June, 15 September 2026, 15 January 2027). The January payment is unnecessary if the 2026 Form 1040 or 1040-SR is filed and the balance paid by 1 February 2027.
-12. **Business owner option:** a client with a business payroll may instead include the household taxes on the business's Forms 941 (or 944) and 940. Source: [IRS Pub. 926 (2026)](https://www.irs.gov/pub/irs-prior/p926--2026.pdf).
+12. **Business owner option:** if combining with existing business or farm payroll, omit Schedule H. Include social security, Medicare and federal withholding on the applicable Form 941, 944 or farm Form 943, and FUTA on Form 940. File the household W-2 with the business or farm W-2 and W-3 filing. Source: [IRS Pub. 926 (2026)](https://www.irs.gov/pub/irs-prior/p926--2026.pdf).
 
 ## Boundary and exception table
 
@@ -134,7 +134,7 @@ For 2026 calendar-year filers, [Schedule H instructions, line 23 and Worksheets 
 | Worker insists on being a "contractor" | Classification follows control, not the label |
 | No EIN and no state registration | Schedule H and Form W-2 cannot be filed correctly |
 | Back years unpaid | Schedule H can be filed with an amended return for each year: refer |
-| Large Schedule H balance and no estimated payments | Estimated tax penalty |
+| Large Schedule H balance and no estimated payments | Check underpayment exposure. This penalty does not apply if there is no federal income tax withholding on any amounts received and income tax alone would require no estimates. |
 
 ## Worked cases
 
@@ -168,7 +168,7 @@ expected:
 
 **Case 2, a cleaner under the USD 3,000 line.** A single client pays a house cleaner USD 2,900 in 2026, of which USD 1,200 in April to June. The cleaner is an unrelated adult employee.
 
-For the illustration assume full credit, no state credit reduction and no federal income tax withholding. Social security and Medicare: USD 2,900 is under USD 3,000, so none is due and no Form W-2 is needed (no income tax withheld). FUTA: USD 1,200 in one quarter meets the USD 1,000 test, so FUTA is due on USD 2,900 x 0.6% = USD 17.40, on Schedule H. If the client had paid USD 3,000 or more, USD 3,000 x 15.3% = USD 459 of combined social security and Medicare would be due at the threshold.
+For the illustration assume full credit, no state credit reduction and no federal income tax withholding. Social security and Medicare: USD 2,900 is under USD 3,000, so none is due and no Form W-2 is needed (no income tax withheld). FUTA: USD 1,200 in one quarter meets the USD 1,000 test, so FUTA is due on USD 2,900 x 0.6% = USD 17.40, on Schedule H. If the client had paid USD 3,000 or more, USD 3,000 x 15.3% = USD 459 of combined social security and Medicare would be due at exactly USD 3,000, before FUTA.
 
 ```oa-check
 name: Cleaner below the social security threshold, FUTA only (2026)
