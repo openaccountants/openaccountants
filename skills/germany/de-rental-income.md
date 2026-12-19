@@ -4,7 +4,7 @@ description: "German private rental income for 2026: receipts, expenses, buildin
 version: 1.9
 jurisdiction: DE
 tax_year: 2026
-last_updated: 2026-11-27
+last_updated: 2026-12-19
 depends_on:
   - de-einkommensteuer-freelancer
 category: international
@@ -30,13 +30,13 @@ Figures below are gateways; all conditions in the base section must also hold.
 
 | Item | Figure and condition | Official source |
 |---|---|---|
-| Ordinary private building, completed after 2022 / during 1925–2022 / before 1925 | Straight-line AfA 3% / 2% / 2.5% annually; prorate first year | https://www.gesetze-im-internet.de/estg/__7.html |
-| Eligible housing under § 7(5a) | 5% of remaining value; construction start or binding acquisition contract after 30 September 2023 and before 1 October 2029 | https://www.gesetze-im-internet.de/estg/__7.html |
-| Eligible new rental flat, § 7b | Up to 5% of capped base in acquisition/completion year and three following years; old-window claims end with 2026 | https://www.gesetze-im-internet.de/estg/__7b.html; https://www.gesetze-im-internet.de/estg/__52.html |
-| § 7b new / old application window | Cost ceiling EUR 5,200 / EUR 3,000 per m²; base cap EUR 4,000 / EUR 2,000 per m², subject to all conditions below | https://www.gesetze-im-internet.de/estg/__7b.html |
-| Acquisition-related works | Capitalise qualifying works within three years if aggregate cost without VAT exceeds 15% of building acquisition cost | https://www.gesetze-im-internet.de/estg/__6.html |
-| Larger maintenance, eligible private mainly residential building | Even spread over two to five years; housing area must exceed half of usable area | https://www.gesetze-im-internet.de/estdv_1955/__82b.html |
-| Home let below market | Below 50%: split; at least 66%, permanent housing let: fully paid; intermediate band needs forecast | https://www.gesetze-im-internet.de/estg/__21.html |
+| Ordinary private building, completed after 2022 / during 1925–2022 / before 1925 | Straight-line AfA 3% / 2% / 2.5% annually; prorate first year | https://www.gesetze-im-internet.de/estg/__7.html; [ELSTER, Anlage V lines 33–35](https://www.elster.de/eportal/helpGlobal?themaGlobal=help_est_ufa_10_2026) |
+| Eligible housing under § 7(5a) | 5% of remaining value; construction start or binding acquisition contract after 30 September 2023 and before 1 October 2029 | https://www.gesetze-im-internet.de/estg/__7.html; [ELSTER, Anlage V lines 33–35](https://www.elster.de/eportal/helpGlobal?themaGlobal=help_est_ufa_10_2026) |
+| Eligible new rental flat, § 7b | Up to 5% of capped base in acquisition/completion year and three following years; old-window claims end with 2026 | https://www.gesetze-im-internet.de/estg/__7b.html; https://www.gesetze-im-internet.de/estg/__52.html; [ELSTER, Anlage V lines 36–38](https://www.elster.de/eportal/helpGlobal?themaGlobal=help_est_ufa_10_2026) |
+| § 7b new / old application window | Cost ceiling EUR 5,200 / EUR 3,000 per m²; base cap EUR 4,000 / EUR 2,000 per m², subject to all conditions below | https://www.gesetze-im-internet.de/estg/__7b.html; [ELSTER, Anlage V lines 36–38](https://www.elster.de/eportal/helpGlobal?themaGlobal=help_est_ufa_10_2026) |
+| Acquisition-related works | Capitalise qualifying works within three years if aggregate cost without VAT exceeds 15% of building acquisition cost | https://www.gesetze-im-internet.de/estg/__6.html; [BFH IX R 29/21, reasons II.3](https://www.bundesfinanzhof.de/de/entscheidung/entscheidungen-online/detail/STRE202310008) |
+| Larger maintenance, eligible private mainly residential building | Even spread over two to five years; housing area must exceed half of usable area | https://www.gesetze-im-internet.de/estdv_1955/__82b.html; [ELSTER, Anlage V lines 55–72](https://www.elster.de/eportal/helpGlobal?themaGlobal=help_est_ufa_10_2026) |
+| Home let below market | Below 50%: split; at least 66%, permanent housing let: fully paid; intermediate band needs forecast | https://www.gesetze-im-internet.de/estg/__21.html; [ELSTER, Anlage V lines 87–88](https://www.elster.de/eportal/helpGlobal?themaGlobal=help_est_ufa_10_2026) |
 
 ## The base
 
@@ -71,12 +71,14 @@ For mixed private/rental use, directly attribute identifiable costs and document
 Up to 5% of the base in the year of acquisition or production and the three following years, on top of normal AfA under § 7(4) or § 7(5a). All must hold:
 
 - The building work creates **new** flats that did not exist before and satisfy [§ 181(9) BewG](https://www.gesetze-im-internet.de/bewg/__181.html): a structurally separate, self-contained household unit, independent access, kitchen, bathroom/shower and toilet, normally at least 20 m², under a building application or notice in the **old window** (after 31 August 2018 and before 1 January 2022) or the **new window** (after 31 December 2022 and before 1 October 2029). Nothing applied for in 2022 qualifies.
+- **Demolition and replacement.** Check the number of dwellings on the plot before and after the work. In [BFH IX R 24/24, reasons II.1(c)–(d) and II.2](https://www.bundesfinanzhof.de/de/entscheidung/entscheidungen-online/detail/STRE202520290/), the court denied the 2020 claim because the owner planned a one-for-one replacement when demolishing the old house. A later, independently planned build may qualify. Obtain the plans, application and demolition dates. If the connection is unclear or a replacement falls in the new window, check this point with one of our partner accountants before claiming.
 - Cost per m² of living space **not more than** the cliff (EUR 3,000 old window, EUR 5,200 new window), or no § 7b at all. The base is capped per m² (EUR 2,000 old, EUR 4,000 new). Normal AfA still runs on full cost (BMF letter of 21 May 2025, para. 65).
 - In the EU, or a state giving the required administrative help. If bought, bought by the end of the completion year; only the buyer claims.
 - Let **for housing, against payment**, in that year and the **nine** following years. Short-term guest accommodation is not housing (§ 7b(2) no. 3).
 - New window only: the building meets "Effizienzhaus 40" with sustainability class, proven by the "Qualitätssiegel Nachhaltiges Gebäude".
 - **Old window ends with 2026**: claims are allowed "letztmalig für den Veranlagungszeitraum 2026" ([§ 52(15a)](https://www.gesetze-im-internet.de/estg/__52.html)), even if four years have not run. A qualifying buyer who started in 2024 can claim 2024 to 2026 and loses the fourth year (BMF letter, para. 16, example 1). The new window has no such end.
 - **Claw-back** of all past claims if the flat is not let for housing for ten years, is sold in that time with the gain untaxed, or later costs push it over the cliff within three years after the year of acquisition or production (§ 7b(4)).
+- **2027 follow-up for the old-window buyer.** For the 2024 acquisition above, the last special deduction is for 2026. In 2027, still check whether later acquisition or production costs take the flat above the old cost ceiling. The three years after the purchase year are 2025–2027. Monitor paid residential use and any sale with an untaxed gain through 2033, the ninth year after purchase ([§ 7b(4) EStG](https://www.gesetze-im-internet.de/estg/__7b.html)).
 - **After the four-year benefit period**, regular AfA uses the remaining value and the § 7(4) percentage determined from the remaining mathematical useful life; for § 7(5a), apply its 5% rate to that remaining value ([§ 7a(9) EStG](https://www.gesetze-im-internet.de/estg/__7a.html); BMF letter, para. 66). The old-window 2026 sunset does not shorten that four-year period: the 2024 buyer above still uses unchanged regular AfA in 2027 and changes to § 7a(9) in 2028 (BMF para. 16). Establish the actual historical normal/special deductions and useful-life branch before computing; do not substitute a guessed partial-year balance.
 - **De minimis aid:** under § 7b(5), the new-window aid test is restricted to claimants with farming, business or self-employed income; the old-window branch also needs its aid conditions. Eligibility, limits, cumulation and proof: Check this point with one of our partner accountants. Do not claim until this is resolved.
 - **For example**: an 80 m² flat applied for in 2024, completed and bought January 2026, Effizienzhaus 40 with the seal, let long-term; assume qualifying dwelling/location and cleared aid conditions, cost of the flat without land EUR 400,000 (land never enters § 7b: BMF letter, para. 43). 400,000 / 80 = EUR 5,000 per m², not over 5,200: qualifies. Base cap 80 × 4,000 = EUR 320,000; § 7b 320,000 × 5% = EUR 16,000 a year for 2026 to 2029, plus straight-line 400,000 × 3% = EUR 12,000 (January, no cut). At EUR 420,000 (EUR 5,250 per m²) there is no § 7b.
@@ -272,6 +274,9 @@ Read dates identify substantive operative text, not HTTP status. Unchanged ordin
 | BMF new-flat letter: paras. 16, 59–66 and example 7 first-year note | https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Einkommensteuer/2025-05-21-anwendungsschreiben-7b-estg-neu.pdf?__blob=publicationFile&v=5 | 2026-11-27 |
 | BFH furniture premium, paras. 18–20; no historical rate-band import | https://www.bundesfinanzhof.de/de/entscheidung/entscheidungen-online/detail/pdf/STRE201810105?type=1646225765 | 2026-11-27 |
 | ELSTER current Anlage V/V-FeWo, income/costs/cheap-let band, capacity and comparison period | https://www.elster.de/eportal/helpGlobal?themaGlobal=help_est_ufa_10_2026 | 2026-11-27 |
+| ELSTER 2026 Anlage V lines 33–38, 55–72 and 87–88, parents example and V-FeWo comparison period | https://www.elster.de/eportal/helpGlobal?themaGlobal=help_est_ufa_10_2026 | 2026-12-19 |
+| BFH IX R 29/21, 20 September 2022, reasons II.3, qualifying building works and threshold | https://www.bundesfinanzhof.de/de/entscheidung/entscheidungen-online/detail/STRE202310008 | 2026-12-19 |
+| BFH IX R 24/24, 12 August 2025, reasons II.1(c)–(d) and II.2, replacement house under the 2020 rule | https://www.bundesfinanzhof.de/de/entscheidung/entscheidungen-online/detail/STRE202520290/ | 2026-12-19 |
 | ELSTER historical expense/depreciation instructions and original official parents' case | https://www.elster.de/eportal/helpGlobal?themaGlobal=help_est_ufa_10_2025 | 2026-11-27 |
 
 Not yet confirmed: individual eligibility on expressly referred historic/exceptional AfA, travel category/commuting, furniture/GWG, cash exceptions/subsidies, personal taxes/fines/energy credits, forecast/vacancy/holiday tax treatment, loss use, sale-year AfA/exceptions, aid eligibility/claw-back procedure, ownership/rights/special-building issues, filing duty/line details, penalties/interest/corrections, foreign/non-resident/treaty/business/VAT treatment. These are explicit non-usable holds, not default conclusions.
