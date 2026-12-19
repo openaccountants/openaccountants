@@ -404,7 +404,7 @@ Refer: complying funds and legacy scheme offsets, historical rate evidence, mixe
 
 | IRD source and scope | URL | Read on |
 |---|---|---|
-| Read for IR335 June 2026, pp 26–27. Rate bands, first-year estimates, whole-dollar base and conflicting example | https://www.ird.govt.nz/-/media/project/ir/home/documents/forms-and-guides/ir300---ir399/ir335/ir335.pdf?modified=20250811232131 | 2026-12-19 |
+| IR335, September 2026, pp 26–27. Rate bands, first-year estimates, whole-dollar base and conflicting example | https://www.ird.govt.nz/-/media/project/ir/home/documents/forms-and-guides/ir300---ir399/ir335/ir335.pdf?modified=20250811232131 | 2026-12-19 |
 | Read for KiwiSaver changes, pay dates and staged defaults | https://www.ird.govt.nz/kiwisaver-changes | 2026-12-19 |
 | Read for KS4 April 2026, selected enrolment, base, contributions, opt-out and suspension rules and ESCT example | https://www.ird.govt.nz/-/media/project/ir/home/documents/forms-and-guides/ir1---ir99/ks4/ks4.pdf?modified=20260129195326 | 2026-12-19 |
 | Read for Automatic enrolment, forms and timing | https://www.ird.govt.nz/kiwisaver/kiwisaver-for-employers/starting-employees-in-kiwisaver/auto-enrol-employees-into-kiwisaver | 2026-12-19 |
@@ -418,4 +418,4 @@ Refer: complying funds and legacy scheme offsets, historical rate evidence, mixe
 | Read for Late opt-outs and response instructions | https://www.ird.govt.nz/kiwisaver/kiwisaver-employers/employees-who-want-to-opt-out-of-kiwisaver/employees-who-opt-out-late-from-kiwisaver | 2026-12-19 |
 | Read for ESCT whole-dollar base | https://www.ird.govt.nz/employing-staff/deductions-from-income/employer-superannuation-contribution-tax/deduct-esct-from-each-employer-contribution | 2026-12-19 |
 
-Not yet confirmed. Do not use this Guide to decide the historical default, the exact 92-day statutory boundary, an ESCT threshold falling between bands, fractional-cent ESCT, or the separate electronic filing and payment thresholds. Refer those points before payroll. The original source records describe a different edition of IR335. Only the edition listed here supports the quoted table. Check this point with one of our partner accountants.
+Not yet confirmed. Do not use this Guide to decide the historical default, the exact 92-day statutory boundary, an ESCT threshold falling between bands, fractional-cent ESCT, or the separate electronic filing and payment thresholds. Refer those points before payroll. Check this point with one of our partner accountants.
