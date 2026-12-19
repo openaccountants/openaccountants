@@ -6,7 +6,9 @@ jurisdiction: US-CA
 tax_year: 2026
 last_updated: 2026-11-27
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
-tier: 2
+tier: 1
+reviewed_by: "Raz Gasparyan"
+reviewed_on: 2026-12-03
 domain: payroll
 type: computation
 ---
