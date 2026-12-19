@@ -82,7 +82,7 @@ Active resident companies generally file an IR4 each year, including when tax is
 | Extended terminal payment | May extend to 7 April 2027 | Confirm applicable agent/extension conditions |
 | Ordinary 2027 provisional dates | Generally 28 August 2026, 15 January 2027 and 7 May 2027 | Dates alone do not establish liability/options. Six-monthly GST, ratio/AIM, initial liability and changed balance dates need separate schedules |
 
-[IR4GU pp 5 and 39–40][S2], [IRD payment rules][S9] and [2027 holidays][S10] support these dates. For an electronic payment due on a provincial anniversary day, retain the actual deadline. Record the account period and evidence for any extension. Use `nz-provisional-tax` for the separate instalment assessment. Do not infer the schedule from annual RIT.
+[IR4GU pp 5 and 39–40][S2], [IRD payment rules][S9] and [the February 2027 calendar and weekend rule in IR328][S12] support these dates. For an electronic payment due on a provincial anniversary day, retain the actual deadline. Record the account period and evidence for any extension. Use `nz-provisional-tax` for the separate instalment assessment. Do not infer the schedule from annual RIT.
 
 File in the company's myIR income-tax account or use the applicable paper form. The public steps establish no logged-in access, portal behaviour or successful submission. A working paper is not a filed return. [File IR4][S3].
 
@@ -435,9 +435,8 @@ Ryan Duguid’s original research dates from 13 November 2026. The 14 November a
 | S4: IRD, tax rates for businesses. Read for "Most companies 28%" | https://www.ird.govt.nz/income-tax/income-tax-for-businesses-and-organisations/tax-rates-for-businesses | The 28% rate (page states no year) | 2026-12-19 |
 | S5: IRD, non-active companies. Read for the non-active conditions and the IR433 declaration | https://www.ird.govt.nz/roles/companies/non-active-companies | Non-active exemption conditions | 2026-12-19 |
 | S9: IRD, when to pay. Read for the next-business-day rule | https://www.ird.govt.nz/managing-my-tax/make-a-payment/when-to-pay | Weekend and holiday payment rule | 2026-12-19 |
-| S10: govt.nz public holidays. Read for the 2027 Waitangi Day observed date | https://www.govt.nz/browse/work/public-holidays-and-work/public-holidays-and-anniversary-dates/ | 2027 holiday dates | 2026-12-19 |
 | S11: IRD, financial reporting requirements for companies. Read for separate financial reporting | https://www.ird.govt.nz/managing-my-tax/record-keeping/financial-reporting-for-companies/financial-reporting-requirements-for-companies | Reporting handoff | 2026-12-19 |
-| S12: IRD IR328 2026-27 tax calendar. Read for the 7 July 2026, 31 March 2027 and 7 February 2027 rows | https://www.ird.govt.nz/-/media/project/ir/home/documents/forms-and-guides/ir300---ir399/ir328/ir328-2026-27.pdf | Return and end-of-year tax dates | 2026-12-19 |
+| S12: IRD IR328 2026-27 tax calendar. Read for 7 July 2026, 31 March 2027, the 7 February 2027 due date, the observed holiday on 8 February and the next-business-day rule | https://www.ird.govt.nz/-/media/project/ir/home/documents/forms-and-guides/ir300---ir399/ir328/ir328-2026-27.pdf | Return and end-of-year tax dates | 2026-12-19 |
 | S13: IRD extension of time arrangements. Read for "7 July each year" and "up to 31 March the following year" | https://www.ird.govt.nz/topics/intermediaries/extension-of-time-arrangements | Annual filing rule | 2026-12-19 |
 | S14: IRD provisional tax payment dates. Read for the 2026-27 instalment dates | https://www.ird.govt.nz/income-tax/provisional-tax/paying-your-provisional-tax/payment-dates-for-provisional-tax | Provisional tax dates | 2026-12-19 |
 | S15. IRD glossary, net loss | https://www.ird.govt.nz/glossary | Zero net income where deductions exceed gross income | 2026-12-19 |
@@ -450,7 +449,6 @@ Not yet confirmed. Do not use the historical statutory references S6–S8 for th
 [S4]: https://www.ird.govt.nz/income-tax/income-tax-for-businesses-and-organisations/tax-rates-for-businesses
 [S5]: https://www.ird.govt.nz/roles/companies/non-active-companies
 [S9]: https://www.ird.govt.nz/managing-my-tax/make-a-payment/when-to-pay
-[S10]: https://www.govt.nz/browse/work/public-holidays-and-work/public-holidays-and-anniversary-dates/
 [S11]: https://www.ird.govt.nz/managing-my-tax/record-keeping/financial-reporting-for-companies/financial-reporting-requirements-for-companies
 [S12]: https://www.ird.govt.nz/-/media/project/ir/home/documents/forms-and-guides/ir300---ir399/ir328/ir328-2026-27.pdf
 [S13]: https://www.ird.govt.nz/topics/intermediaries/extension-of-time-arrangements
