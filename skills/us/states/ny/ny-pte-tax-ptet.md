@@ -38,7 +38,7 @@ Why the tax exists. Article 24-A was enacted in 2021 (Chapter 59 of the Laws of 
 - For an S corporation: are all shareholders New York residents now, so it can certify as a resident S corporation when it elects? Are all of them city taxpayers?
 - Does the entity expect positive New York income this year, and can it fund the quarterly estimates in cash? A loss year means a refund by check, not a transfer to owners.
 - Do any nonresident owners file through a group return (IT-203-GR or IT-203-S)? They cannot claim the credit there.
-- Is the owner's federal state and local tax deduction actually limited by the 2026 cap? The answer decides whether the election saves federal tax; this skill does not compute it. Check this with `us-2026-federal-tax-changes`.
+- Is the owner's federal state and local tax deduction actually limited by the 2026 cap? The answer decides whether the election saves federal tax; this Guide does not compute it. Check this with `us-2026-federal-tax-changes`.
 
 ## The method, step by step
 
@@ -211,7 +211,7 @@ Compare actual federal outcomes, including the individual cap and phase-down, wi
 
 ### When electing does not help
 
-The first eight come from the Department's pages cited. The last two are federal and home-state questions that this skill routes out.
+The first eight come from the Department's pages cited. The last two are federal and home-state questions that this Guide routes out.
 - No owner taxable under Article 22. Income to corporations, partnerships and S corporations is outside the base; they get no credit ([PTET FAQ](https://www.tax.ny.gov/bus/ptet/faq.htm)).
 - Tiered structures. A partner that is itself a partnership gets no credit and "cannot pass the PTET credit through to its partners" ([Department PTET page](https://www.tax.ny.gov/bus/ptet/)). An electing upper-tier partnership includes in its own PTE taxable income the amounts flowing to its direct partners taxable under Article 22, "including any income received from a lower-tier partnership" ([PTET FAQ](https://www.tax.ny.gov/bus/ptet/faq.htm)).
 - Trust owners whose beneficiaries bear the tax. A non-grantor trust keeps the credit; it cannot pass it to beneficiaries ([Department PTET page](https://www.tax.ny.gov/bus/ptet/)).
@@ -261,7 +261,7 @@ Step 5, estimates. The entity did not elect for 2025, so the required annual pay
 
 Step 6, federal timing. The 158,040 + 52,326 = 210,366 paid in 2026 is deducted by the partnership for 2026. The 17,560 + 5,814 = 23,374 paid in March 2027 is deducted for 2027.
 
-Step 7, owners. A files IT-201 with IT-653, claiming 109,750 (State) and 58,140 (City), and adds back the State credit with A-219 on IT-225, and the City credit with A-222. B files an individual IT-203 with IT-653, claiming 65,850 and applying the IT-203 allocation rule for A-219. any excess over B's New York tax is refunded without interest. B's New Jersey treatment is a New Jersey question: see `us-pte-state-matrix`.
+Step 7, owners. A files IT-201 with IT-653, claiming 109,750 (State) and 58,140 (City), and adds back the State credit with A-219 on IT-225, and the City credit with A-222. B files an individual IT-203 with IT-653, claiming 65,850 and applying the IT-203 allocation rule for A-219. Any excess over B's New York tax is refunded without interest. B's New Jersey treatment is a New Jersey question: see `us-pte-state-matrix`.
 
 ```oa-check
 name: New York PTET and NYC PTET for a two-partner partnership, 2026
@@ -355,4 +355,4 @@ Source for all of this section: [Tax Department, PTET](https://www.tax.ny.gov/bu
 | IRS Notice 2020-75. Read for the entity-level deduction in the year paid and exclusion from the owner's SALT limitation. | https://www.irs.gov/pub/irs-drop/n-20-75.pdf | 2026-12-19 |
 | 2026 Form IT-225-I. State and city credit add-backs and resident credit. | https://www.tax.ny.gov/forms/current-forms/it/it225i.htm | 2026-12-19 |
 
-Not yet confirmed: whether the substantially-similar states list (last updated March 2024) reflects later state laws; the 2027 election and estimate dates are derived from the Department's weekend rule and are not printed on a Department page.
+Not yet confirmed: whether the substantially-similar states list (last updated March 2024) reflects later state laws; the 2027 planning dates follow the current calendar rules. Confirm any later changes before relying on them.
