@@ -5,7 +5,7 @@ version: "0.2"
 jurisdiction: US-LA
 category: state-tax
 tax_year: 2026
-last_updated: 2026-11-14
+last_updated: 2026-12-19
 tier: 2
 domain: corporate-tax
 type: computation
@@ -15,11 +15,11 @@ type: computation
 
 > **Built from the law. Not yet approved.** Written by Codex; this version has not been reviewed by an accountant. General reference only. Under Circular 230 section 10.37, apply the cited authorities to the actual facts and obtain qualified professional review before filing or acting.
 
-**Answer first:** Ordinary C-corporation Louisiana taxable income is taxed at 5.5%. Franchise tax is repealed for periods beginning January 1, 2026 or later; prior-period balances remain payable. Corporate income tax remains. [R.S.47:287.12](https://legis.la.gov/legis/Law.aspx?d=101674); [LDR corporate/franchise page](https://revenue.louisiana.gov/businesses/widely-used-tax-types/corporate-income-franchise-tax).
+For periods beginning on or after January 1, 2025, ordinary C corporations pay 5.5% on Louisiana taxable income. Franchise tax is repealed for periods beginning on or after January 1, 2026. Prior-period balances remain payable. Corporate income tax remains. [LDR rate](https://revenue.louisiana.gov/businesses/widely-used-tax-types/corporate-income-franchise-tax).
 
 ## Scope
 
-Louisiana domestic and Louisiana-source foreign C corporations, including LLCs taxed as corporations. This is the sole state corporate/franchise owner. It covers ordinary income reconciliation and estimates; specialist entity elections, exempt industries, NOLs and complex apportionment require review. Federal corporate computations belong to `us-form-1120-c-corp`; federal depreciation to `us-section-179-and-bonus-depreciation`.
+Louisiana domestic C corporations and foreign C corporations doing business in Louisiana or earning Louisiana-source income, including LLCs taxed as corporations. It covers ordinary income reconciliation and estimates; specialist entity elections, exempt industries, NOLs and complex apportionment require review. Federal corporate computations belong to `us-form-1120-c-corp`; federal depreciation to `us-section-179-and-bonus-depreciation`.
 
 ## Ask the client first
 
@@ -31,27 +31,38 @@ Louisiana domestic and Louisiana-source foreign C corporations, including LLCs t
 
 ## The method, step by step
 
-1. **Classify and establish the period.** Domestic corporations and foreign corporations with Louisiana-source income have filing obligations; a loss/dormant year does not automatically close the account. Use a separate Louisiana entity computation even where the federal return is consolidated. For periods beginning in 2026 S corporations instead file an annual information return; optional nonresident composite filing and a separately accepted PTE election are distinct routes. Do not tax every S corporation at 5.5%. [R.S.47:287.732](https://legis.la.gov/legis/Law.aspx?d=101720); [CIT-620 instructions pp.1-2](https://dam.ldr.la.gov/taxforms/Cit620i-2025-revised%204-10-2026%20FINAL.pdf).
-2. **Reconcile federal and state income.** Start from separate-entity federal net income before special deductions. Add back Louisiana income-tax deductions and other disallowed federal deductions. Federal NOL and dividends-received deductions are not simply imported: apply Louisiana's own adjustments. Reconcile permitted state exclusions and asset elections, keeping no double deduction. [R.S.47:287.73](https://legis.la.gov/legis/Law.aspx?d=101719); [R.S.47:287.71](https://legis.la.gov/legis/Law.aspx?d=101718). The corporate $20,000 subtraction is applied in the all-source state reconciliation, limited to positive modified income under the opened instructions; it does not create a loss or belong again after apportionment. [CIT-620 Schedule F line3f](https://dam.ldr.la.gov/taxforms/Cit620i-2025-revised%204-10-2026%20FINAL.pdf).
-3. **Allocate and apportion.** Separate allocable classes and their expenses from apportionable income. Ordinary manufacturing/merchandising and other businesses within R.S.47:287.95(F) generally use the statutory single sales ratio; service-enterprise and special-industry rules are separate. Market-source services under (L), retain delivery/billing/commercial-domicile evidence as the applicable customer rule requires, and refer unusual allocations rather than using payroll presence as the sales factor. [R.S.47:287.95, including neighbouring special industries](https://legis.la.gov/legis/Law.aspx?d=101753). Louisiana net income = Louisiana net allocable income + apportionable income x properly determined factor. Apply the Louisiana NOL adjustment separately to obtain Louisiana taxable income. [R.S.47:287.69](https://legis.la.gov/legis/Law.aspx?d=101716).
-4. **Calculate liability.** Ordinary corporate gross income tax = positive Louisiana taxable income x 0.055. Apply substantiated state credits and reconcile estimates/payment to the return. A PTE-election rate is a different computation, not an alternative for a C corporation. For 2026 periods do not create a franchise tax charge; separately settle the unrepealed prior periods. [R.S.47:287.12](https://legis.la.gov/legis/Law.aspx?d=101674); [LDR repeal guidance](https://revenue.louisiana.gov/businesses/widely-used-tax-types/corporate-income-franchise-tax).
-5. **Check estimates and return readiness.** Expected income tax after credits of $1,000 or more requires estimates. Use the current CIT-620ES worksheet; ordinary calendar-year installments are April 15, June 15, September 15 and December 15, 2026. Change the remaining installments when the estimate changes; late estimates can incur the statutory underpayment charge. [2026 corporation estimate instructions](https://dam.ldr.la.gov/taxforms/CIT-620ESi-2026.pdf).
+Use the [CIT-620 instructions](https://dam.ldr.la.gov/taxforms/Cit620i-2025-revised%204-10-2026%20FINAL.pdf) for the **2025 income return** and the specified short 2026 S corporation periods. The line references below explain that filing cycle. Confirm the form for a later period before using its lines.
+
+1. **Establish the filer.** A Louisiana corporation files annually unless exempt, even if dormant, until the state issues a certificate of dissolution. A foreign corporation generally files if it does business in Louisiana or earns Louisiana-source income, even without tax due. Give LDR a copy of any IRS exemption ruling to request exemption. Federal corporate classification includes LLCs taxed as corporations. File separately even for a consolidated federal group.
+2. **Check the S election.** For periods beginning on or after January 1, 2026, the S exclusion ends. File an annual information return. An S corporation operating in Louisiana may elect a composite return for some or all nonresident shareholders. Neither such return qualifies for the corporate standard deduction. Keep an accepted entity-level election separate.
+3. **Reconcile income on Schedule F.** Start with separate-company federal net income before special deductions. Reverse any deducted Louisiana income tax. Exclude the federal NOL deduction and the dividends-received deductions under IRC sections 243–245. Avoid adding back items already excluded from the starting figure. Check state exclusions and asset elections separately, including later add-backs of federal depreciation after full state expensing. [R.S. 47:287.73](https://legis.la.gov/legis/Law.aspx?d=101719)
+4. **Take the standard deduction once.** Compute modified Louisiana net income from all sources without line 3f. Enter zero for nonpositive income, otherwise the smaller of that income and $20,000. Include the same deduction in Schedule D line 24 and reconcile Schedule F line 4 to Schedule D line 26.
+5. **Allocate and apportion.** Under the ordinary method remove all-source net allocable income from line 26. Document expenses by class. Multiply the remainder by the Schedule B factor and add Louisiana net allocable income to get Schedule D line 31. For ordinary manufacturing or merchandising, divide Louisiana regular-course net sales and other gross apportionable income by their everywhere total. For a service enterprise where property is not a substantial income-producing factor, use Louisiana gross apportionable income over the total. Source services generally to the extent delivered in Louisiana. Retain delivery, billing and commercial domicile records for any special rule. Refer special industries and separate accounting before choosing a method.
+6. **Calculate tax.** S corporations using this form for short periods beginning on or after January 1, 2026 must skip lines 1A through 1E. For 2025 income returns, carry line 31 to CIT-620 line 1A. Check any applicable S exclusion and Louisiana NOL separately before line 1D. For the 2025 return, the instructions limit the loss deduction to 72% of net income and require an attached calculation. For an ordinary C corporation multiply positive taxable income by 5.5% and round Schedule H tax to whole dollars. Reconcile allowable credits and payments. Check old franchise balances separately.
+
+### 2026 estimates
+
+Use [CIT-620ESi](https://dam.ldr.la.gov/taxforms/CIT-620ESi-2026.pdf). If reasonably expected income tax after allowable credits is at least $1,000, determine when the requirement first arose. For a calendar year, pay by April 15, June 15, September 15 and December 15, 2026 if liable before April. If first liable in April or May, pay equal thirds in June, September and December. If first liable in June through August, pay halves in September and December. If first liable in September through November, pay in full in December. Check later triggers separately. For a corporation liable from the start of its fiscal year running February 1, 2026 through January 31, 2027, the fourth payment falls on January 15, 2027. Apply the next-business-day rule for weekends and legal holidays.
+
+Divide a revised net estimate less payments already made by the remaining installments. Apply any elected prior overpayment credit to the chosen installments. Omit the payment voucher for electronic payments. The instructions specify a 12% annual charge on underpayments or nonpayment under R.S. 47:287.655. Confirm any exceptions before computing a charge.
 
 ### Rates, bands and thresholds
 
 | Item | Amount or rule | Authority |
 | --- | --- | --- |
-| C-corporation income rate, periods beginning 2025+ | 5.5% (in words on the page) | [R.S.47:287.12](https://legis.la.gov/legis/Law.aspx?d=101674) |
-| Corporate all-source subtraction | Up to $20,000, limited as instructed to positive modified income | [R.S.47:287.71(B)(9)](https://legis.la.gov/legis/Law.aspx?d=101718); [Schedule F line3f](https://dam.ldr.la.gov/taxforms/Cit620i-2025-revised%204-10-2026%20FINAL.pdf) |
+| C-corporation income rate, periods beginning 2025+ | 5.5% | [LDR rate](https://revenue.louisiana.gov/businesses/widely-used-tax-types/corporate-income-franchise-tax) |
+| Corporate all-source subtraction | Up to $20,000, limited as instructed to positive modified income | [Schedule F line3f](https://dam.ldr.la.gov/taxforms/Cit620i-2025-revised%204-10-2026%20FINAL.pdf) |
 | Franchise tax, periods beginning 2026+ | Repealed; earlier periods still due | [LDR corporate/franchise page](https://revenue.louisiana.gov/businesses/widely-used-tax-types/corporate-income-franchise-tax) |
 | Estimates trigger | $1,000 or more after credits | [CIT-620ESi2026](https://dam.ldr.la.gov/taxforms/CIT-620ESi-2026.pdf) |
 | Accepted PTE-election income | Separate 3% computation; not ordinary C-corporation rate | [2026 worksheet](https://dam.ldr.la.gov/taxforms/CIT-620ESi-2026.pdf) |
 
 ## Worked cases
 
+Both cases assume liability before the fourth month and no earlier payments or overpayments applied.
+
 ### All-Louisiana C corporation
 
-Assume $120,000 separate-entity federal net income before special deductions, including a $5,000 Louisiana income-tax deduction, and no other differences, allocation, NOLs or credits. Modified all-source income is $125,000; subtract $20,000 to get $105,000. All income is Louisiana, so tax is $5,775; four equal estimates are $1,443.75. Franchise tax for a period beginning 2026 is zero; that does not cancel an older balance.
+Assume $120,000 separate-entity federal net income before special deductions, including a $5,000 Louisiana income-tax deduction, and no other differences, allocation, NOLs or credits. Modified all-source income is $125,000; subtract $20,000 to get $105,000. All income is Louisiana, so tax is $5,775; four equal estimates are $1,443.75 before rounding. Franchise tax for a period beginning 2026 is zero; that does not cancel an older balance.
 
 ```oa-check
 name: LA C corporation reconciliation
@@ -97,9 +108,9 @@ Refer S/composite/PTE elections, NOLs, oil/gas and other special industries, rel
 
 ## Filing and payment
 
-The general corporate return/payment rule is the fifteenth day of the fifth month after year end, next business day for weekends/holidays. LDR describes a six-month filing extension with timely federal extension, while payment remains due originally. Use LaTAP and retain the account acknowledgment. [LDR corporate filing guidance](https://revenue.louisiana.gov/businesses/widely-used-tax-types/corporate-income-franchise-tax).
+Under the [2025 CIT-620 instructions](https://dam.ldr.la.gov/taxforms/Cit620i-2025-revised%204-10-2026%20FINAL.pdf), for the 2025 calendar year, file by May 15, 2026. A timely federal extension request and the return checkbox give a filing extension to November 16, 2026. Check documentation if the IRS denies the request. File electronically for absolute total assets of at least $250,000 and for an S composite return. The ordinary return and payment deadline is the fifteenth day of the fifth month after year end. For calendar 2026 this falls on Saturday, May 15, 2027. Under the next-business-day filing rule, plan for Monday, May 17, subject to holidays and final instructions. Confirm payment timing separately before assuming any shift. LDR describes a six-month filing extension with timely federal extension, while payment remains due originally. Use LaTAP and retain the account acknowledgment. [LDR corporate filing guidance](https://revenue.louisiana.gov/businesses/widely-used-tax-types/corporate-income-franchise-tax).
 
-The opened **2025-2026 filing cycle** CIT-620 instructions (revised April 2026) cover 2025 corporation income and limited 2026 S information periods. They map Schedule F federal/state reconciliation, Schedule B factor, Schedule D allocation/apportionment and Schedule H corporate tax, with no franchise schedule. They also identify the new annual S information/composite regime. Final calendar-2026 corporate forms/line numbers are a gap; do not file a 2025 income form as a 2026 C-corporation return. The older CIFT-620 name is retained only as a prior-form topic. [CIT-620 instructions](https://dam.ldr.la.gov/taxforms/Cit620i-2025-revised%204-10-2026%20FINAL.pdf).
+The opened **2025-2026 filing cycle** CIT-620 instructions (revised April 2026) cover 2025 corporation income and limited 2026 S information periods. They map Schedule F federal/state reconciliation, Schedule B factor, Schedule D allocation/apportionment and Schedule H corporate tax, with no franchise schedule. They also identify the new annual S information/composite regime. Final calendar-2026 corporate forms/line numbers are a gap; do not file a 2025 income form as a 2026 C-corporation return. LDR also uses the CIFT-620 label for amendments. Match the return to its period and report federal changes affecting Louisiana liability. [CIT-620 instructions](https://dam.ldr.la.gov/taxforms/Cit620i-2025-revised%204-10-2026%20FINAL.pdf).
 
 ## Completion checklist
 
@@ -109,14 +120,9 @@ Confirm period/entity and filing requirement, preserve separate-entity federal b
 
 | Source and reading scope | URL | Read on |
 | --- | --- | --- |
-| R.S.47:287.12; read for entire current rate and effective-date note. | https://legis.la.gov/legis/Law.aspx?d=101674 | 2026-11-13 |
-| R.S.47:287.71; read for all gross-income additions/subtractions and $20,000 subtraction. | https://legis.la.gov/legis/Law.aspx?d=101718 | 2026-11-13 |
-| R.S.47:287.73; read for entire disallowed/allowed deduction list and neighbours. | https://legis.la.gov/legis/Law.aspx?d=101719 | 2026-11-13 |
-| R.S.47:287.69; read for entire taxable-income/NOL definition. | https://legis.la.gov/legis/Law.aspx?d=101716 | 2026-11-13 |
-| R.S.47:287.95; read for industry ratios and market sourcing in (L), including oil/gas exceptions. | https://legis.la.gov/legis/Law.aspx?d=101753 | 2026-11-13 |
-| R.S.47:287.732; read for current S entity/shareholder/information return and basis/distribution boundaries. | https://legis.la.gov/legis/Law.aspx?d=101720 | 2026-11-13 |
-| LDR corporate/franchise page; read for rate/repeal, filing/payment, extension and estimates. | https://revenue.louisiana.gov/businesses/widely-used-tax-types/corporate-income-franchise-tax | 2026-11-13 |
-| CIT-620 instructions revised April 2026; read for entity filing, S2026 transition, federal/state Schedule F, allocation/factor and $20,000 limitation; 2025-2026 filing cycle. | https://dam.ldr.la.gov/taxforms/Cit620i-2025-revised%204-10-2026%20FINAL.pdf | 2026-11-13 |
-| CIT-620ESi2026; read for both pages including threshold, rates, revised estimate and dated installment table. | https://dam.ldr.la.gov/taxforms/CIT-620ESi-2026.pdf | 2026-11-13 |
+| R.S.47:287.73; federal NOL, state income tax and dividends-received exclusions. | https://legis.la.gov/legis/Law.aspx?d=101719 | 2026-12-19 |
+| LDR corporate/franchise page; read for rate/repeal, filing/payment, extension and estimates. | https://revenue.louisiana.gov/businesses/widely-used-tax-types/corporate-income-franchise-tax | 2026-12-19 |
+| CIT-620 instructions revised April 2026; read for entity filing, S2026 transition, federal/state Schedule F, allocation/factor and $20,000 limitation; 2025-2026 filing cycle. | https://dam.ldr.la.gov/taxforms/Cit620i-2025-revised%204-10-2026%20FINAL.pdf | 2026-12-19 |
+| CIT-620ESi2026; read for both pages including threshold, rates, revised estimate and dated installment table. | https://dam.ldr.la.gov/taxforms/CIT-620ESi-2026.pdf | 2026-12-19 |
 
 Not yet confirmed: final calendar-2026 CIT-620 C-corporation return line numbers, state NOL vintage/limitation computations, PTE/composite election details, asset-election adjustments, credit-specific computations and specialized apportionment rules. Coverage is partial for these facts; no corporate/franchise absence is inferred from repeal of franchise tax.
