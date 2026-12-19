@@ -19,11 +19,11 @@ type: filing-howto
 
 ## Scope
 
-For Pakistan business individuals, freelancers and small businesses keeping records for tax years 2026 and 2027, prepare an evidence-backed receipts/expenses ledger and reconciliation for professional review. Income tax records are governed by [ITO s.174](https://download1.fbr.gov.pk/Docs/2026724177725705IncomeTaxOrdinanace2001.pdf); sales-tax records have separate requirements. This is bookkeeping support, not authority to submit a return.
+For Pakistan business individuals, freelancers and small businesses keeping records for tax years 2026 and 2027, prepare an evidence-backed receipts/expenses ledger and reconciliation for professional review. Income tax records are governed by [ITO s.174](https://download1.fbr.gov.pk/Docs/2026724177725705IncomeTaxOrdinanace2001.pdf); sales-tax records have separate requirements. This is bookkeeping support, not authority to submit a return. For 2027, use the linked 2026 Guides only to organise evidence. Refer rates, concessions, invoice rules and filing steps for review under the law and forms for the actual period.
 
 ## Ask the client first
 
-Obtain legal form, tax period, NTN and any federal/provincial registrations; all PKR and foreign-currency bank accounts; invoices, Upwork/Fiverr or other platform statements, refunds and fees; supplier bills, utilities/rent, equipment and subscriptions; prior returns, wealth statement and actual withholding certificates; and any pending assessment, appeal or other proceeding. For software, IT and IT-enabled service exports obtain each bank credit advice/e-PRC and evidence of both Pakistan Software Export Board registration and certification before using `pk-it-export-tax`.
+Obtain legal form, tax period, NTN and any federal/provincial registrations; all PKR and foreign-currency bank accounts; invoices, Upwork/Fiverr or other platform statements, refunds and fees; supplier bills, utilities/rent, equipment and subscriptions; prior returns, wealth statement and actual withholding certificates; and any pending assessment, appeal or other proceeding. For software, IT and IT-enabled service exports, match each bank credit advice or e-PRC to the invoice and the authorised dealer’s record of foreign exchange realisation. For the section 154A(1)(a) category, request evidence of both Pakistan Software Export Board registration and certification. Keep the receipt in the ledger even if either is missing. Use `pk-it-export-tax` for 2026 classification checks and refer 2027 receipts for period-specific review.
 
 ## The method, step by step
 
@@ -39,7 +39,7 @@ Obtain legal form, tax period, NTN and any federal/provincial registrations; all
 
 | Situation | Treatment and evidence boundary | Source |
 |---|---|---|
-| Unsupported deduction | The Commissioner may disallow or reduce a claim if the taxpayer cannot provide supporting evidence without reasonable cause. Check debits in trading, manufacturing, receipts and expenses, and profit and loss accounts | [s.174(2), (4)](https://download1.fbr.gov.pk/Docs/2026724177725705IncomeTaxOrdinanace2001.pdf) |
+| Unsupported deduction | If, without reasonable cause, the taxpayer cannot provide a receipt or other evidence of the transaction or circumstances supporting a deduction, the Commissioner may disallow or reduce it. For this section, a deduction means any debit to a trading, manufacturing, receipts and expenses, or profit and loss account | [s.174(2), (4)](https://download1.fbr.gov.pk/Docs/2026724177725705IncomeTaxOrdinanace2001.pdf) |
 | Business not sales-tax registered | Keep ordinary business invoices and NTN evidence; do not label an invoice as charging sales tax without the relevant registration and liability analysis | [ITO s.174](https://download1.fbr.gov.pk/Docs/2026724177725705IncomeTaxOrdinanace2001.pdf) |
 | Registered for federal goods or provincial services tax | Keep tax invoices and separate input/output records; load `pk-sales-tax-federal` or `pk-sales-tax-services` for that regime | [FBR sales-tax legislation register](https://fbr.gov.pk/Categ/Sales-Tax-Act-1990/301) |
 | IT export evidence missing | Keep the receipt visible; do not discard credit advices/e-PRCs or certify the concession | [s.154A](https://download1.fbr.gov.pk/Docs/2026724177725705IncomeTaxOrdinanace2001.pdf) |
