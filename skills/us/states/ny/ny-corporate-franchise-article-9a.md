@@ -52,7 +52,7 @@ For ordinary eligible corporations combine a unitary business with more than 50%
 
 ### Rates, bands and thresholds
 
-| NY receipts up to | Ordinary | Preferred | Source |
+| NY receipts up to | Ordinary tax amount | Preferred tax amount | Source |
 |---|---|---|---|
 | $100,000 | $25 | $19 | [CT-3](https://www.tax.ny.gov/forms/html-instructions/2026/ct/ct3i-2026.htm) |
 | $250,000 | $75 | $56 | [CT-3](https://www.tax.ny.gov/forms/html-instructions/2026/ct/ct3i-2026.htm) |
