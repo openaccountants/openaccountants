@@ -125,7 +125,7 @@ For example, a non-excluded borrower has ordinary pre-adjustment base EUR 2,000,
 
 The excess of minimum tax over the computed tax can be credited against tax in the next three periods. Only the part of that later tax above the minimum tax can absorb it (§ 46b(5)). The credit is lost on dissolution without liquidation, liquidation or bankruptcy (§ 46b(8)).
 
-**Depreciation from 2027.** Recheck buildings whose legal classification changes after 31 December 2026 under the new Building Act, except where § 52zzze applies. Apply required changes in method, group, period, annual rate or coefficient to existing assets as well. Leave deductions already taken intact ([§ 52zzzn](https://static.slov-lex.sk/static/SK/ZZ/2003/595/20270101.html)).
+**Depreciation from 2027.** Recheck buildings whose legal classification changes after 31 December 2026 under the new Building Act, except where § 52zzze applies. Keep the 31 March 2025 classification for proceedings begun and finally concluded under the former law and for buildings under the new Building Act whose character changed after that date within § 52zzze. Apply required changes in method, group, period, annual rate or coefficient to existing assets as well. Leave deductions already taken intact ([§ 52zzzn](https://static.slov-lex.sk/static/SK/ZZ/2003/595/20270101.html)).
 
 For periods **starting on or after 1 January 2027**, a company or cooperative with more than 49 employees can choose six-year straight-line depreciation for a qualifying group 6 building. It must own the building, have bought or built it, and meet classification 112 or 113. Each apartment must be at most 100 m² and at least 70% of the building must serve as housing for its own employees in an employment relationship.
 
@@ -143,7 +143,7 @@ Test every condition at period end. If any fails, use the ordinary group 6 perio
   - above EUR 5,000 up to EUR 16,600: quarterly, 1/4, by the end of each calendar quarter (or quarter of the fiscal year);
   - up to EUR 5,000: none, unless the tax office orders them.
   Until the deadline for the 2025 return, advances follow the last known tax, from the 2024 return (§ 42(7)). A company formed during the year (other than by merger or division) pays no advances in its first period (§ 42(4)). A company filing its first return pays no advances until that return is due, then makes up the advances that fell due by the end of the following month (§ 42(8)).
-- **Financial transaction tax.** Separate from CIT, Act No. 279/2024 Coll. taxes financial transactions. Its § 6 rates from 1 January 2026: 0.4%, at most EUR 40 per transaction; 0.8% on cash withdrawals; EUR 2 per payment card. This skill does not cover it beyond this pointer.
+- **Financial transaction tax.** Separate from CIT, Act No. 279/2024 Coll. taxes financial transactions. For 2026, § 6 caps the ordinary 0.4% charge at EUR 40 per transaction, including the § 5(2)(b) base. The separate § 5(2)(a) charge is 0.4% without that cap. Cash withdrawals carry 0.8% and taxable card use costs EUR 2 per card. Under Act 317/2026 Article II, the last ordinary monthly period is December 2027 and the last card period is calendar 2027. For § 9(3) recharges, use the month of payment, including set-off, for an underlying transaction executed by 31 December 2027. That month may fall later.
 
 **Current DPPO mapping for an ordinary company.** Use the actual form and its instructions together; row numbers are the printed fields, not account numbers.
 
@@ -167,6 +167,7 @@ From the Tax Procedure Code, Act No. 563/2009 Coll. (version in force from 1 Sep
 - **Tax understated in a return and raised by the tax office (§ 155(1)(f)).** 3 times the ECB main refinancing rate a year on the extra tax, at least 10% a year (§ 155(5)). The rate used is the one on the day the assessment is delivered (§ 155(7)). It runs daily from the day after the filing deadline, at least 1% of the extra tax and at most the extra tax (§ 155(2)). Paying the assessed amount within 15 days of delivery cuts the fine to two thirds (§ 155(17)).
 - **Correction by a supplementary return (§ 155(1)(g)).** The ECB rate a year on the increase, at least 3% a year. If the supplementary return follows the start of a tax audit: twice the ECB rate, at least 7% a year (§ 155(1)(h) and (5)).
 - **Late payment interest (§ 156(2)).** 4 times the ECB main rate in force on the day the arrears arise, at least 15% a year, daily, for at most four years. It applies to late tax and late advances; on a late advance it runs at most to the return deadline (§ 156(4)).
+- **From 23 December 2026.** The [ECB decision](https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html?date=20261217) raises the main refinancing rate to 2.90%. For ordinary arrears arising while that rate applies, four times 2.90% is 11.60%, so the 15% floor still applies. For an unpaid advance or instalment select the rate on the day after the due date.
 - **At the observed ECB rate.** The actual ECB/NBS history records 2.15% from 11 June 2025,2.40% from 17 June 2026 and 2.65% from 16 September 2026, observed through 27 October 2026. At 2.65%, 3 times is 7.95%, 2times5.3%, 1time2.65% and 4times10.6%, so the 10%/7%/3%/15% floors apply. Use the actual rate on the statutory assessment-delivery, supplementary-filing or arrears date above; a future filing or payment does not inherit today's rate.
 
 ## Cross-border points
@@ -353,6 +354,7 @@ expected:
 
 | Source | URL | Read on |
 |---|---|---|
+| ECB monetary policy decision of 17 December 2026, effective 23 December | https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html?date=20261217 | 2026-12-19 |
 | Act 317/2026 on employee housing and the first qualifying period | https://static.slov-lex.sk/pdf/SK/ZZ/2026/317/ZZ_2026_317_20270101.pdf | 2026-12-19 |
 | Income Tax Act, January 2027 version, §§ 15, 46b and 52zzzn to 52zzzo | https://static.slov-lex.sk/static/SK/ZZ/2003/595/20270101.html | 2026-12-19 |
 | Financial Administration, low-capitalisation FAQ5: negative accounting EBITDA disallows covered costs in full | https://podpora.financnasprava.sk/663968-Pravidl%C3%A1-n%C3%ADzkej-kapitaliz%C3%A1cie- | 2026-10-27 |
@@ -375,6 +377,6 @@ expected:
 The current form and matching instructions are verified from the actual Ministry packages above. The [31 December 2026 Income Tax Act text](https://static.slov-lex.sk/static/SK/ZZ/2003/595/20261231.html) was compared with the earlier 2026 text: the corporate provisions used here are unchanged. Its §52zzzm directs the specified new §9/§11 rules to 2027 returns; the fact a2026 return is filed in 2027 does not itself move it to those rules. Future ECB rates still require the actual statutory reference date.
 
 
-Not yet confirmed: the ECB main refinancing rate for any date after this read (it sets penalty and late-interest floors); use the rate in force on the statutory reference date.
+Not yet confirmed: any further ECB change after the announced 23 December 2026 adjustment (it sets penalty and late-interest floors); use the rate in force on the statutory reference date.
 
 > Contributed by Michael Cutajar.
