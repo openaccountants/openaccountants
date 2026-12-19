@@ -44,6 +44,8 @@ The named current domestic title, base, overlap, component and accident-year dep
 
 ## Rates, bands and thresholds
 
+**From 1 January 2027.** The minimum wage rises to **PLN 4,950**. The separate minimum hourly rate for contracts it covers rises to **PLN 32.30** ([2027 regulation, §§ 1–3](https://eli.gov.pl/api/acts/DU/2026/1213/text.pdf)). For 2027 the annual ceiling on the pension and disability contribution base is **PLN 300,990**, based on forecast average pay of PLN 10,033 ([ministerial notice](https://monitorpolski.gov.pl/M2026000109801.pdf)). Keep the 2026 figures for the examples below.
+
 | Item | Rate or amount | Year | Source |
 |---|---|---|---|
 | Standard costs, zlecenie and dzieło (art. 13 pkt 8) | 20% of revenue after the contractor's social contributions withheld that month | 2026 | [PIT Act art. 22 ust. 9 pkt 4](https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf) |
@@ -242,6 +244,8 @@ Historical dates below are preserved. The earlier assertions that all later amen
 
 | Source | URL | Read on |
 |---|---|---|
+| 2027 minimum pay, Dz.U. 2026 poz. 1213 §§ 1–3 | https://eli.gov.pl/api/acts/DU/2026/1213/text.pdf | 2026-12-19 |
+| 2027 annual pension and disability base limit, M.P. 2026 poz. 1098 | https://monitorpolski.gov.pl/M2026000109801.pdf | 2026-12-19 |
 | PIT Act, consolidated text Dz.U. 2026 poz. 592. Read for art. 10, 13 pkt 7 and 8, 21 ust. 1 pkt 148 (PLN 85,528), 22 ust. 9 and 9a (20%, 50%, PLN 120,000, PLN 250), 26, 27, 29 (20%), 30 ust. 1 pkt 5a (PLN 200, 12%), 31b, 32, 41 ust. 1 and 2 (12% advance), 42, 42g, 44, 45, 45ba | https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf | 2026-11-14 |
 | Sejm ELI references for the PIT Act. Read for the list of amendments after the consolidated text (poz. 779, 846, 1079, 1098, 1123, 1287, 1347, 1354, 1371; none touch the articles used; no newer amendment listed) | https://api.sejm.gov.pl/eli/acts/DU/1991/350/references | 2026-11-14 |
 | ZUS Act, consolidated text Dz.U. 2026 poz. 199. Read for art. 6, 8, 9, 11 to 13, 16 (1.5% and 6.5% disability split), 18, 18a, 18c, 19, 22 (19.52%, 2.45%) to 24, 36, 47, 98 | https://api.sejm.gov.pl/eli/acts/DU/2026/199/text.pdf | 2026-11-14 |
