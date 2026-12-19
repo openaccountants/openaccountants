@@ -9,10 +9,10 @@ description: >
   lines (territorial source rules, simplified regime eligibility, substance). Trigger
   phrases include reduce tax Costa Rica, planificacion fiscal, persona fisica o sociedad,
   PYME tramos and regimen simplificado.
-version: "1.1"
+version: "1.2"
 jurisdiction: CR
 tax_year: 2026
-last_updated: 2026-11-14
+last_updated: 2026-12-19
 category: tax-optimization
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
@@ -28,7 +28,9 @@ type: decision
 
 Self-employed individuals and owner-managed businesses in Costa Rica choosing how to structure income in 2026. The tables are owned by [costa-rica-income-tax](costa-rica-income-tax.md); this skill compares options.
 
-Red lines: Costa Rica taxes Costa Rican-source income, so only genuinely foreign-source income is outside scope, and relabelling local income is not planning; the Regimen de Tributacion Simplificada needs its eligibility limits checked before electing; any structure needs real substance.
+Check the source of each receipt and document actual activity and substance. Hold any simplified-regime election until its eligibility limits have been confirmed.
+
+**Period and assumptions.** Use the 2026 tables only for that year. Do not carry them into 2027. The individual examples assume no salary, no other income and no special relief. The company examples assume ordinary taxation without incentives. For mixed salary and business income, identify how much of the non-taxable amount was used against salary before computing business tax. Do not grant the full allowance twice. Hold the mixed calculation and any family credit until the current entitlement and allocation are established. [Hacienda, questions 4–5](https://www.hacienda.go.cr/docs/ElementosAConsiderarEnLaDeclaracion.pdf).
 
 ## Rates, bands and thresholds
 
@@ -42,19 +44,19 @@ Red lines: Costa Rica taxes Costa Rican-source income, so only genuinely foreign
 
 ## The base
 
-Individuals: renta neta of the activity on the annual table, less credits. Small companies: renta neta on the 5% to 20% table if the period's gross income is not above CRC 119,174,000; otherwise the general corporate rate (see Not yet confirmed). Profit taken out of a company bears a further tax on distribution, not computed here.
+Apply each marginal bracket to annual net business income. For individuals subtract only eligible credits. For a company test gross income first. Above CRC 119,174,000 the small table is unavailable. Hold the general rate and any tax on distributing profits separately.
 
 ## Deadlines and filing
 
-Annual returns (forms 101 and 102) in TRIBU-CR by mid-March of the following year (16 March 2026 for period 2025, Hacienda CP-11-2026).
+For 2025, individuals filed form 101 and legal persons form 102 through TRIBU-CR OVi. Filing and payment were due 16 March 2026 (CP-11-2026). For the ordinary year ending 31 December 2026, the filing and payment rule gives **15 March 2027** (two months and 15 calendar days after closing). Confirm any special period or extension separately. [Hacienda, filing and payment](https://www.hacienda.go.cr/docs/GeneralidsImpuestoUtilidades.pdf).
 
 ## Penalties and interest
 
-Late filing: half a salario base (CRC 231,100); late payment 1% a month up to 20% (Hacienda 2026 summary). Misreporting source or splitting a business artificially exposes the taxpayer to adjustments and fines.
+For 2026 a late self-assessment attracts half a salario base (CRC 231,100) before reductions. Late payment incurs 1% per month or fraction on unpaid tax, capped at 20%, without reduction. Do not apply 2026 fine amounts to a 2027 default. Keep source records and do not split a business artificially.
 
 ## Cross-border points
 
-Territorial basis: income from Costa Rican sources. Confirm the source of any foreign client income before excluding it; payments abroad bear the remittance tax (not covered).
+Check where the service was performed, property located or capital used. A foreign client or account alone does not establish foreign source. Hold foreign passive income, distribution tax, outbound remittance tax and treaty outcomes until their separate rules are verified. [Hacienda, source rules](https://www.hacienda.go.cr/docs/GeneralidsImpuestoUtilidades.pdf).
 
 ## Two worked examples that recompute
 
@@ -78,7 +80,7 @@ expected:
 
 ### Example 2: the CRC 119,174,000 gross income cliff
 
-A company with renta neta CRC 20,000,000 pays CRC 2,735,150 on the small table while its gross income stays at or below CRC 119,174,000. One colón more of gross income moves the whole renta neta to the general 30% rate (Ley 7092 art. 15 a)): CRC 6,000,000 on the same CRC 20,000,000, CRC 3,264,850 more (derived). There is no blended computation. Watch gross income near the ceiling; do not split the business artificially to stay under it.
+A company with CRC 20,000,000 of net income pays CRC 2,735,150 on the small table if gross income stays at or below CRC 119,174,000. One colón more removes access to that table. **Conditional comparison only.** At an assumed 30% on all CRC 20,000,000 the result would be CRC 6,000,000, a difference of CRC 3,264,850. The general rate is on source hold. Do not use this illustration to file or recommend a structure.
 
 ```oa-check
 name: CR 2026 small company table at renta neta 20 million
@@ -104,10 +106,12 @@ expected:
 
 | Source | URL | Read on |
 | --- | --- | --- |
+| Hacienda, ordinary source, taxable base, filing and payment period | https://www.hacienda.go.cr/docs/GeneralidsImpuestoUtilidades.pdf | 2026-12-19 |
+| Hacienda, questions 4–5, salary overlap only. Earlier examples do not establish current deduction eligibility | https://www.hacienda.go.cr/docs/ElementosAConsiderarEnLaDeclaracion.pdf | 2026-12-19 |
 | Read for Hacienda, Tramos del impuesto sobre la renta 2026: lucrative activity and small legal person tables, credits | https://www.hacienda.go.cr/docs/TramosRenta2026.pdf | 2026-11-14 |
 | Read for Hacienda notice CP-11-2026: forms and the 16 March 2026 deadline | https://www.hacienda.go.cr/docs/CP11-2026.pdf | 2026-11-14 |
 | Read for Hacienda, Infracciones y sanciones administrativas mas relevantes (2026) | https://www.hacienda.go.cr/docs/InfraccionesYSancionesAdministrativasMasRelevantes.pdf | 2026-11-14 |
 
-The general corporate rate is 30% of renta neta for a legal person whose renta bruta exceeds CRC 119,174,000 (Ley 7092 art. 15 a), https://sinalevi.go.cr/ResultadosNormativa/Informacion?param1=10969&param2=148972&param3=1, read 2026-11-14); the company method is in [costa-rica-corporate-income-tax](costa-rica-corporate-income-tax.md).
+**Source hold.** The earlier 30% general rate above CRC 119,174,000 gross income is an unverified assumption. Do not calculate a liability from it. The [Ley 7092 art. 15(a) reference](https://sinalevi.go.cr/ResultadosNormativa/Informacion?param1=10969&param2=148972&param3=1) recorded on 14 November 2026 could not be confirmed. See [company method](costa-rica-corporate-income-tax.md) for scope.
 
-Not yet confirmed: the tax on distributed profits (15% in the old file); the Regimen de Tributacion Simplificada limits (the old file gave purchases up to about CRC 85,969,200, at most 5 employees, one establishment, assets up to 350 base salaries); PYME reliefs; the old file's "exempt up to about CRC 10,104,000" was wrong for 2026 (the 2026 not-subject amount is CRC 6,244,000).
+Not yet confirmed: the current distribution rate, PYME reliefs and simplified-regime limits. Do not rely on the earlier distribution assumption of 15% or the old simplified tests of about CRC 85,969,200 in purchases, at most 5 employees, one establishment and assets up to 350 base salaries. The former CRC 10,104,000 personal threshold is unusable for 2026. Use CRC 6,244,000 for the standalone annual business table.
