@@ -1,65 +1,56 @@
 ---
 name: australia-tax-optimization-2
-description: "Australian tax planning for 2026–27: compare deductions, structures, losses, capital expenditure and superannuation using dated legislation."
+description: "Route Australian tax planning to australia-tax-optimization, the rate card and the deductions guide for the requested income year."
 jurisdiction: AU
-last_updated: 2026-09-08
+tax_year: 2026
+tax_year_notes: "Use 2025-26 and 2026-27 material only for the period it covers. Check the application date of each reform."
+last_updated: 2026-12-13
+version: "2.0"
+category: tax-optimization
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 reviewed_by: "Ryan Duguid"
 reviewed_on: 2026-11-03
 tier: 1
 domain: tax-optimization
+type: router
+depends_on:
+  - australia-tax-optimization
+  - au-rates-2026-27
+  - au-deductions-offsets
 ---
 
-# Australia Tax Optimisation
+# Australian tax planning by income year
 
-## Australia Tax Optimisation
+## Scope and who this is for
 
-Compare lawful options using the taxpayer's circumstances, cash requirements and total tax cost. This guide covers 2026–27 planning, with sources checked on 8 September 2026. Keep historical calculations separate and check the application provisions of recent legislation.
+Use this entry to find the Australian planning method. For a 2026-27 forecast, start with the year on each rule. The main guide also contains 2025-26 examples.
 
-## Build the baseline
+## Ask the client first
 
-Record residency, entity structure, expected income, deductible expenditure, losses, assets, contributions and amounts already withheld or paid. Prepare the existing position before modelling a change. Compare cash available personally, cash retained in an entity, superannuation preserved for retirement, implementation costs and future tax on distributions.
+Record the income year, residency, entity, proposed transaction and dates. Gather income, expenses, losses, asset purchases, super contributions and cash needs. Establish what would happen if the client changed nothing.
 
-For a full-year Australian resident individual in 2026–27, basic income tax is:
+## The method, step by step
 
-**Resident income tax 2026–27**  _([ATO: resident income tax rates](https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents))_
+1. Load `australia-tax-optimization`. Use its comparison of structures, distributions and timing. Check personal services income, trust entitlements, who benefits, company loans and access to retained profits before comparing personal and business cash.
+2. Load `au-rates-2026-27` for the relevant year's income tax, super caps and related figures. Keep the main guide's earlier rate table and worked amounts out of later forecasts.
+3. Load `au-deductions-offsets` for work expenses, self-education, substantiation and the standard deduction. Reconcile overlapping expenses before comparing alternatives.
+4. For capital expenditure, check business use, GST credits, acquisition and first use. For losses, distinguish the individual activity tests from company continuity and carry-back rules. Match the choice and the application provisions to the year.
+5. Check fund receipt dates, prior contributions, unused caps and deduction notices. For investment property or a disposal, check the transaction dates and transitional provisions. Verify any proposed GST concession separately.
+6. Compare each option with the starting position. Show tax, costs, cash available now, money retained in the business or super and later tax separately. Record the source and period for each assumption.
 
-| Taxable income | Tax before Medicare levy and offsets |
-| --- | --- |
-| $0–$18,200 | Nil |
-| $18,201–$45,000 | 15% of the excess over $18,200 |
-| $45,001–$135,000 | $4,020 plus 30% of the excess over $45,000 |
-| $135,001–$190,000 | $31,020 plus 37% of the excess over $135,000 |
-| Above $190,000 | $51,370 plus 45% of the excess over $190,000 |
+## When to refuse or refer
 
-- **Adjustments and prior-year rates** — Apply Medicare levy, surcharge, offsets, study loan repayments and other adjustments separately. For comparison, the basic tax on $180,000 taxable income in 2025–26 is $47,938, before Medicare levy and offsets. Do not carry that year's rates into 2026–27.  _([ATO: resident income tax rates](https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents))_
+Do not calculate from this entry. Stop if a required guide is unavailable or the rule, effective date or eligibility is unclear. Identify the missing evidence. Refer unresolved questions about attribution, trust arrangements, elections or transitional rules before recommending an option. Refuse backdating, invented expenses or artificial timing.
 
-## Review deductions and the new standard deduction
+## Sources
 
-- **Actual expenses substantiation** — For actual expenses, establish the connection to assessable income, private use, capital treatment and substantiation. A receipt proves payment, without necessarily proving deductibility. Keep separate records for work travel, equipment, professional expenses and working from home. Use the method and rate applicable to the year, and avoid claiming the same cost under both a fixed rate and actual expenses.
-- **Standard deduction section 25-130** — For 2026–27, section 25-130 introduces a standard deduction for qualifying assessable labour income. It starts with the lesser of $1,000 and that income, then reduces by specified actual deductions, to a minimum of zero. It is not an extra $1,000 on top of all work expenses. Certain insurance premiums and trade, business or professional association memberships are excluded from that reduction. Check the statutory definition of labour income and the changed substantiation provisions.  _([ITAA 1997, section 25-130](https://www.ato.gov.au/law/view/document?docid=PAC/19970038/25-130))_
-- **Self-education $250 reduction** — The former $250 reduction for self-education expenses no longer applies to expenses incurred from 1 July 2022. The expense must still meet the deduction conditions, including its connection with current income-earning activities.  _([ATO: self-education expenses](https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim/education-training-and-seminars/self-education-expenses))_
+Check the application provisions as well as the commencement table.
 
-## Compare structures and distributions
+| Official source | Topics to check | Read on |
+|---|---|---|
+| [Treasury Laws Amendment (Tax Reform No. 1) Act 2026, schedules 1 to 4](https://www.legislation.gov.au/C2026A00049/asmade/2026-06-26/text/original/epub/OEBPS/document_1/document_1.html) | Capital gains, rental deductions, the working Australians tax offset and the standard deduction | 2026-12-13 |
+| [Treasury Laws Amendment (Tax Reform No. 2) Act 2026, schedules 1, 2 and 4](https://www.legislation.gov.au/C2026A00071/asmade/text) | Loss carry back, the asset write-off and rental amendments | 2026-12-13 |
 
-- **Incorporation and base rate entity** — Do not recommend incorporation from profit alone. Include company tax, personal tax on remuneration and distributions, superannuation, payroll obligations, administration and access to cash. Company money retained after tax is not the shareholder's after-tax spending money. Check base rate entity eligibility for the relevant year rather than assuming that all small companies pay the lower rate.
-- **Personal services income** — Test personal services income before relying on a company or trust to retain or distribute income from an individual's work. The PSI rules can attribute net income to the individual, subject to the personal services business and other exceptions.  _([ATO: TR 2022/3](https://www.ato.gov.au/law/view/view.htm?docid=TXR%2FTR20223%2FNAT%2FATO%2F00001))_
-- **Trusts and section 100A** — For trusts, inspect the deed, beneficiary eligibility, valid resolutions and who receives the economic benefit. Section 100A can alter present entitlement for tax purposes and expose the trustee to tax where a reimbursement agreement applies. It does not simply make every distribution to a lower-income beneficiary legally void. Do not backdate resolutions.  _([ATO: TR 2022/4](https://www.ato.gov.au/law/view/document?docid=TXR/TR20224/NAT/ATO/00001))_
-- **Division 7A** — Review private company payments, loans and debt forgiveness under Division 7A. Check loan documentation, deadlines, interest and minimum repayments before treating an advance as tax-free access to company profits.  _([ATO: Division 7A decision tool](https://www.ato.gov.au/calculators-and-tools/division-7a-calculator-and-decision-tool))_
-
-## Capital expenditure and losses
-
-- **Asset purchase and deductions** — Buy assets for a business need supported by cash flow. A deduction reduces taxable income; it does not reimburse the purchase price. Check total asset cost, business use, GST credits, installation date, exclusions and the depreciation regime before applying an immediate deduction.
-- **Instant asset write-off threshold** — The Treasury Laws Amendment (Tax Reform No. 2) Act 2026 was assented to on 26 August 2026. Its schedules commence on 1 October 2026. It legislates the ongoing $20,000 instant asset write-off threshold, with application provisions covering relevant first use or installation from 1 July 2026. Eligibility for simplified depreciation and its taxable-use rules still apply. AUD  _([2026 tax reform Act No. 2, Schedule 2](https://www.legislation.gov.au/C2026A00071/asmade/text))_
-- **Non-commercial business loss** — For a sole trader's non-commercial business loss, the ordinary test pathway requires both the statutory income requirement of less than $250,000 and one of the four activity tests. The tests cover assessable income, profits, real property and other assets. Exceptions and Commissioner discretion provide separate pathways. It is incorrect to defer a loss only when both income exceeds the threshold and all four tests fail.  _([ITAA 1997, section 35-10](https://www.ato.gov.au/law/view/document?docid=PAC/19970038/35-10))_
-- **Corporate loss carry-back** — Company carry-forward losses need continuity or business continuity analysis. The new corporate loss carry-back regime applies to assessments for income years starting on or after 1 July 2026, following its 1 October 2026 commencement. It permits eligible corporate tax entities that are not significant global entities to carry qualifying losses to either or both of the preceding two years, subject to choice, lodgement, tax liability, franking and integrity conditions. Do not use the former temporary regime's $5 billion turnover test.  _([2026 tax reform Act No. 2, Schedule 1](https://www.legislation.gov.au/C2026A00071/asmade/text))_
-
-## Superannuation and investment planning
-
-- **Concessional contribution cap** — The general concessional contribution cap is $32,500 in 2026–27, compared with $30,000 in 2025–26. Add contributions across funds, including employer and salary sacrifice contributions. Unused cap amounts from up to five earlier years can be available where total super balance was below $500,000 at the preceding 30 June. Check fund receipt dates and the actual unused amounts. AUD  _([ATO: concessional contributions cap](https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/concessional-contributions-cap))_
-- **Personal contribution deduction** — Before claiming a personal contribution deduction, establish eligibility and complete the required notice and acknowledgement process. Compare contributions tax, possible Division 293 tax, personal tax effects and preservation of the money. Do not equate a reduction in taxable income with an equal increase in accessible cash.  _([ATO: personal super contributions](https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/how-to-save-more-in-your-super/personal-super-contributions))_
-- **CGT and rental reforms** — Model capital gains and rental deductions for the actual transaction year. The 2026 reforms change CGT from 1 July 2027 and restrict excess residential rental deductions from 2027–28, with transitional rules and exceptions. The working Australians tax offset also starts from 2027–28, so do not include it in a 2026–27 forecast.  _([2026 tax reform Act No. 1](https://www.legislation.gov.au/C2026A00049/asmade/text), [subsequent amendments in Act No. 2](https://www.legislation.gov.au/C2026A00071/asmade/text))_
-- **GST treatment** — For GST, establish registration, creditable purpose and supporting invoices. Going-concern and margin-scheme treatment require their own conditions; neither is an automatic election that makes any business or property sale cheaper.
-- **Documentation and integrity** — Keep a dated comparison with assumptions, eligibility evidence, implementation deadlines and whole-year tax and cash effects. Do not fabricate expenses, defer already derived income by changing invoice dates, or assume a transaction is acceptable merely because its documents use a tax-effective label.
+Not yet confirmed: none for the routing steps. Verify the client's eligibility and effective dates in the detailed guides before giving advice.
 
 > Contributed by Ryan Duguid.
