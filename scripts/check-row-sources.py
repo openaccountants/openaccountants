@@ -1406,9 +1406,13 @@ def check_text(text, fetcher=fetch):
 
 def changed_files():
     base = os.environ.get("BASE_REF", "main")
-    out = subprocess.run(["git", "diff", "--name-only", "--diff-filter=AM", f"origin/{base}...HEAD", "--", "skills/"],
-                         capture_output=True, text=True).stdout.split()
-    return [f for f in out if f.endswith(".md") and not f.endswith("README.md")]
+    diff = subprocess.run(
+        ["git", "diff", "--name-only", "-z", "--diff-filter=AM", f"origin/{base}...HEAD", "--", "skills/"],
+        capture_output=True, text=True,
+    )
+    if diff.returncode:
+        raise SystemExit(f"Cannot determine changed Guides (git diff exited {diff.returncode}). {diff.stderr.strip()}")
+    return [f for f in diff.stdout.split("\0") if f.endswith(".md") and not f.endswith("README.md")]
 
 
 def main(argv):
