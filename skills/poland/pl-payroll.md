@@ -34,6 +34,8 @@ type: computation
 
 ## Rates, bands and thresholds
 
+**From 1 January 2027.** The minimum wage rises to **PLN 4,950**. The separate minimum hourly rate for contracts it covers rises to **PLN 32.30** ([2027 regulation, §§ 1–3](https://eli.gov.pl/api/acts/DU/2026/1213/text.pdf)). For 2027 the annual ceiling on the pension and disability contribution base is **PLN 300,990**, based on forecast average pay of PLN 10,033 ([ministerial notice](https://monitorpolski.gov.pl/M2026000109801.pdf)). Keep the 2026 figures for the examples below.
+
 The PIT amounts below require the associated eligibility and statement conditions. The separate FEP source hold remains under Sources.
 
 | Item | Rate or amount | Year | Source |
@@ -243,6 +245,8 @@ The advances are only prepayments. If the employee has other income or reliefs (
 
 | Source | URL | Read on |
 |---|---|---|
+| 2027 minimum pay, Dz.U. 2026 poz. 1213 §§ 1–3 | https://eli.gov.pl/api/acts/DU/2026/1213/text.pdf | 2026-12-19 |
+| 2027 annual pension and disability base limit, M.P. 2026 poz. 1098 | https://monitorpolski.gov.pl/M2026000109801.pdf | 2026-12-19 |
 | PIT Act, consolidated text Dz.U. 2026 poz. 592 (art. 21, 22, 27, 31a-32, 38, 39, 42g, 45ba) | https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000592 (text: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf) | 2026-10-23 |
 | PIT Act amendments after consolidation: Dz.U. 2026 poz. 779 and 846 (historical scope; selected current payer/cost dependencies assessed separately below) | https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000846 (text: https://api.sejm.gov.pl/eli/acts/DU/2026/846/text.pdf) | 2026-10-23 |
 | ZUS Act, consolidated text Dz.U. 2026 poz. 199 (art. 16-19, 22-24, 47, 98) | https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000199 (text: https://api.sejm.gov.pl/eli/acts/DU/2026/199/text.pdf) | 2026-10-23 |
