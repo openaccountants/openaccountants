@@ -1,10 +1,11 @@
 ---
 name: us-household-employment-schedule-h
-description: Work out a US household employer's 2026 federal employment taxes for a nanny, housekeeper, caregiver or other household employee, the USD 3,000 cash wage threshold for social security and Medicare, the USD 1,000 calendar quarter test for FUTA, the family-member exceptions, Schedule H (Form 1040), the EIN, and the Form W-2 and W-3 due 1 February 2027. Figures from IRS Pub. 926 (2026). Trigger on "nanny tax", "household employee", "Schedule H", "pay my housekeeper", "caregiver taxes", "babysitter W-2". Federal only.
+description: Work out a US household employer's 2026 federal employment taxes for a nanny, housekeeper, caregiver or other household employee, the USD 3,000 cash wage threshold for social security and Medicare, the USD 1,000 calendar quarter test for FUTA, the family-member exceptions, Schedule H (Form 1040), the EIN, and the Form W-2 and W-3 due 1 February 2027. Includes a separate 2027 payroll update from IRS Pub. 926. Trigger on "nanny tax", "household employee", "Schedule H", "pay my housekeeper", "caregiver taxes", "babysitter W-2". Federal only.
 version: "1.0"
 jurisdiction: US
 tax_year: 2026
-last_updated: 2026-11-13
+tax_year_notes: 2026 method and worked cases, with a separate 2027 payroll update.
+last_updated: 2026-12-19
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
 domain: payroll
@@ -46,22 +47,31 @@ Out of scope, and where it goes:
 
 | Item | Amount, 2026 | Source |
 | --- | --- | --- |
-| Cash wages to one household employee that trigger social security and Medicare | USD 3,000 | [IRS Pub. 926 (2026), Table 1](https://www.irs.gov/pub/irs-pdf/p926.pdf) |
-| Social security tax rate, employee and employer each | 6.2% | [IRS Pub. 15 (2026)](https://www.irs.gov/pub/irs-pdf/p15.pdf) |
-| Medicare tax rate, employee and employer each | 1.45% | [IRS Pub. 15 (2026)](https://www.irs.gov/pub/irs-pdf/p15.pdf) |
-| Combined social security and Medicare on cash wages | 15.3% | [IRS Pub. 926 (2026), Table 1](https://www.irs.gov/pub/irs-pdf/p926.pdf) |
-| Social security wage base | USD 184,500 | [IRS Pub. 15 (2026)](https://www.irs.gov/pub/irs-pdf/p15.pdf) |
-| Additional Medicare Tax withholding, employee only, on wages above | USD 200,000 | [IRS Pub. 926 (2026), Table 1 note](https://www.irs.gov/pub/irs-pdf/p926.pdf) |
-| FUTA test: total cash wages to household employees in any calendar quarter of 2025 or 2026 | USD 1,000 | [IRS Pub. 926 (2026), Table 1](https://www.irs.gov/pub/irs-pdf/p926.pdf) |
-| FUTA tax rate | 6.0% | [IRS Pub. 926 (2026), FUTA Tax](https://www.irs.gov/pub/irs-pdf/p926.pdf) |
-| Maximum credit against FUTA for state contributions | 5.4% | [IRS Pub. 926 (2026), FUTA Tax](https://www.irs.gov/pub/irs-pdf/p926.pdf) |
-| Net FUTA rate with the full credit | 0.6% | [IRS Pub. 926 (2026), FUTA Tax](https://www.irs.gov/pub/irs-pdf/p926.pdf) |
-| FUTA wage limit per employee | USD 7,000 | [IRS Pub. 926 (2026), FUTA wages](https://www.irs.gov/pub/irs-pdf/p926.pdf) |
-| Credit if state contributions are paid after 15 April 2027 | limited to 90% | [IRS Pub. 926 (2026), FUTA Tax](https://www.irs.gov/pub/irs-pdf/p926.pdf) |
-| Forms W-2 and W-3 for 2026 due | 1 February 2027 | [IRS Pub. 926 (2026), Table 2](https://www.irs.gov/pub/irs-pdf/p926.pdf) |
-| Schedule H with the 2026 return due | 15 April 2027 | [IRS Pub. 926 (2026), Table 2](https://www.irs.gov/pub/irs-pdf/p926.pdf) |
+| Cash wages to one household employee that trigger social security and Medicare | USD 3,000 | [IRS Pub. 926 (2026), Table 1](https://www.irs.gov/pub/irs-prior/p926--2026.pdf) |
+| Social security tax rate, employee and employer each | 6.2% | [IRS Pub. 926 (2026), What’s New](https://www.irs.gov/pub/irs-prior/p926--2026.pdf) |
+| Medicare tax rate, employee and employer each | 1.45% | [IRS Pub. 926 (2026), What’s New](https://www.irs.gov/pub/irs-prior/p926--2026.pdf) |
+| Combined social security and Medicare on covered wages through the social security cap | 15.3% | [IRS Pub. 926 (2026), Table 1](https://www.irs.gov/pub/irs-prior/p926--2026.pdf) |
+| Social security wage base | USD 184,500 | [IRS Pub. 926 (2026), What’s New](https://www.irs.gov/pub/irs-prior/p926--2026.pdf) |
+| Additional Medicare Tax withholding, employee only, on wages above | USD 200,000 | [IRS Pub. 926 (2026), Table 1 note](https://www.irs.gov/pub/irs-prior/p926--2026.pdf) |
+| FUTA test: total cash wages to household employees in any calendar quarter of 2025 or 2026 | USD 1,000 | [IRS Pub. 926 (2026), Table 1](https://www.irs.gov/pub/irs-prior/p926--2026.pdf) |
+| FUTA tax rate | 6.0% | [IRS Pub. 926 (2026), FUTA Tax](https://www.irs.gov/pub/irs-prior/p926--2026.pdf) |
+| Maximum credit against FUTA for state contributions | 5.4% | [IRS Pub. 926 (2026), FUTA Tax](https://www.irs.gov/pub/irs-prior/p926--2026.pdf) |
+| Net FUTA rate with the full credit | 0.6% | [IRS Pub. 926 (2026), FUTA Tax](https://www.irs.gov/pub/irs-prior/p926--2026.pdf) |
+| FUTA wage limit per employee | USD 7,000 | [IRS Pub. 926 (2026), FUTA wages](https://www.irs.gov/pub/irs-prior/p926--2026.pdf) |
+| Credit if state contributions are paid after 15 April 2027 | 90% of otherwise allowable credit on late contributions | [IRS Pub. 926 (2026), FUTA Tax](https://www.irs.gov/pub/irs-prior/p926--2026.pdf) |
+| Forms W-2 and W-3 for 2026 due | 1 February 2027 | [IRS Pub. 926 (2026), Table 2](https://www.irs.gov/pub/irs-prior/p926--2026.pdf) |
+| Schedule H with the 2026 return due | 15 April 2027 | [IRS Pub. 926 (2026), Table 2](https://www.irs.gov/pub/irs-prior/p926--2026.pdf) |
 
-The USD 3,000 threshold is set each year by the Social Security Administration; always take it from the current Pub. 926. The USD 1,000 FUTA test and the USD 7,000 limit are fixed.
+### Wages paid from 1 January 2027
+
+For an established household employee, first determine which wages count for each tax. Use [IRS Publication 926 for 2027](https://www.irs.gov/publications/p926) for these payments. The table above and the examples below use 2026 payments.
+
+- Apply the USD 3,100 annual cash test separately to each employee. Below it neither ordinary tax applies. Once reached, count the full year's covered cash wages from the first dollar. Each side pays 6.2% social security up to USD 192,300 and 1.45% Medicare without a cap. Withhold another 0.9% from the employee on Medicare wages above USD 200,000, starting in the crossing pay period through year end.
+- For FUTA, aggregate countable wages across employees in each calendar quarter of 2026 and 2027. If any quarter reaches USD 1,000, take the first USD 7,000 per employee paid in 2027. The employer pays 6% before a potential credit of up to 5.4%. Check the year's state reductions and contributions. For payments to the state after 18 April 2028 limit the corresponding credit to 90% of the otherwise allowable amount.
+- For each employee with at least USD 3,100 in social security and Medicare wages or federal income tax withheld, give W-2 copies B, C and 2 and send Copy A with W-3 to the SSA by 31 January 2028. If employment ends early and the employee requests the form, provide it within 30 days of the request or last wage payment, whichever is later.
+- On the ordinary Schedule H route, report those wages and any FUTA wages, including a FUTA-only case. File with the 2027 return by 18 April 2028 unless extended. Pay the balance by 18 April. Regular estimated payment dates are 15 April, 15 June and 15 September 2027 and 18 January 2028.
+
+### Apply the following steps to 2026 payments
 
 ### Step 1: is there a household employee?
 
@@ -71,12 +81,14 @@ The USD 3,000 threshold is set each year by the Social Security Administration; 
 
 2. Add the **cash wages** paid in 2026 to each household employee. Leave out wages to the client's spouse, child under 21, parent (unless the Pub. 926 exception for a parent caring for the client's young or disabled child applies), and an employee under 18 at any time in 2026 unless household work is their principal occupation (a student is not).
 3. If one employee's cash wages are USD 3,000 or more, all of that employee's cash wages are social security and Medicare wages (social security only up to USD 184,500). Below USD 3,000: none of them are.
-4. Tax = wages x 15.3%: the employer's 7.65% plus the employee's 7.65%. The client should withhold the employee's share if they expect to reach USD 3,000; if they pay it themselves instead, the amount they pay is extra wages for income tax (Form W-2 box 1) but not for social security and Medicare. Withhold the 0.9% Additional Medicare Tax only above USD 200,000 of wages to that employee.
+4. On covered wages, compute each share as 6.2% up to USD 184,500 plus 1.45% on all Medicare wages. Start withholding the employee share if expected to reach the annual threshold. If the employer funds that share, include it in W-2 box 1 and report the taxes in boxes 4 and 6. Exclude the added amount from social security, Medicare and FUTA wages. Withhold a further 0.9% from the employee alone on Medicare wages above USD 200,000, starting in the pay period crossing the threshold through year end.
 
 ### Step 3: FUTA (the USD 1,000 quarter test, all household employees together)
 
 5. If total cash wages to all household employees (again leaving out spouse, child under 21 and parent; the under-18 exception does not apply here) were USD 1,000 or more in any calendar quarter of 2025 or 2026, FUTA applies for 2026.
 6. FUTA wages are the first USD 7,000 of 2026 cash wages per employee. FUTA = FUTA wages x 6.0%, less the credit of up to 5.4% for state unemployment contributions paid on time: 0.6% net. The credit is lower in a credit reduction state (see the Schedule H instructions) and if state contributions are paid late. FUTA is never withheld from the employee.
+
+For 2026 calendar-year filers, [Schedule H instructions, line 23 and Worksheets 1 and 2](https://www.irs.gov/instructions/i1040sh) identify California alone. If contributions were late, first use Worksheet 1. Take the smaller of the late payments and the positive shortfall of line 19 below line 22. Add 90% of that smaller amount to line 19 and cap at line 22. Otherwise start with the smaller of lines 19 and 22 when using Worksheet 2. For California unemployment-covered wages, subtract 1.5% of the applicable FUTA taxable wages, excluding wages outside state unemployment tax. Floor the resulting line 23 credit at zero. Use the wages subject to California law, regardless of employer residence.
 
 ### Step 4: federal income tax withholding
 
@@ -85,10 +97,10 @@ The USD 3,000 threshold is set each year by the Social Security Administration; 
 ### Step 5: forms and payment
 
 8. **EIN:** needed for Schedule H and Form W-2 (Form SS-4 or online). A social security number cannot be used instead.
-9. **Form W-2:** give Copies B, C and 2 to each employee and send Copy A with Form W-3 to the SSA by 1 February 2027, if the employee's social security and Medicare wages were USD 3,000 or more or any federal income tax was withheld.
-10. **Schedule H (Form 1040):** file with the 2026 Form 1040 by 15 April 2027; the total goes to Schedule 2 and is paid with the income tax. If the client does not otherwise file a return, Schedule H is filed by itself.
-11. **Pay during the year** to avoid an estimated tax penalty: extra withholding from the client's own job (new Form W-4) or Form 1040-ES payments (15 April, 15 June, 15 September 2026, 15 January 2027).
-12. **Business owner option:** a client with a business payroll may instead include the household taxes on the business's Forms 941 (or 944) and 940. Source: [IRS Pub. 926 (2026)](https://www.irs.gov/pub/irs-pdf/p926.pdf).
+9. **Form W-2:** give Copies B, C and 2 to each qualifying employee and send Copy A with Form W-3 to the SSA by 1 February 2027, if the employee's social security and Medicare wages were USD 3,000 or more or any federal income tax was withheld. For an early departure and request, supply the form within 30 days of the request or last wage payment, whichever is later.
+10. **Schedule H (Form 1040):** on the household return route file if any employee has at least USD 3,000 in social security and Medicare wages, FUTA wages of any amount or wages from which federal income tax was withheld. Attach to Form 1040, or file separately when no return is required. File by 15 April 2027 unless extended and pay the balance by that date.
+11. **Pay during the year** to avoid an estimated tax penalty: extra withholding from the client's own job (new Form W-4) or Form 1040-ES payments (15 April, 15 June, 15 September 2026, 15 January 2027). The January payment is unnecessary if the 2026 Form 1040 or 1040-SR is filed and the balance paid by 1 February 2027.
+12. **Business owner option:** a client with a business payroll may instead include the household taxes on the business's Forms 941 (or 944) and 940. Source: [IRS Pub. 926 (2026)](https://www.irs.gov/pub/irs-prior/p926--2026.pdf).
 
 ## Boundary and exception table
 
@@ -103,16 +115,16 @@ The USD 3,000 threshold is set each year by the Social Security Administration; 
 | Meals and lodging at the home for the client's convenience | Not wages |
 | Employer pays the employee's share instead of withholding | Not social security and Medicare wages; it is income tax wages on Form W-2 |
 | Withheld, but wages end up below USD 3,000 | Repay the employee the amount withheld |
-| Client lives in a credit reduction state | FUTA credit is lower: use the Schedule H instructions |
+| Wages covered by California unemployment law | Apply Worksheet 2 to the relevant FUTA wages for 2026 |
 
 ### Defaults when a fact is missing
 
 | Missing fact | Default, and flag it |
 | --- | --- |
-| Wages by quarter | Assume the FUTA test is met if annual wages are USD 1,000 or more; ask |
-| Whether state unemployment was paid on time | Assume not paid; compute FUTA at 6.0% until shown, then reduce |
-| Whether the client withheld the employee share | Assume not withheld: the client owes both halves |
-| Worker's age or relationship | Treat as an unrelated adult |
+| Wages by quarter | Obtain quarterly totals for both years before deciding FUTA. An annual total of USD 1,000 alone is inconclusive. |
+| Whether state unemployment was paid on time | Obtain dates, amounts and state coverage before allowing a credit. Show gross FUTA separately. |
+| Whether the client withheld the employee share | Reconcile payslips and W-2 reporting before deciding how the share was paid. |
+| Age or relationship unknown | Obtain evidence before applying any wage exception or issuing a result. |
 
 ### Red flags to raise with the client
 
@@ -156,7 +168,7 @@ expected:
 
 **Case 2, a cleaner under the USD 3,000 line.** A single client pays a house cleaner USD 2,900 in 2026, of which USD 1,200 in April to June. The cleaner is an unrelated adult employee.
 
-Social security and Medicare: USD 2,900 is under USD 3,000, so none is due and no Form W-2 is needed (no income tax withheld). FUTA: USD 1,200 in one quarter meets the USD 1,000 test, so FUTA is due on USD 2,900 x 0.6% = USD 17.40, on Schedule H. If the client had paid USD 3,000 or more, USD 3,000 x 15.3% = USD 459 more would be due at the threshold.
+For the illustration assume full credit, no state credit reduction and no federal income tax withholding. Social security and Medicare: USD 2,900 is under USD 3,000, so none is due and no Form W-2 is needed (no income tax withheld). FUTA: USD 1,200 in one quarter meets the USD 1,000 test, so FUTA is due on USD 2,900 x 0.6% = USD 17.40, on Schedule H. If the client had paid USD 3,000 or more, USD 3,000 x 15.3% = USD 459 of combined social security and Medicare would be due at the threshold.
 
 ```oa-check
 name: Cleaner below the social security threshold, FUTA only (2026)
@@ -191,14 +203,14 @@ expected:
 
 ## Filing and payment
 
-Schedule H with the 2026 Form 1040, due **15 April 2027** (paid then, or during 2026 through withholding or estimated tax). Forms W-2 and W-3 to the SSA and the employee by **1 February 2027**. State unemployment contributions paid by **15 April 2027** to keep the full FUTA credit.
+For 2026, give qualifying employees Forms W-2 and send Copy A with W-3 to the SSA by **1 February 2027**, subject to the early request rule above. The usual Schedule H and payment date is **15 April 2027**. Check any filing extension and state credit limitations separately.
 
 ## Completion checklist
 
 - Employee status confirmed (control test) and family-member exceptions applied.
 - USD 3,000 test applied per employee; USD 1,000 quarter test applied to all household employees for 2025 and 2026.
-- Employee share withheld, or the employer-paid share added to Form W-2 box 1 only.
-- FUTA on the first USD 7,000 per employee, with the state credit only if state contributions were paid on time.
+- Employee share reconciled to W-2, including boxes 1, 4 and 6 where the employer pays it.
+- FUTA on up to USD 7,000 per employee, with late payments and California wages checked separately.
 - EIN obtained; Form W-2 and W-3 filed by 1 February 2027.
 - Schedule H attached to Form 1040; estimated tax or withholding adjusted.
 
@@ -206,8 +218,10 @@ Schedule H with the 2026 Form 1040, due **15 April 2027** (paid then, or during 
 
 | Source | URL | Read on |
 | --- | --- | --- |
-| IRS Pub. 926 (2026), Household Employer's Tax Guide. Read for What's New (USD 3,000 for 2026, 6.2%, 1.45%, USD 184,500), Table 1 (USD 3,000, 15.3%, USD 1,000 quarter test, 6%, USD 7,000), Table 2 (1 February 2027 and 15 April 2027), FUTA credit (5.4%, 0.6%, 90%), wages not counted, and the business-employer option. | https://www.irs.gov/pub/irs-pdf/p926.pdf | 2026-11-13 |
+| IRS Pub. 926 (2026), wage tests, rates, withholding, FUTA and calendar, pp. 1, 5–11 | https://www.irs.gov/pub/irs-prior/p926--2026.pdf | 2026-12-19 |
+| IRS Pub. 926 (2027), cash wages, both taxes, Table 2 and filing dates | https://www.irs.gov/publications/p926 | 2026-12-19 |
+| IRS Schedule H instructions (2026), credit reduction, line 23, Worksheets 1 and 2 and estimates | https://www.irs.gov/instructions/i1040sh | 2026-12-19 |
 | IRS Pub. 15 (2026). Read for the 6.2% and 1.45% rates and the USD 184,500 wage base. | https://www.irs.gov/pub/irs-pdf/p15.pdf | 2026-11-13 |
 | Schedule H (Form 1040). Read for the parts of the form (social security and Medicare, FUTA). | https://www.irs.gov/pub/irs-pdf/f1040sh.pdf | 2026-11-13 |
 
-Not yet confirmed: the 2026 Schedule H and its 2026 instructions were not yet published when read (the posted versions are for 2025), so Schedule H line numbers are not quoted and the 2026 credit reduction states are not listed.
+Not yet confirmed here are the credit reduction states for 2027. Do not carry the 2026 California result into 2027.
