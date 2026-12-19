@@ -173,26 +173,26 @@ expected:
 
 | Source | URL | Read on |
 | --- | --- | --- |
-| Federal Form 1040, AGI and QBI | https://www.irs.gov/pub/irs-pdf/f1040.pdf | 2026-12-19 |
-| Minnesota Laws 2026, chapter 121, section 256R.60 | https://www.revisor.mn.gov/laws/2026/0/Session%2BLaw/Chapter/121/ | 2026-12-19 |
-| State credit and Wisconsin exception | https://www.revenue.state.mn.us/taxes-paid-another-state-credit | 2026-12-19 |
-| Personal service income reciprocity | https://www.revenue.state.mn.us/reciprocity | 2026-12-19 |
-| Revenue 2026 rates and basic deductions | https://www.revenue.state.mn.us/press-release/2025-12-16/minnesota-income-tax-brackets-standard-deduction-and-dependent-exemption | 2026-12-19 |
-| Revenue 2027 timing and rates, see MFS correction above | https://www.revenue.state.mn.us/press-release/2026-12-15/minnesota-income-tax-brackets-standard-deduction-and-dependent-exemption | 2026-12-19 |
-| 2027 statutory inflation adjustments, pp. 1–3 | https://www.revenue.state.mn.us/sites/default/files/2026-12/inflation-adjusted-amounts-2027.pdf | 2026-12-19 |
-| Minnesota Laws 2026, chapter 128, articles 1 and 2 | https://www.revisor.mn.gov/laws/2026/0/128/ | 2026-12-19 |
-| Final 2025 M1 filing cycle | https://www.revenue.state.mn.us/sites/default/files/2026-10/m1-inst-25.pdf | 2026-12-19 |
-| 2026 M1 final draft dated December 2, planning only | https://www.revenue.state.mn.us/sites/default/files/2026-12/m1-inst-26_0.pdf | 2026-12-19 |
-| 2026 M1M additions and subtractions | https://www.revenue.state.mn.us/sites/default/files/2026-12/m1m-26_0.pdf | 2026-12-19 |
-| Revenue tax law changes | https://www.revenue.state.mn.us/tax-law-changes | 2026-12-19 |
-| Revenue bonus depreciation | https://www.revenue.state.mn.us/bonus-depreciation | 2026-12-19 |
-| Standard deduction | https://www.revisor.mn.gov/statutes/cite/290.0123 | 2026-12-19 |
-| Minnesota itemization | https://www.revenue.state.mn.us/minnesota-itemized-deductions | 2026-12-19 |
-| Itemized deductions and limitations | https://www.revisor.mn.gov/statutes/2026/cite/290.0122 | 2026-12-19 |
-| Dependent exemption | https://www.revisor.mn.gov/statutes/cite/290.0121 | 2026-12-19 |
-| Subtractions including Social Security | https://www.revisor.mn.gov/statutes/cite/290.0132 | 2026-12-19 |
-| Individual estimates statute | https://www.revisor.mn.gov/statutes/cite/289A.25 | 2026-12-19 |
-| Revenue individual estimates | https://www.revenue.state.mn.us/estimated-tax | 2026-12-19 |
-| Revenue penalties and interest | https://www.revenue.state.mn.us/penalties-and-interest-individuals | 2026-12-19 |
+| Federal Form 1040. Read for AGI and QBI on lines 11a and 13b. | https://www.irs.gov/pub/irs-pdf/f1040.pdf | 2026-12-19 |
+| Minnesota Laws 2026, chapter 121. Read for enactment of S.F. 4476 and section 256R.60. | https://www.revisor.mn.gov/laws/2026/0/Session%2BLaw/Chapter/121/ | 2026-12-19 |
+| Other-state credit. Read for the same-income test, Wisconsin and reciprocal withholding. | https://www.revenue.state.mn.us/taxes-paid-another-state-credit | 2026-12-19 |
+| Reciprocity. Read for monthly returns home and personal service income. | https://www.revenue.state.mn.us/reciprocity | 2026-12-19 |
+| 2026 rates. Read for the four schedules, base deductions and dependent amount. | https://www.revenue.state.mn.us/press-release/2025-12-16/minnesota-income-tax-brackets-standard-deduction-and-dependent-exemption | 2026-12-19 |
+| 2027 rates. Read for estimated payment timing, percentages and half-joint rule. See MFS correction above. | https://www.revenue.state.mn.us/press-release/2026-12-15/minnesota-income-tax-brackets-standard-deduction-and-dependent-exemption | 2026-12-19 |
+| 2027 inflation schedule. Read for sections 290.0121–290.0123, 290.0132 and 290.06 on pp. 1–3. | https://www.revenue.state.mn.us/sites/default/files/2026-12/inflation-adjusted-amounts-2027.pdf | 2026-12-19 |
+| Minnesota Laws 2026, chapter 128, articles 1 and 2. Read for education, gains, NIIT, bands and wage supplement sunset. | https://www.revisor.mn.gov/laws/2026/0/128/ | 2026-12-19 |
+| Final 2025 M1. Read for residency and filing, refund adjustments, credits, estimates and tax table. | https://www.revenue.state.mn.us/sites/default/files/2026-10/m1-inst-25.pdf | 2026-12-19 |
+| 2026 M1 final draft dated December 2. Read for planning worksheets, schedule names and provisional dates only. | https://www.revenue.state.mn.us/sites/default/files/2026-12/m1-inst-26_0.pdf | 2026-12-19 |
+| 2026 M1M. Read for bond adjustments, employer benefits, charity and Social Security worksheets. | https://www.revenue.state.mn.us/sites/default/files/2026-12/m1m-26_0.pdf | 2026-12-19 |
+| Revenue changes. Read for conformity, charity, care credit and the temporary wage subtraction. | https://www.revenue.state.mn.us/tax-law-changes | 2026-12-19 |
+| Bonus depreciation. Read for the section 168(n) exception, suspended losses and recovery after disposal. | https://www.revenue.state.mn.us/bonus-depreciation | 2026-12-19 |
+| Section 290.0123, subdivisions 1–6. Standard deduction restrictions and reductions. | https://www.revisor.mn.gov/statutes/cite/290.0123 | 2026-12-19 |
+| Minnesota itemization. Read for spouse coordination on separate returns. | https://www.revenue.state.mn.us/minnesota-itemized-deductions | 2026-12-19 |
+| Section 290.0122, subdivisions 2 and 4. Reduction exclusions and contribution floor. | https://www.revisor.mn.gov/statutes/2026/cite/290.0122 | 2026-12-19 |
+| Section 290.0121. Dependent eligibility and phased reduction by filing status. | https://www.revisor.mn.gov/statutes/cite/290.0121 | 2026-12-19 |
+| Section 290.0132, subdivisions 19, 20 and 26. Deduction choice, exemptions and benefit calculation. | https://www.revisor.mn.gov/statutes/cite/290.0132 | 2026-12-19 |
+| Section 289A.25, subdivisions 3–5. Individual payment dates and small-tax exception. | https://www.revisor.mn.gov/statutes/cite/289A.25 | 2026-12-19 |
+| Revenue individual estimates. Read for net amount owed, closed days and special payment rules. | https://www.revenue.state.mn.us/estimated-tax | 2026-12-19 |
+| Penalties and interest. Read for relief conditions, penalty bases and annual interest. | https://www.revenue.state.mn.us/penalties-and-interest-individuals | 2026-12-19 |
 
 Not yet confirmed: final 2026 and 2027 filing forms, exact return tables, annual credit and AMT/NIIT computations, detailed nonconformity outside the adjustments above, 2027 interest and the penalty relief boundary. Do not use a draft worksheet for filing.
