@@ -47,11 +47,11 @@ Key figures for payroll paid from 1 April 2026 to 31 March 2027. The detail and 
 | Earners' levy rate inside PAYE | 1.75% | GST-inclusive; on liable earnings up to the maximum | https://www.ird.govt.nz/income-tax/income-tax-for-individuals/acc-clients-and-carers/acc-earners-levy-rates |
 | Maximum liable earnings for the earners' levy | $156,641 | Per employee for the year | https://www.ird.govt.nz/income-tax/income-tax-for-individuals/acc-clients-and-carers/acc-earners-levy-rates |
 | Maximum annual earners' levy | $2,741.22 | Annual figure only, check exceptions below | https://www.ird.govt.nz/income-tax/income-tax-for-individuals/acc-clients-and-carers/acc-earners-levy-rates |
-| Annual income tax for M and ME, A from $1 to $15,600 | A x 10.5% | Annual tax cross-check only, before credits and ACC | https://www.ird.govt.nz/income-tax/income-tax-for-individuals/tax-codes-and-tax-rates-for-individuals/about-tax-codes |
-| Annual income tax, A from $15,601 to $53,500 | A x 17.5% - $1,092.00 | Annual tax cross-check only | https://www.ird.govt.nz/income-tax/income-tax-for-individuals/tax-codes-and-tax-rates-for-individuals/about-tax-codes |
-| Annual income tax, A from $53,501 to $78,100 | A x 30% - $7,779.50 | Annual tax cross-check only | https://www.ird.govt.nz/income-tax/income-tax-for-individuals/tax-codes-and-tax-rates-for-individuals/about-tax-codes |
-| Annual income tax, A from $78,101 to $180,000 | A x 33% - $10,122.50 | Annual tax cross-check only | https://www.ird.govt.nz/income-tax/income-tax-for-individuals/tax-codes-and-tax-rates-for-individuals/about-tax-codes |
-| Annual income tax, A over $180,000 | A x 39% - $20,922.50 | Annual tax cross-check only | https://www.ird.govt.nz/income-tax/income-tax-for-individuals/tax-codes-and-tax-rates-for-individuals/about-tax-codes |
+| Up to $15,600 | 10.5% | Marginal income tax on this slice before credits and ACC | https://www.ird.govt.nz/income-tax/income-tax-for-individuals/tax-codes-and-tax-rates-for-individuals/about-tax-codes |
+| $15,601 to $53,500 | 17.5% | Marginal income tax on this slice before credits and ACC | https://www.ird.govt.nz/income-tax/income-tax-for-individuals/tax-codes-and-tax-rates-for-individuals/about-tax-codes |
+| $53,501 to $78,100 | 30% | Marginal income tax on this slice before credits and ACC | https://www.ird.govt.nz/income-tax/income-tax-for-individuals/tax-codes-and-tax-rates-for-individuals/about-tax-codes |
+| $78,101 to $180,000 | 33% | Marginal income tax on this slice before credits and ACC | https://www.ird.govt.nz/income-tax/income-tax-for-individuals/tax-codes-and-tax-rates-for-individuals/about-tax-codes |
+| Above $180,000 | 39% | Marginal income tax on this slice before credits and ACC | https://www.ird.govt.nz/income-tax/income-tax-for-individuals/tax-codes-and-tax-rates-for-individuals/about-tax-codes |
 | NSW code | 10.5% plus the 1.75% earners' levy | Confirmed recognised seasonal employment | https://www.ird.govt.nz/-/media/project/ir/home/documents/forms-and-guides/ir300---ir399/ir335/ir335.pdf?modified=20250811232131 |
 | Student-loan annual repayment threshold | $24,128 | Annual reference only. Use period thresholds on main SL pay | https://www.ird.govt.nz/-/media/project/ir/home/documents/forms-and-guides/ir300---ir399/ir335/ir335.pdf?modified=20250811232131 |
 | Student-loan deduction rate | 12% of pay over the period threshold | Weekly threshold $464, fortnightly $928 | https://www.ird.govt.nz/-/media/project/ir/home/documents/forms-and-guides/ir300---ir399/ir335/ir335.pdf?modified=20250811232131 |
@@ -79,15 +79,15 @@ The employee earners’ levy is part of PAYE. Use the [IRD levy table](https://w
 Use only one main code at a time. For M, M SL, ME or ME SL, start with the actual period and include taxable allowances and regular single-period bonuses. Use [IR340 pp 3–4](https://www.ird.govt.nz/-/media/project/ir/home/documents/forms-and-guides/ir300---ir399/ir340/ir340-apr-2026.pdf?modified=20260323203256) or [IR341 p 3](https://www.ird.govt.nz/-/media/project/ir/home/documents/forms-and-guides/ir300---ir399/ir341/ir341-apr-2026.pdf?modified=20260323203458) as applicable. Keep student loans separate from PAYE.
 
 1. For an **annual tax cross-check only**, assume consistent period pay for 52 weeks, 26 fortnights, 13 four-week periods or 12 months. Case 1 multiplies pay including cents and drops annual cents to obtain A. This is a comparison assumption, not a payroll rounding instruction.
-2. For whole-dollar A, the following equivalents of the [IRD marginal tax bands](https://www.ird.govt.nz/income-tax/income-tax-for-individuals/tax-codes-and-tax-rates-for-individuals/about-tax-codes) give annual tax before credit and ACC. Each offset preserves tax accumulated through the lower bands.
+2. For whole-dollar A, the following equivalents of the [IRD marginal tax bands](https://www.ird.govt.nz/income-tax/income-tax-for-individuals/tax-codes-and-tax-rates-for-individuals/about-tax-codes) give annual tax before credit and ACC. Each offset preserves tax accumulated through the lower bands. Start at zero and add the previous threshold multiplied by the increase in the marginal rate. For example, the first offset is $15,600 × (17.5% − 10.5%) = $1,092. The next is $1,092 + $53,500 × (30% − 17.5%) = $7,779.50.
 
 | Whole-dollar annual income A | Annual income tax | Source |
 |---|---|---|
 | $1 to $15,600 | A × 10.5% | https://www.ird.govt.nz/income-tax/income-tax-for-individuals/tax-codes-and-tax-rates-for-individuals/about-tax-codes |
-| $15,601 to $53,500 | A × 17.5% − $1,092.00 | https://www.ird.govt.nz/income-tax/income-tax-for-individuals/tax-codes-and-tax-rates-for-individuals/about-tax-codes |
-| $53,501 to $78,100 | A × 30% − $7,779.50 | https://www.ird.govt.nz/income-tax/income-tax-for-individuals/tax-codes-and-tax-rates-for-individuals/about-tax-codes |
-| $78,101 to $180,000 | A × 33% − $10,122.50 | https://www.ird.govt.nz/income-tax/income-tax-for-individuals/tax-codes-and-tax-rates-for-individuals/about-tax-codes |
-| Above $180,000 | A × 39% − $20,922.50 | https://www.ird.govt.nz/income-tax/income-tax-for-individuals/tax-codes-and-tax-rates-for-individuals/about-tax-codes |
+| $15,601 to $53,500 | A × 17.5% − $1,092.00 (computed offset) | https://www.ird.govt.nz/income-tax/income-tax-for-individuals/tax-codes-and-tax-rates-for-individuals/about-tax-codes |
+| $53,501 to $78,100 | A × 30% − $7,779.50 (computed offset) | https://www.ird.govt.nz/income-tax/income-tax-for-individuals/tax-codes-and-tax-rates-for-individuals/about-tax-codes |
+| $78,101 to $180,000 | A × 33% − $10,122.50 (computed offset) | https://www.ird.govt.nz/income-tax/income-tax-for-individuals/tax-codes-and-tax-rates-for-individuals/about-tax-codes |
+| Above $180,000 | A × 39% − $20,922.50 (computed offset) | https://www.ird.govt.nz/income-tax/income-tax-for-individuals/tax-codes-and-tax-rates-for-individuals/about-tax-codes |
 
 3. Keep the employee levy inside PAYE. For an ordinary annual illustration at or above the 2026–27 cap use the published $2,741.22 maximum. Use the actual period table for payroll.
 4. For a fully qualifying year the [independent earner tax credit (IETC)](https://www.ird.govt.nz/income-tax/income-tax-for-individuals/individual-tax-credits/independent-earner-tax-credit-ietc) is at most $520. Between $24,000 and $66,000 it is $10 weekly. Above $66,000 subtract 13 cents per dollar of excess, reaching zero at $70,000. Exclude losses brought forward when testing income. Check the actual months of eligibility.
