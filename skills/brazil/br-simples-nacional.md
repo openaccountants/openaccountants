@@ -11,11 +11,11 @@ description: >
   treatment from enacted future MEI changes and the separate 2027 regular IBS/CBS
   election. Load br-indirect-tax for ordinary local tax calculations and brazil-vat for
   federal consumption taxes and the reform transition.
-version: 3.2
+version: 3.3
 jurisdiction: BR
 tax_year: 2026
-last_updated: 2026-11-26
-source_checked: 2026-11-26
+last_updated: 2026-12-08
+source_checked: 2026-12-08
 category: international
 type: situation-rules
 domain: tax
@@ -25,7 +25,7 @@ depends_on:
   - income-tax-workflow-base
 ---
 
-# Brazil Simples Nacional and MEI v3.2
+# Brazil Simples Nacional and MEI v3.3
 
 > **General reference only.** This Guide is general tax/accounting reference material for AI-assisted workflows. It has not been reviewed for any specific person's facts, documents, elections, deadlines, residency, filing status, or local procedures. Do not rely on it to file, pay, amend, or take a tax position without review by a qualified professional in the relevant jurisdiction.
 
@@ -134,6 +134,28 @@ AnnexIV employer CPP remains outside DAS; other ordinary annexes include CPP sub
 3. In2026, the irrevocable annual cash option changes the monthly base to receipts; earned revenue still governs limits and rates. Keep receivable records and compulsory inclusions on closing, returning to accrual, exclusion or local impediment; outstanding installments must otherwise enter by the last month of the following calendar year. **The December2026 transition overrides continued deferral:** include all outstanding amounts for supplies made through31December2026, including installments not yet due. Later receipt is not taxed again; subsequent return/cancellation/unwinding adjusts the original PA. From1January2027 accrual is mandatory; no November2026 cash election is required for2027. [CGSN140 arts.19–20](https://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=92278); [CGSN196 art.1, art.144-C; art.8](https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/154694); [CGSN190 art.1, art.16](https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/152832); [PGDAS§5](https://www8.receita.fazenda.gov.br/SimplesNacional/Arquivos/manual/MANUAL_PGDAS-D_2018_V4.pdf).
 4. **Effective rate=(RBT12×nominal−deduction)/RBT12.** Apply it to each segregated monthly base with the actual tax allocations. In2026 ISS is capped at5%, excess allocated proportionately to the same-band federal taxes. Sixth-band local-tax percentages can instead use the fifth-band formula before local impediment takes effect. The total annex rate is not an ISS rate or an input credit. [CGSN140 arts.21–24](https://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=92278); [LC123 art.23](https://www2.camara.leg.br/legin/fed/leicom/2006/leicomplementar-123-14-dezembro-2006-548099-normaatualizada-pl.html).
 5. Separate activity, domestic/export, ISS location/retention, ST/monophase, immunity and supported relief. Removing one component does not remove revenue from the other components; a substituted trader differs from the substituting seller. Fixed local taxation requires its own law. Imports, specified ICMS, retained/imported ISS, AnnexIV CPP and other art.13§1 items remain outside DAS. Retain a tax-by-tax reconciliation and separate payment proof. [LC123 arts.13§1,18§4](https://www2.camara.leg.br/legin/fed/leicom/2006/leicomplementar-123-14-dezembro-2006-548099-normaatualizada-pl.html); [PGDAS§§6.5–6.8](https://www8.receita.fazenda.gov.br/SimplesNacional/Arquivos/manual/MANUAL_PGDAS-D_2018_V4.pdf). For disputed local relief, suspension, disaster extension or special substitution: Check this point with one of our partner accountants.
+
+### Construction, rental and ISS withheld by the customer
+
+Use this **2026** method only for an eligible Simples optant whose ISS remains within Simples. First obtain the contract, actual supplies and separately supported prices, service month, opening date, municipality, customer status and NFS-e. Construction/engineering works, including subcontracts, within art.18§5-CI use **Annex IV**, with employer CPP outside DAS. A professional engineering service is not automatically a construction contract. [LC123 art.18§5-CI](https://www2.camara.leg.br/legin/fed/leicom/2006/leicomplementar-123-14-dezembro-2006-548099-normaatualizada-pl.html).
+
+Classify the revenue before splitting it. Genuine movable-property rental revenue uses **Annex III with its ISS component removed**: “locação de bens móveis, que serão tributadas na forma do Anexo III desta Lei Complementar, deduzida a parcela correspondente ao ISS”. This is a separate revenue category, not permission to deduct the contractor's equipment-rental costs from the construction service price or invent a rental allocation in a bundled contract. [LC123 art.18§4V](https://www2.camara.leg.br/legin/fed/leicom/2006/leicomplementar-123-14-dezembro-2006-548099-normaatualizada-pl.html); [LC116 art.7](https://www2.camara.leg.br/legin/fed/leicom/2003/leicomplementar-116-31-julho-2003-492028-normaatualizada-pl.html).
+
+**Scaffolding needs its own classification.** LC116 expressly lists “Cessão de andaimes, palcos, coberturas e outras estruturas de uso temporário” in **3.05**. Do not automatically put that listed service in the ISS-free movable-rental category because the invoice says rental. For a supply actually within3.05, ISS belongs at the installation location; construction within7.02 belongs where the work is executed, and7.05 repairs/conservation/reform at the relevant building, road or other property. A legal-entity recipient/intermediary, including an immune or exempt one, is responsible for ISS on those listed services. Apply the actual municipal collection procedure; an uncertain list item or disputed rental/service split remains uncalculated pending legal classification. [LC116 arts.1§4,3II–III,V,6§2II; list3.05,7.02,7.05](https://www2.camara.leg.br/legin/fed/leicom/2003/leicomplementar-116-31-julho-2003-492028-normaatualizada-pl.html).
+
+**Withholding is not automatically5%.** First establish lawful retention and the destination under LC116 art.3. For that established case, use the following LC123 rules; the total AnnexIV/DAS rate is not the ISS withholding rate. [LC123 art.21§4](https://www2.camara.leg.br/legin/fed/leicom/2006/leicomplementar-123-14-dezembro-2006-548099-normaatualizada-pl.html).
+
+| Established facts | ISS withholding treatment | Official source |
+|---|---|---|
+| Ordinary service after the opening month; correct rate stated on invoice | Use the company's **effective ISS rate for the month before the service**, stated on the fiscal document | [LC123 art.21§4I](https://www2.camara.leg.br/legin/fed/leicom/2006/leicomplementar-123-14-dezembro-2006-548099-normaatualizada-pl.html) |
+| Retained service in the company's opening month | Customer applies **2%**; if the rate actually assessed differs, provider pays the difference in the next month through the municipality's own payment document | [LC123 art.21§4II–III](https://www2.camara.leg.br/legin/fed/leicom/2006/leicomplementar-123-14-dezembro-2006-548099-normaatualizada-pl.html) |
+| ISS is assessed in fixed monthly amounts under Simples | No retention under this paragraph | [LC123 art.21§4IV](https://www2.camara.leg.br/legin/fed/leicom/2006/leicomplementar-123-14-dezembro-2006-548099-normaatualizada-pl.html) |
+| Invoice omits the rate required by I or II | Apply **5%**: “não informar a alíquota ... no documento fiscal” is the statutory trigger | [LC123 art.21§4V](https://www2.camara.leg.br/legin/fed/leicom/2006/leicomplementar-123-14-dezembro-2006-548099-normaatualizada-pl.html) |
+| Invoice states an ISS rate below the rate due | Provider remains liable for the difference, paid through the municipality's own document | [LC123 art.21§4VI](https://www2.camara.leg.br/legin/fed/leicom/2006/leicomplementar-123-14-dezembro-2006-548099-normaatualizada-pl.html) |
+
+Reconcile the fiscal document, withheld amount and **actual remittance**. Under VII, the amount **retained and properly paid** is definitive and that service revenue has no ISS collected again in Simples. Segregate the retained service revenue in PGDAS-D while retaining its other applicable DAS components; do not exclude the whole revenue or the whole DAS. AnnexIV employer CPP remains separate. A deduction on the customer's payment alone does not prove the withheld ISS was properly remitted. [LC123 arts.18§12,21§4VII](https://www2.camara.leg.br/legin/fed/leicom/2006/leicomplementar-123-14-dezembro-2006-548099-normaatualizada-pl.html). For a disputed mixed contract, scaffolding classification, materials deduction, municipal relief or a case where ISS has left Simples, do not use an assumed allocation or rate: Check this point with one of our partner accountants.
+
+**Mistakes to avoid, 2026-12-08:**5% is the missing-invoice-rate branch, not the standard retention for every construction invoice. A separate equipment-rental expense is not automatically separate rental revenue; scaffolding3.05 must not silently become an ISS-free lease. Zero-revenue ME/EPP periods still require monthly PGDAS-D transmission using the existing filing steps below.
 
 ### Factor R
 
@@ -287,6 +309,8 @@ Read dates below distinguish completed22November evidence reused for unchanged20
 | Source / operative scope read | Official URL | Read on |
 |---|---|---|
 | LC123: arts.3,13,16–18-C,18-F,19–20,38–38-B and2026 AnnexI–V; no claim of whole-act read | https://www2.camara.leg.br/legin/fed/leicom/2006/leicomplementar-123-14-dezembro-2006-548099-normaatualizada-pl.html |2026-11-22|
+| LC123: additional art.18§4V/§5-CI and art.21§4I–VII construction/rental/ISS-retention context; unchanged annex tables and earlier read scopes reused | https://www2.camara.leg.br/legin/fed/leicom/2006/leicomplementar-123-14-dezembro-2006-548099-normaatualizada-pl.html |2026-12-08|
+| LC116: arts.1,3II–III,V,5–7 and list3.05,7.02,7.05; no complete municipal code or court-classification read | https://www2.camara.leg.br/legin/fed/leicom/2003/leicomplementar-116-31-julho-2003-492028-normaatualizada-pl.html |2026-12-08|
 | LC238: operative arts.1–10, later ceiling commencement/budget condition; individual remission referred | https://www2.camara.leg.br/legin/fed/leicom/2026/leicomplementar-238-21-outubro-2026-800071-publicacaooriginal-181678-pl.html |2026-11-22|
 | Decree12797: complete arts.1–2,2026 wage | https://www2.camara.leg.br/legin/fed/decret/2025/decreto-12797-23-dezembro-2025-798569-publicacaooriginal-177587-pe.html |2026-11-22|
 | Lei8212: art.21 contribution; not a complete payroll read | https://www2.camara.leg.br/legin/fed/lei/1991/lei-8212-24-julho-1991-363647-normaatualizada-pl.html |2026-11-22|

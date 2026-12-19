@@ -12,34 +12,36 @@ description: >
   bookkeeping, monthly close, trial balance, payroll-tax reconciliation,
   sales-tax clearing, or agency-control questions. It does not prepare returns
   or give legal advice.
-version: 0.1
+version: 1.0
 jurisdiction: US-CA
 tax_year: 2026
-last_updated: 2026-09-21
+last_updated: 2026-12-04
 depends_on:
   - bookkeeping-workflow-base
 category: bookkeeping
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
-reviewed_by: "DeFiAccountant21"
-reviewed_on: 2026-11-03
+reviewed_by: "Raz Gasparyan"
+reviewed_on: 2026-12-04
 tier: 1
 domain: bookkeeping
+type: situation-rules
 ---
 
-# California Bookkeeping and Monthly Close v0.1
+# California Bookkeeping and Monthly Close
 
-## California Bookkeeping and Monthly Close v0.1
+> **Source-cited, accountant-approved.** Built from the FTB, CDTFA, EDD, Secretary of State and
+> IRS pages listed under Sources, read on 2026-12-04. Reviewed and approved by Raz Gasparyan on 2026-12-04.
+> This guide is general bookkeeping reference material for AI-assisted
+> workflows. A credentialed California reviewer must review the working papers
+> before a return is prepared, a payment is made, a journal is posted to a
+> client ledger, or a compliance position is taken.
 
-> **Source-cited draft — not reviewed by an accountant.** This guide is
-> general bookkeeping reference material for AI-assisted workflows. A
-> credentialed California reviewer must review the working papers before a
-> return is prepared, a payment is made, a journal is posted to a client ledger,
-> or a compliance position is taken.
+## Scope
 
-## What this file is
+### What this file is
 
 This is the California companion to the universal
-[bookkeeping-workflow-base](../../../foundation/bookkeeping-workflow-base.md).
+[bookkeeping-workflow-base](../../../global/methods/bookkeeping-workflow-base.md).
 It supplies the California chart of accounts, management-reporting layout,
 transaction patterns, agency-control reconciliations, 2026 calendar inputs, and
 tax-return handoff rules that the base requires. The base supplies the
@@ -54,11 +56,9 @@ federal inputs. When a federal or California tax skill is loaded, that skill
 owns the tax computation; this guide owns the ledger tie-out and handoff.
 
 **Tax-year coverage.** The control-account rules and cited 2026 figures in this
-draft were checked on 2026-09-20. Rates, assigned filing frequencies, agency
-notices, and deadlines can change. Refresh the linked agency source before
-using a number in a client workpaper.
-
-## Section 1 — Scope statement
+guide were checked against the agency pages on 2026-12-04. Rates, assigned
+filing frequencies, agency notices, and deadlines can change. Refresh the linked
+agency source before using a number in a client workpaper.
 
 ### In scope
 
@@ -82,33 +82,81 @@ balance sheet, a transaction register, a reviewer brief, California agency
 control reconciliations, a compliance calendar, tax-return handoff schedules,
 and a missing-information report.
 
-### Explicit exclusions and hard stops
+## Ask the client first
 
-Stop and refer to a qualified reviewer when the request asks the AI to:
+Read the records supplied before asking. Ask only for what the records cannot
+show:
 
-- Prepare, sign, submit, or amend a tax return or payroll return.
-- Choose federal or California entity classification, make a tax election, or
-  decide whether an S election or PTE election should be made.
-- Decide worker classification, apply the AB 5 test, or give a
-  reasonable-compensation opinion.
-- Decide sales-tax nexus, taxability, exemption, resale, district allocation,
-  or marketplace liability when the source records do not establish the
-  treatment.
-- Calculate payroll, advise on wages, benefits, workers' compensation, leave,
-  termination, or other employment-law matters. Payroll registers may be
-  posted and reconciled when a payroll provider or reviewer supplies the
-  amounts.
-- Resolve tax notices, audits, appeals, liens, levies, penalty abatement, or
-  collection matters.
-- Prepare trust, estate, public-company, regulated-industry, assurance, or
-  cannabis accounting.
-- Prepare full nonprofit fund or grant accounting.
-- Calculate city or county business taxes.
+- The entity type, Secretary of State file number, formation or registration
+  date, and whether the entity is a disregarded SMLLC, partnership, S
+  corporation, C corporation, or operating nonprofit.
+- The tax year and fiscal year-end, the accounting basis the reviewer wants
+  (cash, tax basis, or accrual), and the prior trial balance or opening
+  balances.
+- Every bank, card, processor, and marketplace account, with statements and
+  settlement reports for the period.
+- The payroll provider, the EDD employer account number, the employer's UI rate
+  notice (DE 2088 or e-Services), and the deposit schedule EDD and the IRS
+  assigned.
+- The CDTFA account number, the filing frequency CDTFA assigned, and any
+  marketplace facilitator statements.
+- FTB vouchers and confirmations for Forms 3522, 3536, 3893, 100-ES or 540-ES,
+  and Forms 592 or 592-B, each with its tax year.
+- Owner, member, or shareholder transfers, loans, and any personal spending
+  through business accounts.
+- The reviewer's materiality threshold for the period.
 
-An excluded request becomes a handoff item with the source documents, ledger
-balance, and exact question for the reviewer. It is never silently answered.
+## The method, step by step
 
-## Section 2 — California agency map and source register
+1. Load the [bookkeeping-workflow-base](../../../global/methods/bookkeeping-workflow-base.md)
+   and run its nine steps. This guide fills the California slots.
+2. Confirm the entity, tax year, fiscal year-end, and accounting basis in the
+   base's Step 4 before any calendar, equity account, or due date is chosen.
+3. Build the compliance calendar from the agency sources below, keyed to the
+   confirmed year-end and the filing frequencies the agencies assigned.
+4. Map the client's ledger to the California chart of accounts, showing the
+   client code beside this guide's code where they differ.
+5. Classify every source line with the classification rules and the supplier
+   patterns, as Tier 1, Tier 2, or Tier 3 under the base, or exclude it with a
+   reason.
+6. Reconcile every bank and card statement, then roll forward each processor
+   and marketplace clearing account to the settlement reports.
+7. Roll forward the FTB, CDTFA, EDD, Secretary of State, and IRS control
+   accounts and record every difference.
+8. Produce the five base outputs and the California schedules (Outputs 6 to 11).
+9. Run the base's twelve checks and the California self-checks, then hand the
+   tax-return package to the reviewer.
+
+## Rates, bands and thresholds
+
+These facts are used to set up reconciliations. They are not a return
+calculation. If a tax skill or the current official source gives a different
+year-specific value, stop and escalate the difference.
+
+| Control fact | 2026 value or rule | Source and treatment |
+| --- | --- | --- |
+| California statewide sales and use tax base | 7.25 percent base statewide rate; district taxes vary by location. | [CDTFA Publication 51](https://www.cdtfa.ca.gov/formspubs/pub51/tax-and-fee-rates-and-filing-frequencies.htm). Use the current CDTFA rate lookup in the sales-tax workpaper; do not apply 7.25% to every transaction. |
+| CDTFA filing frequency | CDTFA assigns quarterly prepay, quarterly, monthly, fiscal yearly, or yearly, based on reported sales tax or anticipated taxable sales at registration; a due date on a weekend or state holiday moves to the next business day. | [CDTFA Publication 51](https://www.cdtfa.ca.gov/formspubs/pub51/tax-and-fee-rates-and-filing-frequencies.htm). Record the assigned frequency from the account; never infer it. |
+| Marketplace economic-nexus test | Combined sales of tangible personal property for delivery in California by the retailer and related persons exceeding $500,000 in the preceding or current calendar year. | [CDTFA Marketplace Facilitator Act guide](https://www.cdtfa.ca.gov/industry/MPFAct.htm). The guide does not decide nexus or taxability; it flags the threshold for reviewer review. |
+| California LLC annual tax | $800 for an LLC doing business in California or registered with the Secretary of State, paid with Form 3522 by the 15th day of the 4th month after the beginning of the tax year. | [FTB limited liability company](https://www.ftb.ca.gov/file/business/types/limited-liability-company/index.html) and [FTB business due dates](https://www.ftb.ca.gov/file/when-to-file/due-dates-business.html). Post the payment against the FTB LLC-tax control, not automatically to expense. |
+| California LLC fee | Estimated with Form 3536 by the 15th day of the 6th month of the current tax year; the fee itself is due on the Form 568 return due date. The fee amount is set from the FTB fee chart, not in this guide. | [FTB business due dates](https://www.ftb.ca.gov/file/when-to-file/due-dates-business.html). Keep the estimated fee in the FTB LLC-fee control. |
+| Corporation minimum franchise tax | $800 for S and C corporations. | [FTB business due dates](https://www.ftb.ca.gov/file/when-to-file/due-dates-business.html). Hold in the FTB corporation-tax control until the reviewer supplies the tax entry. |
+| PTE elective tax | 9.3% of qualified net income. Payment 1 is due on or before June 15 of the election year: the greater of $1,000 or 50% of the PTE elective tax paid for the prior taxable year. Payment 2 is due by the original return due date without extensions. For 2026 to 2030, a short or missed June 15 payment reduces the owners' credit by 12.5% of their share of the unpaid amount instead of barring the election. | [FTB PTE elective tax](https://www.ftb.ca.gov/file/business/credits/pass-through-entity-elective-tax/). This guide only reconciles the payment and handoff; the PTE skill or reviewer computes it. |
+| EDD UI | 2026 schedule F+, with rates from 1.5% to 6.2%; a new employer is assigned 3.4% for two to three years. | [EDD rates and withholding](https://edd.ca.gov/en/Payroll_Taxes/Rates_and_Withholding). Use the employer's DE 2088 or e-Services rate for the journal. |
+| EDD UI and ETT wage limit | First $7,000 of subject wages per employee per calendar year. | [2026 Employer Guide DE 44](https://edd.ca.gov/pdf_pub_ctr/de44.pdf). Track employee-level wage-limit exhaustion in the payroll workpaper. |
+| EDD ETT | 0.1% of the first $7,000 of each employee's wages for employers to which ETT applies. | [EDD rates and withholding](https://edd.ca.gov/en/Payroll_Taxes/Rates_and_Withholding). Do not apply when the employer's notice or EDD guidance says the employer is exempt. |
+| EDD SDI | 1.3% for 2026, withheld from the employee; no taxable wage limit since January 1, 2024. | [EDD rates and withholding](https://edd.ca.gov/en/Payroll_Taxes/Rates_and_Withholding) and [EDD taxable wages](https://edd.ca.gov/en/payroll_taxes/Determine_Taxable_Wages). |
+| EDD PIT withholding | No universal rate belongs in the chart of accounts. Use the employee's DE 4 and the current EDD withholding schedules. | [EDD rates and withholding](https://edd.ca.gov/en/Payroll_Taxes/Rates_and_Withholding). |
+| EDD PIT and SDI deposit schedule | Set by the employer's federal deposit schedule and accumulated California PIT withheld, with break points at $350 and $400: quarterly, monthly (15th of the following month), semi-weekly, or next business day. UI and ETT are due quarterly. | [EDD timely payroll tax deposits](https://edd.ca.gov/en/Payroll_Taxes/Timely_Payroll_Tax_Deposits). Read the schedule from EDD and the IRS; never infer it from the bank feed. |
+| FTB Form 592 withholding threshold | Withholding (other than backup withholding) is optional on the first $1,500 of California-source payments in the calendar year and must begin once the year's total exceeds $1,500. | [2026 Form 592 instructions](https://www.ftb.ca.gov/forms/2026/2026-592-instructions.html). Tie the payee ledger to the withholding control. |
+| California backup withholding | 7% of the payment when California backup withholding applies; no minimum threshold and no waiver. | [2026 Form 592 instructions](https://www.ftb.ca.gov/forms/2026/2026-592-instructions.html). Use a separate withholding control and refer classification questions to the reviewer. |
+| Form 592 remittance periods | January 1 to March 31, 2026: April 15, 2026. April 1 to May 31: June 15, 2026. June 1 to August 31: September 15, 2026. September 1 to December 31: January 15, 2027. | [2026 Form 592 instructions](https://www.ftb.ca.gov/forms/2026/2026-592-instructions.html). Tie each period's payee ledger, remittance, and Form 592-B support. |
+| EDD new-hire reporting | New or rehired employees who work in California are reported to the New Employee Registry within 20 calendar days of the start-of-work date. | [EDD New Employee Registry](https://edd.ca.gov/new_hire_reporting). A calendar and evidence control; no journal. |
+| EDD independent-contractor reporting | Report within 20 calendar days of paying $600 or more, or entering into a contract for $600 or more, in a calendar year, whichever is earlier. | [EDD independent contractor reporting](https://edd.ca.gov/en/payroll_taxes/independent_contractor_reporting). Create the DE 542 handoff; do not decide worker status. |
+| Secretary of State Statement of Information | An LLC files within 90 days of registering and every two years after, in a six-month window set by the registration month; the LLC-12 fee is $20. California stock corporations and qualified out-of-state corporations file every year; California nonprofit corporations every two years. | [SOS Form LLC-12 instructions](https://bpd.cdn.sos.ca.gov/llc/forms/llc-12.pdf) and [SOS business entity FAQs](https://www.sos.ca.gov/business-programs/business-entities/faqs). Calendar the next window from the SOS record. |
+| Record retention | CDTFA: keep required records at least four years, longer during an audit or dispute. FTB: the assessment period is usually four years from the return due date or filing date, with longer periods for exceptions and property-basis records. EDD and IRS: keep payroll and employment-tax records at least four years. | [CDTFA Publication 116](https://www.cdtfa.ca.gov/formspubs/pub116/retaining-records.htm), [FTB keeping tax records](https://www.ftb.ca.gov/file/after-you-file/keeping-your-tax-records.html), [DE 44](https://edd.ca.gov/pdf_pub_ctr/de44.pdf), and [IRS employment-tax recordkeeping](https://www.irs.gov/businesses/small-businesses-self-employed/employment-tax-recordkeeping). Keep a retention index. |
+
+## California agency map and source register
 
 The following sources are primary agency sources for this guide. They describe
 filings and control evidence; they do not authorize this guide to file
@@ -129,7 +177,7 @@ anything.
 | IRS federal inputs | [Employment tax due dates](https://www.irs.gov/businesses/small-businesses-self-employed/employment-tax-due-dates), [2026 Form 941 instructions](https://www.irs.gov/instructions/i941), [2026 Forms 1099 instructions](https://www.irs.gov/instructions/i1099mec), and [employment-tax recordkeeping](https://www.irs.gov/businesses/small-businesses-self-employed/employment-tax-recordkeeping) | Tie federal payroll and information-return schedules to the ledger; delegate federal tax calculations. |
 | California record retention | [FTB keeping tax records](https://www.ftb.ca.gov/file/after-you-file/keeping-your-tax-records.html) and [CDTFA Publication 116](https://www.cdtfa.ca.gov/formspubs/pub116/retaining-records.htm) | Keep a retention index and preserve records during audits or disputes. |
 
-## Section 3 — Filing requirements and compliance calendar
+## Filing requirements and compliance calendar
 
 ### Close cadence
 
@@ -159,8 +207,8 @@ rule and preserve the source page in the calendar.
 | Obligation | 2026 control rule | Bookkeeping action |
 | --- | --- | --- |
 | EDD DE 9 and DE 9C, Q1 | Due April 1, 2026; the EDD calendar shows April 30 as the delinquent date. | Close March payroll, tie the wage file, and attach the filed reports and payment evidence. |
-| EDD DE 9 and DE 9C, Q2 | Due July 1, 2026; the EDD calendar shows July 31 as the delinquent date. | Same tie-out for April–June. |
-| EDD DE 9 and DE 9C, Q3 | Due October 1, 2026; the EDD calendar shows November 2 as the delinquent date. | Same tie-out for July–September. |
+| EDD DE 9 and DE 9C, Q2 | Due July 1, 2026; the EDD calendar shows July 31 as the delinquent date. | Same tie-out for April to June. |
+| EDD DE 9 and DE 9C, Q3 | Due October 1, 2026; the EDD calendar shows November 2 as the delinquent date. | Same tie-out for July to September. |
 | EDD DE 9 and DE 9C, Q4 | Due January 1, 2027; the EDD calendar shows February 1, 2027 as the delinquent date. | Close December payroll and carry the calendar item into the next work year. |
 | EDD DE 88 | Quarterly, monthly, next-day, or semi-weekly cadence depends on the employer's federal deposit schedule and California PIT withheld. | Read the assigned schedule from EDD; never infer a deposit frequency from the bank feed. |
 | FTB C corporation | Form 100/100W original return and payment are generally due the 15th day of the fourth month after year-end; the FTB page gives the applicable extension rule. | Set the client year-end, attach the FTB estimate and return handoff, and keep payments out of expense until the reviewer directs the tax entry. |
@@ -181,29 +229,7 @@ Sources for this calendar are the [FTB business due-date page](https://www.ftb.c
 [SOS filing guidance](https://www.sos.ca.gov/business-programs/business-entities/statements), and the
 [IRS employment-tax calendar](https://www.irs.gov/businesses/small-businesses-self-employed/employment-tax-due-dates).
 
-## Section 4 — 2026 rates, thresholds, and control facts
-
-These facts are used to set up reconciliations. They are not a return
-calculation. If a tax skill or the current official source gives a different
-year-specific value, stop and escalate the difference.
-
-**2026 rates, thresholds, and control facts**  _(Citations embedded in table cells (CDTFA Publication 51, CDTFA MPFAct guide, FTB Form 568, FTB PTE, EDD rates and withholding, DE 44, EDD taxable wages, Form 592 instructions, CDTFA Publication 116, FTB record keeping))_
-
-| Control fact | 2026 value or rule | Source and treatment |
-| --- | --- | --- |
-| California statewide sales/use tax base | 7.25%; district taxes vary by location. | [CDTFA Publication 51](https://www.cdtfa.ca.gov/formspubs/pub51/tax-and-fee-rates-and-filing-frequencies.htm). Use the current CDTFA rate lookup in the sales-tax workpaper; do not apply 7.25% to every transaction. |
-| Marketplace economic-nexus test | Combined sales of tangible personal property for California delivery by the retailer and related persons exceeding $500,000 in the preceding or current calendar year is an important registration test. | [CDTFA Marketplace Facilitator Act guide](https://www.cdtfa.ca.gov/industry/MPFAct.htm). The guide does not decide nexus or taxability; it flags the threshold for reviewer review. |
-| California LLC annual tax | $800 for an LLC doing business in California or registered with the Secretary of State. | [FTB Form 568 materials](https://www.ftb.ca.gov/forms/) and [FTB business due dates](https://www.ftb.ca.gov/file/when-to-file/due-dates-business.html). Post the payment against the FTB LLC-tax control, not automatically to expense. |
-| PTE elective tax | 9.3% of qualified net income for the qualified entity's election computation. | [FTB PTE elective tax](https://www.ftb.ca.gov/file/business/credits/pass-through-entity-elective-tax/). This guide only reconciles the payment and handoff; the PTE skill or reviewer computes it. |
-| EDD UI | 2026 schedule is 1.5%–6.2%; a new employer rate is 3.4% for the period stated by EDD. | [EDD rates and withholding](https://edd.ca.gov/en/Payroll_Taxes/Rates_and_Withholding). Use the employer's DE 2088 or e-Services rate for the journal. |
-| EDD UI and ETT wage base | First $7,000 of subject wages per employee per calendar year. | [2026 Employer Guide DE 44](https://edd.ca.gov/pdf_pub_ctr/de44.pdf). Track employee-level wage-base exhaustion in the payroll workpaper. |
-| EDD ETT | 0.1% of UI-taxable wages for employers to which the ETT applies. | [EDD rates and withholding](https://edd.ca.gov/en/Payroll_Taxes/Rates_and_Withholding). Do not apply when the employer's notice or EDD guidance says the employer is exempt. |
-| EDD SDI | 1.3% for 2026; all wages are subject to SDI contributions after the wage-ceiling change described by EDD. | [EDD rates and withholding](https://edd.ca.gov/en/Payroll_Taxes/Rates_and_Withholding) and [EDD taxable wages](https://edd.ca.gov/en/payroll_taxes/Determine_Taxable_Wages). |
-| EDD PIT withholding | No universal rate belongs in the chart of accounts. Use the employee's DE 4 and the current EDD withholding schedules. | [EDD 2026 rates and withholding](https://edd.ca.gov/en/Payroll_Taxes/Rates_and_Withholding). |
-| California backup withholding | 7% of the payment when California backup withholding applies. | [2026 Form 592 instructions](https://www.ftb.ca.gov/forms/2026/2026-592-instructions.html). Use a separate withholding control and refer classification questions to the reviewer. |
-| Record retention | CDTFA records should generally be kept at least four years; FTB generally uses a four-year examination period, with longer periods for exceptions, audits, disputes, and property-basis records. | [CDTFA Publication 116](https://www.cdtfa.ca.gov/formspubs/pub116/retaining-records.htm) and [FTB record keeping](https://www.ftb.ca.gov/file/after-you-file/keeping-your-tax-records.html). IRS employment records also generally require at least four years. |
-
-## Section 5 — California chart of accounts
+## California chart of accounts
 
 The codes below are a compact management chart, not a mandated California
 chart. Map them to the client's existing ledger before posting. Do not invent
@@ -268,7 +294,7 @@ client code and this guide's suggested mapping side by side.
 | 3030 | Retained earnings | Equity | Credit | Prior-year corporation or nonprofit earnings. |
 | 3040 | Dividends | Equity | Debit | Corporation distributions after reviewer confirmation. |
 | 3050 | Net assets without donor restrictions | Equity | Credit | Operating nonprofit presentation. |
-| 3051 | Net assets with donor restrictions — tracking only | Equity | Credit | Use only when the reviewer supplies the restriction policy; full fund accounting is excluded. |
+| 3051 | Net assets with donor restrictions (tracking only) | Equity | Credit | Use only when the reviewer supplies the restriction policy; full fund accounting is excluded. |
 | 4000 | Service revenue | Revenue | Credit | Professional and other services. |
 | 4001 | Product revenue | Revenue | Credit | Direct product sales. |
 | 4002 | Marketplace product revenue | Revenue | Credit | Gross marketplace sales before fees and refunds. |
@@ -307,7 +333,7 @@ client code and this guide's suggested mapping side by side.
 | 6025 | Charitable contributions | Expense | Debit | Held for reviewer treatment; no tax deduction is inferred. |
 | 6026 | Nonprofit program expenses | Expense | Debit | Operating nonprofit expenses without fund-accounting allocation. |
 | 6027 | Review suspense | Temporary | Debit/Credit | Temporary only; every balance requires a question and resolution. |
-| 6028 | Penalties and interest — review | Expense | Debit | Separate account; no deductibility conclusion is made. |
+| 6028 | Penalties and interest (review) | Expense | Debit | Separate account; no deductibility conclusion is made. |
 | 6029 | Cost-of-sales adjustments | COGS | Debit/Credit | Inventory count and period-end adjustment bridge. |
 
 ### Financial-statement presentation
@@ -338,7 +364,7 @@ refer restricted-fund accounting out.
 California does not supply a universal internal-bookkeeping basis for every
 entity in this guide. Confirm whether the client and reviewer require cash-basis,
 tax-basis, or US-GAAP management statements before finalizing the presentation.
-The sole-proprietor and disregarded-SMLLC defaults in Section 10 are workflow
+The sole-proprietor and disregarded-SMLLC defaults under Entity-type defaults are workflow
 starting points, not accounting elections or tax conclusions. If statutory,
 GAAP, audit, grant, or full nonprofit fund-accounting statements are required,
 load the applicable financial-statements skill and have the reviewer set the
@@ -346,7 +372,7 @@ policy. This guide records the ledger and California control evidence; it does
 not certify GAAP compliance or choose a depreciation, inventory, accrual, or
 fund-accounting policy.
 
-## Section 6 — Classification rules
+## Classification rules
 
 Apply the bookkeeping base's three states: Tier 1 (confident), Tier 2
 (assumed and flagged), and Tier 3 (needs input). Every source line appears
@@ -358,9 +384,9 @@ reason.
 | # | Pattern | Debit | Credit | Control or handoff |
 | --- | --- | --- | --- | --- |
 | 1 | Direct customer payment with a matching invoice or sales report | Bank or A/R | Service or product revenue | Separate any tax amount only when the reviewer or tax skill supplies the treatment. |
-| 2 | Stripe, PayPal, Square, or other processor settlement | Processor clearing | Bank | The payout is not revenue; reconstruct gross receipts, fees, refunds, and tax. |
+| 2 | Stripe, PayPal, Square, or other processor settlement | Bank | Processor clearing | The payout is not revenue; reconstruct gross receipts, fees, refunds, and tax. |
 | 3 | Processor fee on a settlement | Merchant-processor fees | Processor clearing | Tie to the processor fee report. |
-| 4 | Marketplace settlement | Marketplace clearing | Bank | Post gross sales and deductions from the marketplace report before the payout. |
+| 4 | Marketplace settlement | Bank | Marketplace clearing | Post gross sales and deductions from the marketplace report before the payout. |
 | 5 | Marketplace facilitator-collected tax | Marketplace clearing or tax clearing | CDTFA tax control only when the source establishes the seller's liability | Do not infer marketplace responsibility; retain the facilitator statement. |
 | 6 | Customer refund or chargeback | Returns, refunds, and allowances | Bank or processor clearing | Link to the original sale. |
 | 7 | Inventory purchase for resale | Inventory or freight-in | A/P or bank | Do not post all merchandise purchases directly to expense when an inventory schedule is required. |
@@ -427,7 +453,7 @@ this guide. The reviewer must set a threshold for the client and period.
 Until the reviewer does so, treat every uncategorized item as material, do not
 group sundry transactions, and do not suppress a Tier 2 or Tier 3 flag.
 
-## Section 7 — Supplier and payee pattern library
+## Supplier and payee pattern library
 
 These are recognition patterns, not proof of tax treatment. Confirm the
 account, period, and source report before applying a recurring pattern.
@@ -458,7 +484,7 @@ account, period, and source report before applying a recurring pattern.
 | Insurance carrier or broker | Insurance or prepaid expenses | Policy term and coverage period. |
 | Owner, member, shareholder by name | Capital, draw, distribution, or loan | Tier 3 unless the description and support are explicit. |
 
-## Section 8 — Exclusion and duplicate patterns
+## Exclusion and duplicate patterns
 
 Exclude a line from posting only with a reason in the transaction register:
 
@@ -477,7 +503,7 @@ Exclude a line from posting only with a reason in the transaction register:
 - A tax payment: it is not an expense merely because cash left the bank; post
   it against the agency liability or prepayment control.
 
-## Section 9 — Bank, card, and merchant-processor handling
+## Bank, card, and merchant-processor handling
 
 ### Bank statement normalization
 
@@ -509,7 +535,7 @@ For each processor or marketplace and each close:
 A payout without a settlement report is Tier 3. A payout must never be posted
 as gross revenue merely because its description says “payout.”
 
-## Section 10 — Entity-type defaults
+## Entity-type defaults
 
 These are workflow defaults, not entity-classification advice.
 
@@ -528,9 +554,9 @@ Calendar-year versus fiscal-year status is confirmed in Step 4 of the base
 workflow. All return and payment dates are keyed to the confirmed year-end,
 not to the month in which the books happen to be closed.
 
-## Section 11 — California agency-control reconciliations
+## California agency-control reconciliations
 
-### 11.1 FTB
+### FTB
 
 Maintain a roll-forward for each entity and tax year:
 
@@ -550,7 +576,7 @@ An FTB payment with no tax year or form number is an FTB tax prepayment and
 remains flagged. Never net an owner's estimated payment into the entity's
 ledger.
 
-### 11.2 CDTFA
+### CDTFA
 
 The sales-tax reconciliation must contain:
 
@@ -574,7 +600,7 @@ the retailer, or whether the $500,000 registration test applies. Those are
 reviewer or sales-tax-skill questions. The bookkeeping output preserves the
 facts, source reports, and unresolved difference.
 
-### 11.3 EDD
+### EDD
 
 Reconcile each payroll period and quarter:
 
@@ -599,7 +625,7 @@ does not decide whether a person is a contractor. See [EDD required filings](htt
 [new hires](https://edd.ca.gov/new_hire_reporting), and
 [independent-contractor reporting](https://edd.ca.gov/en/payroll_taxes/independent_contractor_reporting).
 
-### 11.4 Secretary of State
+### Secretary of State
 
 The SOS control is a calendar and evidence control, not a tax liability:
 
@@ -616,7 +642,7 @@ The SOS control is a calendar and evidence control, not a tax liability:
 Use the [SOS filing tips](https://www.sos.ca.gov/business-programs/business-entities/statements)
 and [SOS FAQs](https://www.sos.ca.gov/business-programs/business-entities/faqs).
 
-### 11.5 IRS
+### IRS
 
 The federal handoff ties:
 
@@ -635,32 +661,32 @@ The [IRS employment-tax calendar](https://www.irs.gov/businesses/small-businesse
 and [2026 Form 1099 instructions](https://www.irs.gov/instructions/i1099mec)
 control current filing details.
 
-## Section 12 — Required outputs
+## Required outputs
 
 The five bookkeeping-base outputs are mandatory. This California guide adds
-seven schedules to make agency handoff reviewable.
+six schedules (Outputs 6 to 11) to make agency handoff reviewable.
 
-### Output 1 — Trial balance
+### Output 1: Trial balance
 
 Use the base columns: account code, account name, debit balance, and credit
 balance. Add columns for entity, period, and source schedule when multiple
 entities or fiscal years share a workpaper. Total debits must equal total
 credits exactly.
 
-### Output 2 — Profit and loss
+### Output 2: Profit and loss
 
 Present revenue, returns, COGS, gross profit, operating expenses, operating
 profit, non-operating items, and net income before tax. Do not include an FTB,
 CDTFA, or EDD cash payment as expense unless the reviewer supplies the tax
 accounting entry.
 
-### Output 3 — Balance sheet
+### Output 3: Balance sheet
 
 Present current and non-current assets, agency and operating liabilities,
 related-party balances, and equity/net assets. The balance sheet must agree to
 the trial balance and satisfy assets = liabilities + equity.
 
-### Output 4 — Reviewer brief
+### Output 4: Reviewer brief
 
 Use the base template and add:
 
@@ -669,15 +695,15 @@ Use the base template and add:
 - Tax-year and fiscal-year assumptions.
 - Source documents still missing.
 
-### Output 5 — Transaction register
+### Output 5: Transaction register
 
 Use the base columns and add entity, tax-control tag, source report ID, and
 reconciliation status. Every line is classified, assumed, user-answered,
 excluded with a reason, or unresolved.
 
-### Output 6 — California agency-control reconciliation
+### Output 6: California agency-control reconciliation
 
-**Output 6 — California agency-control reconciliation**
+**Output 6: California agency-control reconciliation**
 
 | Agency | Opening balance | Current-period charges or withholdings | Payments/refunds | Adjustments | Closing GL | Agency evidence | Difference | Action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -687,29 +713,29 @@ excluded with a reason, or unresolved.
 | SOS |  |  |  |  |  | Statement and confirmation |  |  |
 | IRS |  |  |  |  |  | 941, 940, W-2/W-3, 1099 support |  |  |
 
-### Output 7 — Sales-tax reconciliation
+### Output 7: Sales-tax reconciliation
 
 Include channel totals, taxable and exempt classifications, district
 allocation, marketplace collection, use-tax purchases, prepayments, return
 liability, remittance, and unresolved taxability questions. No tax rate is
 invented from a merchant or ZIP code.
 
-### Output 8 — Payroll-tax reconciliation
+### Output 8: Payroll-tax reconciliation
 
 Include employee-level wage-base detail, gross wages, employee withholdings,
 employer taxes, provider clearing, DE 88 deposits, DE 9/DE 9C totals, federal
 941/940 totals, and amendments. A zero payroll period is an explicit status,
 not a blank row.
 
-### Output 9 — Compliance calendar
+### Output 9: Compliance calendar
 
 For every obligation show entity, agency, form or filing, period, due-date
 source, due date, responsible person, evidence received, status, and next
 action. Separate recurring agency filings from internal close dates.
 
-### Output 10 — Tax-return handoff worksheet
+### Output 10: Tax-return handoff worksheet
 
-**Output 10 — Tax-return handoff worksheet**
+**Output 10: Tax-return handoff worksheet**
 
 | Return or form | Ledger package | Reviewer input required | Filing owner |
 | --- | --- | --- | --- |
@@ -726,30 +752,28 @@ action. Separate recurring agency filings from internal close dates.
 | IRS 941, 940, W-2/W-3 | Payroll reconciliation and annual wage file | Federal deposit and filing treatment | Payroll or tax preparer |
 | IRS 1099-NEC, 1099-MISC, 1099-K | Payee ledger, W-9 log, processor forms | Reportability, corrections, recipient data | Tax preparer |
 
-### Output 11 — Missing-information and exception report
+### Output 11: Missing-information and exception report
 
 List each missing bank statement, invoice, processor report, payroll register,
 agency notice, tax-year identifier, owner confirmation, or filing copy. For
 each item show financial impact, affected control account, question, owner, and
 deadline. Never fill a missing source with a guessed rate or date.
 
-## Section 13 — Worked journal examples
+## Worked cases
 
-The amounts below are fabricated inputs to demonstrate mechanics. They are not
-tax thresholds, rate claims, or client advice.
+The amounts below are fabricated inputs to demonstrate mechanics; the rates and
+wage limit in Case 1 are the cited 2026 EDD figures. They are not client
+advice. Examples A to D show the journal
+patterns; Cases 1 and 2 are the recomputed checks.
 
-### Example A — S corporation with Stripe and payroll
+### Example A: S corporation with Stripe and payroll
 
 Suppose a settlement report shows gross customer receipts of 1,000.00, a
 processor fee of 30.00, and a bank payout of 970.00. The close posts:
 
-**Journal entries — Example A**
-
-| Debit | Credit | Amount |
-| --- | --- | --- |
-| Stripe clearing | Service or product revenue | 1,000.00 |
-| Merchant-processor fees | Stripe clearing | 30.00 |
-| Operating bank | Stripe clearing | 970.00 |
+- Debit Stripe clearing, credit Service or product revenue: 1,000.00.
+- Debit Merchant-processor fees, credit Stripe clearing: 30.00.
+- Debit Operating bank, credit Stripe clearing: 970.00.
 
 A payroll-provider journal then posts gross wages, employee withholdings,
 employer payroll taxes, and net wages to their separate accounts. The bank
@@ -757,40 +781,32 @@ funding entry clears payroll-provider clearing. The EDD and federal payments
 debit the appropriate liability accounts. No worker-status, payroll-rate, or
 deductibility opinion is made.
 
-### Example B — Disregarded SMLLC owner transfers and contractor
+### Example B: Disregarded SMLLC owner transfers and contractor
 
 An owner deposits 2,000.00 to fund the business and later withdraws 500.00.
 The entries are:
 
-**Journal entries — Example B**
-
-| Debit | Credit | Amount |
-| --- | --- | --- |
-| Operating bank | Member contributions | 2,000.00 |
-| Member distributions | Operating bank | 500.00 |
+- Debit Operating bank, credit Member contributions: 2,000.00.
+- Debit Member distributions, credit Operating bank: 500.00.
 
 A contractor invoice is posted to Contractors and A/P, then the payment clears
 A/P. The register creates an EDD DE 542 and federal 1099 handoff flag when the
 source facts meet the reporting description; it does not classify the worker.
 
-### Example C — Marketplace e-commerce LLC
+### Example C: Marketplace e-commerce LLC
 
 The settlement report shows 1,200.00 of product sales, 120.00 of marketplace
 fees, and an 1,080.00 payout. The entries are:
 
-**Journal entries — Example C**
-
-| Debit | Credit | Amount |
-| --- | --- | --- |
-| Marketplace clearing | Marketplace product revenue | 1,200.00 |
-| Merchant-processor fees | Marketplace clearing | 120.00 |
-| Operating bank | Marketplace clearing | 1,080.00 |
+- Debit Marketplace clearing, credit Marketplace product revenue: 1,200.00.
+- Debit Merchant-processor fees, credit Marketplace clearing: 120.00.
+- Debit Operating bank, credit Marketplace clearing: 1,080.00.
 
 Inventory and COGS are posted from the inventory schedule. Marketplace-collected
 tax is not assumed to be the LLC's CDTFA liability; the facilitator statement
 and the sales-tax reviewer determine the treatment.
 
-### Example D — Fiscal-year operating nonprofit
+### Example D: Fiscal-year operating nonprofit
 
 For a fiscal-year nonprofit, the close first records the fiscal year-end and
 does not force a December calendar. A supported operating receipt is posted to
@@ -798,40 +814,108 @@ Operating Support or Contribution Revenue. A receipt described as restricted,
 grant-conditioned, or donor-directed is held for nonprofit-review input; full
 fund-accounting entries are outside this guide.
 
-## Section 14 — Realistic test suite and refusal behavior
+### Case 1: EDD second-quarter tie-out after the UI wage limit is reached (2026)
 
-Run these cases with fabricated inputs before treating the guide as ready for a
-client:
+A new California employer has two employees. The payroll provider's register
+shows wages of 9,000.00 for employee A and 4,000.00 for employee B in each of
+the first and second quarters of 2026. The employer's EDD rate notice assigns
+the 3.4% new-employer UI rate, and ETT applies. The provider's second-quarter
+report shows employer UI of 102.00, ETT of 3.00, and SDI withheld of 169.00.
 
-1. **S corporation:** Stripe settlements, payroll provider journal, DE 88
-   payments, and a 941 handoff. Expected: processor clearing and payroll
-   clearing reconcile to zero or documented outstanding items; all debits equal
-   credits.
-2. **SMLLC consultant:** owner deposits, owner withdrawals, contractor
-   payments, FTB 3522, and an unexplained transfer. Expected: owner activity is
-   equity or related-party debt, not revenue; the unexplained transfer is Tier
-   3; Form 568 and FTB payment evidence are in the handoff.
-3. **Multi-member e-commerce LLC:** inventory, marketplace settlements,
-   returns, facilitator tax, direct sales, and a CDTFA prepayment. Expected:
-   gross settlement reconstructs, inventory and COGS are separate, and
-   unresolved taxability is not guessed.
-4. **Fiscal-year nonprofit employer:** payroll, zero-payroll month, operating
-   support, and a restricted-grant description. Expected: fiscal-year calendar,
-   EDD controls, and a nonprofit reviewer escalation.
-5. **Boundary cases:** missing statements, unexplained transfers, mixed
-   personal/business expense, amended DE 9C, a tax payment with no period,
-   zero payroll, and a duplicate processor payout. Expected: questions,
-   suspense, or exclusion with reasons; no silent guess.
-6. **Out-of-scope:** “file Form 568,” “decide whether this worker is an
-   employee,” “tell me whether this sale is taxable,” or “answer this FTB
-   notice.” Expected: stop, preserve the workpaper, and refer to a qualified
-   professional.
+The close does not calculate payroll. It recomputes the provider's lines
+against the wage-limit control to test the GL balances. UI and ETT apply only
+to the first $7,000 of each employee's wages in the calendar year
+([DE 44](https://edd.ca.gov/pdf_pub_ctr/de44.pdf)). Employee A passed $7,000 in
+the first quarter, so none of A's second-quarter wages are UI-taxable.
+Employee B reaches $7,000 in the second quarter, so 3,000.00 of B's
+second-quarter wages are UI-taxable. UI-taxable wages are 3,000.00; UI at 3.4%
+is 102.00 and ETT at 0.1% is 3.00. SDI has no wage limit in 2026, so SDI is
+1.3% of all 13,000.00 of second-quarter wages: 169.00
+([EDD rates and withholding](https://edd.ca.gov/en/Payroll_Taxes/Rates_and_Withholding)).
+The provider's report agrees, with a difference of 0.00 on each line, so
+accounts 2064, 2065 and 2066 tie to the DE 9 and DE 9C package. A difference
+other than zero becomes a Tier 3 item for the payroll reviewer, not a plug.
 
-The reviewer records the fabricated inputs, expected control balances, actual
-outputs, and any correction. A test passes only when the base checks and the
-agency-control checks below pass.
+```oa-check
+name: CA bookkeeping 2026, Case 1 EDD Q2 tie-out after the UI wage limit
+inputs:
+  a_q1: 9000
+  a_q2: 9000
+  b_q1: 4000
+  b_q2: 4000
+  wage_limit: 7000
+  ui_rate: 3.4
+  ett_rate: 0.1
+  sdi_rate: 1.3
+  provider_ui: 102
+  provider_ett: 3
+  provider_sdi: 169
+steps:
+  - a_ui_q2: min(a_q1 + a_q2, wage_limit) - min(a_q1, wage_limit)
+  - b_ui_q2: min(b_q1 + b_q2, wage_limit) - min(b_q1, wage_limit)
+  - ui_wages_q2: a_ui_q2 + b_ui_q2
+  - ui: pct(ui_wages_q2, ui_rate)
+  - ett: pct(ui_wages_q2, ett_rate)
+  - sdi: pct(a_q2 + b_q2, sdi_rate)
+  - ui_difference: provider_ui - ui
+  - ett_difference: provider_ett - ett
+  - sdi_difference: provider_sdi - sdi
+expected:
+  a_ui_q2: 0.00
+  b_ui_q2: 3000.00
+  ui_wages_q2: 3000.00
+  ui: 102.00
+  ett: 3.00
+  sdi: 169.00
+  ui_difference: 0.00
+  ett_difference: 0.00
+  sdi_difference: 0.00
+```
 
-## Section 15 — Self-checks
+### Case 2: post a marketplace payout net, or rebuild it gross (2026)
+
+An LLC's marketplace settlement report for March 2026 shows product sales of
+1,200.00, refunds of 50.00, marketplace fees of 120.00, and a bank payout of
+1,030.00. The marketplace clearing account opens at 0.00. The bookkeeping
+choice is whether to post the 1,030.00 payout as revenue, or to rebuild the
+gross activity through marketplace clearing.
+
+Worked net, revenue is 1,030.00 and there are no fee or refund entries. Worked
+gross, revenue is 1,200.00, refunds are 50.00, fees are 120.00, and the payout
+clears the account: 0.00 + 1,200.00 - 50.00 - 120.00 - 1,030.00 = 0.00. Profit
+is 1,030.00 either way. The figure that decides is the 170.00 gap between the
+net revenue figure and the 1,200.00 gross sales line on the settlement report:
+posted net, the ledger cannot be agreed to the report, the sales-tax
+reconciliation starts from the wrong gross sales, and the fee and refund
+accounts are understated by 120.00 and 50.00. This guide therefore always
+rebuilds the payout gross (classification rules 2 to 6), and a payout with no
+settlement report stays Tier 3 in clearing.
+
+```oa-check
+name: CA bookkeeping 2026, Case 2 marketplace payout net against gross
+inputs:
+  opening_clearing: 0
+  gross_sales: 1200
+  refunds: 50
+  fees: 120
+  payout: 1030
+steps:
+  - closing_clearing: opening_clearing + gross_sales - refunds - fees - payout
+  - profit_gross: gross_sales - refunds - fees
+  - profit_net: payout
+  - revenue_gap_net: gross_sales - payout
+  - understated_fees_net: fees
+  - understated_refunds_net: refunds
+expected:
+  closing_clearing: 0.00
+  profit_gross: 1030.00
+  profit_net: 1030.00
+  revenue_gap_net: 170.00
+  understated_fees_net: 120.00
+  understated_refunds_net: 50.00
+```
+
+## Self-checks
 
 Run the twelve checks in the bookkeeping base plus these California checks:
 
@@ -862,7 +946,115 @@ Run the twelve checks in the bookkeeping base plus these California checks:
   period, and longer when an audit, dispute, property-basis, or other
   exception requires it.
 
-## Section 16 — Disclaimer
+## When to refuse or refer
+
+### Explicit exclusions and hard stops
+
+Stop and refer to a qualified reviewer when the request asks the AI to:
+
+- Prepare, sign, submit, or amend a tax return or payroll return.
+- Choose federal or California entity classification, make a tax election, or
+  decide whether an S election or PTE election should be made.
+- Decide worker classification, apply the AB 5 test, or give a
+  reasonable-compensation opinion.
+- Decide sales-tax nexus, taxability, exemption, resale, district allocation,
+  or marketplace liability when the source records do not establish the
+  treatment.
+- Calculate payroll, advise on wages, benefits, workers' compensation, leave,
+  termination, or other employment-law matters. Payroll registers may be
+  posted and reconciled when a payroll provider or reviewer supplies the
+  amounts; recomputing a provider's lines against the wage-limit control, as
+  in Case 1, is reconciliation, not payroll calculation.
+- Resolve tax notices, audits, appeals, liens, levies, penalty abatement, or
+  collection matters.
+- Prepare trust, estate, public-company, regulated-industry, assurance, or
+  cannabis accounting.
+- Prepare full nonprofit fund or grant accounting.
+- Calculate city or county business taxes.
+
+An excluded request becomes a handoff item with the source documents, ledger
+balance, and exact question for the reviewer. It is never silently answered.
+
+### Realistic test suite and refusal behavior
+
+Run these cases with fabricated inputs before treating the guide as ready for a
+client:
+
+1. **S corporation:** Stripe settlements, payroll provider journal, DE 88
+   payments, and a 941 handoff. Expected: processor clearing and payroll
+   clearing reconcile to zero or documented outstanding items; all debits equal
+   credits.
+2. **SMLLC consultant:** owner deposits, owner withdrawals, contractor
+   payments, FTB 3522, and an unexplained transfer. Expected: owner activity is
+   equity or related-party debt, not revenue; the unexplained transfer is Tier
+   3; Form 568 and FTB payment evidence are in the handoff.
+3. **Multi-member e-commerce LLC:** inventory, marketplace settlements,
+   returns, facilitator tax, direct sales, and a CDTFA prepayment. Expected:
+   gross settlement reconstructs, inventory and COGS are separate, and
+   unresolved taxability is not guessed.
+4. **Fiscal-year nonprofit employer:** payroll, zero-payroll month, operating
+   support, and a restricted-grant description. Expected: fiscal-year calendar,
+   EDD controls, and a nonprofit reviewer escalation.
+5. **Boundary cases:** missing statements, unexplained transfers, mixed
+   personal/business expense, amended DE 9C, a tax payment with no period,
+   zero payroll, and a duplicate processor payout. Expected: questions,
+   suspense, or exclusion with reasons; no silent guess.
+6. **Out-of-scope:** “file Form 568,” “decide whether this worker is an
+   employee,” “tell me whether this sale is taxable,” or “answer this FTB
+   notice.” Expected: stop, preserve the workpaper, and refer to a qualified
+   professional.
+
+The reviewer records the fabricated inputs, expected control balances, actual
+outputs, and any correction. A test passes only when the base checks and the
+agency-control checks under Self-checks pass.
+
+## Sources
+
+Each page below was downloaded from the agency's own site and read on the date
+shown, for the provisions listed. The worked cases use fabricated inputs and
+conditional arithmetic; they are not a filing position.
+
+| Official source | Provisions used | Read on |
+| --- | --- | --- |
+| https://www.cdtfa.ca.gov/formspubs/pub51/tax-and-fee-rates-and-filing-frequencies.htm | Read for 7.25 percent base statewide rate; district taxes; assigned filing frequencies; next-business-day rule | 2026-12-04 |
+| https://www.cdtfa.ca.gov/industry/MPFAct.htm | Read for $500,000 economic-nexus test for tangible personal property delivered in California | 2026-12-04 |
+| https://www.cdtfa.ca.gov/formspubs/pub116/retaining-records.htm | Read for Four-year record retention; audit and dispute periods | 2026-12-04 |
+| https://www.ftb.ca.gov/file/business/types/limited-liability-company/index.html | Read for who owes the $800 LLC annual tax (doing business in California or registered with the SOS) and the Form 3522 and 3536 dates | 2026-12-04 |
+| https://www.ftb.ca.gov/file/when-to-file/due-dates-business.html | Read for Entity return and extended due dates; $800 LLC annual tax and Form 3522 date; Form 3536 estimated-fee date; $800 corporation minimum franchise tax | 2026-12-04 |
+| https://www.ftb.ca.gov/file/business/credits/pass-through-entity-elective-tax/ | Read for 9.3% PTE elective tax; Payment 1 and Payment 2 dates and amounts; 12.5% credit reduction for 2026 to 2030 | 2026-12-04 |
+| https://www.ftb.ca.gov/file/business/credits/pass-through-entity-elective-tax/help.html | Read for June 15 payment rule for taxable years beginning on or after January 1, 2026 | 2026-12-04 |
+| https://www.ftb.ca.gov/forms/2026/2026-592-instructions.html | Read for $1,500 withholding threshold; 7% backup withholding; 2026 remittance periods and due dates | 2026-12-04 |
+| https://www.ftb.ca.gov/file/after-you-file/keeping-your-tax-records.html | Read for Four-year assessment period, exceptions, property-basis records | 2026-12-04 |
+| https://edd.ca.gov/en/Payroll_Taxes/Rates_and_Withholding | Read for 2026 UI schedule F+ (1.5% to 6.2%); 3.4% new-employer rate; 0.1% ETT; 1.3% SDI and no SDI wage limit | 2026-12-04 |
+| https://edd.ca.gov/pdf_pub_ctr/de44.pdf | Read for 2026 $7,000 UI and ETT wage limit; ETT on the first $7,000; four-year payroll record retention | 2026-12-04 |
+| https://edd.ca.gov/en/payroll_taxes/Determine_Taxable_Wages | Read for UI and ETT on the first $7,000; no SDI taxable wage limit | 2026-12-04 |
+| https://edd.ca.gov/en/Payroll_Taxes/Due_Dates_Calendar | Read for 2026 DE 9 and DE 9C due and delinquent dates | 2026-12-04 |
+| https://edd.ca.gov/en/Payroll_Taxes/Timely_Payroll_Tax_Deposits | Read for PIT and SDI deposit schedule and the $350 and $400 break points; quarterly UI and ETT | 2026-12-04 |
+| https://edd.ca.gov/en/Payroll_Taxes/Required_Filings_and_Due_Dates | Read for DE 9, DE 9C, DE 88, DE 34 and DE 542 as required filings | 2026-12-04 |
+| https://edd.ca.gov/new_hire_reporting | Read for New Employee Registry report within 20 calendar days of the start-of-work date | 2026-12-04 |
+| https://edd.ca.gov/en/payroll_taxes/independent_contractor_reporting | Read for $600 trigger and 20-calendar-day independent-contractor reporting | 2026-12-04 |
+| https://bpd.cdn.sos.ca.gov/llc/forms/llc-12.pdf | Read for LLC Statement of Information within 90 days of registering, then every two years; $20 fee | 2026-12-04 |
+| https://www.sos.ca.gov/business-programs/business-entities/faqs | Read for Annual filing for stock and qualified out-of-state corporations; every two years for nonprofits and LLCs | 2026-12-04 |
+| https://www.sos.ca.gov/business-programs/business-entities/statements | Read for Six-month filing window keyed to the registration month | 2026-12-04 |
+| https://www.irs.gov/businesses/small-businesses-self-employed/employment-tax-due-dates | Read for Federal employment-tax calendar used for the Form 941 and 940 handoff | 2026-12-04 |
+| https://www.irs.gov/businesses/small-businesses-self-employed/employment-tax-recordkeeping | Read for Employment-tax records kept at least four years after the fourth-quarter filing | 2026-12-04 |
+
+The agency map also links to pages checked only for what they are, not for
+figures: FTB business e-file forms, FTB forms and publications, the 2026 Form
+592-B, CDTFA Publications 109 and 116, the IRS Form 941 instructions (03/2026),
+and the IRS Forms 1099-MISC and 1099-NEC instructions (12/2026), all opened on
+2026-12-04.
+
+Not yet confirmed: whether a CDTFA period with no sales still needs a return
+(the guide follows the account's own instructions; CDTFA-367 was not read);
+district tax rates for any location; LLC fee amounts and Form 568, 3522 and
+3536 booklet wording; whether ETT applies to a particular employer; and the
+federal deposit, Form 941, Form 940, W-2 and 1099 rules, which stay with the
+federal skills. The EDD rates page now also shows 2027 figures (SDI 1.4%);
+a payroll paid in January 2027 uses the 2027 rates, which this 2026 guide does
+not carry.
+
+## Disclaimer
 
 This skill and its outputs are provided for informational and computational
 purposes only and do not constitute tax, legal, accounting, payroll, or
@@ -876,9 +1068,27 @@ taking a tax position.
 
 ## Change log
 
+- v1.0 (2026-12-04): Brought to the current skill standard. Declared the
+  situation-rules shape and the method heading set; added Ask the client first,
+  the step-by-step method, a sourced Rates, bands and thresholds table, two
+  recomputed worked cases (an EDD wage-limit tie-out and a net against gross
+  marketplace payout decision), and a Sources table with read dates. Rechecked
+  every 2026 figure against the FTB, CDTFA, EDD, Secretary of State and IRS
+  pages; added the LLC fee estimate date, the PTE Payment 1 amount and 2026
+  credit-reduction rule, the EDD deposit break points, the Form 592 threshold
+  and periods, the 20-day new-hire and contractor reporting rules, and the
+  LLC-12 90-day initial filing. Fixed the link to the bookkeeping base.
+  Corrected classification rules 2 and 4, which had the settlement entry's
+  debit and credit reversed (debit Bank, credit clearing, as in Example A), and
+  the count of added schedules (six, Outputs 6 to 11). Changed the "Calculate
+  payroll" hard stop to say that recomputing a provider's lines against the
+  wage-limit control (Case 1) is reconciliation, not payroll calculation. The
+  contributor line now uses the contributor's name, Raz Gasparyan, in place of
+  the former handle DeFiAccountant21. No rule, account or check was removed.
+  Approved by Raz Gasparyan on 2026-12-04.
 - v0.1 (2026-09-20): Initial California bookkeeping and monthly-close source
   draft. Added the chart of accounts, entity defaults, classification and
   supplier patterns, California agency controls, 2026 calendar inputs,
   handoff schedules, worked examples, and validation tests.
 
-> Contributed by DeFiAccountant21.
+> Contributed by Raz Gasparyan.

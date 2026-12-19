@@ -59,7 +59,8 @@ Checks (ERROR = exit 1, WARN = printed summary only):
      merge. PR mode: ERROR for an added or edited file under skills/ that is
      not a `.md` file (or the generated skills/REGISTER.csv), for a skill file
      whose name is not lowercase letters, digits and hyphens, a description below
-     the website's 40-character minimum, and a skill file over the size limit; each message says what to rename or split. The
+     the website's 40-character minimum, and a skill file over the size limit; each
+     message names the rename or capacity issue to resolve. The
      full run WARNs for the same files, so old content never fails on them.
      The size gate alone permits an existing file's strictly hold-only transition:
      it can add status: needs_sources, never change guidance or allow publication.
@@ -386,9 +387,9 @@ def check_sanctioned(errors, paths=None, read=_read_or_none):
 #: The website refuses a skill file larger than this, after the merge
 #: (the limit in its ingest lint). Mirror of the platform's value: change both
 #: together. Checked here so the contributor hears it on the PR instead.
-#: 128 KiB since 23 Nov 2026 (was 110 KiB). The merged South Africa VAT source
-#: is 127,975 bytes. Accept its full text; publication/source holds stay separate.
-PLATFORM_MAX_SKILL_BYTES = 131_072
+#: 192 KiB since 7 Dec 2026 (was 128 KiB). The complete Spain NR31 candidate
+#: is 134,725 bytes. Preserve full text; publication/source holds stay separate.
+PLATFORM_MAX_SKILL_BYTES = 196_608
 PLATFORM_MIN_DESCRIPTION_CHARS = 40
 
 #: Files under skills/ that are not skills and not Markdown. Generated.
@@ -464,8 +465,7 @@ def deliverable_problems(paths, read=_read_or_none, size=_size_or_none):
             problems.append(
                 f"{rel}: the skill is {nbytes:,} bytes and the website's limit is "
                 f"{PLATFORM_MAX_SKILL_BYTES:,} bytes, so it would be refused after the merge. "
-                f"Split it into a base skill and a child skill that depends on it "
-                f"(`depends_on:` in the child), each under the limit"
+                f"Keep the complete skill intact and request a coordinated capacity review before merging"
             )
     return problems
 
