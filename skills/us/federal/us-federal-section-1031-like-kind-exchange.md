@@ -154,4 +154,6 @@ Reconcile deeds and dates to notices, funds restrictions to bank movements, asse
 - [FTB reporting guidance](https://www.ftb.ca.gov/file/personal/reporting-like-kind-exchanges.html) (read 2026-12-19)
 - [FTB 3840 instructions (2025)](https://www.ftb.ca.gov/forms/2025/2025-3840-instructions.html) (read 2026-12-19)
 
+Not yet confirmed for this guide are the 2027 return forms. Use the dates above only for the illustrated 2026 transfer.
+
 > Contributed by James Wallach.
