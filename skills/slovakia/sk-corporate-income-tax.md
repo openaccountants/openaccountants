@@ -125,6 +125,12 @@ For example, a non-excluded borrower has ordinary pre-adjustment base EUR 2,000,
 
 The excess of minimum tax over the computed tax can be credited against tax in the next three periods. Only the part of that later tax above the minimum tax can absorb it (§ 46b(5)). The credit is lost on dissolution without liquidation, liquidation or bankruptcy (§ 46b(8)).
 
+**Depreciation from 2027.** Recheck buildings whose legal classification changes after 31 December 2026 under the new Building Act, except where § 52zzze applies. Apply required changes in method, group, period, annual rate or coefficient to existing assets as well. Leave deductions already taken intact ([§ 52zzzn](https://static.slov-lex.sk/static/SK/ZZ/2003/595/20270101.html)).
+
+For periods **starting on or after 1 January 2027**, a company or cooperative with more than 49 employees can choose six-year straight-line depreciation for a qualifying group 6 building. It must own the building, have bought or built it, and meet classification 112 or 113. Each apartment must be at most 100 m² and at least 70% of the building must serve as housing for its own employees in an employment relationship.
+
+Test every condition at period end. If any fails, use the ordinary group 6 period for that year. The rented-asset limit in § 19(3)(a) does not apply to the special deduction. Removing the building from the asset register before ten years have passed since first using the option requires adding back the positive excess of special deductions over ordinary § 27 depreciation. Existing assets can switch prospectively. Keep the 2026 computation unchanged ([Act 317/2026, Article I, points 4 and 5](https://static.slov-lex.sk/pdf/SK/ZZ/2026/317/ZZ_2026_317_20270101.pdf)).
+
 ## Deadlines and filing
 
 - **Return.** The DPPO return is due within three calendar months after the end of the tax period: 31 March 2027 for calendar 2026 (§ 49(2)). Tax is payable by the same date.
@@ -347,6 +353,8 @@ expected:
 
 | Source | URL | Read on |
 |---|---|---|
+| Act 317/2026 on employee housing and the first qualifying period | https://static.slov-lex.sk/pdf/SK/ZZ/2026/317/ZZ_2026_317_20270101.pdf | 2026-12-19 |
+| Income Tax Act, January 2027 version, §§ 15, 46b and 52zzzn to 52zzzo | https://static.slov-lex.sk/static/SK/ZZ/2003/595/20270101.html | 2026-12-19 |
 | Financial Administration, low-capitalisation FAQ5: negative accounting EBITDA disallows covered costs in full | https://podpora.financnasprava.sk/663968-Pravidl%C3%A1-n%C3%ADzkej-kapitaliz%C3%A1cie- | 2026-10-27 |
 | Act No. 595/2003 Coll. on income tax, 2026: existing provisions plus §§17(38),17k,21a,22(6),26–27,52zzr,52zzzf reread for this update | https://static.slov-lex.sk/static/SK/ZZ/2003/595/20260101.html | 2026-10-27 |
 | Act No. 595/2003 Coll., version in force from 1 December 2025 (2025 minimum tax bands, for comparison) | https://static.slov-lex.sk/static/SK/ZZ/2003/595/20251201.html | 2026-10-23 |
