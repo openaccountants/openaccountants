@@ -4,7 +4,7 @@ description: Work out the 2026 US child and dependent care credit on Form 2441 a
 version: "1.0"
 jurisdiction: US
 tax_year: 2026
-last_updated: 2026-11-13
+last_updated: 2026-12-19
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
 domain: income-tax
@@ -38,7 +38,7 @@ Out of scope, and where it goes:
 3. **Care expenses paid in 2026** for each person, and each care provider's name, address and TIN (SSN or EIN). The provider cannot be the client's spouse, the child's parent, a dependent, or the client's child under 19.
 4. **Earned income for each spouse** in 2026, and months either spouse was a full-time student or disabled.
 5. **Form W-2 box 10** for each spouse: employer dependent care benefits, including dependent care FSA amounts, and any amount forfeited.
-6. **AGI for 2026** (Form 1040 line 11) or an estimate.
+6. **AGI for 2026** (Form 1040 line 11a) or an estimate.
 
 ## The method, step by step
 
@@ -56,33 +56,33 @@ Out of scope, and where it goes:
 | Floor after the second phase-down | 20% | [Public Law 119-21, section 70405](https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm) |
 | Qualifying child age limit | under 13 | [26 U.S.C. 21(b)(1)(A)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec21.htm) |
 | Deemed earned income of a student or disabled spouse, per month (one / two or more persons) | USD 250 / USD 500 | [26 U.S.C. 21(d)(2)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec21.htm) |
-| Dependent care assistance exclusion (section 129) | USD 7,500 | [IRS Pub. 15-B (2026), Table 2](https://www.irs.gov/pub/irs-pdf/p15b.pdf) |
-| Dependent care assistance exclusion, married filing separately | USD 3,750 | [Public Law 119-21, section 70404](https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm) |
+| Dependent care assistance statutory ceiling, subject to the plan limit | USD 7,500 | [Form 2441, line 21](https://www.irs.gov/pub/irs-pdf/f2441.pdf) |
+| Dependent care assistance exclusion, separate return requiring spouse income on line 19 | USD 3,750 | [Public Law 119-21, section 70404](https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm) |
 
-None of these amounts is indexed for inflation. Before 2026 the top rate was 35% and the exclusion USD 5,000 (USD 2,500 separate); a 2025 Form 2441 uses those figures.
+For 2025 the top rate was 35% and the exclusion ceiling was USD 5,000 (USD 2,500 for the separate-return limit). [Public Law 119-21 §§70404–70405](https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm) applies the new ceilings and rate schedule to taxable years beginning after 31 December 2025, including calendar years 2026 and 2027. Confirm the plan limit for the year. Use the line references below for 2026 only.
 
 ### Part III first: employer benefits (Form 2441 lines 12 to 31)
 
-1. **Total benefits** = Form W-2 box 10 for both spouses, plus any amount carried over from a 2025 grace period, minus amounts forfeited.
-2. **Excludable amount** = the smallest of: the benefits, the qualified expenses actually incurred in 2026, the lower-earning spouse's earned income (the client's own for a single filer), and USD 7,500 (USD 3,750 married filing separately). Source: [26 U.S.C. 129(a)(2) and (b)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partIII-sec129.htm), as amended by [Public Law 119-21, section 70404](https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm).
-3. **Benefits above the excludable amount** are taxable wages and go on Form 1040 line 1e.
-4. **Reduce the credit limit.** The USD 3,000 or USD 6,000 limit is reduced, dollar for dollar, by the amount excluded. Source: [26 U.S.C. 21(c)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec21.htm), last sentence. With two children and the full USD 7,500 excluded, nothing is left for the credit.
+1. **Reconcile benefits.** Use [Form 2441, Part III](https://www.irs.gov/pub/irs-pdf/f2441.pdf) before Part II. On line 12 include W-2 box 10 benefits for the return except amounts already taxed in box 1. Include any sole proprietorship or partnership benefits. Add 2025 carryover actually used in the 2026 grace period on line 13. On line 14 subtract amounts included on line 12 that were forfeited or left unused and permitted to carry into 2027. Pending reimbursement is not a forfeiture. Line 15 equals 12 plus 13 less 14.
+2. **Apply plan and earnings limits.** On line 17 take the smaller of line 15 and qualified expenses incurred in 2026 regardless of payment date. On line 20 take the smallest of lines 17, 18 and 19, floored at zero. Use established earned income for each applicable person. Line 21 is the lower of the plan maximum and USD 7,500 (USD 3,750 for separate filers required to enter spouse income on line 19). A plan still capped at USD 5,000 stays capped there. See [2026 instructions, lines 16–21](https://www.irs.gov/instructions/i2441).
+3. **Separate deductions and exclusions.** Line 22 is the portion of lines 12 and 13 from a sole proprietorship or partnership, otherwise zero. Line 23 is line 15 less line 22. Deductible benefits on line 24 are the minimum of lines 20, 21 and 22. Excluded benefits on line 25 are the smaller of lines 20 and 21 less line 24, floored at zero. Taxable benefits on line 26 are line 23 less line 25, floored at zero. Carry line 26 to Form 1040 line 1e.
+4. **Reduce the credit limit.** On lines 27–29 subtract both deductible and excluded benefits (line 28) from the USD 3,000 or USD 6,000 expense limit. If nothing remains, stop the current-year calculation but check line 9b separately for 2025 expenses paid in 2026. A full USD 7,500 exclusion exhausts either limit.
 
 ### Part II: the credit (lines 2 to 11)
 
-5. **Qualified expenses** paid in 2026 for 2026 care, less any paid with excluded benefits. Expenses prepaid for 2027 wait for 2027; 2025 expenses paid in 2026 go through the prior-year worksheet in the Form 2441 instructions.
-6. **Cap** at the reduced limit from step 4.
+5. For current expenses omit line 28 benefits from line 2 column (d) and total the remainder on line 30. Check the actual service and payment dates. For 2025 costs paid in 2026 where the 2025 maximum was not claimed, use Worksheet A and carry its line 13 to line 9b.
+6. When Part III applies, carry the smaller of lines 29 and 30 through line 31 to line 3. Otherwise cap eligible expenses directly at USD 3,000 for one qualifying person or USD 6,000 for two or more.
 7. **Earned income limit.** The expenses used cannot exceed the client's earned income, or, if married, the lower-earning spouse's. A spouse who was a full-time student or disabled is treated as earning USD 250 a month (USD 500 with two or more qualifying persons) for each month of that status. Source: [26 U.S.C. 21(d)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec21.htm).
 8. **Credit rate.** Start at 50. Subtract 1 for each USD 2,000, or part of USD 2,000, of AGI above USD 15,000, stopping at 35. Then subtract 1 for each USD 2,000 (USD 4,000 joint), or part of it, of AGI above USD 75,000 (USD 150,000 joint), stopping at 20. "Or fraction thereof" means round up: AGI of USD 15,001 already loses a point.
-9. **Credit** = the expenses from step 7 times the rate. It is non-refundable: limited to the tax on Form 1040 line 18 less the foreign tax credit and certain others (Form 2441 Credit Limit Worksheet). It goes to Schedule 3 line 2.
+9. **Credit.** Multiply the nonnegative minimum of lines 3, 4 and 5 by the line 8 decimal for line 9a. Add line 9b. Limit the result to Form 1040 line 18 less Schedule 3 lines 1 and 6l. No credit remains if that ceiling is zero or negative. Carry the allowed amount from line 11 to Schedule 3 line 2.
 
 ## Boundary and exception table
 
 | Situation | Treatment |
 | --- | --- |
 | Child turned 13 during 2026 | Only expenses for care before the 13th birthday count |
-| Married filing separately | No credit, unless the spouse-lived-apart exception applies; the exclusion is capped at USD 3,750 |
-| Benefits forfeited from a dependent care FSA | Not income and not excludable; leave out of line 12 |
+| Married filing separately | No credit, unless the spouse-lived-apart exception applies; apply the separate-return exclusion ceiling only when spouse income is required on line 19 |
+| Benefits forfeited from a dependent care FSA | Keep the amount included on line 12 and subtract it once on line 14 |
 | Care by a relative who is not a dependent and is 19 or older | Qualifies; the relative's TIN is required |
 | Overnight camp, school tuition for kindergarten and above, lessons | Not qualified expenses; day camp is qualified |
 | Care outside the home for a disabled spouse or adult dependent | Qualifies only if the person spends at least 8 hours a day in the client's home |
@@ -93,7 +93,7 @@ None of these amounts is indexed for inflation. Before 2026 the top rate was 35%
 
 | Missing fact | Default, and flag it |
 | --- | --- |
-| Box 10 benefits on the W-2 | Assume zero; ask, because any amount reduces the credit limit |
+| Box 10 benefits on the W-2 | Obtain the W-2 and plan reconciliation. Only the amounts deducted or excluded reduce the expense ceiling. |
 | Spouse's earned income | No credit until known; it often sets the limit |
 | Provider TIN | Do not file without it or the due-diligence statement |
 | AGI | Compute the rate at the expected AGI and redo it when the return is final |
@@ -111,7 +111,7 @@ None of these amounts is indexed for inflation. Before 2026 the top rate was 35%
 
 **Case 1, a decision: dependent care FSA or the credit?** A married couple filing jointly have AGI of USD 160,000, two children aged 3 and 6, and USD 12,000 of daycare costs. Their employer offers a dependent care FSA of up to USD 7,500. Their marginal federal income tax rate is 22% and each spouse's wages are under the Social Security wage base, so excluded wages also save 7.65% of employee FICA (assumptions taken from the client's facts).
 
-Rate: AGI exceeds USD 15,000 by USD 145,000, which takes the rate to the 35% floor. It exceeds USD 150,000 by USD 10,000, which is 2.5 steps of USD 4,000, rounded up to 3, so the rate is 32%. Without the FSA, the credit is USD 6,000 times 32% = USD 1,920. With the full FSA, the USD 6,000 limit falls by USD 7,500 to zero, so there is no credit, but USD 7,500 of wages escape income tax and FICA: USD 7,500 times 29.65% = USD 2,223.75. The FSA saves USD 303.75 more. Recommend the FSA, and tell the client the USD 7,500 must be elected in open enrollment and is lost if not used.
+Rate: AGI exceeds USD 15,000 by USD 145,000, which takes the rate to the 35% floor. It exceeds USD 150,000 by USD 10,000, which is 2.5 steps of USD 4,000, rounded up to 3, so the rate is 32%. Without the FSA, the credit is USD 6,000 times 32% = USD 1,920. With the full FSA, the USD 6,000 limit falls by USD 7,500 to zero, so there is no credit, but USD 7,500 of wages escape income tax and FICA: USD 7,500 times 29.65% = USD 2,223.75. The FSA saves USD 303.75 more. This comparison assumes the stated AGI without the election, sufficient earnings and tax liability, full use of the election, eligible plan coverage and the stated marginal savings. Check plan election dates and grace periods before recommending it.
 
 ```oa-check
 name: Dependent care FSA against the credit, joint AGI 160,000 (2026)
@@ -174,7 +174,7 @@ Form 2441 is attached to the 2026 Form 1040, due **15 April 2027**. Parts I and 
 ## Completion checklist
 
 - Every qualifying person's age and SSN checked; care for a child counted only before the 13th birthday.
-- Part III completed first, with the excluded amount taken off the USD 3,000 or USD 6,000 limit.
+- Part III completed first, with the deducted and excluded amounts taken off the USD 3,000 or USD 6,000 limit.
 - Expenses capped at the lower earner's earned income, with deemed income for student or disabled months.
 - Rate worked out with the 2026 rules (50% start, two phase-downs, round up each step), not the 2025 35% table.
 - Credit limited to tax; provider names, addresses and TINs on line 1.
@@ -187,6 +187,9 @@ Form 2441 is attached to the 2026 Form 1040, due **15 April 2027**. Parts I and 
 | 26 U.S.C. 21 (govinfo, 2024 edition). Read for (b) qualifying individual, (c) USD 3,000 / 6,000 and the reduction by excluded benefits, (d) earned income limit and USD 250 / 500 deemed income. | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec21.htm | 2026-11-13 |
 | 26 U.S.C. 129 (govinfo, 2024 edition). Read for the earned income limit in (b) and the exclusion structure. | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partIII-sec129.htm | 2026-11-13 |
 | IRS Pub. 15-B (2026). Read for Table 2: dependent care assistance exempt up to USD 7,500 (USD 3,750 married filing separately). | https://www.irs.gov/pub/irs-pdf/p15b.pdf | 2026-11-13 |
-| Instructions for Form 2441 (2025). Read for qualified expenses, provider rules, due diligence, Part III line order and the prior-year worksheet. | https://www.irs.gov/pub/irs-pdf/i2441.pdf | 2026-11-13 |
+| Historical reading, original rolling URL. Instructions for Form 2441 (2025). Read for qualified expenses, provider rules, due diligence, Part III line order and the prior-year worksheet. | https://www.irs.gov/pub/irs-pdf/i2441.pdf | 2026-11-13 |
+| IRS Form 2441 (2026), Parts II and III | https://www.irs.gov/pub/irs-pdf/f2441.pdf | 2026-12-19 |
+| IRS Form 2441 instructions (2026), rate schedule, Worksheet A routing, credit limit and plan rules | https://www.irs.gov/instructions/i2441 | 2026-12-19 |
+| Public Law 119-21 §§70404–70405, operative amendments and effective dates | https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm | 2026-12-19 |
 
-Not yet confirmed: the 2026 Form 2441 and its instructions were not yet published when read; the rate method above is taken from the statute text in Public Law 119-21, and 2026 line numbers are those of the 2025 form.
+Not yet confirmed here are the 2027 form line numbers. Check the applicable employer plan before using either statutory ceiling.
