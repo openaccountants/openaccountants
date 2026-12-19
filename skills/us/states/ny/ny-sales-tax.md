@@ -413,4 +413,4 @@ Interest runs on any amount not paid by the due date, from the due date until pa
 | ST-809 June and July periods | https://www.tax.ny.gov/forms/monthly_filer_forms_st809_series.htm | 2026-12-19 |
 | Direct and predominant production use | https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/manufacturing_equipment.htm | 2026-12-19 |
 
-Check the applicable rate publication and later notices for the transaction date.
+Not yet confirmed: changes to local rates or clothing elections after this review. Check the publication for the transaction date.
