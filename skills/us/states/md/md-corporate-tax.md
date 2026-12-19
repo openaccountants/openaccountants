@@ -37,7 +37,7 @@ Partnerships, S corporations and LLCs taxed as partnerships use Form 510 or the 
 
 Use [Form 500 and its instructions](https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/2025/corporate-booklet.pdf). Compute each member separately even for a consolidated federal group. Exclude consolidation adjustments. Attach the actual federal return through Schedule M2. Each group member attaches the consolidated copy and columnar income, expense and balance-sheet reconciliations to group totals. Compute special deductions and losses separately.
 
-1. For a standard 2025 Form 1120 filer, take federal line 28 to Form 500 line 1a. Put federal line 29b on 1b and subtract for 1c. Attach separate deduction detail for consolidated filers.
+1. For a standard 2025 Form 1120 filer, take federal line 28 to Form 500 line 1a, including any add-back for line 19 charitable contributions above the federal limit. Put federal line 29b on 1b and subtract for 1c. Attach separate deduction detail for consolidated filers.
 2. Add 2c and subtract 3e to get line 4. For disallowed related-party deductions on 2a list transaction type, recipient name and FEIN, and amount. For 2025 use Form 500DM for applicable decoupling additions on 2b, including domestic research expensing (DA), business interest (DB) and qualified production property depreciation (DC). Check 3d for subtractions. Do not copy these year-specific adjustments into a later return without confirming conformity.
 3. Enter available adjusted federal loss carryforward, including applicable foreign dividend subtraction carryforward, as a positive amount on line 5. Preserve a nonpositive line 4 on line 6. Otherwise subtract line 5 down to zero. Track each loss year's excess additions over subtractions and check recapture on 7c when the loss is used, including on carryback. Reconcile decoupling and any federal carryback waiver separately.
 4. Subtract 8c from 7g on line 9, retaining the sign. Add to line 6 for modified income on line 10.
@@ -60,7 +60,7 @@ Obtain the authorized officer's signature and the outside preparer's signature w
 
 ### 2026 estimates
 
-Use [Form 500D](https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/forms/2026/500d.pdf) separately for each corporation. Keep Form 510 and 511 payments and payroll withholding separate. Estimate tax at 8.25% less credits. Above USD 1,000, meet either annual target in the table. Pay at least one quarter of the target by each installment date. For a calendar year these are 15 April, 15 June, 15 September and 15 December 2026. Corporations cannot annualize. A prior Form 500 overpayment may be applied in whole or part.
+Use [Form 500D](https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/forms/2026/500d.pdf) separately for each corporation. Keep Form 510 and 511 payments and payroll withholding separate. Estimate tax at 8.25% less credits. Worksheet line 3 divides estimated net tax by four. Above USD 1,000, meet either annual target in the table. Pay at least one quarter of the target by each installment date. For a calendar year these are 15 April, 15 June, 15 September and 15 December 2026. Corporations cannot annualize. A prior Form 500 overpayment may be applied in whole or part.
 
 A short period under four months requires neither 500D nor estimates. Otherwise divide the required short-year amount by the installment dates in that period. For a revised ordinary estimate, correct accumulated underpayment or overpayment in the next installment and pay at least 25% of the revised annual estimate for each remaining installment. At USD 10,000 or more per payment use registered EFT or approved electronic filing. Keep the voucher without mailing a duplicate for either method.
 
@@ -80,7 +80,7 @@ Document protected and unprotected activities in every state before invoking P.L
 
 ## Two worked examples that recompute
 
-**Ordinary multistate corporation.** After separately supported Maryland modifications and NOL treatment, modified income is USD 1,000,000. Maryland receipts are USD400,000 out of USD2,000,000 everywhere; assume the ordinary single-receipts method, no special adjustments and no credits. The factor is .200000, taxable income USD200,000 and tax USD16,500. Four equal installments based on 90% of that current-year tax would be USD3,712.50 each.
+**Ordinary multistate corporation.** After separately supported Maryland modifications and NOL treatment, modified income is USD 1,000,000. Maryland receipts are USD400,000 out of USD2,000,000 everywhere; assume the ordinary single-receipts method, no special adjustments and no credits. The factor is .200000, taxable income USD200,000 and tax USD16,500. The full worksheet quarter is USD 4,125. Four equal minimum installments based on 90% of that current-year tax would be USD3,712.50 each.
 
 ```oa-check
 name: Maryland single receipts corporation
