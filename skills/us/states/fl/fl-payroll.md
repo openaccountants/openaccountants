@@ -69,13 +69,13 @@ Out of scope, and where it goes:
 ### Taxable wages
 
 4. Include remuneration for covered employment, including commissions, bonuses, back pay, the cash value of noncash pay and tips reported in writing. Check exemptions for commission-only insurance agents, real estate agents and barbers.
-5. Apply [section 443.1217](https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0443/Sections/0443.1217.html) to the specific payment. Check employer plan conditions for accident, health and life benefits. Verify workers’ compensation and sickness or disability payments more than six calendar months after the last month worked. The employee FICA exclusion here concerns section 3101 tax paid by the employer without deducting it from pay. Meals or lodging must be on the employer’s premises for its convenience. Lodging must also be a condition of employment. Check eligibility before excluding payments under qualified retirement plans (including 401, 403(a), 403(b), SEP and 3121(v)(3)), section 125 cafeteria plans or section 127 educational assistance.
+5. Apply [section 443.1217](https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0443/Sections/0443.1217.html) to the specific payment. Check employer plan conditions for accident, health and life benefits. For sickness or accident disability payments to the employee or a dependent under subsection (2)(b)1, only payments under a workers’ compensation law qualify. Separately, subsection (2)(c) covers sickness or accident disability payments and related medical or hospital costs paid more than six calendar months after the last calendar month worked. The employee FICA exclusion here concerns section 3101 tax paid by the employer without deducting it from pay. Meals or lodging must be on the employer’s premises for its convenience. Lodging must also be a condition of employment. Check eligibility before excluding payments under qualified retirement plans (including 401(a), 403(a), 403(b), SEP and 3121(v)(3)), section 125 cafeteria plans or section 127 educational assistance. The section 403(b) exclusion does not cover annuity purchases under a salary reduction agreement.
 6. For ordinary Florida-only wages, subtract same-year wages already applied by this employer or its predecessor from USD 7,000, stopping at zero. Take the smaller of the remaining limit and current wages for each worker. Report the rest as excess. Check the federal exceptions in section 443.1217(2)(a)2 and refer interstate wage histories separately.
 7. The Department may reclassify significant distributions to a working corporate officer who reports zero wages.
 
 ### Rate
 
-8. A new employer uses 2.7% until it has reported for 10 quarters. After that the Department computes the rate from benefit charges over taxable payroll, plus the variable adjustment factor, the fund size factor and the final adjustment factor. Check the Short Time Compensation exception to the ordinary maximum. Use the rate on the employer's Form RT-20 notice; do not compute it.
+8. A new employer uses 2.7% until it has reported for 10 quarters. After that the Department uses the individual benefit ratio (benefit charges divided by taxable payroll), the variable adjustment factor (including the fund size factor) and the final adjustment factor. Check the Short Time Compensation exception to the ordinary maximum. Use the rate on the employer's Form RT-20 notice. Do not compute it.
 9. A rate can be protested in writing within 20 days of the "Mailed On or Before" date on Form RT-20.
 10. Tax for the quarter = taxable wages for the quarter times the rate.
 
@@ -168,7 +168,7 @@ expected:
   cost_of_installments: 5
 ```
 
-The installment option costs USD 5 for the year and spreads the first quarter's tax over four payments. It is open only if the RT-6 and the minimum installment are on time; there is no installment option for the fourth quarter.
+The installment option costs USD 5 for the year and spreads the first quarter's tax over four payments. At the first election each year, submit the RT-6, the minimum installment and the USD 5 fee on time. For later elections that year, submit the RT-6 and the minimum installment on time. The fourth quarter must be paid in full.
 
 ## When to refuse or refer
 
@@ -190,7 +190,11 @@ The installment option costs USD 5 for the year and spreads the first quarter's 
 | 3rd (July to September 2026) | 2 November 2026 (31 October is Saturday) |
 | 4th (October to December 2026) | 1 February 2027 (31 January is Sunday) |
 
-Confirm the applicable DR-659 electronic payment calendar and any legal holiday before scheduling. The report is due on the 1st day of the month after the quarter ends and is late if not postmarked by the last day of that month. An electronic payment must be initiated, with a confirmation number, by 5:00 p.m. ET on the business day before the due date. Installments: first quarter in four equal payments, second in three, third in two. Source: [DOR, Report and Payment Information](https://floridarevenue.com/taxes/taxesfees/Pages/rt_return_pay.aspx). Correct electronically when electronic filing is required. A valid business reason may support a filing waiver. There is no electronic payment waiver. Correct a deficient report within 30 days after the penalty notice for the waiver available once in twelve months. Use the applicable floating rate for late payment, updated on 1 January and 1 July.
+Confirm the applicable DR-659 electronic payment calendar and any legal holiday before scheduling. The report is due on the 1st day of the month after the quarter ends and is late if not postmarked by the last day of that month. Initiate electronic payment and obtain a confirmation number by 5:00 p.m. ET on the business day before the applicable payment deadline.
+
+Divide first-quarter tax into four equal installments, second-quarter tax into three and third-quarter tax into two if elected. The final installment for each elected quarter is due 31 December 2026. See [DOR, Report and Payment Information](https://floridarevenue.com/taxes/taxesfees/Pages/rt_return_pay.aspx).
+
+Correct electronically when electronic filing is required. A valid business reason may support a filing waiver. There is no electronic payment waiver. Correct a deficient report within 30 days after the penalty notice for the waiver available once in twelve months. Use the applicable floating rate for late payment, updated on 1 January and 1 July.
 
 The federal Form 940 and its credit for state reemployment tax paid are in `us-form-941-940-payroll`.
 
@@ -211,7 +215,7 @@ The federal Form 940 and its credit for state reemployment tax paid are in `us-f
 | Florida Department of Revenue, Reemployment Tax Rate Information. Read for the 2.7% initial rate for 10 quarters, the 2026 minimum 0.1% ($7) and maximum 5.4% ($378), the rate factors and the 20-day protest. | https://floridarevenue.com/taxes/taxesfees/Pages/rt_rate.aspx | 2026-12-19 |
 | Florida Department of Revenue, Reemployment Tax Report and Payment Information. Read for Form RT-6 contents and due dates, electronic filing for 10 or more employees, penalties, wage exclusions and the installment option. | https://floridarevenue.com/taxes/taxesfees/Pages/rt_return_pay.aspx | 2026-12-19 |
 | Employer Guide to Reemployment Tax, employer liability, employee deductions, commissions and calculation. | https://floridarevenue.com/Forms_library/current/guides/rt800002.pdf | 2026-12-19 |
-| Florida Statutes 443.1217, Wages. Read for (1) the definition of wages and (2)(a)2 the $7,000 base from 1 January 2015. | http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0443/Sections/0443.1217.html | 2026-12-19 |
+| Florida Statutes 443.1217, Wages. Read for the definition, the $7,000 base from 1 January 2015 and the conditions for excluded payments under (2)(b)–(g). | https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0443/Sections/0443.1217.html | 2026-12-19 |
 | DOR FAQ on individual income tax. | https://floridarevenue.com/faq/Pages/FAQDetails.aspx?FAQID=1466 | 2026-12-19 |
 
 Not yet confirmed: the applicable late-payment interest rate and account-specific notices.
