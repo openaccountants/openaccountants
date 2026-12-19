@@ -147,7 +147,7 @@ expected:
 | 11-211. Read for medicine, medical and listed care exemptions. | https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&section=11-211 | 2026-11-13 |
 | Tip 8, general rates and cents only | https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/legal-publications/tips/business/bustip8.pdf | 2026-12-19 |
 | Tip 26, untaxed purchases | https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/legal-publications/tips/business/bustip26.pdf | 2026-12-19 |
-| CRA, registration scope only | https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/forms/2023/CRA.pdf | 2026-12-19 |
+| Maryland Combined Registration Application, registration scope only | https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/forms/2023/CRA.pdf | 2026-12-19 |
 | Marketplace collection and reporting | https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/legal-publications/alerts/SUT_Tax_Alert_Sept2019.pdf | 2026-12-19 |
 | Tax Connect guest example, penalty and interest mechanics only | https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/filing-online/maryland-tax-connect/File-Form-Guest-Guide.pdf | 2026-12-19 |
 | COMAR subtitle 06, medicine, resale, production, presence and returns | https://regs.maryland.gov/us/md/exec/comar/03.06/index.full.html | 2026-12-19 |
