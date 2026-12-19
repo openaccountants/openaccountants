@@ -41,15 +41,15 @@ Use the figures for the tax year in question. This Guide covers 2026 and identif
 | 30% band | EUR 21,992 to 36,458 | 2026 | same |
 | 40% band | EUR 36,458 to 70,365 | 2026 | same |
 | 48% band | EUR 70,365 to 104,859 | 2026 | same |
-| 50% band | EUR 104,859 to 1,000,000 | 2026 | same |
-| 55% on income above EUR 1,000,000 | 55% | 2016 to 2029 | same |
+| 50% band | EUR 104,859 to 1,000,000 | 2026 | https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004570&Paragraf=33 · [BMF tariff](https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/steuertarif-steuerabsetzbetraege/steuertarif-steuerabsetzbetraege.html) |
+| 55% on income above EUR 1,000,000 | 55% | 2016 to 2029 | https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004570&Paragraf=33 · [BMF tariff](https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/steuertarif-steuerabsetzbetraege/steuertarif-steuerabsetzbetraege.html) |
 | Non-resident add-on: amount added to income before the tariff is applied | EUR 11,077 | 2026 (EUR 11,329 for 2027) | https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004570&Paragraf=102 and [2027 regulation](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20013291) |
 | EU/EEA option: income outside Austrian taxation | EUR 13,539 | 2026 (EUR 13,846 for 2027) | https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004570&Paragraf=1 and [2027 regulation](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20013291) |
 | Inbound researcher relief topic | No statutory allowance/base/entitlement calculation supplied; Example 1 is a non-operational original record | 2026 | https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004570&Paragraf=103 |
 | Independently established inbound relief: regulation’s separate flat-rate reference | not below 15%; no statutory entitlement determined here | 2026 | https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20009641 |
 | Capital income special rate (dividends, gains on shares, most other capital income) | 27.5% | 2026 | https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004570&Paragraf=27a |
 | Capital income special rate on bank deposits and current accounts | 25% | 2026 | same |
-| Exit tax on private shares and other capital assets (gain treated as a sale) | 27.5% (special rate above) | 2026 | https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004570&Paragraf=27 |
+| Exit tax on private shares and other capital assets (gain treated as a sale) | 27.5% (special rate above) | 2026 | https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004570&Paragraf=27 · [Special rate, § 27a](https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004570&Paragraf=27a) |
 | Exit tax instalments (business assets, EU/EEA moves): fixed assets | 5 equal yearly instalments | 2026 | https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004570&Paragraf=6 |
 | Exit tax instalments (business assets, EU/EEA moves): current assets | 2 equal yearly instalments | 2026 | same |
 | § 99 EStG withholding, gross (artists, authors, sportspeople, royalties, board fees, consulting, labour hire) | 20% | 2026 | https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004570&Paragraf=100 |
@@ -252,6 +252,7 @@ The original writer recorded these 14 November readings; those dates remain hist
 | BAO § 240a | All three paragraphs, version effective 1 January 2023. Covered applicants, mandatory sequence and foreign pension institutions | https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10003940&Paragraf=240a | 2026-12-06 |
 | EStG § 99a(8) | Interest and royalties, applicant and payment-based application period | https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004570&Paragraf=99a | 2026-12-06 |
 | EStG § 101 | Notification for positive withholding, distinct from payment | https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004570&Paragraf=101 | 2026-12-07 |
+| BMF Steuertarif | Upper bands in the 2026 table and period of the 55% rate | https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/steuertarif-steuerabsetzbetraege/steuertarif-steuerabsetzbetraege.html | 2026-12-19 |
 | 2027 inflation adjustment regulation, BGBl. II 260/2026 | §§1–4, EStG §§1, 33, 42, 99 and 102 and when the regulation ceases to apply | https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20013291 | 2026-12-19 |
 | MeldeG § 3 | Actual separate registration clause; § 4 alone did not support both duties | https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10005799&Paragraf=3 | 2026-12-01 |
 | EStG § 27a(3) Z 2 | Actual missing exit valuation; rates reused ATI-03 | https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004570&Paragraf=27a | 2026-12-01 |
