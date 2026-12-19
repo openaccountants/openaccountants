@@ -392,7 +392,7 @@ class RowSources(unittest.TestCase):
                      + b"Browser verification is pending. " * 30 + b"</html>\n200")
         for figure in ("9%", "11%"):
             with self.subTest(figure=figure), mock.patch.dict(rs._cache, {}, clear=True), \
-                    mock.patch.object(rs.subprocess, "run", return_value=mock.Mock(stdout=challenge)):
+                    mock.patch.object(rs.subprocess, "run", return_value=mock.Mock(stdout=challenge, returncode=0)):
                 n, misses, unreadable = rs.check_text(skill(f"| Rate | {figure} | [law]({A}) |"))
                 self.assertEqual((n, misses, len(unreadable)), (1, [], 1))
 
@@ -402,7 +402,7 @@ class RowSources(unittest.TestCase):
         law = b"<title>Tax law</title><p>The rate is 9%.</p>" + b"Ordinary legal provision. " * 30 + b"\n200"
         with mock.patch.dict(rs._cache, {}, clear=True), \
                 mock.patch.object(rs.subprocess, "run", side_effect=[
-                    mock.Mock(stdout=challenge), mock.Mock(stdout=law)]):
+                    mock.Mock(stdout=challenge, returncode=0), mock.Mock(stdout=law, returncode=0)]):
             text = skill(f"| Rate | 9% | [a]({A}) [b]({B}) |")
             self.assertEqual(rs.check_text(text), (1, [], []))
 
@@ -427,7 +427,7 @@ class RowSources(unittest.TestCase):
         law = (b"<title>Tax law</title><p>Anubis and browser checks are mentioned here."
                b" The rate is 9%.</p>" + b"Ordinary legal provision. " * 30 + b"\n200")
         with mock.patch.dict(rs._cache, {}, clear=True), \
-                mock.patch.object(rs.subprocess, "run", return_value=mock.Mock(stdout=law)):
+                mock.patch.object(rs.subprocess, "run", return_value=mock.Mock(stdout=law, returncode=0)):
             text = skill(f"| Rate | 9% | [law]({A}) |")
             self.assertEqual(rs.check_text(text), (1, [], []))
 
@@ -435,7 +435,7 @@ class RowSources(unittest.TestCase):
         law = (b"<title>Even geduld - Wettenbank</title><p>The rate is 8%.</p>"
                + b"Ordinary legal provision. " * 30 + b"\n200")
         with mock.patch.dict(rs._cache, {}, clear=True), \
-                mock.patch.object(rs.subprocess, "run", return_value=mock.Mock(stdout=law)):
+                mock.patch.object(rs.subprocess, "run", return_value=mock.Mock(stdout=law, returncode=0)):
             n, misses, unreadable = rs.check_text(skill(f"| Rate | 9% | [law]({A}) |"))
             self.assertEqual((n, [m[0] for m in misses], unreadable), (1, ["9%"], []))
 
