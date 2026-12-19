@@ -71,7 +71,7 @@ The ordinary self-employed group pays pension, ordinary health and 0.5% addition
 
 **Individual farmers/covered market traders:** use art. 14(1)(12)'s 20% base, exempt from the general floor. Pension and ordinary health follow their group in arts. 7 and 10; art. 11 does not add the 0.5% employee/self-employed charge to those groups, nor art. 12 ordinary unemployment. Follow the designated fund/Chamber calculation rather than inventing a payroll salary.
 
-**Foreign currency:** For foreign-currency salary, **art. 14(3)** converts the contribution base at the National Bank official middle exchange rate on the **last day of the month for which contributions are calculated/paid**. For income tax, [PIT art. 93(2)](https://www.ujp.gov.mk/files/attachment/0000/1466/ZAKON_ZA_DANOKOT_NA_LICEN_DOHOD_-_Azuriran_so_Sl.vesnik____274___od_20.12.2022.pdf) uses the middle rate on the date the foreign-currency income is realised.
+**Foreign currency:** For foreign-currency salary, **art. 14(3)** converts the contribution base at the National Bank official middle exchange rate on the **last day of the month for which contributions are calculated/paid**. For personal income tax, when a resident reports taxable foreign income through [е-ППД](https://ujp.gov.mk/mk/javnost/soopstenija/pogledni/1170), the system converts foreign currency to denars at the National Bank middle rate on the date the income is realised.
 
 **Employer-funded extended-service pension:** for jobs whose 12 worked months count as 18, 17, 16, 15, 14 or 13 insured months, the additional rates are respectively **9.4%, 7.83%, 6.27%, 4.7%, 3.13%, 1.57%** through June, and **9.95%, 8.29%, 6.63%, 4.98%, 3.32%, 1.66%** for July-December ([art. 25(2)][social]; [dated table][rates]). Confirm the legally designated job and duration first. Apply the relevant extra to its applicable contributory base and add it to employer cost, not the ordinary employee deduction. Ordinary employment does not itself trigger this extra.
 
@@ -162,7 +162,7 @@ expected:
 
 | Official source | URL | Read on |
 |---|---|---|
-| Personal Income Tax Law, art. 93(2), p. 29, foreign-currency income | https://www.ujp.gov.mk/files/attachment/0000/1466/ZAKON_ZA_DANOKOT_NA_LICEN_DOHOD_-_Azuriran_so_Sl.vesnik____274___od_20.12.2022.pdf | 2026-12-19 |
+| UJP, reporting taxable foreign income as a resident, currency conversion in the electronic calculation | https://ujp.gov.mk/mk/javnost/soopstenija/pogledni/1170 | 2026-12-19 |
 | UJP current MPIN form and July 2026 client archive; static strukturaN.xml, starter code 060 | https://www.ujp.gov.mk/mk/obrasci/opis/81 ; https://www.ujp.gov.mk/files/attachment/0000/0393/klientski_13.07.2026.zip | 2026-10-24 |
 | UJP MPIN manual, 2016 procedural hours method pp. 12, 22-24, 37; historical figures superseded by 2026 law/table | https://www.ujp.gov.mk/files/attachment/0000/0526/ISBN_978-608-4592-70-9_Mesecna_presmetka_za_integrirana_naplata_11.03.2016.pdf | 2026-10-24 |
 | UJP 22 September 2026 implementation, July/August proprietor calculations, duplicate payments, employee returns and part-time/sickness treatment | https://ujp.gov.mk/mk/javnost/soopstenija/pogledni/1284?print=1 | 2026-10-24 |
