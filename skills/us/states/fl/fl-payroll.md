@@ -15,7 +15,7 @@ type: computation
 
 > **Source-cited draft.** Based on Florida Department of Revenue guidance and the wage statute. No accountant has reviewed it. All outputs must be reviewed by a qualified tax professional before filing.
 
-[Florida has no personal income tax](https://floridarevenue.com/faq/Pages/FAQDetails.aspx?FAQID=1466), so a Florida employer withholds no state income tax. This Guide covers **reemployment tax**, paid by the employer only, on the first **USD 7,000** of each employee's wages in 2026. An ordinary new employer uses **2.7%** until it has reported for 10 quarters. Ordinary experience rates range between **0.1%** (USD 7 per employee) and **5.4%** (USD 378 per employee) for 2026. Wages and tax are reported each quarter on **Form RT-6**. See the adjusted dates below.
+[Florida has no personal income tax](https://floridarevenue.com/faq/Pages/FAQDetails.aspx?FAQID=1466), so a Florida employer withholds no Florida personal income tax. This Guide covers **reemployment tax**, paid by the employer only, on the first **USD 7,000** of each employee's wages in 2026. An ordinary new employer uses **2.7%** until it has reported for 10 quarters. Ordinary experience rates range between **0.1%** (USD 7 per employee) and **5.4%** (USD 378 per employee) for 2026. Wages and tax are reported each quarter on **Form RT-6**. See the adjusted dates below.
 
 ## Scope and who this is for
 
@@ -46,8 +46,8 @@ Out of scope, and where it goes:
 
 | Item | Amount, 2026 | Source |
 | --- | --- | --- |
-| DOR FAQ on individual income tax. | https://floridarevenue.com/faq/Pages/FAQDetails.aspx?FAQID=1466 | 2026-12-19 |
-| Taxable wage base per employee per calendar year | USD 7,000 | [DOR, Florida Reemployment Tax](https://floridarevenue.com/taxes/taxesfees/Pages/reemployment.aspx); [F.S. 443.1217(2)(a)2](http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0443/Sections/0443.1217.html) |
+| Florida individual income tax withholding | None | [DOR FAQ](https://floridarevenue.com/faq/Pages/FAQDetails.aspx?FAQID=1466) |
+| Taxable wage base per employee per calendar year | USD 7,000 | [DOR, Florida Reemployment Tax](https://floridarevenue.com/taxes/taxesfees/Pages/reemployment.aspx); [F.S. 443.1217(2)(a)2](https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0443/Sections/0443.1217.html) |
 | Initial rate for a new employer (first 10 quarters) | 2.7% (0.0270) | [DOR rate information](https://floridarevenue.com/taxes/taxesfees/Pages/rt_rate.aspx) |
 | Minimum rate, wages paid in 2026 | 0.1% (0.0010), USD 7 per employee | [DOR, Reemployment Tax Rate Information](https://floridarevenue.com/taxes/taxesfees/Pages/rt_rate.aspx) |
 | Ordinary maximum outside Short Time Compensation, wages paid in 2026 | 5.4% (0.0540), USD 378 per employee | [DOR, Reemployment Tax Rate Information](https://floridarevenue.com/taxes/taxesfees/Pages/rt_rate.aspx) |
@@ -69,7 +69,7 @@ Out of scope, and where it goes:
 ### Taxable wages
 
 4. Include remuneration for covered employment, including commissions, bonuses, back pay, the cash value of noncash pay and tips reported in writing. Check exemptions for commission-only insurance agents, real estate agents and barbers.
-5. Apply [section 443.1217](http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0443/Sections/0443.1217.html) to the specific payment. Check employer plan conditions for accident, health and life benefits. Verify workers’ compensation and sickness or disability payments more than six calendar months after the last month worked. The employee FICA exclusion here concerns section 3101 tax paid by the employer without deducting it from pay. Meals or lodging must be on the employer’s premises for its convenience. Lodging must also be a condition of employment. Check eligibility before excluding payments under qualified retirement plans (including 401, 403(a), 403(b), SEP and 3121(v)(3)), section 125 cafeteria plans or section 127 educational assistance.
+5. Apply [section 443.1217](https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0443/Sections/0443.1217.html) to the specific payment. Check employer plan conditions for accident, health and life benefits. Verify workers’ compensation and sickness or disability payments more than six calendar months after the last month worked. The employee FICA exclusion here concerns section 3101 tax paid by the employer without deducting it from pay. Meals or lodging must be on the employer’s premises for its convenience. Lodging must also be a condition of employment. Check eligibility before excluding payments under qualified retirement plans (including 401, 403(a), 403(b), SEP and 3121(v)(3)), section 125 cafeteria plans or section 127 educational assistance.
 6. For ordinary Florida-only wages, subtract same-year wages already applied by this employer or its predecessor from USD 7,000, stopping at zero. Take the smaller of the remaining limit and current wages for each worker. Report the rest as excess. Check the federal exceptions in section 443.1217(2)(a)2 and refer interstate wage histories separately.
 7. The Department may reclassify significant distributions to a working corporate officer who reports zero wages.
 
@@ -212,6 +212,6 @@ The federal Form 940 and its credit for state reemployment tax paid are in `us-f
 | Florida Department of Revenue, Reemployment Tax Report and Payment Information. Read for Form RT-6 contents and due dates, electronic filing for 10 or more employees, penalties, wage exclusions and the installment option. | https://floridarevenue.com/taxes/taxesfees/Pages/rt_return_pay.aspx | 2026-12-19 |
 | Employer Guide to Reemployment Tax, employer liability, employee deductions, commissions and calculation. | https://floridarevenue.com/Forms_library/current/guides/rt800002.pdf | 2026-12-19 |
 | Florida Statutes 443.1217, Wages. Read for (1) the definition of wages and (2)(a)2 the $7,000 base from 1 January 2015. | http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0443/Sections/0443.1217.html | 2026-12-19 |
-| Florida Constitution, Article VII, section 5. Read for no tax on the income of natural persons who are residents. | https://www.flsenate.gov/Laws/Constitution | 2026-12-19 |
+| DOR FAQ on individual income tax. | https://floridarevenue.com/faq/Pages/FAQDetails.aspx?FAQID=1466 | 2026-12-19 |
 
-Not yet confirmed: the applicable late-payment interest rate and account-specific notices separately.
+Not yet confirmed: the applicable late-payment interest rate and account-specific notices.
