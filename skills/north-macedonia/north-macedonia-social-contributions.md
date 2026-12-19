@@ -3,18 +3,18 @@ name: north-macedonia-social-contributions
 description: "Use this skill for North Macedonia mandatory insurance contributions for calendar year 2026. Trigger on social security, pension insurance, health contributions, MPIN, minimum contribution base, maximum contribution base, self-employed insurance or director contributions. It separates ordinary employees, uninsured directors, self-employed business people, professional service providers and individual farmers; identifies who bears and remits each contribution; and gives the January-to-June and July-to-December wage-period rates. It covers contribution floors and ceilings, employer extended-service contributions, monthly reporting and payment, record reconciliation and international insurance routing. Salary PIT is calculated in the payroll skill. This tier 2 skill, checked against the law, is for reviewable calculations and awaits licensed professional sign-off."
 jurisdiction: MK
 tax_year: 2026
-last_updated: 2026-11-14
+last_updated: 2026-12-19
 depends_on:
   - social-contributions-workflow-base
 category: international
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
-version: 0.4
+version: 0.5
 type: computation
 tier: 2
 domain: payroll
 ---
 
-# North Macedonia mandatory social contributions v0.4
+# North Macedonia mandatory social contributions v0.5
 
 **Tax year: 2026. Checked against the law, tier 2.** Amounts are MKD unless stated otherwise. Professional review remains outstanding.
 
@@ -31,7 +31,7 @@ office, reconcile the period/payment and retain evidence. The proprietor still
 files MPIN for their employees. UJP withdrew automatic nonfiling reminders for
 the proprietor's calculation duty it had taken over. Uninsured executive directors/board members/managers fall into the separate arts. 7(1)(1-a), 10(1)(1-a) class if not already insured by employment/self-employment. Do not apply employee rates to every payment called a fee.
 
-Individual farmers and registered market-stall traders have their own base; the pension/health funds and Chamber have the calculation responsibilities specified in art. 13. Employer-funded extended-service pension contributions are separate from deductions from employee gross salary (art. 7(3)).
+For individual farmers, the pension and health funds calculate the contributions. For retail traders at stalls and markets, first check registration in the Chamber of Traders’ register and absence of insurance on another basis. The Chamber calculates for traders meeting both conditions. In each case the insured person pays ([arts. 7, 10 and 13][social]). Employer-funded extended-service pension contributions are separate from deductions from employee gross salary (art. 7(3)).
 
 ## Rates, bands and thresholds
 
@@ -55,6 +55,8 @@ Individual farmers and registered market-stall traders have their own base; the 
 
 The **wage month**, not the day a bank transfer happens, determines the July split: art. 25 expressly starts with the July wage and ends with the December wage. Use the published 34,570 floor; do not silently replace it with a different rounding of half the reference wage. These parameters are not a statutory minimum-wage amount.
 
+**December payroll paid in January.** For December 2026 wages paid in January 2027, use the December fund split and the [2026 limits][bases]. For January 2027 wages, stop before calculating. [Article 25(1)][social] covers wages only through December 2026, and the [UJP table][rates] leaves the 2027 reference wage blank. Obtain the rates applicable to the new wage period and the January reference wage before setting the new limits. A proprietor who started in 2026 also leaves the first-calendar-year rule at year-end.
+
 ## The base
 
 **Employees:** art. 14 includes salary, statutory employment additions and performance pay. Compute each fund on the appropriate base, subject to arts. 15-16. For ordinary full-month employee salary, `base = min(max(contributory gross, 34570), 1106256)`. Aggregate salary components paid by the same remitter for the same month before applying the cap; the employee cap is expressly per remitter. A cap limits contributions, not salary PIT. **Ordinary reduced hours or joining/leaving month:** [UJP's hours method, pp. 12, 22-24, 37][mpin-manual], applies both bounds in proportion to effective/paid salary hours plus overtime `h`, divided by full-time month hours `H`. With current [arts. 14(1)(2), 15-16][social] and 2026 parameters: `floor = 34570 × h/H`; `ceiling = 1106256 × h/H`; `base = min(max(contributory salary, floor), ceiling)`. Declare floor top-ups separately. Use employment dates and insured hours, not calendar-day fractions. The manual's historical rates/caps are superseded. Protected shortened hours credited as full-time, unpaid suspension and replacement benefits require their own status rules.
@@ -69,7 +71,7 @@ The ordinary self-employed group pays pension, ordinary health and 0.5% addition
 
 **Individual farmers/covered market traders:** use art. 14(1)(12)'s 20% base, exempt from the general floor. Pension and ordinary health follow their group in arts. 7 and 10; art. 11 does not add the 0.5% employee/self-employed charge to those groups, nor art. 12 ordinary unemployment. Follow the designated fund/Chamber calculation rather than inventing a payroll salary.
 
-**Foreign currency:** For foreign-currency salary, **art. 14(3)** converts the contribution base at the National Bank official middle exchange rate on the **last day of the month for which contributions are calculated/paid**. Keep this distinct from PIT art. 93(2)'s receipt-date conversion for foreign income.
+**Foreign currency:** For foreign-currency salary, **art. 14(3)** converts the contribution base at the National Bank official middle exchange rate on the **last day of the month for which contributions are calculated/paid**. For income tax, [PIT art. 93(2)](https://www.ujp.gov.mk/files/attachment/0000/1466/ZAKON_ZA_DANOKOT_NA_LICEN_DOHOD_-_Azuriran_so_Sl.vesnik____274___od_20.12.2022.pdf) uses the middle rate on the date the foreign-currency income is realised.
 
 **Employer-funded extended-service pension:** for jobs whose 12 worked months count as 18, 17, 16, 15, 14 or 13 insured months, the additional rates are respectively **9.4%, 7.83%, 6.27%, 4.7%, 3.13%, 1.57%** through June, and **9.95%, 8.29%, 6.63%, 4.98%, 3.32%, 1.66%** for July-December ([art. 25(2)][social]; [dated table][rates]). Confirm the legally designated job and duration first. Apply the relevant extra to its applicable contributory base and add it to employer cost, not the ordinary employee deduction. Ordinary employment does not itself trigger this extra.
 
@@ -82,19 +84,19 @@ Sick-pay/maternity replacement payments, domestic pensioners, non-working health
 
 ## Deadlines and filing
 
-Establish the appropriate insurance admission/status with the competent employment/insurance body before calculating; retain employment/self-employment registration and any foreign coverage certificate. The [MPIN rulebook arts. 4-7][contrib-rules] requires electronic monthly integrated calculations with insured identifiers, gross pay, bases and separate funds. Funds submit calculations for the groups they administer under rulebook art. 5. Keep a status change/cessation aligned with the insurance register; a final contribution debt survives cessation.
+Establish the appropriate insurance admission/status with the competent employment/insurance body before calculating; retain employment/self-employment registration and any foreign coverage certificate. The [MPIN rulebook arts. 4-7][contrib-rules] requires electronic monthly integrated calculations with insured identifiers, gross pay, bases and separate funds. Funds submit calculations for the groups they administer under rulebook art. 5. Keep a status change/cessation aligned with the insurance register; reconcile any outstanding monthly debts with UJP at cessation.
 
-[Contributions Law art. 18][social]: ordinary monthly MPIN by the **10th of the following month**, per insured person. Standalone directors' calculations are submitted **before paying remuneration** under art. 18(3), not automatically the employee monthly timetable. UJP checks/confirms the calculation before bank payment. Correct a rejected/incorrect calculation using the rulebook process; reconcile fund-by-fund and retain acceptance/payment references.
+[Contributions Law art. 18][social]: ordinary monthly MPIN by the **10th of the following month**, per insured person. Standalone directors' calculations are submitted **before paying remuneration** under art. 18(3), not automatically the employee monthly timetable. UJP checks/confirms the calculation before bank payment. If the receipt declaration reports errors or rejection for errors, correct and resubmit accurate data within **three days of receiving it** ([MPIN rulebook art. 13(2)–(3)][contrib-rules]). Reconcile each fund and retain the acceptance and payment references.
 
-Art. 24: payment on salary/remuneration payment day. Unpaid ordinary wages still produce contribution maturity on the **15th of the following month**; the standalone director exception in art. 24(3) must be kept distinct. People paying for themselves pay by the **15th of the following month**. Under art. 22 employees receive the certified contribution calculation no later than **15 days after payment**, and the annual summary by **15 February next year**. No separate annual contribution settlement replaces these monthly obligations. Obligation during approved employment suspension follows art. 26, with any special-law exception.
+Art. 24: payment on salary/remuneration payment day. Unpaid ordinary wages still produce contribution maturity on the **15th of the following month**; the standalone director exception in art. 24(3) must be kept distinct. People paying for themselves pay by the **15th of the following month**. Under art. 22 employees receive the certified contribution calculation no later than **15 days after payment**, and the annual summary by **15 February next year**. For 2026, give employees the annual statement by **15 February 2027**. The employee must notify UJP if the employer fails to provide the required records ([art. 22][social]). Keep the monthly filings and payments separate from the annual statement. Obligation during approved employment suspension follows art. 26, with any special-law exception.
 
 ## Penalties and interest
 
-[Arts. 28, 28-a and 28-b][social] distinguish failure to issue records, incorrect/late calculation and paying remuneration without timely contributions. Legal-person fine ranges are micro **EUR 300-1,000**, small **600-2,000**, medium **1,800-6,000**, large **3,000-10,000**, in MKD equivalent. Sole trader/self-employed **EUR 100-250** and ordinary physical remitter **EUR 50-250** apply to the specified offences. Art. 28-b has separate responsible-person fines and potential activity/profession restrictions of **3-30 days**. UJP can assess missing contributions officially under art. 23; failing to file does not stop accrual. Art. 23 imports Tax Procedure Law collection; [art. 123][procedure] interest is **0.03% daily** from the day after maturity.
+[Arts. 28, 28-a and 28-b][social] distinguish failure to issue records, incorrect/late calculation and paying remuneration without timely contributions. Legal-person fine ranges are micro **EUR 300-1,000**, small **600-2,000**, medium **1,800-6,000**, large **3,000-10,000**, in MKD equivalent. Sole trader/self-employed **EUR 100-250** and ordinary physical remitter **EUR 50-250** apply to the specified offences. Art. 28-b has separate responsible-person fines and potential activity/profession restrictions of **3-30 days**. If imposed on a responsible person, sole trader or self-employed person for a first offence under art. 28-b(1), the restriction stands alone without a fine. For a repeat offence it accompanies the fine ([art. 28-b(5)][social]). UJP can assess missing contributions officially under art. 23; failing to file does not stop accrual. Art. 23 imports Tax Procedure Law collection; [art. 123][procedure] interest is **0.03% daily** from the day after maturity.
 
 ## Cross-border points
 
-Contributions residence is not decided by the PIT 183-day test. Arts. 7, 10 and 12 define foreign-worker, foreign-employer and outbound-worker cover subject to ratified social-insurance agreements. Outbound assignments use the specific wage-history/reference rules in art. 14(1)(5)-(6). Check the actual agreement and competent body's certificate before removing local insurance. A tax treaty is not itself a social-insurance certificate, and EU coordination is not assumed.
+Check insurance coverage separately from income tax residence. Arts. 7, 10 and 12 define foreign-worker, foreign-employer and outbound-worker cover subject to ratified social-insurance agreements. Outbound assignments use the specific wage-history/reference rules in art. 14(1)(5)-(6). Check the actual agreement and competent body's certificate before removing local insurance. A tax treaty is not itself a social-insurance certificate, and EU coordination is not assumed.
 
 ## Two worked examples that recompute
 
@@ -160,6 +162,7 @@ expected:
 
 | Official source | URL | Read on |
 |---|---|---|
+| Personal Income Tax Law, art. 93(2), p. 29, foreign-currency income | https://www.ujp.gov.mk/files/attachment/0000/1466/ZAKON_ZA_DANOKOT_NA_LICEN_DOHOD_-_Azuriran_so_Sl.vesnik____274___od_20.12.2022.pdf | 2026-12-19 |
 | UJP current MPIN form and July 2026 client archive; static strukturaN.xml, starter code 060 | https://www.ujp.gov.mk/mk/obrasci/opis/81 ; https://www.ujp.gov.mk/files/attachment/0000/0393/klientski_13.07.2026.zip | 2026-10-24 |
 | UJP MPIN manual, 2016 procedural hours method pp. 12, 22-24, 37; historical figures superseded by 2026 law/table | https://www.ujp.gov.mk/files/attachment/0000/0526/ISBN_978-608-4592-70-9_Mesecna_presmetka_za_integrirana_naplata_11.03.2016.pdf | 2026-10-24 |
 | UJP 22 September 2026 implementation, July/August proprietor calculations, duplicate payments, employee returns and part-time/sickness treatment | https://ujp.gov.mk/mk/javnost/soopstenija/pogledni/1284?print=1 | 2026-10-24 |
