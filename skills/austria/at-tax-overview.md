@@ -131,7 +131,8 @@ For a GmbH, the legal minimum share capital is one factor in the eligible capita
 
 | What | Value | Note | Source |
 | --- | --- | --- |---|
-| Minimum share capital of a GmbH | EUR 10,000 | "Das Stammkapital einer GmbH muss mindestens 10.000 Euro betragen." The cash rule is not half of every actual capital amount: GmbHG § 10 requires the stated per-cash-share quarter/EUR 70 test and generally EUR 5,000 aggregate cash paid before registration, with its § 6a special cases | https://www.usp.gv.at/services/suchen-und-finden/lexikon/gesellschaft-mit-beschraenkter-haftung-gmbh.html |
+| Minimum share capital of a GmbH | EUR 10,000 | "Das Stammkapital einer GmbH muss mindestens 10.000 Euro betragen." | https://www.usp.gv.at/services/suchen-und-finden/lexikon/gesellschaft-mit-beschraenkter-haftung-gmbh.html |
+| Cash due before registration under GmbHG § 10(1) | Generally at least EUR 5,000 in total | Pay at least one quarter of each cash contribution and at least EUR 70 per share. If the cash due on a share is less than EUR 70, pay it in full. If the total cash required under § 6a(2)–(4) is below EUR 5,000, pay that lower amount in full. | https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001720&Paragraf=10 |
 
 ### Return deadlines
 
