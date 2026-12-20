@@ -17,16 +17,16 @@ category: invoicing
 domain: tax
 tax_year: 2026
 tier: 2
-last_updated: 2026-12-19
+last_updated: 2026-12-20
 status: needs_sources
-version: 1.3
+version: 1.4
 type: filing-howto
 depends_on:
   - einvoice-workflow-base
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 ---
 
-# Brazil electronic invoices v 1.3
+# Brazil electronic invoices v 1.4
 
 > **General reference only.** This skill is general tax/accounting reference material for AI-assisted workflows. It has not been reviewed for any specific person's facts, documents, elections, deadlines, residency, filing status, or local procedures. Do not rely on it to file, pay, amend, or take a tax position without review by a qualified professional in the relevant jurisdiction.
 
@@ -177,6 +177,8 @@ For the longer transition, route the actual period to the consumption-tax owner 
 
 ### Events and corrections
 
+**Cancellation deadlines in 2027.** The [14 December CGIBS announcement](https://www.cgibs.gov.br/receita-federal-e-comite-gestor-do-ibs-consolidam-regras-sobre-documentos-fiscais-eletronicos) says that uniform national cancellation deadlines for nine document types take effect only on 1 January 2028. It does not identify those nine in that passage. Before using the NF-e timings below for a 2027 cancellation, confirm the applicable model, jurisdiction, event and transitional rules. Keep the actual deadline on hold until the relevant provisions of Joint Act 12 and the applicable local rules have been checked.
+
 | Event | Conditions / timing | Official source |
 |---|---|---|
 | Cancellation 110111 | Ordinary NF-e: within 24 hours of authorisation, with no goods circulation, service or escritural-duplicata linkage. Special contingency substitution under clause 12-A has its own maximum 168 hours, reducible by UF; do not turn that into a universal 7-day permission | [SINIEF 7/05 clauses 12–13](https://www.confaz.fazenda.gov.br/legislacao/ajustes/2005/AJ007_05), [MOC 7 event table](https://dfe-portal.svrs.rs.gov.br/NFE/DownloadArquivoEstatico/?sistema=NFE&tipoArquivo=1&nomeArquivo=moc7-visao-geral.pdf) |
@@ -260,8 +262,9 @@ The original rows preserve actual 11 November reads, including the accepted one-
 | Law 15,588, chapter IV and article 40 III timing. The separate correction notice remains unread | https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15588.htm |2026-12-19|
 | DeRE monthly event scope and first deliveries, production (Beta) | https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/ambiente-de-producao-beta-da-dere-passa-a-receber-os-eventos-mensais-nesta-sexta-feira-04-12/ |2026-12-19|
 | DeRE schema versions, table 3 and notes 1–5, as at 15 December 2026 | https://www.gov.br/sped/pt-br/assuntos/documentos-fiscais/dere/manuais-e-documentos-tecnicos/versao-atual-1/06-01-versoes-dos-esquemas-xsd-da-dere-15122026.pdf/%40%40display-file/file#page=4 |2026-12-19|
+| CGIBS announcement on Joint Act 12, transition for cancellation periods | https://www.cgibs.gov.br/receita-federal-e-comite-gestor-do-ibs-consolidam-regras-sobre-documentos-fiscais-eletronicos |2026-12-20|
 
-Not yet confirmed: full operative Act7 amendment/commencement and affected current document/DeRE/Simples conditions;  complete executable current XSD types/cardinalities/decimal constraints for every field/model, joint DF-e access-key check digit for alphanumeric CNPJs, current certificate duration/storage/algorithm changes, actual deployment of the published technical schedules, state-specific NFC-e identification and extraordinary cancellation rules, all state invoice penalties and the old SP/MG/RJ/PR percentages, the old national 1%/minimum R$ 500 fine, blanket IPI 0–365% range, uniform five-year retention starting 1 January, complete special-sector/monophase/classification-table computations, blanket tax-credit availability, and provider coverage/capability promises. The CGIBS index's signed Act 6 attachment bears a MINUTA heading; its nanoentrepreneur exemption is not asserted here without a confirmed final published text. These are partial components, not reasons to refuse all ordinary invoice preparation.
+Not yet confirmed: Joint Act 12 model-specific cancellation dates and conditions, full operative Act7 amendment/commencement and affected current document/DeRE/Simples conditions;  complete executable current XSD types/cardinalities/decimal constraints for every field/model, joint DF-e access-key check digit for alphanumeric CNPJs, current certificate duration/storage/algorithm changes, actual deployment of the published technical schedules, state-specific NFC-e identification and extraordinary cancellation rules, all state invoice penalties and the old SP/MG/RJ/PR percentages, the old national 1%/minimum R$ 500 fine, blanket IPI 0–365% range, uniform five-year retention starting 1 January, complete special-sector/monophase/classification-table computations, blanket tax-credit availability, and provider coverage/capability promises. The CGIBS index's signed Act 6 attachment bears a MINUTA heading; its nanoentrepreneur exemption is not asserted here without a confirmed final published text. These are partial components, not reasons to refuse all ordinary invoice preparation.
 
 For the specific state/offence/certificate/provider or future implementation questions above, no usable individual outcome is supplied. The amended legal duties and complete executable schemas remain unverified. Check this point with one of our partner accountants.
 
