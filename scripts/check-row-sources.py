@@ -29,6 +29,7 @@ import os
 import re
 import subprocess
 import sys
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -130,12 +131,25 @@ def table_rows(text):
             yield s, urls
 
 
+class EGPFigure(str):
+    """Only explicit EGP amounts may use Egyptian pound word evidence."""
+
+
+# Match complete whole-pound cells or ranges in one pass. FIG_RE alone
+# accepts a grouped prefix even when there is a percentage or scale suffix.
+_EGP_INTEGER = r"[1-9][0-9]{0,2}(?:,[0-9]{3})+"
+_EGP_AMOUNTS = re.compile(
+    rf"\bEGP\s+({_EGP_INTEGER})(?:\s+to\s+(?:under\s+)?(?:EGP\s+)?({_EGP_INTEGER}))?"
+    r"(?=\s*(?:\||$|\bplus tax\b|\bat\s+[0-9]))")
+
+
 def figures(row):
     """Grouped money/percentages, plus a literal official NBP EUR/PLN rate cell."""
     t = re.sub(r"\]\([^)]*\)", "]", row)
     t = LINK_RE.sub("", t)
     t = IDENT_RE.sub("", t)
-    result = [f.strip() for f in FIG_RE.findall(t)]
+    pounds = {m.span(i) for m in _EGP_AMOUNTS.finditer(t) for i in (1, 2) if m[i]}
+    result = [EGPFigure(m[0]) if m.span() in pounds else m[0].strip() for m in FIG_RE.finditer(t)]
     cells = row.strip().strip('|').split('|')
     urls = LINK_RE.findall(row)
     # Explicit operand row: one official endpoint, exact currency-pair label,
@@ -1373,9 +1387,40 @@ def fetch(url):
     return _cache[url]
 
 
+# In ETA statutes both the coefficient and scale can be written in words.
+# Accept a whole threshold after a statutory comparison, never a suffix of a
+# compound amount. The dual construct forms already include the multiplier.
+_EGP_COUNTS = {
+    "ثلاثة": 3, "أربعة": 4, "خمسة": 5, "ستة": 6, "سبعة": 7, "ثمانية": 8, "تسعة": 9, "عشرة": 10,
+    "عشرين": 20, "ثلاثين": 30, "أربعين": 40, "خمسين": 50, "ستين": 60,
+    "سبعين": 70, "ثمانين": 80, "تسعين": 90, "مائة": 100, "خمسمائة": 500,
+}
+_EGP_SCALE = {"ألف": 1000, "آلاف": 1000, "مليون": 1000000, "ملايين": 1000000}
+_EGP_THRESHOLD = re.compile(
+    r"\b(?:عن|على|تجاوز|يجاوز|السنوي|السنوى)\s+"
+    r"(?:(?P<dual>مليوني|مليونى|ألفي|ألفى)|(?P<count>\w+)\s+(?P<scale>ملايين|مليون|آلاف|ألف))"
+    r"\s+جنيه(?=\s*(?:$|\.(?=\s|$)(?!\s*(?:[\d%٪]|و|إسترليني|قرش|قروش))|(?:ويقل|ولا|وال|عن|كل|التى|التي|فضلا)\b))")
+
+
+def eta_pounds(text):
+    """Read only complete whole-pound thresholds from Egyptian tax authority text."""
+    text = ''.join(c for c in unicodedata.normalize("NFKC", text)
+                   if unicodedata.category(c) not in ("Cf", "Mn") and c != "ـ")
+    amounts = set()
+    for m in _EGP_THRESHOLD.finditer(text):
+        if m["dual"]:
+            amounts.add(2000 if m["dual"].startswith("ألف") else 2000000)
+            continue
+        count = _EGP_COUNTS.get(m["count"])
+        if count and (count <= 10) == (m["scale"] in ("ملايين", "آلاف")):
+            amounts.add(count * _EGP_SCALE[m["scale"]])
+    return amounts
+
+
 def check_text(text, fetcher=fetch):
     """Return (rows_checked, misses, unreadable). misses: (figure, urls, row)."""
     misses, unreadable, n = [], [], 0
+    eta = {}
     for row, urls in table_rows(text):
         figs = figures(row)
         if not figs:
@@ -1396,6 +1441,12 @@ def check_text(text, fetcher=fetch):
         for f in figs:
             if (_value(f) == 0 and not isinstance(f, NBPFXFigure)) or derived:
                 continue
+            if isinstance(f, EGPFigure):
+                for url, page in zip(urls, pages):
+                    if page and url.startswith("https://eta.gov.eg/") and url not in eta:
+                        eta[url] = eta_pounds(page)
+                if any(_value(f) in eta.get(url, ()) for url in urls):
+                    continue
             if not found(f, vals):
                 if len(readable) < len(pages):
                     unreadable.append((urls, row))
