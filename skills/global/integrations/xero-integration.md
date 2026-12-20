@@ -5,6 +5,7 @@ description: >
   Xero invoice export, or mentions Xero, bank statement import, or Xero CSV.
 version: 1.1
 jurisdiction: GLOBAL
+tax_year: 2026
 last_updated: 2026-12-20
 category: integration
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
@@ -38,11 +39,9 @@ Bank statement CSVs are the most common data a user will upload for bookkeeping 
 
 ### Bank Statement CSV
 
-**Check the field mapping.** For a standard CSV, map the date and amount to Transaction Date and Transaction Amount. Use a single amount column with money in positive and money out negative. Map extra details such as Payee, Description and Reference to their matching fields. A fourth column labelled Reference can map to Reference. Check the actual assignment before suggesting a change.
+**Check the field mapping.** Obtain the actual field assignments for the file being reviewed. Compare the source date, signed amount, payee, description and reference with the intended destination fields. Stop if the mapping is unavailable or ambiguous. Never infer a destination from a column letter.
 
-On first import, assign the columns. Xero can reuse the settings for the same headers. Check the mapping again when headers change or columns are added. To inspect or change an assignment from Review, open Import settings.
-
-See [Xero's bank CSV instructions](https://central.xero.com/0/article/Import-a-CSV-bank-statement) and [changing import settings](https://central.xero.com/0/article/Change-the-way-Xero-imports-CSV-bank-statements?userregion=true), read 20 December 2026.
+For example, given a fourth column labelled Reference containing B8, ask the operator to show where B8 will land. If the intended reference is missing or assigned to another field, flag it for correction. Do not move a column solely because of its position. Recheck the mapping whenever the file layout changes.
 
 ### Precoded Bank Statement CSV (extended format)
 
@@ -127,8 +126,8 @@ When processing a user's Xero CSV that contains foreign-currency transactions, n
 
 1. **Confirm the date format.** Ask which date the source means if both day-first and month-first readings are possible.
 2. **Check the field mapping.** Compare a sample transaction in the review screen with the original statement, including the reference, amount and sign.
-3. **Prepare a working copy.** Exclude opening and closing balances, bank account numbers and empty rows from the import. Keep the original balances for a separate arithmetic check.
-4. **Check file size.** The [standard CSV import](https://central.xero.com/0/article/Import-a-CSV-bank-statement) has a limit of 100,000 rows (read 20 December 2026).
+3. **Prepare a working copy.** Preserve the source. Keep summary balances separate from transactions and use them for a separate arithmetic check.
+4. **Check file size.** Count the rows. Hold the import until the operator verifies the current limit for the intended import route. Do not assume a universal limit or split the file without reconciling all parts.
 5. **Investigate duplicates.** Compare repeated lines with the original statement and existing transactions. A repeated amount or a balance that works after deleting a row cannot establish duplication on its own. Leave unresolved rows for review. A statement balance check alone cannot establish reconciliation with the ledger.
 6. **Bank rules accelerate reconciliation.** If the user has set up bank rules in Xero, many transactions will auto-match. Precoded CSVs bypass rules entirely by specifying the account directly.
 
@@ -231,6 +230,52 @@ Source: [Xero, Do a year end in Xero](https://central.xero.com/0/article/Do-a-ye
 describes financial-year reporting, review of balances, adjustments and lock dates. The manifest,
 register and fabricated cases above are preparation controls, not a claim about a particular CSV
 layout or an automated Xero approval feature. Source checked 21 October 2026.
+
+## Worked bank checks
+
+Fictional UK bank export in GBP. The statement closes at 1,496. Two 80 payments share reference B8. Keep both in the first calculation.
+
+```oa-check
+name: Statement shortfall before investigation
+inputs:
+  opening: 1000
+  receipt: 600
+  software: 24
+  first_payment: 80
+  second_payment: 80
+  statement: 1496
+steps:
+  - closing: opening + receipt - software - first_payment - second_payment
+  - shortfall: statement - closing
+expected:
+  closing: 1416
+  shortfall: 80
+```
+
+Now suppose the original statement confirms only one payment and the second export row is a duplicate. Exclude the extra row in the working copy. The balance matches, but the ledger is still missing, so leave reconciliation open.
+
+```oa-check
+name: Balance after independent confirmation of the duplicate
+inputs:
+  original_close: 1416
+  duplicate: 80
+  statement: 1496
+steps:
+  - corrected: original_close + duplicate
+  - difference: statement - corrected
+expected:
+  corrected: 1496
+  difference: 0
+```
+
+## Sources
+
+| Reference | Read on | Scope |
+|---|---|---|
+| https://central.xero.com/0/article/Import-a-CSV-bank-statement | 2026-12-20 | Standard bank CSV reference for the operator. Automated source verification pending. |
+| https://central.xero.com/0/article/Change-the-way-Xero-imports-CSV-bank-statements?userregion=true | 2026-12-20 | Field mapping reference for the operator. Automated source verification pending. |
+
+Not yet confirmed for use: vendor defaults, saved mapping behaviour, file limits and automatic duplicate handling. Require evidence for the actual import before relying on any of them. The examples are offline review procedures only.
 
 ## Disclaimer
 
