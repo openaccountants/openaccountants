@@ -12,7 +12,7 @@ description: >
 version: "1.2"
 jurisdiction: CR
 tax_year: 2026
-last_updated: 2026-12-19
+last_updated: 2026-12-20
 category: tax-optimization
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
@@ -30,7 +30,17 @@ Self-employed individuals and owner-managed businesses in Costa Rica choosing ho
 
 Check the source of each receipt and document actual activity and substance. Hold any simplified-regime election until its eligibility limits have been confirmed.
 
-**Period and assumptions.** Use the 2026 tables only for that year. Do not carry them into 2027. The individual examples assume no salary, no other income and no special relief. The company examples assume ordinary taxation without incentives. For mixed salary and business income, identify how much of the non-taxable amount was used against salary before computing business tax. Do not grant the full allowance twice. Hold the mixed calculation and any family credit until the current entitlement and allocation are established. [Hacienda, questions 4–5](https://www.hacienda.go.cr/docs/ElementosAConsiderarEnLaDeclaracion.pdf).
+**Simplified regime screening.** Under [Decree 45209-H, articles 1 and 2](https://www.imprentanacional.go.cr/pub/2025/10/13/ALCA132_13_10_2025.pdf), effective 13 October 2025, the annual purchase limit for activities (a) through (s) is 186 base salaries. For 2026 that is CRC 85,969,200 using the [CRC 462,200 base salary](https://www.hacienda.go.cr/docs/SalariosBaseActualEHistorico.pdf). Count qualifying January to December purchases including VAT. Check the activity, customer and use of the purchases. The fuel and taxi categories have separate tests.
+
+The general limit is six people working in the business, regardless of contract or pay. Exclude the individual taxpayer or, for a company, just one legal representative. Check the separate five-employee condition for active registered microenterprises under Law 8262 in permitted activities. Verify active registration in SIEC with MEIC or in Pympa with MAG or its relevant offices. The [VAT provision in Law 10512, article 1](https://www.imprentanacional.go.cr/pub/2024/12/02/ALCA194_02_12_2024.pdf) alone cannot settle eligibility for income tax. These tests are insufficient to elect the regime.
+
+**Period and assumptions.** Use the 2026 rates only for 2026. The individual examples assume no salary or other income. The company examples assume ordinary taxation without incentives.
+
+**Salary and business income.** For constant monthly salary, retirement or pension income, use the lower of that amount and the [2026 monthly exemption of CRC 918,000](https://www.hacienda.go.cr/docs/TramosRenta2026.pdf). Multiply by the number of applicable months, up to twelve. Subtract that result from the annual business exemption of CRC 6,244,000, stopping at zero. Only the balance stays exempt. Tax the part of business income above that balance through the first taxable band at 10%. At or above CRC 6,244,000 of accumulated salary exemption, apply 10% from the first colón of business income. Keep the upper thresholds unchanged. Verify variable pay, overlapping payers and partial months before calculating. [Decree 43198-H, art. 24](https://www.imprentanacional.go.cr/pub/2021/12/17/ALCA257_17_12_2021.pdf#page=32) and [Form 101, annex 1](https://www.imprentanacional.go.cr/pub/2025/07/24/ALCA93_24_07_2025.pdf#page=119).
+
+**Family credits.** For eligible business taxpayers, apply the annual credit after calculating the tax and subtracting any applicable enterprise reduction. Where both spouses are taxpayers, only one may claim the credits. Verify eligibility and previous use before deducting anything, and leave any claim for a student aged 25 out of the result until eligibility is confirmed. [Decree 43198-H, art. 25](https://www.imprentanacional.go.cr/pub/2021/12/17/ALCA257_17_12_2021.pdf#page=34).
+
+**Micro and small enterprises.** Check general profits tax registration and qualifying micro or small enterprise status. For companies, first check the gross income ceiling. Hacienda names MEIC or MAG on page one and lists both on page two. If only one registration is shown, confirm eligibility before using the relief. Hacienda counts the first operating year from tax registration. If registration and operations began in different years, verify the start year before applying the schedule. For a qualifying business, the share of the calculated profits tax payable is 0% in years one to three, 25% in years four and five and 50% in year six. Apply those percentages to tax, never directly to profit. Check transition cases and any proposed combination with other regimes separately. [Hacienda, benefits under article 15(b) and (c)](https://www.hacienda.go.cr/docs/BeneficiosPymes1.pdf). Under [article 23(b)](https://www.imprentanacional.go.cr/pub/2021/12/17/ALCA257_17_12_2021.pdf), the authority may challenge artificial splitting to obtain the corporate benefit improperly. Do not assume automatic aggregation or penalties.
 
 ## Rates, bands and thresholds
 
@@ -112,6 +122,6 @@ expected:
 | Read for Hacienda notice CP-11-2026: forms and the 16 March 2026 deadline | https://www.hacienda.go.cr/docs/CP11-2026.pdf | 2026-11-14 |
 | Read for Hacienda, Infracciones y sanciones administrativas mas relevantes (2026) | https://www.hacienda.go.cr/docs/InfraccionesYSancionesAdministrativasMasRelevantes.pdf | 2026-11-14 |
 
-**Source hold.** The earlier 30% general rate above CRC 119,174,000 gross income is an unverified assumption. Do not calculate a liability from it. The [Ley 7092 art. 15(a) reference](https://sinalevi.go.cr/ResultadosNormativa/Informacion?param1=10969&param2=148972&param3=1) recorded on 14 November 2026 could not be confirmed. See [company method](costa-rica-corporate-income-tax.md) for scope.
+**Above the small-company ceiling.** [Decree 43198-H, art. 23(a)](https://www.imprentanacional.go.cr/pub/2021/12/17/ALCA257_17_12_2021.pdf#page=31) prescribes a 30% rate on all net taxable income when gross income exceeds the ceiling and provides for annual updates to the monetary thresholds. The [2026 table](https://www.hacienda.go.cr/docs/TramosRenta2026.pdf) puts the inclusive small-company ceiling at CRC 119,174,000. Do not use the historical amount in the decree. Keep above-ceiling calculations conditional until the current statutory rate is confirmed. See [company method](costa-rica-corporate-income-tax.md).
 
-Not yet confirmed: the current distribution rate, PYME reliefs and simplified-regime limits. Do not rely on the earlier distribution assumption of 15% or the old simplified tests of about CRC 85,969,200 in purchases, at most 5 employees, one establishment and assets up to 350 base salaries. The former CRC 10,104,000 personal threshold is unusable for 2026. Use CRC 6,244,000 for the standalone annual business table.
+The distribution rate, transitions into enterprise relief and full simplified-regime eligibility remain unconfirmed. Do not assume a 15% distribution rate, one establishment or an asset ceiling of 350 base salaries. The former CRC 10,104,000 personal threshold is unusable for 2026. Use CRC 6,244,000 for the standalone annual business table.
