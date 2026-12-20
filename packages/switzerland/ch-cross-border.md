@@ -1,10 +1,10 @@
 ---
 name: ch-cross-border
-description: "Switzerland cross-border tax hub for 2026: when a person or company becomes or stops being taxable in Switzerland. Covers the residence tests for individuals (DBG art. 3: domicile, or a stay of 30 days with work or 90 days without) and companies (seat or effective management), arriving (lump-sum taxation under DBG art. 14, tax at source for foreign employees and the subsequent ordinary assessment from 2021), leaving (no exit tax for individuals; hidden reserves and 35% withholding tax when a company moves abroad), non-residents with Swiss income (employment, board fees, mortgage interest, pensions), the 35% Verrechnungssteuer and treaty refunds, and EU social security coordination. Calendar tax year. Trigger on: moving to Switzerland, leaving Switzerland, non-resident, expat, Quellensteuer, NOV, Pauschalbesteuerung, exit tax, Verrechnungssteuer refund, Grenzgänger. Out of scope: ch-federal-income-tax, ch-cantonal-tax, ch-corporate-income-tax, ch-lump-sum (detail), ch-ahv-iv, germany-to-switzerland-cross-border-tax."
-version: 0.3
+description: "Swiss cross-border tax for individual and corporate moves in 2026, Zurich returns in 2027, payroll assessment, expenditure taxation, non-resident payments, German treaty relief, exit reserves and social insurance."
+version: 0.4
 jurisdiction: CH
 tax_year: 2026
-last_updated: 2026-11-14
+last_updated: 2026-12-19
 category: cross-border
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
@@ -14,127 +14,116 @@ domain: cross-border
 
 # Switzerland: crossing the border (residence, arrival, departure, non-residents)
 
-This skill is the cross-border hub for the Switzerland pack. It summarises what changes when a person or company crosses the Swiss border and links to the skills that hold the detail:
+Start with the dates of residence and the source of each payment. Then check the treaty. Separate federal income tax, cantonal and communal tax, and federal withholding on investment income (Verrechnungssteuer). A combined local tariff may already include the federal deduction.
 
 - Ordinary federal income tax: `ch-federal-income-tax`. Cantonal and communal tax: `ch-cantonal-tax`. Corporate profit tax: `ch-corporate-income-tax`.
-- Lump-sum taxation in depth: `ch-lump-sum`. Note: that skill's federal minimum (CHF 451,200) does not appear in the law; the DBG figure was CHF 421,700 for 2023 to 2025 and is CHF 435,000 from 2026 (table below).
+- For expenditure taxation see `ch-lump-sum`. Check the year against the federal figures below before using a minimum.
 - AHV/IV social contributions: `ch-ahv-iv`. Employee shares and options across borders: `ch-taxation-employee-stock-options-and-employee`.
 - The German corridor (Grenzgänger, weekly stayers, German exit tax): `germany-to-switzerland-cross-border-tax` in the Germany pack.
 
-Switzerland taxes at three levels: the Confederation (direkte Bundessteuer, under the DBG), the 26 cantons and the communes. Federal rules are uniform. Cantonal rules differ on rates, on whether lump-sum taxation exists, and on procedure. Where a canton is needed, this skill uses Zurich as the worked example and cites the Zurich tax office. Check the client's own canton before relying on a cantonal point.
-
 ## Who this applies to
 
-**Individuals: unlimited tax liability (DBG art. 3).** A person is taxable on worldwide income if they have a Swiss tax domicile or a Swiss tax stay:
+**Individuals.** Swiss tax domicile starts with residence and the intention to stay permanently or a special domicile under federal law. A qualifying stay is a separate test. Staying solely to study at an educational institution or receive care in a clinic while keeping a foreign domicile does not establish either. Check public-service exemptions abroad separately under DBG art. 3(5). Liability starts on the day domicile, qualifying stay or a taxable Swiss connection begins. On death or departure review any remaining Swiss connections under arts. 4–8.
 
-- **Domicile:** living in Switzerland with the intention of staying permanently.
-- **Stay (Aufenthalt):** being in Switzerland, ignoring temporary interruptions, for at least **30 days while working**, or at least **90 days without working**.
-- Students and patients in a clinic who keep a domicile abroad do not become resident by being here for study or care.
+**Non-residents.** Check Swiss business ownership, participation or usufruct, a permanent establishment (PE), Swiss real estate or equivalent rights, broking and dealing in that property, Swiss work including self-employment and the payments below. For employees abroad, identify the actual place of work. Since 1 January 2025, work abroad by residents of neighbouring states can fall within Swiss withholding where the employer has its seat, effective management or a PE in Switzerland and the relevant international agreement grants Switzerland taxing rights. Check the same employer connections for international ship, air or road work. Exclude the Swiss-flag seafarer case in art. 91(4) and check simplified settlement separately.
 
-There is no split-year concept in the UK sense. Liability starts on the day domicile or stay begins and ends on the day of departure or death (DBG art. 8). For a part year, income of that period is taxed, but the rate on regularly flowing income is set by converting it to 12 months (DBG art. 40 para. 3).
-
-**Individuals: limited liability (DBG art. 4 and 5).** A non-resident is taxed only on Swiss-source items: a Swiss business or permanent establishment, Swiss real estate, work done in Switzerland, board fees from Swiss companies, interest on loans secured on Swiss real estate, Swiss public-sector and occupational pensions, and wages for work in international transport paid by a Swiss employer. Since 1 January 2025, a non-resident employee of a Swiss employer can also be taxable on telework done abroad, where an agreement with the neighbouring state gives Switzerland that right (DBG art. 5 para. 1 let. a-bis).
-
-**Companies (DBG art. 50 to 52).** A company is resident if its **seat or effective management** is in Switzerland, and is then taxed on worldwide profit except foreign permanent establishments and foreign real estate. A foreign company is taxed only on Swiss business participations, permanent establishments, real estate, loans secured on Swiss real estate, and dealing in Swiss real estate (DBG art. 51). A permanent establishment is a fixed place of business; a building or assembly site counts if it lasts at least 12 months.
-
-**Treaty override.** Where a person is resident in Switzerland and in a treaty state under both domestic laws, the treaty tie-breaker decides (see Cross-border points).
+**Companies.** Swiss seat or effective management establishes residence. A foreign company can have limited liability through Swiss business participation, a PE, Swiss real property rights, secured claims on Swiss land or Swiss property broking or dealing. A PE is a fixed place carrying on all or part of the business. The domestic building or assembly site test is at least 12 months. Check the applicable treaty separately (DBG arts. 50–52).
 
 ## Rates, bands and thresholds
 
 | Item | Figure | Tax year | Source |
 |---|---|---|---|
-| Residence by stay, with gainful activity | 30 days | 2026 | [DBG art. 3](https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1991/1184_1184_1184/20260902/de/html/fedlex-data-admin-ch-eli-cc-1991-1184_1184_1184-20260902-de-html.html) |
-| Residence by stay, without gainful activity | 90 days | 2026 | [DBG art. 3](https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1991/1184_1184_1184/20260902/de/html/fedlex-data-admin-ch-eli-cc-1991-1184_1184_1184-20260902-de-html.html) |
-| Lump-sum taxation: federal minimum tax base | CHF 435,000 (or 7 times annual rent or rental value, if higher) | 2026 (from 1 Jan 2026) | [DBG art. 14 para. 3](https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1991/1184_1184_1184/20260902/de/html/fedlex-data-admin-ch-eli-cc-1991-1184_1184_1184-20260902-de-html.html) |
-| Lump-sum taxation: gap needed after earlier Swiss residence | 10 years | 2026 | [DBG art. 14 para. 1](https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1991/1184_1184_1184/20260902/de/html/fedlex-data-admin-ch-eli-cc-1991-1184_1184_1184-20260902-de-html.html) |
-| Tax at source: mandatory subsequent ordinary assessment (NOV) | Gross employment income of at least CHF 120,000 in a tax year | 2026 | [QStV art. 9](https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2018/274/20250110/de/html/fedlex-data-admin-ch-eli-cc-2018-274-20250110-de-html.html) |
-| Zurich: other NOV triggers | Taxable assets of CHF 80'000 (single) or CHF 160'000 (married); other income of CHF 3'000 | 2026 | [Kantonales Steueramt Zürich](https://www.zh.ch/de/steuern-finanzen/steuern/quellensteuer/Quellensteuerpflichtige-Personen.html) |
-| Quasi-resident non-resident: NOV on request | At least 90% of worldwide gross income taxed in Switzerland | 2026 | [QStV art. 14](https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2018/274/20250110/de/html/fedlex-data-admin-ch-eli-cc-2018-274-20250110-de-html.html) |
-| Federal tax at source on board fees paid to non-residents | 5% of gross | 2026 | [DBG art. 93](https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1991/1184_1184_1184/20260902/de/html/fedlex-data-admin-ch-eli-cc-1991-1184_1184_1184-20260902-de-html.html) |
-| Federal tax at source on mortgage-secured interest paid to non-residents | 3% of gross | 2026 | [DBG art. 94](https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1991/1184_1184_1184/20260902/de/html/fedlex-data-admin-ch-eli-cc-1991-1184_1184_1184-20260902-de-html.html) |
-| Federal tax at source on Swiss pensions (public or occupational) paid abroad | 1% of gross for annuities | 2026 | [DBG art. 95 and 96](https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1991/1184_1184_1184/20260902/de/html/fedlex-data-admin-ch-eli-cc-1991-1184_1184_1184-20260902-de-html.html) |
-| Federal tax at source on blocked employee options, holder now abroad | 11.5% of the benefit | 2026 | [DBG art. 97a](https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1991/1184_1184_1184/20260902/de/html/fedlex-data-admin-ch-eli-cc-1991-1184_1184_1184-20260902-de-html.html) |
-| Non-resident artists, athletes, speakers (federal) | 0.8% to 7% of daily income, by band | 2026 | [DBG art. 92](https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1991/1184_1184_1184/20260902/de/html/fedlex-data-admin-ch-eli-cc-1991-1184_1184_1184-20260902-de-html.html) |
-| Verrechnungssteuer on dividends and on bond and bank interest | 35% | 2026 | [VStG art. 13](https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1966/371_385_384/20250101/de/html/fedlex-data-admin-ch-eli-cc-1966-371_385_384-20250101-de-html.html) |
-| Verrechnungssteuer on life annuities and pensions; other insurance benefits | 15%; 8% | 2026 | [VStG art. 13](https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1966/371_385_384/20250101/de/html/fedlex-data-admin-ch-eli-cc-1966-371_385_384-20250101-de-html.html) |
-| Treaty example: Swiss dividend to a German resident (portfolio) | 15% maximum Swiss tax; 0% for a German company holding 10% or more for 365 days | 2026 | [DBA CH-DE art. 10](https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1972/3075_3128_2910/20251127/de/html/fedlex-data-admin-ch-eli-cc-1972-3075_3128_2910-20251127-de-html.html) |
-| Treaty example: Swiss interest to a German resident | Taxed only in Germany (refund of the 35%) | 2026 | [DBA CH-DE art. 11](https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1972/3075_3128_2910/20251127/de/html/fedlex-data-admin-ch-eli-cc-1972-3075_3128_2910-20251127-de-html.html) |
-| Royalties and service fees paid abroad | No Swiss withholding tax: not in the VStG list of taxable income | 2026 | [VStG art. 4](https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1966/371_385_384/20250101/de/html/fedlex-data-admin-ch-eli-cc-1966-371_385_384-20250101-de-html.html) |
-| Exit tax on individuals | None: private capital gains are tax free | 2026 | [DBG art. 16 para. 3](https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1991/1184_1184_1184/20260902/de/html/fedlex-data-admin-ch-eli-cc-1991-1184_1184_1184-20260902-de-html.html) |
-| Company leaving: untaxed hidden reserves | Taxed at the ordinary profit tax rate (federal 8.5% of net profit) | 2026 | [DBG art. 61b, 68, 80](https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1991/1184_1184_1184/20260902/de/html/fedlex-data-admin-ch-eli-cc-1991-1184_1184_1184-20260902-de-html.html) |
-| Late payment interest, federal taxes and Verrechnungssteuer | 4.0% | 2026 (unchanged for 2027) | [ESTV 2026](https://www.estv.admin.ch/de/newnsb/58uetWbVftSvrQqxHgivI); [ESTV 2027](https://www.estv.admin.ch/de/newnsb/bCxrY5LSQCuF) |
+| Stay despite temporary interruptions | At least 30 days with work or 90 days without | 2026 | [DBG art. 3](https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1991/1184_1184_1184/20260902/de/html/fedlex-data-admin-ch-eli-cc-1991-1184_1184_1184-20260902-de-html-1.html) |
+| Federal expenditure floor | CHF 421,700 | 2023 | [DBG art. 14(3)(a), note 17](https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1991/1184_1184_1184/20250101/de/html/fedlex-data-admin-ch-eli-cc-1991-1184_1184_1184-20250101-de-html.html) |
+| Federal expenditure floor | CHF 429,100 | 2024 | [AS 2023 493, arts. 5 and 8](https://www.estv.admin.ch/dam/de/sd-web/YfOfGN9zBwDs/dbst-rs-2-206-d-2024-de.pdf) |
+| Federal expenditure floor | CHF 434,700 | 2025 | [ESTV Form 3a, II](https://www.estv.admin.ch/dam/de/sd-web/vNMjUsQXp1ZL/dbst-wgl-03a-2025-de.pdf) |
+| Federal expenditure floor | CHF 435,000 | 2026 | [DBG art. 14(3)(a), note 19](https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1991/1184_1184_1184/20260902/de/html/fedlex-data-admin-ch-eli-cc-1991-1184_1184_1184-20260902-de-html-1.html) |
+| Resident subsequent ordinary assessment (NOV) | At least CHF 120,000 gross employment income for either spouse separately | 2026 | [QStV art. 9](https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2018/274/20250110/de/html/fedlex-data-admin-ch-eli-cc-2018-274-20250110-de-html-1.html) |
+| Zurich additional NOV triggers | At least CHF 3,000 other income or CHF 80,000 taxable wealth (CHF 160,000 jointly) | 2026 | [Zurich NOV](https://www.zh.ch/de/steuern-finanzen/steuern/quellensteuer/Quellensteuerpflichtige-Personen.html) |
+| Non-resident quasi-residence test | Generally at least 90% of worldwide gross income including spouse taxable in Switzerland | 2026 | [QStV art. 14](https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2018/274/20250110/de/html/fedlex-data-admin-ch-eli-cc-2018-274-20250110-de-html-1.html) |
+| Non-resident directors | 5% federal on gross | 2026 | [DBG art. 93](https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1991/1184_1184_1184/20260902/de/html/fedlex-data-admin-ch-eli-cc-1991-1184_1184_1184-20260902-de-html-1.html) |
+| Zurich directors | 25% total including federal | 2026 | [ZStB 96.1 §§ A–D](https://www.zh.ch/de/steuern-finanzen/steuern/treuhaender/steuerbuch/steuerbuch-definition/zstb-96-1.html) |
+| Swiss property-secured interest | 3% federal on gross | 2026 | [DBG art. 94](https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1991/1184_1184_1184/20260902/de/html/fedlex-data-admin-ch-eli-cc-1991-1184_1184_1184-20260902-de-html-1.html) |
+| Covered public or private pension annuities | 1% federal on gross | 2026 | [DBG arts. 95–96](https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1991/1184_1184_1184/20260902/de/html/fedlex-data-admin-ch-eli-cc-1991-1184_1184_1184-20260902-de-html-1.html) |
+| Blocked employee options | 11.5% federal on the Swiss share of the benefit | 2026 | [DBG arts. 17d, 97a](https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1991/1184_1184_1184/20260902/de/html/fedlex-data-admin-ch-eli-cc-1991-1184_1184_1184-20260902-de-html-1.html) |
+| Performers, athletes and speakers | 0.8% to 7% federal on daily income | 2026 | [DBG art. 92](https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1991/1184_1184_1184/20260902/de/html/fedlex-data-admin-ch-eli-cc-1991-1184_1184_1184-20260902-de-html-1.html) |
+| Verrechnungssteuer on taxable capital income | 35% | 2026 | [VStG arts. 4–5, 13](https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1966/371_385_384/20250101/de/html/fedlex-data-admin-ch-eli-cc-1966-371_385_384-20250101-de-html.html) |
+| Verrechnungssteuer on taxable insurance benefits | 15% on life annuities and pensions, 8% on other benefits | 2026 | [VStG arts. 7–8, 13, 19](https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1966/371_385_384/20250101/de/html/fedlex-data-admin-ch-eli-cc-1966-371_385_384-20250101-de-html.html) |
+| Corporate exit reserves | Ordinary federal rate for corporations and cooperatives of 8.5% of net profit | 2026 | [DBG arts. 61b, 68](https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1991/1184_1184_1184/20260902/de/html/fedlex-data-admin-ch-eli-cc-1991-1184_1184_1184-20260902-de-html-1.html) |
+| Federal late interest | 4.0% | 2026 | [ESTV 11 September 2025](https://www.estv.admin.ch/de/newnsb/58uetWbVftSvrQqxHgivI) |
+| Federal late interest | 4.0% | 2027 | [ESTV 22 September 2026](https://www.estv.admin.ch/de/newnsb/bCxrY5LSQCuF) |
 
-Cantonal and communal tax at source is added to the federal rates above, using the tariff of the competent canton. The ESTV publishes the cantonal tariffs as files for payroll software; readable tariffs are on each canton's site ([ESTV: Quellensteuer](https://www.estv.admin.ch/estv/de/home/direkte-bundessteuer/dbst-quellensteuer.html)).
+Apply the competent canton's tariff for the period. The single federal percentages do not give the total deduction. Check treaty limits and the collection thresholds below before using them.
 
 ## The taxable base
 
-**Residents: worldwide, with exemption for foreign property and business.** A resident is taxed on worldwide income (and, at cantonal level, worldwide wealth). Foreign businesses, permanent establishments and real estate are exempt but count for the rate (exemption with progression, DBG art. 6 and 7). There is no remittance basis.
+**Residence and part years.** For federal purposes start with worldwide income or company profit, excluding foreign businesses, PEs and real estate. For individuals taxable on only some income, the general rate reflects total income. On a non-resident's Swiss business, PE or real estate the rate cannot fall below the Swiss-income rate. Tax the income of the actual period in the calendar year. Annualise recurring amounts for the rate, leave one-offs unscaled and check separately taxed capital benefits (DBG arts. 6–7, 40, 52).
 
-**Non-residents: Swiss-source only.** A non-resident is taxed only on the items in DBG art. 4 and 5, at the rate that applies to their worldwide income where it can be established (DBG art. 7 para. 1), and at least at the rate for their Swiss income for Swiss business and real estate (para. 2).
+**Expenditure taxation.** The individual must be a non-Swiss national, newly subject to unlimited liability for the first time or after at least ten years' interruption, and perform no gainful activity in Switzerland. Both spouses in an intact marriage must qualify. Swiss citizenship or starting work here ends eligibility. The EFD records Zurich's abolition from January 2010 after its 2009 vote, followed by Schaffhausen, Appenzell Ausserrhoden, Basel-Landschaft and Basel-Stadt. Check the canton separately, especially Appenzell Innerrhoden.
 
-**Lump-sum taxation (Besteuerung nach dem Aufwand, DBG art. 14).** Instead of income tax, a person may pay tax on their worldwide living costs if all of these hold:
+Under DBG art. 14 take the highest of worldwide annual living costs for the taxpayer and dependants, the indexed federal floor for that year, seven times annual rent or rental value for an own household (otherwise three times local annual board and lodging), and the gross control amount. Include Swiss land and movable property returns, Swiss investments including secured claims, rights exploited here, Swiss pensions and annuities, and income for which foreign treaty relief is claimed. If relief requires Swiss taxation at the total-income rate, include all income assigned to Switzerland from that state. Apply the ordinary tariff without the art. 36(2bis) second-sentence reduction. For 2024 use the ordinance effective that January. For 2025 see the annual instructions. Do not carry the 2026 minimum into 2027.
 
-1. not a Swiss citizen;
-2. unlimited Swiss tax liability for the first time, or after at least 10 years away;
-3. no gainful activity in Switzerland.
+**Resident payroll.** Under DBG arts. 83–89a, ordinary resident employees without a settlement permit are taxed at source unless simplified settlement applies or either spouse in an intact marriage has Swiss citizenship or a settlement permit. For a new settlement permit or marriage to a Swiss citizen or permit C holder, ordinary assessment covers the whole tax period. Withholding ends the next month (QStV art. 12).
 
-Married spouses living together must both qualify. The base is the higher of actual worldwide living costs and the minimums: CHF 435,000 federal for 2026; 7 times the annual rent or rental value for a person with their own household (3 times the board and lodging price otherwise); and the "control calculation", the gross Swiss-source income plus foreign income on which treaty relief is claimed. The ordinary tariff then applies. The CHF 435,000 is indexed to consumer prices by the Federal Department of Finance (DBG art. 14 para. 6). It was CHF 421,700 for 2023 to 2025 and rose to CHF 435,000 from 1 January 2026 (art. 3 of the EFD ordinance of 10 September 2025 on cold progression, AS 2025 579). Cantons set their own minimums and some have abolished the regime: Zurich abolished it by popular vote in 2009, effective January 2010, and Schaffhausen, Appenzell Ausserrhoden, Basel-Landschaft and Basel-Stadt followed ([EFD](https://www.efd.admin.ch/de/besteuerung-aufwand)). A Zurich resident therefore cannot use lump-sum taxation. Appenzell Innerrhoden keeps the regime (its tax office publishes a lump-sum notice under art. 17 StG AI); the canton that abolished it is Appenzell Ausserrhoden. Detail: `ch-lump-sum`.
+Since 2021 resident NOV includes the following routes.
 
-**Tax at source for foreign employees (Quellensteuer, DBG art. 83 to 90).** A resident employee without a settlement permit (C permit) or Swiss citizenship has tax deducted from gross salary by the employer. The deduction includes flat allowances for work expenses, insurance premiums and family. Spouses are not taxed at source if either is Swiss or holds a C permit.
+- **Mandatory.** Test each spouse's gross employment income separately, including taxable benefits, benefits in kind and replacement income under art. 84(2)(a)–(b). Exclude qualifying employer training costs. Apply the part-year rule above. At exactly CHF 120,000 follow QStV art. 9 and Zurich's payroll guidance, even though its filing notice says “more than”. An unseparated spouse is included.
+- **Other income.** DBG art. 89 also covers income outside withholding. Request the return by 31 March of the following year. Zurich publishes the local triggers in the table, excluding foreign property and its income from these tests. Check a smaller untaxed amount with the authority before relying on any local threshold for federal purposes.
+- **On request.** Without a mandatory trigger, apply in writing by 31 March of the next year, or by deregistration on leaving Switzerland. A request covers the unseparated spouse and cannot be withdrawn. Both routes continue until source liability ends, even after a salary drop. Withheld tax is credited without interest. Without NOV the source deduction settles federal tax on the employment income without later additional deductions.
 
-Since 1 January 2021 the system has two routes:
+**Employees abroad.** Under DBG arts. 91, 99–99b, check the annual NOV option before treating payroll withholding as final. Apply by 31 March of the next year for quasi-residence, comparable circumstances or necessary treaty deductions. For quasi-residence apply in writing and include the spouse in the worldwide gross test. The request is irrevocable. The CH–Italy agreement's art. 2(b) frontier workers cannot use the quasi-resident route (QStV art. 14). Credit withholding without interest. The authority can intervene in manifestly unfair cases.
 
-- **Mandatory subsequent ordinary assessment (NOV, DBG art. 89).** Applies if gross employment income in a tax year is at least CHF 120,000 (QStV art. 9), or the person has income not taxed at source. Zurich adds triggers for wealth and other income (table above). Once in the NOV, the person stays in it until source taxation ends, even if income later falls. The tax withheld is credited without interest. For a part year, the CHF 120,000 is tested on income converted to 12 months (QStV art. 9 para. 5, pointing to DBG art. 40 para. 3).
-- **NOV on request (DBG art. 89a).** Anyone below the triggers can ask for one by 31 March of the following year, or by the date of deregistration if leaving Switzerland. The request cannot be withdrawn (QStV art. 10). Without it, tax at source is final for employment income and no extra deductions are given later (DBG art. 89a para. 4).
+**Individuals leaving.** A private disposal gain is federally exempt under DBG art. 16(3). That alone does not determine exit charges, cantonal property gains, business assets or employee awards. Check any remaining limited liability and pension withdrawals before closing the file.
 
-Zurich's filing notice (ZStB 133.1) says "more than CHF 120,000", while the federal ordinance and Zurich's own tax-at-source page say "at least". The federal text governs; flag a client at exactly CHF 120,000.
+**Companies arriving and leaving.** Under DBG arts. 61a–61b, moving the seat or effective management, transferring assets, businesses, divisions or functions to or from a local business or PE, and entering or leaving an art. 56 exemption can change liability. At entry, hidden reserves including internally generated goodwill may be disclosed without profit tax. Corporations and cooperatives cannot step up holdings of at least 10% of another company's capital or of its profit and reserves. Depreciate at the relevant asset rates and write off disclosed goodwill within ten years. At exit bring previously untaxed reserves including goodwill into profit.
 
-**Non-resident employees (DBG art. 91 and 99a).** Non-residents working for a Swiss employer are taxed at source, and the tax is final (DBG art. 99). They can request an NOV by 31 March of the following year if most of their worldwide income is taxed in Switzerland, their situation is comparable to a resident's, or a treaty deduction needs it. QStV art. 14 fixes the "quasi-resident" test: as a rule at least 90% of worldwide gross income, including the spouse's, taxed in Switzerland. The request is made for each tax year.
-
-**No exit tax for individuals.** Private capital gains are tax free (DBG art. 16 para. 3), and the DBG has no deemed disposal on departure. Leaving ends unlimited liability on the day of departure (DBG art. 8). Gains on Swiss real estate stay taxable by the canton. Pillar 2 and pillar 3a capital paid to someone who has left is taxed at source (DBG art. 95 and 96).
-
-**Companies moving in.** A company that moves its seat or effective management to Switzerland, or transfers assets or functions here, may disclose hidden reserves, including self-created goodwill, tax free. Disclosed reserves are then depreciated; goodwill over 10 years (DBG art. 61a).
-
-**Companies moving out.** Untaxed hidden reserves, including self-created goodwill, are taxed when the seat or effective management moves abroad or assets, businesses or functions are moved to a foreign business or permanent establishment (DBG art. 61b and 80 para. 2). The move of the seat abroad is also treated as a liquidation for Verrechnungssteuer (VStG art. 4 para. 2): the liquidation surplus beyond nominal capital and confirmed capital contribution reserves bears 35%, refundable to the shareholders under a treaty.
+A seat transfer abroad by an AG, GmbH or cooperative also counts as liquidation under VStG art. 4(2). Reconcile nominal capital and contribution reserves before testing a taxable surplus. For shareholder contributions after 31 December 1996 check separate commercial accounts and reporting of every movement to ESTV. Check listed-company and capital-band exceptions separately. Do not assume a treaty refund or compute the surplus from book equity alone.
 
 ## Deadlines and filing
 
-**Arrival.** Register with the commune of residence (Einwohnerkontrolle); cantonal law sets the period. The employer of a source-taxed employee must register them and withhold from the first salary under the tariff of the canton of residence (DBG art. 107 para. 1 let. a). An employee who receives a C permit, or marries a Swiss citizen or C-permit holder, moves to ordinary assessment for the whole year; tax at source stops from the following month (QStV art. 12).
-
-**During residence.** The tax year is the calendar year (DBG art. 40). In Zurich the return for 2026 is due by **31 March 2027**; extension requests must arrive before the deadline ([ZStB 133.1](https://www.zh.ch/de/steuern-finanzen/steuern/treuhaender/steuerbuch/steuerbuch-definition/zstb-133-1.html)). Source-taxed persons in an NOV whose forms arrive after the end of February get 30 days from receipt. A person with other income must ask for the return form by 31 March of the following year (DBG art. 89 para. 4).
-
-**NOV on request.** By 31 March of the following year, or by deregistration if leaving (DBG art. 89a para. 3; QStV art. 10; for non-residents DBG art. 99a and QStV art. 14).
-
-**Departure.** Deregister with the commune. In Zurich, a source-taxed person in the NOV who moves abroad must file a return for the year of departure in all cases, at the earliest one month before leaving, and must appoint a person in Switzerland to receive assessment and collection documents. Other persons who leave file within 30 days of receiving the forms ([ZStB 133.1](https://www.zh.ch/de/steuern-finanzen/steuern/treuhaender/steuerbuch/steuerbuch-definition/zstb-133-1.html)).
-
-**Payment.** Federal tax is payable within 30 days of falling due (DBG art. 163). The cantons publish due dates.
-
-**Verrechnungssteuer refund for a non-resident.** Under the German treaty, the refund is filed online on the ESTV ePortal (form 85) for income due from 1 January 2020, with a stamp sheet certified by the German tax office ([ESTV: Germany](https://www.estv.admin.ch/en/germany)). Each treaty has its own form. Residents of Switzerland claim the refund through their tax return within three years after the end of the calendar year of payment (VStG art. 32).
+- **Arrival and payroll.** Check registration with the commune. Employers report starts under DBG arts. 83 or 91 to the competent tax authority within eight days on the form, or through monthly electronic payroll reporting (QStV art. 5). For resident staff apply the domicile or stay canton's law at payment due date. Withhold on cash when due, collect the tax on non-cash benefits, certify deductions and remit periodically (DBG arts. 88, 107).
+- **Zurich returns.** ZStB 133.1, issued 4 August 2026 and effective 1 January 2027, gives 31 March 2027 for a 2026 ordinary individual return. For 2026 NOV, file by then or within 30 days of receipt if the documents arrive after February 2027. This does not extend the application deadline. Request missing forms.
+- **Leaving in 2027.** Check deregistration with the commune. In Zurich, an individual leaving for another country files a departure return within 30 days after delivery of the forms. NOV leavers must file, may submit no earlier than one month before departure and must appoint an authorised recipient. On an inter-cantonal NOV move file in the destination canton.
+- **Payment.** Pay federal tax within 30 days after it falls due, subject to instalments. Check cantonal notices. If the bill is missing at maturity through no fault of the taxpayer, interest begins 30 days after its delivery (DBG arts. 163–164).
+- **Swiss resident investors.** An individual domiciled here when the investment income falls due must have the right to use the asset then and disclose it and the income. Tax avoidance bars relief. Normally apply in writing after year-end to the canton of domicile at year-end through its refund procedure. The ordinary limit is three years after the end of the calendar year of maturity. Check VStG art. 32(2) for later ESTV objections (arts. 21–23, 29–32).
+- **German treaty claims.** For the 2026 dividend below complete ESTV form 85 online using the ePortal. ESTV's German instructions cover amounts due from 1 January 2020. Include official German certification of unlimited tax liability and check the current certification sheet requirements. The treaty permits initial withholding and repayment of the excess on application. Apply within three years after the year dividends, interest or royalties fall due, hence by 31 December 2029 for 2026 maturities (art. 28).
 
 ## Penalties and interest
 
-- **Late payment interest:** 4.0% for 2026, set by the Federal Department of Finance (DBG art. 164; [ESTV](https://www.estv.admin.ch/de/newnsb/58uetWbVftSvrQqxHgivI)). The rate stays 4.0% for 2027.
-- **Procedural failures** (no return after a reminder, failing to report): fine up to CHF 1,000, up to CHF 10,000 in serious or repeat cases (DBG art. 174).
-- **Tax evasion:** fine normally equal to the tax evaded, reduced to one third for slight fault or increased to three times for serious fault (DBG art. 175). This also covers an employer who fails to deduct tax at source.
-- **Misusing tax at source withheld:** imprisonment up to three years or a monetary penalty (DBG art. 187).
-- **Losing the Verrechnungssteuer refund:** a resident who does not declare the income or the asset loses the refund (VStG art. 23).
-- **Assessment by estimate** if the return is not filed after a reminder (DBG art. 130).
-
-Cantonal penalties follow the cantonal tax law and are broadly parallel.
+- Federal late interest including Verrechnungssteuer is generally 4% in both 2026 and 2027. Do not use the late rate for voluntary prepayments.
+- The federal authority can estimate if procedural obligations remain unmet after a reminder or reliable records are lacking. Intentional or negligent failures after a reminder, including missing returns or reports, risk fines up to CHF 1,000 or CHF 10,000 for serious or repeat cases (DBG arts. 130, 174).
+- Completed evasion normally attracts a fine equal to the tax evaded, reducible to one third for slight fault or increasable to three times for serious fault. Check voluntary disclosure separately. Using withheld tax for one's own or another's benefit risks up to three years' imprisonment or a monetary penalty (DBG arts. 175, 187). Check cantonal sanctions separately.
+- A resident investor can forfeit the refund for failing to declare required income or assets. For negligent omissions, preserve the claim by correction or authority inclusion in an assessment, revision or additional-tax proceeding before it becomes final (VStG art. 23).
 
 ## Cross-border points
 
-**Treaty tie-breaker.** Switzerland's treaties follow the OECD order: permanent home, centre of vital interests, habitual abode, nationality. Under the German treaty (art. 4 para. 2), a Swiss resident without Swiss nationality who was unlimited taxable in Germany for at least five years in total remains taxable in Germany on German-source income for the year of departure and the five following years, with credit for Swiss tax (art. 4 para. 4). This does not apply to a person who moved to Switzerland to take up genuine employment with an employer in which they have no substantial interest. See `germany-to-switzerland-cross-border-tax`.
+### Payments to people abroad
 
-**How Switzerland relieves double tax.** Under domestic law, foreign businesses, permanent establishments and real estate of a resident are exempt and count only for the rate (DBG art. 6 and 7). For other foreign income, relief comes from the treaty with the source state; where the source state keeps a limited tax on dividends, interest or royalties, Switzerland gives a credit on request. This skill does not compute that credit.
+**Directors.** Include fees for board or comparable management duties for entities seated or effectively managed here, even through a third party. Check fees borne by a Swiss PE of a foreign entity as well. A treaty can require the company itself to be Swiss resident. For board duties with Zurich seat or effective management or a Zurich PE bearing the fees, Zurich excludes only documented travel and overnight costs and does not collect when the payer's relevant annual total is below CHF 300. Withhold on payment, transfer, credit or offset. Account to the relevant municipal office within 30 days and pay within 30 days of receiving its bill (ZStB 96.1).
 
-**Verrechnungssteuer and treaties.** The 35% is withheld by the Swiss paying company or bank. A non-resident gets back the part above the treaty rate. Example rates (German treaty): portfolio dividends 15%, dividends to a German company holding 10% or more for 365 days 0%, interest 0%. Check the treaty for the client's country.
+**Performances.** For non-resident artists, athletes or speakers performing here, include allowances, benefits, organiser-paid expenses and tax, and amounts routed to the organiser. Below CHF 300 gross per payer per event no federal collection applies. Deduct 50% for artists or 20% for athletes and speakers and divide by performance and rehearsal days. Use per-person averages if group shares cannot readily be determined. Apply 0.8% up to CHF 200 daily, 2.4% for CHF 201–1,000, 5% for CHF 1,001–3,000 and 7% above CHF 3,000. The organiser shares liability (DBG art. 92, QStV arts. 16, 20 and annex item 4).
 
-**Cross-border commuters.** Germany, France, Italy and Austria have special frontier worker rules, some with Swiss withholding at a capped rate. They differ by treaty and by canton. See `germany-to-switzerland-cross-border-tax` for the German regime. The Italy agreement excludes quasi-resident NOV for frontier workers under its art. 2 let. b (QStV art. 14 para. 3).
+**Interest and options.** Include interest due to a foreign creditor or usufructuary on claims secured by a mortgage or pledge on Swiss land, even via third parties. No collection below CHF 300 gross per tax year (QStV arts. 17, 20 and annex item 4). For blocked employee options received as a benefit while resident abroad, prorate by Swiss residence or stay during the interval from acquisition to entitlement to exercise (DBG arts. 17d, 97a).
 
-**Social security.** Switzerland is not in the EU, but under Annex II of the Agreement on the Free Movement of Persons (in force 1 June 2002), Regulations (EC) 883/2004 and 987/2009 apply between Switzerland and the EU states; Regulations 1408/71 and 574/72 applied until 31 March 2012. One state is competent for all contributions, normally the state of work. A posted worker stays in the home system with an A1 certificate for up to 24 months; longer needs an exception agreement between the two states ([BSV posting memo](https://www.bsv.admin.ch/dam/de/sd-web/nj5pRW599A3W/entsendungsmerkblatt-ch-eu.pdf)). The same rules apply to Iceland, Liechtenstein and Norway under the EFTA Convention, but only for nationals of those states ([BSV](https://www.bsv.admin.ch/en/social-security-agreements)). Swiss contributions: `ch-ahv-iv`.
+**Pensions.** For prior public employment paid by a Swiss-based employer or pension body, Swiss private occupational pensions and recognised tied personal provision, distinguish annuities from lump sums. For annuities there is no collection below CHF 1,000 gross annually. If the treaty allocates taxation elsewhere, obtain written residence confirmation and check it periodically. Always withhold initially on covered capital payments. For treaty repayment apply to the competent canton within three years of payout with confirmation from the entitled residence authority of both treaty residence and awareness of the payment. Repayment carries no interest (QStV arts. 18–20 and annex). From 1 January 2027 use the revised federal annex for code G replacement income and pension capital benefits. In the married capital tariff the slice above CHF 125,000 through CHF 150,000 moves from 1.75% to 1.70% ([2027 ordinance](https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/oc/2026/485/de/html/fedlex-data-admin-ch-eli-oc-2026-485-de-html-1.html)).
 
-**Pointers.** Rates and deductions for residents: `ch-federal-income-tax` and `ch-cantonal-tax`. Corporate profit tax rates and the participation deduction: `ch-corporate-income-tax`.
+**Verrechnungssteuer.** Ordinary Swiss share dividends, domestic bond interest and Swiss bank customer balances are within VStG art. 4. Check art. 5 exceptions including customer interest of at most CHF 200 per calendar year. Standalone royalties and service fees are outside that capital-income list. Check separately for disguised distributions, employment and performance payments.
+
+For insurance check domestic portfolio membership and a resident policyholder or beneficiary at the insured event, plus deemed transfers. Exclusions include life capital up to CHF 5,000 per policy, annual annuities and pensions up to CHF 500 including supplements, and statutory AHV and IV benefits. The insurer normally reports taxable benefits instead of deducting. Check written objection before payment and funding of any shortfall (VStG arts. 7–8, 19).
+
+### Germany and other corridors
+
+The amending protocol entered into force on 27 November 2025. Apply the amended withholding rules for arts. 10–12 to amounts due from 1 January 2026. The separate 1 January 2027 start for art. 26 does not postpone dividend claims (AS 2025 791, art. 23).
+
+For a dual-resident individual under the German treaty test permanent home, centre of vital interests, habitual abode, nationality and finally agreement between authorities. Check art. 4(6) where the usual taxation of other-state income is absent, particularly for expenditure taxation. Retaining a German permanent home or spending at least six months there in habitual residence during the calendar year can preserve German rights under art. 4(3).
+
+Under art. 4(4) a Swiss treaty resident without Swiss citizenship who had unlimited German liability for at least five years in total can face German taxation of German-source income and German assets for the year that liability last ended and the next five years. Swiss treaty rights remain. German credit for conforming Swiss tax is limited to the additional German tax under this rule, excluding trade tax. The exception requires moving to Switzerland for genuine employment without material direct or indirect economic interest in the employer beyond that job.
+
+For a German beneficial owner, ordinary Swiss portfolio dividends face a 15% treaty ceiling. Check the special Rhine power plant and deductible participating-instrument cases first. Qualifying arm's-length interest is taxable only in Germany. Separate dividend-like instruments, late charges and excess related-party amounts. A Swiss PE effectively holding the shares or claim changes the analysis. Screen domestic abuse rules and treaty art. 23 before claiming relief. A principal purpose of securing a benefit can defeat it unless grant accords with the treaty's object and purpose.
+
+In the opposite direction apply for Swiss relief on eligible German dividends under art. 24(2). Switzerland determines the form of relief. It may grant a capped credit, flat reduction or exemption with at least a deduction from gross income. Where art. 23 denies the art. 10 cap, only a deduction of German tax from gross dividends remains. Determine other foreign-income relief under the relevant treaty. For Germany, France, Italy and Austria identify residence, workdays, canton and commuter status before assuming a withholding cap.
+
+**Social insurance.** The FSIO identifies EU coordination under Annex II of the free movement agreement in force from 1 June 2002. Regulations 883/2004 and 987/2009 replaced the older 1408/71 and 574/72 framework used through 31 March 2012. Determine personal scope and the single applicable system before payroll. For a Swiss–EU posting, the employer or self-employed person applies through the compensation fund's web application. The fund issues A1 if conditions are met. Refer actual coverage, ordinary work-state rules, posting duration, extensions and separate EFTA scope for Iceland, Liechtenstein and Norway.
 
 ## Worked examples
 
@@ -142,7 +131,8 @@ Cantonal penalties follow the cantonal tax law and are broadly parallel.
 
 Facts: German citizen, single, B permit, arrives in Zurich on 1 April 2026 for a job with a Zurich employer. Gross salary CHF 13,000 a month, no 13th salary, no other income, no Swiss wealth. She has no C permit and is not married to a Swiss or C-permit holder, so tax is deducted at source from April (DBG art. 83). She becomes resident from 1 April (domicile, and in any case more than 30 days with work).
 
-Does she fall into the mandatory NOV? Her actual 2026 gross is 9 x 13,000 = CHF 117,000, which is below CHF 120,000. But liability began during the year, so the test uses income converted to 12 months (QStV art. 9 para. 5 and DBG art. 40 para. 3): 117,000 / 9 x 12 = CHF 156,000. That is CHF 36,000 above the threshold, so she must file a 2026 Zurich tax return by 31 March 2027. The tax withheld from April to December is credited, without interest. She stays in the NOV every year until source taxation ends, even if her salary falls.
+
+Annualise the recurring pay for the threshold (QStV art. 9(5), DBG art. 40(3)). Actual income of CHF 117,000 falls CHF 3,000 short. The annualised CHF 156,000 exceeds the threshold by CHF 36,000. She must file for 2026. Assuming timely forms, the Zurich deadline is 31 March 2027. Withholding is credited without interest. NOV continues until source liability ends.
 
 ```oa-check
 name: Part-year arrival, NOV threshold test on annualised salary (2026)
@@ -162,14 +152,16 @@ expected:
   excess_on_annualised: 36000.00
 ```
 
-The edge case: testing the actual CHF 117,000 would wrongly conclude that tax at source is final. The tax itself depends on the Zurich and federal tariffs; use `ch-federal-income-tax` and `ch-cantonal-tax`.
+Apply the ordinary income and cantonal tariffs to compute the assessment. Annualisation does not increase actual pay.
 
 ### Example 2: German resident with a Swiss board seat and Swiss shares
 
 Facts: a German resident (never Swiss resident) sits on the board of a Zurich AG and receives board fees of CHF 50,000 in 2026. He also owns 2% of the same company and receives a dividend of CHF 20,000.
 
-- **Board fees.** Taxable in Switzerland as a non-resident (DBG art. 5 para. 1 let. b; DBA CH-DE art. 16). Federal tax at source is 5% of gross (DBG art. 93): CHF 2,500. Zurich cantonal and communal tax at source is added under the Zurich tariff for board members (not computed here). Germany taxes the fees too and credits the Swiss tax under its own rules.
-- **Dividend.** The company withholds 35% Verrechnungssteuer (VStG art. 13): CHF 7,000. The treaty limits Swiss tax on a portfolio dividend to 15% (DBA CH-DE art. 10 para. 2 let. c): CHF 3,000. He files form 85 on the ESTV ePortal to recover CHF 4,000.
+Assume a Swiss treaty-resident AG, board duties only, all fees taxable and no expense exclusion. He is the German treaty-resident beneficial owner of ordinary shares outside any Swiss PE. Neither special dividend category nor an anti-abuse restriction applies.
+
+- Under art. 16 Switzerland can tax the fees. Zurich withholds CHF 12,500 at 25%, comprising CHF 2,500 federal and CHF 10,000 cantonal and communal.
+- The company withholds CHF 7,000 on the dividend. Article 10(2)(c) limits Swiss tax to CHF 3,000, leaving a CHF 4,000 refund claim. After relief, total Swiss deductions are CHF 15,500. The calculation below shows only the federal portion. Under art. 24(1) no. 3 Germany allows credit under its law for treaty-compliant, non-refundable Swiss tax up to attributable German tax, excluding trade tax.
 
 ```oa-check
 name: Non-resident board fees and dividend, federal tax at source and treaty refund (2026)
@@ -190,36 +182,38 @@ expected:
   swiss_tax_kept_federal_level: 5500.00
 ```
 
-If he were a German company holding 10% or more for 365 days, the Swiss tax on the dividend would be 0% (DBA CH-DE art. 10 para. 3) and the full CHF 7,000 would be refundable.
+In the corporate variant replace the 2% holding with a qualifying direct holding of at least 10% of capital. Article 10(3) exempts the dividend for a German treaty-resident beneficial-owner company other than a partnership holding throughout 365 days including payment day. Disregard ownership changes directly from a qualifying merger, split or conversion of the owner or payer. Retain the Swiss AG, PE and abuse assumptions. If withheld, all CHF 7,000 is then claimable. Holding through a partnership does not by itself disqualify an eligible company. The 365 days can end after payment. In that case claim a refund once the test is met. The upfront waiver is unavailable on that basis (integral protocol, point 1).
 
 ## Ask the client first
 
 1. Which canton and commune do you live in, or will you? Rates, lump-sum availability and procedure depend on it.
-2. Nationality, permit (B, C, L, G) and marital status, and your spouse's nationality and permit. These decide whether tax is taken at source.
+2. Nationality, permit (B, C, L, G) and marital status, and your spouse's nationality and permit. Check whether either spouse has a settlement permit.
 3. Dates: the exact day you arrived or will leave, and days spent in Switzerland, with and without work.
 4. Gross salary for the year, any 13th salary or bonus, wealth, and any income not taxed at source (rent, self-employment, foreign income).
-5. Will you work in Switzerland at all? Any gainful activity rules out lump-sum taxation.
+5. Will you work in Switzerland at all? Swiss gainful activity rules out expenditure taxation.
 6. For a company: where is the board and day-to-day management, what assets and functions move, and what are the hidden reserves and capital contribution reserves?
 
 ## Sources
 
-| Source | What was read | URL | Read on |
-|---|---|---|---|
-| DBG, SR 642.11, consolidated version of 2 September 2026 | Read for arts 3 (30 and 90 days), 14 (lump sum, CHF 435,000, ten-year gap), 16.3, 40, 68 (8.5%), 83 to 101 incl. 92 (0.8% to 7%), 93 (5%), 94 (3%), 95 and 96 (1%), 97a (11.5%) | https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1991/1184_1184_1184/20260902/de/html/fedlex-data-admin-ch-eli-cc-1991-1184_1184_1184-20260902-de-html.html | 2026-11-14 |
-| DBG, consolidated version of 1 January 2025 | Read for art 14 para 3 let a (CHF 421,700, the 2023 to 2025 figure) | https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1991/1184_1184_1184/20250101/de/html/fedlex-data-admin-ch-eli-cc-1991-1184_1184_1184-20250101-de-html.html | 2026-11-14 |
-| Quellensteuerverordnung (QStV), SR 642.118.2, version of 10 January 2025 | Read for arts 9 (CHF 120,000) and 14 (90% quasi-residence) | https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2018/274/20250110/de/html/fedlex-data-admin-ch-eli-cc-2018-274-20250110-de-html.html | 2026-11-14 |
-| Verrechnungssteuergesetz (VStG), SR 642.21, version of 1 January 2025 | Read for arts 4 and 13 (35%, 15%, 8%) | https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1966/371_385_384/20250101/de/html/fedlex-data-admin-ch-eli-cc-1966-371_385_384-20250101-de-html.html | 2026-11-14 |
-| DBA CH-DE, SR 0.672.913.62, version of 27 November 2025 | Read for arts 4, 10 (15%, 10% for 365 days), 11, 16 | https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1972/3075_3128_2910/20251127/de/html/fedlex-data-admin-ch-eli-cc-1972-3075_3128_2910-20251127-de-html.html | 2026-11-14 |
-| ESTV, Verzugs- und Vergütungszinssätze ab 2026 | Read for the 4.0% late payment rate from 2026 | https://www.estv.admin.ch/de/newnsb/58uetWbVftSvrQqxHgivI | 2026-11-14 |
-| ESTV, no change to the interest rates for 2027 | Read for the 2027 rates unchanged (updated 5 Nov 2026) | https://www.estv.admin.ch/de/newnsb/bCxrY5LSQCuF | 2026-11-14 |
-| ESTV, Schweizerische Quellensteuer | Read for the cantonal tariff files and the tax-at-source overview | https://www.estv.admin.ch/estv/de/home/direkte-bundessteuer/dbst-quellensteuer.html | 2026-11-14 |
-| ESTV, Germany (Verrechnungssteuer refund) | Read for form 85 and the eF85 online route | https://www.estv.admin.ch/en/germany | 2026-11-14 |
-| EFD, Besteuerung nach dem Aufwand | Read for the cantons that abolished lump-sum taxation | https://www.efd.admin.ch/de/besteuerung-aufwand | 2026-11-14 |
-| BSV, social security agreements | Read for the list of agreements and the EU and EFTA coordination | https://www.bsv.admin.ch/en/social-security-agreements | 2026-11-14 |
-| BSV, Merkblatt Entsendung Schweiz-EU | Read for posting rules between Switzerland and the EU | https://www.bsv.admin.ch/dam/de/sd-web/nj5pRW599A3W/entsendungsmerkblatt-ch-eu.pdf | 2026-11-14 |
-| Kantonales Steueramt Zürich, Quellensteuerpflichtige Personen | Read for the NOV triggers CHF 120'000, CHF 80'000 / 160'000 assets, CHF 3'000 other income | https://www.zh.ch/de/steuern-finanzen/steuern/quellensteuer/Quellensteuerpflichtige-Personen.html | 2026-11-14 |
-| Kantonales Steueramt Zürich, ZStB Nr. 133.1 | Read for the 31 March 2027 filing date and "mehr als Fr. 120'000" | https://www.zh.ch/de/steuern-finanzen/steuern/treuhaender/steuerbuch/steuerbuch-definition/zstb-133-1.html | 2026-11-14 |
-| Kantonale Steuerverwaltung Appenzell Innerrhoden, Merkblatt Besteuerung nach dem Aufwand | Not read today: the link returned 404 on 14 Nov 2026; the statement that AI keeps the regime rests on the EFD page above | https://ai.ch/themen/steuern/publikationen/merkblaetter-gueltig-ab-2024/besteuerung-nach-dem-aufwand/download | 2026-11-14 |
+| Source | URL | Read on |
+|---|---|---|
+| DBG, 2 September 2026 | https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1991/1184_1184_1184/20260902/de/html/fedlex-data-admin-ch-eli-cc-1991-1184_1184_1184-20260902-de-html-1.html | 2026-12-19 |
+| DBG art. 14 note 17, 2023 amount only | https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1991/1184_1184_1184/20250101/de/html/fedlex-data-admin-ch-eli-cc-1991-1184_1184_1184-20250101-de-html.html | 2026-12-19 |
+| QStV, 10 January 2025 | https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2018/274/20250110/de/html/fedlex-data-admin-ch-eli-cc-2018-274-20250110-de-html-1.html | 2026-12-19 |
+| VStG, 1 January 2025 | https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1966/371_385_384/20250101/de/html/fedlex-data-admin-ch-eli-cc-1966-371_385_384-20250101-de-html.html | 2026-12-19 |
+| Germany–Switzerland treaty SR 0.672.913.62, arts. 4, 10–11, 16, 23–24 and 28 and integral protocol | https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1972/3075_3128_2910/20251127/de/html/fedlex-data-admin-ch-eli-cc-1972-3075_3128_2910-20251127-de-html.html | 2026-12-19 |
+| Amending protocol AS 2025 791, art. 23 | https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/oc/2025/791/de/html/fedlex-data-admin-ch-eli-oc-2025-791-de-html.html | 2026-12-19 |
+| ESTV interest, 2026 | https://www.estv.admin.ch/de/newnsb/58uetWbVftSvrQqxHgivI | 2026-12-19 |
+| ESTV interest, 2027 | https://www.estv.admin.ch/de/newnsb/bCxrY5LSQCuF | 2026-12-19 |
+| QStV amendment of 11 September 2026, AS 2026 485 | https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/oc/2026/485/de/html/fedlex-data-admin-ch-eli-oc-2026-485-de-html-1.html | 2026-12-19 |
+| ESTV Germany, electronic form 85 | https://www.estv.admin.ch/en/germany | 2026-12-19 |
+| EFD expenditure taxation, mechanism and cantons | https://www.efd.admin.ch/de/besteuerung-aufwand | 2026-12-19 |
+| FSIO agreements, EU coordination | https://www.bsv.admin.ch/en/social-security-agreements | 2026-12-19 |
+| FSIO Swiss–EU posting memo, A1 application | https://www.bsv.admin.ch/dam/de/sd-web/nj5pRW599A3W/entsendungsmerkblatt-ch-eu.pdf | 2026-12-02 |
+| Zurich payroll, mandatory assessment | https://www.zh.ch/de/steuern-finanzen/steuern/quellensteuer/Quellensteuerpflichtige-Personen.html | 2026-12-19 |
+| Zurich ZStB 133.1, 2027 filing notice | https://www.zh.ch/de/steuern-finanzen/steuern/treuhaender/steuerbuch/steuerbuch-definition/zstb-133-1.html | 2026-12-19 |
+| Zurich ZStB 96.1, board fees | https://www.zh.ch/de/steuern-finanzen/steuern/treuhaender/steuerbuch/steuerbuch-definition/zstb-96-1.html | 2026-12-19 |
+| ESTV circular 206, AS 2023 493, arts. 5 and 8 | https://www.estv.admin.ch/dam/de/sd-web/YfOfGN9zBwDs/dbst-rs-2-206-d-2024-de.pdf | 2026-12-19 |
+| ESTV Form 3a instructions for 2025 | https://www.estv.admin.ch/dam/de/sd-web/vNMjUsQXp1ZL/dbst-wgl-03a-2025-de.pdf | 2026-12-19 |
 
-Not yet confirmed: the Zurich cantonal and communal tax-at-source rate for non-resident board members; the deadline for a treaty refund claim of Verrechnungssteuer by a German resident; the period for registering with the commune on arrival (cantonal law); the capped rates in the French, Italian and Austrian frontier-worker arrangements. The Appenzell Innerrhoden lump-sum notice (404 on 14 Nov 2026).
-
+Not yet confirmed: 2027 indexed expenditure floor, Appenzell Innerrhoden regime, commune registration deadlines, general exit-tax outcomes and cantonal property gains, exact surplus and capital-reserve relief, other frontier-worker limits, form 85 stamp-sheet mechanics and individual social-security outcomes including any 24-month posting or extension. Do not rely on these outcomes without a separate determination.
