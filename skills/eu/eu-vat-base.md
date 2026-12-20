@@ -43,18 +43,18 @@ Work out the place of supply before deciding who accounts for VAT. Record the su
 
 ### Step 2. Apply the rate framework
 
-Use these limits to check national choices. Check the national provision for each transaction.
+Use these limits to check national choices. The [Commission overview](https://taxation-customs.ec.europa.eu/taxation/vat/vat-directive/vat-rates_en) explains the rate limits. The cited VAT Directive articles set the detailed conditions and deadlines. Check the national provision for each transaction.
 
 | Rule | Rate or limit and conditions | Official source |
 |---|---|---|
-| Standard | The same standard rate applies to goods and services, at least 15% (Articles 96–97). | https://eur-lex.europa.eu/eli/dir/2006/112/2025-04-14/eng |
-| Reduced | Member States may apply two reduced rates, at least 5%, to Annex III supplies in at most 24 points (Article 98(1)). | same |
-| Below-minimum and zero | In addition, one rate below 5% and an exemption with input deduction, for at most seven Annex III points from (1)–(6), (10c), or the Article 105a(1) options. Article 98(2) allows existing coverage over seven points until 1 January 2032 or earlier definitive arrangements. | same |
-| Acquired rights | Article 105a(1) preserves qualifying treatment applied on 1 January 2021 within its conditions. Article 105a(2) continuation outside Annex III ends on 1 January 2032 or earlier definitive arrangements. | same |
-| Parking | Article 105a(3) preserves qualifying rates of at least 12% outside Annex III applied on 1 January 2021. Other Member States may adopt under the same conditions and Article 105a(5) procedure. | same |
-| Environmental sunset | Under Article 105a(4), the specified reduced/zero treatment ends by 1 January 2030 for fossil fuels, peat and firewood, and by 1 January 2032 for chemical pesticides/fertilisers. | same |
-| Electronic services | Article 98(3) excludes reduced rates/exemptions except Annex III points (6), (7), (8), (13). | same |
-| Acquisition/import rate | Like domestic goods under Article 94(1)–(2). Article 94(3) permits a reduced import rate for specified art, collectors' items and antiques despite a domestic standard rate. | same |
+| Standard | The same standard rate applies to goods and services, at least 15% (Articles 96–97). | [Commission rate limits](https://taxation-customs.ec.europa.eu/taxation/vat/vat-directive/vat-rates_en) and [VAT Directive](https://eur-lex.europa.eu/eli/dir/2006/112/2025-04-14/eng) |
+| Reduced | Member States may apply two reduced rates, at least 5%, to Annex III supplies in at most 24 points (Article 98(1)). | [Commission rate limits](https://taxation-customs.ec.europa.eu/taxation/vat/vat-directive/vat-rates_en) and [VAT Directive](https://eur-lex.europa.eu/eli/dir/2006/112/2025-04-14/eng) |
+| Below-minimum and zero | In addition, one rate below 5% and an exemption with input deduction, for at most seven Annex III points from (1)–(6), (10c), or the Article 105a(1) options. Article 98(2) allows existing coverage over seven points until 1 January 2032 or earlier definitive arrangements. | [Commission rate limits](https://taxation-customs.ec.europa.eu/taxation/vat/vat-directive/vat-rates_en) and [VAT Directive](https://eur-lex.europa.eu/eli/dir/2006/112/2025-04-14/eng) |
+| Acquired rights | Article 105a(1) preserves qualifying treatment applied on 1 January 2021 within its conditions. Article 105a(2) continuation outside Annex III ends on 1 January 2032 or earlier definitive arrangements. | [VAT Directive](https://eur-lex.europa.eu/eli/dir/2006/112/2025-04-14/eng) |
+| Parking | Article 105a(3) preserves qualifying rates of at least 12% outside Annex III applied on 1 January 2021. Other Member States could opt in for the same supplies on the same conditions. Article 105a(5) required detailed rules by 7 October 2023. Check the national implementation and the Article 105a(4) phase-out. | [Commission rate limits](https://taxation-customs.ec.europa.eu/taxation/vat/vat-directive/vat-rates_en) and [VAT Directive](https://eur-lex.europa.eu/eli/dir/2006/112/2025-04-14/eng) |
+| Environmental sunset | Under Article 105a(4), the specified reduced/zero treatment ends by 1 January 2030 for fossil fuels, peat and firewood, and by 1 January 2032 for chemical pesticides/fertilisers. | [VAT Directive](https://eur-lex.europa.eu/eli/dir/2006/112/2025-04-14/eng) |
+| Electronic services | Article 98(3) excludes reduced rates/exemptions except Annex III points (6), (7), (8), (13). | [VAT Directive](https://eur-lex.europa.eu/eli/dir/2006/112/2025-04-14/eng) |
+| Acquisition/import rate | Like domestic goods under Article 94(1)–(2). Article 94(3) permits a reduced import rate for specified art, collectors' items and antiques despite a domestic standard rate. | [VAT Directive](https://eur-lex.europa.eu/eli/dir/2006/112/2025-04-14/eng) |
 
 For the country table, record the country and region, product, supply date, exemption basis, applicable rate and national provision. Keep standard, reduced, super-reduced, domestic zero and parking treatments separate. Do not price a transaction from an old country table. The national examples below have narrower coverage.
 
@@ -218,7 +218,7 @@ Use the case facts and the conditions in Steps 1–6. Rates in individual exampl
 | T4 | Spanish business employee stays in Amsterdam hotel | For a short stay from 1 January 2026 at an Amsterdam hotel furnishing and maintaining the room, Dutch VAT on the lodging is 21%. Separate breakfast or package pricing requires its own analysis. Test the Step 3 refund conditions. [Belastingdienst, logies](https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/btw-logies) |
 | T5 | Polish e-commerce seller, established only in Poland, EUR 15,000 B2C sales of goods shipped to other EU countries in 2026 | Assume taxable qualifying sales dispatched from Poland, no SME exemption, preceding year within the limit and no election. Use destination treatment from the whole sale that takes the combined net total over EUR 10,000. Use eligible OSS or destination registration. |
 | T6 | Slovak business supplies standard-rated goods to Czech business, invalid VAT number on VIES | Pause exemption. A failed VIES check alone does not determine place. If the result is an ordinary taxable Slovak domestic supply, apply 23%. [§27](https://static.slov-lex.sk/static/SK/ZZ/2004/222/20260101.html) |
-| T7 | Romanian business, standard rate question | For an ordinary taxable Romanian supply in 2026 outside reduced rates, use 21%. [ANAF, standard rate under Fiscal Code Article 291(1)](https://static.anaf.ro/static/10/Iasi/material_informativ_17-12-2025.pdf) |
+| T7 | Romanian business, standard rate question | For an ordinary taxable Romanian supply in 2026 outside reduced rates, use 21%. [Law 141/2025, Article II point 42, amending Fiscal Code Article 291(1)](https://static.anaf.ro/static/10/Anaf/legislatie/L_141_2025.pdf) |
 | T8 | Swedish grocer, sale of food on 15 May 2026 | For an ordinary qualifying grocery sale, use 6%. The food transition below also covers 2027. [Swedish VAT Act, Chapter 9](https://data.riksdagen.se/dokument/sfs-2023-200.text) |
 | T9 | German business sells goods to a French customer and issues the invoice on 20 November 2026 for goods shipped on 3 October 2026 | Assume an Article 138 supply, a taxable French acquisition and a chargeable event on 3 October. Article 222 gives 15 November 2026, so the invoice is late. With no earlier invoice the purchaser accounts on 15 November under Article 69. Refer the separate supplier tax point. |
 
@@ -244,6 +244,7 @@ This Guide and its outputs are provided for informational and computational purp
 
 | Source and scope read | URL | Read on |
 |---|---|---|
+| European Commission, VAT rates and derogations | https://taxation-customs.ec.europa.eu/taxation/vat/vat-directive/vat-rates_en | 2026-12-20 |
 | Directive 2006/112/EC, consolidation applicable in 2026. Articles 2–6, 20, 33, 40–59c, 69, 94–105a, 135, 138–139, 143, 168–178, 192a–201, 211, 218–232, 262–265, 284–289, 358a–369w | https://eur-lex.europa.eu/eli/dir/2006/112/2025-04-14/eng | 2026-11-27 |
 | Regulation 282/2011, Articles 11, 18–19, 45a | https://eur-lex.europa.eu/eli/reg_impl/2011/282/2025-04-14/eng | 2026-11-27 |
 | Directive 2008/9/EC, consolidated Articles 2–7, 15, 18 | https://eur-lex.europa.eu/eli/dir/2008/9/2010-10-01/eng | 2026-11-27 |
@@ -259,7 +260,7 @@ This Guide and its outputs are provided for informational and computational purp
 | Maltese VAT Act Article 19, ordinary service | https://legislation.mt/getpdf/6ac352947b5e681a8405fbf4 | 2026-11-26 |
 | Dutch Tax Administration, short hotel stays | https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/btw-logies | 2026-11-26 |
 | Slovak VAT Act §27 | https://static.slov-lex.sk/static/SK/ZZ/2004/222/20260101.html | 2026-11-27 |
-| ANAF Iași, Law 141/2025, standard rate | https://static.anaf.ro/static/10/Iasi/material_informativ_17-12-2025.pdf | 2026-12-20 |
+| Law 141/2025, Article II point 42 and Article VII(1) | https://static.anaf.ro/static/10/Anaf/legislatie/L_141_2025.pdf | 2026-12-20 |
 | Swedish VAT Act, Chapter 9, food and transitions | https://data.riksdagen.se/dokument/sfs-2023-200.text | 2026-11-27 |
 | Swedish Tax Agency, pre-April food rate and restaurant distinction | https://www.skatteverket.se/foretagochorganisationer/moms/saljavarorochtjanster/momssatspavarorochtjanster.4.58d555751259e4d66168000409.html | 2026-11-27 |
 
