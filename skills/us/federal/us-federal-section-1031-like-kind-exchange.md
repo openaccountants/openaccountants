@@ -71,7 +71,11 @@ For related persons under §§267(b) or 707(b)(1), monitor both parties until tw
 
 File Form 8824 with the transfer-year return for a qualifying exchange and for the next two years for a related-party exchange. Route business property gain to Form 4797 as applicable.
 
-For California real property exchanged for out-of-state like-kind property with any unrecognized gain or loss, file FTB 3840 for the exchange year and generally each year until California-source deferred gain or loss is recognized. The disregarded entity's owner files. Attach it to the California return or file separately when no return is required. Track each exchange separately. A further exchange even back into California does not by itself end reporting. Remove the exchanged asset, explain the change, carry its deferred amount to a new form and keep reporting remaining assets. Explain recognition on the final filing.
+**California reporting.** Residents and nonresidents who exchange California real property for out-of-state real property and defer any California-source gain or loss under §1031 must file FTB 3840 for the exchange year and each year the deferral continues. This requirement applies to tax years beginning on or after January 1, 2014. See [FTB Publication 1016](https://www.ftb.ca.gov/forms/misc/1016.html).
+
+The [FTB’s reporting guidance](https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/february-2021/compliance-effort-for-FTB-3840-california-like-kind-exchanges-letters-continues.html) lists three endpoints. The deferred amount is recognized on a California return, an inheritance eliminates the deferred amount, or the replacement property is donated to a nonprofit. A further tax-deferred exchange continues reporting. These reporting rules do not determine the tax consequences of a gift or inheritance.
+
+The disregarded entity's owner files. Attach it to the California return or file separately when no return is required. Track each exchange separately. A further exchange even back into California does not by itself end reporting. Remove the exchanged asset, explain the change, carry its deferred amount to a new form and keep reporting remaining assets. Explain recognition on the final filing.
 
 ## Worked cases
 
@@ -151,6 +155,8 @@ Reconcile deeds and dates to notices, funds restrictions to bank movements, asse
 - [IRS individual extensions](https://www.irs.gov/filing/get-an-extension-to-file-your-tax-return) (read 2026-12-19)
 - [Rev. Proc. 2002-22](https://www.irs.gov/pub/irs-drop/rp-02-22.pdf) (read 2026-12-19)
 - [IRS 2026 Form 8824 instructions](https://www.irs.gov/instructions/i8824) (read 2026-12-19)
+- [FTB Publication 1016, like-kind exchanges](https://www.ftb.ca.gov/forms/misc/1016.html) (read 2026-12-20)
+- [FTB 3840 compliance guidance, February 2021](https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/february-2021/compliance-effort-for-FTB-3840-california-like-kind-exchanges-letters-continues.html) (read 2026-12-20)
 - [FTB reporting guidance](https://www.ftb.ca.gov/file/personal/reporting-like-kind-exchanges.html) (read 2026-12-19)
 - [FTB 3840 instructions (2025)](https://www.ftb.ca.gov/forms/2025/2025-3840-instructions.html) (read 2026-12-19)
 
