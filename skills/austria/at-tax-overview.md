@@ -115,7 +115,7 @@ The [Finance Ministry’s rental guidance](https://www.bmf.gv.at/themen/steuern/
 
 | What | Value | Note | Source |
 | --- | --- | --- |---|
-| Yearly turnover limit, gross, regime since 1 January 2025 | EUR 55,000 | "Kleinunternehmergrenze in Höhe von 55.000 Euro". Must not be exceeded in the previous year nor in the current year; tolerance and the rest in `at-vat-return` | https://www.usp.gv.at/themen/steuern-finanzen/umsatzsteuer-ueberblick/weitere-informationen-zur-umsatzsteuer/weitere-steuertatbestaende-und-befreiungen/kleinunternehmen.html |
+| Yearly turnover limit for qualifying supplies since 1 January 2025 | EUR 55,000 | "Kleinunternehmergrenze in Höhe von 55.000 Euro". Must not be exceeded in the previous year nor in the current year; tolerance and the rest in `at-vat-return` | https://www.usp.gv.at/themen/steuern-finanzen/umsatzsteuer-ueberblick/weitere-informationen-zur-umsatzsteuer/weitere-steuertatbestaende-und-befreiungen/kleinunternehmen.html |
 
 The competent BMF/USP summary requires the EUR 55,000 limit in both the previous and current year; for a business based in Austria, the stated exemption applies without an application when its conditions are met. Count the whole agreed consideration, with the specified excluded turnover; inbound purchases and reverse-charge services received are not turnover for this test. If the limit is exceeded by no more than 10%, the summary permits the crossing year's relief to continue but excludes the next year. If exceeded by more than 10%, the crossing transaction and later supplies lose relief. These summary rules do not settle an unknown business's seat, waiver, transaction classification or complete statutory exemption route; those specific outcomes remain nonusable here. Check this point with one of our partner accountants.
 
@@ -131,8 +131,8 @@ For a GmbH, the legal minimum share capital is one factor in the eligible capita
 
 | What | Value | Note | Source |
 | --- | --- | --- |---|
-| Minimum share capital of a GmbH | EUR 10,000 | "Das Stammkapital einer GmbH muss mindestens 10.000 Euro betragen." | https://www.usp.gv.at/services/suchen-und-finden/lexikon/gesellschaft-mit-beschraenkter-haftung-gmbh.html |
-| Cash due before registration under GmbHG § 10(1) | Generally at least EUR 5,000 in total | Pay at least one quarter of each cash contribution and at least EUR 70 per share. If the cash due on a share is less than EUR 70, pay it in full. If the total cash required under § 6a(2)–(4) is below EUR 5,000, pay that lower amount in full. | https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001720&Paragraf=10 |
+| Minimum share capital of a GmbH | EUR 10,000 | "Das Stammkapital einer GmbH (Gesellschaft mit beschränkter Haftung) muss mindestens 10.000 Euro betragen." | https://www.usp.gv.at/services/suchen-und-finden/lexikon/gesellschaft-mit-beschraenkter-haftung-gmbh.html |
+| Cash due before registration under GmbHG § 10(1) | Generally at least EUR 5,000 in total | Pay at least one quarter of each cash contribution and at least EUR 70 per share. If the cash due on a share is less than EUR 70, pay it in full. If the total cash required under § 6a(2)–(4) is below EUR 5,000, pay that lower amount in full. | [Enacted change, article 2, items 4 and 8](https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2023_I_179/BGBLA_2023_I_179.html) and [parliamentary comparison, p. 1, right column](https://www.parlament.gv.at/dokument/XXVII/I/2320/imfname_1596456.pdf) |
 
 ### Return deadlines
 
@@ -180,7 +180,7 @@ Who must file an income tax return at all (the income limits) is in `at-income-t
 
 ### Case 1: small business exemption or not? (a decision)
 
-A self-employed designer had gross turnover of EUR 48,000 in 2025 and expects EUR 70,000 net in 2026. The prior year is EUR 7,000 below the EUR 55,000 limit. If otherwise eligible, the designer can retain the exemption in the crossing year up to EUR 60,500 of qualifying turnover (EUR 55,000 × 1.10). Once that tolerance is exceeded, the triggering sale and subsequent sales lose the exemption. Exceeding EUR 55,000 in 2026 also rules it out in 2027. The EUR 15,000 difference in the arithmetic below compares a net forecast with a gross threshold. Identify each qualifying sale, its date and the agreed consideration to find the actual crossing date.
+A self-employed designer had gross turnover of EUR 48,000 in 2025 and expects EUR 70,000 net in 2026. If both amounts represent the full agreed consideration for qualifying supplies, the prior year is EUR 7,000 below the EUR 55,000 limit and the 2026 forecast is EUR 15,000 above it. Use the agreed amounts without assuming VAT on exempt sales. If otherwise eligible, the designer can retain the exemption in the crossing year up to EUR 60,500 of qualifying turnover (EUR 55,000 × 1.10). Once that tolerance is exceeded, the triggering sale and subsequent sales lose the exemption. Exceeding EUR 55,000 in 2026 also rules it out in 2027. Identify each qualifying sale, its date and the agreed consideration to find the actual crossing date.
 
 If all EUR 70,000 net were hypothetically taxable for the whole year at the given 20% rate, output VAT would be EUR 14,000 and gross sales EUR 84,000, before any eligible input credit. That is not the actual tax due in a year that may start exempt; neither the forecast nor this multiplication establishes the switch date, full-year liability or input entitlement. Check this point with one of our partner accountants.
 
@@ -220,7 +220,7 @@ expected:
   total: 525
 ```
 
-The two complete oa-check blocks preserve their original constants and expected arithmetic. In particular, Case 1's raw net-minus-gross comparison and full-year VAT scenario are not a usable exemption or liability determination.
+The two complete oa-check blocks preserve their original constants and expected arithmetic. In Case 1 the forecast shows how far turnover would exceed the limit. The full-year VAT illustration cannot establish the date of the first taxable sale.
 
 ## When to refuse or refer
 
@@ -247,10 +247,10 @@ The 14 November rows preserve the original readings. Later rows identify the off
 | USP, Körperschaftsteuer | Read for the 23% rate from 2024 | https://www.usp.gv.at/themen/steuern-finanzen/koerperschaftsteuer-ueberblick.html | 2026-11-14 |
 | USP, Körperschaftsteuererklärung | Read for the 30 April and 30 June deadlines | https://www.usp.gv.at/themen/steuern-finanzen/koerperschaftsteuer-ueberblick/koerperschaftsteuererklaerung.html | 2026-11-14 |
 | USP, VAT rates | Read for 20%, 13%, 10% and 4.9% from 1 July 2026 | https://www.usp.gv.at/themen/steuern-finanzen/umsatzsteuer-ueberblick/steuersaetze-und-steuerbefreiungen-der-umsatzsteuer.html | 2026-11-14 |
-| USP, Kleinunternehmen | Read for the EUR 55,000 gross limit and the 10% tolerance | https://www.usp.gv.at/themen/steuern-finanzen/umsatzsteuer-ueberblick/weitere-informationen-zur-umsatzsteuer/weitere-steuertatbestaende-und-befreiungen/kleinunternehmen.html | 2026-11-14 |
+| USP, Kleinunternehmen | Read for the EUR 55,000 turnover limit and the 10% tolerance | https://www.usp.gv.at/themen/steuern-finanzen/umsatzsteuer-ueberblick/weitere-informationen-zur-umsatzsteuer/weitere-steuertatbestaende-und-befreiungen/kleinunternehmen.html | 2026-11-14 |
 | USP, UVA and annual VAT return | Read for the U 1 deadlines | https://www.usp.gv.at/themen/steuern-finanzen/umsatzsteuer-ueberblick/umsatzsteuervoranmeldung-und-umsatzsteuererklaerung.html | 2026-11-14 |
 | USP, Umsatzsteuervoranmeldung | Read for the U 30 due date, the 15th of the second following month | https://www.usp.gv.at/themen/steuern-finanzen/umsatzsteuer-ueberblick/weitere-informationen-zur-umsatzsteuer/entstehen-der-steuerschuld-und-pflichten/umsatzsteuervoranmeldung.html | 2026-11-14 |
-| USP Lexikon, GmbH | Read for the EUR 10,000 minimum share capital | https://www.usp.gv.at/services/suchen-und-finden/lexikon/gesellschaft-mit-beschraenkter-haftung-gmbh.html | 2026-11-14 |
+| USP Lexikon, GmbH | EUR 10,000 minimum share capital, wording checked again | https://www.usp.gv.at/services/suchen-und-finden/lexikon/gesellschaft-mit-beschraenkter-haftung-gmbh.html | 2026-12-20 |
 | BMF via USP | Corporate residence, exemptions and territorial scope | https://www.usp.gv.at/themen/steuern-finanzen/koerperschaftsteuer-ueberblick/koerperschaftsteuerpflicht.html | 2026-12-19 |
 | KStG § 3 | Attribution for non-legal persons | https://ris.bka.gv.at/eli/bgbl/1988/401/P3/NOR12049849 | 2026-12-19 |
 | KStG § 7(4)–(5) | Permitted non-calendar years and end-year allocation | https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004569&Paragraf=7 | 2026-12-08 |
