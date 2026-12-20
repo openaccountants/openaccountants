@@ -1,10 +1,10 @@
 ---
 name: mn-income-tax
 description: "Minnesota Form M1 for residents, 2026 returns and 2027 estimates. Compare brackets, deductions, exemptions, state adjustments and filing dates."
-version: "0.4"
+version: "0.5"
 jurisdiction: US-MN
 tax_year: 2026
-last_updated: 2026-12-19
+last_updated: 2026-12-20
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
 domain: income-tax
@@ -91,15 +91,21 @@ Use the ordinary brackets for taxable gains. Check alternative minimum tax (M1MT
 
 For ordinary calendar-year returns, pay by April 15 and file by October 15 to avoid the late filing penalty, subject to calendar adjustments and relief. Filing later does not extend payment. The 2025 return and payment were due April 15, 2026, with the filing allowance through October 15, 2026. For 2026 plan on April 15, 2027 and October 15, 2027 respectively. Check the final dates before filing. [2025 booklet, p. 10](https://www.revenue.state.mn.us/sites/default/files/2026-10/m1-inst-25.pdf), [Revenue deadlines](https://www.revenue.state.mn.us/penalties-and-interest-individuals) and [2026 draft, p. 10](https://www.revenue.state.mn.us/sites/default/files/2026-12/m1-inst-26_0.pdf)
 
+**Advance Minnesota child tax credit payments for 2027.** The [October filing allowance](https://www.revenue.state.mn.us/filing-extensions) does not extend this election. If eligible, elect on the first 2026 Form M1 filed by April 15, 2027. If the deadline falls on a weekend or holiday, use the next business day. A later filing cannot add the election. Even a timely election fails if another return or an audit changes the credit amount. [Revenue Notice 25-01, points 1–3](https://www.revenue.state.mn.us/sites/default/files/2025-04/revenue-notice-actc-eligibility.pdf)
+
+Check 2026 state credit eligibility, qualifying children under 17 at year-end and Minnesota residence on December 31, 2026 before electing. The [December 4 draft of M1CWFC, pp. 1–2 and 5–6](https://www.revenue.state.mn.us/sites/default/files/2026-12/m1cwfc-26.pdf) puts the election checkbox at the top and the 2027 calculation in Section 3. [Revenue’s mail instructions](https://www.revenue.state.mn.us/advance-payments-child-tax-credit) mention Sections 1 and 2. Wait for the final schedule to confirm which sections to complete.
+
+Plan for three equal installments of part of the 2027 credit in the second half of 2027. If you elect, you must file a 2027 Minnesota return even if you stop the payments. Reconcile amounts received against the allowed credit after checking the minimum credit rules. Any excess increases tax liability. [Revenue payment guidance](https://www.revenue.state.mn.us/advance-payments-child-tax-credit) and [section 290.0661, subdivisions 8–9](https://www.revisor.mn.gov/statutes/cite/290.0661)
+
 Use the authorized electronic or paper filing channel. With a paper return include the federal return and required Minnesota schedules. Reconcile withholding (M1W), estimates, extension payments and refundable credits (M1REF). Retain the e-Services confirmation or payment receipt along with the credit records. [2025 booklet, pp. 10 and 18](https://www.revenue.state.mn.us/sites/default/files/2026-10/m1-inst-25.pdf) and [2026 draft, pp. 10 and 18](https://www.revenue.state.mn.us/sites/default/files/2026-12/m1-inst-26_0.pdf)
 
 **Individual estimates.** Plan payments if you expect to owe at least $500 after withholding and refundable credits. Ordinary calendar-year installments fall on April 15, June 15, September 15 and January 15 of the following year. Weekend and legal holiday dates move to the next business day. Use the individual payment channel for the correct year. Do not use M14 as a quarterly return or copy corporate deadlines. Use M15 to check underpayment even with a refund. Check annualization and farming or fishing exceptions separately. [Revenue estimated tax](https://www.revenue.state.mn.us/estimated-tax) and [section 289A.25, subdivisions 3–5](https://www.revisor.mn.gov/statutes/cite/289A.25) and [2025 booklet, p. 21](https://www.revenue.state.mn.us/sites/default/files/2026-10/m1-inst-25.pdf)
 
 ## Penalties and interest
 
-- Late filing generally costs 5% of tax unpaid by October 15. Late payment generally costs 4% of tax unpaid by April 15. Revenue describes relief if at least 90% is paid by April 15, the return is filed by October 15 and the balance is paid with filing. The draft worksheet uses a stricter test. At exactly 90%, do not assume relief until the discrepancy is resolved. [Revenue penalty guidance](https://www.revenue.state.mn.us/penalties-and-interest-individuals) and [2026 draft, p. 23](https://www.revenue.state.mn.us/sites/default/files/2026-12/m1-inst-26_0.pdf)
+- Late filing generally costs 5% of tax unpaid by October 15. Late payment generally costs 4% of tax unpaid by April 15. [Revenue’s filing guidance](https://www.revenue.state.mn.us/filing-extensions) describes relief if at least 90% is paid by April 15, you file the return and pay the remaining tax by October 15. Revenue’s penalty guidance calls for payment when you file. Pay with the return to satisfy both instructions. The draft worksheet uses a stricter percentage test. Do not assume relief at exactly 90% or if you pay after filing. [Revenue penalty guidance](https://www.revenue.state.mn.us/penalties-and-interest-individuals) and [2026 draft, p. 23](https://www.revenue.state.mn.us/sites/default/files/2026-12/m1-inst-26_0.pdf)
 - Revenue lists an additional 5% on tax still unpaid 180 days after the later of filing or April 15. A request for a missing return has a separate response deadline and penalty. Check any notice before assessing extended delinquency. [Revenue penalty costs](https://www.revenue.state.mn.us/penalties-and-interest-individuals)
-- Minnesota charges interest on past-due tax and penalties until payment in full. Revenue lists **7% for both calendar years 2026 and 2027**. Check the applicable annual rate if the debt runs into another year. [Revenue interest table](https://www.revenue.state.mn.us/penalties-and-interest-individuals)
+- Minnesota charges interest on past-due tax and applicable penalties until payment. Verify the start date separately for each penalty. The [2013 amendment, article 18, section 5](https://www.revisor.mn.gov/laws/2013/0/143/) distinguished penalty types. It cannot establish the current start date on its own. Revenue lists **7% for both calendar years 2026 and 2027**. Check the applicable annual rate if the debt runs into another year. [Revenue interest table](https://www.revenue.state.mn.us/penalties-and-interest-individuals)
 
 ## Cross-border points
 
@@ -193,6 +199,12 @@ expected:
 | Section 290.0132, subdivisions 19, 20 and 26. Deduction choice, exemptions and benefit calculation. | https://www.revisor.mn.gov/statutes/cite/290.0132 | 2026-12-19 |
 | Section 289A.25, subdivisions 3–5. Individual payment dates and small-tax exception. | https://www.revisor.mn.gov/statutes/cite/289A.25 | 2026-12-19 |
 | Revenue individual estimates. Read for net amount owed, closed days and special payment rules. | https://www.revenue.state.mn.us/estimated-tax | 2026-12-19 |
+| Filing allowance and payment conditions | https://www.revenue.state.mn.us/filing-extensions | 2026-12-20 |
+| Revenue Notice 25-01, election timing | https://www.revenue.state.mn.us/sites/default/files/2025-04/revenue-notice-actc-eligibility.pdf | 2026-12-20 |
+| 2027 advance payments and mail instructions | https://www.revenue.state.mn.us/advance-payments-child-tax-credit | 2026-12-20 |
+| M1CWFC December draft, planning only | https://www.revenue.state.mn.us/sites/default/files/2026-12/m1cwfc-26.pdf | 2026-12-20 |
+| Credit reconciliation, subdivisions 8–9 | https://www.revisor.mn.gov/statutes/cite/290.0661 | 2026-12-20 |
+| 2013 chapter 143, article 18 §5, historical scope only | https://www.revisor.mn.gov/laws/2013/0/143/ | 2026-12-20 |
 | Penalties and interest. Read for relief conditions, penalty bases and annual interest. | https://www.revenue.state.mn.us/penalties-and-interest-individuals | 2026-12-19 |
 
 Not yet confirmed: final 2026 and 2027 filing forms, exact return tables, annual credit and AMT/NIIT computations, detailed nonconformity outside the adjustments above and the penalty relief boundary. Do not use a draft worksheet for filing.
