@@ -136,11 +136,11 @@ For this return, [TRD-41412 pp. 8 and 10](https://realfile.tax.newmexico.gov/trd
 
 | Source and scope actually read | URL | Read on |
 |---|---|---|
-| 2019 HB6 nexus, presumption, billing, marketplace and dates | https://www.nmlegis.gov/Sessions/19%20Regular/final/HB0006.pdf | 2026-12-20 |
-| TRD GRT overview, location and FAQs | https://www.tax.newmexico.gov/businesses/gross-receipts-overview/ | 2026-12-20 |
-| TRD-41412 compensating tax instructions, revision 11 August 2025 | https://realfile.tax.newmexico.gov/trd-41412ins.pdf | 2026-12-20 |
-| SB151 action and chapter record | https://www.nmlegis.gov/Legislation/Legislation?chamber=S&legno=151&legtype=B&year=26 | 2026-12-20 |
-| LS-2026 pp. 4–5 housing summary only | https://realfile.tax.newmexico.gov/LS-2026.pdf | 2026-12-20 |
-| SFC substitute §5, historical comparison only | https://www.nmlegis.gov/Sessions/26%20Regular/bills/senate/SB0151FCS.HTML | 2026-12-20 |
+| 2019 HB6 §§25–26, 28–29, 36 and 60(A) read for nexus, the taxable base, billing, platform evidence and commencement | https://www.nmlegis.gov/Sessions/19%20Regular/final/HB0006.pdf | 2026-12-20 |
+| TRD overview read for pass-through, service scope, location, July rate changes and the NTTC and amendment FAQs | https://www.tax.newmexico.gov/businesses/gross-receipts-overview/ | 2026-12-20 |
+| TRD-41412, revised 11 August 2025, pp. 2, 5, 8 and 10 read for valuation, reporting location, casual filing, holiday adjustments, penalties and interest | https://realfile.tax.newmexico.gov/trd-41412ins.pdf | 2026-12-20 |
+| SB151 action record read for concurrence, governor signature and chapter number | https://www.nmlegis.gov/Legislation/Legislation?chamber=S&legno=151&legtype=B&year=26 | 2026-12-20 |
+| LS-2026 pp. 4–5 read for the department’s housing deduction dates, project, income, evidence and reporting tests only | https://realfile.tax.newmexico.gov/LS-2026.pdf | 2026-12-20 |
+| SFC substitute §5(A) read for the earlier end date and project tests, historical comparison only | https://www.nmlegis.gov/Sessions/26%20Regular/bills/senate/SB0151FCS.HTML | 2026-12-20 |
 
 Not yet confirmed: state and local schedules for each tax period, GRT filing and invoice rules, all transaction-specific deductions, final Chapter 69 section 5 wording, interstate credits, current electronic filing exceptions and SST status. Do not use prior local ranges, a former state rate, or a monthly zero-return assumption for both taxes.
