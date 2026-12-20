@@ -56,7 +56,7 @@ Ordinary Louisiana retail sales and taxable purchases, physical-presence dealers
 | 2026 rule | Value | Authority |
 | --- | --- | --- |
 | General state sales and use tax | 5% | [LDR rate bulletin](https://dam.ldr.la.gov/lawspolicies/RIB%2025-007%20-%20State%20Sales%20Tax%20Rate.pdf) |
-| No-physical-presence seller | Above $100,000 in Louisiana deliveries in the previous or current calendar year | [R.S. 47:301(4)(k)(i)](https://legis.la.gov/legis/ViewDocument.aspx?d=1426033) |
+| No-physical-presence seller | Gross revenue from Louisiana deliveries above $100,000 in the previous or current calendar year | [Act 433, dealer definition and threshold in figures](https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1428596) |
 | Marketplace facilitator | Above $100,000 in Louisiana remote retail sales in the previous or current calendar year | [Act 433](https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1428596) |
 | Home-preparation groceries | Generally state-exempt | [LDR food guidance](https://www.revenue.la.gov/tax-education-and-faqs/faqs/fairs-festivals-and-other-special-events/is-there-sales-tax-on-food/) |
 | Local rates | Check address, date and exemption rules | [LDR local tax guidance](https://revenue.louisiana.gov/tax-education-and-faqs/faqs/sales-tax/what-is-the-sales-tax-rate-in-louisiana/) |
