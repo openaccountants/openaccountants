@@ -18,7 +18,7 @@ This skill covers the Slovak VAT return for a business registered in Slovakia fo
 
 - [slovakia-vat-registration-4-7-7a](slovakia-vat-registration-4-7-7a.md): whether a client must register under § 4, § 7 or § 7a, the EUR 50,000 and EUR 62,500 turnover tests, and what a § 7 or § 7a registrant may not deduct.
 - [slovakia-pit](slovakia-pit.md) and [sk-corporate-income-tax](sk-corporate-income-tax.md): income tax of individuals and companies.
-- EU rules on place of supply, intra-EU supplies and OSS are in [eu-vat-directive](../eu/eu-vat-directive.md); the general return workflow is in [vat-workflow-base](../foundation/vat-workflow-base.md).
+- EU rules on place of supply, intra-EU supplies and OSS are in [eu-vat-directive](../eu/eu-vat-directive.md); the general return workflow is in [vat-workflow-base](../global/methods/vat-workflow-base.md).
 
 ## Who this applies to
 
