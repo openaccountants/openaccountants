@@ -11,10 +11,10 @@ description: >
   Brazilian VAT, PIS, Cofins, CBS, IBS, Imposto Seletivo, nota fiscal, imported SaaS,
   EFD-Contribuições and consumption tax reform. Load br-indirect-tax for ICMS/ISS/IPI
   computation and br-simples-nacional for annexes, thresholds, DAS and the Simples election.
-version: 3.3
+version: 3.4
 jurisdiction: BR
 tax_year: 2026
-last_updated: 2026-12-19
+last_updated: 2026-12-20
 status: needs_sources
 category: international
 type: situation-rules
@@ -25,7 +25,7 @@ depends_on:
   - income-tax-workflow-base
 ---
 
-# Brazil federal consumption taxes and CBS/IBS transition v 3.3
+# Brazil federal consumption taxes and CBS/IBS transition v 3.4
 
 > **General reference only.** This Guide is general tax/accounting reference material for AI-assisted workflows. It has not been reviewed for any specific person's facts, documents, elections, deadlines, residency, filing status, or local procedures. Do not rely on it to file, pay, amend, or take a tax position without review by a qualified professional in the relevant jurisdiction.
 
@@ -134,6 +134,26 @@ MP1399 includes differing vehicle/product bases and adjustments, zero/reduced an
 Simples/MEI are not simply abolished by reform. The separate 2027 regular IBS/CBS option, semester and refund-exit restriction, and the limited regular-buyer credit from a full-DAS seller are in [br-simples-nacional](br-simples-nacional.md). The former art.21-A attribution, annual-election claim and zero-buyer-credit blanket were incorrect. ZFM/specific regimes and individual product benefits need their actual law and documents; ordinary 2026 reform questions can still be answered using the supported method above. [LC214 arts.41,47,517,544](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm).
 
 ## Deadlines and filing
+
+### CBS and IBS payments for January to October 2027
+
+For each tax and assessment month, distinguish the estimated payment from the final balance. [Joint Act 15 of 14 December 2026, arts. 1–8](https://cgibs.gov.br/upload/arquivos/202612/16081724-ato-conjunto-rfb-cgibs-15-14-12-dou.pdf) takes effect upon publication in the federal official gazette and on the CGIBS website. [CGIBS recorded online publication on 16 December](https://cgibs.gov.br/atos-conjuntos) and [confirmed gazette publication](https://www.cgibs.gov.br/receita-federal-e-comite-gestor-ampliam-prazo-para-pagar-cbs-e-ibs-de-janeiro-a-outubro-de-2027). The rules below exclude CBS and IBS debts on imports of tangible goods. Do not extend these deadlines to November or December assessment periods.
+
+- **IBS for January, February and March.** Pay each outstanding balance by the last business day of April 2027. Article 2 applies separately from the estimate rules in article 4.
+- **CBS for January to May and IBS for April and May.** Calculate and pay the estimate by the last business day of the following month. Settle the remaining balance by the last business day of the second following month. For March CBS, for example, the estimate falls in April and final settlement in May.
+- **Both taxes for June to October.** The same estimate deadline applies. Settle the remaining balance by the 15th of the second following month.
+
+For all covered payments, if a payment date falls on a non-business day, pay by the preceding business day. Use the business-day definition in article 45 of Decree 12,955 and CGIBS Resolution 6 for the respective taxes before scheduling a transfer.
+
+[Calculate each estimate separately under article 4](https://cgibs.gov.br/upload/arquivos/202612/16081724-ato-conjunto-rfb-cgibs-15-14-12-dou.pdf#page=2). Start with debits on goods and services for the period, including debit adjustments. Exclude debts already extinguished under article 26(II)–(V) of the respective regulation. Subtract qualifying acquisition credits, including credit adjustments and duly recognised presumed credits. For CBS also deduct other credits the decree allows against CBS. Pay only a positive difference. Use the authority’s assisted calculation if provided. Apply the estimate paid to debts in statutory chronological order and reconcile before paying the balance. During these periods a recognised credit may also offset an earlier period’s debt of the same tax that is not yet due.
+
+[Full payment exception](https://www.cgibs.gov.br/receita-federal-e-comite-gestor-ampliam-prazo-para-pagar-cbs-e-ibs-de-janeiro-a-outubro-de-2027). For an ordinary article 3 balance, paying in full by the last business day of the following month removes both the calculation and payment of the estimate for that tax and period. Article 3 also covers the specified payment arrangement service debts. For those debts the exception requires full payment on the applicable article 312-A due dates. Confirm the specific service and those dates separately.
+
+**CBS assessment and calendar.** The [payment extension](https://www.cgibs.gov.br/receita-federal-e-comite-gestor-ampliam-prazo-para-pagar-cbs-e-ibs-de-janeiro-a-outubro-de-2027) does not extend the [article 44 assessment or article 46 adjustment deadline](https://www2.camara.leg.br/legin/fed/decret/2026/decreto-12955-29-abril-2026-799019-normaatualizada-pe.html). Complete and deliver the assessment, including adjustments, by the last business day of the following month. Receita Federal presents the assisted assessment by the 20th of that month for DeRE filers and the 15th for others. Once presented, use it and make any adjustments there. Correct the payment document if it omits adjustments. Confirmation or adjustment acknowledges the debt. Silence through the adjustment deadline means the balance is presumed correct and the tax claim is established.
+
+For CBS use the head office’s local calendar, accounting for national, state, Federal District and municipal holidays and days without banking service. [Decree 13,194, articles 1 and 3](https://www2.camara.leg.br/legin/fed/decret/2026/decreto-13194-2-dezembro-2026-800366-publicacaooriginal-182309-pe.html) amended the calendar rule and added article 312-A with effect on publication on 2 December 2026. Its separate amendments to articles 528–536 apply from 1 January 2027.
+
+**CBS payment arrangements.** For the full-payment exception on [article 311 services under article 312-A](https://www2.camara.leg.br/legin/fed/decret/2026/decreto-12955-29-abril-2026-799019-normaatualizada-pe.html), count business days after the 20th. The scheme operator uses the first business day after the 20th of the supply month for supplies on days 1–10 and of the following month for later supplies. The payment instrument issuer uses the second business day and the acquirer without a direct contract with the merchant uses the third. For both, use the supply month for days 1–15 and the following month from day 16. An acquirer or subacquirer with a direct contract with the merchant follows article 45 instead. Check IBS separately.
 
 ### Keep the three legacy federal jobs separate
 
@@ -328,6 +348,11 @@ The original rows below preserve the actual 11 November source/review provenance
 | CGIBS Resolution 23, article 3 and publication record | https://www.cgibs.gov.br/upload/arquivos/202612/02165956-resolucao-cgibs-n-23-2026.pdf ; https://www.cgibs.gov.br/regulamentos |2026-12-19|
 | DeRE monthly event scope and first deliveries, production (Beta) | https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/ambiente-de-producao-beta-da-dere-passa-a-receber-os-eventos-mensais-nesta-sexta-feira-04-12/ |2026-12-19|
 | DeRE schema versions, table 3 and notes 1–5, as at 15 December 2026 | https://www.gov.br/sped/pt-br/assuntos/documentos-fiscais/dere/manuais-e-documentos-tecnicos/versao-atual-1/06-01-versoes-dos-esquemas-xsd-da-dere-15122026.pdf/%40%40display-file/file#page=4 |2026-12-19|
+| RFB and CGIBS Joint Act 15, articles 1–8, transitional payments | https://cgibs.gov.br/upload/arquivos/202612/16081724-ato-conjunto-rfb-cgibs-15-14-12-dou.pdf |2026-12-20|
+| CGIBS publication register, Joint Act 15 | https://cgibs.gov.br/atos-conjuntos |2026-12-20|
+| RFB and CGIBS explanation of the estimate and final settlement deadlines | https://www.cgibs.gov.br/receita-federal-e-comite-gestor-ampliam-prazo-para-pagar-cbs-e-ibs-de-janeiro-a-outubro-de-2027 |2026-12-20|
+| CBS Decree 12,955, articles 44–46, 311 and 312-A | https://www2.camara.leg.br/legin/fed/decret/2026/decreto-12955-29-abril-2026-799019-normaatualizada-pe.html |2026-12-20|
+| Decree 13,194, articles 1 and 3, amendments and commencement | https://www2.camara.leg.br/legin/fed/decret/2026/decreto-13194-2-dezembro-2026-800366-publicacaooriginal-182309-pe.html |2026-12-20|
 
 Not yet confirmed: Act7's full operative amendment/commencement and affected document/DeRE filing conditions (current RFB summary only);  the precise final Tema 118 acórdão/modulation and its operational effect on an individual earlier return; actual foreign SaaS IRRF/treaty/CIDE/IOF rates, contract gross-up and localISS; specific legacy financial/insurance/product/monophase credit computations; actual water/sewer/add-on telecom and airline treatment; complete current consolidated IBS regulatory amendments and CGSN194/195 originals; certifiedDOUversion of JointAct 6 notwithstanding the official signed PDF; individual future IS product rates, the separate correction notice to Law 15,588 and the operative Senate Resolution 61/2026 text; actual local rate/ST/MVA/calendar/form fields through the local-tax owner; precise federal/state/municipal penalty and interest amounts for the client's notice. These are bounded questions, not reasons to decline ordinary supported 2026 computations. No arbitrary bank/merchant-name rule, automatic default or live filing claim is adopted.
 
