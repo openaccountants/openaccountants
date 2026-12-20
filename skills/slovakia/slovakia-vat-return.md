@@ -33,7 +33,7 @@ This skill covers the Slovak VAT return for a business registered in Slovakia fo
 
 - Before the day the decision is served, withdraw the § 4(1)(a) or (b) application on that ground to stop proceedings and cancel any decision already issued.
 - If the § 4(4)(a) decision for a 1 January 2027 start under § 4(1)(a) has been served, notify the tax office by **31 December 2026**. The decision then lapses on 31 December. Without notice, payer status begins on 1 January.
-- Someone already registered under § 4(1)(a) or (b) can apply for cancellation by 31 January 2027 without satisfying § 81(1)(a). Do not assume automatic cancellation. For a fixed gross price at the registration boundary, establish payer status separately before extracting VAT. Do not use that extraction to decide status.
+- Someone already registered under § 4(1)(a) or (b) can apply for cancellation by 31 January 2027 without satisfying § 81(1)(a). Do not assume automatic cancellation.
 
 ## Rates, bands and thresholds
 
@@ -64,6 +64,7 @@ This skill covers the Slovak VAT return for a business registered in Slovakia fo
 
 ## The taxable base
 
+- **Agreed price.** First establish that the supplier must charge VAT on the domestic sale. If the agreed price already includes VAT at r%, multiply it by r / (100 + r). If the parties agreed a net price, multiply that price by r / 100 to find the VAT to add. In the restaurant example below, EUR 10,000 net at 5% gives EUR 500 VAT. The same EUR 10,500 gross includes EUR 10,500 × 5 / 105 = EUR 500 VAT. These [§ 22 calculations](https://www.financnasprava.sk/_img/pfsedit/Dokumenty_PFS/Zverejnovanie_dok/Dane/Metodicke_pokyny/Nepriame_dane/2021/2021.12.03_14_DPH_2021_MP.pdf) apply once taxability is established. If a fixed gross price leaves it unclear whether the sale itself crosses the EUR 62,500 registration threshold, do not use either calculation to decide payer status.
 - **Output tax.** Tax is charged on domestic supplies at the rate in force on the day the liability arises. The return also carries the tax the payer self-assesses as customer: intra-EU acquisitions of goods, services from foreign persons under § 69(3), and domestic reverse-charge supplies under § 69(12).
 - **Domestic reverse charge (§ 69(12)).** Applies only when both supplier and customer are payers registered under § 4, § 4b, § 4c or § 5. It covers metal waste and scrap; greenhouse gas emission allowances; real estate the supplier has opted to tax under § 38(8); real estate sold in a forced sale; goods supplied when a security is enforced; cereals and oilseeds in chapters 10 and 12 not normally sold for final consumption; iron and steel in chapter 72 and headings 7301, 7308 and 7314; mobile phones and integrated circuits where the invoice tax base is EUR 5,000 or more; and construction work in section F of the classification, including goods supplied with installation in section F. The supplier invoices without VAT. The customer declares the tax and, if entitled, deducts it.
 - **Input tax.** A payer deducts tax on purchases used for taxable supplies. There is no deduction for hospitality and entertainment (§ 49(7)(a)). Where purchases serve both taxable and exempt supplies, the deductible share follows the coefficient in § 50.
@@ -203,10 +204,14 @@ inputs:
 steps:
   - out_23: sales_23 * 0.23
   - out_5: meals_5 * 0.05
+  - gross_meals: meals_5 + out_5
+  - included_vat: gross_meals * 5 / 105
   - out_19: drinks_19 * 0.19
   - output_vat: out_23 + out_5 + out_19
   - payable: output_vat - input_vat
 expected:
+  gross_meals: 10500
+  included_vat: 500
   output_vat: 10080
   payable: 5480
 ```
