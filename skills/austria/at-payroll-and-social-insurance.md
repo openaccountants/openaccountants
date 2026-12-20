@@ -1,10 +1,10 @@
 ---
 name: at-payroll-and-social-insurance
 description: "Use this skill for Austrian payroll in tax year 2026: monthly wage tax (Lohnsteuer), the 13th and 14th salaries at 6% within the Jahressechstel, employee and employer social insurance under the ASVG (18.07% and 20.98% outside Vienna), the EUR 6,930 maximum contribution base, the employer's levies (DB 3.7%, DZ, Kommunalsteuer 3%, MV 1.53%), tax-free supplements under EStG § 68 (EUR 400 a month for dirt, hardship, danger, Sunday, holiday and night work, plus 50% overtime supplements for the first 15 hours up to EUR 170 in 2026), and termination pay (old-system Abfertigung at 6%, BV-Kasse payouts, Kündigungsentschädigung and settlements with a tax-free fifth, Urlaubsersatzleistung). Covers monthly and annual deadlines and penalties. Trigger phrases: Lohnverrechnung, Lohnsteuer, Überstundenzuschlag, SEG-Zulage, Abfertigung, Urlaubsersatzleistung, Austrian payroll. Out of scope: the annual tariff and the employee's L 1 or E 1 return (at-income-tax), self-employed SVS (at-svs-contributions), arriving and leaving (at-cross-border), company tax (at-corporate-income-tax)."
-version: 0.3
+version: 0.5
 jurisdiction: AT
 tax_year: 2026
-last_updated: 2026-11-14
+last_updated: 2026-12-20
 category: international
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
@@ -16,13 +16,13 @@ type: computation
 
 This skill covers what an employer in Austria withholds and pays on wages each month, and what it costs on top of gross pay. It links to the other Austria skills and does not repeat them: `at-income-tax` (the tariff, the credits, Werbungskosten, the Pendlerpauschale amounts and the employee's own return), `at-svs-contributions` (social insurance of the self-employed), `at-cross-border` (residence, non-residents, the A1 certificate) and `at-corporate-income-tax`.
 
-All figures are for the 2026 calendar year. Statute text was read on RIS (the federal legal information system) on 23 October 2026. Social insurance figures come from the ÖGK information sheet for employers (as at 1 January 2026), the Dachverband table of 2026 contribution values (version of 19 May 2026) and the ÖGK Arbeitsbehelf 2026.
+Use the 2026 figures for 2026 payroll. The separately dated rules for other years apply only to the periods specified. The examples use the 2026 ÖGK and Dachverband contribution tables.
 
 ## Who this applies to
 
 - **Employers with an Austrian permanent establishment.** Where the employer has a Betriebsstätte in Austria, income tax on wages is collected by withholding: wage tax, Lohnsteuer (EStG § 47(1)). The employer is liable for withholding and paying it over (EStG § 82).
-- **Foreign employers with no Austrian establishment.** They may run Austrian payroll voluntarily, and then carry all the employer's duties (EStG § 47(1) lit. b). If they do not, they must send the Finanzamt a wage certificate (Lohnbescheinigung, EStG § 84a) for employees with unlimited tax liability whose centre of activity is in Austria for more than six months of the year (EStG § 47(1) lit. c). The employee then declares the wages in their own return.
-- **Employees (Dienstnehmer) under the ASVG.** Anyone in an employment relationship, plus free service contractors (freie Dienstnehmer), is insured with the ÖGK (Österreichische Gesundheitskasse). Pay above EUR 551.10 a month means full insurance. At or below it, the person is marginally employed (geringfügig) and only accident insurance is paid by the employer.
+- **Foreign employers with no Austrian establishment.** For ordinary wages they may run Austrian payroll voluntarily, and then carry the statutory payroll duties (EStG § 47(1) lit. b). If they do not, they must send the Finanzamt a wage certificate (Lohnbescheinigung, EStG § 84a) for employees with unlimited tax liability whose centre of activity is in Austria for more than six months of the year (EStG § 47(1) lit. c). The employee then follows the applicable assessment duties. The special foreign-pension institution category in §47(1)(a) requires wage-tax withholding even without an Austrian establishment; do not extend the ordinary voluntary rule to it.
+- **Employees (Dienstnehmer) under the ASVG.** Apply ASVG §4 and its §§5–7 exclusions/partial-insurance rules. Free service contractors (freie Dienstnehmer) must satisfy §4(4), including paid substantially personal services, no material own operating assets and the statutory GSVG/FSVG/BSVG and other exclusions; the contract label alone is insufficient (Österreichische Gesundheitskasse). Pay above EUR 551.10 a month means full insurance. At or below it, determine marginal-employment treatment and the actual statutory exceptions; multiple ASVG jobs can create an employee charge. The ordinary employee rate card below is not the free-service/special-category card.
 - **Registration.** The employer registers each employee with the ÖGK before work starts, and deregisters them within seven days after insurance ends (ASVG § 33(1)).
 - **Not covered here.** Civil servants (B-KUVG), miners (knappschaftliche Pensionsversicherung), apprentices' reduced rates, construction workers' BUAK contributions and their special rules under EStG § 67(5), widow's pension settlements under § 67(4), pension buy-outs under § 67(8)(e), back pay for earlier calendar years under § 67(8)(c), and back pay in insolvency under § 67(8)(g). Refer them. Supplements under EStG § 68 and termination payments under § 67(3), (6) and (8)(a), (b), (d) and (f) are covered below.
 
@@ -31,17 +31,17 @@ All figures are for the 2026 calendar year. Statute text was read on RIS (the fe
 | Item | Rate or amount | Year | Source |
 |---|---|---|---|
 | Wage tax: tariff applied to annualised pay, bands 0% to EUR 13,539, 20% to 21,992, 30% to 36,458, 40% to 70,365, 48% to 104,859, 50% to 1,000,000, 55% above | as listed | 2026 | https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004570&Paragraf=33 |
-| Verkehrsabsetzbetrag (every employee), applied in payroll | EUR 496 a year | 2026 | same |
-| Verkehrsabsetzbetrag with a Pendlerpauschale, income up to EUR 15,069 | EUR 853 a year | 2026 | same |
+| Verkehrsabsetzbetrag for eligible employment under §33(5), applied in payroll | EUR 496 a year | 2026 | same |
+| Verkehrsabsetzbetrag with a Pendlerpauschale, income up to EUR 15,069, tapering to the ordinary amount by EUR 16,056 | EUR 853 a year | 2026 | same |
 | Pendlereuro (with a Pendlerpauschale) | EUR 6 a year per km one way | 2026 | same |
 | Werbungskostenpauschale deducted in payroll | EUR 132 a year | 2026 | https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004570&Paragraf=16 |
 | 13th and 14th salary (sonstige Bezüge within the Jahressechstel): first EUR 620 | 0% | 2026 | https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004570&Paragraf=67 |
 | Next EUR 24,380 / next EUR 25,000 / next EUR 33,333 | 6% / 27% / 35.75% | 2026 | same |
-| Freigrenze: fixed rates not used if the Jahressechstel is at most | EUR 2,615 (EUR 2,675 for 2027) | 2026 | same |
+| Freigrenze: fixed rates not used if the Jahressechstel is at most | EUR 2,615 | 2026 | same |
 | Social insurance, employee share, salaried and wage-earning staff outside Vienna | 18.07% (health 3.87, pension 10.25, unemployment 2.95, AK levy 0.50, WBF 0.50) | 2026 | https://www.sozialversicherung.at/cdscontent/load?contentid=10008.806858 |
 | Social insurance, employer share, outside Vienna | 20.98% (health 3.78, accident 1.10, pension 12.55, unemployment 2.95, IESG 0.10, WBF 0.50) | 2026 | same |
 | Wohnbauförderungsbeitrag (WBF) in Vienna | 1.5% (0.75% each side), so 18.32% employee and 21.23% employer | from 1 January 2026 | same |
-| Employee share on special payments (no AK levy, no WBF) | 17.07% | 2026 | https://www.gesundheitskasse.at/cdscontent/load?contentid=10008.802672&version=1775628844 |
+| Ordinary employee share on special payments at the full unemployment rate, excluding AK levy and WBF | 17.07% | 2026 | https://www.sozialversicherung.at/cdscontent/load?contentid=10008.806858 |
 | Employer share on special payments (no WBF) | 20.48% | 2026 | same |
 | Employee unemployment share for low pay: base up to EUR 2,225 / to 2,427 / to 2,630 / above | 0% / 1% / 2% / 2.95% | 2026 | https://www.sozialversicherung.at/cdscontent/load?contentid=10008.806858 |
 | Höchstbeitragsgrundlage (maximum contribution base), current pay | EUR 6,930 a month (EUR 231 a day) | 2026 | https://www.gesundheitskasse.at/cdscontent/load?contentid=10008.784766&version=1752580359 |
@@ -54,7 +54,7 @@ All figures are for the 2026 calendar year. Statute text was read on RIS (the fe
 | Zuschlag zum DB (DZ), WKO members only: Burgenland 0.40, Kärnten 0.37, Niederösterreich 0.33, Oberösterreich 0.31, Salzburg 0.35, Steiermark 0.34, Tirol 0.39, Vorarlberg 0.33, Wien 0.36 | % of the DB base | 2026 | https://www.wko.at/lohnverrechnung/zuschlag-dienstgeberbeitrag |
 | Kommunalsteuer to the municipality | 3% | 2026 | https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004841 |
 | DB, DZ and Kommunalsteuer small-payroll relief: if the month's total pay is at most EUR 1,460, deduct | EUR 1,095 from the base | 2026 | same, and FLAG § 41(4) |
-| Late-payment interest on social insurance (Verzugszinsen) | 5.53% | from 1 January 2026 | https://www.gesundheitskasse.at/cdscontent/load?contentid=10008.802672&version=1775628844 |
+| Late-payment interest on social insurance (Verzugszinsen) | 5.53% | from 1 January 2026 | https://www.sozialversicherung.gv.at/cdscontent/?contentid=10007.908175 |
 | Vienna Dienstgeberabgabe (U-Bahn levy), per employee working in Vienna, for each started week; employees over 55 exempt | EUR 2 | 2026 | https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrW&Gesetzesnummer=20000133 |
 | Tax-free total of dirt, hardship and danger allowances (SEG-Zulagen), Sunday, holiday and night supplements, overtime supplements linked to that work, and holiday-work pay under ARG § 9(5) | EUR 400 a month (EUR 600 if normal hours fall mostly between 19:00 and 07:00) | 2026 | https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004570&Paragraf=68 |
 | Tax-free overtime supplements on top of that (EStG § 68(2) as modified for 2026) | first 15 overtime hours a month, at most 50% of the basic hourly pay, at most EUR 170 a month | pay periods in 2026 (the permanent rule is 10 hours and EUR 120) | https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004570&Paragraf=124b (Z 440 lit. c) |
@@ -68,12 +68,18 @@ All figures are for the 2026 calendar year. Statute text was read on RIS (the fe
 
 The BMF deadlines page gives the same DB rate (3.7%) and DZ range (0.31% to 0.4%) ([BMF, Fristen und Fälligkeiten](https://www.bmf.gv.at/themen/steuern/fristen-verfahren/fristen-faelligkeiten.html)).
 
+**Calendar year 2027.** Use the [2027 adjustment table, BGBl. II 260/2026, §§ 1–4](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20013291) for the following amounts. Keep the 2026 examples on their original figures. When the corresponding EStG amendments are gazetted, use the amended statutory text in place of the regulation.
+
+- The first five annual § 33 tariff thresholds rise to EUR 13,846, 22,491, 37,285, 71,960 and 107,236.
+- Under § 33(5), the ordinary Verkehrsabsetzbetrag is EUR 508. Where the employee qualifies for the increased credit, it is EUR 873 up to EUR 15,411 of income and tapers to EUR 508 at EUR 16,420.
+- For § 67(1) bonus withholding and the § 41(4) second-sentence assessment test below, replace the EUR 2,615 threshold with EUR 2,675. Check the social insurance tables for the actual pay period separately.
+
 ## The taxable base
 
 **Monthly wage tax on current pay (EStG §§ 62 and 66).**
 
-1. Start from gross current pay for the month.
-2. Deduct the employee's social insurance on that pay, including the AK levy and WBF (§ 62 Z 3 to 5), and any Pendlerpauschale or allowance the employee has claimed with the employer (§ 62).
+1. Start from gross current pay for the month. Exclude the tax-free portion of current supplements under § 68 from taxable pay.
+2. Deduct the employee’s compulsory social insurance on current pay and the applicable AK levy and housing contribution (WBF) withheld by the employer. Count AK and WBF only once if using the combined rate. Deduct employee contributions on tax-free current supplements from current pay too. Allocate contributions on fixed-rate § 67 payments to those payments. Deduct the documented Pendlerpauschale where due and any applicable Freibetrag shown on the notice the employee gives the employer for that year (LStR Rz 1029–1036, 1119–1121).
 3. Multiply by the annualisation factor. For a monthly payroll it is 12 (§ 66(3)).
 4. Deduct the yearly amounts, mainly the Werbungskostenpauschale of EUR 132 (§ 66(2), § 62 Z 1, § 16(3)). Do not deduct a Sonderausgaben lump sum: the EUR 60 in § 18(2) still stands in § 62 Z 2, but it applied for the last time to pay periods ending before 1 January 2021 (§ 124b Z 285 and 286; LStR 2002 Rz 596 and 813a).
 5. Apply the § 33 tariff to that annual figure.
@@ -83,11 +89,12 @@ The BMF deadlines page gives the same DB rate (3.7%) and DZ range (0.31% to 0.4%
 **13th and 14th salaries (sonstige Bezüge, EStG § 67).** The holiday bonus (Urlaubszuschuss) and Christmas bonus (Weihnachtsremuneration) come from the collective agreement or the contract, which sets their amount and timing.
 
 - They are taxed apart from current pay, at fixed rates, as long as they stay within the Jahressechstel: one sixth of the current pay already received in the year, converted to a full year, counting the current pay paid with the bonus (§ 67(2)). With 14 equal payments, both bonuses together fill the sixth exactly.
+- At year end, the amount taxed at fixed rates may normally cover at most one sixth of the current pay actually received during the year. Check the exceptions in § 77(4a) Z 1(a)–(j) before applying that limit. If a bonus precedes the first regular payday, annualise the expected first regular payment. Check § 3 exemptions separately before counting either type of pay. [EStG § 67(2)](https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-12&Gesetzesnummer=10004570&Paragraf=67&Uebergangsrecht=).
 - First deduct the employee's social insurance on the bonus (§ 67(12)). Then the first EUR 620 of the year's bonuses is tax-free, the next EUR 24,380 is taxed at 6%, and the higher slices at 27% and 35.75% (§ 67(1)). The EUR 620 is used once a year, normally on the first bonus.
 - Bonuses above the sixth, or above EUR 83,333 after social insurance, are taxed with the current pay of the month at the tariff (§ 67(2) and (10)).
-- If the Jahressechstel is EUR 2,615 or less, the fixed rates do not apply (§ 67(1)). On the employee's assessment, the tax on bonuses within the sixth is recalculated under § 67(1) and (2) if those bonuses exceed EUR 2,615 (§ 41(4)).
+- For 2026, if the Jahressechstel is EUR 2,615 or less, the fixed rates do not apply (§ 67(1)). On the employee's assessment, the tax on bonuses within the sixth is recalculated under § 67(1) and (2) if those bonuses exceed EUR 2,615 (§ 41(4)).
 
-**Social insurance base (ASVG §§ 44, 45, 49, 54).** Contributions are due on all pay (Entgelt) up to the maximum base: EUR 6,930 a month for current pay and EUR 13,860 a year for special payments. Special payments carry no AK levy and no WBF. The low-pay reduction of the employee's unemployment share is tested separately on the month's current pay and on the special payment, never on the two added together (Arbeitsbehelf 2026, 3.5.2). The MV contribution of 1.53% has no cap and no floor.
+**Social insurance base (ASVG §§ 44, 45, 49, 54).** Contributions are due on all pay (Entgelt) up to the maximum base: EUR 6,930 a month for current pay and EUR 13,860 a year for special payments. For ordinary staff, special payments carry no AK levy or WBF. Check the separate Landarbeiterkammerumlage in Kärnten, where the annual special-payment base limit for that levy is EUR 13,860. Test current pay and special payments separately against the employee unemployment insurance bands for each contribution period. For example, EUR 2,450 current pay falls in the 2% band and a EUR 2,380 special payment in the 1% band (ÖGK DGservice 4/2025, p. 12). The MV contribution of 1.53% has no cap and no floor; §6 requires the actual contribution period. Its first month is generally free, but a return to the same employer within twelve months starts contributions on the first day. Do not apply a fresh free month automatically.
 
 **Base for DB, DZ and Kommunalsteuer.** All wages paid in the month, current and special payments alike, with no maximum base (FLAG § 41(3); KommStG § 5). Pensions, the termination payments named in § 67(3) and (6), wages of disabled employees protected by law, and wages of employees from the month after they turn 60 are left out of the DB base (FLAG § 41(4)). Kommunalsteuer is owed to the municipality where the establishment is (KommStG § 5(1)). DZ is owed only by members of the Wirtschaftskammer (WKO).
 
@@ -97,17 +104,17 @@ The BMF deadlines page gives the same DB rate (3.7%) and DZ range (0.31% to 0.4%
 2. Find the basic hourly pay. The BMF divides monthly pay by 173 for a 40-hour week, unless the collective agreement or works agreement sets another divisor (LStR 2002 Rz 1148).
 3. An overtime hour is an hour beyond the normal working time set by law, collective agreement or works agreement, and only time beyond 40 hours a week, or beyond the daily hours that a 40-hour week spread over the working days gives, counts (§ 68(4)). The BMF also treats supplements for Mehrarbeit between a shorter collective-agreement week and 40 hours as overtime supplements. Part-time extra hours paid with the 25% Mehrarbeit supplement under AZG § 19d(3a) are not overtime and stay taxable (LStR 2002 Rz 1146).
 4. Pot 1, EUR 400 a month (§ 68(1)): SEG-Zulagen, Sunday, holiday and night supplements, overtime supplements for overtime worked on Sundays, holidays or at night, and holiday-work pay under ARG § 9(5). Night work means at least 3 hours in a row between 19:00 and 07:00 that the business requires (§ 68(6)). If the employee's normal hours in the pay period fall mostly in that window, the pot is EUR 600. SEG-Zulagen qualify only if a law, collective agreement, works agreement or an in-house rule for all staff or a group of staff grants them (§ 68(5)).
-5. Pot 2, the weekday overtime pot (§ 68(2) with § 124b Z 440 lit. c): for pay periods in 2026, supplements for the first 15 overtime hours in the month, at most 50% of the basic hourly pay per hour, at most EUR 170 in total. A supplement above 50% is tax-free only up to 50%. If the supplement is below 50%, only that lower amount is tax-free, and still for 15 hours at most (LStR 2002 Rz 1148, which gives the same rule for the old 10 hours). Overtime supplements that do not fit in pot 1 because pot 1 is full can use pot 2 if its hours are not used up (Rz 1147).
+5. Pot 2, the weekday overtime pot (§ 68(2) with § 124b Z 440 lit. c): for pay periods beginning after 31 December 2025 and ending before 1 January 2027, supplements for the first 15 overtime hours in the month, at most 50% of the basic hourly pay per hour, at most EUR 170 in total. A supplement above 50% is tax-free only up to 50%. If the supplement is below 50%, only that lower amount is tax-free, and still for 15 hours at most (LStR 2002 Rz 1148, which gives the same rule for the old 10 hours). Where lower supplements are paid first and supplements of at least 50% later, give the latter priority. Do not combine smaller supplements to create more qualifying hours. Overtime supplements that do not fit in pot 1 because pot 1 is full can use pot 2 if its hours are not used up (Rz 1147).
 6. Everything above the two pots is taxed at the tariff with current pay (§ 68(3)).
 7. Social insurance: overtime pay, the supplements, the hardship and danger allowances and the Sunday, holiday and night supplements are all Entgelt and bear full contributions. Only a dirt allowance (Schmutzzulage) is exempt, and only as far as it is tax-free under § 68 (ASVG § 49(3) Z 2). DB, DZ, Kommunalsteuer and MV are due on all of it: § 68 pay is not on the exempt lists (FLAG § 41(4); KommStG § 5(2); BMSVG § 6(5) with ASVG § 49). The employee's social insurance on tax-free supplements is deducted in full from current pay before the tariff (EStG § 62 Z 4, which excludes only contributions on pay taxed at a fixed rate under § 67; LStR 2002 Rz 1121).
-8. Each employer gives both pots in full, even where the employee changes job in the month or has two jobs (Rz 1147).
+8. For a change of employer during a pay period or concurrent employments, each employer may apply both exemptions in full (LStR Rz 1147). The 2026 increase ends for pay periods ending on or after 1 January 2027. Under the general § 68(2) rule, use the first 10 hours, up to 50% of basic pay and EUR 120 a month. At the EUR 30 hourly rate in Example 3, ten 50% supplements total EUR 150, leaving EUR 30 taxable under that general rule.
 
 § 68(1) was amended twice in 2026, both times for pay periods ending after 31 December 2025. BGBl I 4/2026 (in force 19 February 2026) added holiday-work pay under ARG § 9(5) to the EUR 400 pot; BGBl I 43/2026 (in force 1 July 2026) added pay under comparable statutory rules. An employer that had not applied them had to correct (aufrollen) earlier 2026 payrolls where technically possible: by 31 May 2026 for the first (§ 124b Z 492) and by 30 September 2026 for the second (§ 124b Z 494). The same 31 May 2026 deadline applied to the 15-hour and EUR 170 rule (§ 124b Z 440 lit. c).
 
 **Termination payments (EStG § 67(3) to (8)).** Run them in the final payroll in this order.
 
 1. **Statutory or collective-agreement severance, old system (Abfertigung alt, § 67(3)).** It applies to employment that began before 1 January 2003 (BMSVG § 46(1)), or to the frozen old entitlement of an employee who moved to the new system for later years (BMSVG § 47(2)). The labour-law amount is a number of monthly pays. Tax is the lower of 6% of the payment, or the tariff wage tax on one month's current pay multiplied by that number of months (the Vervielfachungsmethode). No social insurance (ASVG § 49(3) Z 7), no MV, and no DB, DZ or Kommunalsteuer (FLAG § 41(4) lit. b; KommStG § 5(2) lit. b). Extra severance paid for years covered by a BV-Kasse is taxed at the tariff under § 67(10).
-2. **New-system severance (Abfertigung neu, BMSVG).** The employer does not pay it: the employee claims it from the BV-Kasse (BMSVG § 14(1)). The employee cannot take it out yet, and it stays in the BV-Kasse, if they resigned, were dismissed for cause, left early without good reason, or have fewer than 36 contribution months (§ 14(2)). A cash payout is taxed at 6%. If the employee moves the money to a pension insurer, a pension investment fund, a Pensionskasse or (from 17 October 2026) a supplementary pension scheme under ASVG § 479, no wage tax arises (EStG § 67(3); BMSVG § 17(1)).
+2. **New-system severance (Abfertigung neu, BMSVG).** The employer does not pay it: the employee claims it from the BV-Kasse (BMSVG § 14(1)). Under §14(2), employee resignation, culpable dismissal, unjustified early leaving or fewer than 36 qualifying contribution months ordinarily prevents immediate disposition, not forfeiture. The statute includes parental-part-time resignation and pension/no-contribution-period exceptions; aggregate qualifying months across employers and exclude still-current employment as specified. Verify the actual case before refusing a payout. A cash payout is taxed at 6%. If the employee moves the money to a pension insurer, a pension investment fund, a Pensionskasse or (from 17 October 2026) a supplementary pension scheme under ASVG § 479, no wage tax arises (EStG § 67(3); BMSVG § 17(1)).
 3. **Voluntary severance and other payments on leaving (§ 67(6)).** 6% applies to one quarter of the current pay of the last 12 months, capped at 9 times the monthly maximum contribution base (EUR 62,370 for 2026). For service years with no BV-Kasse claim, a further slice of 2/12 to 12/12 of the last 12 months' current pay is also taxed at 6%, depending on proven years of service (3 to 25 years), capped at 3 times EUR 6,930 per month counted; any statutory severance already paid or due reduces that further slice (§ 67(6) Z 2, 3 and 7). Anything above is taxed at the tariff as current pay of the month (§ 67(6) Z 6). Payments for waiving work in future pay periods are excluded from § 67(6). § 67(6) applies only to periods with no BV-Kasse claim (Z 7). The BMF reads this as: no § 67(6) relief at all for an employment that has been in the new system since it began after 2002, so a voluntary severance there is taxed at the tariff; where the old claim was frozen at a transfer date, both slices apply, but only service up to that date counts (LStR 2002 Rz 1087a and 1087c). Payments named in § 67(6) are left out of the DB, DZ and Kommunalsteuer base (FLAG § 41(4) lit. b; KommStG § 5(2) lit. b).
 4. **Kündigungsentschädigung (damages for the pay the employee would have earned up to the end of the proper notice period, § 67(8)(b)).** Deduct the employee's social insurance on it. One fifth of the rest is tax-free, at most EUR 12,474 (one fifth of EUR 62,370). The remainder is taxed with the current pay of the month of payment at the tariff (§ 67(10)). It is Entgelt for social insurance and MV, and insurance runs on for the notice period it covers (ASVG § 11(2); BMSVG § 14(2)).
 5. **Settlements (Vergleichssummen, § 67(8)(a)).** Same one-fifth rule and cap, unless part of the sum is severance under § 67(3) or (6), which keeps its 6%. A settlement paid on or after leaving for periods covered by a BV-Kasse is taxed at 6% up to EUR 7,500. Insurance runs on for the period the settlement covers, after leaving out amounts that are not Entgelt (ASVG § 11(2)).
@@ -120,22 +127,24 @@ The BMF deadlines page gives the same DB rate (3.7%) and DZ range (0.31% to 0.4%
 | What | When | To whom | Source |
 |---|---|---|---|
 | Register the employee | Before work starts | ÖGK, via ELDA | ASVG § 33(1) |
-| Payroll account (Lohnkonto) | From the 15th of the month after employment starts | Kept by the employer | EStG § 76(1) |
+| Payroll account (Lohnkonto) | At the latest from the 15th of the month after employment starts | Kept by the employer | EStG § 76(1) |
 | Wage tax for the month | By the 15th of the following month | Finanzamt | EStG § 79(1) |
 | DB and DZ for the month | By the 15th of the following month | Finanzamt | FLAG § 43(1) |
 | Kommunalsteuer for the month | By the 15th of the following month | Municipality | KommStG § 11(2) |
-| Monthly contribution report (mBGM), self-accounting employers | By the 15th of the following month (if employment starts after the 15th, by the 15th of the month after next) | ÖGK, via ELDA | Arbeitsbehelf 2026, 5.2.3 |
-| Social insurance contributions | Due on the last day of the month; on time if credited within 15 days, so by the 15th of the following month, with three days' grace | ÖGK | Arbeitsbehelf 2026, 3.14 and 3.15 |
+| Monthly contribution report (mBGM), self-accounting employers | By the 15th of the following month (if employment starts after the 15th, by the 15th of the month after next). For § 4(4) contractors the § 44(8) base may be reported by the 15th of the month after payment. | ÖGK, via ELDA | ASVG § 34 |
+| Social insurance contributions | For ordinary self-accounting, contributions fall due on the last day of the month in which the contribution period ends. Under § 59 a payment made within three days after the 15-day period has no late-payment consequences. New/re-entry after the 15th, prescribed contributions, free-service payment timing and special-payment rules can differ. | ÖGK | ASVG §§ 58–59 |
 | Annual wage slip (Lohnzettel, form L 16) for each employee | By end of February of the following year, electronically via ELDA (on paper by end of January only if electronic filing is not possible) | Finanzamt or ÖGK | EStG § 84(1) |
-| Annual Kommunalsteuer return | By end of March of the following year, via FinanzOnline | Municipality | KommStG § 11(4) |
+| Annual Kommunalsteuer return | Ordinarily end of March next year via FinanzOnline; closing the only establishment in the municipality additionally requires a return within one month; technical-unreasonableness paper exception | Municipality | KommStG § 11(4) |
 | Vienna Dienstgeberabgabe | By the 15th of the following month; annual return by 31 March | City of Vienna (Magistrat) | Wiener Dienstgeberabgabegesetz § 6 |
-| Employee's own assessment (Arbeitnehmerveranlagung, form L 1) | Within five years after the year ends, so for 2026 by 31 December 2031 | Finanzamt | EStG § 41(2) |
+| Voluntary employee assessment (Arbeitnehmerveranlagung, form L 1) | Within five years after the year ends, so for 2026 by 31 December 2031 | Finanzamt | EStG § 41(2) |
 
 Wages for one month that are paid by the 15th of the next month count for the earlier month (EStG § 79(1), FLAG § 43(1), KommStG § 11(1)). Wages for the prior year paid between 16 January and 15 February are paid over by 15 February as the prior year's tax (EStG § 79(2)).
 
 An employee who had two or more employers at the same time during the year, each withholding separately, must file an assessment (EStG § 41(1) Z 2). Other filing duties: `at-income-tax`.
 
-Termination payments have no deadlines of their own. The wage tax on them is paid over by the 15th of the following month like other wages, and the leaver's Lohnzettel goes in with all the others by end of February (EStG §§ 79(1) and 84(1)).
+Ordinary termination payments follow general payroll remittance rules. L16 insolvency and later account-correction cases have separate statutory deadlines: insolvency generally by end of the second following month, and a corrected L16 within two weeks of the relevant account addition. Do not promise every case waits until February.
+
+For an ordinary termination, pay the wage tax over by the 15th of the following month like other wages, and the leaver's Lohnzettel goes in with all the others by end of February (EStG §§ 79(1) and 84(1)).
 
 ## Penalties and interest
 
@@ -144,20 +153,23 @@ Termination payments have no deadlines of their own. The wage tax on them is pai
 | Wage tax, DB or DZ paid late: first late-payment surcharge (Säumniszuschlag) | 2% of the unpaid amount | BAO § 217(2) |
 | Second and third surcharges, if still unpaid three months after enforceability, and three months after that | 1% each | BAO § 217(3) |
 | Wage tax not withheld or not paid over | Employer is liable; the Finanzamt may estimate the arrears and hold the employer liable | EStG §§ 79(3), 82 |
-| mBGM filed late (self-accounting), up to 5 days / 6 to 10 days / 11 days to month end | EUR 5 / EUR 12 / EUR 18 | Arbeitsbehelf 2026, 6.13.2 |
-| Any other reporting breach, including a late registration or deregistration | EUR 70 each (2026) | same |
-| Employee found working without prior registration (Beitragszuschlag) | EUR 400 per person plus EUR 600 for the inspection; administrative fine of EUR 730 to 2,180 (repeat: EUR 2,180 to 5,000) | Arbeitsbehelf 2026, 6.13.1 |
-| Social insurance paid late | Interest at 5.53% a year from the 16th day | Arbeitsbehelf 2026, 3.15 |
+| Late monthly mBGM for self-accounting employers | Up to 5 days late EUR 5, 6–10 days EUR 12, 11 days to month end EUR 18. If still missing after month end, the base is estimated and the charge is EUR 70. No duplicate charge for the same late report already penalised under § 114(2). | ASVG § 114(1)–(4), 2026 notes 1–3 |
+| Missing prescribed registration within seven days of insurance starting, missing details on the first required mBGM, missing or late deregistration or other reportable § 34(1) changes | EUR 70 in 2026. Registration before work starts is a separate duty. For understated pay under § 114(1) Z 5, use default interest rounded to whole euros instead. The § 114(6a) cap of five times the daily maximum base covers § 114(1) Z 2–6 per carrier and contribution period. It excludes the first registration under Z 1. The carrier may waive or refund charges under § 114(7). | ASVG § 114(1)–(7) |
+| Direct detection of work without prior registration | A surcharge may apply at EUR 400 per person plus EUR 600 per inspection by the insurance carrier, anti-fraud office or federal tax authority. Other inspectors trigger only the per-person component. On a first late registration with insignificant consequences the first component can fall away and the inspection charge can fall to EUR 300, or be waived in exceptional cases. | ASVG § 113 and § 111(4) |
+| Separate administrative fine for registration offences | EUR 730–2,180, or EUR 2,180–5,000 on repetition, unless a court offence or stricter administrative penalty applies. The authority may reduce a first fine to EUR 365 where fault is minor and consequences insignificant. | ASVG § 111(1)–(2) |
+| Social insurance paid late | 2026 statutory rate 5.53%: 31 October 2025 base 1.53 + 4 points under ASVG59; apply actual 15-day/3-day, prescribed-payment and other statutory conditions before charging interest | ASVG § 59 and ÖGK November 2025 newsletter |
 | Kommunalsteuer return intentionally not filed on time | Fine up to EUR 500 | KommStG § 15(3) |
 
 ## Cross-border points
 
-- **Postings and the A1 certificate.** Under Regulation (EC) No 883/2004 a worker is insured in one state at a time. Postings from Austria for up to 24 months stay under Austrian insurance with an A1 certificate. The conditions are in `at-cross-border`. An employee posted abroad still counts as employed in Austria for DB (FLAG § 41(1)) and DZ.
+- **Postings and the A1 certificate.** Under Regulation (EC) No 883/2004 a worker is insured in one state at a time. Do not treat 24 months/A1 as an automatic entitlement: the applicable coordination population, posting conditions, replacement and state determination have not been independently settled in this ledger. The individual posting outcome is nonusable here. Check this point with one of our partner accountants. The conditions are in `at-cross-border`. An employee posted abroad still counts as employed in Austria for DB (FLAG § 41(1)) and DZ.
 - **Non-resident employees.** Wages for work done in Austria are Austrian income of a non-resident (EStG § 98(1) no. 4) and go through Austrian payroll if the employer has an Austrian establishment. In payroll they get the Verkehrsabsetzbetrag and Pendlereuro but not the Familienbonus Plus or the sole-earner or single-parent credit (EStG § 70(2) Z 1). The non-resident add-on of EUR 11,077 applies on assessment, not in payroll (EStG § 102(3)): `at-cross-border`.
-- **Foreign employer, no Austrian establishment.** No duty to withhold. Either run voluntary payroll (§ 47(1) lit. b), or send the § 84a wage certificate for employees with their centre of activity in Austria for more than six months (§ 47(1) lit. c). Social insurance follows Regulation 883/2004, not the tax rules: refer the registration of a foreign employer.
+- **Foreign employer, no Austrian establishment.** For ordinary wages, subject to the §47(1)(a) foreign-pension exception, either run voluntary payroll (§ 47(1) lit. b), or send the § 84a wage certificate for employees with their centre of activity in Austria for more than six months (§ 47(1) lit. c). Social insurance follows Regulation 883/2004, not the tax rules: refer the registration of a foreign employer.
 - **Treaty cases.** Where a treaty gives the taxing right on part of the wages to another state (for example work days abroad), refer the split payroll. The same applies to a severance or settlement that pays for years partly worked abroad: refer the split before applying the 6% or the one-fifth rule.
 
 ## Worked examples
+
+Use the four calculations with the stated inputs. Example 4 assumes the severance entitlement and monthly pay. For a real termination, confirm both and any levy treatment of over-limit or new-system voluntary severance. Check this point with one of our partner accountants.
 
 ### Example 1: salaried employee on EUR 4,000 a month in Graz (14 payments)
 
@@ -323,7 +335,7 @@ expected:
 1. Where is each establishment, which municipality, and which Land? (Kommunalsteuer goes to the municipality; DZ, the Vienna WBF and the Vienna Dienstgeberabgabe depend on the Land.)
 2. Is the employer a member of the Wirtschaftskammer, and does it have a permanent establishment in Austria? (DZ; whether wage tax must be withheld at all.)
 3. Which collective agreement applies, and how many special payments does it give, and when? (13th and 14th salary, the Jahressechstel.)
-4. For each employee: salaried or wage-earning, apprentice, marginal, or free service contractor; age (60 or over drops out of the DB base); start date (MV is free in the first month).
+4. For each employee: salaried or wage-earning, apprentice, marginal, or free service contractor; age (60 or over drops out of the DB base); start date and any previous employment with this employer within twelve months (MV may apply from day one).
 5. Has the employee claimed a Pendlerpauschale (form L 34 EDV), the Familienbonus Plus or a sole-earner credit with you?
 6. Does anyone work abroad or come from abroad, and is there an A1 certificate?
 7. For overtime: which divisor and which overtime and night rules does the collective agreement set, and are overtime hours recorded hour by hour? (The basic hourly pay, which hours fall in the EUR 400 pot and which in the EUR 170 pot.)
@@ -331,13 +343,17 @@ expected:
 
 ## Sources
 
+The table records the October payroll review and subsequent targeted reads. The BMF guidance supplies the deduction and allocation method. Use the statutory amounts for the applicable year.
+
 | Source | URL | Read on |
 |---|---|---|
 | EStG 1988 § 16 (Werbungskostenpauschale EUR 132) | https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004570&Paragraf=16 | 2026-10-23 |
+| BGBl. II 260/2026, §§ 1–4, 2027 tariff, employee credit and bonus thresholds | https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20013291 | 2026-12-20 |
+| EStG § 67(2), early payment and annual cap | https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-12&Gesetzesnummer=10004570&Paragraf=67&Uebergangsrecht= | 2026-12-20 |
 | EStG § 33 (2026 tariff, Verkehrsabsetzbetrag, Pendlereuro) | https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004570&Paragraf=33 | 2026-10-23 |
 | EStG § 41 (employee assessment, five years, recalculation of bonus tax) | https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004570&Paragraf=41 | 2026-10-23 |
 | EStG § 47 (employer, foreign employer without establishment) | https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004570&Paragraf=47 | 2026-10-23 |
-| EStG § 62 (deductions before the wage-tax tariff; Z 4 on contributions) | https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004570&Paragraf=62 | 2026-10-23 |
+| BMF LStR 2002, Rz 1027–1036, 1119–1121 and 1145–1148, payroll deductions and supplement allocation | https://findok.bmf.gv.at/findok/iwg/19/19974/19974.26.pdf | 2026-12-20 |
 | EStG § 66 (wage-tax tariff, annualisation) | https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004570&Paragraf=66 | 2026-10-23 |
 | EStG § 67 (special payments, EUR 620, 6%, Jahressechstel, EUR 2,615; termination payments in (3), (6), (8) and (10), as in force from 17 October 2026 and compared with the text in force on 1 March 2026) | https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004570&Paragraf=67 | 2026-10-23 |
 | EStG § 76 (payroll account) | https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004570&Paragraf=76 | 2026-10-23 |
@@ -354,7 +370,10 @@ expected:
 | BAO § 217 (late-payment surcharges) | https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10003940&Paragraf=217 | 2026-10-23 |
 | ÖGK, Sozialversicherungswerte für 2026 (employer information sheet) | https://www.gesundheitskasse.at/cdscontent/load?contentid=10008.784766&version=1752580359 | 2026-10-23 |
 | Dachverband, Beitragsrechtliche Werte in der Sozialversicherung 2026 | https://www.sozialversicherung.at/cdscontent/load?contentid=10008.806858 | 2026-10-23 |
-| ÖGK, Arbeitsbehelf 2026 für Dienstgeberinnen und Dienstgeber | https://www.gesundheitskasse.at/cdscontent/load?contentid=10008.802672&version=1775628844 | 2026-10-23 |
+| ÖGK DGservice 4/2025, p. 12, separate tests for current and special pay | https://www.gesundheitskasse.at/cdscontent/load?amp%3Bversion=1767351287&contentid=10008.801072 | 2026-12-20 |
+| ASVG § 111, registration offences and inspectors | https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10008147&Paragraf=111 | 2026-12-20 |
+| ASVG § 113, inspection surcharge | https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10008147&Paragraf=113 | 2026-12-20 |
+| ASVG § 114, reporting and 2026 revaluation notes | https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10008147&Paragraf=114 | 2026-12-20 |
 | WKO, Zuschlag zum Dienstgeberbeitrag, DZ rates by Land 2026 | https://www.wko.at/lohnverrechnung/zuschlag-dienstgeberbeitrag | 2026-10-23 |
 | EStG § 70 (wage tax of non-residents) | https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004570&Paragraf=70 | 2026-10-23 |
 | EStG § 102 (non-resident add-on EUR 11,077) | https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004570&Paragraf=102 | 2026-10-23 |
@@ -374,4 +393,8 @@ expected:
 | Kommunalsteuergesetz § 5 (base, § 67(3) and (6) payments excluded) | https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004841&Paragraf=5 | 2026-10-23 |
 | BMF, Lohnsteuerrichtlinien 2002 as amended 18 December 2025, Rz 1087a and 1087c (§ 67(6) and the BV-Kasse), Rz 1121 (social insurance on tax-free supplements), Rz 1145 to 1148 (overtime: divisor 173, supplements under 50%, part-time Mehrarbeit, both pots per employer) | https://findok.bmf.gv.at/findok/iwg/19/19974/19974.26.pdf | 2026-10-23 |
 
-Not yet confirmed: the fine range for late or missing wage-tax payments under the Finanzstrafgesetz, which was not read. The Lohnsteuerrichtlinien edition of 18 December 2025 is the latest on findok; it predates the 2026 overtime rule (15 hours, EUR 170), so only its method points are used and the figures come from § 124b Z 440 lit. c. Whether the DB, DZ and Kommunalsteuer exclusion reaches the part of a voluntary severance above the § 67(6) limits, or a voluntary severance paid to a new-system employee, was not read. The labour-law size of a severance (AngG § 23 months, and whether the monthly base includes a share of the 13th and 14th salary) was not read.
+Not yet confirmed: the fine range for late or missing wage-tax payments under the Finanzstrafgesetz, which was not read. The Lohnsteuerrichtlinien edition of 18 December 2025 predates the 2026 overtime rule (15 hours, EUR 170), so only its method points are used and the figures come from § 124b Z 440 lit. c. Whether the DB, DZ and Kommunalsteuer exclusion reaches the part of a voluntary severance above the § 67(6) limits, or a voluntary severance paid to a new-system employee, was not read. The labour-law size of a severance (AngG § 23 months, and whether the monthly base includes a share of the 13th and 14th salary) was not read.
+
+The [ÖGK November 2025 newsletter](https://www.sozialversicherung.gv.at/cdscontent/?contentid=10007.908175), read on 1 December 2026, gives the 31 October 2025 base rate of 1.53%. ASVG § 59 adds four percentage points for 2026.
+
+The retained Finanzstrafgesetz fine range, unusual severance entitlement and exceptional exclusion questions are not usable outcomes. Check this point with one of our partner accountants.
