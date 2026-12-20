@@ -154,7 +154,7 @@ A Paris hotel stay is located in France, in-person admission to a Berlin confere
 
 ### Case 1: Intra-community acquisition
 
-In 2026 a German business buys EUR 10,000 of goods from a French supplier, with a valid customer VAT number and transport to Germany. Assume ordinary standard-rated goods, both acting as taxable persons, no SME/margin or acquisition exclusion, satisfied Article 138/139 reporting and transport conditions, and full German input deduction with required documents. Supplier exemption and purchaser self-assessment then follow. The German standard rate is 19% ([UStG §12(1)](https://www.gesetze-im-internet.de/ustg_1980/__12.html)).
+In 2026 a German business buys EUR 10,000 of goods from a French supplier, with a valid customer VAT number and transport to Germany. Assume ordinary standard-rated goods, both acting as taxable persons, no SME/margin or acquisition exclusion, satisfied Article 138/139 reporting and transport conditions, and full German input deduction with required documents. Supplier exemption and purchaser self-assessment then follow. The German standard rate is 19% ([Berlin tax administration, UStG §12(1)](https://service.berlin.de/dienstleistung/324715/)).
 
 ```oa-check
 name: Acquisition of EUR 10,000 at 19%, full deduction
@@ -172,7 +172,7 @@ expected:
 
 ### Case 2: Should the seller charge home or destination VAT
 
-In 2026 an Irish seller established only in Ireland makes EUR 12,000 of qualifying distance sales into Germany, followed by a further EUR 1,000 net sale. Assume the preceding year was within the threshold and no destination election was made. Assume standard-rated goods, ordinary taxation without SME exemption, dispatch from Ireland, and no excluded special arrangements. Destination taxation has applied from the crossing transaction, not retroactively to earlier sales. The further sale bears German 19%. The Irish 23% comparison applies only to otherwise home-taxed ordinary goods ([Article 59c](https://eur-lex.europa.eu/eli/dir/2006/112/2025-04-14/eng). [German §12](https://www.gesetze-im-internet.de/ustg_1980/__12.html). [Irish §46(1)(a)](https://revisedacts.lawreform.ie/eli/2010/act/31/section/46/revised/en/html)). Use eligible Union OSS or destination registration for these taxable sales.
+In 2026 an Irish seller established only in Ireland makes EUR 12,000 of qualifying distance sales into Germany, followed by a further EUR 1,000 net sale. Assume the preceding year was within the threshold and no destination election was made. Assume standard-rated goods, ordinary taxation without SME exemption, dispatch from Ireland, and no excluded special arrangements. Destination taxation has applied from the crossing transaction, not retroactively to earlier sales. The further sale bears German 19%. The Irish 23% comparison applies only to otherwise home-taxed ordinary goods ([Article 59c](https://eur-lex.europa.eu/eli/dir/2006/112/2025-04-14/eng). [German standard rate, UStG §12(1)](https://service.berlin.de/dienstleistung/324715/). [Irish §46(1)(a)](https://revisedacts.lawreform.ie/eli/2010/act/31/section/46/revised/en/html)). Use eligible Union OSS or destination registration for these taxable sales.
 
 ```oa-check
 name: VAT on a further EUR 1,000 sale, home against destination rate
@@ -213,12 +213,12 @@ Use the case facts and the conditions in Steps 1–6. Rates in individual exampl
 | # | Input | Expected treatment |
 |---|---|---|
 | T1 | Irish VAT-registered business buys consulting from German VAT-registered firm | For ordinary taxable consulting received by the Irish establishment with no Irish supplier establishment involved, self-assess Irish 23% and deduct only the eligible amount. [VATCA §46](https://revisedacts.lawreform.ie/eli/2010/act/31/section/46/revised/en/html) |
-| T2 | French business buys standard-rated goods from German business, goods shipped DE to FR | For an ordinary taxable acquisition in mainland France with Step 3 conditions met, self-assess at 20%. Test deduction separately. [CGI Article 278](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000026950057/2021-05-01) |
+| T2 | French business buys standard-rated goods from German business, goods shipped DE to FR | For an ordinary taxable acquisition in mainland France with Step 3 conditions met, self-assess at 20%. Test deduction separately. [BOFiP §1, CGI Article 278](https://bofip.impots.gouv.fr/bofip/1376-PGP.html/identifiant=BOI-TVA-LIQ-20-20140919) |
 | T3 | Malta business buys AWS subscription (US supplier) | For a taxable business cloud service received in Malta from a non-established supplier, self-assess at the ordinary 18%. Test deduction independently. [VAT Act Article 19](https://legislation.mt/getpdf/6ac352947b5e681a8405fbf4) |
 | T4 | Spanish business employee stays in Amsterdam hotel | For a short stay from 1 January 2026 at an Amsterdam hotel furnishing and maintaining the room, Dutch VAT on the lodging is 21%. Separate breakfast or package pricing requires its own analysis. Test the Step 3 refund conditions. [Belastingdienst, logies](https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/btw-logies) |
 | T5 | Polish e-commerce seller, established only in Poland, EUR 15,000 B2C sales of goods shipped to other EU countries in 2026 | Assume taxable qualifying sales dispatched from Poland, no SME exemption, preceding year within the limit and no election. Use destination treatment from the whole sale that takes the combined net total over EUR 10,000. Use eligible OSS or destination registration. |
 | T6 | Slovak business supplies standard-rated goods to Czech business, invalid VAT number on VIES | Pause exemption. A failed VIES check alone does not determine place. If the result is an ordinary taxable Slovak domestic supply, apply 23%. [§27](https://static.slov-lex.sk/static/SK/ZZ/2004/222/20260101.html) |
-| T7 | Romanian business, standard rate question | For an ordinary taxable Romanian supply in 2026 outside reduced rates, use 21%. [Fiscal Code Article 291(1)](https://static.anaf.ro/static/10/Anaf/legislatie/Cod_fiscal_norme_2023.htm) |
+| T7 | Romanian business, standard rate question | For an ordinary taxable Romanian supply in 2026 outside reduced rates, use 21%. [ANAF, standard rate under Fiscal Code Article 291(1)](https://static.anaf.ro/static/10/Iasi/material_informativ_17-12-2025.pdf) |
 | T8 | Swedish grocer, sale of food on 15 May 2026 | For an ordinary qualifying grocery sale, use 6%. The food transition below also covers 2027. [Swedish VAT Act, Chapter 9](https://data.riksdagen.se/dokument/sfs-2023-200.text) |
 | T9 | German business sells goods to a French customer and issues the invoice on 20 November 2026 for goods shipped on 3 October 2026 | Assume an Article 138 supply, a taxable French acquisition and a chargeable event on 3 October. Article 222 gives 15 November 2026, so the invoice is late. With no earlier invoice the purchaser accounts on 15 November under Article 69. Refer the separate supplier tax point. |
 
@@ -249,17 +249,17 @@ This Guide and its outputs are provided for informational and computational purp
 | Directive 2008/9/EC, consolidated Articles 2–7, 15, 18 | https://eur-lex.europa.eu/eli/dir/2008/9/2010-10-01/eng | 2026-11-27 |
 | Directive 2025/516, Article 6 commencement conditions for current domestic e-invoicing permission | https://eur-lex.europa.eu/eli/dir/2025/516/oj/eng | 2026-11-27 |
 | EU Member State list, both pages | https://european-union.europa.eu/principles-countries-history/eu-countries_en | 2026-11-27 |
-| German UStG §12(1), standard rate | https://www.gesetze-im-internet.de/ustg_1980/__12.html | 2026-11-26 |
+| Service Berlin, Umsatzsteuer, German standard rate | https://service.berlin.de/dienstleistung/324715/ | 2026-12-20 |
 | Irish VATCA §46(1)(a), ordinary standard rate | https://revisedacts.lawreform.ie/eli/2010/act/31/section/46/revised/en/html | 2026-11-26 |
 | Revenue postponed accounting, NI goods/services distinction | https://www.revenue.ie/en/tax-professionals/tdm/value-added-tax/part07-provisions-relating-to-imports-exports/postponed-accounting.pdf | 2026-11-26 |
 | Directive 2006/112/EC, Articles 14, 14a, 30–36b, 45, 47, 49–56, 59(c), 60–61, 364, 367, 369f and 369i | https://publications.europa.eu/resource/cellar/03c42d77-512a-11f0-a9d0-01aa75ed71a1.0007.02/DOC_1 | 2026-11-27 |
 | Regulation 282/2011, Articles 31a and 59a | https://publications.europa.eu/resource/cellar/5bc93f0b-2a93-11f0-8a44-01aa75ed71a1.0006.02/DOC_1 | 2026-11-27 |
 | Commission OSS return deadlines and weekends | https://vat-one-stop-shop.ec.europa.eu/one-stop-shop/declare-and-pay-oss_en | 2026-11-27 |
-| French CGI Article 278, mainland example | https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000026950057/2021-05-01 | 2026-10-29 |
+| DGFiP, BOI-TVA-LIQ-20 §1, mainland standard rate | https://bofip.impots.gouv.fr/bofip/1376-PGP.html/identifiant=BOI-TVA-LIQ-20-20140919 | 2026-12-20 |
 | Maltese VAT Act Article 19, ordinary service | https://legislation.mt/getpdf/6ac352947b5e681a8405fbf4 | 2026-11-26 |
 | Dutch Tax Administration, short hotel stays | https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/btw-logies | 2026-11-26 |
 | Slovak VAT Act §27 | https://static.slov-lex.sk/static/SK/ZZ/2004/222/20260101.html | 2026-11-27 |
-| Romanian Fiscal Code Article 291 | https://static.anaf.ro/static/10/Anaf/legislatie/Cod_fiscal_norme_2023.htm | 2026-11-27 |
+| ANAF Iași, Law 141/2025, standard rate | https://static.anaf.ro/static/10/Iasi/material_informativ_17-12-2025.pdf | 2026-12-20 |
 | Swedish VAT Act, Chapter 9, food and transitions | https://data.riksdagen.se/dokument/sfs-2023-200.text | 2026-11-27 |
 | Swedish Tax Agency, pre-April food rate and restaurant distinction | https://www.skatteverket.se/foretagochorganisationer/moms/saljavarorochtjanster/momssatspavarorochtjanster.4.58d555751259e4d66168000409.html | 2026-11-27 |
 
