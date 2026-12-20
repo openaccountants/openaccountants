@@ -60,6 +60,12 @@ Apply each marginal bracket to annual net business income. For individuals subtr
 
 For 2025, individuals filed form 101 and legal persons form 102 through TRIBU-CR OVi. Filing and payment were due 16 March 2026 (CP-11-2026). For the ordinary year ending 31 December 2026, the filing and payment rule gives **15 March 2027** (two months and 15 calendar days after closing). Confirm any special period or extension separately. [Hacienda, filing and payment](https://www.hacienda.go.cr/docs/GeneralidsImpuestoUtilidades.pdf).
 
+**Choosing the return.** Check the taxpayer’s registered activity in TRIBU-CR. [Hacienda’s form directory](https://www.hacienda.go.cr/docs/a_1NuevaCodificacionDeDeclaracionesEnTRIBU-CR-Consolidado_PP_PJ_PF.pdf) lists annual profits forms 101 for individuals and 102 for companies. Under the simplified regime the corresponding quarterly forms are 104 and 105. Confirm eligibility and the form offered for the period before filing.
+
+**Dividend withholding.** If the filer has a monthly dividend withholding obligation, check both columns in the [directory, pp. 3–5](https://www.hacienda.go.cr/docs/a_1NuevaCodificacionDeDeclaracionesEnTRIBU-CR-Consolidado_PP_PJ_PF.pdf#page=3). An individual filer has self-assessment 131 and information return 201. For a company the pair is 132 and 202. Establish liability and the rate separately. Check what the system has already generated before submitting anything.
+
+**Checking withholding.** As the recipient, use [Información → Constancia in the TRIBU-CR app](https://www.hacienda.go.cr/docs/GuiaAplicacionTRIBU-CR.pdf#page=17). Select tax, period range and withholding type. Match the withholding agent, base and amount to your records. Confirm any credit separately. To check a previous filing, use Ver todos los trámites → Declaraciones.
+
 **Who prepared the return?** For the 2026 profits return filed in 2027, [Hacienda’s filing notice CP-68-2026](https://www.hacienda.go.cr/docs/CP_68_2026.pdf#page=1) says to indicate whether an accounting or economics professional prepared it. If yes, enter the preparer’s name, identification number, professional association and membership number, even when the taxpayer or an authorised third party submits the return. The separate January 2027 start in the notice concerns VAT. Check the current form before filing.
 
 ## Penalties and interest
@@ -118,6 +124,8 @@ expected:
 
 | Source | URL | Read on |
 | --- | --- | --- |
+| Hacienda, TRIBU-CR annual and quarterly profits returns and monthly dividend forms, pp. 1–5 | https://www.hacienda.go.cr/docs/a_1NuevaCodificacionDeDeclaracionesEnTRIBU-CR-Consolidado_PP_PJ_PF.pdf | 2026-12-20 |
+| Hacienda, Aplicación TRIBU-CR of 24 August 2026, pp. 17–18, withholding certificate and declarations | https://www.hacienda.go.cr/docs/GuiaAplicacionTRIBU-CR.pdf | 2026-12-20 |
 | Hacienda, CP-68-2026 of 25 November 2026, preparer details and first periods | https://www.hacienda.go.cr/docs/CP_68_2026.pdf#page=1 | 2026-12-20 |
 | Hacienda, ordinary source, taxable base, filing and payment period | https://www.hacienda.go.cr/docs/GeneralidsImpuestoUtilidades.pdf | 2026-12-19 |
 | Hacienda, questions 4–5, salary overlap only. Earlier examples do not establish current deduction eligibility | https://www.hacienda.go.cr/docs/ElementosAConsiderarEnLaDeclaracion.pdf | 2026-12-19 |
