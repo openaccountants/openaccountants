@@ -1,11 +1,11 @@
 ---
 name: nm-sales-tax
 description: "New Mexico GRT and compensating use tax: seller liability, state and local rate lookup by place and period, economic nexus, deductions and NTTC evidence, gross-up, TRD-41413 and TRD-41412 filing."
-version: "2.1"
+version: "2.2"
 jurisdiction: US-NM
 category: state-tax
 tax_year: 2026
-last_updated: 2026-11-13
+last_updated: 2026-12-20
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
 domain: vat-gst
@@ -18,13 +18,13 @@ type: computation
 
 > **Circular 230 section 10.37:** Apply this material to the taxpayer's actual facts and the law for the relevant period, evaluate reasonable assumptions and relevant circumstances, and obtain professional review of any federal tax implications. Federal computations belong to the linked federal skills.
 
-**Answer first.** New Mexico imposes **Gross Receipts Tax (GRT)** on the business, with broad coverage of property, services and licenses. This is the state's sales-tax job, but it is not conventional tax imposed on the customer. The verified state component is 4.875%; local additions and special sourcing require the exact reporting-location code and effective-period rate. Complementary **compensating tax** applies to qualifying use of property, services, licenses or franchises. Sources: [FYI-105, GRT and compensating tax overview](https://realfile.tax.newmexico.gov/FYI-105.pdf); [TRD-41413 instructions](https://realfile.tax.newmexico.gov/trd-41413ins.pdf).
+**Verification hold.** Do not file, quote a current rate or take a deduction from this draft. New Mexico imposes [gross receipts tax (GRT)](https://www.tax.newmexico.gov/businesses/gross-receipts-overview/) on the business. Check [compensating tax](https://realfile.tax.newmexico.gov/trd-41412ins.pdf) separately for use in New Mexico. The two original first-half 2026 examples retain their assumptions for arithmetic only.
 
 ## Scope
 
 New Mexico businesses, remote businesses with state nexus and persons with taxable in-state use. Retains the existing `nm-sales-tax` slug while covering GRT and compensating tax. Net-income taxes belong to `nm-income-tax` and `nm-corporate-tax`; employee taxes to `nm-payroll`. Federal sales-tax concepts route to `us-sales-tax`.
 
-FYI-105 explicitly covers **1 July 2025 to 30 June 2026**, the **2025-2026 filing cycle**. Its deductions and figures are limited to that verified period unless separately confirmed. The final July-December 2026 locality-rate schedule was not fetched; do not reuse a first-half local rate blindly.
+The original evidence covered July 2025 through June 2026. Do not extend an old rate or deduction into the next period. Keep each location, period and tax type separate.
 
 ## Ask the client first
 
@@ -41,42 +41,39 @@ FYI-105 explicitly covers **1 July 2025 to 30 June 2026**, the **2025-2026 filin
 
 | Item | Rate, amount and conditions | Official source |
 |---|---|---|
-| State GRT component | 4.875%, plus applicable locality rate; FYI-105 period 1 July 2025 to 30 June 2026 | [FYI-105, rate and period](https://realfile.tax.newmexico.gov/FYI-105.pdf) |
-| Combined GRT/compensating tax | Use reporting location's official rate for the actual period; state component alone is not generally the final rate | [Location Code and Tax Rate](https://realfile.tax.newmexico.gov/trd-41413ins.pdf) |
-| Remote economic nexus | At least USD 100,000 taxable gross receipts sourced to New Mexico in preceding calendar year; physical presence is separate | [Who Must File](https://realfile.tax.newmexico.gov/trd-41413ins.pdf) |
-| Return/payment due date | Twenty-fifth day of month following assigned reporting period, adjusted for applicable nonbusiness days | [General instructions and filing periods](https://realfile.tax.newmexico.gov/trd-41413ins.pdf) |
-| Compensating tax | Location/use-based rate under the official rate schedule, not a single statewide use-tax rate | [Gross Receipts and Compensating Tax Rate Table](https://realfile.tax.newmexico.gov/trd-41412ins.pdf) |
-| Late return/payment penalty | 2% per month or part, maximum 20%, minimum USD 5 under the applicable instructions | [Interest and Penalties](https://realfile.tax.newmexico.gov/trd-41413ins.pdf) |
+| Business without physical presence, including marketplace provider | At least $100,000 in taxable receipts sourced to New Mexico in the previous calendar year. Use the covered sales, leases, licenses and services. | [2019 HB6 §§25 and 60(A)](https://www.nmlegis.gov/Sessions/19%20Regular/final/HB0006.pdf), [TRD overview](https://www.tax.newmexico.gov/businesses/gross-receipts-overview/) |
+| Combined GRT | Use the applicable state, county and municipal components for the location and period. Since July 2025, ordinary changes occur in July. Check January exceptions such as disasters. | [TRD location and rate guidance](https://www.tax.newmexico.gov/businesses/gross-receipts-overview/) |
+| Compensating tax | Use the rate schedule and reporting location code for the transaction. | [TRD-41412 p. 2](https://realfile.tax.newmexico.gov/trd-41412ins.pdf) |
+| Compensating return and payment | By the 25th of the following month. Move to the next business day for a weekend or legal, state or national holiday. | [TRD-41412 p. 5](https://realfile.tax.newmexico.gov/trd-41412ins.pdf) |
 
-1. Establish nexus and register through **Taxpayer Access Point (TAP)**, https://tap.state.nm.us. Retain the **New Mexico Business Tax Identification Number (NMBTIN)**. A remote seller/marketplace provider meets the statutory business test at USD 100,000 preceding-year taxable NM receipts; do not substitute current-year revenue or count only goods. Physical activities can create nexus independently. Source: [Who Must File and NMBTIN](https://realfile.tax.newmexico.gov/trd-41413ins.pdf).
-2. Identify gross receipts by business activity and reporting location before deducting anything. The base generally includes money/value from selling property, licensing/leasing property, franchises and taxable services. GRT is paid by the business; invoice tax treatment does not change nexus. Effective from 2019, billing must separately state GRT or state that the charge includes tax under FYI-105. Source: [Gross Receipts Tax and billing rules](https://realfile.tax.newmexico.gov/FYI-105.pdf).
-3. Distinguish **exempt** receipts from **deductible** receipts. Exemption generally excludes the receipt from reporting; a deduction generally requires gross reporting and a supported deduction/code. Keep a valid **Nontaxable Transaction Certificate (NTTC)** or other permitted evidence for the particular statute. A customer's resale purpose does not automatically exempt every service. Sources: [Exemptions, Deductions and NTTCs](https://realfile.tax.newmexico.gov/FYI-105.pdf); [deduction code and column instructions](https://realfile.tax.newmexico.gov/trd-41413ins.pdf).
-4. Classify recurring patterns using the boundary table below. Ordinary goods, clothing, prepared food and professional services remain taxable unless a specific exemption/deduction applies. SaaS/digital transactions may involve a license, service or property: identify the rights and sourcing rather than assuming a blanket exclusion. Source: [Gross Receipts Tax scope and deductions](https://realfile.tax.newmexico.gov/FYI-105.pdf).
-5. Source each taxable receipt. TRD-41413 instructions distinguish real-property situs, receipt at seller premises, delivery instructions, ordinary business customer address and other fallbacks for property, with separate rules for services. Do not flatten all transactions to destination sourcing. Obtain the actual location code and rate from the [official GRT location/rate map](https://www.tax.newmexico.gov/governments/gross-receipts-location-code-and-tax-rate-map/) for the actual period. Save the lookup evidence with the return. Source: [Location Code and Tax Rate, NMSA 7-1-14](https://realfile.tax.newmexico.gov/trd-41413ins.pdf).
-6. Compute taxable receipts after supported deductions and apply the verified full location rate. When a fixed total charge includes separately identifiable GRT, the net receipt is `total / (1 + rate)` and tax is total less net; do not multiply tax-inclusive receipts by the rate a second time. Where price excludes tax, add `net price * rate`. Reconcile invoice treatment and the instructions' definition of gross receipts. Source: [GRT base, excluded GRT and billing rules](https://realfile.tax.newmexico.gov/FYI-105.pdf).
-7. Independently test purchases used in NM from an out-of-state person whose transaction would have borne GRT if the seller had nexus, and a manufacturer's own-use withdrawals. Compensating tax reaches tangible property, services, licenses and franchises under the conditions in NMSA 7-9-7. Apply the location/use rule and supported exemptions; mere interstate origin does not establish exemption. Source: [General information and use definitions](https://realfile.tax.newmexico.gov/trd-41412ins.pdf).
+1. Check physical activities before using the remote test. Verify registration and retain the New Mexico Business Tax Identification Number (NMBTIN). The [2019 enactment, §§25 and 28](https://www.nmlegis.gov/Sessions/19%20Regular/final/HB0006.pdf) presumes business receipts taxable and excludes a person engaged solely in specifically exempt transactions from registration and return duties under this Act. Check current law before using that exception.
+2. Record money and other value for sales of property in New Mexico, leases, licenses and franchises employed there, in-state services and services performed elsewhere whose product is first used there. Apply the [TRD overview](https://www.tax.newmexico.gov/businesses/gross-receipts-overview/) to the facts, including research and development services.
+3. Confirm which exempt receipts to exclude and which receipts to report gross before taking a deduction. Identify the legal basis, evidence and reporting code for each deduction. Check whether a Nontaxable Transaction Certificate (NTTC) or alternative evidence is permitted. The [TRD FAQ](https://www.tax.newmexico.gov/businesses/gross-receipts-overview/) confirms that some deductions have no NTTC and ordinary business expenses do not create a deduction.
+4. For GRT, begin with delivery of the goods or service product. [TRD](https://www.tax.newmexico.gov/businesses/gross-receipts-overview/) flags exceptions including professional services. Verify real property situs, pickup, delivery instructions, address fallbacks and service rules under current law before assigning a location. Retain the applicable map and schedule.
+5. The [2019 act, §§26, 29 and 60(A)](https://www.nmlegis.gov/Sessions/19%20Regular/final/HB0006.pdf), effective for these provisions on 1 July 2019, excludes payable state and local GRT from receipts. For a single verified full rate, multiply the net price by that rate. When the agreed total includes that tax, divide by one plus the rate and subtract the net amount from the total. If the books state tax separately and the period’s separately stated tax exceeds the amount otherwise payable on those transactions, include the excess in receipts under §7-9-6(B).
+6. For billing, §7-9-6(A) in that enactment allowed separate statement of tax or an affirmative tax-included statement. The [department overview](https://www.tax.newmexico.gov/businesses/gross-receipts-overview/) instructs businesses passing tax on to state it separately. Do not clear an inclusive invoice on the arithmetic alone. Resolve the current text and practice before issuing it.
+7. Test purchases from out-of-state sellers and manufacturer withdrawals separately under §7-9-7. Establish the hypothetical GRT treatment, exemption and credit facts before charging compensating tax. [TRD-41412 p. 2](https://realfile.tax.newmexico.gov/trd-41412ins.pdf) covers use of property, services, licenses and franchises. Storage for subsequent sale in the ordinary course or solely for out-of-state use is excluded from its use definition.
 
 ## Boundary and exception table
 
-| Pattern | Verified 2025-2026 filing-cycle treatment and evidence |
+| Pattern | Classification checks before taking a position |
 |---|---|
-| General tangible goods or clothing | Taxable unless a specific provision applies; no generic clothing exemption |
-| Grocery food | Qualifying food sold by a qualifying retail food store has NMSA 7-9-92 deduction; alcohol, tobacco and prepared hot food for immediate consumption do not qualify; special reporting required |
-| Prepared food | Do not apply grocery deduction automatically; prepared hot food for immediate consumption is excluded |
-| Ordinary professional services | Broad GRT coverage, subject to actual statutory deductions and sourcing |
-| Resale property/licenses | NMSA 7-9-47/73 and required evidence, not an unconditional exemption |
-| Services for resale | NMSA 7-9-48 conditions and NTTC/evidence; not all business-to-business services qualify |
-| Prescription drugs | Specific deduction under NMSA 7-9-73.2; classify as deduction, not blanket exemption |
-| Healthcare | Practitioner, payer and service-specific deductions, including Medicare provisions; not every healthcare receipt is deductible |
-| Manufacturing | Separate materials/property/service provisions and evidence; old blanket manufacturing-equipment deduction needs confirmation |
-| SaaS/digital goods | Identify property/license/service, use and applicable resale or other deduction; old blanket classification not a substitute for the transaction analysis |
-| Marketplace sale | Seller deduction depends on marketplace provider collecting/remitting the associated tax; retain documentation |
+| General goods, clothing and professional services | Begin with the business presumption. Verify each claimed exemption or deduction and any service sourcing exception. |
+| Grocery and prepared food | Confirm the store, qualifying food, alcohol, tobacco, hot prepared food and special reporting rules under §7-9-92. Do not deduct all food sales. |
+| Resale of property, licenses and services | Check §§7-9-47, 7-9-73 and 7-9-48 separately. A resale purpose alone does not establish a deduction. |
+| Prescription drugs and healthcare | Check §7-9-73.2, practitioner, payer, Medicare and service-specific conditions separately. |
+| Manufacturing and software | Verify materials, equipment and services independently. Identify SaaS or digital property, license and service rights, location and actual use. |
+| Marketplace | Under [HB6 §§28 and 36](https://www.nmlegis.gov/Sessions/19%20Regular/final/HB0006.pdf), obtain documentation from the provider that it is registered and has remitted or will remit tax on the covered facilitated transactions. Check for provider relief due to reasonable reliance on erroneous seller information, which can defeat the seller deduction. |
 
-Sources for the table: [FYI-105, deductions including food, healthcare, prescription drugs, resale and marketplace receipts](https://realfile.tax.newmexico.gov/FYI-105.pdf).
+### Construction receipts from July 2027
+
+The [legislative record](https://www.nmlegis.gov/Legislation/Legislation?chamber=S&legno=151&legtype=B&year=26) shows Senate concurrence with House amendments and signature of SB151 as Chapter 69 on 11 March 2026. The [department’s LS-2026 summary, p. 5](https://realfile.tax.newmexico.gov/LS-2026.pdf) reports a 1 July 2027 start for section 5 and a window ending before 1 July 2030. Keep it out of 2026 calculations. The [earlier committee substitute](https://www.nmlegis.gov/Sessions/26%20Regular/bills/senate/SB0151FCS.HTML) used a different end date and cannot establish the final rule.
+
+For screening only, check construction materials and labor sold to a qualifying grantee for one Affordable Housing Act multifamily project. The department describes two separate tests, at least 80% of units for qualifying households and household annual income no greater than 80% of the applicable HUD area median. Retain the purchaser’s NTTC or alternative evidence and check separate reporting. **Do not claim the deduction** until the operative definitions, timing, evidence and final reporting instructions are confirmed.
 
 ## Worked cases
 
-**Case 1: tax-exclusive versus tax-inclusive price.** Invented transaction dated in the verified first half of 2026. This example computes the **state component only**, 4.875%, to show the arithmetic; the final return must use the full actual local rate. A USD 10,000 tax-exclusive base gives USD 487.50 state component and USD 10,487.50 total. If that total already includes the component, divide by 1.04875 to recover USD 10,000, not USD 10,487.50 taxable net receipt.
+**Case 1. Tax-exclusive and tax-inclusive prices** Invented transaction dated in the first half of 2026. This example computes the **state component only**, 4.875%, to show the arithmetic. The final return must use the full actual local rate. A USD 10,000 tax-exclusive base gives USD 487.50 state component and USD 10,487.50 total. If that total already includes the component, divide by 1.04875 to recover USD 10,000, not USD 10,487.50 taxable net receipt.
 
 ```oa-check
 name: New Mexico GRT state component tax exclusive versus inclusive
@@ -95,7 +92,7 @@ expected:
   tax_from_total: 487.5
 ```
 
-**Case 2: deduction decision.** Invented qualifying retail food store in the verified first half of 2026 has USD 20,000 receipts: USD 15,000 substantiated qualifying grocery food and USD 5,000 prepared hot food for immediate consumption. The grocery deduction leaves USD 5,000 taxable. State component is USD 243.75, versus USD 975 if all receipts were taxed, or zero if the entire food category were incorrectly deducted. Final tax must include the correct local component and reporting code.
+**Case 2. Grocery deduction** Assume a qualifying retail food store in the first half of 2026 has USD 20,000 of receipts split into USD 15,000 substantiated qualifying grocery food and USD 5,000 prepared hot food for immediate consumption. Under the assumed deduction, that leaves USD 5,000 taxable. State component is USD 243.75, versus USD 975 if all receipts were taxed, or zero if the entire food category were incorrectly deducted. Final tax must include the correct local component and reporting code.
 
 ```oa-check
 name: New Mexico qualifying food deduction versus hot prepared food
@@ -120,11 +117,13 @@ Refer unsupported NTTCs, mixed healthcare reimbursement, manufacturing equipment
 
 ## Filing and payment
 
-In TAP select gross receipts, tax period and **TRD-41413**. Enter location code, gross receipts, supported deductions and special deduction code, taxable receipts and the rate/tax for each reporting location; reconcile totals and credits, submit, save acceptance and pay the correct account/period. Source: [TRD-41413 column and line instructions](https://realfile.tax.newmexico.gov/trd-41413ins.pdf).
+**GRT.** Confirm the TRD-41413 period, filing frequency, due date, zero-return duties, payment and penalties from the current account and instructions. Do not import the compensating return’s rules. Reconcile receipts, deduction codes, taxable amounts, rates by location and credits. Save the TAP submission and payment receipts separately. For errors, the [TRD FAQ](https://www.tax.newmexico.gov/businesses/gross-receipts-overview/) calls for an amended return and any additional payment. Request any refund separately.
 
-Compensating tax uses the separate **TRD-41412** account/return: identify use location, taxable value and deductions, use the location's compensating rate, apply supported credits and reconcile payment. Both returns are due the twenty-fifth of the next month after the assigned period, with applicable weekend/state/federal holiday relief. Filing frequency is assigned by TRD; retain the registration notice and file required zero returns until properly closed. Source: [TRD-41412 filing and line instructions](https://realfile.tax.newmexico.gov/trd-41412ins.pdf); [filing period and due-date instructions](https://realfile.tax.newmexico.gov/trd-41413ins.pdf).
+**Compensating tax.** Under [TRD-41412 p. 2](https://realfile.tax.newmexico.gov/trd-41412ins.pdf), for property check federal adjusted basis at the latest applicable acquisition, introduction into New Mexico or conversion to use. Check service value at performance or acquisition of the product, and license or franchise value in its New Mexico use. For property or services, start with the hypothetical GRT reporting location. If the taxpayer demonstrates first taxable use at both a different time and a different place from purchase, report at the business location of first use. Check deductions and credits before paying.
 
-Penalty is generally 2% per month or part, maximum 20%, minimum USD 5. Interest accrues daily at the applicable published variable rate; no assumed annual 2026 rate is supplied. Retain payment confirmation separately from return acceptance. Source: [Interest and Penalties](https://realfile.tax.newmexico.gov/trd-41413ins.pdf); [Interest and Penalties](https://realfile.tax.newmexico.gov/trd-41412ins.pdf).
+[TRD-41412 pp. 2 and 5](https://realfile.tax.newmexico.gov/trd-41412ins.pdf) describes casual filing as needed, using monthly filing status. A required December 2026 return and payment have a nominal date of 25 January 2027. Verify holiday adjustments. The instructions specify electronic filing for all required programs when combined average monthly liability across the listed programs reaches $1,000. Include compensating, gross receipts, governmental gross receipts, interstate telecommunications, leased vehicle gross receipts and surcharge, non-wage and wage withholding. Confirm the measurement period and any exceptions before choosing paper.
+
+For this return, [TRD-41412 pp. 8 and 10](https://realfile.tax.newmexico.gov/trd-41412ins.pdf) describes a penalty for filing late with tax owed or failing to pay by the due date. For negligence or disregard of the rules without intent to defraud, the charge is 2% of tax due per month or part, capped at 20%. It gives a $5 minimum even for failure to file a required return with no tax due. Use the tax base on page 10, not the circular line reference on page 8. Interest on overdue tax is calculated daily with quarterly rate changes. The instructions exclude total interest below $1. Confirm actual rates and any relief before calculating arrears.
 
 ## Completion checklist
 
@@ -137,8 +136,11 @@ Penalty is generally 2% per month or part, maximum 20%, minimum USD 5. Interest 
 
 | Source and scope actually read | URL | Read on |
 |---|---|---|
-| FYI-105 revised August 11, 2025, expressly July 2025-June 2026. Read GRT base/billing/rates/sourcing, exemptions, NTTCs, food/resale/healthcare/drug/manufacturing deductions and compensating-tax overview. 2025-2026 filing cycle. | https://realfile.tax.newmexico.gov/FYI-105.pdf | 2026-11-13 |
-| TRD-41413 instructions. Read who must file, preceding-year USD 100,000 nexus, location/sourcing, form columns, deductions, filing frequency, due dates and penalties. | https://realfile.tax.newmexico.gov/trd-41413ins.pdf | 2026-11-13 |
-| TRD-41412 instructions revised August 11, 2025. Read use scope, rate/location table, forms, filing and payment, line instructions, interest and penalties. 2025-2026 filing cycle. | https://realfile.tax.newmexico.gov/trd-41412ins.pdf | 2026-11-13 |
+| 2019 HB6 nexus, presumption, billing, marketplace and dates | https://www.nmlegis.gov/Sessions/19%20Regular/final/HB0006.pdf | 2026-12-20 |
+| TRD GRT overview, location and FAQs | https://www.tax.newmexico.gov/businesses/gross-receipts-overview/ | 2026-12-20 |
+| TRD-41412 compensating tax instructions, revision 11 August 2025 | https://realfile.tax.newmexico.gov/trd-41412ins.pdf | 2026-12-20 |
+| SB151 action and chapter record | https://www.nmlegis.gov/Legislation/Legislation?chamber=S&legno=151&legtype=B&year=26 | 2026-12-20 |
+| LS-2026 pp. 4–5 housing summary only | https://realfile.tax.newmexico.gov/LS-2026.pdf | 2026-12-20 |
+| SFC substitute §5, historical comparison only | https://www.nmlegis.gov/Sessions/26%20Regular/bills/senate/SB0151FCS.HTML | 2026-12-20 |
 
-Not yet confirmed: exact July-December 2026 GRT/locality and compensating rate schedule and revised FYI-105 for that period; current transaction-specific manufacturing-equipment and SaaS/digital exceptions; compensating credit conditions for another jurisdiction's tax; old SST membership claim; unsupported old local add-on/maximum ranges of approximately 4.1875%/9.3125% and the income skill's approximately 5.0%-9.4375% range. The old 5.125% state rate is replaced with verified 4.875% for the stated period. The old no-computation prohibition conflicts with required worked examples and is superseded.
+Not yet confirmed: state and local schedules for each tax period, GRT filing and invoice rules, all transaction-specific deductions, final Chapter 69 section 5 wording, interstate credits, current electronic filing exceptions and SST status. Do not use prior local ranges, a former state rate, or a monthly zero-return assumption for both taxes.
