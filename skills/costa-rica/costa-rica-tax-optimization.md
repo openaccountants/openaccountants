@@ -60,6 +60,8 @@ Apply each marginal bracket to annual net business income. For individuals subtr
 
 For 2025, individuals filed form 101 and legal persons form 102 through TRIBU-CR OVi. Filing and payment were due 16 March 2026 (CP-11-2026). For the ordinary year ending 31 December 2026, the filing and payment rule gives **15 March 2027** (two months and 15 calendar days after closing). Confirm any special period or extension separately. [Hacienda, filing and payment](https://www.hacienda.go.cr/docs/GeneralidsImpuestoUtilidades.pdf).
 
+**Who prepared the return?** For the 2026 profits return filed in 2027, [Hacienda’s filing notice CP-68-2026](https://www.hacienda.go.cr/docs/CP_68_2026.pdf#page=1) says to indicate whether an accounting or economics professional prepared it. If yes, enter the preparer’s name, identification number, professional association and membership number, even when the taxpayer or an authorised third party submits the return. The separate January 2027 start in the notice concerns VAT. Check the current form before filing.
+
 ## Penalties and interest
 
 For 2026 a late self-assessment attracts half a salario base (CRC 231,100) before reductions. Late payment incurs 1% per month or fraction on unpaid tax, capped at 20%, without reduction. Do not apply 2026 fine amounts to a 2027 default. Keep source records and do not split a business artificially.
@@ -116,6 +118,7 @@ expected:
 
 | Source | URL | Read on |
 | --- | --- | --- |
+| Hacienda, CP-68-2026 of 25 November 2026, preparer details and first periods | https://www.hacienda.go.cr/docs/CP_68_2026.pdf#page=1 | 2026-12-20 |
 | Hacienda, ordinary source, taxable base, filing and payment period | https://www.hacienda.go.cr/docs/GeneralidsImpuestoUtilidades.pdf | 2026-12-19 |
 | Hacienda, questions 4–5, salary overlap only. Earlier examples do not establish current deduction eligibility | https://www.hacienda.go.cr/docs/ElementosAConsiderarEnLaDeclaracion.pdf | 2026-12-19 |
 | Read for Hacienda, Tramos del impuesto sobre la renta 2026: lucrative activity and small legal person tables, credits | https://www.hacienda.go.cr/docs/TramosRenta2026.pdf | 2026-11-14 |
