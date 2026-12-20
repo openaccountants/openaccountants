@@ -1,6 +1,6 @@
 ---
 name: oh-payroll
-description: Run Ohio employer payroll taxes for 2026, state income tax withholding and state unemployment insurance. Covers the Ohio withholding tables effective 1 October 2025 and the new tables effective 1 August 2026 (1.600%, 2.990% and 3.400% bands, $650 per exemption a year), the 2.75% supplemental rate, Form IT 4, IT 501 and IT 941 filing frequency (quarterly, monthly, partial-weekly), school district withholding, penalties, and Ohio unemployment insurance for 2026 (taxable wage base $9,000, new employer rate 2.85% or 5.85% for construction, experience rates 0.4% to 10.1%, quarterly reports due the last day of the month after the quarter). Trigger on "Ohio payroll", "Ohio withholding", "IT 501", "IT 941", "IT 4", "Ohio SUI", "ODJFS unemployment rate", "Ohio new employer rate". Points to municipal income tax withholding without computing it.
+description: "Ohio payroll for 2026. Compare October 2025 and August 2026 withholding tables, exemption allowances, IT 4, IT 501, IT 941, school district withholding, W-2 uploads and penalties. Check unemployment insurance rates and wage bases for 2026 and 2027. Covers Ohio SUI, ODJFS and new employers. Flags supplemental pay, quarterly reports and municipal tax for separate verification."
 version: "1.1"
 jurisdiction: US-OH
 tax_year: 2026
@@ -13,9 +13,9 @@ type: computation
 
 # Ohio payroll: state withholding and unemployment insurance, 2026
 
-> **Source-cited draft.** Built from the Ohio Department of Taxation employer withholding page, the Ohio withholding tables effective 1 October 2025 and 1 August 2026 (percentage method and optional computer formula), the Ohio Department of Job and Family Services (ODJFS) contribution rates page and 2026 Rate Details, the ODJFS quarterly reports page and Ohio Adm. Code 4141-11-01, read on 2026-11-13. No accountant has reviewed it. All outputs must be reviewed by a qualified payroll or tax professional before payroll is run.
+> **Source-cited draft.** Have a qualified payroll or tax professional review the results before use. Verify the employer’s account, filing requirements and rate notice. The unresolved items below cannot be used to file or pay.
 
-**Answer first.** Ohio employers withhold state income tax from wages using the Department's tables: the tables in force from **1 October 2025 to 31 July 2026** use bands of 1.775%, 2.990% and 3.640%; the tables from **1 August 2026** use **1.600%, 2.990% and 3.400%**, with $650 a year off taxable wages per exemption claimed on Form IT 4. Bonuses and other supplemental pay: **2.75%**. Unemployment insurance for 2026 is due on the first **$9,000** of each employee's wages; a new employer pays **2.85%** (construction **5.85%**), and experience rates run from **0.4% to 10.1%** before the 0.15% technology and customer service fee. Quarterly UI reports are due by the last day of the month after the quarter.
+**Start with the pay date.** For regular wages paid in 2026, use the [October 2025 percentage table](https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/employer_withholding/2025%20Withholding%20Tables/WHT_PercentageMethod_2025.pdf) through 31 July and the [August 2026 table](https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/employer_withholding/2026%20Withholding%20Tables/WHT_PercentageMethod_2026.pdf) from 1 August. Do not apply a regular wage band to a bonus without checking the supplemental pay rules. For unemployment insurance (UI), check the rate year separately. The published new construction employer rate falls from 5.85% in 2026 to 5.45% in 2027, including the fee. See the two ODJFS schedules below.
 
 ## Scope and who this is for
 
@@ -25,12 +25,12 @@ Out of scope, and where it goes:
 
 | Topic | Where |
 | --- | --- |
-| Federal withholding, FICA and FUTA | the federal payroll skills (for example `us-form-941-940-payroll`) |
+| Federal withholding, FICA and FUTA | the federal payroll Guides (for example `us-form-941-940-payroll`) |
 | The employee's own Ohio return | `oh-income-tax` |
-| Municipal (city and village) income tax withholding: workplace and resident cities, the 20-day rule, RITA, CCA and direct-file cities | not computed here: a cross-state local income tax skill covers it. Pointer only, see "When to refuse or refer" |
+| Municipal (city and village) income tax withholding: workplace and resident cities, the 20-day question, RITA, CCA and direct-file cities | not computed here: a cross-state local income tax Guide covers it. Pointer only, see "When to refuse or refer" |
 | School district rate lookup and the SD 101 / SD 141 detail | the Department's 2026 school district rate list; see "When to refuse or refer" |
 | Workers' compensation (Ohio Bureau of Workers' Compensation) | refer: not a tax, and its premium rules are not covered here |
-| Household employees | federal Schedule H skill |
+| Household employees | federal Schedule H Guide |
 
 ## Ask the client first
 
@@ -38,8 +38,8 @@ Out of scope, and where it goes:
 2. **Form IT 4** for each employee: exemptions claimed and school district of residence. Without one, withhold as if zero exemptions were claimed.
 3. **Residents of Indiana, Kentucky, Michigan, Pennsylvania or West Virginia** working in Ohio: no Ohio withholding is required on their Ohio wages.
 4. **Pay frequency** (weekly, biweekly, semi-monthly, monthly, daily) and the pay dates, which pick the table and the partial-weekly period.
-5. **Combined Ohio and school district withholding** in the 12 months to 30 June 2025, which sets the 2026 filing frequency.
-6. **ODJFS account:** whether the employer is registered, its 2026 contribution rate notice (mailed by 1 December 2025), and whether it is in the construction industry.
+5. **Combined Ohio and school district tax withheld or required to be withheld** in the 12 months to 30 June 2025 for the ordinary 2026 filing frequency review.
+6. **ODJFS account:** whether the employer is registered, its 2026 contribution rate notice, and whether it is in the construction industry.
 7. **Each employee's year-to-date wages** with this employer, for the $9,000 UI base.
 8. **Bonuses, commissions or other supplemental pay** paid separately from regular wages.
 
@@ -53,71 +53,84 @@ Out of scope, and where it goes:
 | Annual taxable wage bands | $26,050 or less; more than $26,050 to $100,000; more than $100,000 | [Optional computer formula, 1 August 2026](https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/employer_withholding/2026%20Withholding%20Tables/WHT_OptionalComputerFormula_2026.pdf) |
 | Band rates, 1 October 2025 to 31 July 2026 | 1.775%, 2.990%, 3.640% | [Percentage method effective 1 October 2025](https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/employer_withholding/2025%20Withholding%20Tables/WHT_PercentageMethod_2025.pdf) |
 | Band rates, from 1 August 2026 | 1.600%, 2.990%, 3.400% | [Percentage method effective 1 August 2026](https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/employer_withholding/2026%20Withholding%20Tables/WHT_PercentageMethod_2026.pdf) |
-| Supplemental compensation (bonuses) | 2.75% | [Employer withholding page](https://tax.ohio.gov/business/employer-withholding) |
-| Quarterly filer | combined state and school district withholding $2,000 or less in the look-back year | [Employer withholding page](https://tax.ohio.gov/business/employer-withholding) |
-| Monthly filer | more than $2,000 but less than $84,000 | same |
-| Partial-weekly filer (EFT) | $84,000 or more | same |
-| Next-banking-day rule | combined withholding in a pay period of $100,000 or more | same |
-| UI taxable wage base | $9,000 per employee per year | [ODJFS contribution rates](https://jfs.ohio.gov/page/CAJM.hl56rs7cilxWeGzd); [2026 Rate Details](https://dam.assets.ohio.gov/image/upload/jfs.ohio.gov/ouio/uctax/2026RateDetails.pdf) |
+| Supplemental compensation (bonuses) | Hold the previously quoted 2.75% instruction pending verification | See step 6 |
+| Quarterly filer | $2,000 or less under the ordinary look-back test | [2026 employer guidelines](https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/employer_withholding/2025-2026%20NYP%20Updates/2026_OH_Employer_School_District_Withholding_Tax_Filing_Guidelines.pdf) p. 2 |
+| Monthly filer | More than $2,000 but less than $84,000 | Same, p. 2 |
+| Partial-weekly filer (EFT) | $84,000 or more in the specific filing instructions. Confirm account status at equality | See frequency below |
+| Next-banking-day rule | For partial-weekly filers, at least $100,000 combined withholding in a pay period accelerates the state portion | [2026 employer guidelines](https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/employer_withholding/2025-2026%20NYP%20Updates/2026_OH_Employer_School_District_Withholding_Tax_Filing_Guidelines.pdf) p. 2 |
+| UI taxable wage base | $9,000 per employee for 2026, subject to employer and wage coverage | [ODJFS 2026](https://dam.assets.ohio.gov/image/upload/jfs.ohio.gov/ouio/uctax/2026RateDetails.pdf) |
 | UI new employer rate | 2.85% (2.7% plus 0.15% fee) | same |
 | UI new employer rate, construction | 5.85% (5.7% plus 0.15% fee) | same |
 | UI experience rates | lowest 0.4%, highest 10.1% (plus 0.15% fee, so 0.55% to 10.25% effective) | same |
-| UI mutualized rate | 0% | [ODJFS contribution rates](https://jfs.ohio.gov/page/CAJM.hl56rs7cilxWeGzd) |
+| UI mutualized rate | 0% for the experience classes | [ODJFS 2026](https://dam.assets.ohio.gov/image/upload/jfs.ohio.gov/ouio/uctax/2026RateDetails.pdf) |
 | UI delinquency rate | 12.75% | same |
-| Interest on late withholding | 7% (calendar year 2026) | [Department interest rate page](https://tax.ohio.gov/individual/resources/interest-rates) |
+| Interest on late withholding | 7% for calendar year 2026 | [2026 employer guidelines](https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/employer_withholding/2025-2026%20NYP%20Updates/2026_OH_Employer_School_District_Withholding_Tax_Filing_Guidelines.pdf) p. 2 |
 
 ### Ohio income tax withholding, per pay period
 
-1. **Confirm withholding is required.** Every employer with an office or doing business in Ohio withholds from compensation paid to residents and nonresidents (R.C. 5747.06), except, among others: agricultural labor; domestic service in a private home; residents of Michigan, Indiana, Kentucky, West Virginia or Pennsylvania for services in Ohio; and a nonresident civilian spouse of a servicemember stationed in Ohio.
-2. **Register** with the Department within 15 days of the liability beginning, through OH|TAX eServices (FEIN, legal name, email). The same account number covers school district withholding.
-3. **Pick the table by pay date:** the 1 October 2025 tables for wages paid through 31 July 2026; the 1 August 2026 tables from then on.
-4. **Taxable wage** = gross wage for the period minus the per-period allowance times the exemptions on the IT 4. In the computer formula: TW = (pay per period x pay periods) minus ($650 x exemptions).
-5. **Apply the band.** August 2026 biweekly table: up to $1,001.92, 1.600%; $1,001.92 to $3,846.15, $16.03 plus 2.990% of the excess over $1,001.92; above $3,846.15, $101.07 plus 3.400% of the excess. The other periods are in the same table (weekly $500.96 and $1,923.08; semi-monthly $1,085.42 and $4,166.67; monthly $2,170.83 and $8,333.33; daily $100.19 and $384.62). The October 2025 biweekly bases were $17.78 and $102.82.
-6. **Supplemental pay** paid separately: 2.75%.
-7. **School district:** if the IT 4 names a taxing school district, also withhold its tax. Traditional base districts use the same wage base and exemptions as state withholding; earned income base districts withhold a flat rate with no exemption reduction. Rates are on the Department's 2026 school district list.
+1. **Check coverage.** Under the [2026 employer guidelines](https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/employer_withholding/2025-2026%20NYP%20Updates/2026_OH_Employer_School_District_Withholding_Tax_Filing_Guidelines.pdf) (p. 1), an employer maintaining an Ohio office or conducting business in Ohio must withhold from resident and nonresident employee compensation unless an exception applies. Check agricultural labor within the federal definition, private domestic service and reciprocal-state residence. For the nonresident civilian spouse exception, the service member must be stationed in Ohio on military orders and the spouse must be in Ohio solely to accompany the service member. Check the full list before deciding.
+2. **Register** with the Department within 15 days of the liability beginning, through OH\|TAX eServices (FEIN, legal name, email). The same account number covers school district withholding.
+3. **Pick the table by pay date:** the 1 October 2025 tables for wages paid through 31 July 2026; the 1 August 2026 tables for the rest of 2026.
+4. **Taxable wage** = gross wage for the period minus the per-period allowance times the exemptions on the IT 4. In the computer formula: TW = (pay per period x pay periods per year) minus ($650 x exemptions).
+5. **Apply the band.** For August–December 2026 biweekly pay, use 1.600% on taxable wages above zero through $1,001.92. Do not extrapolate below zero. For wages over $1,001.92 through $3,846.15, use $16.03 plus 2.990% of the excess over $1,001.92; above $3,846.15, $101.07 plus 3.400% of the excess. The other periods are in the same table (weekly $500.96 and $1,923.08; semi-monthly $1,085.42 and $4,166.67; monthly $2,170.83 and $8,333.33; daily $100.19 and $384.62). The October 2025 biweekly bases were $17.78 and $102.82.
+6. **Supplemental pay.** Hold both the former 2.75% separate-payment rate and the combined-payment method. The individual tax rate alone does not establish how to withhold on a bonus or commission.
+7. **School district.** Withhold school district tax when the employee resides in a taxing district, even if the employer has no business there. Obtain the IT 4 and require an update whenever the information becomes insufficient or incorrect. Confirm the district with The Finder or the county auditor. Traditional districts use the state wage base and exemptions. Earned income districts use a flat rate without an exemption reduction. Use the applicable district table. See [2026 employer guidelines](https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/employer_withholding/2025-2026%20NYP%20Updates/2026_OH_Employer_School_District_Withholding_Tax_Filing_Guidelines.pdf), p. 3.
 8. **Municipal tax:** handled separately (see "When to refuse or refer").
 
 ### Filing and paying withholding
 
-- **Frequency** is set each calendar year from combined state and school district withholding in the 12 months ending 30 June of the previous year: quarterly ($2,000 or less, IT 501 and payment due the last day of the month after the quarter), monthly (more than $2,000 but less than $84,000, due within 15 days after the month), or partial-weekly ($84,000 or more, by EFT through the Ohio Treasurer of State within three banking days after each Saturday to Tuesday or Wednesday to Friday period in which payroll was issued). A pay period with $100,000 or more of combined withholding makes the Ohio portion due the next banking day.
-- **IT 501** reports and pays each period (not needed for a period with no liability). **SD 101** does the same for school district tax.
+- **Frequency.** Use the registration estimate initially and review each calendar year. For 2026, combine Ohio and school district amounts withheld or required to be withheld in the 12 months ending 30 June 2025. Employers registered on or after 1 July 2025 remit quarterly unless notified otherwise. Check the assigned frequency before relying on a threshold. See [2026 employer guidelines](https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/employer_withholding/2025-2026%20NYP%20Updates/2026_OH_Employer_School_District_Withholding_Tax_Filing_Guidelines.pdf), p. 2.
+- **State payments.** For quarterly and monthly deadlines see the filing table below. At exactly $84,000 the specific instructions include the employer in partial-weekly filing. The [small business guide, p. 9](https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/documents/Small_Business_Tax_Guide_2026.pdf) says “greater than” and leaves equality unassigned. Confirm the account classification at this boundary.
+- **Partial-weekly.** Group payroll dates from Saturday through Tuesday and Wednesday through Friday. Split a period at year-end. Pay the Ohio amount by EFT through the Ohio Treasurer of State within three banking days of the end of each period with payroll. If the combined amount actually withheld reaches $100,000 in a pay period, pay the Ohio portion by the first banking day after the triggering payroll. Keep school district withholding on its monthly schedule. If payroll runs straddle the threshold, check the timing with the Department. The small business guide refers to the partial week, while the specific guidelines refer to a pay period.
+- **Periodic returns.** Use IT 501 for quarterly or monthly state withholding and SD 101 for school district withholding. Each is unnecessary for a period with no corresponding liability. The school district frequency follows state filing except that partial-weekly employers file SD 101 monthly. Annual reconciliation remains separate. See [2026 employer guidelines](https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/employer_withholding/2025-2026%20NYP%20Updates/2026_OH_Employer_School_District_Withholding_Tax_Filing_Guidelines.pdf), pp. 1–3.
 - **IT 941** annual reconciliation by **31 January** of the following year (or 15 days after the business stops); total withheld must equal the W-2s and 1099s. **SD 141** for school district tax, same date.
-- **W-2 and 1099** information must be uploaded electronically through OH|TAX eServices.
+- **W-2 and 1099.** Upload electronically through OH|TAX eServices. Follow the ordinary January deadline below. On closure upload within 15 days of the last payroll, which may differ from the date business stops.
 - **Electronic filing and payment** are required (Ohio Adm. Code 5703-7-19).
-- **Records:** keep pay, withholding, IT 4s, W-2s, 1099s and IT 3 for at least four years from the due date.
-- **Closing or changing entity:** final IT 941 within 15 days of the business stopping; a new FEIN needs a new withholding account.
+- **Records.** Keep accurate withholding records for at least four years from the due date. Include compensation, dates, tax withheld, employee details, employment periods, W-2s, 1099s and IT 3 where applicable. Keep IT 4s for at least four years. See [2026 employer guidelines](https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/employer_withholding/2025-2026%20NYP%20Updates/2026_OH_Employer_School_District_Withholding_Tax_Filing_Guidelines.pdf), pp. 1–3.
+- **Closing or changing entity.** On discontinuance, file the final IT 941 and applicable SD 141 within 15 days. An ownership or entity change with a new FEIN requires a final IT 941, closure of the old account and registration of a new one.
 
 ### Ohio unemployment insurance
 
-1. **Register** with ODJFS once covered and keep the account number; reports go through the ODJFS online system ("The SOURCE").
-2. **Rate.** A new employer pays 2.85% (construction 5.85%) until its account has been chargeable with benefits for four consecutive calendar quarters ending 30 June; it then gets an experience rate from the next calendar year. Rate notices for a year are mailed on or before 1 December before it. The 2026 experience rates include a minimum-safe-level increase.
-3. **Taxable wages:** each employee's first $9,000 of wages from this employer in 2026.
-4. **Contribution** = rate times taxable wages paid in the quarter.
-5. **Quarterly contribution and wage report:** electronic, due by the **last day of the month after the quarter** (30 April, 31 July, 31 October, 31 January, moved to the next business day on a weekend or holiday). A report is due even for a quarter with no wages (Ohio Adm. Code 4141-11-01; ODJFS).
-6. **Voluntary contributions** to lower a 2026 rate were due by 31 December 2025.
+1. **Register with ODJFS once covered.** Verify status, registration deadline and the current reporting channel before using The SOURCE. The [Ohio Small Business Tax Guide, p. 4](https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/documents/Small_Business_Tax_Guide_2026.pdf) describes quarterly contributions and wage reporting for most employers.
+2. **Verify the account rate.** Do not substitute the new employer rate for a missing notice. Check the employer category, industry and assigned rate. The previously cited four-chargeable-quarter test ending 30 June and 1 December notice date remain unverified here. The 2026 schedule includes the minimum safe level adjustment in the experience rate.
+3. **Taxable wages:** apply the 2026 $9,000 base only after verifying coverage, eligible wages and any predecessor or transfer issue.
+4. **Contribution** = multiply the assigned rate by verified taxable wages paid in the quarter.
+5. **Quarterly reports.** Confirm the filing and payment dates separately. The earlier guidance on electronic reports even with no wages and the weekend adjustment remains on hold. Do not schedule from the calendar prompts below.
+6. **Voluntary contributions.** The [ODJFS 2026](https://dam.assets.ohio.gov/image/upload/jfs.ohio.gov/ouio/uctax/2026RateDetails.pdf) schedule gives 31 December 2025 for rate year 2026.
+
+**UI for 2027.** The [ODJFS 2027 schedule](https://dam.assets.ohio.gov/image/upload/v1794242627/jfs.ohio.gov/ouio/uctax/2027RateDetails.pdf) lists the computation period ending 30 June 2026 and a $9,000 taxable wage base. Both voluntary contributions and joint account applications have a 31 December 2026 deadline. Verify eligibility and any transfer terms separately.
+
+| Employer type | 2026 including the fee | 2027 including the fee |
+| --- | --- | --- |
+| New business outside construction | 2.85% | 2.85% |
+| New construction business | 5.85% | 5.45% |
+| Experience classes 1–40 | 0.55% to 10.25% | 0.45% to 10.05% |
+| Delinquency category | 12.75% | 12.55% |
+
+Use the assigned rate from the applicable year. These totals include the 0.15% technology and customer service fee once. The construction base rate falls from 5.7% to 5.3%. Check special penalty classes separately.
 
 ## Boundary and exception table
 
 | Situation | Rule |
 | --- | --- |
-| Pay date 31 July 2026 | 1 October 2025 tables. Pay date 1 August 2026 or later: 1 August 2026 tables. |
+| Pay date 31 July 2026 | 1 October 2025 tables. Pay date 1 August 2026 through 31 December 2026: 1 August 2026 tables. |
 | Employee filed no IT 4 | Withhold as if zero exemptions were claimed. |
 | Indiana resident working in Ohio | No Ohio withholding required on the Ohio wages. |
-| Bonus paid with regular wages in one payment | Use the tables on the combined amount; the 2.75% rate is for supplemental pay. |
-| Look-back withholding exactly $2,000 | Quarterly filer. |
-| Look-back withholding exactly $84,000 | Partial-weekly filer by EFT. |
-| Employee's year-to-date wages pass $9,000 mid-quarter | UI only on the part up to $9,000. |
-| Employee moved from another employer mid-year | The $9,000 base restarts with each employer. |
-| Employer has not yet had four chargeable quarters ending 30 June | New employer rate, 2.85% or 5.85%. |
-| No wages in a quarter | The UI quarterly report is still due. |
+| Bonus paid with regular wages in one payment | Check the governing rule before combining. Neither method in step 6 is cleared. |
+| Look-back withholding exactly $2,000 | Quarterly under the ordinary look-back rule. |
+| Look-back withholding exactly $84,000 | Specific instructions say partial-weekly. Confirm the assigned frequency as explained above. |
+| Employee's year-to-date wages pass $9,000 mid-quarter | For verified covered wages subject to this base, count only the part through $9,000 after checking predecessor and transfer issues. |
+| Employee moved from another employer mid-year | Verify the wage base and any predecessor relationship before restarting it. |
+| Employer has not yet had four chargeable quarters ending 30 June | Verify actual status before applying a new business rate. |
+| No wages in a quarter | Confirm whether a nil UI return is required. Do not use the IT 501 exception for UI. |
 
 ### Defaults when a fact is missing
 
 | Missing fact | Default |
 | --- | --- |
 | IT 4 | Zero exemptions |
-| Prior-year withholding history (new employer) | The frequency set at registration |
-| ODJFS rate notice | New employer rate 2.85% (5.85% construction) until the notice arrives |
+| Prior-year withholding history (new employer) | Check the frequency assigned at registration and the July exception above |
+| ODJFS rate notice | Obtain the assigned rate before computing a payment. |
 | Industry for UI | Ask; do not use 2.85% for a builder |
 
 ### Red flags to raise with the client
@@ -151,7 +164,9 @@ expected:
   change: 1.75
 ```
 
-**Case 2: first-year UI cost, builder or not (decision).** A new employer in 2026 pays three employees $30,000, $12,000 and $6,000 in the year. Taxable wages: $9,000 + $9,000 + $6,000 = $24,000. If it is not in the construction industry: 2.85% = $684. If it is: 5.85% = $1,404. Decision: the industry code drives a $720 difference; record the employer's activity at registration correctly, since a builder registered as a non-construction employer is under-paying and will be reassessed.
+Assume one covered employer with no predecessor issue and eligible wages only for the UI example. Confirm the wage base and category before applying the figures.
+
+**Case 2: first-year UI cost, builder or not (decision).** A new employer in 2026 pays three employees $30,000, $12,000 and $6,000 in the year. Taxable wages: $9,000 + $9,000 + $6,000 = $24,000. If it is not in the construction industry: 2.85% = $684. If it is: 5.85% = $1,404. The $720 difference depends on classification. A construction employer using the ordinary new business rate would underpay. Verify the assigned rate and any reassessment separately. For a separate 2027 comparison, assume the same taxable wages and confirmed new employer categories. At 2.85% and 5.45% the respective amounts are $684 and $1,308, a $624 difference. See the [2027 schedule](https://dam.assets.ohio.gov/image/upload/v1794242627/jfs.ohio.gov/ouio/uctax/2027RateDetails.pdf).
 
 ```oa-check
 name: Ohio 2026 new employer UI, construction against other
@@ -174,49 +189,53 @@ expected:
 
 ## When to refuse or refer
 
-- **Municipal income tax withholding.** Ohio cities and villages levy their own income taxes under R.C. Chapter 718, with workplace and resident-city withholding, a 20-day rule for occasional work in another city, and collection by the Regional Income Tax Agency (RITA), the Central Collection Agency (CCA) or the city itself. This skill does not compute it: use the cross-state local income tax skill, and confirm each city's rate, credit and administrator with the city.
+- **Municipal income tax withholding.** Consult the cross-state local income tax Guide. Refer workplace and residence, occasional work (including the 20-day prompt), RITA, CCA and direct filing to the relevant city. Check rates, credits and exceptions separately.
 - **School district rates and SD 101 / SD 141 detail:** take the rate from the Department's 2026 school district list for the district number on the IT 4; do not guess.
 - **Workers' compensation:** Ohio coverage is through the Ohio Bureau of Workers' Compensation; refer premium questions there.
 - **Worker classification disputes**, successor-employer rate transfers, SUTA dumping, reimbursing (non-profit) employers, joint accounts, and assessments or appeals.
-- **Gaming and sports betting withholding** (2.75% for proprietors): refer.
+- **Gaming and sports betting withholding.** Refer to the applicable rules. The previously quoted 2.75% proprietor rate is unverified.
 
 ## Filing and payment
+
+Use the [2026 filing guidelines](https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/employer_withholding/2025-2026%20NYP%20Updates/2026_OH_Employer_School_District_Withholding_Tax_Filing_Guidelines.pdf) for state and district withholding. Verify the exceptions above.
 
 | Obligation | Form | Due |
 | --- | --- | --- |
 | Register for withholding | OH\|TAX eServices | within 15 days of the liability beginning |
-| Withholding, quarterly filer | IT 501 (and SD 101) | last day of the month after the quarter |
-| Withholding, monthly filer | IT 501 (and SD 101) | within 15 days after the month |
-| Withholding, partial-weekly filer | EFT through the Ohio Treasurer of State | within three banking days after the partial-weekly period |
-| Annual reconciliation | IT 941 (and SD 141), W-2 and 1099 upload | 31 January of the following year |
-| UI quarterly contribution and wage report | ODJFS online system | 30 April, 31 July, 31 October 2026 and 1 February 2027 (31 January 2027 is a Sunday) |
+| Withholding, quarterly filer | IT 501 | Last day of the month after the quarter |
+| Withholding, monthly filer | IT 501 | Within 15 days after the month |
+| Withholding, partial-weekly filer | EFT through the Ohio Treasurer of State | Within three banking days after the partial week, subject to the acceleration above |
+| Annual reconciliation | IT 941, SD 141 and W-2/1099 upload | Ordinary deadline 31 January of the following year. Check earlier cessation deadlines above. |
+| UI quarterly contribution and wage report | Verify ODJFS process | Calendar prompts only, pending confirmation. 30 April and 31 July 2026, Saturday 31 October 2026 and Sunday 31 January 2027. Do not assume a shift to 2 November or 1 February. |
 
-**Penalties on withholding** (employer withholding page): failure to file, the greater of $50 a month up to $500 or 5% a month up to 50% of the tax; failure to pay, 10% of the late payment plus double interest; withheld but not remitted, 50% plus double interest; bad check, $50. Interest runs from the due date at 7% for 2026. The officer or employee responsible for filing and paying is personally liable (R.C. 5747.07). Late UI reports bring penalties and interest from ODJFS, which can be waived on application.
+For the annual withholding deadline, 31 January 2027 falls on Sunday. [Ohio Revised Code §1.14](https://codes.ohio.gov/ohio-revised-code/section-1.14) generally allows the next day that is neither Sunday nor a legal holiday. Confirm any applicable filing-specific rule and holiday before using 1 February. This provision alone does not establish a Saturday extension or a banking day. Check SD 101 payment dates separately.
+
+**Penalties on withholding** ([2026 employer guidelines](https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/employer_withholding/2025-2026%20NYP%20Updates/2026_OH_Employer_School_District_Withholding_Tax_Filing_Guidelines.pdf), pp. 1–4): failure to file, the greater of $50 a month up to $500 or 5% a month up to 50% of the tax; failure to pay, 10% of the late payment plus double interest; withheld but not remitted, 50% plus double interest; bad check, $50. Interest runs from the due date at 7% for 2026. The employer is liable for tax it was required to withhold. The officer or employee controlling, supervising or responsible for filing and payment is personally liable for failure to file or pay. Check UI penalties, interest and possible waiver separately. Do not assume relief.
 
 ## Completion checklist
 
 - [ ] Each employee's work and home locations recorded; reciprocity states identified.
 - [ ] IT 4 on file for each employee (or zero exemptions used), with school district number.
 - [ ] Correct table by pay date (1 October 2025 tables to 31 July 2026; 1 August 2026 tables after).
-- [ ] Supplemental pay at 2.75% where paid separately.
+- [ ] Supplemental and combined payments checked separately before use.
 - [ ] Filing frequency checked against the look-back year ending 30 June 2025.
-- [ ] IT 501 / SD 101 filed and paid on time; IT 941 / SD 141 and W-2 upload by 31 January of the following year.
+- [ ] State and district frequencies, acceleration and year-end split checked. Reconciliations and uploads checked against annual or early cessation deadlines.
 - [ ] ODJFS registration, 2026 rate notice, construction status checked.
-- [ ] UI computed on the first $9,000 per employee; quarterly reports filed, including nil quarters.
+- [ ] UI wage coverage, $9,000 base, assigned rate, report dates and nil requirements confirmed with ODJFS.
 - [ ] Municipal withholding handed to the local tax skill.
 
 ## Sources
 
 | Source | URL | Read on |
 | --- | --- | --- |
-| Ohio Department of Taxation, employer withholding. Read for who must withhold and exceptions, registration within 15 days, the table editions (1 October 2025 to 31 July 2026; from 1 August 2026), the 2.75% supplemental rate, school district bases, IT 4, IT 501, IT 941, SD 101, SD 141, filing frequency thresholds ($2,000, $84,000, $100,000), penalties and record keeping. | https://tax.ohio.gov/business/employer-withholding | 2026-11-13 |
-| Withholding tables, percentage method, effective 1 August 2026. Read for 1.600%, 2.990%, 3.400%, the band limits and base amounts, and the per-period exemption allowances. | https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/employer_withholding/2026%20Withholding%20Tables/WHT_PercentageMethod_2026.pdf | 2026-11-13 |
-| Withholding tables, optional computer formula, effective 1 August 2026. Read for TW = (pay per period x PP) minus ($650 x exemptions) and the $26,050 and $100,000 bands. | https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/employer_withholding/2026%20Withholding%20Tables/WHT_OptionalComputerFormula_2026.pdf | 2026-11-13 |
-| Withholding tables, percentage method, effective 1 October 2025. Read for 1.775%, 2.990%, 3.640% and the biweekly bases $17.78 and $102.82. | https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/employer_withholding/2025%20Withholding%20Tables/WHT_PercentageMethod_2025.pdf | 2026-11-13 |
-| ODJFS, contribution rates 2023 to 2026. Read for the 2026 lowest (0.4%) and highest (10.1%) experience rates, mutualized rate 0%, new employer rate 2.85%, construction 5.85%, delinquency 12.75%, wage base $9,000, the four-quarter experience rule and the minimum-safe-level increase. | https://jfs.ohio.gov/page/CAJM.hl56rs7cilxWeGzd | 2026-11-13 |
-| ODJFS, 2026 Rate Details. Read for the 0.15% technology and customer service fee, new employer 2.7% and construction 5.7% before the fee, taxable wage base $9,000 and the 31 December 2025 voluntary contribution date. | https://dam.assets.ohio.gov/image/upload/jfs.ohio.gov/ouio/uctax/2026RateDetails.pdf | 2026-11-13 |
-| ODJFS, filing quarterly reports. Read for electronic filing, the due date (last day of the first month after the quarter, next business day on weekends and holidays) and nil reports. | https://jfs.ohio.gov/page/fK0GvyJhY73VW83jHK35t | 2026-11-13 |
-| Ohio Adm. Code 4141-11-01, quarterly reports and due date. Read for (A) the due date and electronic filing. | https://codes.ohio.gov/ohio-administrative-code/rule-4141-11-01 | 2026-11-13 |
-| Ohio Department of Taxation, interest rates. Read for 7.0% for 2026. | https://tax.ohio.gov/individual/resources/interest-rates | 2026-11-13 |
+| Ohio Department of Taxation, 2026 employer and school district withholding guidelines, pp. 1–4 | https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/employer_withholding/2025-2026%20NYP%20Updates/2026_OH_Employer_School_District_Withholding_Tax_Filing_Guidelines.pdf | 2026-12-20 |
+| Ohio Small Business Tax Guide, quarterly UI and frequency comparison, pp. 4, 9–10 | https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/documents/Small_Business_Tax_Guide_2026.pdf | 2026-12-20 |
+| ODJFS, 2027 Rate Details, classes 1–43 and calendar | https://dam.assets.ohio.gov/image/upload/v1794242627/jfs.ohio.gov/ouio/uctax/2027RateDetails.pdf | 2026-12-20 |
+| Ohio Revised Code §1.14, general Sunday and holiday rule | https://codes.ohio.gov/ohio-revised-code/section-1.14 | 2026-11-27 |
+| Withholding tables, percentage method, effective 1 August 2026. Read for 1.600%, 2.990%, 3.400%, the band limits and base amounts, and the per-period exemption allowances. | https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/employer_withholding/2026%20Withholding%20Tables/WHT_PercentageMethod_2026.pdf | 2026-12-20 |
+| Withholding tables, optional computer formula, effective 1 August 2026. Read for TW = (pay per period x PP) minus ($650 x exemptions) and the $26,050 and $100,000 bands. | https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/employer_withholding/2026%20Withholding%20Tables/WHT_OptionalComputerFormula_2026.pdf | 2026-12-20 |
+| Withholding tables, percentage method, effective 1 October 2025. Read for 1.775%, 2.990%, 3.640% and the biweekly bases $17.78 and $102.82. | https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/employer_withholding/2025%20Withholding%20Tables/WHT_PercentageMethod_2025.pdf | 2026-12-20 |
 
-Not yet confirmed: the UI coverage thresholds (wages in a quarter and weeks of employment under R.C. 4141.01) and the ODJFS registration deadline were not reopened today and are left out. The 1 February 2027 UI date assumes no Ohio holiday that day. Workers' compensation figures are not given.
+| ODJFS, 2026 Rate Details. Read for the 0.15% technology and customer service fee, new employer 2.7% and construction 5.7% before the fee, taxable wage base $9,000 and the 31 December 2025 voluntary contribution date. | https://dam.assets.ohio.gov/image/upload/jfs.ohio.gov/ouio/uctax/2026RateDetails.pdf | 2026-12-20 |
+
+Not yet confirmed: UI coverage thresholds under R.C. 4141.01, registration deadline, wage exclusions and transfers, experience qualification, electronic and nil returns, actual quarterly deadlines including calendar adjustments, penalties and relief. Also verify the withholding boundary conflicts, exact SD 101 payment dates, supplemental and gaming rules and municipal obligations. Do not apply the 2026 interest rate or wage tables automatically to 2027.
