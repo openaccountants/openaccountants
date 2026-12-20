@@ -1,10 +1,10 @@
 ---
 name: sk-corporate-income-tax
 description: "Slovak corporate income tax (daň z príjmov právnických osôb) for tax year 2026 under Act No. 595/2003 Coll. as amended, including Act No. 261/2025 Coll. Covers the three rates set by taxable revenue (10% up to EUR 100,000, 24% above EUR 5,000,000, 21% otherwise), the minimum tax with its new EUR 11,520 band for revenue above EUR 5,000,000, the tax base from accounting profit, paid-basis expenses, unrecoverable VAT, depreciation groups 0 to 6, the 5-year loss carry-forward with the 50% cap, the two interest limits (25% EBITDA for related-party loans and 30% above EUR 3,000,000 net interest), dividends, advances, the DPPO return and extensions, and penalties. Trigger on: Slovakia corporate tax, DPPO, s.r.o. tax, 10% rate Slovakia, minimálna daň, daňová licencia, preddavky na daň. Out of scope: individuals (slovakia-pit), payroll (sk-payroll-social), VAT (slovakia-vat-return), company set-up (sk-company-formation)."
-version: 0.5
+version: 0.6
 jurisdiction: SK
 tax_year: 2026
-last_updated: 2026-11-14
+last_updated: 2026-12-20
 category: international
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
@@ -12,7 +12,7 @@ domain: corporate-tax
 type: computation
 ---
 
-# Slovak corporate income tax (DPPO): 2026 rates, minimum tax, losses and filing v0.5
+# Slovak corporate income tax (DPPO): 2026 rates, minimum tax, losses and filing v0.6
 
 The law is the Income Tax Act, Act No. 595/2003 Coll. (zákon o dani z príjmov). This skill reads the consolidated version in force from 1 January 2026 on slov-lex.sk, which includes the consolidation package Act No. 261/2025 Coll. Penalties and interest come from the Tax Procedure Code, Act No. 563/2009 Coll. (daňový poriadok). The Financial Administration (Finančná správa) runs the return and the portal at financnasprava.sk. Figures are for the 2026 tax period: the calendar year 2026, or a fiscal year (hospodársky rok) that ends in 2026 or 2027. Where a rule applies only to periods that start on or after 1 January 2026, the skill says so.
 
@@ -174,9 +174,23 @@ From the Tax Procedure Code, Act No. 563/2009 Coll. (version in force from 1 Sep
 
 - **Withholding on payments abroad (§ 43).** Tax is withheld at 19% on Slovak-source income of a non-resident without a registered permanent establishment, such as royalties, interest and certain services. The rate is 35% where the payee is in a non-cooperating state. A treaty or the EU Interest and Royalties Directive can reduce or remove it. For the detailed rules see [sk-cross-border](sk-cross-border.md).
 - **Dividends paid abroad.** A dividend paid by a Slovak company to a company is not subject to tax (§ 12(7)(c)). The exception is a recipient company that is a taxpayer of a non-cooperating state (§ 12(7)(c)(1)). That dividend is withheld under § 43(2) (§ 16(1)(e) point 9) at 35% (§ 43(1)(c)).
-- **Exit tax (§ 17f).** Moving assets, the seat or the business abroad creates a special base taxed at 21%.
 - **Permanent establishments.** The § 21a and § 17k limits and the rate bands apply to a non-resident's Slovak permanent establishment as they do to a resident company.
 - **Pillar Two.** Act No. 507/2023 Coll. on top-up tax applies to Slovak members of a multinational or large domestic group whose ultimate parent's consolidated accounts show annual revenue of at least EUR 750,000,000 in at least two of the four preceding periods (§ 3(1)(a)). Those groups also need a top-up tax computation. Not covered here.
+
+### Exit tax and instalments
+
+**Identify the transfer first.** [Sections 17f and 17g](https://static.slov-lex.sk/static/SK/ZZ/2003/595/20260101.html) distinguish these cases. The same provisions appear in the [31 December 2026](https://static.slov-lex.sk/static/SK/ZZ/2003/595/20261231.html) and [1 January 2027](https://static.slov-lex.sk/static/SK/ZZ/2003/595/20270101.html) texts.
+
+- For an asset moved from a Slovak head office to its foreign permanent establishment, or from a Slovak permanent establishment to its foreign head office or foreign permanent establishment, start with fair value at transfer. Subtract the applicable tax expenses and inventory value specified in § 17f(1).
+- For a company ceasing Slovak tax residence, exclude assets and liabilities that remain functionally linked to a Slovak permanent establishment. For a transfer abroad of all or part of the business, exclude those that remain functionally linked to the Slovak head office or a Slovak permanent establishment. Apply the fair-value rules for the transferred assets and liabilities under § 17f(2), with §§ 17a and 17(13)(a).
+- The total special base cannot be negative. Apply 21% under § 15(b)(3). The EUR 200,000 in the interest example is a base supplied for that calculation, not the value of assets moved.
+- Check the temporary exclusion for securities financing, collateral, prudential capital requirements or liquidity management. The assets must be expected back within 12 months. If they do not return within that period, file a supplementary return for the transfer period and pay by the end of the calendar month following the month in which the filing obligation was identified.
+
+**Check the destination before using row 1090.** Pay by the § 49 filing deadline unless requesting the five-year option in the return for a move to an EU state or another EEA state with a mutual tax recovery agreement with Slovakia or the EU. Count from the year of assessment. Use part X and the eligible amount from row 1061. The tax authority sets instalments and dates by decision after the filing deadline. The decision cannot be appealed and the dates cannot be extended or a missed deadline excused.
+
+Interest applies to the instalments. If there is a demonstrable or actual risk of nonpayment, the authority can require security under § 17g(5) only where exit tax exceeds EUR 3,000. Repeated late payment or underpayment makes the whole unpaid balance due on the original due date of the affected instalment, with late interest. The authority must start enforcement within 30 days of that date.
+
+Notify the authority and pay the outstanding exit tax by the end of the following calendar month if a § 17g(8) event occurs. These include a sale or other transfer of the assets or business operated through the permanent establishment, a subsequent move of the assets, residence or permanent establishment’s business outside the qualifying states, a bankruptcy declaration or dissolution with liquidation.
 
 ## Worked examples
 
@@ -354,6 +368,7 @@ expected:
 
 | Source | URL | Read on |
 |---|---|---|
+| Income Tax Act, § 15(b)(3), §§ 17f and 17g, January and December 2026 and January 2027 | https://static.slov-lex.sk/static/SK/ZZ/2003/595/20260101.html ; https://static.slov-lex.sk/static/SK/ZZ/2003/595/20261231.html ; https://static.slov-lex.sk/static/SK/ZZ/2003/595/20270101.html | 2026-12-20 |
 | ECB monetary policy decision of 17 December 2026, effective 23 December | https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html?date=20261217 | 2026-12-19 |
 | Act 317/2026 on employee housing and the first qualifying period | https://static.slov-lex.sk/pdf/SK/ZZ/2026/317/ZZ_2026_317_20270101.pdf | 2026-12-19 |
 | Income Tax Act, January 2027 version, §§ 15, 46b and 52zzzn to 52zzzo | https://static.slov-lex.sk/static/SK/ZZ/2003/595/20270101.html | 2026-12-19 |
