@@ -40,9 +40,9 @@ Separate motor vehicle, aircraft, watercraft, communications, local occupancy an
 6. **Test use tax.** If Virginia tax was unpaid, check use, consumption or storage for use and source to that place. Avoid duplication. Under [23VAC10-210-6030](https://law.lis.virginia.gov/admincode/title23/agency10/chapter210/section6030/), start with cost. For goods brought in at least six months after purchase use current market value capped at cost. For goods bought for outside use and brought in later, check useful-life apportionment and the remaining-life presumption. Under [§58.1-611](https://law.lis.virginia.gov/vacode/title58.1/chapter6/section58.1-611/), credit only a similar tax actually paid to another state or subdivision on the qualifying purchase or use, capped at Virginia tax.
 7. **File and reconcile.** Follow the assigned period and the checks below. Keep evidence of filing and payment separately.
 
-### Rates, bands and thresholds
+## Rates, bands and thresholds
 
-| Item | Rule or screening test | Source |
+| Item | Rate, threshold and conditions | Source |
 |---|---|---|
 | Remote dealer | More than $100,000 gross Virginia retail revenue or at least 200 separate Virginia retail sales in the preceding or current calendar year, subject to applicable federal minima. Aggregate commonly controlled persons under subsection D for both tests. | [§58.1-612](https://law.lis.virginia.gov/vacode/title58.1/chapter6/section58.1-612/) C10–11 |
 | Facilitator | Under C3, Virginia sales facilitated in the previous or current calendar year must generate more than $100,000 gross revenue for the facilitator or reach at least 200 facilitated Virginia retail transactions, subject to federal minima. Aggregate commonly controlled persons. A facilitator without physical presence making both direct and facilitated sales into Virginia counts both. | [§58.1-612.1](https://law.lis.virginia.gov/vacode/title58.1/chapter6/section58.1-612.1/) C and G |
