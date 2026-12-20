@@ -1,11 +1,11 @@
 ---
 name: nm-income-tax
 description: "New Mexico PIT-1 resident wages and sole-proprietor income: statutory 2025-onward brackets for the 2026 pack, federal starting point, state adjustments, exemptions, credits and estimates; identifies final 2026 form gaps."
-version: "0.2"
+version: "0.3"
 jurisdiction: US-NM
 category: state-tax
 tax_year: 2026
-last_updated: 2026-11-13
+last_updated: 2026-12-20
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
 domain: income-tax
@@ -17,6 +17,8 @@ type: computation
 > **General reference only.** Built from the official sources identified below. Written by Codex. Not reviewed by an accountant. Obtain qualified professional review before filing, paying or taking a tax position.
 
 > **Circular 230 section 10.37:** Apply this material to the taxpayer's actual facts and the law for the relevant period, evaluate reasonable assumptions and relevant circumstances, and obtain professional review of any federal tax implications. Federal computations belong to the linked federal skills.
+
+**Filing hold.** Do not use this draft to file. The Social Security threshold at equality and the annual form checks below remain unresolved.
 
 **Answer first.** New Mexico taxes resident wage and business income using six statutory bands from 1.5% to 5.9% applicable to tax years beginning on or after 1 January 2025. The three status schedules therefore cover 2026 under the enacted text. Start with federal AGI and apply New Mexico additions, deductions and credits. Social Security is **not unconditionally exempt**: the state exclusion has an AGI ceiling. Sources: [HB252 section 5, NMSA 7-2-7](https://www.nmlegis.gov/Sessions/24%20Regular/final/HB0252.pdf); [PIT-ADJ line 25](https://realfile.tax.newmexico.gov/2025pit-adj-ins.pdf).
 
@@ -64,7 +66,7 @@ Full-year New Mexico resident individuals, including W-2 wage earners, sole prop
 | Over 50,000 through 157,500 | USD 2,044.50 + 4.9% of excess over USD 50,000 | [HB252 section 5 / NMSA 7-2-7](https://www.nmlegis.gov/Sessions/24%20Regular/final/HB0252.pdf) |
 | Over 157,500 | USD 7,312.00 + 5.9% of excess over USD 157,500 | [HB252 section 5 / NMSA 7-2-7](https://www.nmlegis.gov/Sessions/24%20Regular/final/HB0252.pdf) |
 
-The following ancillary values are verified for the **2025-2026 filing cycle**, pending final 2026 instructions; do not label a changed annual value confirmed for 2026.
+The following ancillary values come from the **2025 return filed in 2026**. Keep the Social Security boundary on hold. Check final instructions for the 2026 return filed in 2027.
 
 | Item | Verified filing-cycle rule and conditions | Official source |
 |---|---|---|
@@ -73,7 +75,7 @@ The following ancillary values are verified for the **2025-2026 filing cycle**, 
 | Low/middle eligibility ceiling | USD 36,667 single; USD 55,000 joint/HOH/surviving spouse; USD 27,500 separate | [PIT-1 line 14 worksheet](https://realfile.tax.newmexico.gov/2025pit-1-ins.pdf) |
 | Low/middle phase-down | USD 2,500 less 15% of AGI over USD 20,000 single; less 10% over USD 30,000 joint/HOH/surviving spouse; less 20% over USD 15,000 separate; apply eligibility ceiling | [PIT-1 line 14 worksheet](https://realfile.tax.newmexico.gov/2025pit-1-ins.pdf) |
 | Age 65+/blind exemption | Up to USD 8,000 per eligible person; joint/HOH/surviving spouse AGI ceiling USD 51,000, single USD 28,500, separate USD 25,500; use stepped table, not a flat deduction | [PIT-ADJ line 13 and Table 1](https://realfile.tax.newmexico.gov/2025pit-adj-ins.pdf) |
-| Social Security exclusion | Federally included benefits excluded only if AGI no more than USD 100,000 single; USD 75,000 separate; USD 150,000 joint/HOH/surviving spouse | [PIT-ADJ line 25 and Table 2](https://realfile.tax.newmexico.gov/2025pit-adj-ins.pdf) |
+| Social Security exclusion | For federally included benefits, check AGI against USD 100,000 single, USD 75,000 separate or USD 150,000 joint/HOH/surviving spouse. See the equality hold below | [PIT-ADJ line 25 and Table 2](https://realfile.tax.newmexico.gov/2025pit-adj-ins.pdf) |
 | Military retirement | Up to USD 30,000 qualifying armed-forces retirement pay under verified instructions | [PIT-ADJ line 24](https://realfile.tax.newmexico.gov/2025pit-adj-ins.pdf) |
 | Working Families Tax Credit | 25% of the qualifying federal EIC amount; eligibility and state instructions apply | [PIT-1 lines 25, 25a and 25b](https://realfile.tax.newmexico.gov/2025pit-1-ins.pdf) |
 | Estimated tax | USD 1,000 tax-liability floor; compare prepayment against smaller of 90% current or 100% prior-year liability under instructions | [Estimated Payments and underpayment instructions](https://realfile.tax.newmexico.gov/2025pit-1-ins.pdf) |
@@ -81,7 +83,7 @@ The following ancillary values are verified for the **2025-2026 filing cycle**, 
 1. Prepare federal AGI. Schedule C and deductible self-employment tax feed through it; federal computations and figures are in `us-schedule-c-and-se-computation`. Load federal standard deduction and filing rules from `us-form-1040-individual-return` rather than reprinting federal amounts.
 2. Complete **PIT-ADJ** for applicable additions/deductions. The instructions identify state/municipal bond interest, federal NOL add-back and separately computed NM loss, certain 529 refunds/rollovers and conservation-donation adjustments. Subtractions include qualifying U.S. obligation interest, qualifying railroad benefits and military/tribal income under their conditions. Do not assume every federal-exempt bond is exempt in NM. Sources: [PIT-ADJ lines 1 to 13 and military sections](https://realfile.tax.newmexico.gov/2025pit-adj-ins.pdf).
 3. Apply the federal deduction and state/local-tax add-back using the PIT-1 worksheet. Evaluate the limited dependent deduction, low/middle-income exemption and age/blindness table from the instructions. For the age/blindness table, the top exemption of USD 8,000 applies at AGI through USD 30,000 joint/HOH/surviving spouse, USD 18,000 single or USD 15,000 separate; subsequent bands reduce it by USD 1,000 each, ending at the ceilings in the table above. Source: [PIT-1 lines 10 to 15](https://realfile.tax.newmexico.gov/2025pit-1-ins.pdf); [Table 1](https://realfile.tax.newmexico.gov/2025pit-adj-ins.pdf).
-4. Apply Social Security exclusion only within the AGI ceiling and only for benefits in federal AGI. The old unconditional full exemption was wrong for over-ceiling taxpayers. Do not deduct the same income twice through competing exemptions. Source: [PIT-ADJ line 25](https://realfile.tax.newmexico.gov/2025pit-adj-ins.pdf).
+4. Check the threshold conflict below. Limit any Social Security exclusion to benefits included in federal AGI and confirm the applicable AGI ceiling first. The old unconditional full exemption was wrong for over-ceiling taxpayers. Do not deduct the same income twice through competing exemptions. Source: [PIT-ADJ line 25](https://realfile.tax.newmexico.gov/2025pit-adj-ins.pdf).
 5. The verified PIT-1 mapping is line 9 federal AGI, line 10 state/local-tax deduction add-back, line 11 PIT-ADJ additions, line 12 federal standard/itemized deduction, line 13 certain-dependent deduction, line 14 low/middle exemption, line 15 PIT-ADJ deductions/exemptions, line 17 NM taxable income and line 18 tax. PIT-B filers compute apportioned/allocated tax through that schedule. Final 2026 line numbers require checking. Source: [PIT-1 line instructions](https://realfile.tax.newmexico.gov/2025pit-1-ins.pdf).
 6. Apply properly supported credits/rebates: other-state tax credit is considered on line 20, nonrefundable business credits via PIT-CR, and refundable credits/rebates follow their own schedules, including PIT-RC. WFTC is not simply an automatic 25% payment to everyone with self-employment income: establish federal EIC eligibility/adjustments. Subtract withholding from W-2/1099 and PIT-ES payments to determine balance/refund. Source: [PIT-1 lines 20 to 30 and WFTC instructions](https://realfile.tax.newmexico.gov/2025pit-1-ins.pdf).
 7. Reconcile GRT paid and passed on with business books. GRT is a separate gross-receipts tax, not an income-tax credit; federal business expense treatment belongs to the Schedule C working paper. Current GRT figures and sourcing have one home in `nm-sales-tax`.
@@ -90,6 +92,7 @@ The following ancillary values are verified for the **2025-2026 filing cycle**, 
 
 | Situation | Treatment |
 |---|---|
+| Social Security at the exact AGI ceiling | Hold the exclusion decision pending the operative statutory text and final instructions. See case 2. |
 | Social Security above AGI ceiling | Do not take the special exclusion merely because the benefit is Social Security |
 | Community property and separate returns | Allocate income and payments under applicable community-property rules; obtain both spouses' records |
 | Part-year/nonresident or resident out-of-state income | Determine PIT-B need and allocation; do not apply resident computation without adjustment |
@@ -115,7 +118,11 @@ expected:
   refund: 89
 ```
 
-**Case 2, filing-cycle eligibility decision.** Invented single retiree has federal AGI USD 100,000 including USD 20,000 federally taxable Social Security. Under verified 2025-2026 filing-cycle rules, the AGI ceiling is inclusive, so the USD 20,000 exclusion can apply. Compare a second otherwise identical case with AGI USD 100,001: the specific exclusion is unavailable. Before other deductions, the respective bases are USD 80,000 and USD 100,001, a USD 20,001 difference. This demonstrates the eligibility cliff, not final tax; confirm final 2026 ancillary rules before using for a 2026 filing.
+**Case 2, filing-cycle eligibility decision.** A single retiree has federal AGI of USD 100,000 including USD 20,000 of federally taxable Social Security. Compare an otherwise identical return at USD 100,001 of AGI.
+
+The [January filing announcement, p. 2](https://www.tax.newmexico.gov/wp-content/uploads/2026/01/20260112_New-Mexico-to-begin-accepting-electronic-income-tax-returns-Jan.-16_Final.pdf) uses a strict threshold. The [Taxation and Revenue Department’s February analysis, p. 1](https://www.nmlegis.gov/Sessions/26%20Regular/AgencyAnalysis/HB0092_333.pdf) and the [Aging and Long-Term Services Department’s January analysis, p. 2](https://www.nmlegis.gov/Sessions/26%20Regular/AgencyAnalysis/HB0092_624.pdf) describe the existing limits under NMSA § 7-2-5.14 as inclusive. These analyses describe a proposal separately. Do not apply its proposed expansion for 2026 or 2027 on that evidence.
+
+**Conditional arithmetic only.** Under the inclusive reading, the first base before other deductions is USD 100,000 − USD 20,000 = USD 80,000. The second is USD 100,001, a difference of USD 20,001. Under the strict reading neither qualifies, so the bases are USD 100,000 and USD 100,001, a difference of USD 1. The check below tests only the inclusive assumption. Neither calculation settles eligibility or final tax.
 
 ```oa-check
 name: New Mexico Social Security exclusion eligibility boundary
@@ -154,8 +161,11 @@ PIT-ES estimated installments use 15 April, 15 June, 15 September and 15 January
 
 | Source and scope actually read | URL | Read on |
 |---|---|---|
+| TRD 2025 tax season, TAP and filing deadline p. 1, WFTC and Social Security summary p. 2 | https://www.tax.newmexico.gov/wp-content/uploads/2026/01/20260112_New-Mexico-to-begin-accepting-electronic-income-tax-returns-Jan.-16_Final.pdf | 2026-12-20 |
+| TRD, HB 92 analysis, February 1, p. 1. Existing limits only | https://www.nmlegis.gov/Sessions/26%20Regular/AgencyAnalysis/HB0092_333.pdf | 2026-12-20 |
+| Aging and Long-Term Services, HB 92 analysis, January 21, p. 2. Existing limits only | https://www.nmlegis.gov/Sessions/26%20Regular/AgencyAnalysis/HB0092_624.pdf | 2026-12-20 |
 | Enacted HB252, 2024. Read section 5 / NMSA 7-2-7, pages 16 to 18, all three rate schedules; section 10 corporation rate; sections 42/43 applicability from 2025 onward. Read through official web PDF after direct fetch refused. | https://www.nmlegis.gov/Sessions/24%20Regular/final/HB0252.pdf | 2026-11-13 |
 | 2025 PIT-1 instructions. Read filing/residency, PIT-B requirement, estimates, penalties, lines 9 to 30, low/middle worksheet and WFTC. 2025-2026 filing cycle. | https://realfile.tax.newmexico.gov/2025pit-1-ins.pdf | 2026-11-13 |
 | 2025 PIT-ADJ instructions. Read additions, loss adjustments, U.S. obligation interest, age/blind Table 1, military retirement and Social Security Table 2. 2025-2026 filing cycle. | https://realfile.tax.newmexico.gov/2025pit-adj-ins.pdf | 2026-11-13 |
 
-Not yet confirmed: final 2026 PIT-1/PIT-ADJ/PIT-B/PIT-CR/PIT-RC and their line numbers; later 2026 conformity changes to deductions/exemptions/credits, including final low/middle, age/blind, WFTC and military-retirement instructions; 2026 variable interest rate; old no-local-income-tax assertion; detailed technology-jobs/angel credit conditions. Old federal standard-deduction dollar figures were unsourced and are replaced by the federal-owner link; old unconditional Social Security exemption and reversed age-exemption AGI thresholds are corrected above. The old local GRT ranges and rates now route to `nm-sales-tax`. EY is not an authoritative source and is replaced by enacted HB252 and TRD publications.
+Not yet confirmed: treatment at the exact Social Security AGI ceiling, final 2026 PIT-1/PIT-ADJ/PIT-B/PIT-CR/PIT-RC and their line numbers; later 2026 conformity changes to deductions/exemptions/credits, including final low/middle, age/blind, WFTC and military-retirement instructions; 2026 variable interest rate; old no-local-income-tax assertion; detailed technology-jobs/angel credit conditions. Old federal standard-deduction dollar figures were unsourced and are replaced by the federal-owner link; old unconditional Social Security exemption and reversed age-exemption AGI thresholds are corrected above. The old local GRT ranges and rates now route to `nm-sales-tax`. EY is not an authoritative source and is replaced by enacted HB252 and TRD publications.
