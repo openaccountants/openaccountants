@@ -16,7 +16,7 @@ type: computation
 
 This skill covers what an employer in Austria withholds and pays on wages each month, and what it costs on top of gross pay. It links to the other Austria skills and does not repeat them: `at-income-tax` (the tariff, the credits, Werbungskosten, the Pendlerpauschale amounts and the employee's own return), `at-svs-contributions` (social insurance of the self-employed), `at-cross-border` (residence, non-residents, the A1 certificate) and `at-corporate-income-tax`.
 
-Use the 2026 figures for 2026 payroll. The separately dated rules for other years apply only to the periods specified. The examples use the 2026 ÖGK and Dachverband contribution tables.
+Use the 2026 figures for 2026 payroll. The separately dated rules for other years apply only to the periods specified. The examples use the 2026 ÖGK contribution tables. The ordinary rates assume liability for each listed component. Check the [insolvency surcharge exceptions](https://www.sozialversicherung.gv.at/cdscontent/?contentid=10007.904909) separately, especially for older employees and apprentices.
 
 ## Who this applies to
 
@@ -38,17 +38,17 @@ Use the 2026 figures for 2026 payroll. The separately dated rules for other year
 | 13th and 14th salary (sonstige Bezüge within the Jahressechstel): first EUR 620 | 0% | 2026 | https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004570&Paragraf=67 |
 | Next EUR 24,380 / next EUR 25,000 / next EUR 33,333 | 6% / 27% / 35.75% | 2026 | same |
 | Freigrenze: fixed rates not used if the Jahressechstel is at most | EUR 2,615 | 2026 | same |
-| Social insurance, employee share, salaried and wage-earning staff outside Vienna | 18.07% (health 3.87, pension 10.25, unemployment 2.95, AK levy 0.50, WBF 0.50) | 2026 | https://www.sozialversicherung.at/cdscontent/load?contentid=10008.806858 |
-| Social insurance, employer share, outside Vienna | 20.98% (health 3.78, accident 1.10, pension 12.55, unemployment 2.95, IESG 0.10, WBF 0.50) | 2026 | same |
-| Wohnbauförderungsbeitrag (WBF) in Vienna | 1.5% (0.75% each side) | from 1 January 2026 | same |
-| Ordinary employee share on special payments at the full unemployment rate, excluding AK levy and WBF | Health 3.87% plus pension 10.25% and half of 5.9% unemployment | 2026 | [ASVG § 51(3)](https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10008147&Paragraf=51), [§ 54](https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10008147&Paragraf=54) and [AMPFG § 2(1)–(3)](https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&Gesetzesnummer=10008903&Paragraf=2&Uebergangsrecht=) |
-| Employer share on special payments (no WBF) | 20.48% | 2026 | https://www.sozialversicherung.at/cdscontent/load?contentid=10008.806858 |
-| Employee unemployment share for low pay: base up to EUR 2,225 / to 2,427 / to 2,630 / above | 0% / 1% / 2% / 2.95% | 2026 | https://www.gesundheitskasse.at/cdscontent/load?contentid=10008.784766&version=1752580359 |
+| Current pay outside Vienna, ordinary employee at the full unemployment rate | 18.07% (health 3.87%, pension 10.25%, unemployment 2.95%, AK levy 0.50%, WBF 0.50%) | 2026 | https://www.sozialversicherung.gv.at/cdscontent/?contentid=10007.870462 |
+| Current pay outside Vienna, employer including occupational provision when the bases match | 22.51% (health 3.78%, accident 1.10%, pension 12.55%, unemployment 2.95%, IESG 0.10%, WBF 0.50%, MV 1.53%) | 2026 | https://www.sozialversicherung.gv.at/cdscontent/?contentid=10007.870462 |
+| Wohnbauförderungsbeitrag (WBF) in Vienna | 1.5% (0.75% each side) | from 1 January 2026 | [Vienna amendment](https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_WI_20251223_73/LGBLA_WI_20251223_73.html), [equal employer share](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20010012) and [ÖGK](https://www.sozialversicherung.gv.at/cdscontent/?contentid=10007.907722&portal=oegkdgportal) |
+| Ordinary employee share on special payments at the full unemployment rate, excluding AK levy and WBF | Health 3.87% plus pension 10.25% and 2.95% unemployment | 2026 | [ÖGK](https://www.sozialversicherung.gv.at/cdscontent/?contentid=10007.870462), [ASVG § 54](https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10008147&Paragraf=54) and [ÖGK unemployment rates](https://www.sozialversicherung.gv.at/cdscontent/?contentid=10007.904620) |
+| Employer share on special payments, excluding WBF and paid separately from MV | Health 3.78%, accident 1.10%, pension 12.55%, unemployment 2.95%, IESG 0.10% | 2026 | [ÖGK rates](https://www.sozialversicherung.gv.at/cdscontent/?contentid=10007.870462) and [surcharge base](https://www.sozialversicherung.gv.at/cdscontent/?contentid=10007.904909) |
+| Ordinary employee unemployment share for low pay: base up to EUR 2,225 / to 2,427 / to 2,630 / above | 0% / 1% / 2% / 2.95% | 2026 | https://www.sozialversicherung.gv.at/cdscontent/?contentid=10007.904620 |
 | Höchstbeitragsgrundlage (maximum contribution base), current pay | EUR 6,930 a month (EUR 231 a day) | 2026 | https://www.gesundheitskasse.at/cdscontent/load?contentid=10008.784766&version=1752580359 |
 | Höchstbeitragsgrundlage, special payments | EUR 13,860 a year | 2026 | same |
 | Geringfügigkeitsgrenze (marginal-employment limit) | EUR 551.10 a month (not indexed for 2026) | 2026 | same |
 | Employer accident insurance for marginal employees | 1.1% | 2026 | https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10008147&Paragraf=53a |
-| Dienstgeberabgabe (federal) on marginal employees, if their pay in the month totals more than EUR 826.65 | 19.4% | 2026 | https://www.sozialversicherung.at/cdscontent/load?contentid=10008.806858 (rate) and https://www.gesundheitskasse.at/cdscontent/load?contentid=10008.784766&version=1752580359 (EUR 826.65) |
+| Federal levy on marginal employment when aggregate ordinary monthly bases exceed EUR 826.65 | 19.4% on the full covered pay including special payments | 2026 | [DAG § 1](https://ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20002728) and [ÖGK threshold](https://www.sozialversicherung.gv.at/cdscontent/?contentid=10007.907722&portal=oegkdgportal) |
 | Mitarbeitervorsorge (MV, also BV), employer, no cap and no floor | 1.53% of pay including special payments | 2026 | https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20002088&Paragraf=6 |
 | Dienstgeberbeitrag (DB) to the family fund | 3.7% (2.7% from 2028) | 2025 to 2027 | https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10008220&Paragraf=41 |
 | Zuschlag zum DB (DZ), WKO members only: Burgenland 0.40, Kärnten 0.37, Niederösterreich 0.33, Oberösterreich 0.31, Salzburg 0.35, Steiermark 0.34, Tirol 0.39, Vorarlberg 0.33, Wien 0.36 | % of the DB base | 2026 | https://www.wko.at/lohnverrechnung/zuschlag-dienstgeberbeitrag |
@@ -66,7 +66,7 @@ Use the 2026 figures for 2026 payroll. The separately dated rules for other year
 | Settlement on leaving for periods covered by a BV-Kasse | up to EUR 7,500 at 6% | 2026 | same |
 | Social-plan payments on leaving (§ 67(8)(f)) | up to EUR 22,000 at half the rate that results when the payment is spread evenly over the months of the year | 2026 | same |
 
-**How to calculate the 2026 amounts.** In Vienna replace the 0.50% housing contribution with 0.75% on each side. At the full unemployment rate the employee pays 18.07% − 0.50% + 0.75% = 18.32% and the employer pays 20.98% − 0.50% + 0.75% = 21.23%. For ordinary staff, when the special payment itself attracts the full unemployment contribution, the employee rate on that payment is 3.87% + 10.25% + 5.90% ÷ 2 = 17.07%. The [general health insurance base](https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10008147&Paragraf=44) excludes special payments. Both the [housing contribution](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20010012) and the [AK levy](https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-05-02&Gesetzesnummer=10008787&Paragraf=61&Uebergangsrecht=) use that general base.
+**How to calculate the 2026 amounts.** Use the combined employer rate only where MV is payable and both bases coincide. Calculate MV separately above the social insurance cap or in an exempt first month. The employer examples show MV separately. Subtract it once from the ordinary employer total outside Vienna, giving 22.51% − 1.53% = 20.98%. On special payments, removing the 0.50% WBF leaves 20.48%. In Vienna replace the 0.50% housing contribution with 0.75% on each side. At the full unemployment rate the employee pays 18.07% − 0.50% + 0.75% = 18.32% and the employer pays 20.98% − 0.50% + 0.75% = 21.23%. For ordinary staff, when the special payment itself attracts the full unemployment contribution, the employee rate on that payment is 3.87% + 10.25% + 5.90% ÷ 2 = 17.07%. The [general health insurance base](https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10008147&Paragraf=44) excludes special payments. Both the [housing contribution](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20010012) and the [AK levy](https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-05-02&Gesetzesnummer=10008787&Paragraf=61&Uebergangsrecht=) use that general base.
 
 For the § 67(6) quarter-pay ceiling and the § 67(8)(a)–(b) one-fifth ceiling, nine times the [monthly maximum](https://www.gesundheitskasse.at/cdscontent/load?contentid=10008.784766&version=1752580359) is 9 × EUR 6,930 = EUR 62,370. One fifth of that cap is EUR 12,474. Apply the conditions and exceptions under “Termination payments” below.
 
@@ -77,6 +77,12 @@ The BMF deadlines page gives the same DB rate (3.7%) and DZ range (0.31% to 0.4%
 - The first five annual § 33 tariff thresholds rise to EUR 13,846, 22,491, 37,285, 71,960 and 107,236.
 - Under § 33(5), the ordinary Verkehrsabsetzbetrag is EUR 508. Where the employee qualifies for the increased credit, it is EUR 873 up to EUR 15,411 of income and tapers to EUR 508 at EUR 16,420.
 - For § 67(1) bonus withholding and the § 41(4) second-sentence assessment test below, replace the EUR 2,615 threshold with EUR 2,675. Check the social insurance tables for the actual pay period separately.
+
+**Federal levy on marginal employment.** For the ASVG employees covered by [DAG § 1(1) and (3)](https://ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20002728), compare the sum of their monthly general contribution bases, excluding special payments, with 1.5 times the marginal limit. In 2026 that is 1.5 × EUR 551.10 = EUR 826.65. At equality the levy does not apply. Above the threshold, include special payments and charge the levy on all covered pay. [BGBl. I 73/2026, items 1–3](https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2026_I_73/BGBLA_2026_I_73.html) raises the rate from 19.4% to 23% on 1 January 2027 and sets 21% from 1 January 2030. The [2027 indexation freeze under ASVG § 824(2a)](https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2026_I_62/BGBLA_2026_I_62.html) keeps the marginal limit at EUR 551.10 and the levy threshold at EUR 826.65 in 2027. This is separate from the Vienna levy.
+
+**Older employees.** The DB wage exclusion starts in the month after the employee turns 60 and continues through 2027. [Article 1 of BGBl. I 62/2026](https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2026_I_62/BGBLA_2026_I_62.html) repeals that exclusion from 1 January 2028.
+
+For unemployment insurance, apply [AlVG § 1(2)(e)](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10008407) for the relevant period. Through 2026 its age test uses one year after the statutory minimum age for a corridor pension. Its separate eligibility test excludes that pension. From 1 January 2027 [article 68](https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2026_I_62/BGBLA_2026_I_62.html) removes both the age-only test and that carve-out. Check whether a benefit under § 22(1) has been awarded or its conditions are met. The exemption applies from the start of the following month. Confirm pension eligibility and any transitional benefit rights separately.
 
 **Low-pay unemployment insurance in 2027.** Establish when the employment began and confirm the applicable band for the pay period. The general reduction under § 2a expires at the end of 2026. [AMPFG § 11(6), inserted by article 66 of BGBl. I 62/2026](https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2026_I_62/BGBLA_2026_I_62.html), preserves § 2a(1)–(4) and (7) with these changes.
 
@@ -107,11 +113,11 @@ For apprentices in either group, the employee unemployment contribution cannot e
 
 **Social insurance base (ASVG §§ 44, 45, 49, 54).** Contributions are due on all pay (Entgelt) up to the maximum base: EUR 6,930 a month for current pay and EUR 13,860 a year for special payments. For ordinary staff, special payments carry no AK levy or WBF. For employees who belong to the agricultural workers’ chamber in Kärnten, the separate [Landarbeiterkammer levy under § 34](https://ris.bka.gv.at/eli/lgbl/KA/1979/2/P34/LKT40009393) follows the health insurance base. Under [ASVG § 54(1)](https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10008147&Paragraf=54) and [§ 45(1)–(2)](https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10008147&Paragraf=45), the annual special-payment cap for each employment in 2026 is 60 × [EUR 231](https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2025_II_263/BGBLA_2025_II_263.html) = EUR 13,860.
 
-**Low-pay example pending verification.** ÖGK DGservice 4/2025, p. 12 describes testing current pay and special payments separately for each contribution period. With separate tests under the 2026 bands, EUR 2,450 of current pay falls in the 2% band and a EUR 2,380 special payment in the 1% band. Do not use this split to run payroll until the separate tests are confirmed.
+**Low pay in 2026.** [ÖGK’s employee unemployment contribution rules](https://www.sozialversicherung.gv.at/cdscontent/?contentid=10007.904620) require separate tests for current pay and special payments in each contribution period. Use actual gross pay before applying the contribution cap. Do not combine the two amounts, average across months or add pay from another employment. In the same month, EUR 2,450 current pay attracts 2% and a EUR 2,380 special payment attracts 1%. The employer’s unemployment rate stays at 2.95%.
 
 The MV contribution of 1.53% has no cap and no floor; §6 requires the actual contribution period. Its first month is generally free, but a return to the same employer within twelve months starts contributions on the first day. Do not apply a fresh free month automatically.
 
-**Base for DB, DZ and Kommunalsteuer.** All wages paid in the month, current and special payments alike, with no maximum base (FLAG § 41(3); KommStG § 5). Pensions, the termination payments named in § 67(3) and (6), wages of disabled employees protected by law, and wages of employees from the month after they turn 60 are left out of the DB base (FLAG § 41(4)). Kommunalsteuer is owed to the municipality where the establishment is (KommStG § 5(1)). DZ is owed only by members of the Wirtschaftskammer (WKO).
+**Base for DB, DZ and Kommunalsteuer.** All wages paid in the month, current and special payments alike, with no maximum base (FLAG § 41(3); KommStG § 5). Pensions, the termination payments named in § 67(3) and (6), wages of disabled employees protected by law, and through 2027, wages of employees from the month after they turn 60 are left out of the DB base (FLAG § 41(4)). Kommunalsteuer is owed to the municipality where the establishment is (KommStG § 5(1)). DZ is owed only by members of the Wirtschaftskammer (WKO).
 
 **Supplements for overtime, night, Sunday and holiday work, and SEG-Zulagen (EStG § 68).**
 
@@ -353,7 +359,9 @@ This calculation uses percentage points for rates and euros for caps. The specia
 name: Vienna current pay, employee bonus rate and termination ceilings (2026)
 inputs:
   employee_rate: 18.07
-  employer_rate: 20.98
+  total_including_mv: 22.51
+  mv_rate: 1.53
+  marginal_limit: 551.10
   standard_wbf: 0.50
   vienna_wbf: 0.75
   health: 3.87
@@ -362,6 +370,8 @@ inputs:
   monthly_max: 6930
   daily_max: 231
 steps:
+  - employer_rate: round(total_including_mv - mv_rate, 2)
+  - levy_threshold: round(marginal_limit * 1.5, 2)
   - vienna_employee: round(employee_rate - standard_wbf + vienna_wbf, 2)
   - vienna_employer: round(employer_rate - standard_wbf + vienna_wbf, 2)
   - special_employer: round(employer_rate - standard_wbf, 2)
@@ -370,6 +380,8 @@ steps:
   - notice_max: severance_max / 5
   - annual_special_max: daily_max * 60
 expected:
+  employer_rate: 20.98
+  levy_threshold: 826.65
   vienna_employee: 18.32
   vienna_employer: 21.23
   special_employee: 17.07
@@ -384,7 +396,7 @@ expected:
 1. Where is each establishment, which municipality, and which Land? (Kommunalsteuer goes to the municipality; DZ, the Vienna WBF and the Vienna Dienstgeberabgabe depend on the Land.)
 2. Is the employer a member of the Wirtschaftskammer, and does it have a permanent establishment in Austria? (DZ; whether wage tax must be withheld at all.)
 3. Which collective agreement applies, and how many special payments does it give, and when? (13th and 14th salary, the Jahressechstel.)
-4. For each employee: salaried or wage-earning, apprentice, marginal, or free service contractor; age (60 or over drops out of the DB base); start date and any previous employment with this employer within twelve months (MV may apply from day one).
+4. For each employee: salaried or wage-earning, apprentice, marginal, or free service contractor; birth date and pay period for the DB age rule; start date and any previous employment with this employer within twelve months (MV may apply from day one).
 5. Has the employee claimed a Pendlerpauschale (form L 34 EDV), the Familienbonus Plus or a sole-earner credit with you?
 6. Does anyone work abroad or come from abroad, and is there an A1 certificate?
 7. For overtime: which divisor and which overtime and night rules does the collective agreement set, and are overtime hours recorded hour by hour? (The basic hourly pay, which hours fall in the EUR 400 pot and which in the EUR 170 pot.)
@@ -419,8 +431,10 @@ The table records the October payroll review and subsequent targeted reads. The 
 | BMSVG § 6 (MV 1.53%) | https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20002088&Paragraf=6 | 2026-10-23 |
 | BAO § 217 (late-payment surcharges) | https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10003940&Paragraf=217 | 2026-10-23 |
 | ÖGK, Sozialversicherungswerte für 2026 (employer information sheet) | https://www.gesundheitskasse.at/cdscontent/load?contentid=10008.784766&version=1752580359 | 2026-10-23 |
-| Dachverband, Beitragsrechtliche Werte in der Sozialversicherung 2026 | https://www.sozialversicherung.at/cdscontent/load?contentid=10008.806858 | 2026-10-23 |
-| ÖGK DGservice 4/2025, p. 12, separate tests for current and special pay | https://www.gesundheitskasse.at/cdscontent/load?amp%3Bversion=1767351287&contentid=10008.801072 | 2026-12-20 |
+| ÖGK, employee and employer breakdown including MV | https://www.sozialversicherung.gv.at/cdscontent/?contentid=10007.870462 | 2026-12-20 |
+| ÖGK, contribution limits, levies and Vienna housing contribution | https://www.sozialversicherung.gv.at/cdscontent/?contentid=10007.907722&portal=oegkdgportal | 2026-12-20 |
+| Federal marginal-employment levy amendment | https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2026_I_73/BGBLA_2026_I_73.html | 2026-12-20 |
+| ÖGK, low-pay rates and separate bases | https://www.sozialversicherung.gv.at/cdscontent/?contentid=10007.904620 | 2026-12-20 |
 | ASVG § 111, registration offences and inspectors | https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10008147&Paragraf=111 | 2026-12-20 |
 | ASVG § 113, inspection surcharge | https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10008147&Paragraf=113 | 2026-12-20 |
 | ASVG § 114, reporting and 2026 revaluation notes | https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10008147&Paragraf=114 | 2026-12-20 |
