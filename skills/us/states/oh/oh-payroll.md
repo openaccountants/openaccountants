@@ -99,6 +99,19 @@ Out of scope, and where it goes:
 
 **UI for 2027.** The [ODJFS 2027 schedule](https://dam.assets.ohio.gov/image/upload/v1794242627/jfs.ohio.gov/ouio/uctax/2027RateDetails.pdf) lists the computation period ending 30 June 2026 and a $9,000 taxable wage base. Both voluntary contributions and joint account applications have a 31 December 2026 deadline. Verify eligibility and any transfer terms separately.
 
+**Before paying extra for 2027.** Under [R.C. 4141.24(B)](https://codes.ohio.gov/assets/laws/revised-code/authenticated/41/4141/4141.24/9-17-2026/4141.24-9-17-2026.pdf), the director must receive the voluntary contribution by 31 December 2026 for it to count at the computation date. Once accepted, none of it is refundable. Check the director’s requirements first.
+
+**Common rate for 2027.** Under [Ohio Admin. Code 4141-15-05(A)–(B)](https://codes.ohio.gov/assets/laws/administrative-code/authenticated/4141/0/15/4141-15-05_20250905.pdf), each employer must be covered on 1 January 2027, qualify for an experience rate independently and have a positive account balance. The same owners must control more than 50% of each employer by the applicable measure. Exactly 50% fails.
+
+- Apply in writing by 31 December 2026. Include all applicants’ names and unemployment account numbers and explain common ownership. Each employer’s authorised representative signs its request or the joint application. Keep separate accounts and contribution reports.
+- Recheck eligibility each year. Under [paragraphs (D)–(F)](https://codes.ohio.gov/assets/laws/administrative-code/authenticated/4141/0/15/4141-15-05_20250905.pdf), membership cannot overlap. If a sale or reorganisation changes a member’s status, it loses the common rate on the effective date. The remaining members continue through year-end, subject to separate termination rules, including for noncompliance. Refer changes and actual rate assignments.
+
+**Business transfers from 17 September 2026.** Check [R.C. 4141.24(F)–(G)](https://codes.ohio.gov/assets/laws/revised-code/authenticated/41/4141/4141.24/9-17-2026/4141.24-9-17-2026.pdf) and the [mandatory transfer rule](https://codes.ohio.gov/assets/laws/administrative-code/authenticated/4141/0/17/4141-17-02_20240721.pdf). Use the law then in force for earlier transfers. Section 4141.24(G) overrides the ordinary rules in (F). Check (G)(2) and §4141.48 before assuming any transfer of experience, even for the entire business. A transfer of the entire Ohio business of a liable employer makes the buyer a successor by law, including account resources and liabilities. For substantially all or a clearly separable, identifiable portion, check the director’s approval of a completed succession application. Test mandatory transfers first.
+
+- For an ordinary 2026 transfer, an [already covered successor](https://codes.ohio.gov/assets/laws/administrative-code/authenticated/4141/0/15/4141-15-01_20190725.pdf) keeps its rate for 2026 as far as the predecessor’s experience is concerned. Combined experience applies from 2027. A [previously uncovered successor](https://codes.ohio.gov/assets/laws/administrative-code/authenticated/4141/0/15/4141-15-03_20190725.pdf) goes through R.C. 4141.25(A). Obtain its assigned rate. Both rules have exceptions under R.C. 4141.24(G) and 4141.48.
+- If both employers have substantially common ownership, management or control at transfer, the attributable experience moves and both rates are recalculated from the transfer date. A [partial transfer under that common ownership, management or control test](https://codes.ohio.gov/assets/laws/administrative-code/authenticated/4141/0/17/4141-17-02_20240721.pdf) also carries attributable outstanding debt. If the buyer was not an employer and the director finds the acquisition was solely or primarily to get a lower contribution rate, experience does not transfer and the applicable new-employer rate applies. [R.C. 4141.24(G)](https://codes.ohio.gov/assets/laws/revised-code/authenticated/41/4141/4141.24/9-17-2026/4141.24-9-17-2026.pdf)
+- Refer special determinations and verify the treatment of each worker’s prior wages separately. These account rules alone do not decide how much of the wage base remains.
+
 | Employer type | 2026 including the fee | 2027 including the fee |
 | --- | --- | --- |
 | New business outside construction | 2.85% | 2.85% |
@@ -192,7 +205,7 @@ expected:
 - **School district rates and SD 101 / SD 141 detail:** take the rate from the Department's 2026 school district list for the district number on the IT 4; do not guess.
 - **Workers' compensation:** Ohio coverage is through the Ohio Bureau of Workers' Compensation; refer premium questions there.
 - **Worker classification disputes**, successor-employer rate transfers, SUTA dumping, reimbursing (non-profit) employers, joint accounts, and assessments or appeals.
-- **Gaming and sports betting withholding.** Refer to the applicable rules. The previously quoted 2.75% proprietor rate is unverified.
+- **Casino and sports gaming.** Where the winnings require reporting under IRC §6041, [R.C. 5747.063(A)(1), (F)](https://codes.ohio.gov/assets/laws/revised-code/authenticated/57/5747/5747.063/9-30-2025/5747.063-9-30-2025.pdf) requires the casino operator or sports gaming proprietor to withhold 2.75% of the amount won from 2026 onward. The rate after the amendment’s 30 September 2025 effective date through year-end was 3.125%. For lottery sports wagers through a terminal under §3770.24(B)(3), the state lottery commission handles withholding under §5747.062 instead. Refer reporting thresholds, municipal duties and filing. Do not apply this rate to wages.
 
 ## Filing and payment
 
@@ -227,6 +240,12 @@ For the annual withholding deadline, 31 January 2027 falls on Sunday. [Ohio Revi
 
 | Source | URL | Read on |
 | --- | --- | --- |
+| R.C. 5747.063(A)(1), (F), gaming withholding conditions | https://codes.ohio.gov/assets/laws/revised-code/authenticated/57/5747/5747.063/9-30-2025/5747.063-9-30-2025.pdf | 2026-12-21 |
+| R.C. 4141.24(B), (F)–(G), voluntary payments and succession | https://codes.ohio.gov/assets/laws/revised-code/authenticated/41/4141/4141.24/9-17-2026/4141.24-9-17-2026.pdf | 2026-12-21 |
+| Ohio Admin. Code 4141-17-02(A)–(B), mandatory transfers | https://codes.ohio.gov/assets/laws/administrative-code/authenticated/4141/0/17/4141-17-02_20240721.pdf | 2026-12-21 |
+| Ohio Admin. Code 4141-15-03, previously uncovered successor | https://codes.ohio.gov/assets/laws/administrative-code/authenticated/4141/0/15/4141-15-03_20190725.pdf | 2026-12-21 |
+| Ohio Admin. Code 4141-15-01, existing employer | https://codes.ohio.gov/assets/laws/administrative-code/authenticated/4141/0/15/4141-15-01_20190725.pdf | 2026-12-21 |
+| Ohio Admin. Code 4141-15-05(A)–(B), (D)–(F), common rate | https://codes.ohio.gov/assets/laws/administrative-code/authenticated/4141/0/15/4141-15-05_20250905.pdf | 2026-12-21 |
 | Ohio Department of Taxation, 2026 employer and school district withholding guidelines, pp. 1–4 | https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/employer_withholding/2025-2026%20NYP%20Updates/2026_OH_Employer_School_District_Withholding_Tax_Filing_Guidelines.pdf | 2026-12-20 |
 | Ohio Small Business Tax Guide, quarterly UI and frequency comparison, pp. 4, 9–10 | https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/documents/Small_Business_Tax_Guide_2026.pdf | 2026-12-20 |
 | ODJFS, 2027 Rate Details, classes 1–43 and calendar | https://dam.assets.ohio.gov/image/upload/v1794242627/jfs.ohio.gov/ouio/uctax/2027RateDetails.pdf | 2026-12-20 |
@@ -237,4 +256,4 @@ For the annual withholding deadline, 31 January 2027 falls on Sunday. [Ohio Revi
 
 | ODJFS, 2026 Rate Details. Read for the 0.15% technology and customer service fee, new employer 2.7% and construction 5.7% before the fee, taxable wage base $9,000 and the 31 December 2025 voluntary contribution date. | https://dam.assets.ohio.gov/image/upload/jfs.ohio.gov/ouio/uctax/2026RateDetails.pdf | 2026-12-20 |
 
-Not yet confirmed: the previously quoted 2.75% supplemental rate and combined-payment approach remain on hold. Verify UI coverage thresholds under R.C. 4141.01, registration deadline, wage exclusions and transfers, experience qualification, electronic and nil returns, actual quarterly deadlines including calendar adjustments, penalties and relief. Also verify the withholding boundary conflicts, exact SD 101 payment dates, supplemental and gaming rules and municipal obligations. Do not apply the 2026 interest rate or wage tables automatically to 2027.
+Not yet confirmed: the previously quoted 2.75% supplemental rate and combined-payment approach remain on hold. Verify UI coverage thresholds under R.C. 4141.01, registration deadline, wage exclusions and transfers, experience qualification, electronic and nil returns, actual quarterly deadlines including calendar adjustments, penalties and relief. Also verify the withholding boundary conflicts, exact SD 101 payment dates, supplemental pay, federal gaming triggers and municipal obligations. Do not apply the 2026 interest rate or wage tables automatically to 2027.
