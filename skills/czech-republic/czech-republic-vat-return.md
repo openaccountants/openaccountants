@@ -184,11 +184,16 @@ For ordinary 2026 VAT arrears, calculate interest daily using a 365-day year. Un
 **Unreliable payer (nespolehlivý plátce, VAT Act § 106a).** The tax office declares a payer unreliable for a serious breach of its duties, and the status is published in the VAT register. Consequences:
 
 - The payer files monthly. A quarterly payer switches to monthly from the next quarter (§ 99a(4)).
-- A customer that receives a supply from a payer published as unreliable is presumed to have known the tax would not be paid and so is **liable for the supplier's unpaid VAT** unless it rebuts that presumption (§ 109(1), (2)(a)). The same presumption applies if the customer pays to a bank account the tax office has not published for that supplier (§ 109(2)(c)(2)), pays in a virtual asset, pays a price obviously out of line with the market without economic reason, or pays cash above the cash-payment limit.
-- The customer can protect itself by paying the VAT part of the invoice directly to the supplier's tax office (§ 109a).
+- For § 109, first check whether a VAT payer received a taxable domestic supply from another VAT payer or paid for that supply. The [Finance Ministry’s 1 January 2026 summary, F.1.3.4](https://vlada.gov.cz/assets/Statni_sluzba/urednicka_zkouska/materialy_k_uz/zkusebni-otazky-a-odborna-literatura/UT_02-Dane_poplatky_a_JOPP_a_hazardni_hry_20260701.pdf) asks whether the recipient knew or should and could have known that the tax on that supply would intentionally go unpaid. It gives two examples of presumed knowledge, an unreliable supplier and payment in a virtual asset.
+- Before deciding liability for the supplier’s unpaid VAT, check the applicable timing, published status, evidence and any rebuttal under § 109(1)–(2). Refer any payment to an unpublished account (§ 109(2)(c)(2)), unexplained departure from market price or possible breach of the cash limit (§ 109(2)(c)(4)) for a separate statutory check. Do not decide liability from those facts alone.
 - A person declared unreliable cannot register voluntarily (§ 94a(1)).
 
 Check each supplier in the VAT register (Registr DPH) on the day of payment.
+
+**Paying VAT directly under § 109a.** Before paying, confirm that the procedure applies, how it affects liability and how to settle the invoice with the supplier. For an ordinary domestic recipient using a bank transfer, [GFŘ’s 2026 instructions, chapter V, pages 5–6](https://financnisprava.gov.cz/assets/cs/prilohy/d-placeni-dani/Jak_spravne_zaplatit_dan_FU_v_roce_2026.pdf) require enough information to match the tax, supplier, recipient and date.
+
+- For the VAT on that supply, check the supplier’s competent tax office and its account number. Use prefix 80039 and bank code 0710. Enter the core of the supplier’s DIČ as the variable symbol and the core of the customer’s DIČ as the specific symbol.
+- In the payment message, use the taxable supply date followed by -P (for example 18/03/2026-P) or the date the supplier received payment followed by -U (22/04/2026-U), as applicable. Refer authorised consignees of excise goods for their separate procedure.
 
 **If the authority demands the supplier’s tax from you.** From 1 January 2027, [GFŘ instruction 76196/26, articles 3–7 and 33](https://financnisprava.gov.cz/assets/cs/prilohy/d-jine/76196_26_MP_Ruceni_v_danovem_rizeni.pdf) sets out the general collection procedure. First verify the separate VAT grounds for liability and their scope. The instruction does not establish those grounds.
 
@@ -327,10 +332,12 @@ expected:
 | Read for the points the body cites to it: Finanční správa, VAT return form 25 5401, specimen no. 26 (English) | https://financnisprava.gov.cz/assets/tiskopisy/5401-A_26.pdf | 2026-11-14 |
 | Read for Control statement detail split: Finanční správa, Control Statement Guidelines, valid from 1 January 2024 | https://financnisprava.gov.cz/assets/cs/prilohy/d-seznam-dani/Control_Statement_Guidelines_20240101.pdf | 2026-11-14 |
 | Read for the points the body cites to it: Finanční správa, Kontrolní hlášení DPH | https://financnisprava.gov.cz/cs/dane/dane/dan-z-pridane-hodnoty/kontrolni-hlaseni-dph | 2026-11-14 |
+| Finance Ministry, fifth edition, F.1.3.4 p104, screening as at 1 January 2026 only | https://vlada.gov.cz/assets/Statni_sluzba/urednicka_zkouska/materialy_k_uz/zkusebni-otazky-a-odborna-literatura/UT_02-Dane_poplatky_a_JOPP_a_hazardni_hry_20260701.pdf | 2026-12-21 |
+| GFŘ, 2026 tax payment instructions, chapter V pp5–6, § 109a payment fields | https://financnisprava.gov.cz/assets/cs/prilohy/d-placeni-dani/Jak_spravne_zaplatit_dan_FU_v_roce_2026.pdf | 2026-12-21 |
 | Finanční správa, Registr DPH (unreliable payers and published accounts) | https://adisspr.mfcr.cz/dpr/DphReg | 2026-10-23 |
 
 Not yet confirmed:
 - The control statement guidelines read are the version valid from 1 January 2024; no later version was listed on the Financial Administration page on 23 October 2026. The CZK 10,000 split comes from those guidelines, not from the Act.
 - Do not carry the 2026 temporary domestic reverse charge into a 2027 calculation from this Guide. Check the operative text of Directive (EU) 2026/2653 and the Czech rules for the supply date.
-- The cash-payment limit that triggers recipient liability under § 109(2)(c)(4) is set in a separate act, which was not read.
+- The separate cash limit and its precise effect under § 109(2)(c)(4) remain unverified. Confirm the law on the transaction date before relying on any presumption or special payment.
 - The 1 January 2027 repo rate is unconfirmed. Verify each new half-year separately.
