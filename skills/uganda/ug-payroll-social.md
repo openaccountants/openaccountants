@@ -65,7 +65,9 @@ For the National Social Security Fund (NSSF), **every employer must register**, 
 
 Check the employee’s home council, exemption status, annual assessment and deductions to date. [URA](https://ura.go.ug/en/employment-income/) describes an annual local tax for employees above UGX 100,000 per month. [Kampala’s employee schedule, pp.1–2](https://kcca.go.ug/uploads/Local_Service_Tax_FAQs.pdf) uses monthly take-home salary after PAYE to select the annual band. Its first band, over UGX 100,000 through UGX 200,000, carries UGX 5,000 a year. Above UGX 1,000,000 it lists UGX 100,000 a year. Confirm the current council schedule and exemptions before withholding. Do not infer the local band from net cash after NSSF or use Kampala’s figures for another council without confirmation.
 
-Kampala asks employers to submit salary schedules for assessment and lists the first four months of the financial year for wage earners. [Nansana’s instructions](https://nansanamc.go.ug/localServiceTax.html) allow four equal instalments and identify exemptions including designated uniformed services and members of accredited diplomatic missions. The [Auditor-General’s public-sector reminder, paragraph 3.2.8](https://www.oag.go.ug/storage/reports/PSM_LA_DLG_2024_25_1773492286.pdf#page=37) directs officers to the council where the employee resides. Verify the receiving council and retain its computation, especially where a PAYE correction could change an LST band.
+Kampala asks employers to submit salary schedules for assessment and lists the first four months of the financial year for wage earners. [Nansana’s instructions](https://nansanamc.go.ug/localServiceTax.html) allow four equal instalments and identify exemptions including designated uniformed services and members of accredited diplomatic missions.
+
+For public employees, the [Local Government Finance Commission’s September 2021 guidance, PDF pp. 11–12](https://nansanamc.go.ug/image/gallery/Practical%20Aspects%20For%20The%20Implementation%20Of%20LST%20And%20LHT%202021.pdf) identifies the local government where the employee resides as the recipient. Record the employee, deduction and receiving council. If the employee has several homes, check where they live on working days and resolve disputed residence with the councils before remitting. For private employment, confirm the deduction and transfer arrangements with the local government concerned. Verify the receiving council and retain its computation, especially where a PAYE correction could change an LST band.
 
 ## Deadlines and filing
 
@@ -155,7 +157,7 @@ expected:
 | NSSF financial statements to 30 June 2026, PDF pp.5 and 30, ordinary and special contributions | https://nssfug.org/site/assets/files/191597/nssf_2026_afs_fy2025-26.pdf | 2026-12-21 |
 | Kampala Capital City Authority, June 2014 LST employee schedule and assessment | https://kcca.go.ug/uploads/Local_Service_Tax_FAQs.pdf | 2026-12-21 |
 | Nansana Municipal Council LST assessment, read for instalments and exemptions | https://nansanamc.go.ug/localServiceTax.html | 2026-12-21 |
-| Auditor-General, FY 2024–25 report, paragraph 3.2.8 on residence | https://www.oag.go.ug/storage/reports/PSM_LA_DLG_2024_25_1773492286.pdf | 2026-12-21 |
+| Local Government Finance Commission, September 2021, PDF pp. 11–12, public and private payments and multiple homes | https://nansanamc.go.ug/image/gallery/Practical%20Aspects%20For%20The%20Implementation%20Of%20LST%20And%20LHT%202021.pdf | 2026-12-21 |
 | URA Taxpayer Registration Starter Pack, read for income tax default table | https://thetaxman.ura.go.ug/?p=1708 | 2026-12-21 |
 | URA Commissioner General 38, read for interest and penalty waiver dates | https://ura.go.ug/en/ask-ura-commissioner-general-38/ | 2026-12-21 |
 
