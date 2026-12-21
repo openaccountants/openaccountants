@@ -22,8 +22,9 @@ class McpInstructionTests(unittest.TestCase):
         text = (ROOT / "plugins/openaccountants/commands/openaccountants.md").read_text()
         self.assertIn("When `start` returns `menu`", text)
         self.assertIn("An empty `skills_to_load` does not mean missing coverage", text)
-        self.assertIn("`search_skills`", text)
-        self.assertIn("`search_rules`", text)
+        # Neither is on the hosted tool list since 3 Dec 2026; the command must not send agents to them.
+        self.assertNotIn("`search_skills`", text)
+        self.assertNotIn("`search_rules`", text)
         self.assertNotIn("start_help", text)
 
     def test_expanded_index_inherits_the_current_source_instructions(self):
