@@ -175,7 +175,9 @@ Halve the fine only if the return was filed within 30 days after the missed dead
 
 **Late payment interest.** For unpaid tax, count from the fourth day after the original due date through payment, even if a replacement due date is set. Check improper refunds separately from the date of refund, use or transfer. Exclude approved deferral periods and check the other [Tax Code § 252(3) exclusions](https://e-sbirka.gov.cz/sb/2009/280/2026-01-01).
 
-Interest accrues daily. When using the Czech National Bank repo rate, use the first-day rate for the half-year containing each day of accrual and a 365-day year. Split days across 1 January or 1 July as needed. Check the civil-law rate and the 8 percentage point addition in Government Regulation 351/2013 § 2 before quoting a rate. No interest is charged if the aggregate for one tax, one administrator and one VAT period is CZK 1,000 or less. See [§§ 146(4), 251a and 252](https://e-sbirka.gov.cz/sb/2009/280/2026-01-01).
+For ordinary 2026 VAT arrears, calculate interest daily using a 365-day year. Under [Tax Code §§ 146(4), 251a and 252](https://e-sbirka.gov.cz/sb/2009/280/2026-01-01), use the Czech National Bank repo rate on the first day of the half-year containing each day of accrual. Add eight percentage points under [Regulation 351/2013 § 2(1)](https://e-sbirka.gov.cz/sb/2013/351). Split the calculation on 1 January and 1 July. No interest is charged if the aggregate for one tax, one administrator and one VAT period is CZK 1,000 or less.
+
+**Which rate applies?** The [CNB history](https://www.cnb.cz/cs/faq/vyvoj_repo_historie.txt) gives 3.50% from 9 May 2025 and 3.75% from 19 June 2026. For January through June 2026, 3.50% + 8 points gives 11.50% a year. For July through December 2026, 3.75% + 8 points gives 11.75% a year. The increase to 4.00% on 6 November does not change the July reference. For days from 1 January 2027, check that day’s rate before calculating the new half-year.
 
 **Other duties.** Failing a registration or reporting duty, including the EC sales list: fine up to CZK 500,000 (Tax Code § 247a(1)).
 
@@ -187,6 +189,11 @@ Interest accrues daily. When using the Czech National Bank repo rate, use the fi
 - A person declared unreliable cannot register voluntarily (§ 94a(1)).
 
 Check each supplier in the VAT register (Registr DPH) on the day of payment.
+
+**If the authority demands the supplier’s tax from you.** From 1 January 2027, [GFŘ instruction 76196/26, articles 3–7 and 33](https://financnisprava.gov.cz/assets/cs/prilohy/d-jine/76196_26_MP_Ruceni_v_danovem_rizeni.pdf) sets out the general collection procedure. First verify the separate VAT grounds for liability and their scope. The instruction does not establish those grounds.
+
+- Check the final assessment, due date and unpaid balance after partial payments. Normally a reminder to the supplier must have failed and enforcement must also have failed. It can skip enforcement if that would demonstrably be futile. Once insolvency proceedings against the supplier begin, it may issue a demand directly without a prior reminder or enforcement.
+- Check whether the authority issued the demand within the supplier’s tax payment limitation period. Verify its start, interruptions, suspensions and maximum duration before deciding whether the demand was timely.
 
 ## Cross-border points
 
@@ -313,7 +320,9 @@ expected:
 | Act No. 280/2009 Coll., Tax Code, version in force from 1 January 2026: §§ 33, 135, 136, 247a, 250, 251, 251a, 252 | https://e-sbirka.gov.cz/sb/2009/280/2026-01-01 | 2026-11-14 |
 | Act No. 349/2023 Coll., public budget consolidation, Part on the VAT Act, point 5 (§ 47(1)(b): reduced rate 12% from 2024) | https://e-sbirka.gov.cz/sb/2023/349 | 2026-11-14 |
 | Read for Selected goods under temporary domestic reverse charge: Government Regulation No. 361/2014 Coll., temporary domestic reverse charge | https://e-sbirka.gov.cz/sb/2014/361 | 2026-11-14 |
-| Government Regulation No. 351/2013 Coll., § 2 (late payment interest: repo plus 8 points) | https://e-sbirka.gov.cz/sb/2013/351 | 2026-11-14 |
+| Government Regulation No. 351/2013 Coll., § 2 (late payment interest: repo plus 8 points) | https://e-sbirka.gov.cz/sb/2013/351 | 2026-12-05 |
+| Czech National Bank, two-week repo rate history through the November change | https://www.cnb.cz/cs/faq/vyvoj_repo_historie.txt | 2026-12-05 |
+| GFŘ 76196/26, general guarantee procedure from 1 January 2027, articles 3–7 and 33 | https://financnisprava.gov.cz/assets/cs/prilohy/d-jine/76196_26_MP_Ruceni_v_danovem_rizeni.pdf | 2026-12-21 |
 | Read for the points the body cites to it: Finanční správa, Změny v plátcovství a registračním řízení DPH od 1. 1. 2025 (information note 11977/25) | https://financnisprava.gov.cz/assets/cs/prilohy/d-seznam-dani/11977_25_Informace_ke_zmenam_v_platcovstv2025.pdf | 2026-11-14 |
 | Read for the points the body cites to it: Finanční správa, VAT return form 25 5401, specimen no. 26 (English) | https://financnisprava.gov.cz/assets/tiskopisy/5401-A_26.pdf | 2026-11-14 |
 | Read for Control statement detail split: Finanční správa, Control Statement Guidelines, valid from 1 January 2024 | https://financnisprava.gov.cz/assets/cs/prilohy/d-seznam-dani/Control_Statement_Guidelines_20240101.pdf | 2026-11-14 |
@@ -324,4 +333,4 @@ Not yet confirmed:
 - The control statement guidelines read are the version valid from 1 January 2024; no later version was listed on the Financial Administration page on 23 October 2026. The CZK 10,000 split comes from those guidelines, not from the Act.
 - Do not carry the 2026 temporary domestic reverse charge into a 2027 calculation from this Guide. Check the operative text of Directive (EU) 2026/2653 and the Czech rules for the supply date.
 - The cash-payment limit that triggers recipient liability under § 109(2)(c)(4) is set in a separate act, which was not read.
-- The current Czech National Bank repo rate was not read; take it from the CNB for each half-year when computing interest.
+- The 1 January 2027 repo rate is unconfirmed. Verify each new half-year separately.
