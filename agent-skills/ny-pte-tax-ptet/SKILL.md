@@ -1,26 +1,26 @@
 ---
 name: ny-pte-tax-ptet
-description: "New York pass-through entity tax (PTET, Tax Law Article 24-A) and New York City PTET (Article 24-B) for 2026. Who can elect (partnerships with a Tax Law 658(c)(1) filing requirement, New York S corporations subject to the fixed dollar minimum), the annual online election by 15 March by an authorized person, resident against standard S corporations, PTE taxable income pools, the graduated rate (6.85% up to $2 million, then 9.65%, 10.30% and 10.90%), the flat 3.876% NYC PTET, quarterly estimates by ACH on 15 March, 15 June, 15 September and 15 December, the annual return by 15 March, and the owners' refundable credit on Form IT-653 with the A-219 add-back. Includes the decision whether and how to elect. Trigger on \"New York PTET\", \"NY pass-through entity tax\", \"IT-653\", \"PTET election\", \"NYC PTET\", \"SALT workaround New York\". New York only."
+description: "New York and NYC pass-through entity tax for 2026. Eligibility, elections, income pools, rates, Web File estimates, owner credits and 2027 planning dates."
 license: "AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)"
 metadata:
   source: openaccountants
   openaccountants_url: "https://www.openaccountants.com/skills/ny-pte-tax-ptet"
   jurisdiction: "US-NY"
   tax_year: "2026"
-  last_updated: "2026-11-13"
+  last_updated: "2026-12-19"
 ---
 
 # New York pass-through entity tax (PTET) and New York City PTET, tax year 2026
 
-> **Source-cited draft.** Built from the Tax Department's PTET page, its PTET and NYC PTET calculation pages, the PTET FAQ, the NYC PTET page, TSB-M-21(1)C, (1)I and TSB-M-22(1)C, (1)I, and IRS Notice 2020-75, read on 2026-11-13. No accountant has reviewed it. All outputs must be reviewed by a qualified tax professional before filing.
+> **Source-cited draft.** Built from the Tax Department's PTET page, its PTET and NYC PTET calculation pages, the PTET FAQ, the NYC PTET page, TSB-M-21(1)C, (1)I and TSB-M-22(1)C, (1)I, and IRS Notice 2020-75, read on 2026-12-19. No accountant has reviewed it. All outputs must be reviewed by a qualified tax professional before filing.
 
-**Answer first.** The PTET is an optional New York tax that a partnership or a New York S corporation elects each year to pay on its owners' share of income. The entity pays **6.85%** on PTE taxable income up to **USD 2 million**, rising to **10.90%** above USD 25 million; the NYC PTET is a flat **3.876%** on the city residents' share. Each direct owner who is an individual, trust or estate taxable under Article 22 gets a **refundable credit** equal to their direct share, so the New York tax is broadly the same; the point of electing is that the entity deducts the tax for federal purposes (IRS Notice 2020-75). The 2026 election window (1 January to Monday 16 March 2026) has **closed**; the 2027 window runs from 1 January to Monday 15 March 2027. Estimates are due 15 March, 15 June, 15 September and 15 December of the PTET year, and the annual return by 15 March after it.
+Eligible partnerships and New York S corporations can elect [State PTET](https://www.tax.ny.gov/bus/ptet/) each year. The 2026 election closed on Monday 16 March. Under the current calendar rules, 1 January through Monday 15 March 2027 is the next window. **15 March 2027 is also the ordinary deadline for the 2026 return and balance.** Treat the 2027 election and the prior year's filing as separate actions. Compare the entity payment, each owner's usable credits and the federal effect before deciding.
 
 ## Scope and who this is for
 
-This skill covers eligibility, the election, the resident and standard S corporation versions, PTE taxable income, the rate table, estimated payments, the annual return, the owner credit and add-back, the resident credit for other states' entity taxes, and the NYC PTET.
+This Guide covers eligibility, the election, the resident and standard S corporation versions, PTE taxable income, the rate table, estimated payments, the annual return, the owner credit and add-back, the resident credit for other states' entity taxes, and the NYC PTET.
 
-Not covered here, with the skill to use instead:
+Not covered here, with the Guide to use instead:
 - New York individual rates and the resident return: `ny-it-201-resident-return`.
 - New York corporate franchise tax under Article 9-A: `ny-corporate-franchise-article-9a`.
 - Federal SALT cap amounts and phase-down: `us-2026-federal-tax-changes`.
@@ -33,11 +33,11 @@ Why the tax exists. Article 24-A was enacted in 2021 (Chapter 59 of the Laws of 
 ## Ask the client first
 
 - Who are the direct owners, and which of them are individuals, trusts or estates, as against corporations, partnerships or S corporations? Only direct owners taxable under Article 22 get a credit.
-- For each individual owner: New York resident for at least half of the year, or not? For a city election: New York City resident for at least half of the year, or not?
+- For each direct individual partner or member of a partnership: New York resident for at least half of the year, or not? For a city election: New York City resident for at least half of the year, or not?
 - For an S corporation: are all shareholders New York residents now, so it can certify as a resident S corporation when it elects? Are all of them city taxpayers?
-- Does the entity expect positive New York income this year, and can it fund the quarterly estimates in cash? A loss year means a refund by check, not a transfer to owners.
+- Does the entity expect positive New York income this year, and can it fund the quarterly estimates in cash? If estimates exceed the liability, claim the entity’s refund by check. Do not transfer payments to owners.
 - Do any nonresident owners file through a group return (IT-203-GR or IT-203-S)? They cannot claim the credit there.
-- Is the owner's federal state and local tax deduction actually limited by the 2026 cap? The answer decides whether the election saves federal tax; this skill does not compute it. Check this with `us-2026-federal-tax-changes`.
+- What are the owner’s federal deductions and SALT position for 2026? Compare actual federal results with and without the election. The cap alone does not determine the savings. Refer the calculation to `us-2026-federal-tax-changes`.
 
 ## The method, step by step
 
@@ -55,7 +55,7 @@ Why the tax exists. Article 24-A was enacted in 2021 (Chapter 59 of the Laws of 
 | Required annual payment, current-year test | 90% of the PTET for the taxable year | [Tax Department, PTET](https://www.tax.ny.gov/bus/ptet/) |
 | Required annual payment, prior-year test (only if the entity elected for the prior year) | 100% of the PTET for the preceding taxable year | [Tax Department, PTET](https://www.tax.ny.gov/bus/ptet/) |
 | Number of estimated payments allowed in the PTET year | up to 12 | [Tax Department, PTET](https://www.tax.ny.gov/bus/ptet/) |
-| Owners with more than this many credit claimants upload a data file | 100 | [Tax Department, PTET](https://www.tax.ny.gov/bus/ptet/) |
+| Entities with more than this many credit claimants upload a data file | 100 | [Tax Department, PTET](https://www.tax.ny.gov/bus/ptet/) |
 
 The Department prints the same State table in [TSB-M-21(1)C, (1)I](https://www.tax.ny.gov/pdf/memos/ptet/m21-1c-1i.pdf) and the same city rate, from tax years beginning on or after 1 January 2022, in [TSB-M-22(1)C, (1)I](https://www.tax.ny.gov/pdf/memos/ptet/m22-1c-1i.pdf). The Department's pages print no end year for the PTET.
 
@@ -69,7 +69,7 @@ The Department prints the same State table in [TSB-M-21(1)C, (1)I](https://www.t
 6. If any partner is a New York City resident, or a resident S corporation has only city taxpayer shareholders, consider the NYC PTET in the same online election. See [NYC PTET page](https://www.tax.ny.gov/bus/ptet/city.htm).
 7. Pay quarterly estimates by ACH debit through Web File. See [Department PTET page](https://www.tax.ny.gov/bus/ptet/).
 8. File the annual PTET return online by 15 March after the PTET year, listing every eligible credit claimant. See [Department PTET page](https://www.tax.ny.gov/bus/ptet/).
-9. Give owners their direct share of the PTET (IT-204-IP for partners, a statement for shareholders). Owners claim it on Form IT-653 and add it back with code A-219 on Form IT-225. See [PTET FAQ](https://www.tax.ny.gov/bus/ptet/faq.htm).
+9. Give partners their IT-204-IP and shareholders their statements. Reconcile Form IT-653 to the entity return and check the separate State and City add-backs below.
 10. Work the federal effect for each owner with `us-2026-federal-tax-changes`, using the deduction rule in [IRS Notice 2020-75](https://www.irs.gov/pub/irs-drop/n-20-75.pdf).
 
 ### Eligibility: who can elect
@@ -86,17 +86,17 @@ Owners who are not taxable under Article 22. A partnership that elects must incl
 
 Who elects. "Only an authorized person may make this election on behalf of an eligible partnership or eligible S corporation". "Tax professionals may not make this election on behalf of their clients." For a partnership, an authorized person is a member, partner, owner or other individual with authority to bind the entity and sign returns under Tax Law § 653. For an S corporation, it is an officer, manager or shareholder authorized under state law or the organizational documents, who represents that authority under penalty of perjury. ([Department PTET page](https://www.tax.ny.gov/bus/ptet/))
 
-When. "An eligible entity may opt in on or after January 1, but no later than March 15." If that date falls on a Saturday, Sunday or legal holiday, "the election is due on the next business day." ([Department PTET page](https://www.tax.ny.gov/bus/ptet/)) For the 2026 PTET year, 15 March 2026 was a Sunday, so the last day was Monday 16 March 2026, a date derived from the weekend rule above and not printed on any Department page. That window is closed: an entity that did not elect cannot elect for 2026. If the rules are unchanged, the 2027 window is 1 January 2027 to Monday 15 March 2027.
+When. "An eligible entity may opt in on or after January 1, but no later than March 15." If that date falls on a Saturday, Sunday or legal holiday, "the election is due on the next business day." ([Department PTET page](https://www.tax.ny.gov/bus/ptet/)) For the 2026 PTET year, 15 March 2026 was a Sunday, so the last day was Monday 16 March 2026 under that rule. That window is closed: an entity that did not elect cannot elect for 2026. If the rules are unchanged, the 2027 window is 1 January 2027 to Monday 15 March 2027.
 
 Every year. The election "must be made online on an annual basis". It does not carry over. ([Department PTET page](https://www.tax.ny.gov/bus/ptet/))
 
-Revoking. The election "is irrevocable after the due date of the entity's first PTET estimated payment." Until then, "The PTET election may be revoked at any time up until the due date of the first estimated payment, through the entity's Business Online Services account." An entity may not file a zero return to undo the election unless it truly has no PTE taxable income. ([Department PTET page](https://www.tax.ny.gov/bus/ptet/); [PTET FAQ](https://www.tax.ny.gov/bus/ptet/faq.htm))
+For State PTET, revoke through the entity account by the first estimated payment deadline. For the City, see the timing caution below. A zero return cannot cancel a valid election. Report the actual result even in a loss year.
 
 No late election. Entities "formed after the annual election deadline" cannot opt in for that calendar year: "There are no tax law provisions to allow for a later opt-in deadline for newly formed entities." ([PTET FAQ](https://www.tax.ny.gov/bus/ptet/faq.htm))
 
-Fiscal years. A calendar-year entity elects, files and pays on a calendar-year basis. A fiscal-year entity elects, files and pays "for the calendar year in which its fiscal year ends." An entity with more than one short tax year in a calendar year makes one election only, for the first short year that ends in that calendar year. ([Department PTET page](https://www.tax.ny.gov/bus/ptet/); [PTET FAQ](https://www.tax.ny.gov/bus/ptet/faq.htm))
+Fiscal years. A calendar-year entity elects, files and pays on a calendar-year basis. A fiscal-year entity elects, files and pays "for the calendar year in which its fiscal year ends." An entity with more than one short tax year in a calendar year makes one election only, for the first short year that ends in that calendar year. ([Department PTET page](https://www.tax.ny.gov/bus/ptet/); [PTET FAQ](https://www.tax.ny.gov/bus/ptet/faq.htm)) A 52/53-week filer uses the nearest calendar month end.
 
-Reorganizations. After a federal F reorganization of an electing S corporation, the election stays in effect for the successor. For a partnership, it stays in effect only if the successor continues the original partnership, the original files no final return, and all the year's income is reported on the successor's return. ([PTET FAQ](https://www.tax.ny.gov/bus/ptet/faq.htm))
+Reorganizations. After a federal F reorganization of an electing S corporation, the election stays in effect for the successor. For a partnership, it stays in effect only if the successor continues the original partnership, the original files no final return, and all the year's income is reported on the successor's return. ([PTET FAQ](https://www.tax.ny.gov/bus/ptet/faq.htm)) If the EIN changed, reconcile the original EIN on the PTET return and IT-653 to successor K-1 amounts before filing.
 
 ### Resident against standard S corporation
 
@@ -106,7 +106,7 @@ Two kinds of electing S corporation ([Department PTET page](https://www.tax.ny.g
 
  The Department's test is a certification at the time of election that all shareholders are residents for Article 22 purposes. If shareholders may change residence during the year, refer the point (see the last section).
 
-Why it matters. On the [calculation page](https://www.tax.ny.gov/e-services/ptet/calculations.htm), the standard S corporation worksheet computes the New York share of each item "Using the apportionment rules of Article 9-A". The resident S corporation worksheet takes the full Schedule K-1 amounts. So a resident S corporation can bring all of its owners' share of income into the base, while a standard S corporation brings in only the apportioned New York share, even for shareholders who live in New York. Only a resident S corporation can also elect the NYC PTET.
+For the [S corporation worksheets](https://www.tax.ny.gov/e-services/ptet/calculations.htm), use Article 9-A New York source amounts for standard filers and full eligible K-1 amounts for resident filers. Include the New York franchise tax on line 13. On line 14 a standard filer includes all PTET paid to New York and apportions other federally deducted income or profits taxes. A resident filer includes the full applicable amounts. Reconcile depreciation and State adjustments on lines 15 and 16 using CT-34-SH and CT-399. Apply the CT-3-S business apportionment factor to these adjustments for a standard filer. Only a resident S corporation meeting the additional city tests can elect NYC PTET.
 
 Partnerships have no separate resident election. They classify each partner instead (next section).
 
@@ -119,7 +119,7 @@ Partnerships. Each direct partner taxable under Article 22 is classified as resi
 - Resident pool: all items of resident partners.
 Both pools are computed "without regard for any limitations" such as capital losses, passive activity losses and basis limits. Guaranteed payments are included "to the same extent they are taxable by New York at the individual partner level", and they count as special allocations. A loss in one pool offsets income in the other when totalling PTE taxable income; partners in a negative pool get no credit. ([calculation page](https://www.tax.ny.gov/e-services/ptet/calculations.htm); [PTET FAQ](https://www.tax.ny.gov/bus/ptet/faq.htm))
 
-Add-backs in the base. When computing PTE taxable income, the entity adds back "all pass-through entity taxes paid and deducted for federal purposes in the current year, including taxes paid to New York or to other jurisdictions", and NYC UBT payments deducted federally. An S corporation adds back NYC general corporation tax if computed on the entire net income or alternative base. ([PTET FAQ](https://www.tax.ny.gov/bus/ptet/faq.htm))
+Add-backs in the base. When computing PTE taxable income, the entity adds back "all pass-through entity taxes paid and deducted for federal purposes in the current year, including taxes paid to New York or to other jurisdictions", and NYC UBT payments deducted federally. An S corporation adds back NYC general corporation tax if computed on the entire net income or alternative base. ([PTET FAQ](https://www.tax.ny.gov/bus/ptet/faq.htm)) Exclude GCT computed on capital or the fixed dollar minimum. For partnerships assign deducted tax to the correct pool on line 14. Reconcile IT-204-IP additions and subtractions on lines 15 and 16 without including State or City PTET again. Obtain advice if a foreign jurisdiction’s tax does not fit the worksheet categories.
 
 Separately stated items. "Other deductions" on the K-1 reduce PTE taxable income and go on the worksheet as negatives ([PTET FAQ](https://www.tax.ny.gov/bus/ptet/faq.htm)).
 
@@ -129,11 +129,11 @@ Lines 17a and 17b of each worksheet "apply to tax years 2021 and 2022 only. For 
 
 ### Applying the rate
 
-How to read it. Each fixed amount applies once income passes the ceiling below it, and the higher rate applies only to the excess over that ceiling. Income of exactly a ceiling stays in the lower row ("less than or equal to"). There is no minimum tax: with zero or negative PTE taxable income the PTET is zero, but the entity must still file the annual return ([PTET FAQ](https://www.tax.ny.gov/bus/ptet/faq.htm)).
+Apply each fixed amount once and the marginal percentage only to the excess. An amount equal to the ceiling stays in that row. With a loss, check both pools. No estimates are required if the current liability is zero. File even if no tax is due.
 
 ### Estimated payments
 
-Due dates. Payments "are due on or before March 15, June 15, September 15, and December 15 in the calendar year prior to the year in which the due date of the return falls", moved to the next business day if the date is a Saturday, Sunday or legal holiday ([Department PTET page](https://www.tax.ny.gov/bus/ptet/)). For the 2026 PTET year the dates were Monday 16 March 2026 (15 March was a Sunday), Monday 15 June 2026, Tuesday 15 September 2026, and Tuesday 15 December 2026. The fourth payment is in December of the PTET year, not January.
+Due dates. Payments "are due on or before March 15, June 15, September 15, and December 15 in the calendar year prior to the year in which the due date of the return falls", moved to the next business day if the date is a Saturday, Sunday or legal holiday ([Department PTET page](https://www.tax.ny.gov/bus/ptet/)). For the 2026 PTET year the dates were Monday 16 March 2026 (15 March was a Sunday), Monday 15 June 2026, Tuesday 15 September 2026, and Tuesday 15 December 2026. See the [2026 Department calendar](https://www.tax.ny.gov/help/calendar/2026.htm). For a 2027 election, the [2027 calendar](https://www.tax.ny.gov/help/calendar/2027.htm) lists State and City estimates on 15 March, 15 June, 15 September and 15 December 2027.
 
 Required annual payment. It is the lesser of the two tests in the table. "If the entity did not opt in to the PTET for the preceding year, the required annual payment is 90% of the tax reported on the PTET return for the taxable year." ([Department PTET page](https://www.tax.ny.gov/bus/ptet/)) If the current year's PTE taxable income and PTET are zero or less, the lesser of the two tests is zero and no estimated payments are due. If the entity elected for the preceding year and that year's PTET was zero, the lesser of the two tests is also zero, and "no estimated PTET payments are due". Any unpaid PTET must be paid by 15 March following the close of the calendar year in which the tax year ends ([PTET FAQ](https://www.tax.ny.gov/bus/ptet/faq.htm)).
 
@@ -141,7 +141,7 @@ Penalties. Late or short payments bear penalty and interest "based on the rules 
 
 How to pay. Authorized persons and tax professionals may both pay. Payments go through Web File "and pay by ACH debit". Entities "cannot pay by check or other methods." Up to 12 payments a year may be made; they can be scheduled ahead until 15 December, and payments from 16 to 31 December are allowed but cannot be scheduled ahead. "An electing entity cannot make estimated tax payments after filing a return." ([Department PTET page](https://www.tax.ny.gov/bus/ptet/))
 
-No transfers. PTET payments apply only to New York State PTET or NYC PTET. They cannot be moved to other taxes, to related entities, or to the owners' own estimated tax accounts, even in a loss year. ([Department PTET page](https://www.tax.ny.gov/bus/ptet/)) State and city PTET payments are applied together on the annual return, and any net overpayment is refunded ([PTET FAQ](https://www.tax.ny.gov/bus/ptet/faq.htm)).
+Apply estimated payments only to the entity's State or City PTET. No transfers to other taxes, related entities or owner accounts. Reconcile both taxes on the same return, including in a loss year.
 
 Overpayments. "Overpayments cannot be carried forward to future years and will automatically be reviewed and processed as a refund." The refund is a physical check to the entity's address of record. ([Department PTET page](https://www.tax.ny.gov/bus/ptet/))
 
@@ -151,9 +151,9 @@ Owners' own estimates. Owners may take the expected PTET credit into account whe
 
 Due date. "On or before March 15, an electing entity must file an annual PTET return using the online return application", on a calendar-year basis, next business day rule applying ([Department PTET page](https://www.tax.ny.gov/bus/ptet/)). For the 2026 PTET year that is Monday 15 March 2027. An entity that elected must file even if it owes nothing ([PTET FAQ](https://www.tax.ny.gov/bus/ptet/faq.htm)).
 
-Extension. A six-month extension to file must be requested online by 15 March. It "is an extension of time to file the annual return, not an extension of time to pay". Filing IT-370-PF or CT-5.4 does not extend the PTET return. With a valid extension the entity may make further PTET payments until it files or until the extended due date, whichever is first, with penalties and interest on payments after the original due date. ([Department PTET page](https://www.tax.ny.gov/bus/ptet/); [PTET FAQ](https://www.tax.ny.gov/bus/ptet/faq.htm)) The extension does not move the next year's 15 March election date.
+Extension. For 2026, request the six-month extension online by 15 March 2027. The [Department calendar](https://www.tax.ny.gov/help/calendar/2027.htm) shows the extended return due on 15 September 2027. It "is an extension of time to file the annual return, not an extension of time to pay". Filing IT-370-PF or CT-5.4 does not extend the PTET return. With a valid extension the entity may make further PTET payments until it files or until the extended due date, whichever is first, with penalties and interest on payments after the original due date. ([Department PTET page](https://www.tax.ny.gov/bus/ptet/); [PTET FAQ](https://www.tax.ny.gov/bus/ptet/faq.htm)) The extension does not move the next year's 15 March election date.
 
-What it reports. The return lists every eligible credit claimant: name and ID number, any disregarded entity through which the claim is made, taxpayer type, ownership percentage, share of the PTET credit, and (for partnerships) resident or nonresident classification. Over 100 claimants means a data file upload. "The entity cannot change any of the reported information once the return is submitted." ([Department PTET page](https://www.tax.ny.gov/bus/ptet/))
+What it reports. The return lists every eligible credit claimant: name and ID number, any disregarded entity through which the claim is made, taxpayer type, ownership percentage, share of the PTET credit, and (for partnerships) resident or nonresident classification. Over 100 claimants requires a comma-delimited .txt or .csv upload. "The entity cannot change any of the reported information once the return is submitted." ([Department PTET page](https://www.tax.ny.gov/bus/ptet/))
 
 Amending. The Tax Commissioner may consent to an amended return "in appropriate circumstances". Requests go through PTET Web File and "must be made within one year of the extended due date of the initial return", whether or not an extension was filed. A federal change does not require an amended PTET return. The entity still "would be required to report federal changes under Tax Articles 22 and 9-A, as applicable" ([PTET FAQ](https://www.tax.ny.gov/bus/ptet/faq.htm)).
 
@@ -161,7 +161,7 @@ Informing owners. Partnerships report each partner's resident or nonresident cla
 
 ### Owner-level credit (Form IT-653)
 
-Who claims. Only direct owners taxable under Article 22 (individuals, trusts, estates). A non-grantor trust claims the credit on its own IT-205 and "is not permitted to distribute any PTET credit it receives to its beneficiaries." A grantor trust is disregarded; the grantor claims. A partner that is itself a partnership, or any corporate owner, cannot claim or pass the credit on. ([Department PTET page](https://www.tax.ny.gov/bus/ptet/); [PTET FAQ](https://www.tax.ny.gov/bus/ptet/faq.htm))
+Only eligible direct Article 22 owners can claim. A trust other than a disregarded trust claims its own IT-205 credit and cannot pass it to beneficiaries. For a disregarded grantor trust, test the individual grantor. Exclude partnership and corporate owners from the credit calculation.
 
 Amount. The credit equals the owner's direct share of the PTET reported on the entity's annual return; credits from several entities are added together ([Department PTET page](https://www.tax.ny.gov/bus/ptet/)). For an S corporation, each owner's credit is total PTET multiplied by that owner's ownership percentage. For a partnership, total PTET is split between the resident and nonresident pools in proportion to each pool's PTE taxable income, then within each pool by profit and loss ownership percentage, adjusted for special allocations such as guaranteed payments. If one pool is zero or less, its partners get nothing and the whole PTET goes to the other pool. ([calculation page](https://www.tax.ny.gov/e-services/ptet/calculations.htm); [TSB-M-21(1)C, (1)I](https://www.tax.ny.gov/pdf/memos/ptet/m21-1c-1i.pdf))
 
@@ -171,11 +171,11 @@ Which year. The owner claims the credit on the return for the same tax year as t
 
 How. Attach Form IT-653 to an individual return. Nonresident owners must file an individual IT-203. The credit cannot be claimed on the group returns, Form IT-203-GR or Form IT-203-S. ([Department PTET page](https://www.tax.ny.gov/bus/ptet/))
 
-Add-back. The owner adds back the PTET credit claimed, once, at the individual level, with addition modification A-219 on Form IT-225 ([PTET FAQ](https://www.tax.ny.gov/bus/ptet/faq.htm)). IT-203 filers allocate the A-219 amount using the IT-225 method for items of income ([PTET FAQ](https://www.tax.ny.gov/bus/ptet/faq.htm)). Where the entity's federal deduction for PTET in a year differs from the credits claimed for that year (for example after a refund of an overpayment), the entity adds back the difference under § 612(b)(3); the FAQ works three examples ([PTET FAQ](https://www.tax.ny.gov/bus/ptet/faq.htm)).
+Use the [2026 IT-225 instructions](https://www.tax.ny.gov/forms/current-forms/it/it225i.htm). Add back the State credit claimed on IT-653 line 1 once under A-219. Add back the City credit on line 2 separately under A-222. For IT-203, calculate the New York allocated amount of each applicable modification, A-219 and A-222, under the income, loss or deduction method. For an individual partner or S corporation shareholder, report the distributive or pro rata share of federally deducted State or City estimates above actual liability under A-201 (§ 612(b)(3)). Exclude amounts already covered by A-219, A-220 or A-222. For an estate or trust use IT-205 line 64 for the A-201 adjustment if applicable. A later payment of a prior-year balance does not reduce the credit-year add-back. Check fiduciary instructions separately.
 
 Order of credits. "The resident tax credit is non-refundable and must be applied before the PTET credit, which is fully refundable." ([PTET FAQ](https://www.tax.ny.gov/bus/ptet/faq.htm))
 
-New York residents with other states' entity taxes. For tax years beginning on or after 1 January 2021, a New York resident owner gets a resident tax credit under Tax Law § 620(b) for a pass-through entity tax "imposed by another state, local government, or the District of Columbia, that is substantially similar to the PTET", paid "on income derived from that jurisdiction and subject to tax under Article 22" ([Department PTET page](https://www.tax.ny.gov/bus/ptet/)). The Department's [list of substantially similar states](https://www.tax.ny.gov/bus/ptet/substantially-similar.htm) "Includes all legislation enacted as of December 15, 2023" and was last updated March 19, 2024, so a later state regime needs checking. The owner adds back the other state's PTET used for the credit with code A-220, and any remaining federally deducted amount with code A-201 ([PTET FAQ](https://www.tax.ny.gov/bus/ptet/faq.htm)). A part-year resident may not allocate this add-back ([PTET FAQ](https://www.tax.ny.gov/bus/ptet/faq.htm)).
+From 2021 a New York resident may qualify under § 620(b) for a substantially similar entity tax paid to another state, locality or DC on income sourced there and taxed under Article 22. Check partnership or New York S status, including deemed treatment for an ineligible S corporation to the applicable extent. The [jurisdiction list](https://www.tax.ny.gov/bus/ptet/substantially-similar.htm) covers legislation through 15 December 2023 and was updated 19 March 2024. Verify later changes separately. Add back the tax used for the IT-112-R resident credit under A-220. For individual filers, reconcile remaining federally deducted amounts under A-201 without duplication. A part-year resident cannot allocate the resident credit. Confirm any modification allocation separately.
 
 Nonresident owners and their home state. Whether a nonresident's home state gives a credit for New York PTET is that state's rule. It is not on New York's pages. Use `us-pte-state-matrix` and the home state's own Guide.
 
@@ -188,34 +188,34 @@ Who can elect ([NYC PTET page](https://www.tax.ny.gov/bus/ptet/city.htm)). Only 
 - an S corporation: it is a resident S corporation for PTET purposes "and all shareholders are city taxpayers".
 A standard S corporation cannot elect.
 
-A city taxpayer is a city resident individual, trust or estate under Tax Law § 1305. Owners cannot be part-year city residents; an owner resident in the city "for at least half of the year" is a city resident, and all others are nonresidents with no NYC credit. ([calculation page, city](https://www.tax.ny.gov/e-services/ptet/calculations-city.htm); [TSB-M-22(1)C, (1)I](https://www.tax.ny.gov/pdf/memos/ptet/m22-1c-1i.pdf))
+A city taxpayer is a city resident individual, trust or estate under § 1305. Classify each partner or member for the whole year. At least half the year as a city resident qualifies for the city resident pool. Keep the S corporation shareholder certification separate.
 
-Base. "The NYC PTE taxable income only consists of items flowing through to direct partners, members, or shareholders that are city taxpayers." For a resident S corporation it equals the State PTE taxable income. For a partnership it is the items of the city resident partners only. ([calculation page, city](https://www.tax.ny.gov/e-services/ptet/calculations-city.htm)) The base is the city residents' items, not a city-source test.
+Base. "The NYC PTE taxable income only consists of items flowing through to direct partners, members, or shareholders that are city taxpayers." For a resident S corporation it equals the State PTE taxable income. For a partnership it is the items of the city resident partners only. ([calculation page, city](https://www.tax.ny.gov/e-services/ptet/calculations-city.htm)) Use the [City partnership worksheet](https://www.tax.ny.gov/e-services/ptet/calculations-city.htm) for eligible city residents. On line 14 include State and City PTET and substantially similar taxes paid elsewhere only to the extent paid and deducted federally in that tax year and included in those partners’ taxable income. On lines 15 and 16 reconcile IT-204-IP lines 21 and 23 respectively. Exclude State and City PTET from line 15 to prevent duplication.
 
-Mechanics. Election deadline, estimated payment dates and percentages, the annual return and the six-month extension are the same as for the State PTET ([NYC PTET page](https://www.tax.ny.gov/bus/ptet/city.htm)). The NYC page says the election "is irrevocable after March 15"; the FAQ says "The PTET and NYC PTET election can be revoked up until the due date of the first estimated PTET and NYC PTET payments" ([PTET FAQ](https://www.tax.ny.gov/bus/ptet/faq.htm)). An entity need not file NYC GCT or UBT to elect ([PTET FAQ](https://www.tax.ny.gov/bus/ptet/faq.htm)).
+Elect online together with State PTET. Use the same estimate dates and percentages, testing the City's prior election separately. File both taxes on one return for the same year. The City page specifies irrevocability after 15 March and also allows next-business-day election deadlines. The FAQ uses the first payment deadline for revocations. If those dates differ, resolve revocation with the Department before 15 March. Filing NYC GCT or UBT is not a condition for electing.
 
 Owner credit. City resident owners claim it on Form IT-653 with their State return. The credit is refundable without interest under Tax Law § 1310(g), and the owner adds it back on Form IT-225. Owners not taxable under Article 30, corporate partners and partnership partners get none. ([NYC PTET page](https://www.tax.ny.gov/bus/ptet/city.htm)) For a partnership, each city resident partner's share is "based on the partner's ... relative share of NYC PTE taxable income" ([calculation page, city](https://www.tax.ny.gov/e-services/ptet/calculations-city.htm)).
 
 ### Federal treatment
 
-IRS Notice 2020-75 says "the forthcoming proposed regulations will clarify that Specified Income Tax Payments (as defined in section 3.02(1) of this notice) are deductible by partnerships and S corporations in computing their non-separately stated income or loss." The entity takes the deduction "for the taxable year in which the payment is made." "Any Specified Income Tax Payment made by a partnership or an S corporation is not taken into account in applying the SALT deduction limitation to any individual who is a partner in the partnership or a shareholder of the S corporation." ([IRS Notice 2020-75](https://www.irs.gov/pub/irs-drop/n-20-75.pdf))
+[IRS Notice 2020-75](https://www.irs.gov/pub/irs-drop/n-20-75.pdf) describes intended regulations and permits reliance before their issuance. For payments from 9 November 2020, check that the partnership or S corporation pays its own qualifying income tax liability to a state, political subdivision or DC. Under that treatment the payment reduces nonseparately stated income in the payment year and stays outside the individual owner’s SALT limit.
 
-Timing follows the payment. Estimates paid during 2026 are deducted for 2026. A balance paid with the return in March 2027 is deducted for 2027, even though the owners' credit for it is a 2026 credit. The Department's FAQ works this split ([PTET FAQ](https://www.tax.ny.gov/bus/ptet/faq.htm)).
+Use the entity’s federal taxable year containing the payment. For a calendar-year entity, estimates paid during 2026 are deducted for 2026. A balance paid with the return in March 2027 is deducted for 2027, even though the owners' credit for it is a 2026 credit. The Department's FAQ works this split ([PTET FAQ](https://www.tax.ny.gov/bus/ptet/faq.htm)).
 
-The One Big Beautiful Bill Act changed the individual SALT cap, but not the treatment of taxes paid by a partnership or S corporation, so Notice 2020-75 is still the IRS statement on entity-level taxes. The individual cap amounts, the MAGI phase-down and the years they apply are federal figures with their own home: see `us-2026-federal-tax-changes`. This skill does not restate or compute them.
+Check the applicable federal guidance and the owner’s current SALT position under the One Big Beautiful Bill Act separately. Do not extrapolate the old individual cap in the notice.
 
-What this means for the decision. Whether the entity-level deduction saves federal tax for a given owner depends on that owner's federal return, including the 2026 cap and its MAGI phase-down in `us-2026-federal-tax-changes`. No page cited here computes it. The arithmetic belongs in `us-2026-federal-tax-changes`; this skill does not compute federal savings.
+Compare actual federal outcomes, including the individual cap and phase-down, with `us-2026-federal-tax-changes`. This Guide does not calculate federal savings.
 
 ## Boundary and exception table
 
 ### When electing does not help
 
-The first eight come from the Department's pages cited. The last two are federal and home-state questions that this skill routes out.
+The first eight come from the Department's pages cited. The last two are federal and home-state questions that this Guide routes out.
 - No owner taxable under Article 22. Income to corporations, partnerships and S corporations is outside the base; they get no credit ([PTET FAQ](https://www.tax.ny.gov/bus/ptet/faq.htm)).
 - Tiered structures. A partner that is itself a partnership gets no credit and "cannot pass the PTET credit through to its partners" ([Department PTET page](https://www.tax.ny.gov/bus/ptet/)). An electing upper-tier partnership includes in its own PTE taxable income the amounts flowing to its direct partners taxable under Article 22, "including any income received from a lower-tier partnership" ([PTET FAQ](https://www.tax.ny.gov/bus/ptet/faq.htm)).
 - Trust owners whose beneficiaries bear the tax. A non-grantor trust keeps the credit; it cannot pass it to beneficiaries ([Department PTET page](https://www.tax.ny.gov/bus/ptet/)).
 - Nonresidents on a group return. The credit cannot be claimed on IT-203-GR or IT-203-S. Each must file an individual IT-203 ([PTET FAQ](https://www.tax.ny.gov/bus/ptet/faq.htm)).
-- A loss year. Estimates cannot be moved to the owners. The entity files and waits for a refund check; nothing carries forward ([Department PTET page](https://www.tax.ny.gov/bus/ptet/)).
+- A loss year with excess payments. Estimates cannot be moved to the owners. The entity files and waits for a refund check; nothing carries forward ([Department PTET page](https://www.tax.ny.gov/bus/ptet/)).
 - A standard S corporation with resident owners. Only the apportioned New York share enters the base, and the NYC PTET is not available ([calculation page](https://www.tax.ny.gov/e-services/ptet/calculations.htm); [NYC PTET page](https://www.tax.ny.gov/bus/ptet/city.htm)).
 - Partners in a negative pool. "Partners in the negative pool will not receive any PTET credit" ([PTET FAQ](https://www.tax.ny.gov/bus/ptet/faq.htm)).
 - A missed or late election. There is no late relief, including for new entities ([PTET FAQ](https://www.tax.ny.gov/bus/ptet/faq.htm)).
@@ -226,9 +226,9 @@ The first eight come from the Department's pages cited. The last two are federal
 
 | Missing fact | Default, and flag it |
 | --- | --- |
-| Owner residence for PTET | Resident only if New York resident for at least half of the year; ask |
+| Partner residence for PTET | Confirm at least half the year before assigning the resident pool. Check shareholder certifications separately. |
 | Whether all S corporation shareholders can be certified as residents | Treat as a standard S corporation until certified |
-| Whether the entity elected for the prior year | Assume not: required annual payment is 90% of the current-year PTET |
+| Prior election | Obtain the prior return before using the prior-year estimate test. |
 | Owner's federal SALT position | Do not assume a federal saving; route to `us-2026-federal-tax-changes` |
 | Whether a nonresident files a group return | Ask: the credit cannot be claimed on IT-203-GR or IT-203-S |
 
@@ -236,7 +236,7 @@ The first eight come from the Department's pages cited. The last two are federal
 
 | Flag | Why it matters |
 | --- | --- |
-| Election planned after 15 March | No late election, even for new entities |
+| Election planned after the adjusted deadline | No late election, even for new entities |
 | Tax professional plans to make the election | Only an authorized person may elect |
 | Loss year with estimates already paid | No transfer to owners; refund by check after the return |
 | Owner is a partnership or a corporation | No credit; income is left out of the base |
@@ -246,7 +246,7 @@ The first eight come from the Department's pages cited. The last two are federal
 
 All amounts are invented. The rates are from the table above.
 
-**Case 1, a partnership with a city resident and a nonresident.** A calendar-year partnership elected for 2026 by 16 March 2026. It did not elect for 2025. Two individual partners share profit and loss equally. Partner A is a New York City resident all year. Partner B lives in New Jersey all year. No special allocations, no guaranteed payments. Partnership items for 2026 before any PTET deduction: 3,000,000 of ordinary income. Of B's half (1,500,000), 900,000 is New York source under Article 22 rules.
+**Case 1, a partnership with a city resident and a nonresident.** A calendar-year partnership elected State and City PTET for 2026 by 16 March 2026. It did not elect for 2025. Two individual partners share profit and loss equally. Partner A is a New York City resident all year. Partner B lives in New Jersey all year. No special allocations, no guaranteed payments. Partnership items for 2026 before any PTET deduction: 3,000,000 of ordinary income. Of B's half (1,500,000), 900,000 is New York source under Article 22 rules.
 
 Step 1, pools. Resident pool (A, all items): 1,500,000. Nonresident pool (B, New York source only): 900,000. PTE taxable income: 1,500,000 + 900,000 = 2,400,000.
 
@@ -256,11 +256,11 @@ Step 3, credits. Resident pool share: 1,500,000 / 2,400,000 = 0.625, and 175,600
 
 Step 4, NYC PTET. The partnership has a city taxpayer partner, so it could elect the NYC PTET in the same election. NYC PTE taxable income is A's items only: 1,500,000. NYC PTET: 1,500,000 × 3.876% = 58,140. A's NYC credit is 58,140.
 
-Step 5, estimates. The entity did not elect for 2025, so the required annual payment is 90% of the current-year tax. State: 175,600 × 90% = 158,040, at least 158,040 × 25% = 39,510 each quarter. City: 58,140 × 90% = 52,326, at least 52,326 × 25% = 13,081.50 each quarter. If the entity pays exactly those amounts by 15 December 2026, the balances are 175,600 − 158,040 = 17,560 (State) and 58,140 − 52,326 = 5,814 (City), due by 15 March 2027.
+Step 5, estimates. The entity did not elect for 2025, so the required annual payment is 90% of the current-year tax. State: 175,600 × 90% = 158,040, at least 158,040 × 25% = 39,510 each quarter. City: 58,140 × 90% = 52,326, at least 52,326 × 25% = 13,081.50 each quarter. If the entity pays each instalment on its due date, ending 15 December 2026, the balances are 175,600 − 158,040 = 17,560 (State) and 58,140 − 52,326 = 5,814 (City), due by 15 March 2027.
 
 Step 6, federal timing. The 158,040 + 52,326 = 210,366 paid in 2026 is deducted by the partnership for 2026. The 17,560 + 5,814 = 23,374 paid in March 2027 is deducted for 2027.
 
-Step 7, owners. A files IT-201 with IT-653, claiming 109,750 (State) and 58,140 (City), and adds back the State credit with A-219 on IT-225, and adds back the City credit on IT-225 as the IT-225 instructions direct. B files an individual IT-203 with IT-653, claiming 65,850; any excess over B's New York tax is refunded without interest. B's New Jersey treatment is a New Jersey question: see `us-pte-state-matrix`.
+Step 7, owners. A files IT-201 with IT-653, claiming 109,750 (State) and 58,140 (City), and adds back the State credit with A-219 on IT-225, and the City credit with A-222. B files an individual IT-203 with IT-653, claiming 65,850 and applying the IT-203 allocation rule for A-219. Any excess over B's New York tax is refunded without interest. B's New Jersey treatment is a New Jersey question: see `us-pte-state-matrix`.
 
 ```oa-check
 name: New York PTET and NYC PTET for a two-partner partnership, 2026
@@ -285,7 +285,7 @@ expected:
   quarterly_minimum: 39510.00
 ```
 
-**Case 2, a decision: resident or standard S corporation?** A calendar-year New York S corporation will elect PTET for 2027. Its owners' share of income is USD 1,000,000; its Article 9-A business apportionment factor is 60%. All three shareholders live in New York. If it certifies at election that all shareholders are New York residents (an electing resident S corporation), PTE taxable income is the full USD 1,000,000 and the PTET is 6.85% x USD 1,000,000 = USD 68,500. As a standard S corporation, only the apportioned share enters: USD 600,000, PTET USD 41,100. In both cases the shareholders get a credit equal to the PTET, so their New York tax is broadly the same; the resident election moves USD 27,400 more of it to the entity, where it is deducted federally, and only the resident election allows the NYC PTET. Decision: certify as a resident S corporation if every shareholder is a New York resident at election and expected to stay so; if any shareholder may move during the year, refer (the pages give only the certification test). If one shareholder lives in New Jersey, it cannot certify and is a standard S corporation.
+**Case 2, a decision: resident or standard S corporation?** A calendar-year New York S corporation is planning for 2027 using the current rules. Assume all adjustments are included and the only difference is apportionment. Its owners' share of income is USD 1,000,000; its Article 9-A business apportionment factor is 60%. All three shareholders live in New York. If it certifies at election that all shareholders are New York residents (an electing resident S corporation), PTE taxable income is the full USD 1,000,000 and the PTET is 6.85% x USD 1,000,000 = USD 68,500. As a standard S corporation, only the apportioned share enters: USD 600,000, PTET USD 41,100. The resident calculation moves USD 27,400 more to the entity. Reconcile the direct credits, federal deduction and cash cost separately. Only the resident election can support NYC PTET, and every shareholder must also be a city taxpayer. For planning, consider certifying as a resident S corporation if every shareholder is a New York resident at election and expected to stay so; if any shareholder may move during the year, refer (the pages give only the certification test). If one shareholder lives in New Jersey, it cannot certify and is a standard S corporation.
 
 ```oa-check
 name: PTET as a resident or a standard S corporation (decision)
@@ -318,43 +318,46 @@ expected:
 
 ## Filing and payment
 
-- **Election:** online through the entity's Business Online Services account (Corporation tax or Partnership tax, PTET web file, "Pass-through entity tax (PTET) annual election"), 1 January to 15 March, by an authorized person who signs electronically. The NYC PTET election is made in the same application. Revocable until the due date of the first estimated payment.
+- **Election:** online through the entity's Business Online Services account (Corporation tax or Partnership tax, PTET web file, "Pass-through entity tax (PTET) annual election"), 1 January to 15 March, by an authorized person who signs electronically. The NYC PTET election is made in the same application. For State PTET the first estimate deadline controls revocation. When the City dates differ, resolve its deadline with the Department before 15 March.
 - **Estimates:** PTET web file, "Pass-through entity tax (PTET) estimated payment", by ACH debit only; 15 March, 15 June, 15 September and 15 December 2026 for the 2026 PTET year (16 March 2026, as 15 March was a Sunday). Tax professionals may pay.
 - **Extension:** online by 15 March, six months to file, not to pay.
-- **Annual return:** PTET web file, "Pass-through entity tax (PTET) annual return", by Monday 15 March 2027 for the 2026 PTET year, listing every eligible credit claimant. It cannot be changed after submission.
-- **Owners:** IT-204-IP (partners) or a statement (shareholders) with each owner's direct share; owners attach Form IT-653 to IT-201, IT-203 or IT-205 and add back the credit on Form IT-225 (A-219).
+- **Annual return:** PTET web file, "Pass-through entity tax (PTET) annual return", by Monday 15 March 2027 for the 2026 PTET year, listing every eligible credit claimant. Correct mistakes through the amendment request process.
+- **Owners:** IT-204-IP (partners) or a statement (shareholders) with each owner's direct share; owners attach Form IT-653 to IT-201, IT-203 or IT-205 and add back the credit on Form IT-225 (A-219 for State and A-222 for City).
 
 Source for all of this section: [Tax Department, PTET](https://www.tax.ny.gov/bus/ptet/) and [PTET FAQ](https://www.tax.ny.gov/bus/ptet/faq.htm).
 
 ## Completion checklist
 
 1. Eligibility: partnership with a § 658(c)(1) filing requirement and not publicly traded, or a New York S corporation subject to the § 209 fixed dollar minimum.
-2. Owner list: who is taxable under Article 22; who is a resident (at least half the year); who is a city taxpayer.
+2. Classify partnership owners under the State and City half-year tests. Confirm each eligible claimant’s tax status.
 3. S corporation: can it certify all shareholders as New York residents at election time?
 4. Election by an authorized person by 15 March (next business day if a weekend or holiday); not by the tax professional. Diary it every year.
-5. Revoke only before the first estimated payment due date if the facts change.
+5. Check the first estimated payment due date for State revocation. For the City, resolve any conflicting dates before 15 March.
 6. Estimates by ACH debit on the four dates; size them on the 90% or 100% tests.
 7. Annual return by 15 March; online extension if needed, but pay by 15 March.
 8. IT-204-IP or shareholder statements with each owner's direct share.
-9. Owners: IT-653, A-219 add-back, individual IT-203 for nonresidents, resident credit and A-220 for other states' entity taxes.
+9. Owners: IT-653, A-219 and A-222 as applicable, individual IT-203 for nonresidents, resident credit and A-220 for other states' entity taxes.
 10. Federal: deduct in the year paid; work owner effect with `us-2026-federal-tax-changes`.
 
 ## Sources
 
 | Source | URL | Read on |
 | --- | --- | --- |
-| Tax Department, Pass-through entity tax (PTET) (updated 3 April 2026). Read for eligibility, the election, revocation, estimates (25%, 90%, 100%, 12 payments, ACH), the annual return, extension, the credit and the resident tax credit. | https://www.tax.ny.gov/bus/ptet/ | 2026-11-13 |
-| Tax Department, Calculating the PTE taxable income, the PTET, and the credit (updated 18 June 2025). Read for the three worksheets, the pools, the rate table and the credit pools. | https://www.tax.ny.gov/e-services/ptet/calculations.htm | 2026-11-13 |
-| Tax Department, PTET frequently asked questions. Read for owners, tiered partnerships, add-backs, A-219, amended returns, late elections and federal timing. | https://www.tax.ny.gov/bus/ptet/faq.htm | 2026-11-13 |
-| Tax Department, New York City pass-through entity tax (updated 3 April 2026). Read for who can elect the NYC PTET, city taxpayers and estimates. | https://www.tax.ny.gov/bus/ptet/city.htm | 2026-11-13 |
-| Tax Department, Calculating the NYC PTE taxable income (updated 21 November 2024). Read for the 3.876% rate and the NYC credit. | https://www.tax.ny.gov/e-services/ptet/calculations-city.htm | 2026-11-13 |
-| Tax Department, States with a tax substantially similar to PTET. Read for the list used for the resident tax credit. | https://www.tax.ny.gov/bus/ptet/substantially-similar.htm | 2026-11-13 |
-| TSB-M-21(1)C, (1)I, Pass-Through Entity Tax. Read for the enactment and the rate table. | https://www.tax.ny.gov/pdf/memos/ptet/m21-1c-1i.pdf | 2026-11-13 |
-| TSB-M-22(1)C, (1)I, New York City Pass-Through Entity Tax. Read for the 3.876% rate from 2022. | https://www.tax.ny.gov/pdf/memos/ptet/m22-1c-1i.pdf | 2026-11-13 |
-| IRS Notice 2020-75. Read for the entity-level deduction in the year paid and exclusion from the owner's SALT limitation. | https://www.irs.gov/pub/irs-drop/n-20-75.pdf | 2026-11-13 |
+| Tax Department, Pass-through entity tax (PTET) (updated 3 April 2026). Read for eligibility, the election, revocation, estimates (25%, 90%, 100%, 12 payments, ACH), the annual return, extension, the credit and the resident tax credit. | https://www.tax.ny.gov/bus/ptet/ | 2026-12-19 |
+| Tax Department, Calculating the PTE taxable income, the PTET, and the credit (updated 18 June 2025). Read for the three worksheets, the pools, the rate table and the credit pools. | https://www.tax.ny.gov/e-services/ptet/calculations.htm | 2026-12-19 |
+| Tax Department, PTET frequently asked questions. Read for owners, tiered partnerships, add-backs, A-219, amended returns, late elections and federal timing. | https://www.tax.ny.gov/bus/ptet/faq.htm | 2026-12-19 |
+| Tax Department, New York City pass-through entity tax (updated 3 April 2026). Read for who can elect the NYC PTET, city taxpayers and estimates. | https://www.tax.ny.gov/bus/ptet/city.htm | 2026-12-19 |
+| Tax Department, Calculating the NYC PTE taxable income (updated 21 November 2024). Read for the 3.876% rate and the NYC credit. | https://www.tax.ny.gov/e-services/ptet/calculations-city.htm | 2026-12-19 |
+| Tax Department, States with a tax substantially similar to PTET. Read for the list used for the resident tax credit. | https://www.tax.ny.gov/bus/ptet/substantially-similar.htm | 2026-12-19 |
+| TSB-M-21(1)C, (1)I, Pass-Through Entity Tax. Read for the enactment and the rate table. | https://www.tax.ny.gov/pdf/memos/ptet/m21-1c-1i.pdf | 2026-12-19 |
+| TSB-M-22(1)C, (1)I, New York City Pass-Through Entity Tax. Read for the 3.876% rate from 2022. | https://www.tax.ny.gov/pdf/memos/ptet/m22-1c-1i.pdf | 2026-12-19 |
+| IRS Notice 2020-75. Read for the entity-level deduction in the year paid and exclusion from the owner's SALT limitation. | https://www.irs.gov/pub/irs-drop/n-20-75.pdf | 2026-12-19 |
+| 2026 Form IT-225-I. State and city credit add-backs and resident credit. | https://www.tax.ny.gov/forms/current-forms/it/it225i.htm | 2026-12-19 |
+| Department calendar. Read for the 2026 State and City estimate dates. | https://www.tax.ny.gov/help/calendar/2026.htm | 2026-12-19 |
+| Department calendar. Read for the 2026 return, extension and 2027 State and City estimate dates. | https://www.tax.ny.gov/help/calendar/2027.htm | 2026-12-19 |
 
-Not yet confirmed: whether the substantially-similar states list (last updated March 2024) reflects later state laws; the 2027 election and estimate dates are derived from the Department's weekend rule and are not printed on a Department page.
+Not yet confirmed: whether the substantially-similar states list (last updated March 2024) reflects later state laws; the 2027 election window applies the current election rule. Confirm any later changes before relying on them.
 
 ## Today's figures and who stands behind this skill
 
-This file is an AI skill (tax rules your AI follows) from OpenAccountants, copied on 2026-11-13. Rates, thresholds and deadlines change. For the current version of this skill, its official sources and the named accountant (if any) who stands behind it, call `get_skill` with slug `ny-pte-tax-ptet` on the OpenAccountants connector (https://www.openaccountants.com/connect), or read https://www.openaccountants.com/skills/ny-pte-tax-ptet. If neither is available, confirm every figure against the official source pages cited above before relying on it.
+This file is an AI skill (tax rules your AI follows) from OpenAccountants, copied on 2026-12-19. Rates, thresholds and deadlines change. For the current version of this skill, its official sources and the named accountant (if any) who stands behind it, call `get_skill` with slug `ny-pte-tax-ptet` on the OpenAccountants connector (https://www.openaccountants.com/connect), or read https://www.openaccountants.com/skills/ny-pte-tax-ptet. If neither is available, confirm every figure against the official source pages cited above before relying on it.
