@@ -17,7 +17,7 @@ domain: income-tax
 
 ## Scope
 
-Use this decision guide for 2025 and 2026 exchanges under IRC §1031, including a 2026 transfer completed in 2027. Form line references are for 2026. Use the return year's forms. The separate Opportunity Zone regime, digital assets and exchanges of ordinary partnership interests are outside this calculation.
+Use this decision guide for 2025 and 2026 exchanges under IRC §1031, including a 2026 transfer completed in 2027. Federal form line references are for 2026. Use the return year's forms. The separate Opportunity Zone regime, digital assets and exchanges of ordinary partnership interests are outside this calculation.
 
 ## Ask the client first
 
@@ -75,7 +75,11 @@ File Form 8824 with the transfer-year return for a qualifying exchange and for t
 
 The [FTB’s reporting guidance](https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/february-2021/compliance-effort-for-FTB-3840-california-like-kind-exchanges-letters-continues.html) lists three endpoints. The deferred amount is recognized on a California return, an inheritance eliminates the deferred amount, or the replacement property is donated to a nonprofit. A further tax-deferred exchange continues reporting. These reporting rules do not determine the tax consequences of a gift or inheritance.
 
-The disregarded entity's owner files. Attach it to the California return or file separately when no return is required. Track each exchange separately. A further exchange even back into California does not by itself end reporting. Remove the exchanged asset, explain the change, carry its deferred amount to a new form and keep reporting remaining assets. Explain recognition on the final filing.
+The disregarded entity's owner files. [Attach Form 3840 to the California return](https://www.ftb.ca.gov/forms/misc/1100.html) regardless of residence or commercial domicile. File separately when no return is required. Track each exchange separately. A further exchange even back into California does not by itself end reporting. Remove the exchanged asset, explain the change, carry its deferred amount to a new form and keep reporting remaining assets. Explain recognition on the final filing.
+
+**California withholding across years.** The following instructions cover only the 2026 and 2027 editions of Form 593. If California tax is withheld on boot or a failed exchange, use the Form 593 for the year shown on line 32. For a completed exchange, enter the date the cash or cash equivalent was distributed to the exchanger. For a failed exchange, use the date the failure was determined and the cash distributed to the seller. If those dates differ or only noncash property changes hands, confirm the timing with the FTB before filing. See line 32 in the [2026 instructions](https://www.ftb.ca.gov/forms/2026/2026-593-instructions.html) and [2027 instructions](https://www.ftb.ca.gov/forms/2027/2027-593-instructions.html).
+
+For a 2026 sale with a line 32 date in 2027, use the 2027 withholding form. If the gain qualifies for installment reporting and withholding occurs in 2027, claim the credit for 2027. If you elect to report the gain in 2026, contact [FTB Withholding Services and Compliance](https://www.ftb.ca.gov/forms/2027/2027-593-instructions.html) before filing the California return for instructions to transfer the credit to 2026.
 
 ## Worked cases
 
@@ -159,7 +163,10 @@ Reconcile deeds and dates to notices, funds restrictions to bank movements, asse
 - [FTB 3840 compliance guidance, February 2021](https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/february-2021/compliance-effort-for-FTB-3840-california-like-kind-exchanges-letters-continues.html) (read 2026-12-20)
 - [FTB reporting guidance](https://www.ftb.ca.gov/file/personal/reporting-like-kind-exchanges.html) (read 2026-12-19)
 - [FTB 3840 instructions (2025)](https://www.ftb.ca.gov/forms/2025/2025-3840-instructions.html) (read 2026-12-19)
+- [FTB Publication 1100, section F](https://www.ftb.ca.gov/forms/misc/1100.html) (read 2026-12-21)
+- [California Form 593 instructions for 2026](https://www.ftb.ca.gov/forms/2026/2026-593-instructions.html) (read 2026-12-21)
+- [California Form 593 instructions for 2027](https://www.ftb.ca.gov/forms/2027/2027-593-instructions.html) (read 2026-12-21)
 
-Not yet confirmed for this guide are the 2027 return forms. Use the dates above only for the illustrated 2026 transfer.
+Not yet confirmed for this guide are the 2027 federal return forms. The 2027 form guidance here covers only California Form 593 withholding dates and credits.
 
 > Contributed by James Wallach.
