@@ -1,13 +1,13 @@
 ---
 name: ug-payroll-social
 description: >
-  Uganda payroll and social contributions, tax year 2026-27: NSSF at 5% employee and 10% employer, the PAYE bands in force from 1 July 2026, the amendment of July and August returns, remittance by the 15th and Local Service Tax. Use for Uganda questions from URA taxpayers, employers, advisers and foreign investors, including rates, thresholds, filing dates, the URA portal and worked computations. Figures for tax year 2026-27 come from Uganda Revenue Authority pages and the law, and items that could not be opened are named as unverified in the Sources section. Not reviewed by a licensed accountant.
+  Uganda payroll and social contributions for 2026–27. Covers resident and non-resident PAYE bands from 1 July 2026, corrections to July and August returns through the URA portal, the 15th-day remittance deadlines and Local Service Tax. Explains the 5% employee and 10% employer NSSF shares, when to confirm the contribution base, and how to reconcile payroll. Includes rates, thresholds, filing dates and worked examples for Uganda taxpayers, employers, advisers and foreign investors.
 version: 0.3
 jurisdiction: UG
 category: payroll
 tax_year: 2026
 tax_year_notes: "2026-27 (1 July 2026 to 30 June 2027)"
-last_updated: 2026-11-14
+last_updated: 2026-12-21
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
 domain: payroll
@@ -46,7 +46,7 @@ For the National Social Security Fund (NSSF), **every employer must register**, 
 | Non-resident, over 410,000 to 10,000,000 | 48,500 plus 30% of the excess over 410,000 | [URA](https://ura.go.ug/en/domestic-taxes/paye-rates/) |
 | Non-resident, over 10,000,000 | 48,500 plus 30% of the excess over 410,000 and a further 10% of the excess over 10,000,000 | [URA](https://ura.go.ug/en/domestic-taxes/paye-rates/) |
 
-**Mandatory NSSF contributions.** Use the covered employee’s total gross monthly wage. The employer remits both shares. [NSSF membership](https://www.nssfug.org/about-us/membership/) and [Ministry of Finance registration guidance](https://doingbusiness.finance.go.ug/licensing/nssf-employer-registration).
+**Mandatory NSSF contributions.** NSSF describes the base as the covered employee’s total gross monthly wage. Whether a statutory wage ceiling applies remains unconfirmed. Verify the assessable amount with the Fund before calculating either share. The employer remits both shares. [NSSF membership](https://www.nssfug.org/about-us/membership/) and [Ministry of Finance registration guidance](https://doingbusiness.finance.go.ug/licensing/nssf-employer-registration).
 
 | Item | Rate | Official source |
 |---|---|---|
@@ -58,7 +58,7 @@ For the National Social Security Fund (NSSF), **every employer must register**, 
 
 1. Reconcile wages, overtime, bonuses, allowances and taxable benefits, then check exclusions and valuation. Keep gross NSSF wages separate from chargeable employment income. A qualifying employer retirement-fund contribution is excluded from employment income. [The employee’s own contribution remains taxable](https://ura.go.ug/en/general-faqs/). [URA employment income and relief](https://ura.go.ug/en/employment-income/) and [Income Tax Act, section 22(2)(i), earlier numbering](https://ura.go.ug/wp-content/uploads/2023/08/10580_DT_LAWS_JULY_2021.pdf#page=39).
 2. Deduct qualifying Local Service Tax (LST) paid by the individual before computing income tax. Use the actual amount deductible for the period. Do not deduct an estimated annual bill each month. [URA, Employee’s Relief](https://ura.go.ug/en/employment-income/) and [section 22(1)(d)](https://ura.go.ug/wp-content/uploads/2023/08/10580_DT_LAWS_JULY_2021.pdf#page=38).
-3. Reconcile deductions to prior payroll. Under the [Income Tax (Withholding Tax) Regulations, regulation 3(2)–(3)](https://ura.go.ug/wp-content/uploads/2023/08/10580_DT_LAWS_JULY_2021.pdf#page=129), annualise this employer’s employment income to date by multiplying by twelve and dividing by completed months including this one. Calculate annual tax at the applicable residence rates, subtract earlier months’ tax withheld and divide by months left including this one. Use the period’s rates and check for a Commissioner’s direction. With variable pay, a new employer or corrected prior months, verify the year-to-date computation before relying on a single monthly band.
+3. Reconcile deductions to prior payroll. Under the [Income Tax (Withholding Tax) Regulations, regulation 3(2)–(3)](https://ura.go.ug/wp-content/uploads/2023/08/10580_DT_LAWS_JULY_2021.pdf#page=129), annualise this employer’s employment income to date by multiplying by twelve and dividing by completed months of the year of income including this one. Calculate annual tax at the applicable residence rates, subtract earlier months’ tax withheld and divide by months left in that year including this one. Use the period’s rates and check for a Commissioner’s direction. With variable pay, a new employer or corrected prior months, verify the year-to-date computation before relying on a single monthly band.
 4. For multiple jobs, check the declaration with one employer and the secondary forms for the others. For missing declarations, special directions, changed pay intervals or secondary earnings, verify the applicable withholding method before processing. [Regulations 3–6](https://ura.go.ug/wp-content/uploads/2023/08/10580_DT_LAWS_JULY_2021.pdf#page=132). The [general PAYE page](https://ura.go.ug/en/domestic-taxes/paye-rates/) describes a flat rate for multiple jobs, while [URA’s secondary-employment guidance](https://ura.go.ug/en/employment-income/) distinguishes high earnings with the primary employer. Do not apply a blanket rate or a second nil band.
 
 ### Local Service Tax
@@ -79,7 +79,7 @@ For ordinary employment, deduct PAYE at payment. File the monthly employee retur
 
 ## Penalties and interest
 
-For tax withheld or required to be withheld but unpaid by the due date, [URA’s income tax default table](https://thetaxman.ura.go.ug/?p=1708) gives 2% per month on the unpaid amount from the due date until payment. Under [sections 124 and 136 of the 2021 compendium](https://ura.go.ug/wp-content/uploads/2023/08/10580_DT_LAWS_JULY_2021.pdf#page=107) the interest is simple, the withholding agent bears it and the excess over principal plus penal tax is waived. Check any assessment, remission and current statutory limits before quoting a settlement. An employer who fails to withhold can recover the tax itself from the employee but bears the penalties and interest. [URA employer default guidance](https://ura.go.ug/en/employment-income/).
+For tax withheld or required to be withheld but unpaid by the due date, [URA’s income tax default table](https://thetaxman.ura.go.ug/?p=1708) gives 2% per month on the unpaid amount from the due date until payment. Under [sections 124 and 136 of the 2021 compendium](https://ura.go.ug/wp-content/uploads/2023/08/10580_DT_LAWS_JULY_2021.pdf#page=107) the interest is simple, the withholding agent bears it and the excess over principal plus penal tax is waived. Check any assessment, remission and current statutory limits before quoting a settlement. An employer who fails to deduct required PAYE is personally liable for the missed tax, applicable penalties and interest. The employer can recover only the missed tax from the employee. [URA employer default guidance](https://ura.go.ug/en/employment-income/).
 
 [URA’s relief guidance](https://ura.go.ug/en/ask-ura-commissioner-general-38/) identifies interest and penalties outstanding at 30 June 2025 where the principal is paid by 30 June 2027. Verify the qualifying balance and treatment of the account before recognising relief. This provision does not excuse a new payroll default.
 
@@ -95,7 +95,7 @@ Check the permanent home, dates of presence and any Ugandan government posting a
 
 ### Monthly gross pay of UGX 2,000,000
 
-A resident employee has one employer and the same chargeable pay each month. Assume the employee is covered by NSSF, the gross wage is also the PAYE base, and there is no LST adjustment or other deduction this month. [Resident PAYE](https://ura.go.ug/en/changes-to-paye-return-form-following-the-income-tax-amendment-act-2026/) is UGX 33,750 plus 30% of UGX 1,515,000, giving UGX 488,250. [NSSF](https://www.nssfug.org/about-us/membership/) is UGX 100,000 from the employee and UGX 200,000 from the employer. Employee net pay is UGX 1,411,750.
+A resident employee has one employer and the same chargeable pay each month. Assume NSSF coverage and a confirmed assessable wage of the full UGX 2,000,000 for this employee. The gross wage is also the PAYE base. There is no LST adjustment or other deduction this month. [Resident PAYE](https://ura.go.ug/en/changes-to-paye-return-form-following-the-income-tax-amendment-act-2026/) is UGX 33,750 plus 30% of UGX 1,515,000, giving UGX 488,250. [NSSF](https://www.nssfug.org/about-us/membership/) is UGX 100,000 from the employee and UGX 200,000 from the employer. Employee net pay is UGX 1,411,750.
 
 ```oa-check
 name: Gross 2,000,000
