@@ -101,7 +101,11 @@ Out of scope, and where it goes:
 - For agriculture, check for at least $20,000 in cash remuneration in a calendar quarter, including H-2A farm wages. Separately, count at least 10 individuals in agricultural employment for part of a day in each of 20 different weeks of the current or preceding year, excluding H-2A farm workers from this count. Either test can apply. Confirm the applicable cash-test period and individual wage treatment separately.
 - Before ruling out liability, check whether the employer was subject to FUTA and paid federal unemployment tax on wages as a result in the current or preceding calendar year. Check also for acquisition from a covered employer or a voluntary coverage election. Verify eligibility and the effective date.
 
-**Separate excluded pay.** Omit confirmed excluded workers from the liability count and their excluded pay from Ohio UI tax and quarterly wage reports. Family ownership of a corporation alone gives no family exclusion. For work in several states, check applicable UI agreements separately from income tax reciprocity. Refer uncertain cases before classifying a worker. See [ODJFS, pp. 3–4](https://dam.assets.ohio.gov/image/upload/v1775844203/jfs.ohio.gov/EBS/Programs%20Rules%20and%20Resources/OUIO/Covered_Excluded_Employment_Policy.pdf).
+**Verify the worker’s status before counting wages.** A Form 1099 or contractor agreement alone cannot settle Ohio UI coverage. Establish who has the right to direct and control the work. [ODJFS, pp. 3–4](https://dam.assets.ohio.gov/image/upload/v1775844203/jfs.ohio.gov/EBS/Programs%20Rules%20and%20Resources/OUIO/Covered_Excluded_Employment_Policy.pdf) distinguishes the general employment and construction tests from the trucking test. For a delivery driver, check which test applies to the actual work. For a builder, decide coverage first and check the employer’s industry rate separately.
+
+**Check who employs a relative.** Under the [ODJFS family exclusion guidance, p. 4](https://dam.assets.ohio.gov/image/upload/v1775844203/jfs.ohio.gov/EBS/Programs%20Rules%20and%20Resources/OUIO/Covered_Excluded_Employment_Policy.pdf), check work for a son, daughter or spouse separately from work by a child under 18 for a parent. The child category includes biological, adopted, step and foster children. For a partnership, check the relationship to every partner. For a corporation, family ownership gives no family exclusion.
+
+**Separate excluded pay.** Omit confirmed excluded workers from the liability count and their excluded pay from Ohio UI tax and quarterly wage reports. If every worker performs only excluded services, [ODJFS, pp. 3–5](https://dam.assets.ohio.gov/image/upload/v1775844203/jfs.ohio.gov/EBS/Programs%20Rules%20and%20Resources/OUIO/Covered_Excluded_Employment_Policy.pdf) says the employer has no UI liability. This does not resolve nil reports or account closure. For work in several states, check applicable UI agreements separately from income tax reciprocity. Refer uncertain coverage to ODJFS before excluding pay.
 
 **Confirm the account type.** A contributing employer pays quarterly. A reimbursing employer receives monthly bills for benefits charged to its account. Use the rate calculation below only for a contributory account. Both report covered employment and wages quarterly under [ODJFS policy, pp. 1 and 3](https://dam.assets.ohio.gov/image/upload/v1775844203/jfs.ohio.gov/EBS/Programs%20Rules%20and%20Resources/OUIO/Covered_Excluded_Employment_Policy.pdf).
 
@@ -167,7 +171,7 @@ Use the assigned rate from the applicable year. These totals include the 0.15% t
 - A payroll provider still on the 1 October 2025 tables for pay dates from 1 August 2026.
 - Withheld tax not paid over: a 50% penalty plus double interest.
 - Employees working from home in a different city, or travelling to client sites: municipal withholding needs a separate review.
-- Payments to workers treated as contractors in construction or delivery: classification affects withholding and UI.
+- Construction or delivery workers paid as contractors. Check UI coverage and withholding separately.
 - Missing school district numbers on IT 4s.
 
 ## Worked cases
