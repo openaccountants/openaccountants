@@ -47,7 +47,7 @@ Who is in: Portuguese-resident individuals (employees, self-employed, landlords,
 | Autoridade fiscal | Autoridade Tributária e Aduaneira (AT) |
 | Prazo de entrega | 1 de abril a 30 de junho do ano seguinte, por via eletrónica (Modelo 3; CIRS art. 60.º, n.º 1). Rendimentos de 2026: 1 de abril a 30 de junho de 2027 |
 | Taxa marginal máxima (pessoas singulares) | 48% (acima de €86.634) mais taxa adicional de solidariedade de 5% acima de €250.000, ou seja até 53% (CIRS art. 68.º e 68.º-A) |
-| Taxa de IRC (sociedades) | Taxa geral de 19% para períodos iniciados em 2026 e 18% para períodos iniciados em 2027 ([Lei 64/2025, art. 3.º, n.os 2 e 3](https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/Pages/irc87.aspx<br>https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/ra/Pages/irc87ra_20251107.aspx)). Para PME e Small Mid Cap elegíveis, 15% sobre os primeiros €50.000 de matéria coletável (CIRC art. 87.º, n.º 2). Ver `pt-corporate-tax` |
+| Taxa de IRC (sociedades) | Taxa geral de 19% para períodos iniciados em 2026 e 18% para períodos iniciados em 2027 ([Lei 64/2025, art. 3.º, n.os 2 e 3](https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/Pages/irc87.aspx)). Para PME e Small Mid Cap elegíveis, 15% sobre os primeiros €50.000 de matéria coletável (CIRC art. 87.º, n.º 2). Ver `pt-corporate-tax` |
 | Taxas de IVA | Continente 6%, 13% e 23% (CIVA art. 18.º, n.º 1). Açores 4%, 9% e 16%; Madeira 4%, 12% e 22% (ver `portugal-vat-return`) |
 | Segurança social (trabalhador independente) | 21,4% (25,2% para empresários em nome individual e titulares de EIRL) sobre o rendimento relevante |
 | IAS 2026 | €537,13 |
