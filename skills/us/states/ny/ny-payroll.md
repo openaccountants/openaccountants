@@ -28,7 +28,7 @@ Private employers with New York employees. This covers state and city withholdin
 3. **Deposit status.** How much New York State, New York City and Yonkers tax did it withhold in the calendar year before last (this sets the 3-day or 5-day rule), and has the Tax Department told it that it is a PrompTax filer?
 4. **Disability and PFL insurer.** Who is the insurer, has the policy been in force with no lapse, and does the employer take the employee contributions?
 5. **Work county for every employee** (for the minimum wage), and whether any employee is in a special industry.
-6. **WTPA notices.** Are signed pay notices on file for every employee, in the employee's primary language? Were any bonuses or other supplemental wages paid separately from regular pay?
+6. **WTPA notices.** Do you have each employee’s signed acknowledgment and language confirmation? Check the template exception below. Were any bonuses or other supplemental wages paid separately from regular pay?
 
 ## The method, step by step
 
@@ -58,8 +58,8 @@ Private employers with New York employees. This covers state and city withholdin
 | DBL ordinary contribution (optional for the employer) | one-half of one percent of wages, at most 60 cents a week | [WCB, disability benefits for employees](https://www.wcb.ny.gov/content/main/DisabilityBenefits/employee-disability-benefits.jsp) |
 | Minimum wage, New York City, Nassau, Suffolk and Westchester, from 1 January 2026 | USD 17.00 an hour | [DOL, minimum wage](https://dol.ny.gov/history-minimum-wage-new-york-state) |
 | Minimum wage, rest of the state, from 1 January 2026 | USD 16.00 an hour | [DOL, minimum wage](https://dol.ny.gov/history-minimum-wage-new-york-state) |
-| WTPA: damages for no pay notice | up to USD 50 a day per worker | [DOL, WTPA fact sheet](https://dol.ny.gov/p715-wage-theft-prevention-act) |
-| WTPA: damages for missing pay statement | up to USD 250 a day per worker | [DOL, WTPA fact sheet](https://dol.ny.gov/p715-wage-theft-prevention-act) |
+| WTPA hire notice damages, subject to conditions below | USD 50 per work day of violation per worker | [§198(1-b)](https://www.nysenate.gov/legislation/laws/LAB/198) and [DOL, WTPA fact sheet](https://dol.ny.gov/p715-wage-theft-prevention-act) |
+| WTPA pay statement damages, subject to conditions below | USD 250 per work day of violation per worker | [§198(1-d)](https://www.nysenate.gov/legislation/laws/LAB/198) and [DOL, WTPA fact sheet](https://dol.ny.gov/p715-wage-theft-prevention-act) |
 
 ### Steps
 
@@ -91,9 +91,20 @@ Private employers with New York employees. This covers state and city withholdin
 
 ### Wage notices
 
-Give every new hire a written notice covering rates including applicable overtime, pay basis, payday, legal and trade names, main address, phone and wage allowances. Use English plus the primary language where Labor offers a translation. Obtain a dated signature and give a copy. [Notice requirements](https://dol.ny.gov/notice-pay-rate).
+At hire, give each employee a [written pay notice](https://dol.ny.gov/notice-pay-rate). Include pay rates and basis, regular payday, employer legal and trade names, main business address, different mailing address if any, phone and wage allowances. For nonexempt employees include regular hourly and overtime rates. Each time, obtain a signed, dated acknowledgment with the employee’s language confirmation and give them a copy. Use English and their primary language for both documents. English suffices if Labor offers no template in that language.
 
-Notify changes at least a week beforehand unless a new pay stub carries the notice. Give written advance notice of reductions and notify every hospitality rate change. Keep notices, acknowledgments and continuing payroll records six years. Each payday show regular and overtime hours and rates, pay basis, piece rates and counts where applicable, gross and net pay, itemized deductions, allowances and credits, employee name, employer name, address and phone number, and period dates. Explain calculations in writing on request. The [Labor fact sheet](https://dol.ny.gov/p715-wage-theft-prevention-act) describes a $5,000 per-worker limit for each listed civil damages category and a full-wages exception. Liquidated damages for unpaid wages can reach 100% of those wages. Refer disputes.
+Under [Labor Law §195(2)](https://www.nysenate.gov/legislation/laws/LAB/195), notify employees of changes in writing at least seven calendar days beforehand unless the wage statement shows the changes. [Give written advance notice](https://dol.ny.gov/p715-wage-theft-prevention-act) of reductions and give notice of every hospitality rate change.
+
+Each payday, show dates covered, employee name, employer name, address and phone, rates and basis, gross and net pay, itemized deductions, allowances and credits. Include regular and overtime hours and rates for nonexempt employees, and each piece rate and the number of pieces completed at that rate for pieceworkers. Explain calculations in writing on request. Keep notices, acknowledgments and accurate, contemporaneous weekly payroll records for at least six years. Record the amount of sick leave provided to each employee. Check additional requirements for prevailing wage supplements, home care benefits and railroad employees.
+
+**Posting and exit notices.** Under [§195(5)–(6)](https://www.nysenate.gov/legislation/laws/LAB/195), give employees the policy on sick leave, vacation, personal leave, holidays and hours in writing or post it publicly. Within five working days after termination, give written notice of the exact termination date and the cancellation date of related benefits.
+
+- For workers covered by [§661](https://www.nysenate.gov/legislation/laws/LAB/661), prominently post the Commissioner’s digest and summary of the minimum wage law or applicable wage order, plus any required extra copies.
+- Under [§201](https://www.nysenate.gov/legislation/laws/LAB/201), prominently display the Commissioner’s required copies or abstracts on each floor in the required language. Make them available on the employer’s website or by email and notify employees of electronic availability. Provide the same electronic access to other documents that state or federal law requires employers to post at work.
+
+**Civil damages.** [Labor Law §198(1-b) and (1-d)](https://www.nysenate.gov/legislation/laws/LAB/198) counts work days of violation. In the employee’s own action the damages cap is $5,000 per employee for each category, separate from costs and reasonable attorney fees. The hire-notice claim tests whether the employee received the required notice within ten business days of starting. The duty still applies at hire. The statement claim has a separate trigger for failure to provide a required pay statement.
+
+Complete and timely payment of all wages due is an affirmative defense. Refer any reasonable good-faith defense to counsel. The statement defense specifically cites §195(1)(e) on temporary help firms. For ordinary wage underpayment, §198(1-a) generally allows the Commissioner up to 100% of the unpaid wages in liquidated damages and sets damages at 100% of the unpaid wages in a successful court action, subject to the employer’s good-faith defense. Refer willful §194 violations and §191(1)(a) pay-frequency claims for separate rules.
 
 ### Payrolls for 2025
 
@@ -206,6 +217,10 @@ Reconcile registration, local addresses, work records, certificates, annual wage
 | Read for 2025 PFL | https://www.wcb.ny.gov/content/main/PressRe/paid-family-leave-2025.jsp | 2026-12-19 |
 | Read for minimum wage history | https://dol.ny.gov/history-minimum-wage-new-york-state | 2026-12-19 |
 | Read for new employer components and wage base | https://forms.labor.ny.gov/UI/IA318.12.pdf | 2026-12-19 |
+| Labor Law §195, pay notices, statements, records and termination | https://www.nysenate.gov/legislation/laws/LAB/195 | 2026-12-21 |
+| Labor Law §198, civil remedies and defenses | https://www.nysenate.gov/legislation/laws/LAB/198 | 2026-12-21 |
+| Labor Law §661, wage records and postings | https://www.nysenate.gov/legislation/laws/LAB/661 | 2026-12-21 |
+| Labor Law §201, display locations and electronic availability | https://www.nysenate.gov/legislation/laws/LAB/201 | 2026-12-21 |
 | Read for notice and statement rules | https://dol.ny.gov/p715-wage-theft-prevention-act | 2026-12-19 |
 | Read for pay notice content | https://dol.ny.gov/notice-pay-rate | 2026-12-19 |
 | Read for 2027 UI base | https://dol.ny.gov/bizserve/ui/prg/rate/wbarchive | 2026-12-19 |
@@ -217,4 +232,4 @@ Reconcile registration, local addresses, work records, certificates, annual wage
 | Construction employee definition and eligibility from January 2027 | https://www.nysenate.gov/legislation/laws/WKC/201 and https://www.nysenate.gov/legislation/laws/WKC/203 | 2026-12-20 |
 | Weekly family leave amount, floor and duration | https://www.nysenate.gov/legislation/laws/WKC/204 | 2026-12-20 |
 
-Not yet confirmed: 2025 new employer percentage, 2026 interest assessment, 2027 UI rate, construction leave administration and minimum wage amounts, Yonkers 2027 supplemental percentages, posting requirements and premium tax treatment beyond the NYS-50 chart. Obtain applicable official terms before use.
+Not yet confirmed: 2025 new employer percentage, 2026 interest assessment, 2027 UI rate, construction leave administration and minimum wage amounts, Yonkers 2027 supplemental percentages, other posting requirements and premium tax treatment beyond the NYS-50 chart. Obtain applicable official terms before use.
