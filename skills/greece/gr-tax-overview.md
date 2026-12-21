@@ -36,17 +36,24 @@ Use the national register entry for changes to AADE taxpayer details to identify
 
 Use the linked Guide for the actual rates, bands and filing dates. Read its version, source dates and unresolved items. Return a working paper showing the facts used, the relevant section, the evidence and each open question. Obtain professional sign-off before filing or taking a position.
 
+## Choosing the right year for 2027 work
+
+- **Pay and pensions.** For someone with three dependent children, check the [Finance Ministry employment and pension tables](https://minfin.gov.gr/forologiki-politiki/forologikos-odigos/forologia-eisodimatos/) for the income year. For this family size, the ordinary rates in the first two bands change for 2027 income. Use the 2026 table for 2026 income filed in 2027. Check the age rules separately before applying either table.
+- **Remuneration from profits.** For payments to board members, managers or staff out of a legal person’s or entity’s profits, record the payment date, source of the funds and total per recipient for the year. Flag payments from 1 January 2027 for a separate [income tax and withholding review](https://minfin.gov.gr/forologiki-politiki/forologikos-odigos/forologia-eisodimatos/), even if the profits arose earlier.
+- **Property sales by individuals.** First establish whether the transfer falls under Income Tax Code article 41 or is a business transaction. For an article 41 transfer, [Law 5355/2026, article 13, as explained by the Finance Ministry](https://minfin.gov.gr/forologiki-politiki/forologikos-odigos/forologia-eisodimatos/) extends the suspension through 31 December 2027. Use this date in place of the earlier 2026 cutoff in the gains Guide. Check business income, transfer tax and VAT separately.
+
 ## When to refuse or refer
 
 Refer unresolved residence, treaty, entity, book and VAT classifications. If a specialist regime or current instruction is missing, identify what the practitioner must confirm. A calculation, contributor credit or successful technical check does not establish accountant approval.
 
-Keep filing instructions separate from the law for the tax year. The corporate Guide does not establish availability of the 2027 forms or portal. For property sales in 2027, check the enacted provision applicable on the sale date before relying on any earlier suspension. For VAT, obtain separate evidence for start cohorts, elections, island eligibility and the filing workflow.
+Keep filing instructions separate from the law for the tax year. The corporate Guide does not establish availability of the 2027 forms or portal. For VAT, obtain separate evidence for start cohorts, elections, island eligibility and the filing workflow.
 
 ## Sources
 
 | Source and scope | URL | Read on |
 |---|---|---|
 | Ministry of Finance, Income Tax Code through Law 5264/2025, arts. 8, 67 and 68. Income year and separate individual and company filing questions. Company provisions read on 5 December and individual provisions on 19 December. | https://minfin.gov.gr/wp-content/uploads/2026/04/%CE%9A%CE%A9%CE%94%CE%99%CE%9A%CE%9F%CE%A0%CE%9F%CE%99%CE%97%CE%A3%CE%97-%CE%A4%CE%9F%CE%A5-%CE%9A%CE%A9%CE%94%CE%99%CE%9A%CE%91-%CE%A6%CE%9F%CE%A1%CE%9F%CE%9B%CE%9F%CE%93%CE%99%CE%91%CE%A3-%CE%95%CE%99%CE%A3%CE%9F%CE%94%CE%97%CE%9C%CE%91%CE%A4%CE%9F%CE%A3-%CE%9C%CE%95%CE%A7%CE%A1%CE%99-%CE%A4%CE%9F-%CE%9D-5264-2025.pdf | 2026-12-05 and 2026-12-19 |
+| Ministry of Finance, income tax guidance. Employment and pension tables, payments out of profits and property gains under section 1.3.5. | https://minfin.gov.gr/forologiki-politiki/forologikos-odigos/forologia-eisodimatos/ | 2026-12-21 |
 | Ministry of Finance, VAT Code through Law 5313/2026, art. 43(12). Authority to vary filing periods. | https://minfin.gov.gr/wp-content/uploads/2026/10/Κοινοποίηση-Διοικητικής-Κωδικοποίησης-του-ν.5144-2024-γι.pdf | 2026-12-02 |
 | National Register of Administrative Procedures, personal tax register changes. Authority and myAADE service. | https://mitos.gov.gr/index.php/%CE%94%CE%94%3A%CE%9C%CE%B5%CF%84%CE%B1%CE%B2%CE%BF%CE%BB%CE%AE_%CF%83%CF%84%CE%BF%CE%B9%CF%87%CE%B5%CE%AF%CF%89%CE%BD_%CF%86%CF%85%CF%83%CE%B9%CE%BA%CE%BF%CF%8D_%CF%80%CF%81%CE%BF%CF%83%CF%8E%CF%80%CE%BF%CF%85_%CF%83%CF%84%CE%BF_%CF%86%CE%BF%CF%81%CE%BF%CE%BB%CE%BF%CE%B3%CE%B9%CE%BA%CF%8C_%CE%BC%CE%B7%CF%84%CF%81%CF%8E%CE%BF | 2026-12-21 |
 | National Register of Administrative Procedures, myDATA registration. Authority and authentication. | https://mitos.gov.gr/index.php/%CE%94%CE%94%3A%CE%95%CE%B3%CE%B3%CF%81%CE%B1%CF%86%CE%AE_%CF%83%CF%84%CE%B7%CE%BD_%CE%A8%CE%B7%CF%86%CE%B9%CE%B1%CE%BA%CE%AE_%CE%A0%CE%BB%CE%B1%CF%84%CF%86%CF%8C%CF%81%CE%BC%CE%B1_myDATA | 2026-12-21 |
