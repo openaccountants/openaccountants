@@ -4,7 +4,7 @@ description: "Bangladesh 2026 business setup and entity-choice routing: TIN, loc
 version: 1.1
 jurisdiction: BD
 tax_year: 2026
-last_updated: 2026-11-14
+last_updated: 2026-12-21
 category: international
 depends_on:
   - income-tax-workflow-base
