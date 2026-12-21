@@ -28,7 +28,7 @@ Tax period: the calendar month, or the quarter by election. Currency: Czech koru
 
 ## Who this applies to
 
-**Payers (plátci).** A taxable person with its seat in the Czech Republic becomes a payer in two ways (VAT Act § 6, as rewritten by Act 461/2024 from 1 January 2025):
+**Payers (plátci).** For a taxable person seated in Czechia, test domestic turnover for the calendar year. Apply the [two thresholds in force from 1 January 2025](https://financnisprava.gov.cz/assets/cs/prilohy/d-seznam-dani/82973_Souhrnna-informace-k-novele-DPH-2025.pdf) under § 6 as amended by Act 461/2024. First check the special rule below for supplies without deduction rights.
 
 - If its domestic turnover in a **calendar year** exceeds **CZK 2,000,000**, it is a payer from 1 January of the next year (§ 6(1)). It can choose to be a payer from the day after the threshold is crossed, but only by saying so in a registration application filed on time (§ 6(2)(a)).
 - If its domestic turnover in the calendar year exceeds **CZK 2,536,500**, it is a payer from the **day after** that amount is crossed (§ 6(2)(b)).
@@ -63,7 +63,7 @@ Anyone with its seat or establishment in the Czech Republic who makes or will ma
 | Registration: payer from 1 January next year | Domestic turnover over CZK 2,000,000 in a calendar year | 2026 | VAT Act § 6(1), https://e-sbirka.gov.cz/sb/2004/235/2026-01-01 |
 | Registration: payer from the next day | Domestic turnover over CZK 2,536,500 in a calendar year | 2026 | VAT Act § 6(2)(b), https://e-sbirka.gov.cz/sb/2004/235/2026-01-01 |
 | Registration application | Within 10 working days of crossing either amount | 2026 | VAT Act § 94(1), https://e-sbirka.gov.cz/sb/2004/235/2026-01-01 |
-| Quarterly periods allowed | Prior-year domestic turnover not over CZK 15,000,000, not unreliable, not a group, notice by end of January | 2026 | VAT Act § 99a(1), https://e-sbirka.gov.cz/sb/2004/235/2026-01-01 |
+| Quarterly periods allowed | Prior calendar year’s domestic turnover no more than CZK 15,000,000. Check all § 99a conditions, including registration year, reliability and group status, before giving notice. | 2026 | [GFŘ 82973, § 3](https://financnisprava.gov.cz/assets/cs/prilohy/d-seznam-dani/82973_Souhrnna-informace-k-novele-DPH-2025.pdf) and [VAT Act § 99a(1)](https://e-sbirka.gov.cz/sb/2004/235/2026-01-01) |
 | Control statement detail split | Tax documents over CZK 10,000 including VAT reported one by one (sections A.4 and B.2) | 2026 | Control Statement Guidelines, https://financnisprava.gov.cz/assets/cs/prilohy/d-seznam-dani/Control_Statement_Guidelines_20240101.pdf |
 | Selected passenger car (M1) held as a long-term asset under § 72(3)–(4) | Input VAT counted at most CZK 420,000 | 2026 | VAT Act § 72(3), https://e-sbirka.gov.cz/sb/2004/235/2026-01-01 |
 | Selected goods under temporary domestic reverse charge | Tax base over CZK 100,000 per supply (cereals and technical crops, metals, mobile phones, integrated circuits, laptops and tablets, game consoles) | 2026 | Government Regulation 361/2014 § 2(2), (3), https://e-sbirka.gov.cz/sb/2014/361 |
@@ -112,21 +112,34 @@ Use a separate return for each affected period. Mark the same form as additional
 |---|---|---|
 | Registration application (turnover) | 10 working days after crossing CZK 2,000,000 or CZK 2,536,500 | VAT Act § 94(1) |
 | Tax period | Calendar month; quarter by election | VAT Act §§ 99, 99a |
-| Quarterly election | Notice by end of January; not for the year of registration or the next year, unless the tax office allows the next year on a request filed by the end of October of the registration year; not for unreliable payers or groups | VAT Act § 99a(1), (3), (4) |
+| Quarterly election | Notify by the end of January. Check the exclusions for unreliable payers, groups and the registration year and following year. For the following year only, check the exceptional approval route and October request deadline before relying on it. | VAT Act § 99a(1), (3), (4) and [return instructions](https://financnisprava.gov.cz/assets/tiskopisy/5412_22.pdf) |
 | Ordinary VAT return | 25 days after the end of the period, without extension. See the 10-day exception for an identified supplier of a new means of transport below | Tax Code § 136(4); VAT Act § 101(2) |
 | Payment | Same day as the return deadline | Tax Code § 135(3) |
 | Nil return | Still required for an established payer | VAT Act § 101(3) |
-| Control statement, legal persons | Monthly, 25 days after each month, even if the return is quarterly | VAT Act § 101e(1) |
-| Control statement, natural persons | With the VAT return (monthly or quarterly) | VAT Act § 101e(2) |
-| Correcting control statement after the deadline (následné) | Within 5 working days of finding the error | VAT Act § 101f(2) |
-| Reply to a tax office call about a missing control statement | 5 days from notice of the call | VAT Act § 101g(1) |
+| Control statement, legal persons | If triggered, file monthly within 25 days after month-end, including quarterly VAT payers | [Financial Administration, timing](https://financnisprava.gov.cz/cs/dane/dane/dan-z-pridane-hodnoty/kontrolni-hlaseni-DPH/kdy) |
+| Control statement, natural persons | If triggered, file by the VAT return deadline for the month or quarter. Either filing may go first. | [Financial Administration, timing](https://financnisprava.gov.cz/cs/dane/dane/dan-z-pridane-hodnoty/kontrolni-hlaseni-DPH/kdy) |
+| Correcting a filed control statement | Replace it by the ordinary deadline (opravné). Afterwards file a subsequent statement (následné) within 5 working days of discovering incorrect or incomplete data. | [Financial Administration, corrections](https://financnisprava.gov.cz/cs/dane/dane/dan-z-pridane-hodnoty/kontrolni-hlaseni-DPH/kdy) |
+| Missing control statement, § 101g(1) | Reply within 5 days of notification, including when there was no duty to file | [Financial Administration, notices](https://financnisprava.gov.cz/cs/dane/dane/dan-z-pridane-hodnoty/kontrolni-hlaseni-dph/aktuality/2023/informace-ke-zmenam-zakona-o-dph-s) |
 | EC sales list (souhrnné hlášení) | Monthly, 25 days after the month; with the return if the payer only supplies § 9(1) services | VAT Act § 102(5), (6) |
 
-A deadline on a Saturday, Sunday or public holiday moves to the next working day (Tax Code § 33(4)).
+**Count the days.** Under [Tax Code § 33(2), (4)](https://e-sbirka.gov.cz/sb/2009/280/2026-01-01), start a period expressed in days on the day after the triggering event. If the last day is a Saturday, Sunday or public holiday, use the next working day. The shift does not apply to periods shorter than a day.
+
+**Changing periods for 2027.** Check all § 99a conditions first. Use 2026 domestic turnover for the [CZK 15,000,000 test](https://financnisprava.gov.cz/assets/cs/prilohy/d-seznam-dani/82973_Souhrnna-informace-k-novele-DPH-2025.pdf). In the regular return for the final period of 2026, enter **Q** to switch from monthly to quarterly or **M** to switch from quarterly to monthly, including loss of eligibility. Leave the field blank for no change. An identified person also leaves it blank. The code replaces separate notice. If the return will not be filed by 31 January, notify the administrator separately. This does not extend the filing deadline. See [2026 instructions, page 1](https://financnisprava.gov.cz/assets/tiskopisy/5412_22.pdf) and [2027 instructions, page 1](https://financnisprava.gov.cz/assets/tiskopisy/5412_23.pdf). For December or Q4 2026 the ordinary 25th day is Monday 25 January 2027. The nominal 31 January notice date is a Sunday. Give notice early and verify the applicable working day before relying on a later date.
 
 **Electronic filing only.** The return, the control statement, the EC sales list and the registration application must be filed electronically in the published format. An e-mail is not a valid filing, and a filing in the wrong format or structure has no effect (VAT Act § 101a). In practice that means the EPO portal or a data box (datová schránka).
 
-**Who files a control statement.** A payer that made or received domestic taxable supplies, self-assessed under domestic reverse charge, or declared tax on an acquisition or a service from a non-established supplier (§ 101c, § 108(2) and (3)). Domestic reverse charge goes in A.1 and B.1, acquisitions and services from abroad in A.2, other documents over CZK 10,000 including VAT one by one in A.4 and B.2, and the rest in totals in A.5 and B.3 (Control Statement Guidelines). A payer with nothing under § 101c in a period does not file one, but must still answer a tax office call within 5 days (§ 101g(1)).
+**Who files a control statement.** Under the [Financial Administration’s filing tests](https://financnisprava.gov.cz/cs/dane/dane/dan-z-pridane-hodnoty/kontrolni-hlaseni-dph/kdo-podava-kontrolni-hlaseni), check the reporting period for any of the following.
+
+- A domestic taxable supply or a related advance that triggers tax, including the relevant transactions on lines 1, 2 and 25.
+- A receipt or advance requiring the customer to declare tax under § 108(2), (3) or (4)(a), on lines 3–6 or 9–13.
+- A deduction claimed for VAT charged by another payer on lines 40 or 41. Receipt of an ordinary purchase invoice alone does not establish this trigger.
+- Special investment gold transactions. Refer those separately.
+
+An identified person does not file a control statement. Neither does an inactive payer or one with only § 51 exempt supplies without deduction rights, provided there is no other trigger. Test the VAT return separately.
+
+**Where to report.** Domestic reverse charge goes in A.1 and B.1, acquisitions and services from abroad in A.2, other documents over CZK 10,000 including VAT one by one in A.4 and B.2, and the rest in totals in A.5 and B.3 (Control Statement Guidelines). Apply the correction exceptions below.
+
+**Responding to the tax office.** For a missing statement, file within the five-day period above. If nothing was due, use “Nemám povinnost podat KH” in the control statement form. A timely no-duty response does not trigger the replacement-period fine. For a request to change, add or confirm filed information under § 101g(2), allow 17 calendar days from deposit in the data box, regardless of when it is opened. For other delivery, allow 5 working days from notification. To confirm the last filing, use “Potvrzuji správnost naposledy podaného KH”. This distinction applies to requests issued from 1 January 2023. Earlier requests used 5 working days from delivery for either channel. See [Act 366/2022, Part I](https://financnisprava.gov.cz/assets/cs/prilohy/d-seznam-dani/Zakon366_2022.pdf) and [agency instructions on notices](https://financnisprava.gov.cz/cs/dane/dane/dan-z-pridane-hodnoty/kontrolni-hlaseni-dph/aktuality/2023/informace-ke-zmenam-zakona-o-dph-s).
 
 **Overdue purchases (§ 74b).** For supplies made from 1 January 2025 where the supplier must declare VAT and you already deducted it, check what remains unpaid on the last day of the sixth calendar month after the due month. Reduce the deduction on the unpaid part for the period containing that day. A quarterly filer avoids the reduction if the debt is fully settled by that quarter’s end. For example, a July 2026 due date gives a 31 January 2027 test and a 31 March 2027 quarter end. This rule excludes reverse charge ([GFŘ 39365, pp. 1–3](https://financnisprava.gov.cz/assets/cs/prilohy/d-seznam-dani/Informace_k_paragrafu_74b_ZDPH.pdf)).
 
@@ -139,24 +152,30 @@ For a bank transfer, use the date the funds leave the debtor’s account. After 
 
 ## Penalties and interest
 
-**Control statement fines (VAT Act § 101h), fixed amounts:**
+**Control statement fines.** Apply [§ 101h](https://financnisprava.gov.cz/cs/dane/dane/dan-z-pridane-hodnoty/kontrolni-hlaseni-dph/sankce) to the specific breach. The first four amounts are statutory. The last two are discretionary.
 
 | Situation | Fine | Halved |
 |---|---|---|
 | Filed late without being called | CZK 1,000 | not halved |
 | Filed in the replacement period after a call | CZK 10,000 | CZK 5,000 |
 | Not filed after a call to change, add or confirm data | CZK 30,000 | CZK 15,000 |
-| Not filed at all after a call under § 101g(1) | CZK 50,000 | CZK 25,000 |
-| Not correcting data after a call | Up to CZK 50,000, discretionary | |
-| Seriously obstructing VAT administration | Up to CZK 500,000, discretionary | |
+| Required statement missing at the replacement deadline under § 101g(1), even if filed later | CZK 50,000 | CZK 25,000 |
+| Failure to correct or complete wrong or missing data through a subsequent statement after a request to resolve doubts | Up to CZK 50,000, discretionary | |
+| Seriously obstructing or frustrating tax administration by failing to file a control statement | Up to CZK 500,000, discretionary | |
 
-The CZK 10,000, 30,000 and 50,000 fines are halved if the payer is a natural person, files quarterly, or is a single-member s.r.o. whose member is a natural person (§ 101h(2)). The first delay in a calendar year under the CZK 1,000 rule, and the first under the CZK 10,000 rule, carry no fine (§ 101j). A payer can ask for the CZK 10,000 to 50,000 fines to be waived within 3 months if the reason is justifiable (§ 101k). Fines are due 15 days after the decision becomes final (§ 101h(6)).
+**Half rates and first delays.** Halve the fixed CZK 10,000, 30,000 and 50,000 fines for a natural person, a payer with a quarterly VAT period on the breach date, or an s.r.o. with one individual member. For the s.r.o. test use the first day of the breach quarter or the date of formation if later. VAT groups do not qualify. Under [§ 101j](https://financnisprava.gov.cz/cs/dane/dane/dan-z-pridane-hodnoty/kontrolni-hlaseni-dph/aktuality/2023/informace-ke-zmenam-zakona-o-dph-s), the first unprompted late filing and the first filing in the replacement period each escape their respective fine in a calendar year, even if another type of delay occurred. See [Act 366/2022, Part I, points 6–10](https://financnisprava.gov.cz/assets/cs/prilohy/d-seznam-dani/Zakon366_2022.pdf).
 
-**Late VAT return (Tax Code § 250).** If the delay is more than 5 working days: 0.05% of the tax for each day of delay, at most 5%; or 0.05% of the excess deduction, at most 5%. Below CZK 1,000 it is not charged. The cap is CZK 300,000. A return never filed costs at least CZK 500. The fine is halved if the return is filed within 30 days of the deadline and no other late filing was found that calendar year (§ 250(7)).
+**Waiver.** For a justifiable reason, request waiver of a § 101h(1)(b)–(d) fine within three months after the assessment becomes final. The application costs CZK 1,000 and suspends enforcement of that assessment. Confirm the ordinary 15-day payment rule and its starting event under § 101h(6) before use. See [§ 101k guidance](https://financnisprava.gov.cz/cs/dane/dane/dan-z-pridane-hodnoty/kontrolni-hlaseni-dph/sankce).
 
-**Penalty on additional assessment (Tax Code § 251).** 20% of tax increased by the tax office, or of an excess deduction reduced. No penalty arises on tax the payer declares itself in an additional return (§ 251(4)).
+**Late VAT return.** For a required ordinary or additional return more than five working days late, count each subsequent day at 0.05% of the assessed tax or assessed excess deduction connected to the late filing. Cap the amount at 5% of that base and CZK 300,000. A late-filing fine below CZK 1,000 is not charged. If the return is never filed while filing remains possible, use the upper limit with a minimum of CZK 500. See [Tax Code § 250(1), (3)–(5), (8)](https://e-sbirka.gov.cz/sb/2009/280/2026-01-01).
 
-**Late payment interest (Tax Code § 252; Government Regulation 351/2013 § 2).** From the fourth day after the due date: the Czech National Bank repo rate on the first day of the relevant half-year plus 8 percentage points a year (Tax Code § 251a(5)). Not charged if the total is CZK 1,000 or less for one period (§ 251a(2)).
+Halve the fine only if the return was filed within 30 days after the missed deadline and, when issuing the assessment, the administrator had found no other late tax filing by that taxpayer in that calendar year. Payment is due within 30 days of notification of the assessment under [§ 250(6)–(7)](https://e-sbirka.gov.cz/sb/2009/280/2026-01-01).
+
+**Penalty on additional assessment.** Under [Tax Code § 251](https://e-sbirka.gov.cz/sb/2009/280/2026-01-01), charge 20% of the increase in tax or reduction in deduction compared with the last known amount. Exclude the amount declared in an admissible additional return on which the reassessment is based. Payment is due within 30 days of notification of the penalty assessment, no earlier than the due date of the underlying assessed tax.
+
+**Late payment interest.** For unpaid tax, count from the fourth day after the original due date through payment, even if a replacement due date is set. Check improper refunds separately from the date of refund, use or transfer. Exclude approved deferral periods and check the other [Tax Code § 252(3) exclusions](https://e-sbirka.gov.cz/sb/2009/280/2026-01-01).
+
+Interest accrues daily. When using the Czech National Bank repo rate, use the first-day rate for the half-year containing each day of accrual and a 365-day year. Split days across 1 January or 1 July as needed. Check the civil-law rate and the 8 percentage point addition in Government Regulation 351/2013 § 2 before quoting a rate. No interest is charged if the aggregate for one tax, one administrator and one VAT period is CZK 1,000 or less. See [§§ 146(4), 251a and 252](https://e-sbirka.gov.cz/sb/2009/280/2026-01-01).
 
 **Other duties.** Failing a registration or reporting duty, including the EC sales list: fine up to CZK 500,000 (Tax Code § 247a(1)).
 
@@ -195,7 +214,7 @@ A Czech s.r.o., a monthly payer, has these figures for May 2026, all without VAT
 7. Deduction (line 63): 42,000 + 8,400 = CZK 50,400.
 8. Tax due (line 64): 125,400 less 50,400 = CZK 75,000.
 
-The return, the payment and the control statement are all due on Thursday 25 June 2026. The Irish service goes in section A.2 of the control statement. It is a purchase, so it is not in the EC sales list. Before paying the CZK 200,000 of domestic suppliers, check that none is published as unreliable and that each account paid is the one published in the VAT register.
+The return, the payment and the control statement are all due on [Thursday 25 June 2026](https://financnisprava.gov.cz/cs/danovy-kalendar/). The Irish service goes in section A.2 of the control statement. It is a purchase, so it is not in the EC sales list. Before paying the CZK 200,000 of domestic suppliers, check that none is published as unreliable and that each account paid is the one published in the VAT register.
 
 ```oa-check
 name: s.r.o. monthly return, May 2026
@@ -223,14 +242,14 @@ expected:
 
 ### Example 2: OSVČ crosses both thresholds in 2026
 
-A Czech sole trader (OSVČ), not yet a payer, has domestic turnover of CZK 1,950,000 from 1 January to 31 August 2026.
+A Czech sole trader (OSVČ), not yet a payer, has domestic turnover of CZK 1,950,000 from 1 January to 31 August 2026. Assume each invoice date below is the date the taxable supply counts toward domestic turnover and she does not elect an early start. Apply the [two calendar-year tests](https://financnisprava.gov.cz/assets/cs/prilohy/d-seznam-dani/82973_Souhrnna-informace-k-novele-DPH-2025.pdf).
 
 1. On 10 September 2026 she invoices CZK 300,000. Turnover is now CZK 2,250,000: over CZK 2,000,000 by CZK 250,000 and under CZK 2,536,500. She must apply within 10 working days, by Thursday 24 September 2026. Unless she elects otherwise in that application, she would be a payer from 1 January 2027 (§ 6(1)).
 2. On 15 October 2026 she invoices CZK 400,000. Turnover is now CZK 2,650,000, over CZK 2,536,500 by CZK 113,500. She becomes a payer on 16 October 2026 (§ 6(2)(b)). She must file a new application within 10 working days of 15 October, even though she already applied (Finanční správa, 2025 information note).
 3. The 15 October invoice itself carries no VAT: she was not yet a payer when she made it.
 4. In November she invoices CZK 100,000 for services at 21%: VAT CZK 21,000.
-5. She files monthly. She cannot choose quarters for 2026, nor for 2027 unless she asks the tax office by 31 October 2026 and it agrees for reasons deserving special consideration (§ 99a(3)). Her first return (16 to 31 October) and control statement are due on Wednesday 25 November 2026.
-6. If the tax office later calls her for a missing control statement and she files it in the replacement period, the first such delay in the calendar year carries no fine (§ 101j). A second one costs CZK 10,000, halved to CZK 5,000 because she is a natural person (§ 101h(2)(a)).
+5. She files monthly. Check the registration-year restriction and any § 99a(3) exception for 2027 before changing frequency. For reasons deserving special consideration, check the application and approval requirements before the nominal 31 October 2026 cutoff, a Saturday. Confirm the next working day before relying on a shift. Her first VAT return covers 16–31 October. Enter those dates and mark X if section C has no data under the [2026 instructions](https://financnisprava.gov.cz/assets/tiskopisy/5412_22.pdf). The [October deadline](https://financnisprava.gov.cz/cs/danovy-kalendar/) is Wednesday 25 November 2026. The facts show no [control statement trigger](https://financnisprava.gov.cz/cs/dane/dane/dan-z-pridane-hodnoty/kontrolni-hlaseni-dph/kdo-podava-kontrolni-hlaseni) from 16 to 31 October. If there was none, she files no October statement. The November taxable sale is a separate trigger.
+6. Suppose she later misses a required statement and files it in the replacement period after a call. The [first such delay in that calendar year](https://financnisprava.gov.cz/cs/dane/dane/dan-z-pridane-hodnoty/kontrolni-hlaseni-dph/aktuality/2023/informace-ke-zmenam-zakona-o-dph-s) carries no fine. For a second such delay that year the [CZK 10,000 fine](https://financnisprava.gov.cz/cs/dane/dane/dan-z-pridane-hodnoty/kontrolni-hlaseni-dph/sankce) is halved to CZK 5,000 because she is a natural person. A timely reply explaining why no October statement was due is outside that calculation.
 
 Registration also ends the flat-rate income tax regime; see [cz-income-tax](cz-income-tax.md).
 
@@ -262,17 +281,25 @@ expected:
 
 ## Ask the client first
 
-1. Is the seat or an establishment in the Czech Republic? A non-established business has no threshold.
-2. What is domestic turnover so far this calendar year, and on what dates were the large invoices issued? That fixes the day it becomes a payer.
-3. Legal person or natural person? For an s.r.o., is there a single member who is a natural person? That sets the control statement deadline and halves the fines.
-4. Monthly or quarterly, and what was prior-year turnover? Quarterly needs CZK 15,000,000 or less and no unreliable status.
-5. Any exempt supplies (financial, insurance, property lettings)? If so, partial exemption applies and this skill stops.
+1. Where are the seat and any establishments? For a business without a Czech seat, check Czech participation in the EU small-business scheme and the exceptions above before applying a no-threshold rule.
+2. What is domestic turnover this calendar year? Check when the invoiced supplies count, which threshold was crossed and whether the business elected an early start.
+3. Is the payer a legal or natural person? An s.r.o. files any required control statement monthly. Separately, was its sole member an individual on the relevant date? Check the date tests above for the § 101h(1)(b)–(d) half rates.
+4. Monthly or quarterly? Check the prior calendar year’s domestic turnover against CZK 15,000,000 and verify all other § 99a conditions, including any unreliable status.
+5. Are any financial, insurance or property letting supplies exempt? Check whether partial exemption applies. Refer that calculation separately.
 6. Who are the main suppliers and how are they paid? Check the VAT register for unreliable status and published accounts.
 
 ## Sources
 
 | Source | URL | Read on |
 |---|---|---|
+| Financial Administration, 2026 VAT calendar, May and October periods | https://financnisprava.gov.cz/cs/danovy-kalendar/ | 2026-12-21 |
+| Financial Administration, GFŘ 82973, §§ 2–3, registration and tax periods | https://financnisprava.gov.cz/assets/cs/prilohy/d-seznam-dani/82973_Souhrnna-informace-k-novele-DPH-2025.pdf | 2026-12-21 |
+| Financial Administration, Control statement triggers and exclusions | https://financnisprava.gov.cz/cs/dane/dane/dan-z-pridane-hodnoty/kontrolni-hlaseni-dph/kdo-podava-kontrolni-hlaseni | 2026-12-21 |
+| Financial Administration, Control statement periods and corrections | https://financnisprava.gov.cz/cs/dane/dane/dan-z-pridane-hodnoty/kontrolni-hlaseni-DPH/kdy | 2026-12-21 |
+| Financial Administration, Notices and first-delay relief from January 2023 | https://financnisprava.gov.cz/cs/dane/dane/dan-z-pridane-hodnoty/kontrolni-hlaseni-dph/aktuality/2023/informace-ke-zmenam-zakona-o-dph-s | 2026-12-21 |
+| Financial Administration, Act 366/2022, Part I, notices and fixed penalties | https://financnisprava.gov.cz/assets/cs/prilohy/d-seznam-dani/Zakon366_2022.pdf | 2026-12-21 |
+| Financial Administration, Control statement sanctions and waiver | https://financnisprava.gov.cz/cs/dane/dane/dan-z-pridane-hodnoty/kontrolni-hlaseni-dph/sankce | 2026-12-21 |
+| Tax Code §§ 33, 135, 136, 146, 250, 251, 251a and 252, selected clauses | https://e-sbirka.gov.cz/sb/2009/280/2026-01-01 | 2026-12-05 |
 | Financial Administration, GFŘ 94497, deduction periods, pp. 3–4 | https://financnisprava.gov.cz/assets/cs/prilohy/d-seznam-dani/94497_Novela_2025_Informace_zmeny_naroku_odpocet_dane.pdf | 2026-12-20 |
 | Financial Administration, timing of invoice receipt, update of 8 December 2026 | https://financnisprava.gov.cz/cs/dane/dane/dan-z-pridane-hodnoty/informace-stanoviska-a-sdeleni/narok-na-odpocet-dph/sdeleni-fscr-k-okamziku-uplat-narok-odp-dane | 2026-12-20 |
 | Financial Administration, GFŘ 39365, § 74b, pp. 1–3, read with the 2027 control statement instructions | https://financnisprava.gov.cz/assets/cs/prilohy/d-seznam-dani/Informace_k_paragrafu_74b_ZDPH.pdf | 2026-12-20 |
