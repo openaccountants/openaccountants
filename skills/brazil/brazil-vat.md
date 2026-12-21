@@ -14,7 +14,7 @@ description: >
 version: 3.4
 jurisdiction: BR
 tax_year: 2026
-last_updated: 2026-12-20
+last_updated: 2026-12-21
 status: needs_sources
 category: international
 type: situation-rules
@@ -184,11 +184,17 @@ Use the actual supply category and taxpayer. The original JointAct 4 calendar wa
 
 **Affected filing outcome held:** the newly linked Act 7 could not be read, so this table reports the authority's summary and corrects stale dates; it does not certify the full amended statutory conditions or commencement. Do not submit a document/DeRE route from this table without settling that specific gap. Check this point with one of our partner accountants.
 
+The [13 November NFS-e committee summary](https://www.gov.br/nfse/pt-br/noticias/cgnfs-e-informa-ato-conjunto-rfb-cgibs-no-7-2026-atualiza-o-cronograma-de-obrigatoriedade-de-emissao-da-nfs-e-para-ibs-e-cbs) distinguishes two groups for the postponed starts. Use this to identify the questions to resolve before filing.
+
+- **1 January 2027.** Check intangibles outside the LC 116 service list and outside ICMS, including those covered by the cited constitutional immunities. Check building condominium charges and other condominium income. For movable rentals and for rentals, assignments for consideration and leasing of real estate, first exclude any service already subject to ISS under III(d). Residual services fall here only outside III(a)–(g).
+- **1 March 2027.** Check services provided by digital platforms within LC 214 art. 22 §1 and those they intermediate within §§12–14. For ISS services verify the actual classification under 1.03, 1.05, 1.09 or municipal collective passenger transport under 16.01.
+- **Simples Nacional.** Apply the committee’s separate summary for art. 1 III(d)–(h) in January and remaining art. 1 main-clause cases in March. Keep the existing national issuer requirement separate.
+
 | Document/supply category | Current RFB summary and boundary | Official source |
 |---|---|---|
 | NF-e 55, NFC-e 65, CT-e 57/CT-eOS67, MDF-e 58, GTV-e 64, NF3e 66, DC-e 99, NFS-eVia; BP-e 63 outside later passenger categories | 3 August 2026; original qualifying model/supply exceptions still required | [RFB chronology](https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/orientacoes-da-reforma-tributaria/cronograma); original [JointAct 4](https://cgibs.gov.br/upload/arquivos/202607/31091735-20260730-16h30-ato-conjunto-rfb-cgibs-na-c2-ba-4-260731-090909.pdf) is historical, not the amended rule alone |
 | Ordinary ISS-listed NFS-e services outside later specific categories | 1 October 2026 | [RFB chronology](https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/orientacoes-da-reforma-tributaria/cronograma); original [JointAct 4](https://cgibs.gov.br/upload/arquivos/202607/31091735-20260730-16h30-ato-conjunto-rfb-cgibs-na-c2-ba-4-260731-090909.pdf) is historical, not the amended rule alone |
-| Platform/intermediated NFS-e and ISS subitems 1.03,1.05,1.09 and16.01 | 1 March 2027 in the current chronology; original 1 December 2026 pointer superseded | [RFB chronology](https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/orientacoes-da-reforma-tributaria/cronograma); original [JointAct 4](https://cgibs.gov.br/upload/arquivos/202607/31091735-20260730-16h30-ato-conjunto-rfb-cgibs-na-c2-ba-4-260731-090909.pdf) is historical, not the amended rule alone |
+| Qualifying platform and intermediated NFS-e services and ISS subitems 1.03, 1.05, 1.09 and 16.01 | 1 March 2027 in the current chronology; original 1 December 2026 pointer superseded | [RFB chronology](https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/orientacoes-da-reforma-tributaria/cronograma); original [JointAct 4](https://cgibs.gov.br/upload/arquivos/202607/31091735-20260730-16h30-ato-conjunto-rfb-cgibs-na-c2-ba-4-260731-090909.pdf) is historical, not the amended rule alone |
 | Other later NFS-e intangible, condominium, rental/arrangement and remaining listed service categories | 1 January 2027 in the current chronology; apply the actual stated supply exclusions | [RFB chronology](https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/orientacoes-da-reforma-tributaria/cronograma); original [JointAct 4](https://cgibs.gov.br/upload/arquivos/202607/31091735-20260730-16h30-ato-conjunto-rfb-cgibs-na-c2-ba-4-260731-090909.pdf) is historical, not the amended rule alone |
 | Semiurban/metropolitan or air passenger BP-e; NF-eABI77 | 1 March 2027; original 1 December 2026 pointer superseded | [RFB chronology](https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/orientacoes-da-reforma-tributaria/cronograma); original [JointAct 4](https://cgibs.gov.br/upload/arquivos/202607/31091735-20260730-16h30-ato-conjunto-rfb-cgibs-na-c2-ba-4-260731-090909.pdf) is historical, not the amended rule alone |
 | NFGas76; NFAg75 | 1 January 2027; original 1 December 2026 pointer superseded | [RFB chronology](https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/orientacoes-da-reforma-tributaria/cronograma); original [JointAct 4](https://cgibs.gov.br/upload/arquivos/202607/31091735-20260730-16h30-ato-conjunto-rfb-cgibs-na-c2-ba-4-260731-090909.pdf) is historical, not the amended rule alone |
@@ -320,6 +326,7 @@ The original rows below preserve the actual 11 November source/review provenance
 
 | Source and sections actually read | Official URL | Read on |
 |---|---|---|
+| CGNFS-e, January and March groups and Simples chronology only | https://www.gov.br/nfse/pt-br/noticias/cgnfs-e-informa-ato-conjunto-rfb-cgibs-no-7-2026-atualiza-o-cronograma-de-obrigatoriedade-de-emissao-da-nfs-e-para-ibs-e-cbs | 2026-12-21 |
 | Lei 10637:arts.1–3,5,8,10, all relevant revenue/credit exclusions and ordinary due date read | https://www2.camara.leg.br/legin/fed/lei/2002/lei-10637-30-dezembro-2002-491384-normaatualizada-pl.html |2026-11-11|
 | Lei 10833:arts.1–3,6,10–11, credit categories/sector exceptions and due date read | https://www2.camara.leg.br/legin/fed/lei/2003/lei-10833-29-dezembro-2003-497045-normaatualizada-pl.html |2026-11-11|
 | Lei 9715:arts.2,8, cumulative PIS scope/rate read | https://www2.camara.leg.br/legin/fed/lei/1998/lei-9715-25-novembro-1998-372111-normaatualizada-pl.html |2026-11-11|
