@@ -4,7 +4,7 @@ description: "Austrian VAT (Umsatzsteuer) for tax year 2026, worked box by box: 
 version: 0.8
 jurisdiction: AT
 tax_year: 2026
-last_updated: 2026-12-20
+last_updated: 2026-12-22
 status: needs_sources
 category: international
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
@@ -146,6 +146,12 @@ Before refunding VAT, obtain the seller’s form or invoice confirmed by the las
 - **Not taxable in Austria:** a general-rule B2B service to an EU business is taxed where the customer is (§ 3a Abs 6). It goes in neither KZ 000 nor KZ 021, but in the ZM. The Austrian supplier charges no Austrian VAT and shows both VAT numbers and the note that the tax passes to the customer on the invoice (§ 11 Abs 1a).
 
 **Medical services.** Check the purpose of each service. In [PFC Clinic](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?anchor=&uri=ecli%3AECLI%3AEU%3AC%3A2013%3A198), the EU Court distinguished purely cosmetic surgery from care intended to diagnose or treat illness or to protect, maintain or restore health. A clinician’s assessment can help. The patient’s view alone cannot decide the issue. Verify the provider and all other applicable exemption conditions separately. In [RV/7103393/2011](https://findok.bmf.gv.at/findok/resources/pdf/2a583b90-0c16-48f2-9b70-f52344d8a0ee/106639.pdf#page=28), Austria’s tax court denied exemption for reports prepared primarily as evidence for a legal decision. Assess the actual purpose before classifying a report.
+
+**Insurance claims.** Separate the promise of cover from the work of settling a claim. In [Aspiro](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=celex%3A62015CJ0040), a contractor handled claims for an insurer. It had no contract with the insured and did not undertake to cover the risk. The service failed the EU insurance exemption under Article 135(1)(a). It was related to insurance, but the contractor did not perform the essential work of a broker or agent. Check both the provider’s links with insurer and insured (an indirect link can count) and its role in bringing about policies, such as finding and introducing prospective customers. Aspiro met only the first test.
+
+**Payment instructions.** For Article 135(1)(d), identify who actually moves the funds and changes the parties’ legal and financial positions. Check whether the service forms a distinct whole that performs the essential transfer functions and identify the limits of the supplier’s responsibility. In [DPAS](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex%3A62017CJ0005), the company asked banks to collect a patient’s direct debit and send the balance after its fee to the dentist and insurer. The banks executed the transfers. The company’s instructions were necessary but did not qualify for the EU payment or transfer exemption. The Court left the separate debt collection question unanswered.
+
+Both decisions address specific EU exemptions. Verify the actual contract, the Austrian exemption conditions, input VAT and the return box separately before filing.
 
 **Commercial letting.** For an otherwise exempt lease, the [ministry’s option rules](https://www.bmf.gv.at/themen/steuern/fuer-unternehmen/umsatzsteuer/informationen/option-zur-steuerpflicht-bei-vermietung-und-verpachtung-von-grundstuecken-sowie-bei-leistungen-von-wohnungseigentumsgemeinschaften.html) require evidence of at least 95% tenant use for transactions that do not exclude input deduction. Test each physically separate, independent part capable of separate condominium ownership. For a purchased building, this restriction applies when actual use starts from 1 September 2012, regardless of signing date. For a building the landlord constructed, also check whether actual construction under a permit began before that date. Earlier construction falls outside this restriction. Verify changes of party and the applicable transition before opting.
 
@@ -411,6 +417,8 @@ expected:
 | Parliament XXVIII/723, 239/BNR procedure only | https://www.parlament.gv.at/gegenstand/XXVIII/I/723 | 2026-12-21 |
 | Nationalrat 239/BNR Art. 4 Z 3 and 5(b), legislative text only | https://www.parlament.gv.at/dokument/XXVIII/BNR/239/fnameorig_1794912.html | 2026-12-21 |
 | Bundesrat resolution, 16 December 2026, p. 1 | https://www.parlament.gv.at/dokument/XXVIII/BNR/239/fname_1796495.pdf | 2026-12-21 |
+| CJEU C-40/15, Aspiro, paras 23–25, 32–40 and ruling | https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=celex%3A62015CJ0040 | 2026-12-22 |
+| CJEU C-5/17, DPAS, paras 34–36, 39–43, 51–52 and ruling | https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex%3A62017CJ0005 | 2026-12-22 |
 | CJEU C-91/12, PFC Clinic, paras 26–29, 37 and operative ruling | https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?anchor=&uri=ecli%3AECLI%3AEU%3AC%3A2013%3A198 | 2026-12-21 |
 | Bundesfinanzgericht RV/7103393/2011, 7 September 2015, pp. 28–32 | https://findok.bmf.gv.at/findok/resources/pdf/2a583b90-0c16-48f2-9b70-f52344d8a0ee/106639.pdf#page=28 | 2026-12-21 |
 | Parliament XXVIII/474, comparison pp. 1–2, prior text of §§ 10(4) and 26a(4) | https://www.parlament.gv.at/dokument/XXVIII/I/474/imfname_1753544.pdf | 2026-12-20 |
