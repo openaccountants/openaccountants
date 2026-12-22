@@ -1,10 +1,10 @@
 ---
 name: ee-tax-overview
-description: "A one-page map of the Estonian tax system for tax year 2026, from the Income Tax Act, Social Tax Act, Value-Added Tax Act, Taxation Act and Commercial Code as consolidated on Riigi Teataja, and Estonian Tax and Customs Board (EMTA) pages. Covers the tax year, the authority, who is resident, the flat 22% income tax (the planned 24% rise and the security tax were both cancelled before 2026), the EUR 8,400 basic exemption, the distributed-profit company tax at 22/78, social tax 33%, unemployment premiums, the II pillar, VAT at 24%, 13% and 9% with the EUR 40,000 registration threshold, and the main filing deadlines. Use for 'how does tax work in Estonia', 'Estonia tax overview', 'Estonian tax rates 2026'. It points to the pack's domain skills for the detail: estonia-income-tax, ee-corporate-income-tax, estonia-vat-return, estonia-social-contributions, estonia-payroll, ee-transfer-pricing, ee-cross-border, ee-company-formation, estonia-tax-optimization."
+description: "Estonia tax overview for 2026 and the move into 2027. Find the relevant Guide for personal income, company distributions, social tax, payroll, VAT, transfer pricing, foreign income, company formation and planning. Includes the 2026 resident interest example and year-end filing dates."
 jurisdiction: EE
 category: international
 tax_year: 2026
-last_updated: 2026-11-16
+last_updated: 2026-12-22
 version: 0.3
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
@@ -13,51 +13,82 @@ type: router
 
 # Estonia Tax Overview
 
-## Estonia Tax Overview v0.3
-
-This is a map, not a computation skill. Each line gives the 2026 headline figure and its source, and names the skill in this pack that carries the full rules. Where a domain skill and this overview ever differ, the domain skill wins.
+Use this map to choose a Guide for **2026** or to check a year-end change. Amounts are in euros (EUR). For a wage, start with the payment date. For a dividend, find the distribution record. For VAT, identify the supply, its location and the applicable period. The Estonian Tax and Customs Board (Maksu- ja Tolliamet, EMTA) handles tax returns through e-MTA. Annual accounts go to the commercial register.
 
 ## The Estonian tax system at a glance
 
-Estonia's tax system is run by the Estonian Tax and Customs Board (Maksu- ja Tolliamet, EMTA). Returns are filed in the e-MTA portal. The best-known feature is the company tax: a resident company pays no income tax on profit it keeps, and pays only when it distributes profit or makes payments treated as distributions.
+### Residence and personal income
 
-- **Tax year.** The calendar year, 1 January to 31 December. The annual return covers the calendar-year taxable period and is due by 30 April of the following year _(Income Tax Act (tulumaksuseadus, TuMS) § 44(1))_.
-- **Currency.** Euro (EUR). All amounts in the tax acts are in euros _(TuMS § 23(1))_.
-- **Tax authority.** Estonian Tax and Customs Board (Maksu- ja Tolliamet, EMTA) _(Taxation Act (maksukorralduse seadus, MKS); [emta.ee](https://www.emta.ee/en))_.
-- **Who is resident (individuals).** A person whose home (elukoht) is in Estonia, or who stays in Estonia at least 183 days in 12 consecutive calendar months. Residence starts from the day of arrival _(TuMS § 6(1))_.
-- **Who is resident (companies).** A legal person founded under Estonian law, and an SE or SCE registered in Estonia _(TuMS § 6(2))_.
-- **Residence basis of taxation.** A resident individual pays income tax on all income, from Estonia and abroad _(TuMS § 6(1))_. Anyone not resident under § 6(1) or (2) is a non-resident _(TuMS § 6(3))_ and is taxed in Estonia only on the Estonian-source income the Act lists. Detail: `ee-cross-border`.
-- **Personal income tax rate.** Flat 22% _(TuMS § 4(1))_. The rise to 24% that had been enacted for 2026 was cancelled before it took effect; the rate stays 22% for individuals and companies _(Ministry of Finance, 2026 law changes)_. Detail: `estonia-income-tax`.
-- **Basic exemption (maksuvaba tulu).** EUR 8,400 a year (EUR 700 a month), the same for everyone whatever their income. The income taper that applied up to 2025 is gone. From the year a person reaches pensionable age: EUR 9,312 a year (EUR 776 a month) _(TuMS § 23(1), § 23^5(1), § 42(1); EMTA tax rates page)_.
-- **Security tax (julgeolekumaks).** Does not apply in 2026. Parliament changed the plan in June 2025 so that from 2026 neither company profit nor personal income is taxed under it _(Ministry of Finance, 18.06.2025)_. Detail: `ee-corporate-income-tax`.
-- **Company income tax.** 0% on retained profit. When profit is distributed (dividends, other profit distributions) or treated as distributed (fringe benefits, gifts and donations, entertainment costs, non-business expenses, transfer pricing adjustments), the company pays 22% of the gross amount. In practice that is 22/78 of the net payment, because the taxable amount is divided by 0.78 before the 22% is applied _(TuMS § 4(1), § 4(1^1), § 50(1))_. The reduced 14/86 rate on regular dividends was abolished from 1 January 2025 _(TuMS § 4(4) repealed; EMTA tax rates page)_. Banking advance tax is held below pending its operative source. Detail: `ee-corporate-income-tax`.
-- **Dividends in the hands of an individual.** A dividend from an Estonian company is not part of the individual's taxable income; the company has already paid the tax _(TuMS § 12(2))_. Exception: 7% is withheld when a company passes on to an individual an exempt dividend whose underlying profit was taxed at the old 14/86 rate _(TuMS § 61(68))_.
-- **Participation exemption.** The statutory holding and other eligibility conditions are held pending the operative source; do not implement an exemption from this overview. Detail: `ee-corporate-income-tax`.
-- **Social tax (sotsiaalmaks).** 33%, paid by the employer on wages and board fees. For employees, a monthly minimum applies unless an exception does; in 2026 the minimum base is EUR 886 and the computed minimum social tax is EUR 292.38 a month. Do not apply the employee minimum automatically to a board-member fee _(Social Tax Act (sotsiaalmaksuseadus, SMS) § 7(1), § 2(2); EMTA tax rates page; Ministry of Finance, 2026 law changes)_. Detail: `estonia-social-contributions`.
-- **Unemployment insurance premiums.** 1.6% withheld from the employee, 0.8% paid by the employer _(EMTA tax rates page)_. Detail: `estonia-payroll`.
-- **Funded pension (II pillar).** 2% of the member's pay, or 4% or 6% as applicable. Check the actual rate; pension-election timing and duration remain held pending the operative source. Detail: `estonia-social-contributions`.
-- **Minimum wage.** EUR 886 a month to 31 March 2026; EUR 946 a month (EUR 5.67 an hour) from 1 April 2026 _(EMTA tax rates page)_.
-- **Self-employed (FIE).** Ordinary business-income computation uses 22% income tax and social tax at 33% on the business base adjusted by division by 1.33. EMTA confirms the 2026 social-tax cap of EUR 36,867.60. Annual minimum/maximum base adjustments and exception conditions are held in estonia-income-tax; do not compute those from this overview. Detail: `estonia-income-tax`, `estonia-social-contributions`.
-- **Entrepreneur account (ettevõtluskonto).** An individual can take payments for services and goods into a special bank account. The bank holds back 20% of every receipt (22%, 24% or 26% if the person is in the II pillar at 2%, 4% or 6%), with no expenses and no return to file. The 20% splits 22/55 income tax and 33/55 social tax. Above EUR 40,000 of receipts in a calendar year the person must register as an FIE or a company and for VAT. EMTA says only LHV Pank offers the account _(Simplified Business Income Taxation Act (ettevõtlustulu lihtsustatud maksustamise seadus) § 4, § 8(2); EMTA, entrepreneur account)_. Detail: `estonia-income-tax`.
-- **VAT (käibemaks).** Standard rate 24% from 1 July 2025; it was 22% in the text in force from 1 January to 30 June 2025. Reduced rates: 13% on accommodation (with or without breakfast) and 9% on books, educational literature, listed medicines and medical devices, and press publications. 0% on exports and intra-Community supplies of goods _(Value-Added Tax Act (käibemaksuseadus, KMS) § 15(1), (1^1), (2), (3), and § 15(1) of the text in force 01.01.2025 to 30.06.2025; EMTA tax rates page)_. Detail: `estonia-vat-return`.
-- **VAT registration threshold.** EUR 40,000 of taxable supplies with place of supply in Estonia from the start of the calendar year. The duty to register arises on the day that amount is passed _(KMS § 19(1))_.
-- **VAT return (KMD) deadline.** Monthly. The return and its annex are due by the 20th day of the month after the period _(KMS § 27(1))_.
-- **Annual individual income tax return.** By 30 April of the year after the tax year. EMTA pre-fills the return for residents. Any extra tax is due, and refunds are paid, by 1 October of that year _(TuMS § 44(1), § 44(1^1), § 46(3), § 46(6))_. An FIE must file even when no tax is due _(TuMS § 44(6^1))_.
-- **Monthly employer and company return (TSD) deadline.** By the 10th day of the month after the month. The income tax on distributions, fringe benefits and other company tax objects is due by the same day _(TuMS § 54(1), (2), (4))_. Banking advance-return timing is held below.
-- **Annual report (financial statements).** The management board of an OÜ (private limited company) or an AS (public limited company) files the approved annual report with the commercial register within six months of the end of the financial year, so by 30 June for a calendar-year company _(Commercial Code (äriseadustik, ÄS) § 179(4) for an OÜ, § 334(2) for an AS)_. Detail: `ee-company-formation`.
-- **Late payment interest.** 0.06% a day on tax paid late _(MKS § 117(1))_.
-- **Transfer pricing.** Where a related-party price differs from market value, the difference is taxed as if distributed _(TuMS § 50(4))_. Detail: `ee-transfer-pricing`.
+A person with a home in Estonia or a stay of at least 183 days in 12 consecutive calendar months generally qualifies as resident from arrival. Estonian diplomats in foreign service are also resident. Residents account for worldwide income, subject to relief. Non-residents check taxable Estonian income. E-residency alone does not establish tax residence. Refer moves or competing claims to `ee-cross-border` and obtain a foreign tax authority residence certificate for treaty relief. [Residence tests](https://www.emta.ee/en/business-client/taxes-and-payment/income-and-social-taxes/fringe-benefits/employer) · [Foreign income and treaty evidence](https://www.emta.ee/en/private-client/foreigner-non-resident/tax-residency)
+
+A legal person established under Estonian law is resident. This also covers a European company (SE) or European cooperative society (SCE) with registered office in Estonia. Check foreign operations or management separately, including for a company set up by an e-resident. [Entity residence](https://www.emta.ee/en/business-client/taxes-and-payment/income-and-social-taxes/fringe-benefits/employer) · [Management abroad](https://www.emta.ee/en/private-client/foreigner-non-resident/tax-residency)
+
+The ordinary personal rate is **22%**. The Ministry confirmed the cancellation of the planned 2026 rise to 24% for individuals and companies. The earlier security-tax plan to tax personal income and company profits from the first euro did not take effect. For the rate, use the [December 2025 update](https://www.fin.ee/uudised/2026-aastal-joustuvad-seadusemuudatused) over the earlier [June security-tax announcement](https://www.fin.ee/uudised/riigikogu-kiitis-heaks-julgeolekumaksu-muudatused).
+
+- For 2025 income the general basic exemption depended on income, up to EUR 7,848 a year. For 2026 it is up to **EUR 8,400** a year (EUR 700 a month) with no income taper. Apply through only one payer by written application. Otherwise the employer withholds from the first euro. [Basic exemption](https://www.emta.ee/en/private-client/taxes-and-payment/tax-incentives/calculation-basic-exemption) · [2025 and 2026](https://emta.ee/en/business-client/taxes-and-payment/income-and-social-taxes/tax-rates)
+- From the year of reaching pensionable age, use the separate EUR 9,312 annual amount (EUR 776 a month) instead. The Social Insurance Board or Funded Pension Registry applies the pension exemption automatically. Check the amount already used before applying any balance. [Age test](https://www.emta.ee/en/private-client/taxes-and-payment/tax-incentives/calculation-basic-exemption) · [Pension treatment](https://emta.ee/en/business-client/taxes-and-payment/income-and-social-taxes/tax-rates)
+
+### Companies and dividends
+
+An ordinary resident company pays no current income tax simply for retaining profit. Check distributions, fringe benefits, gifts, donations, entertainment and non-business expenses separately. For a related-party transaction, compare the price with market value and refer the difference for a tax adjustment review. Check fringe benefits first to avoid counting the same difference twice. [Company tax](https://emta.ee/en/business-client/taxes-and-payment/income-and-social-taxes/income-tax-and-basic-exemption) · [EMTA transfer pricing guidance, p. 5](https://www.emta.ee/sites/default/files/documents/2021-04/siirdehinna-maaramise-juhend.pdf#page=6)
+
+The ordinary distribution tax is **22/78 of the net dividend**, equivalent to 22% of the gross amount including tax. Ordinarily the Estonian tax is at company level only. The 14/86 regular-dividend rate ended on 1 January 2025. Trace any unused balance taxed at 14/86 through 31 December 2024. Redistribution of that balance to a natural-person shareholder generally requires 7% withholding. Confirm treaty treatment and any company participation relief separately. [Dividends and transition](https://www.emta.ee/en/business-client/taxes-and-payment/income-and-social-taxes/taxation-dividends)
+
+### Employees and board members
+
+- In 2026 ordinary income tax withholding is 22%. The employer pays 33% social tax on ordinary wages. Where the employee minimum applies, the monthly base is EUR 886 throughout 2026 and the minimum tax is EUR 292.38. Check exceptions separately. [Payroll rates](https://emta.ee/en/business-client/taxes-and-payment/income-and-social-taxes/tax-rates) · [Social tax](https://www.emta.ee/en/business-client/taxes-and-payment/income-and-social-taxes/social-tax)
+- The full-time minimum wage was EUR 886 a month through 31 March 2026. From 1 April it is EUR 946 a month, with an hourly minimum of EUR 5.67. The April change did not increase the 2026 social-tax minimum. [Minimum wage history](https://emta.ee/en/business-client/taxes-and-payment/income-and-social-taxes/tax-rates)
+- Ordinary unemployment insurance is 1.6% withheld from the employee and 0.8% paid by the employer. Employee withholding ends on the last day of the month of reaching pensionable age or being granted an early or flexible old-age pension. The employer continues paying its share. [Unemployment insurance](https://emta.ee/en/business-client/taxes-and-payment/income-and-social-taxes/tax-rates)
+- For a liable second-pillar member, check the pension register for 2% by default or a selected 4% or 6%. Recheck before 1 January, 1 May and 1 September when liability can change. These checks do not determine election deadlines. [Funded pension](https://emta.ee/en/business-client/taxes-and-payment/income-and-social-taxes/tax-rates)
+- Separate board remuneration from wages. In [EMTA’s board example](https://emta.ee/ariklient/maksud-ja-tasumine/tulumaks-ja-sotsiaalmaks/deklaratsiooni-tsd-esitamine/naide-14-juhatuse-liikme-tasu), the fee attracts income tax and 33% social tax, with funded pension where applicable and no unemployment premium on either side. Do not copy the wage minimum to a board fee.
+
+### Sole traders and entrepreneur accounts
+
+A registered sole trader (FIE) uses the calendar year. In the ordinary 2026 calculation, take business income after allowable costs, divide by 1.33 for the social-tax base and apply 33%. The published 2026 maximum social tax is EUR 36,867.60. Income tax at 22% takes account of the social-tax adjustment and the annual personal return. Check advance payments and individual limits before computing a balance. [FIE income](https://www.emta.ee/en/business-client/registration-business/businesses/self-employed-persons/income-tax) · [FIE social tax](https://www.emta.ee/en/business-client/registration-business/businesses/self-employed-persons/social-tax)
+
+The entrepreneur account (ettevõtluskonto) can receive service fees and goods proceeds. EMTA lists LHV as the sole provider at the date checked. The bank handles tax on receipts automatically, without monthly returns for those receipts or expense deductions. The basic 20% tax splits 22/55 to income tax and 33/55 to social tax. With second-pillar rates of 2%, 4% or 6%, totals are 22%, 24% or 26% respectively. For services to a company, check the company's own 22/78 liability separately from a goods purchase. Above EUR 40,000 of account receipts in a calendar year, EMTA directs the individual to register a business (FIE or OÜ) and register for VAT. [Entrepreneur account](https://www.emta.ee/en/private-client/taxes-and-payment/taxable-income/entrepreneur-account)
+
+### VAT
+
+**Registration.** For the ordinary domestic test, count supplies with an Estonian place of supply from the start of the calendar year. Registration applies from the day counted turnover exceeds EUR 40,000. Include taxable supplies (including zero-rated sales), specified property transactions and insurance and financial services. Exclude disposals of fixed assets and occasional transactions in the latter property, insurance and financial categories. An exclusively exempt or zero-rated mix generally avoids this duty except for intra-Community supplies of goods. Refer foreign businesses, platforms, cross-border purchases and limited registration separately. [Threshold and crossing date](https://www.emta.ee/en/business-client/taxes-and-payment/value-added-tax/registration-vat-payer/obligation-register-taxable-person) · [Counted turnover](https://www.emta.ee/en/business-client/taxes-and-payment/value-added-tax)
+
+**Rates.** The standard rate rose from 22% to 24% on 1 July 2025. Accommodation with or without breakfast is 13% from 1 January 2025. Check extras separately. The 9% categories include books and educational literature except exempt teaching materials, listed medicines and qualifying listed disability devices. Eligible print and electronic press moved from 5% to 9% on 1 January 2025. Check exclusions for predominantly advertising, private ads, erotic or pornographic material and video or music. [Rate changes](https://www.emta.ee/en/business-client/taxes-and-payment/value-added-tax) · [Reduced-rate conditions](https://emta.ee/en/business-client/taxes-and-payment/value-added-tax/vat-rates-and-supply-exempt-tax/supply-taxable-9-vat-rate)
+
+For 0%, verify export and sale evidence or qualifying intra-Community movement of goods. Exempt supplies fall outside this treatment. For an ordinary intra-Community sale check the customer, valid other-state VAT number and intra-Community report. Refer missing evidence, special schemes, new vehicles and excise goods. [Zero-rated goods](https://www.emta.ee/en/node/336/chapter/83242/pdf#page=1)
+
+**Cash VAT cut-off.** For turnover arising after 31 December 2024 under cash accounting, eligible accommodation excluding extras may still use 9% and qualifying press 5% through 31 December 2026 only. Both invoicing and the underlying service or dispatch or availability of the publication must precede 1 January 2025. Do not carry these options into 2027. [Accommodation transition](https://www.emta.ee/en/business-client/taxes-and-payment/value-added-tax) · [Press transition](https://emta.ee/en/business-client/taxes-and-payment/value-added-tax/vat-rates-and-supply-exempt-tax/supply-taxable-9-vat-rate)
+
+## Deadlines and payments
+
+- **Individuals.** Start with the previous calendar year. For 2025 income the pre-filled return was due 30 April 2026, with additional tax and refunds due by 1 October 2026. For resident employees with foreign income in 2026, plan to file by 30 April 2027 and pay any extra Estonian income tax on that income by 1 October 2027. Enter foreign income manually. Verify foreign tax evidence. [2025 cycle](https://www.emta.ee/en/private-client/taxes-and-payment/declaration-income/income-tax-returns-2025) · [Resident employees with foreign income](https://www.emta.ee/en/private-client/taxes-and-payment/taxable-income/income-derived-foreign-state)
+- **FIE.** File form E together with A by 30 April of the following year even without activity or income. Additional income tax is payable by 1 October and overpaid income tax is refundable by then. [Annual forms and settlement](https://www.emta.ee/en/business-client/registration-business/businesses/self-employed-persons/income-tax)
+- **Employer and company.** File the monthly TSD in e-MTA by the 10th of the following month, using the month of payment or expenditure. Pay the corresponding withholding by then. For dividends declare tax on TSD annex 7 and recipients on INF 1 part I, and pay by the 10th after the payment month. Check non-cash settlements, fringe benefits and other company items individually. [Monthly TSD](https://www.emta.ee/en/business-client/taxes-and-payment/income-and-social-taxes/social-tax) · [Withholding](https://emta.ee/en/business-client/taxes-and-payment/income-and-social-taxes/income-tax-and-basic-exemption) · [Dividends](https://www.emta.ee/en/business-client/taxes-and-payment/income-and-social-taxes/taxation-dividends)
+- **VAT.** In 2026 an ordinary full registrant files KMD even for a nil month, with KMD INF as applicable, and pays VAT by the 20th of the following month. Check first periods shorter than 15 days, approved longer periods and limited registration separately. [KMD and annex](https://www.emta.ee/en/business-client/taxes-and-payment/value-added-tax/filing-vat-returns-and-reports/when-declare)
+- **Annual accounts.** For an ordinary OÜ or AS, plan to submit the annual report through the e-Business Register within six months after year end, so by 30 June 2027 for a 31 December 2026 close. Check management-board responsibility and approval separately. Foreign branches follow separate rules. [Register filing guidance](https://www.rik.ee/en/e-business-register/annual-report)
+- **Arrears.** Ordinary interest runs at 0.06% daily from the day after the tax deadline through payment or offset inclusive. EMTA rounds to the nearest euro and does not issue an unpaid-interest claim below EUR 10. Check suspensions separately. [Interest](https://www.emta.ee/en/business-client/taxes-and-payment/payment-arrears/payment-interests)
+
+## What changes in 2027
+
+**December wages.** If paid in December 2026, use 2026 rates and file the December TSD by **11 January 2027**. If paid in January 2027, use 2027 rates and file the January TSD by **10 February 2027**. From 1 January the ordinary minimum monthly social-tax base rises to EUR 946 and the corresponding minimum becomes EUR 312.18. Check the wage floor independently. [Payment dates](https://emta.ee/eraklient/maksud-ja-tasumine/tulu-deklareerimine/maksumaarad) · [2027 changes](https://www.emta.ee/uudised/maksumuudatused-2027-aastal)
+
+**Rates.** EMTA retains the 22% withholding rate, both basic exemptions, 33% ordinary social tax, unemployment and second-pillar rates, 22/78 company rate and the four headline VAT rates. FIE income tax stays at 22%. From 1 January 2027 the full quarterly FIE social-tax advance before relief is EUR 936.54 (EUR 946 × 3 × 33%). Check partial quarters, pension, work ability, age, student status and tax paid by others first. The entrepreneur account rates continue. [2027 rates](https://emta.ee/eraklient/maksud-ja-tasumine/tulu-deklareerimine/maksumaarad) · [FIE and account](https://www.emta.ee/uudised/maksumuudatused-2027-aastal) · [Advance exceptions to review](https://www.emta.ee/en/business-client/registration-business/businesses/self-employed-persons/when-advance-payments-need-not-be-paid)
+
+**Private services.** From 1 January 2027, when one private individual hires another under an obligations-law service contract, the customer no longer registers the provider as a worker, files TSD for the fee or pays labour taxes on it. The provider reports 2027 receipts on form E in 2028 and accounts for income and social taxes and any applicable second-pillar contribution. First distinguish employment, business and entrepreneur-account cases. [Private service fees](https://www.emta.ee/uudised/maksumuudatused-2027-aastal)
+
+**Work in Estonia.** From 1 January 2027 screen temporary work for a separate social-tax exception covering the first 183 days of work in Estonia. Both parties must be non-resident in Estonia. The employer must be resident outside the EEA, Switzerland and countries with an Estonian social security agreement, and no permanent establishment there may pay or bear the fee. Check for a valid insurance contract covering treatment costs from illness and injury throughout the stay. Agency work in Estonia at a user undertaking is excluded. If eligible, social tax starts on earnings from workday 184 without going back to earlier qualifying days. Check income tax and residence independently. [Temporary work conditions](https://www.emta.ee/uudised/maksumuudatused-2027-aastal)
+
+**VAT.** Recheck place of supply, promotional gifts, health services and OSS/IOSS from 1 January. EMTA schedules data-based reporting from April 2027. For the machine interface plan for XML only. EMTA prepares the return from the data and the filer still signs with PIN2. The e-MTA route remains available. Verify the actual filing period and channel before submitting. [VAT changes](https://www.emta.ee/uudised/maksumuudatused-2027-aastal) · [Reporting process](https://emta.ee/ariklient/maksud-ja-tasumine/kaibemaks/kaibedeklaratsiooni-ja-aruannete-esitamine/kaibedeklaratsiooni-esitamine-muutub-2027-aastal-andmepohiseks)
 
 ## The method, step by step
 
 1. Ask for the tax year, individual/company/FIE status, residence, transaction and filing period.
 2. Select the job in the table. Load that domain Guide before applying its conditions or making a calculation; this overview is only the map.
 3. Add cross-border and social-security Guides where residence, foreign payments or work locations change the result. Add formation for the initial register application.
-4. Keep 2025 filing-cycle figures separate from 2026 income. If a relevant domain figure is held, stop that part of the answer and explain the missing fact or source.
+4. Keep 2025 filing-cycle figures separate from 2026 income and check the effective date before applying a 2027 rule. If a relevant domain figure is held, stop that part of the answer and explain the missing fact or source.
 
-### Which skill to use
+### Which Guide to use
 
-| Question | Skill |
+| Question | Guide |
 |---|---|
 | A resident individual's return, form A, an FIE's form E, the entrepreneur account | `estonia-income-tax` |
 | Tax on dividends, deemed distributions, fringe benefits, the participation exemption | `ee-corporate-income-tax` |
@@ -71,7 +102,7 @@ Estonia's tax system is run by the Estonian Tax and Customs Board (Maksu- ja Tol
 
 ## Worked cases
 
-Hypothetical resident, below pensionable age, with EUR 18,000 of ordinary taxable interest in 2026, no other income or deductions: route to estonia-income-tax. The flat EUR 8,400 exemption leaves EUR 9,600; tax at 22% is EUR 2,112. This is not the tapered 2025 calculation. [EMTA basic exemption](https://www.emta.ee/en/private-client/taxes-and-payment/tax-incentives/calculation-basic-exemption).
+Hypothetical resident below pensionable age throughout 2026, with EUR 18,000 of ordinary taxable interest, no other income or deductions and the full basic exemption available. Use `estonia-income-tax`. EUR 18,000 less EUR 8,400 leaves EUR 9,600. At 22% the annual tax before crediting any tax withheld is EUR 2,112. Keep the 2025 taper out of this calculation. [Basic exemption](https://www.emta.ee/en/private-client/taxes-and-payment/tax-incentives/calculation-basic-exemption) · [Taxable interest](https://emta.ee/en/business-client/taxes-and-payment/income-and-social-taxes/income-tax-and-basic-exemption) · [Personal rate](https://www.fin.ee/uudised/2026-aastal-joustuvad-seadusemuudatused)
 
 ```oa-check
 name: Estonia overview routes a 2026 resident interest calculation
@@ -93,36 +124,41 @@ Do not answer a detailed filing or tax calculation from this map alone. Load the
 
 ## Sources
 
-Historical statutory rows retain their original recorded dates. The current full texts were not reopened on 16 November 2026; only the explicitly scoped 16 November authority-page rows are new reads.
-
-| Source | URL | Read on |
+| Read for | Official source | Read on |
 |---|---|---|
-| Tulumaksuseadus (Income Tax Act), consolidated text in force 01.10.2026 to 31.12.2026, §§ 4, 6, 12, 23, 23^5, 42, 44, 46, 50, 54, 61 | https://www.riigiteataja.ee/et/akt/109072026066 | 2026-10-30 |
-| Sotsiaalmaksuseadus (Social Tax Act), consolidated text in force from 26.10.2026, §§ 2, 7 | https://www.riigiteataja.ee/et/akt/116102026014 | 2026-10-30 |
-| Käibemaksuseadus (Value-Added Tax Act), consolidated text in force from 01.10.2026, §§ 15, 19, 27 | https://www.riigiteataja.ee/et/akt/130062026129 | 2026-10-30 |
-| Käibemaksuseadus, consolidated text in force 01.01.2025 to 30.06.2025, § 15(1) | https://www.riigiteataja.ee/et/akt/111122024009 | 2026-10-30 |
-| Maksukorralduse seadus (Taxation Act), consolidated text in force from 26.10.2026, § 117 | https://www.riigiteataja.ee/et/akt/116102026010 | 2026-10-30 |
-| Kogumispensionide seadus (Funded Pensions Act), consolidated text in force 01.06.2025 to 31.10.2026, § 9 | https://www.riigiteataja.ee/et/akt/103122024016 | 2026-10-30 |
-| Ettevõtlustulu lihtsustatud maksustamise seadus (Simplified Business Income Taxation Act), consolidated text in force from 01.01.2026, §§ 4, 8 | https://www.riigiteataja.ee/et/akt/118122025016 | 2026-10-30 |
-| Äriseadustik (Commercial Code), consolidated text in force from 01.03.2024 (the text Riigi Teataja lists as in force on 30.10.2026), §§ 179, 334 | https://www.riigiteataja.ee/et/akt/106072023131 | 2026-10-30 |
-| EMTA, tax rates (2024 to 2026) | https://emta.ee/en/business-client/taxes-and-payment/income-and-social-taxes/tax-rates | 2026-10-30 |
-| EMTA, entrepreneur account | https://www.emta.ee/en/private-client/taxes-and-payment/taxable-income/entrepreneur-account | 2026-10-30 |
-| EMTA, social tax of self-employed persons | https://www.emta.ee/en/business-client/registration-business/businesses/self-employed-persons/social-tax | 2026-10-30 |
-| Ministry of Finance, law changes in force in 2026 | https://www.fin.ee/uudised/2026-aastal-joustuvad-seadusemuudatused | 2026-10-30 |
-| Ministry of Finance, Riigikogu approved the security tax changes (18.06.2025) | https://www.fin.ee/uudised/riigikogu-kiitis-heaks-julgeolekumaksu-muudatused | 2026-10-30 |
+| EMTA payroll, wages, age limits and 2025 comparison | https://emta.ee/en/business-client/taxes-and-payment/income-and-social-taxes/tax-rates | 2026-12-22 |
+| EMTA basic exemption and written application | https://www.emta.ee/en/private-client/taxes-and-payment/tax-incentives/calculation-basic-exemption | 2026-12-22 |
+| EMTA tax and e-residence, treaty certificate | https://www.emta.ee/en/private-client/foreigner-non-resident/tax-residency | 2026-12-22 |
+| EMTA residence tests under Income Tax Act §6 | https://www.emta.ee/en/business-client/taxes-and-payment/income-and-social-taxes/fringe-benefits/employer | 2026-12-22 |
+| Finance Ministry December 2025 rate decision | https://www.fin.ee/uudised/2026-aastal-joustuvad-seadusemuudatused | 2026-12-22 |
+| Finance Ministry June 2025 security-tax change only | https://www.fin.ee/uudised/riigikogu-kiitis-heaks-julgeolekumaksu-muudatused | 2026-12-22 |
+| EMTA taxable company payments, interest and withholding deadline | https://emta.ee/en/business-client/taxes-and-payment/income-and-social-taxes/income-tax-and-basic-exemption | 2026-12-22 |
+| EMTA dividend transition, distribution tax and filing | https://www.emta.ee/en/business-client/taxes-and-payment/income-and-social-taxes/taxation-dividends | 2026-12-22 |
+| EMTA transfer pricing guidance p. 5, market-value test only | https://www.emta.ee/sites/default/files/documents/2021-04/siirdehinna-maaramise-juhend.pdf#page=6 | 2026-12-22 |
+| EMTA employee social tax and TSD | https://www.emta.ee/en/business-client/taxes-and-payment/income-and-social-taxes/social-tax | 2026-12-22 |
+| EMTA TSD example 14, wage and board fee distinction only | https://emta.ee/ariklient/maksud-ja-tasumine/tulumaks-ja-sotsiaalmaks/deklaratsiooni-tsd-esitamine/naide-14-juhatuse-liikme-tasu | 2026-12-22 |
+| EMTA sole-trader income tax, forms and settlement | https://www.emta.ee/en/business-client/registration-business/businesses/self-employed-persons/income-tax | 2026-12-22 |
+| EMTA sole-trader social tax and published 2026 ceiling | https://www.emta.ee/en/business-client/registration-business/businesses/self-employed-persons/social-tax | 2026-12-22 |
+| EMTA entrepreneur account, bank, tax and registration | https://www.emta.ee/en/private-client/taxes-and-payment/taxable-income/entrepreneur-account | 2026-12-22 |
+| EMTA VAT registration test | https://www.emta.ee/en/business-client/taxes-and-payment/value-added-tax/registration-vat-payer/obligation-register-taxable-person | 2026-12-22 |
+| EMTA VAT composition, changes and cash accounting | https://www.emta.ee/en/business-client/taxes-and-payment/value-added-tax | 2026-12-22 |
+| EMTA reduced categories and press transition | https://emta.ee/en/business-client/taxes-and-payment/value-added-tax/vat-rates-and-supply-exempt-tax/supply-taxable-9-vat-rate | 2026-12-22 |
+| EMTA zero-rated goods, p. 1 | https://www.emta.ee/en/node/336/chapter/83242/pdf#page=1 | 2026-12-22 |
+| EMTA 2025 return and settlement only | https://www.emta.ee/en/private-client/taxes-and-payment/declaration-income/income-tax-returns-2025 | 2026-12-22 |
+| EMTA foreign income and declaration timetable | https://www.emta.ee/en/private-client/taxes-and-payment/taxable-income/income-derived-foreign-state | 2026-12-22 |
+| EMTA ordinary VAT period and annex | https://www.emta.ee/en/business-client/taxes-and-payment/value-added-tax/filing-vat-returns-and-reports/when-declare | 2026-12-22 |
+| RIK annual report portal and filing period only | https://www.rik.ee/en/e-business-register/annual-report | 2026-12-22 |
+| EMTA arrears and interest claims | https://www.emta.ee/en/business-client/taxes-and-payment/payment-arrears/payment-interests | 2026-12-22 |
+| EMTA 2027 rates and December wage timing | https://emta.ee/eraklient/maksud-ja-tasumine/tulu-deklareerimine/maksumaarad | 2026-12-22 |
+| EMTA 2027 changes, published 11 December 2026 | https://www.emta.ee/uudised/maksumuudatused-2027-aastal | 2026-12-22 |
+| EMTA advance exemptions and partial periods to check | https://www.emta.ee/en/business-client/registration-business/businesses/self-employed-persons/when-advance-payments-need-not-be-paid | 2026-12-22 |
+| EMTA planned April 2027 reporting process | https://emta.ee/ariklient/maksud-ja-tasumine/kaibemaks/kaibedeklaratsiooni-ja-aruannete-esitamine/kaibedeklaratsiooni-esitamine-muutub-2027-aastal-andmepohiseks | 2026-12-22 |
 
-| Read for 2026 PIT, basic exemption, payroll/pension rates, monthly social-tax minimum and minimum wage: EMTA tax rates | https://emta.ee/en/business-client/taxes-and-payment/income-and-social-taxes/tax-rates | 2026-11-16 |
-| Read for flat exemption, pensionable age and dated 2025 taper: EMTA calculation of basic exemption | https://www.emta.ee/en/private-client/taxes-and-payment/tax-incentives/calculation-basic-exemption | 2026-11-16 |
-| Read for company distribution tax, old-rate dividend transition and filing annex: EMTA taxation of dividends | https://www.emta.ee/en/business-client/taxes-and-payment/income-and-social-taxes/taxation-dividends | 2026-11-16 |
-
-| Read for residence by home/183-day test, Estonian establishment, e-Residency and foreign-management boundaries: EMTA tax residence | https://www.emta.ee/en/private-client/foreigner-non-resident/tax-residency | 2026-11-16 |
-| Read for TuMS section 6 definitions including Estonian-registered SE/SCE, diplomats, arrival and treaty priority: EMTA employer definitions | https://www.emta.ee/en/business-client/taxes-and-payment/income-and-social-taxes/fringe-benefits/employer | 2026-11-16 |
-
-Not yet confirmed: the current full statutory texts could not be reopened on 16 November 2026. Historical statutory source dates below are retained, not represented as fresh reads. Participation-exemption eligibility, pension-election timing/duration, detailed statutory exceptions and the banking advance-tax headline require the domain Guide and operative source confirmation before use. The FIE own-health deduction conflict is held in estonia-income-tax.
+Not yet confirmed: detailed statutory exceptions, the FIE own-health deduction and annual minimum or maximum adjustments, the employee minimum exceptions, the 2027 wage floor, the general 2027 return and refund timetable, the company tax deadline for other distributions and benefits, management-board filing and approval duties, bank advances, participation relief and pension election timing and duration. The 2025 refund date is no promise for a later return. Do not calculate, claim relief or file on these points. Check this point with one of our partner accountants.
 
 ### Held original overview details, not instructions
 
-The annual FIE boundary and banking-specific clauses in these original passages are not verified by the new reads. Their other figures are restated with supported scope above. Do not calculate the held clauses from this map.
+The five historical passages below preserve earlier wording only. Do not use any of them to determine liabilities, deadlines, relief or elections. Use only the separately supported scope above.
 
 - **Company income tax.** 0% on retained profit. When profit is distributed (dividends, other profit distributions) or treated as distributed (fringe benefits, gifts and donations, entertainment costs, non-business expenses, transfer pricing adjustments), the company pays 22% of the gross amount. In practice that is 22/78 of the net payment, because the taxable amount is divided by 0.78 before the 22% is applied _(TuMS § 4(1), § 4(1^1), § 50(1))_. The reduced 14/86 rate on regular dividends was abolished from 1 January 2025 _(TuMS § 4(4) repealed; EMTA tax rates page)_. Banks pay an 18% advance tax on quarterly profit _(TuMS § 4(5))_. Detail: `ee-corporate-income-tax`.
 
