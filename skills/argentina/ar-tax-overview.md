@@ -68,3 +68,5 @@ Do not use the former approximate nationwide turnover-tax range or assume a gene
 | ARCA Presentación. F. 713 and amendments. | https://www.arca.gob.ar/gananciasYBienes/ganancias/personas-juridicas/declaracion-jurada/presentacion.asp | 2026-12-22 |
 | RG 5611 art. 1. Separate PUB submission. | https://www.argentina.gob.ar/normativa/nacional/resoluci%C3%B3n-5611-2024-407181/texto | 2026-12-22 |
 | RG 5903. Publication and art. 2 scope read on 22 December. Arts. 74 and 75 read on 2 December. | https://biblioteca.arca.gob.ar/search/query/norma.aspx?p=t%3ARAG%7Cn%3A5903%7Co%3A9%7Ca%3A2026%7Cf%3A28%2F09%2F2026 | 2026-12-02 and 2026-12-22 |
+
+Not yet confirmed: current provincial/municipal rates and procedures; complete Bienes Personales/REIBP and substitute-taxpayer rules; the old unsupported nationwide provincial rate range and blanket June extension. Use the owning Guide's current official source for every rate, deadline and computation. Verify later changes before relying on any dated rule.
