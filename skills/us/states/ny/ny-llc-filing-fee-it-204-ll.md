@@ -204,12 +204,14 @@ expected:
 
 | Source | URL | Read on |
 | --- | --- | --- |
-| New York Senate, Tax Law §631(b). Business, property, interest and allocation tests | https://www.nysenate.gov/legislation/laws/TAX/631 | 2026-12-22 |
-| New York Senate, Tax Law §658(c)(1) and (3). Partnership return, fee, timing, bands and collection | https://www.nysenate.gov/legislation/laws/TAX/658 | 2026-12-22 |
-| Tax Department annual fee. Eligible entities, exemptions and fee schedules | https://www.tax.ny.gov/pit/efile/annual_filing_fee.htm | 2026-12-22 |
-| 2026 IT-204-LL-I. Source tests, worksheet, deadlines, remittance, amendments, registration and signatures | https://www.tax.ny.gov/forms/current-forms/it/it204lli.htm | 2026-12-22 |
-| 2026 IT-204-LL. Parts 1–4, source and ownership questions, lines 4–8 | https://www.tax.ny.gov/pdf/2026/inc/it204ll_2026_fill_in.pdf | 2026-12-22 |
-| 2025 IT-204-LL-I p. 1. Prior-year timing only | https://www.tax.ny.gov/pdf/2025/inc/it204lli_2025.pdf | 2026-12-22 |
-| 2026 IT-204-I. Partnership filing triggers, source rules, lower tiers and deadline | https://www.tax.ny.gov/forms/html-instructions/2026/it/it204i-2026.htm | 2026-12-22 |
-| TSB-M-18(1)I pp. 1–2. Covered entities, two-year test and allocation, read with §631 and 2026 instructions | https://www.tax.ny.gov/pdf/memos/income/m18_1i.pdf | 2026-12-22 |
-| IT-204-LL electronic filing. Partnership mandate, sanctions and paper option | https://www.tax.ny.gov/pit/ads/efile_addit204ll.htm | 2026-12-22 |
+| New York Senate, Tax Law §631(b). Read for business, property, interest and allocation tests | https://www.nysenate.gov/legislation/laws/TAX/631 | 2026-12-22 |
+| New York Senate, Tax Law §658(c)(1) and (3). Read for partnership return, fee, timing, bands and collection | https://www.nysenate.gov/legislation/laws/TAX/658 | 2026-12-22 |
+| Tax Department annual fee. Read for eligible entities, exemptions and fee schedules | https://www.tax.ny.gov/pit/efile/annual_filing_fee.htm | 2026-12-22 |
+| 2026 IT-204-LL-I. Read for source tests, worksheet, deadlines, remittance, amendments, registration and signatures | https://www.tax.ny.gov/forms/current-forms/it/it204lli.htm | 2026-12-22 |
+| 2026 IT-204-LL, Partnership, Limited Liability Company, and Limited Liability Partnership Filing Fee Payment Form. Read for parts 1–4, source and ownership questions, lines 4–8 | https://www.tax.ny.gov/pdf/2026/inc/it204ll_2026_fill_in.pdf | 2026-12-22 |
+| 2025 IT-204-LL-I p. 1. Read for prior-year timing only | https://www.tax.ny.gov/pdf/2025/inc/it204lli_2025.pdf | 2026-12-22 |
+| 2026 IT-204-I. Read for partnership filing triggers, source rules, lower tiers and deadline | https://www.tax.ny.gov/forms/html-instructions/2026/it/it204i-2026.htm | 2026-12-22 |
+| TSB-M-18(1)I pp. 1–2. Read for covered entities, two-year test and allocation, read with §631 and 2026 instructions | https://www.tax.ny.gov/pdf/memos/income/m18_1i.pdf | 2026-12-22 |
+| IT-204-LL electronic filing. Read for partnership mandate, sanctions and paper option | https://www.tax.ny.gov/pit/ads/efile_addit204ll.htm | 2026-12-22 |
+
+Not yet confirmed: the fee form and instructions for a tax year beginning in 2027. The March 2027 deadline above is for calendar 2026. Check this point with one of our partner accountants.
