@@ -1,10 +1,10 @@
 ---
 name: ma-social-contributions
-description: "Morocco social contributions for tax year 2026, CNSS, AMO and pension cover for self-employed workers (TNS), auto-entrepreneurs, CPU payers and those who hire. Covers the flat income base set by category decree, the multiples for traders, artisans and accounts-keeping individuals, registration, payment and refunds of over-paid contributions. The 2026 TNS AMO and pension rates and SMIG could not be read on a Moroccan official page, so they are taken from the CNSS notice the client holds. Use for CNSS auto-entrepreneur, AMO Maroc, cotisation CNSS independant, TNS, retraite TNS, couverture sociale. Payslips and IR on salaries are in morocco-payroll, auto-entrepreneur tax in ma-auto-entrepreneur, CPU in ma-cpu."
-version: 2.0
+description: "Morocco social contributions for tax year 2026, CNSS, AMO and pension cover for self-employed workers (TNS), auto-entrepreneurs, CPU payers and those who hire. Covers the flat income base set by category decree, the multiples for traders, artisans and accounts-keeping individuals, registration, payment and refunds of over-paid contributions. Check the applicable contribution notice and current decree before calculating a liability. The 2027 income tax change gives no basis here for reducing CNSS payments. Use for CNSS auto-entrepreneur, AMO Maroc, cotisation CNSS independant, TNS, retraite TNS, couverture sociale. Payslips and IR on salaries are in morocco-payroll, auto-entrepreneur tax in ma-auto-entrepreneur, CPU in ma-cpu."
+version: 2.1
 jurisdiction: MA
 tax_year: 2026
-last_updated: 2026-11-14
+last_updated: 2026-12-22
 type: computation
 depends_on:
   - social-contributions-workflow-base
@@ -20,71 +20,66 @@ Keep Moroccan terms (CNSS, AMO, TNS, retraite, SMIG, DGI) and reply in the user'
 
 ## Who this applies to
 
-Morocco is extending cover to all workers under framework Law 09-21. Three groups, three mechanics. Place the user first.
+Identify the category on the CNSS record before selecting a formula. This Guide compares published decrees. Confirm that the applicable text, rate and category still cover the period before quoting a liability. Stop if evidence is missing.
 
-- **TNS:** self-employed people who are neither employees nor auto-entrepreneurs, brought in category by category. Law 98-15 sets the AMO scheme, Law 99-15 the pension scheme, and a decree for each category sets its flat income. Decrees read: traders and artisans keeping accounts (2-21-751, amended by 2-22-338 and then 2-22-859), individuals keeping accounts (2-22-858), owners of artisanal fishing boats (2-22-337), plus further category decrees in the same issue. Reported also covered: CPU payers (see `ma-cpu`), health, legal and other regulated professions. Confirm a named profession against its decree. Never move one category's base to another. If the category decree is not found, ask; do not assume a base. Treat affiliation as mandatory until the decree says otherwise.
-- **Auto-entrepreneurs:** cover under decree 2-21-928, amended by 2-22-208. See `ma-auto-entrepreneur`.
-- **Anyone who hires:** ordinary CNSS on real salary, separate from the owner's own cover. Payslip mechanics are in `morocco-payroll`. An owner who hires has two CNSS relationships.
+- **Self-employed workers (TNS).** Laws 98-15 and 99-15 concern basic medical insurance (AMO) and pensions. Check each scheme separately. Decree 2-21-751 covers traders and artisans keeping accounts. Decree 2-22-858 covers individuals keeping accounts. Where both descriptions fit, resolve the category first. Decree 2-22-337 covers artisanal fishing-boat owners outside the social security scheme specified in article 1.
+- **Auto-entrepreneurs and CPU payers.** Check the separate regime and turnover records in `ma-auto-entrepreneur` or `ma-cpu`. Never borrow a multiple from another category.
+- **Owners with staff.** Examine personal cover separately from employee payroll. Use `morocco-payroll` for salary records and withholding. Route business income tax to `morocco-professional-income-tax` and VAT to `morocco-vat`. Refer company forms separately.
+- **Regulated professions and other workers.** Find the specific decree, effective date and compulsory coverage conditions before calculating anything.
 
 ## Rates, bands and thresholds
 
-The multiples below come from the category decrees as published in the Bulletin officiel. The value they multiply is SMIG times the normal annual non-agricultural hours.
+The comparison uses annual net profit in MAD. V is the statutory non-agricultural minimum hourly wage multiplied by normal annual non-agricultural hours under Labour Code articles 356 and 184. Keep the annual and monthly units separate. These are decree formulas. Current wage, hours and contribution rates remain unconfirmed.
 
-| Item | Rate or amount | Conditions | Year | Source URL |
-|---|---|---|---|---|
-| Traders, artisans keeping accounts, simplified net result | 1 times the value | Value = SMIG times normal annual non-agricultural hours. Decree 2-21-751 art. 4 as amended by 2-22-859 | 2026 | https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7376_fr.pdf |
-| Same, real net result, profit to MAD 50,000 | 2 times | Decree 2-22-859, for tax returns filed from 1 January 2023. Replaces the 3.2 and 6 scale of 2-22-338 | 2026 | same |
-| Same, profit 50,001 to 100,000 | 3 times | Same. The BO text reads "ne dépassent pas 50.000" here, a misprint: decree 2-22-858 has "supérieurs à" | 2026 | same |
-| Same, profit 100,001 to 150,000 | 4 times | Same | 2026 | same |
-| Same, profit 150,001 to 200,000 | 5 times | Same | 2026 | same |
-| Same, profit above 200,000 | 6 times | Same | 2026 | same |
-| Individuals keeping accounts, simplified net result | 1 times the value | Decree 2-22-858 art. 4 | 2026 | same |
-| Same, real net result, profit to MAD 50,000 | 2 times | Same | 2026 | same |
-| Same, profit 50,001 to 100,000 | 3 times | Same | 2026 | same |
-| Same, profit 100,001 to 150,000 | 4 times | Same | 2026 | same |
-| Same, profit 150,001 to 200,000 | 5 times | Same | 2026 | same |
-| Same, profit above 200,000 | 6 times | Same | 2026 | same |
-| Artisanal fishing-boat owners | 0.75 times the value | Decree 2-22-337 art. 4; not those under the employee scheme | 2026 | same |
-| Refund after over-estimate | Within 3 months of CNSS receiving the tax return from the DGI | Where 6 times was charged and the return shows less | 2026 | https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7376_fr.pdf |
-| Auto-entrepreneur start | First day of the month after the month the first turnover return is due | Decree 2-21-928 art. 2 as amended. Registered by 31 Dec 2021: 1 Feb 2022 | 2026 | same |
+| Category and annual net profit | Flat income | Decree and conditions | Source URL |
+|---|---|---|---|
+| Traders and artisans keeping accounts, simplified net result | 1 × V | 2-21-751 art. 4 only | https://adala.justice.gov.ma/api/uploads/2024/10/15/%D9%85%D8%B1%D8%B3%2099.15%20%D8%A8%D8%A5%D8%AD%D8%AF%D8%A7%D8%AB%20%D9%86%D8%B8%D8%A7%D9%85%20%D9%84%D9%84%D9%85%D8%B9%D8%A7%D8%B4%D8%A7%D8%AA%D8%8C%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B5%D9%8A%D9%86%20%D8%A8%D9%81%D8%A6%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D9%87%D9%86%D9%8A%D9%8A%D9%86-1728986059258.pdf |
+| Traders and artisans keeping accounts, real net result, up to 50,000 | 2 × V | 2-21-751 art. 4, returns filed from 1 Jan 2023 after initial period, subject to return | https://adala.justice.gov.ma/api/uploads/2024/10/15/%D9%85%D8%B1%D8%B3%2099.15%20%D8%A8%D8%A5%D8%AD%D8%AF%D8%A7%D8%AB%20%D9%86%D8%B8%D8%A7%D9%85%20%D9%84%D9%84%D9%85%D8%B9%D8%A7%D8%B4%D8%A7%D8%AA%D8%8C%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B5%D9%8A%D9%86%20%D8%A8%D9%81%D8%A6%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D9%87%D9%86%D9%8A%D9%8A%D9%86-1728986059258.pdf |
+| Traders and artisans keeping accounts, real net result, over 50,000 through 100,000 | 3 × V | 2-21-751 art. 4, returns filed from 1 Jan 2023 after initial period, subject to return | https://adala.justice.gov.ma/api/uploads/2024/10/15/%D9%85%D8%B1%D8%B3%2099.15%20%D8%A8%D8%A5%D8%AD%D8%AF%D8%A7%D8%AB%20%D9%86%D8%B8%D8%A7%D9%85%20%D9%84%D9%84%D9%85%D8%B9%D8%A7%D8%B4%D8%A7%D8%AA%D8%8C%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B5%D9%8A%D9%86%20%D8%A8%D9%81%D8%A6%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D9%87%D9%86%D9%8A%D9%8A%D9%86-1728986059258.pdf |
+| Traders and artisans keeping accounts, real net result, over 100,000 through 150,000 | 4 × V | 2-21-751 art. 4, returns filed from 1 Jan 2023 after initial period, subject to return | https://adala.justice.gov.ma/api/uploads/2024/10/15/%D9%85%D8%B1%D8%B3%2099.15%20%D8%A8%D8%A5%D8%AD%D8%AF%D8%A7%D8%AB%20%D9%86%D8%B8%D8%A7%D9%85%20%D9%84%D9%84%D9%85%D8%B9%D8%A7%D8%B4%D8%A7%D8%AA%D8%8C%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B5%D9%8A%D9%86%20%D8%A8%D9%81%D8%A6%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D9%87%D9%86%D9%8A%D9%8A%D9%86-1728986059258.pdf |
+| Traders and artisans keeping accounts, real net result, over 150,000 through 200,000 | 5 × V | 2-21-751 art. 4, returns filed from 1 Jan 2023 after initial period, subject to return | https://adala.justice.gov.ma/api/uploads/2024/10/15/%D9%85%D8%B1%D8%B3%2099.15%20%D8%A8%D8%A5%D8%AD%D8%AF%D8%A7%D8%AB%20%D9%86%D8%B8%D8%A7%D9%85%20%D9%84%D9%84%D9%85%D8%B9%D8%A7%D8%B4%D8%A7%D8%AA%D8%8C%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B5%D9%8A%D9%86%20%D8%A8%D9%81%D8%A6%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D9%87%D9%86%D9%8A%D9%8A%D9%86-1728986059258.pdf |
+| Traders and artisans keeping accounts, real net result, above 200,000 | 6 × V | 2-21-751 art. 4, returns filed from 1 Jan 2023 after initial period, subject to return | https://adala.justice.gov.ma/api/uploads/2024/10/15/%D9%85%D8%B1%D8%B3%2099.15%20%D8%A8%D8%A5%D8%AD%D8%AF%D8%A7%D8%AB%20%D9%86%D8%B8%D8%A7%D9%85%20%D9%84%D9%84%D9%85%D8%B9%D8%A7%D8%B4%D8%A7%D8%AA%D8%8C%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B5%D9%8A%D9%86%20%D8%A8%D9%81%D8%A6%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D9%87%D9%86%D9%8A%D9%8A%D9%86-1728986059258.pdf |
+| Other individuals keeping accounts, simplified net result | 1 × V | 2-22-858 art. 4 only | https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7376_fr.pdf |
+| Other individuals keeping accounts, real net result, up to 50,000 | 2 × V | 2-22-858 art. 4 after initial period, subject to return | https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7376_fr.pdf |
+| Other individuals keeping accounts, real net result, over 50,000 through 100,000 | 3 × V | 2-22-858 art. 4 after initial period, subject to return | https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7376_fr.pdf |
+| Other individuals keeping accounts, real net result, over 100,000 through 150,000 | 4 × V | 2-22-858 art. 4 after initial period, subject to return | https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7376_fr.pdf |
+| Other individuals keeping accounts, real net result, over 150,000 through 200,000 | 5 × V | 2-22-858 art. 4 after initial period, subject to return | https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7376_fr.pdf |
+| Other individuals keeping accounts, real net result, above 200,000 | 6 × V | 2-22-858 art. 4 after initial period, subject to return | https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7376_fr.pdf |
+| Artisanal fishing-boat owner | 0.75 × V | 2-22-337 arts. 1 and 4, excludes those already subject to the specified social security scheme | https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7376_fr.pdf |
 
-**Not stated here, and why.** The TNS AMO rate, the TNS pension rate, the pensioner AMO rate, the 2026 SMIG and the general flat-income band could not be read on a Moroccan official page on 14 Nov 2026 (cnss.ma does not answer; the decrees read fix the base, not the rate). Take the rate from the CNSS notice or statement the client holds and say so. The employer and employee rates on salaries belong to `morocco-payroll` (one figure, one home), which has the same gap. The old auto-entrepreneur figures (base 50% of services turnover, 20% of commercial turnover, MAD 300 a quarter minimum, range 1,200 to 14,400, T1 to T8 brackets, 3-month AMO waiting period) could not be read at source either. All are on the last line of Sources. Do not quote them as settled and never invent a bracket amount.
+The French translation of decree 2-22-859 in [BO 7376, p. 222](https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7376_fr.pdf) gives overlapping conditions at 50,000. The [Justice Ministry’s Arabic consolidation of 2-21-751, art. 4](https://adala.justice.gov.ma/api/uploads/2024/10/15/%D9%85%D8%B1%D8%B3%2099.15%20%D8%A8%D8%A5%D8%AD%D8%AF%D8%A7%D8%AB%20%D9%86%D8%B8%D8%A7%D9%85%20%D9%84%D9%84%D9%85%D8%B9%D8%A7%D8%B4%D8%A7%D8%AA%D8%8C%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B5%D9%8A%D9%86%20%D8%A8%D9%81%D8%A6%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D9%87%D9%86%D9%8A%D9%8A%D9%86-1728986059258.pdf) expressly places profit **above** 50,000 through 100,000 in the third band. With the ordinary real-result test, 50,000 gives twice V and 50,000.01 gives three times V. These are hypothetical reported amounts. Confirm the applicable return rounding rules separately. For traders and artisans, article 2 of decree 2-22-859 applies the amended real-result bands to returns filed from 1 January 2023. Retrieve the earlier version for older filings.
 
 ## The base
 
-**TNS.** Contribution = flat income from the category decree times the AMO rate, plus the same base times the pension rate. Contributions rest on flat income, not on real profit (art. 5 of the decrees). "No income" does not mean no contribution.
+For both accounts-keeping categories under the real net result regime, article 4 of each decree overrides the profit table at the start. Use twice V from the first of the month after bookkeeping starts through the end of the month the first tax return is due. If that first return is missing, subsequent periods use six times V provisionally. Update the year using the return when filed. A loss or nil income alone does not establish a nil contribution.
 
-For traders, artisans and individuals keeping accounts on the real net result, the base is first set on 2 times from the month after accounts begin until the end of the month the first tax return is due. After that, if there is no update, it is 6 times, then updated from the tax return for the year. If the return shows a lower band, CNSS refunds the difference on its own initiative and informs the person.
+Check what was actually paid. When the return puts the year at two, three, four or five times V and contributions were paid at six, CNSS refunds the difference automatically and notifies the contributor. Count at most three months from **CNSS receipt of the return from the DGI**. Verify that date before treating a refund as late. See [2-21-751 art. 4](https://adala.justice.gov.ma/api/uploads/2024/10/15/%D9%85%D8%B1%D8%B3%2099.15%20%D8%A8%D8%A5%D8%AD%D8%AF%D8%A7%D8%AB%20%D9%86%D8%B8%D8%A7%D9%85%20%D9%84%D9%84%D9%85%D8%B9%D8%A7%D8%B4%D8%A7%D8%AA%D8%8C%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B5%D9%8A%D9%86%20%D8%A8%D9%81%D8%A6%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D9%87%D9%86%D9%8A%D9%8A%D9%86-1728986059258.pdf) and [2-22-858 art. 4](https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7376_fr.pdf).
 
-AMO and pension are separate schemes with separate decrees. Confirm the category is in both.
+For each confirmed scheme, multiply the verified contribution base for the period by its applicable rate. Add the amounts for covered schemes only. Check a current CNSS notice against the category decree. Never treat V as a monthly base or assume a pension election leaves the base unchanged.
 
-**Auto-entrepreneurs.** The contribution is collected with the turnover declaration through the auto-entrepreneur portal. Default for unknown mix: ask whether services or commercial. Do not compute a bracket.
-
-**CPU.** Bundled in the CPU; see `ma-cpu`.
-
-**Employees.** Percentages on real salary. The ceiling applies only to short-term and pension branches. AMO, family benefits and TFP run on full salary. This is the key contrast with TNS.
+**2027 income tax boundary.** Under [Finance Law 60-26, art. 7, CGI 247-XXXXIX](https://www.sgg.gov.ma/BO/FR/2873/2026/BO_7568-bis_Fr.pdf), the 50% reduction concerns the fraction of the income tax base corresponding to turnover paid electronically for eligible individuals under the simplified net result, CPU and auto-entrepreneur regimes from 1 January 2027 through 31 December 2031. Keep 2026 separate. This provision alone cannot justify halving a CNSS base, rate or payment. Confirm any effect on the supplementary amount independently.
 
 ## Deadlines and filing
 
-**TNS.** 1. Ask for registration on the CNSS electronic platform, at an agency, or through a partner network listed on the CNSS site, by the last day of the month in which registration takes effect (art. 2 of the fishing-boat decree; check the category's own decree). 2. Registration takes effect on the first of the month after conditions are met (art. 3, same). 3. Attach the documents the regulations require and keep the receipt. 4. Pay monthly from the first day of the month in which the contribution falls due (art. 6 of the category decrees read). The old skill said quarterly; the decrees read say monthly, so follow the decree and confirm the category. Portal steps are not confirmed.
-
-**Auto-entrepreneurs.** 1. Registration in the national register brings CNSS affiliation. 2. Contributions go with the turnover return, including nil returns; dates in `ma-auto-entrepreneur`.
-
-**Employers.** 1. Register the business with CNSS, get the affiliation number. 2. Each month, file on Damancom and pay, taking the employee share from pay. Steps, and the deadline still to confirm, are in `morocco-payroll`.
+1. **Find the registration start.** For traders and artisans keeping accounts, article 3 of 2-21-751 gives the first of the month after bookkeeping starts. For those already keeping accounts when the decree entered into force it gives 1 January 2022. Under article 3 of 2-22-858, use the first day of the month after bookkeeping starts, except that those keeping accounts before 1 November 2022 start on 1 December 2022. For covered fishing-boat owners, article 3 of 2-22-337 uses the first of the month after the conditions are met.
+2. **Apply by the last day of the effective month.** Article 2 of each of these three decrees provides for the CNSS platform, an agency near home or work, or an approved partner. Use the prescribed form and documents and keep the acknowledgement. Check the current channel before filing.
+3. **Check the payment period.** Articles 5 and 6 of 2-22-858 and 2-22-337 use the flat income and monthly payments from the first day of each month due. For 2-21-751, check article 6 and the notice for the applicable frequency. When monthly, the period runs from the first day of the month due. Obtain the actual last payment date separately.
+4. **Auto-entrepreneurs.** Under [2-21-928 art. 2 as amended by 2-22-208](https://adala.justice.gov.ma/api/uploads/2026/01/28/D%C3%A9cret%20n%C2%B0%202-22-208%20modifiant%20et%20compl%C3%A9tant%20le%20d%C3%A9cret%20n%C2%B0%202-21-928%20pris%20pour%20l%E2%80%99application%20de%20la%20loi%20n%C2%B0%20%2098-15%20relative%20au%20r%C3%A9gime%20de%20l%E2%80%99assurance%20maladie-1769609323261.pdf), registration takes effect on the first day of the month after the month in which the first turnover declaration is due. For those registered by 31 December 2021 the date is 1 February 2022. For example, a first declaration due in December 2026 gives a 1 January 2027 start under that rule. Check for later changes first. [Law 114-13 arts. 5–6](https://www.sgg.gov.ma/Portals/0/BO/2015/BO_6344_Fr.pdf) connects the periodic turnover declaration and concurrent payments. Check implementing conditions, the channel, frequency and nil returns before advising.
+5. **Employers.** Verify business registration, employee reporting, Damancom, deductions and dates separately. Withhold filing and payment advice until the employer rules are confirmed.
 
 ## Penalties and interest
 
-No official text on CNSS surcharges for TNS or auto-entrepreneurs was read, so no figure is given here. For employers see `morocco-payroll`, which has no confirmed figure either. Arrears and loss of benefit rights go to a Moroccan expert-comptable.
+No confirmed surcharge calculation here. Refer arrears, possible loss of benefits and disputes to a Moroccan expert-comptable.
 
 ## Cross-border points
 
-Work abroad, foreign self-employed people in Morocco, detachment and social security agreements are not covered here: refer them, and ask which country's cover applies now.
+For work abroad, foreign self-employed people in Morocco, detachment or social security agreements, record the country of existing cover and obtain specialist advice.
 
 ## Two worked examples that recompute
 
-The multiples are from the decrees above. The AMO and pension rates are inputs taken from the client's CNSS notice, because no 2026 rate is confirmed here; the 6.37% and 10% used below are the last rates seen (CLEISS table at 1 January 2024) and are illustrations only. The monthly value is an input, not a 2026 SMIG figure.
+These examples test arithmetic only. All monthly values and rates below are assumed inputs. Neither example establishes an actual rate, a monthly conversion, a payment schedule or entitlement to a refund.
 
-**Example 1: TNS with a monthly flat income of MAD 6,000 from the category decree, AMO rate 6.37% and pension rate 10% from the CNSS notice.** AMO 382.20, pension 600, monthly 982.20, or 2,946.60 a quarter.
+**Example 1.** With a monthly flat base of MAD 6,000 for both schemes, AMO at 6.37% gives 382.20 and pension at 10% gives 600. Total monthly cost is 982.20. Three identical months total 2,946.60 for budgeting.
 
 ```oa-check
 name: TNS on flat income 6000
@@ -102,7 +97,7 @@ expected:
   quarter: 2946.60
 ```
 
-**Example 2, a decision: an individual on real net result, charged at 6 times, whose return shows profit of MAD 120,000 (the 4 times band, 100,001 to 150,000). Should they chase CNSS or wait?** With a monthly value of 3,000 as a stand-in and a combined rate of 16.37% from the notice, 6 times costs 2,946.60 a month and 4 times costs 1,964.40. The gap is 982.20 a month. CNSS refunds without a request within 3 months of getting the return from the DGI, so file the return first. If the refund has not arrived after that, follow up.
+**Example 2.** An individual under 2-22-858 on real net result paid at six times the base. After the initial period, the return shows MAD 120,000 annual net profit, in the fourfold band. Assume the same monthly unit of MAD 3,000 and combined rate of 16.37% throughout. Compare MAD 2,946.60 paid against MAD 1,964.40 due. The difference is MAD 982.20 per affected month. Submit the return, trace its receipt by CNSS from the DGI and follow up if the three-month period expires without the refund.
 
 ```oa-check
 name: Six times against four times
@@ -119,22 +114,9 @@ expected:
   refund_month: 982.20
 ```
 
-**Case 3: owner hires an assistant at MAD 8,000.** The employee and employer shares run on real salary at the rates on the employer's CNSS statement, computed in `morocco-payroll`. The owner's own cover stays on its own track.
+**Case 3.** An owner hires an assistant at MAD 8,000. Keep the owner’s category record separate. Obtain the employee and employer schedules before computing either payroll share.
 
-Rules for every answer in this skill:
-
-- Do not apply the CNSS salary ceiling to AMO, family benefits or TFP.
-- Do not mix TNS or auto-entrepreneur self-cover with the employer and employee computation. A person who hires has both, computed separately.
-- Do not assume that no income means no contribution.
-- Do not advise on payroll mechanics, IR withholding, VAT or company forms here. Route to `morocco-payroll`, `morocco-professional-income-tax` or `morocco-vat`.
-- Do not confirm a profession's start date without its decree.
-- If the activity mix of an auto-entrepreneur is unknown, ask. Do not choose a base.
-- If the category or flat income is unknown, give the formula and ask for the decree. Do not guess the band.
-- If the person has any staff, assume employer CNSS registration and the monthly Damancom filing are due, separately from the owner's own cover.
-- Whether a category is in AMO only or in both AMO and pension decides the rate: AMO alone or AMO plus pension changes the total rate on the notice. Check which applies before quoting a total.
-- Present every computation with its assumptions and open items, so the reader can see what still rests on an unverified rate.
-
-**Case 4: test answers.** Employee on MAD 10,000: only the capped branches stop at the ceiling. CPU payer who hires: own CPU cover plus employer CNSS. Auto-entrepreneur at nil turnover: still files; amount from the portal.
+**Case 4.** For MAD 10,000 salary, check each branch’s base and ceiling. For a CPU payer who hires, open separate owner and payroll calculations. For nil auto-entrepreneur turnover, verify whether a return and payment are required. Leave the amount open.
 
 ## Ask the client first
 
@@ -145,12 +127,22 @@ Rules for every answer in this skill:
 5. Any staff?
 6. For pension planning: does the person want a base above the category flat income?
 
-Escalate to a Moroccan expert-comptable: unclear roll-out or start date, opting up, leaving the auto-entrepreneur regime, arrears, pension vesting (the old skill's 3,240 days is not confirmed), cross-border cases.
+Escalate to a Moroccan expert-comptable: unclear roll-out or start date, opting up, leaving the auto-entrepreneur regime, arrears, pension vesting, cross-border cases.
 
 ## Sources
 
 | Source | URL | Read on |
 |---|---|---|
-| Bulletin officiel 7376, 6 Feb 2025 (French translation), SGG. Read for decrees 2-22-208, 2-22-337 (fishing-boat owners 0.75 times), 2-22-338, 2-22-858 and 2-22-859 (the 1 to 6 times multiples for accounts-keeping traders, artisans and individuals, the 2 times start base, the 6 times default and the refund rule), and the registration and monthly payment articles (some amended text elided in the BO, so the original 2-21-751 was not seen) | https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7376_fr.pdf | 2026-11-14 |
+| Justice Ministry, 2-21-751 consolidated 30 November 2022, arts. 1–7 and amendment notes 2-22-338 and 2-22-859, pp. 4–6 | https://adala.justice.gov.ma/api/uploads/2024/10/15/%D9%85%D8%B1%D8%B3%2099.15%20%D8%A8%D8%A5%D8%AD%D8%AF%D8%A7%D8%AB%20%D9%86%D8%B8%D8%A7%D9%85%20%D9%84%D9%84%D9%85%D8%B9%D8%A7%D8%B4%D8%A7%D8%AA%D8%8C%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B5%D9%8A%D9%86%20%D8%A8%D9%81%D8%A6%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D9%87%D9%86%D9%8A%D9%8A%D9%86-1728986059258.pdf | 2026-12-22 |
+| Bulletin officiel 7376, French translation, 2-22-337 arts. 1–7, 2-22-338 refund history, 2-22-858 arts. 1–6, 2-22-859 arts. 1–2. Earlier read 14 November 2026 | https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7376_fr.pdf | 2026-12-22 |
+| Law 114-13, arts. 5–6 and 11, declaration and payment subject to implementation | https://www.sgg.gov.ma/Portals/0/BO/2015/BO_6344_Fr.pdf | 2026-12-22 |
+| 2-22-208 art. 1, auto-entrepreneur registration dates | https://adala.justice.gov.ma/api/uploads/2026/01/28/D%C3%A9cret%20n%C2%B0%202-22-208%20modifiant%20et%20compl%C3%A9tant%20le%20d%C3%A9cret%20n%C2%B0%202-21-928%20pris%20pour%20l%E2%80%99application%20de%20la%20loi%20n%C2%B0%20%2098-15%20relative%20au%20r%C3%A9gime%20de%20l%E2%80%99assurance%20maladie-1769609323261.pdf | 2026-12-22 |
+| BO 7036, 2-21-477 concerns filming permissions, excluded here | https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7036_fr.pdf | 2026-12-22 |
+| Finance Law 60-26, BO 7568 bis art. 7, electronic payment fraction, p. 2022 | https://www.sgg.gov.ma/BO/FR/2873/2026/BO_7568-bis_Fr.pdf | 2026-12-22 |
 
-Not yet confirmed: the 2026 TNS AMO rate, TNS pension rate and pensioner AMO rate (last seen 6.37%, 10% and 4.52% on the French CLEISS table at 1 January 2024, not a Moroccan source; cnss.ma did not answer on 14 Nov 2026); the employee salary rates and ceiling (see `morocco-payroll`); SMIG for 2026 (reported at MAD 17.92 an hour by press, decree text not read) and the annual hours; the general flat-income band (1.75 to 2.75 times SMIG on CLEISS); the pension base opt-up (higher base at registration, one change a year, 60 days notice, on CLEISS only); whether Finance Law 2026 or later decrees changed any multiple; decree list per profession and each profession's start date (doctors, pharmacists, dentists, midwives, physiotherapists, nurses, opticians, notaries, adouls, lawyers, bailiffs, accountants, architects, engineers); TNS portal steps and penalty; auto-entrepreneur 50% and 20% bases, MAD 300 minimum, 1,200 to 14,400 range, T1 to T8 brackets, 3-month AMO waiting period, decree 2.21.477 reference; pension vesting at 3,240 days; decree numbers 2-18-622 and 2-18-623 as the rate source.
+**Not yet confirmed:** Current amendments, category coverage under framework Law 09-21 and profession-specific start dates. The CNSS nonresponse of 14 November remains unresolved. The following historical leads cannot be used as rules or inputs.
+
+- TNS AMO, pension and pensioner AMO rates (6.37%, 10%, 4.52%), SMIG (MAD 17.92), annual hours, general range 1.75–2.75, higher pension election at registration or annual change with 60 days’ notice, vesting at 3,240 days and rate references 2-18-622 and 2-18-623. The earlier 3.2 and 6 scale needs the applicable historical version. Do not apply a generic quarterly schedule.
+- Employee rates, ceilings for short-term and pension benefits, full-salary treatment of AMO, family benefits and TFP, employer procedures, Damancom calendar and penalties.
+- CPU collection and auto-entrepreneur nil periods, service and commercial bases of 50% and 20%, MAD 300 quarterly minimum, 1,200 to 14,400 range, T1 to T8, three-month waiting period and portal steps. Decree 2-21-477 concerns filming permissions.
+- Separate decrees for doctors, pharmacists, dentists, midwives, physiotherapists, nurses, opticians, notaries, adouls, lawyers, bailiffs, accountants, architects and engineers.
