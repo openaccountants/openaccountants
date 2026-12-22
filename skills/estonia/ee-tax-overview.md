@@ -124,35 +124,35 @@ Do not answer a detailed filing or tax calculation from this map alone. Load the
 
 ## Sources
 
-| Read for | Official source | Read on |
+| Authority and scope | Official source | Read on |
 |---|---|---|
-| EMTA payroll, wages, age limits and 2025 comparison | https://emta.ee/en/business-client/taxes-and-payment/income-and-social-taxes/tax-rates | 2026-12-22 |
-| EMTA basic exemption and written application | https://www.emta.ee/en/private-client/taxes-and-payment/tax-incentives/calculation-basic-exemption | 2026-12-22 |
-| EMTA tax and e-residence, treaty certificate | https://www.emta.ee/en/private-client/foreigner-non-resident/tax-residency | 2026-12-22 |
-| EMTA residence tests under Income Tax Act §6 | https://www.emta.ee/en/business-client/taxes-and-payment/income-and-social-taxes/fringe-benefits/employer | 2026-12-22 |
-| Finance Ministry December 2025 rate decision | https://www.fin.ee/uudised/2026-aastal-joustuvad-seadusemuudatused | 2026-12-22 |
-| Finance Ministry June 2025 security-tax change only | https://www.fin.ee/uudised/riigikogu-kiitis-heaks-julgeolekumaksu-muudatused | 2026-12-22 |
-| EMTA taxable company payments, interest and withholding deadline | https://emta.ee/en/business-client/taxes-and-payment/income-and-social-taxes/income-tax-and-basic-exemption | 2026-12-22 |
-| EMTA dividend transition, distribution tax and filing | https://www.emta.ee/en/business-client/taxes-and-payment/income-and-social-taxes/taxation-dividends | 2026-12-22 |
-| EMTA transfer pricing guidance p. 5, market-value test only | https://www.emta.ee/sites/default/files/documents/2021-04/siirdehinna-maaramise-juhend.pdf#page=6 | 2026-12-22 |
-| EMTA employee social tax and TSD | https://www.emta.ee/en/business-client/taxes-and-payment/income-and-social-taxes/social-tax | 2026-12-22 |
-| EMTA TSD example 14, wage and board fee distinction only | https://emta.ee/ariklient/maksud-ja-tasumine/tulumaks-ja-sotsiaalmaks/deklaratsiooni-tsd-esitamine/naide-14-juhatuse-liikme-tasu | 2026-12-22 |
-| EMTA sole-trader income tax, forms and settlement | https://www.emta.ee/en/business-client/registration-business/businesses/self-employed-persons/income-tax | 2026-12-22 |
-| EMTA sole-trader social tax and published 2026 ceiling | https://www.emta.ee/en/business-client/registration-business/businesses/self-employed-persons/social-tax | 2026-12-22 |
-| EMTA entrepreneur account, bank, tax and registration | https://www.emta.ee/en/private-client/taxes-and-payment/taxable-income/entrepreneur-account | 2026-12-22 |
-| EMTA VAT registration test | https://www.emta.ee/en/business-client/taxes-and-payment/value-added-tax/registration-vat-payer/obligation-register-taxable-person | 2026-12-22 |
-| EMTA VAT composition, changes and cash accounting | https://www.emta.ee/en/business-client/taxes-and-payment/value-added-tax | 2026-12-22 |
-| EMTA reduced categories and press transition | https://emta.ee/en/business-client/taxes-and-payment/value-added-tax/vat-rates-and-supply-exempt-tax/supply-taxable-9-vat-rate | 2026-12-22 |
-| EMTA zero-rated goods, p. 1 | https://www.emta.ee/en/node/336/chapter/83242/pdf#page=1 | 2026-12-22 |
-| EMTA 2025 return and settlement only | https://www.emta.ee/en/private-client/taxes-and-payment/declaration-income/income-tax-returns-2025 | 2026-12-22 |
-| EMTA foreign income and declaration timetable | https://www.emta.ee/en/private-client/taxes-and-payment/taxable-income/income-derived-foreign-state | 2026-12-22 |
-| EMTA ordinary VAT period and annex | https://www.emta.ee/en/business-client/taxes-and-payment/value-added-tax/filing-vat-returns-and-reports/when-declare | 2026-12-22 |
-| RIK annual report portal and filing period only | https://www.rik.ee/en/e-business-register/annual-report | 2026-12-22 |
-| EMTA arrears and interest claims | https://www.emta.ee/en/business-client/taxes-and-payment/payment-arrears/payment-interests | 2026-12-22 |
-| EMTA 2027 rates and December wage timing | https://emta.ee/eraklient/maksud-ja-tasumine/tulu-deklareerimine/maksumaarad | 2026-12-22 |
-| EMTA 2027 changes, published 11 December 2026 | https://www.emta.ee/uudised/maksumuudatused-2027-aastal | 2026-12-22 |
-| EMTA advance exemptions and partial periods to check | https://www.emta.ee/en/business-client/registration-business/businesses/self-employed-persons/when-advance-payments-need-not-be-paid | 2026-12-22 |
-| EMTA planned April 2027 reporting process | https://emta.ee/ariklient/maksud-ja-tasumine/kaibemaks/kaibedeklaratsiooni-ja-aruannete-esitamine/kaibedeklaratsiooni-esitamine-muutub-2027-aastal-andmepohiseks | 2026-12-22 |
+| EMTA · Read for payroll, wages, age limits and 2025 comparison | https://emta.ee/en/business-client/taxes-and-payment/income-and-social-taxes/tax-rates | 2026-12-22 |
+| EMTA · Read for basic exemption and written application | https://www.emta.ee/en/private-client/taxes-and-payment/tax-incentives/calculation-basic-exemption | 2026-12-22 |
+| EMTA · Read for tax and e-residence, treaty certificate | https://www.emta.ee/en/private-client/foreigner-non-resident/tax-residency | 2026-12-22 |
+| EMTA · Read for residence tests under Income Tax Act §6 | https://www.emta.ee/en/business-client/taxes-and-payment/income-and-social-taxes/fringe-benefits/employer | 2026-12-22 |
+| Finance Ministry · Read for December 2025 rate decision | https://www.fin.ee/uudised/2026-aastal-joustuvad-seadusemuudatused | 2026-12-22 |
+| Finance Ministry · Read for June 2025 security-tax change only | https://www.fin.ee/uudised/riigikogu-kiitis-heaks-julgeolekumaksu-muudatused | 2026-12-22 |
+| EMTA · Read for taxable company payments, interest and withholding deadline | https://emta.ee/en/business-client/taxes-and-payment/income-and-social-taxes/income-tax-and-basic-exemption | 2026-12-22 |
+| EMTA · Read for dividend transition, distribution tax and filing | https://www.emta.ee/en/business-client/taxes-and-payment/income-and-social-taxes/taxation-dividends | 2026-12-22 |
+| EMTA · Read for transfer pricing guidance p. 5, market-value test only | https://www.emta.ee/sites/default/files/documents/2021-04/siirdehinna-maaramise-juhend.pdf#page=6 | 2026-12-22 |
+| EMTA · Read for employee social tax and TSD | https://www.emta.ee/en/business-client/taxes-and-payment/income-and-social-taxes/social-tax | 2026-12-22 |
+| EMTA · Read for TSD example 14, wage and board fee distinction only | https://emta.ee/ariklient/maksud-ja-tasumine/tulumaks-ja-sotsiaalmaks/deklaratsiooni-tsd-esitamine/naide-14-juhatuse-liikme-tasu | 2026-12-22 |
+| EMTA · Read for sole-trader income tax, forms and settlement | https://www.emta.ee/en/business-client/registration-business/businesses/self-employed-persons/income-tax | 2026-12-22 |
+| EMTA · Read for sole-trader social tax and published 2026 ceiling | https://www.emta.ee/en/business-client/registration-business/businesses/self-employed-persons/social-tax | 2026-12-22 |
+| EMTA · Read for entrepreneur account, bank, tax and registration | https://www.emta.ee/en/private-client/taxes-and-payment/taxable-income/entrepreneur-account | 2026-12-22 |
+| EMTA · Read for VAT registration test | https://www.emta.ee/en/business-client/taxes-and-payment/value-added-tax/registration-vat-payer/obligation-register-taxable-person | 2026-12-22 |
+| EMTA · Read for VAT composition, changes and cash accounting | https://www.emta.ee/en/business-client/taxes-and-payment/value-added-tax | 2026-12-22 |
+| EMTA · Read for reduced categories and press transition | https://emta.ee/en/business-client/taxes-and-payment/value-added-tax/vat-rates-and-supply-exempt-tax/supply-taxable-9-vat-rate | 2026-12-22 |
+| EMTA · Read for zero-rated goods, p. 1 | https://www.emta.ee/en/node/336/chapter/83242/pdf#page=1 | 2026-12-22 |
+| EMTA · Read for 2025 return and settlement only | https://www.emta.ee/en/private-client/taxes-and-payment/declaration-income/income-tax-returns-2025 | 2026-12-22 |
+| EMTA · Read for foreign income and declaration timetable | https://www.emta.ee/en/private-client/taxes-and-payment/taxable-income/income-derived-foreign-state | 2026-12-22 |
+| EMTA · Read for ordinary VAT period and annex | https://www.emta.ee/en/business-client/taxes-and-payment/value-added-tax/filing-vat-returns-and-reports/when-declare | 2026-12-22 |
+| RIK · Read for annual report portal and filing period only | https://www.rik.ee/en/e-business-register/annual-report | 2026-12-22 |
+| EMTA · Read for arrears and interest claims | https://www.emta.ee/en/business-client/taxes-and-payment/payment-arrears/payment-interests | 2026-12-22 |
+| EMTA · Read for 2027 rates and December wage timing | https://emta.ee/eraklient/maksud-ja-tasumine/tulu-deklareerimine/maksumaarad | 2026-12-22 |
+| EMTA · Read for 2027 changes, published 11 December 2026 | https://www.emta.ee/uudised/maksumuudatused-2027-aastal | 2026-12-22 |
+| EMTA · Read for advance exemptions and partial periods to check | https://www.emta.ee/en/business-client/registration-business/businesses/self-employed-persons/when-advance-payments-need-not-be-paid | 2026-12-22 |
+| EMTA · Read for planned April 2027 reporting process | https://emta.ee/ariklient/maksud-ja-tasumine/kaibemaks/kaibedeklaratsiooni-ja-aruannete-esitamine/kaibedeklaratsiooni-esitamine-muutub-2027-aastal-andmepohiseks | 2026-12-22 |
 
 Not yet confirmed: detailed statutory exceptions, the FIE own-health deduction and annual minimum or maximum adjustments, the employee minimum exceptions, the 2027 wage floor, the general 2027 return and refund timetable, the company tax deadline for other distributions and benefits, management-board filing and approval duties, bank advances, participation relief and pension election timing and duration. The 2025 refund date is no promise for a later return. Do not calculate, claim relief or file on these points. Check this point with one of our partner accountants.
 
