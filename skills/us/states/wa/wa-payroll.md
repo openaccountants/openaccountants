@@ -1,10 +1,10 @@
 ---
 name: wa-payroll
-description: Washington State employer payroll taxes for 2026. Washington has no state income tax withholding. Covers unemployment insurance from the Employment Security Department (ESD) with the $78,200 taxable wage base, 40 rate classes from 0.27% to 6.03% including the employment administration fund, and the new-employer rate; Paid Family and Medical Leave at 1.13% of wages up to $184,500 with the 71.43% employee and 28.57% employer split and the 50-employee rule; the WA Cares Fund long-term care premium of 0.58% with no wage cap and its exemptions; quarterly reports and due dates; and a pointer to Labor and Industries workers' compensation. Trigger on "Washington payroll", "WA payroll tax", "Washington unemployment tax", "ESD tax rate", "Washington SUI", "Paid Family and Medical Leave premium", "PFML Washington", "WA Cares", "long-term care tax Washington", "Washington new employer". Federal payroll taxes are in us-form-941-940-payroll.
+description: Washington State employer payroll taxes for 2026. No Washington individual income tax withholding for 2026. Covers unemployment insurance from the Employment Security Department (ESD) with the $78,200 taxable wage base, 40 rate classes including the employment administration fund, and the new-employer rate; Paid Family and Medical Leave at 1.13% of wages up to $184,500 with the 71.43% employee and 28.57% employer split and the 50-employee rule; the WA Cares Fund long-term care premium of 0.58% with no wage cap and its exemptions; quarterly reports and due dates; and a pointer to Labor and Industries workers' compensation. Includes 2027 wage bases and premium shares. Trigger on "Washington payroll", "WA payroll tax", "Washington unemployment tax", "ESD tax rate", "Washington SUI", "Paid Family and Medical Leave premium", "PFML Washington", "WA Cares", "long-term care tax Washington", "Washington new employer". Federal payroll taxes are in us-form-941-940-payroll.
 version: "1.1"
 jurisdiction: US-WA
 tax_year: 2026
-last_updated: 2026-11-14
+last_updated: 2026-12-22
 depends_on:
   - us-tax-workflow-base
 category: payroll
@@ -16,9 +16,9 @@ type: computation
 
 # Washington employer payroll taxes, 2026
 
-> **Source-cited draft.** Built from the Washington Employment Security Department (ESD) 2026 tax rate table and employer pages, the Paid Leave and WA Cares Fund employer pages, the Department of Revenue income tax page and the Department of Labor and Industries (L&I) insurance pages, read on 2026-11-13. No accountant has reviewed it. All outputs must be reviewed by a qualified tax professional before filing.
+> **Source-cited draft.** No accountant has reviewed this Guide. For US Treasury Circular 230 §10.37 purposes, it provides general information and does not provide written advice for a particular taxpayer. Obtain professional review before filing.
 
-**Answer first.** For 2026 a Washington employer withholds **no state income tax** (Washington has none for 2026). It pays **unemployment insurance** to ESD on the first **$78,200** of each employee's wages, at its assigned total rate (0.27% to 6.03% for experienced employers). It collects or pays **Paid Family and Medical Leave** premiums of **1.13%** of wages up to **$184,500**: the employee share is up to 71.43%, and an employer with 50 or more employees also pays the 28.57% employer share. It withholds the **WA Cares Fund** premium of **0.58%** of all wages, with no cap, from employees who are not exempt. Workers' compensation is a separate, hour-based premium to L&I.
+**Answer first.** For 2026, do not withhold Washington individual income tax. Use the employer's annual Employment Security Department (ESD) notice for unemployment insurance (UI) on the first $78,200 per employee. Apply Paid Family and Medical Leave (PFML) at 1.13% up to $184,500 and WA Cares at 0.58% without that cap for covered employees. Check exemptions and the employer's size first. Use the separate 2027 figures below for the next payroll year. Workers' compensation goes to Labor & Industries (L&I) separately.
 
 ## Scope and who this is for
 
@@ -37,65 +37,68 @@ Out of scope, and where it goes:
 
 ## Ask the client first
 
-1. **Where do the employees work?** Washington taxes apply to work localized in Washington; workers split across states need the localization test (refer if unclear).
-2. **ESD account and 2026 rate notice:** is the business a new employer (under about 2 1/2 to 3 years), and what total UI rate does its 2026 notice show?
-3. **Number of employees in Washington** as counted by Paid Leave each September (50 or more means the employer PFML share is mandatory for 2026).
-4. **Wages per employee for 2026**, and whether any employee has passed $78,200 (UI) or $184,500 (PFML).
-5. **WA Cares exemptions:** has any employee given you an ESD approval letter exempting them?
+1. **Where do employees work?** Confirm Washington coverage separately for each program. Refer multistate workers for localization.
+2. **UI notice.** Obtain the ESD account, new-employer status and assigned total rate for the payroll year.
+3. **Size.** Obtain the Paid Leave September determination, in-state headcounts, grant history and employer contribution elections.
+4. **Pay.** Separate tips, covered gross pay and year-to-date taxable wages by employee, year and program.
+5. **WA Cares.** Get approval letters, effective dates, temporary-worker visa status, written elections and status changes.
 6. **Does the employer choose to pay the employee PFML share** on employees' behalf instead of withholding it?
 
 ## The method, step by step
 
 1. **State income tax:** none. Do not withhold Washington income tax; there is none for 2026 ([DOR income tax](https://dor.wa.gov/taxes-rates/income-tax)). The 9.9% tax from 2028 is not a payroll withholding item for 2026.
-2. **UI taxable wages:** for each employee, wages up to $78,200 in calendar 2026. Wages above that are reported but not taxed for UI.
-3. **UI tax:** taxable wages x the employer's total rate (experience rate + social cost rate + employment administration fund (EAF)) from the ESD rate notice. UI is an employer cost.
-4. **PFML premium:** gross wages (not tips) up to $184,500 x 1.13%. The employer may withhold up to 71.43% of it from the employee. If the employer had 50 or more employees, it must also pay the remaining 28.57%; under 50, it need not, unless it received a small business assistance grant.
-5. **WA Cares premium:** gross wages x 0.58%, no cap, withheld from each employee who is not exempt. Do not deduct it from an employee with an approval letter on file.
-6. **File and pay quarterly:** UI and wage report to ESD; PFML report and premiums to Paid Leave; WA Cares premiums with the Paid Leave report; workers' compensation report to L&I. All are due the last day of the month after the quarter.
+2. **UI taxable wages.** Apply the wage base separately to each employee each year. Report excess wages even when no further UI tax is due. Limit newly taxable wages to the employee's remaining base.
+3. **UI tax.** Multiply taxable wages by the employer's assigned total rate. It includes experience, social cost and employment administration fund (EAF) components. Use the December notice or EAMS for the following calendar year. Do not add EAF twice. [ESD rate calculation](https://esd.wa.gov/employer-requirements/unemployment-taxes/how-we-determine-tax-rates)
+4. **PFML.** Apply the year's premium to covered gross wages excluding tips, up to that year's cap. Withhold the employee portion on time or have the employer fund some or all of it. Do not catch up missed deductions on later paychecks. Determine the employer contribution separately. [Paid Leave responsibilities](https://paidleave.wa.gov/employer-roles-responsibilities/)
+5. **WA Cares.** Use gross program wages without the PFML cap. Deduct each paid period unless an exception applies or the employer funds the premium. Check the rules below for insufficient wages and exemptions. [WA Cares](https://wacaresfund.wa.gov/employers/) and [WAC 192-910-015](https://app.leg.wa.gov/WAC/default.aspx?cite=192-910-015)
+6. **Report quarterly.** Keep UI, Paid Leave and L&I records distinct. Paid Leave and WA Cares use a common report but require **separate payments**. On that joint report, show gross program wages and round each employee's quarterly hours up to a whole hour, including paid time off and excluding supplemental benefits. Exclude tips and supplemental benefit payments from the common wage report. Exclude employer payments of the employees' premium shares from these program wages. Refer federal W-2 treatment separately. [Report and pay](https://paidleave.wa.gov/reporting/) and [ESD 2027 employer briefing p. 12](https://paidleave.wa.gov/app/uploads/2025/12/Employer-Webinar-Final-2027-Changes-12.16.26.pdf)
 
 ### Rates, bands and thresholds
 
 | Item | 2026 figure | Source |
 | --- | --- | --- |
 | State income tax withholding | None ("Washington does not currently have an individual income tax") | [DOR income tax](https://dor.wa.gov/taxes-rates/income-tax) |
-| UI taxable wage base, per employee | $78,200 (2025: $72,800; 2027: $82,000) | [ESD news release, average annual wage](https://esd.wa.gov/about-us/news-release/2026/new-average-annual-wage-estimates-adjust-unemployment-insurance-and-paid-leave-benefits) |
-| UI total rate, qualified employers, rate class 1 | 0.27% (experience 0.00 + social cost 0.24 = 0.24, plus EAF) | [ESD 2026 tax rates for employers](https://esd.wa.gov/media/pdf/4819/2026-unemployment-tax-rates-employerspdf/download?inline) |
-| UI total rate, qualified employers, highest classes | 6.03% (class 39); class 40 shows 6.02% | same |
-| UI experience rate cap | 5.4% | [ESD how we determine tax rates](https://esd.wa.gov/employer-requirements/unemployment-taxes/how-we-determine-tax-rates) |
-| UI social cost rate cap | 1.22% | same |
-| Employment administration fund (EAF) | 0.02% to .03%, by rate class (as ESD writes it) | same |
-| Experience plus social cost, maximum | 6% | same |
-| New employer UI rate | 115% of the average rate for the employer's industry; federal minimum 1%; new-employer status ends after 2 1/2 to 3 years | same |
-| Delinquent employers | Extra 0.5%, 1.0%, 1.5% or 2.0% tables (for example class 1 at 0.5% delinquency: 1.25% total) | [ESD 2026 tax rates for employers](https://esd.wa.gov/media/pdf/4819/2026-unemployment-tax-rates-employerspdf/download?inline) |
-| PFML premium rate | 1.13% of gross wages, not including tips (2027: 1.2%) | [Paid Leave employer responsibilities](https://paidleave.wa.gov/employer-roles-responsibilities/); [Paid Leave updates, 2027 premium](https://paidleave.wa.gov/updates/) |
-| PFML wage cap | $184,500 (the 2026 Social Security cap) | same |
-| PFML employee share | Up to 71.43% of the premium | same |
-| PFML employer share | About 28.57%, mandatory for 50 or more employees (counted each September for the next calendar year) | same |
-| WA Cares Fund premium | 0.58% of gross wages, not capped | [WA Cares employers](https://wacaresfund.wa.gov/employers/) |
+| UI taxable wage base, per employee | $78,200 (2025: $72,800; 2027: $82,000) | [ESD news release, average annual wage](https://esd.wa.gov/about-us/news-release/2026/new-average-annual-wage-estimates-adjust-unemployment-insurance-and-paid-leave-benefits) and [ESD wage bases](https://esd.wa.gov/employer-requirements/unemployment-taxes/how-we-determine-tax-rates) |
+| UI, 2026 qualified class 1 | Experience 0.00% plus social 0.24% gives 0.24% before EAF and 0.27% total | [ESD 2026 p. 1](https://esd.wa.gov/media/pdf/4819/2026-unemployment-tax-rates-employerspdf/download?inline) |
+| UI, 2026 qualified classes 39 and 40 | Class 39 totals 6.03%. Class 40 totals 6.02%. Both have 6.00% before EAF. Use the actual notice. | [ESD 2026 p. 1](https://esd.wa.gov/media/pdf/4819/2026-unemployment-tax-rates-employerspdf/download?inline) |
+| UI components, 2026 | Experience capped at 5.4%. The **flat** social tax cap is 1.22%. Experience plus social cannot exceed 6%. EAF adds 0.02% to 0.03% by class. | [ESD rates](https://esd.wa.gov/employer-requirements/unemployment-taxes/how-we-determine-tax-rates) |
+| New employer, 2026 | 115% of the industry average, minimum 1%. ESD ends new-employer status after 2½ to 3 years. | [ESD rates](https://esd.wa.gov/employer-requirements/unemployment-taxes/how-we-determine-tax-rates) |
+| Delinquent employers, 2026 | ESD lists additions of 0.5%, 1%, 1.5% or 2%. Check the notice and refer special rate calculations. | [ESD rates](https://esd.wa.gov/employer-requirements/unemployment-taxes/how-we-determine-tax-rates) |
+| PFML, calendar 2026 | 1.13% up to $184,500. Employee up to 71.43% of premium, employer about 28.57% when liable. | [Paid Leave](https://paidleave.wa.gov/employer-roles-responsibilities/) |
+| PFML, calendar 2027 | 1.20% up to $192,300. Employee up to 70.7% of premium, employer 29.3% when liable. | [ESD briefing pp. 8, 11](https://paidleave.wa.gov/app/uploads/2025/12/Employer-Webinar-Final-2027-Changes-12.16.26.pdf) |
+| PFML employer share | Required at 50 or more in-state employees. Check grants and annual opt-in below for smaller employers. | [Small businesses](https://paidleave.wa.gov/small-businesses/) and [WAC 192-510-040](https://app.leg.wa.gov/wac/default.aspx?cite=192-510-040) |
+| WA Cares, 2026 and 2027 | 0.58% of gross program wages, uncapped. No compulsory employer share. | [WA Cares](https://wacaresfund.wa.gov/employers/) and [ESD briefing p. 22](https://paidleave.wa.gov/app/uploads/2025/12/Employer-Webinar-Final-2027-Changes-12.16.26.pdf) |
 
-The full 40-class table, and the delinquent and deferred-payment tables, are in the ESD PDF. Use the employer's own rate notice: the class depends on its benefit ratio over the past 4 fiscal years.
+ESD assigns one of 40 classes. The benefit ratio uses charged benefits divided by taxable wages over the past four fiscal years. For the ordinary qualified rate check timely reports and payments including interest and penalties, employment reported in the past 12 months and no run of four or more consecutive no-payroll quarters in the last two years. Don't estimate a delinquent total from a qualified row. [ESD rate rules](https://esd.wa.gov/employer-requirements/unemployment-taxes/how-we-determine-tax-rates)
+
+**Premium sizing.** On September 30, average reported Washington headcounts for the four completed quarters for the next calendar year. Use people rather than full-time equivalents. The option to submit quarter-end counts became available in June 2026, starting with reports for Q1 2026. If the employer has not elected that method, use total employees reported for each quarter. Include processed and no-payroll reports, exclude missing reports. A newer business uses the quarters available. Check the agency determination for mixed reporting methods or a disputed count. The September 2026 determination applies throughout 2027. This test is specific to premiums, separate from job protection. [WAC 192-510-040(1)–(5)](https://app.leg.wa.gov/wac/default.aspx?cite=192-510-040), [Paid Leave sizing](https://paidleave.wa.gov/small-businesses/) and [briefing p. 9](https://paidleave.wa.gov/app/uploads/2025/12/Employer-Webinar-Final-2027-Changes-12.16.26.pdf)
+
+**2027 allocation.** In ESD's 2027 schedule, family leave represents 46.72% of the total premium, split into 29.30% employer and 17.42% employee. Medical leave accounts for 53.28%, allocated entirely to the employee. These are parts of the same premium. An employer may fund employee deductions. Apply the small-employer exception to the employer share. Keep 2026 calculations on the earlier published split. [RCW 50A.10.030(2)–(5)](https://app.leg.wa.gov/RCW/default.aspx?cite=50A.10.030) and [briefing pp. 8, 11](https://paidleave.wa.gov/app/uploads/2025/12/Employer-Webinar-Final-2027-Changes-12.16.26.pdf)
 
 ## Boundary and exception table
 
 | Situation | Treatment | Source |
 | --- | --- | --- |
-| Employee earns over $78,200 | UI stops at $78,200 of 2026 wages; PFML continues to $184,500; WA Cares on all wages | ESD news release; Paid Leave; WA Cares |
-| Employer has 49 employees at the September count | No employer PFML share for 2026; still remits the employee share (withheld or paid on their behalf) | [Paid Leave employer responsibilities](https://paidleave.wa.gov/employer-roles-responsibilities/) |
-| Employer under 50 that received a small business assistance grant | Pays the employer share | same |
-| Employer pays the employee PFML share as a benefit | Allowed for all employers | same |
-| Employee with an ESD WA Cares exemption letter | Keep a copy; do not deduct WA Cares; exemptions may be permanent or conditional | [WA Cares employers](https://wacaresfund.wa.gov/employers/) |
-| Exempt employee loses the exemption without telling the employer | The employee owes back premiums and penalties | same |
+| Employee exceeds the UI base | In 2026 stop UI tax at $78,200. PFML continues to $184,500. WA Cares remains uncapped for covered wages. | [ESD](https://esd.wa.gov/about-us/news-release/2026/new-average-annual-wage-estimates-adjust-unemployment-insurance-and-paid-leave-benefits), [PFML](https://paidleave.wa.gov/employer-roles-responsibilities/), [WA Cares](https://wacaresfund.wa.gov/employers/) |
+| September assessment of 49 | Remit the employee PFML portion. No compulsory employer share absent a grant obligation. Check for annual opt-in. | [Paid Leave](https://paidleave.wa.gov/small-businesses/) |
+| Under 50, small-business assistance grant received | Pay the employer share for all employees for three years (12 quarters) after receipt. | [Paid Leave grant conditions](https://paidleave.wa.gov/small-businesses/) |
+| Employer funds employee PFML share | May pay all or part. No recovery of missed withholding in later periods. | [Employer duties](https://paidleave.wa.gov/employer-roles-responsibilities/) |
+| WA Cares approval letter | Retain proof, check effective date, mark exempt and stop deductions for exempt periods. Check permanent versus conditional eligibility. | [Exemptions](https://wacaresfund.wa.gov/employers/), [briefing p. 23](https://paidleave.wa.gov/app/uploads/2025/12/Employer-Webinar-Final-2027-Changes-12.16.26.pdf) |
+| Exemption lost without notice | Employee failure to notify may lead to back premiums and penalties. Check resumption date. | [WA Cares](https://wacaresfund.wa.gov/employers/) |
+| Temporary-worker nonimmigrant visa from January 1, 2026 | Automatic WA Cares exemption unless participating. No exemption application needed. Keep reporting wages and mark exempt when applicable. | [WAC 192-905-008](https://app.leg.wa.gov/wac/default.aspx?cite=192-905-008), [briefing p. 24](https://paidleave.wa.gov/app/uploads/2025/12/Employer-Webinar-Final-2027-Changes-12.16.26.pdf) |
 | Tips | Not included in PFML wages | [Paid Leave employer responsibilities](https://paidleave.wa.gov/employer-roles-responsibilities/) |
-| New business | ESD assigns an industry-based rate (115% of industry average, minimum 1%); the tax rate calculator cannot be used | [ESD how we determine tax rates](https://esd.wa.gov/employer-requirements/unemployment-taxes/how-we-determine-tax-rates) |
+| New business in 2026 | ESD assigns an industry-based rate (115% of industry average, minimum 1%); the tax rate calculator cannot be used | [ESD how we determine tax rates](https://esd.wa.gov/employer-requirements/unemployment-taxes/how-we-determine-tax-rates) |
 | Workers misclassified as independent contractors | A common error ESD flags; refer the classification question | [ESD quarterly reports](https://esd.wa.gov/employer-requirements/quarterly-reports) |
-| Late PFML reports or premiums | From 1 August 2026 Paid Leave applies penalties to past-due reports and interest to overdue premiums | [Paid Leave reporting](https://paidleave.wa.gov/reporting/) |
+| Late Paid Leave reports or premiums | Apply the program and quarter distinctions below before calculating any charges. | [ESD briefing pp. 16, 25](https://paidleave.wa.gov/app/uploads/2025/12/Employer-Webinar-Final-2027-Changes-12.16.26.pdf) |
 | Due date on a weekend or state holiday | ESD accepts the UI report the next business day | [ESD how to file quarterly reports](https://esd.wa.gov/employer-requirements/quarterly-reports/how-file-your-quarterly-tax-and-wage-reports) |
+
+**WA Cares exceptions.** Keep written participation requests from temporary-worker visa holders. Start at employment commencement for a new employee electing at hire or in the quarter immediately following notice for an existing employee. If the person becomes a permanent resident or citizen while employed in Washington, assess from the following quarter. An insufficient-wages exception affects deduction for that pay period. If ESD finds collection noncompliance, amend and pay arrears. [WAC 192-905-008](https://app.leg.wa.gov/wac/default.aspx?cite=192-905-008) and [192-910-015](https://app.leg.wa.gov/WAC/default.aspx?cite=192-910-015)
 
 ## Worked cases
 
-Employers and employees are invented; rates and caps are 2026 figures from the rates table.
+Both 2026 cases assume ordinary covered wages, no WA Cares exemption and no employer payment of the employee's WA Cares share. The employer sizes are the agency's premium determinations. Round the illustrative annual employee amount to cents and reconcile the remainder. Check actual payroll-period rounding before filing.
 
-**Case A: one employee earning $200,000, employer with 60 employees.** The employer's 2026 notice puts it in rate class 8, total 1.20% ([ESD 2026 tax rates](https://esd.wa.gov/media/pdf/4819/2026-unemployment-tax-rates-employerspdf/download?inline)).
+**Case A: one employee earning $200,000, employer with 60 employees.** Assume the employer's 2026 notice says class 8 and 1.20% total. This rate is a case input only. Verify against the actual notice before use.
 - UI: $78,200 x 1.20% = $938.40 (employer cost).
 - PFML: $184,500 x 1.13% = $2,084.85. Employee share 71.43% = $1,489.21 withheld; employer share (60 employees, so mandatory) $595.64.
 - WA Cares: $200,000 x 0.58% = $1,160.00 withheld (no cap).
@@ -125,7 +128,7 @@ expected:
   wa_cares: 1160.00
 ```
 
-**Case B, a decision: a 40-employee employer deciding whether to withhold the employee PFML share or pay it.** An employee earns $60,000. PFML is $60,000 x 1.13% = $678.00. The employee share is $484.30. With 40 employees the employer share ($193.70) is not required. If the employer withholds, its PFML cost is $0 and the employee pays $484.30. If it pays the employee share as a benefit, its cost is $484.30 for this employee. Had the business had 50 or more employees at the September count, it would owe $193.70 more either way. WA Cares ($60,000 x 0.58% = $348.00) is withheld from the employee in all cases unless they are exempt.
+**Case B, a decision: a 40-employee employer deciding whether to withhold the employee PFML share or pay it.** Assume no assistance grant obligation or employer premium opt-in. An employee earns $60,000. PFML is $60,000 x 1.13% = $678.00. The employee share is $484.30. With 40 employees the employer share ($193.70) is not required. If the employer withholds, its PFML cost is $0 and the employee pays $484.30. If it pays the employee share as a benefit, its cost is $484.30 for this employee. Had the business had 50 or more employees at the September count, it would owe $193.70 more either way. WA Cares ($60,000 x 0.58% = $348.00) is withheld from the employee under either PFML choice on the stated assumptions.
 
 ```oa-check
 name: PFML withhold or pay, 40 employees, $60,000 wages (2026)
@@ -150,6 +153,8 @@ expected:
   wa_cares: 348.00
 ```
 
+**Case A, 2027 comparison.** Keeping the same pay and an employer liable for its share, the [2027 PFML schedule](https://paidleave.wa.gov/app/uploads/2025/12/Employer-Webinar-Final-2027-Changes-12.16.26.pdf) gives $192,300 × 1.20% = $2,307.60. Employee maximum at 70.7% is $1,631.47 after illustrative rounding. The employer remainder is $676.13. WA Cares stays $1,160.00. UI applies to $82,000 under the [2027 base](https://esd.wa.gov/about-us/news-release/2026/new-average-annual-wage-estimates-adjust-unemployment-insurance-and-paid-leave-benefits). Use the 2027 notice for the rate.
+
 ## When to refuse or refer
 
 - Employees working in more than one state: the UI localization test and which state's PFML applies. Refer.
@@ -162,36 +167,50 @@ expected:
 
 | Report | Where | Due |
 | --- | --- | --- |
-| UI quarterly tax and wage report and payment | ESD Employer Account Management Services (EAMS), secureaccess.wa.gov, or by mail | Last day of the month after the quarter: 30 April, 31 July, 31 October, 31 January ([ESD how to file quarterly reports](https://esd.wa.gov/employer-requirements/quarterly-reports/how-file-your-quarterly-tax-and-wage-reports)) |
-| PFML quarterly report (wages and hours) and premiums | Paid Leave employer account | 30 April (Q1), 31 July (Q2), 31 October (Q3), 31 January (Q4) ([Paid Leave reporting](https://paidleave.wa.gov/reporting/)) |
-| WA Cares premiums | Reported and paid with the Paid Leave report | same dates ([WA Cares employers](https://wacaresfund.wa.gov/employers/)) |
-| Workers' compensation quarterly report and premiums | My L&I | Quarterly; see L&I's due-date page ([L&I insurance](https://lni.wa.gov/insurance/)) |
+| UI quarterly tax and wage report | Employer Account Management System (EAMS) via SecureAccess Washington or ESD paper originals | Report by April 30, July 31, October 31 and January 31. Weekend or state holiday permits next business day online or by mail. [ESD reports](https://esd.wa.gov/employer-requirements/quarterly-reports/how-file-your-quarterly-tax-and-wage-reports) |
+| Paid Leave report and premiums | Employer account, report even with no payroll or a voluntary plan | April 30, July 31, October 31 and January 31. [Paid Leave](https://paidleave.wa.gov/reporting/) |
+| WA Cares | Report with Paid Leave, pay each program separately | Same quarterly schedule. [WA Cares](https://wacaresfund.wa.gov/employers/) and [payment steps](https://paidleave.wa.gov/reporting/) |
+| Workers' compensation report and premiums | QuickFile or Claim & Account Center. Self-insured employers must use mail. | April 30, July 31, October 31 and January 31. Weekend deadline allows next-business-day postmark. [L&I](https://lni.wa.gov/insurance/quarterly-reports/file-quarterly-reports/) |
 
-ESD mails each employer's rate notice for the next year in December. A due date on a weekend or state holiday moves to the next business day for the ESD report.
+File UI reports for every active quarter, even without payroll. Check the UI payment deadline separately before paying. Do not extend UI payments automatically on the basis of the report rule. Reimbursable employers' benefit charges follow a separate one-month-later schedule. [ESD reports](https://esd.wa.gov/employer-requirements/quarterly-reports/how-file-your-quarterly-tax-and-wage-reports)
+
+For **Paid Leave premium payments by mail**, use the postmark. If month-end falls on Saturday, Sunday or a legal holiday, postmark by the next business day. For example, January 31, 2027 falls on Sunday. Do not infer the same extension for electronic payment or the joint report. Dissolution or department account closure accelerates Paid Leave premiums to ten calendar days. [WAC 192-510-060](https://app.leg.wa.gov/wac/default.aspx?cite=192-510-060)
+
+**Late reporting and payment.** The [Paid Leave reporting page](https://paidleave.wa.gov/reporting/) announced enforcement from August 1, 2026. For the distinct rollouts, [ESD's December employer briefing, pp. 16 and 25](https://paidleave.wa.gov/app/uploads/2025/12/Employer-Webinar-Final-2027-Changes-12.16.26.pdf) gives the following implementation schedule.
+
+- Paid Leave overdue premiums from Q2 2026 onward attract 1% monthly interest starting in August 2026. WA Cares starts in February 2027 for overdue Q4 2026 and later premiums. Interest excludes penalties. Late-payment penalties may apply separately.
+- ESD describes report penalties beginning with Q4 2026 reports for both programs. Its sequence is a warning, then $75, $150 and $250 for further late reports. A single missing joint report can affect both programs. Check the applicable occurrence window, waiver and agency assessment before booking charges.
 
 ## Completion checklist
 
-- [ ] No Washington income tax withheld
-- [ ] UI rate taken from the employer's 2026 ESD notice (or the new-employer industry rate)
-- [ ] UI applied to the first $78,200 per employee only
-- [ ] PFML at 1.13% to $184,500; employee share withheld or paid; employer share if 50 or more employees
-- [ ] WA Cares at 0.58% on all wages, except employees with an exemption letter on file
-- [ ] Quarterly reports to ESD, Paid Leave and L&I by the last day of the month after the quarter
-- [ ] Federal payroll handled in `us-form-941-940-payroll`
+- [ ] Confirm payroll year, coverage and Washington income tax position.
+- [ ] Match the UI notice and taxable base to the year. Report excess pay.
+- [ ] Match PFML wages, cap, split, grant, sizing and opt-in.
+- [ ] Check WA Cares exemptions and participation dates before uncapped deductions.
+- [ ] Reconcile the joint report to separate payments and check UI and L&I deadlines independently.
+- [ ] Federal payroll handled in `us-form-941-940-payroll`.
 
 ## Sources
 
 | Source | URL | Read on |
 | --- | --- | --- |
-| DOR income tax page. Read for "Washington does not currently have an individual income tax" and the 9.9% tax from 1 January 2028 (SB 6346). | https://dor.wa.gov/taxes-rates/income-tax | 2026-11-13 |
-| ESD 2026 tax rates for employers (PDF, 6 pages). Read for rate classes 1 to 40 (class 1 total 0.27, class 8 total 1.20, class 39 total 6.03, class 40 total 6.02) and the delinquent tables. | https://esd.wa.gov/media/pdf/4819/2026-unemployment-tax-rates-employerspdf/download?inline | 2026-11-13 |
-| ESD news release, new average annual wage estimates. Read for "employers will pay unemployment payroll taxes on the first $82,000 paid to each employee, up from $78,200 in 2026". | https://esd.wa.gov/about-us/news-release/2026/new-average-annual-wage-estimates-adjust-unemployment-insurance-and-paid-leave-benefits | 2026-11-13 |
-| ESD how we determine tax rates. Read for the 5.4% and 1.22% caps, EAF 0.02% to 0.03%, the 6% total, and "For 2026, you will pay 115% of the average rate for all businesses in your industry. Federal law sets the minimum rate at 1%." | https://esd.wa.gov/employer-requirements/unemployment-taxes/how-we-determine-tax-rates | 2026-11-13 |
-| ESD how to file quarterly tax and wage reports. Read for "due on the last day of the month after the last day of each quarter". | https://esd.wa.gov/employer-requirements/quarterly-reports/how-file-your-quarterly-tax-and-wage-reports | 2026-11-13 |
-| ESD quarterly reports. Read for EAMS and the misclassification warning. | https://esd.wa.gov/employer-requirements/quarterly-reports | 2026-11-13 |
-| Paid Leave employer roles and responsibilities. Read for "In 2026, the premium rate is 1.13% ... up to the 2026 Social Security cap ($184,500)", 71.43%, 28.57% and the 50-employee rule. | https://paidleave.wa.gov/employer-roles-responsibilities/ | 2026-11-13 |
-| Paid Leave reporting. Read for the quarterly due dates and penalties from 1 August 2026. | https://paidleave.wa.gov/reporting/ | 2026-11-13 |
-| WA Cares Fund employers. Read for "The premium is 0.58% of an employee's gross wages", no cap, and exemption handling. | https://wacaresfund.wa.gov/employers/ | 2026-11-13 |
-| L&I insurance. Read for workers' compensation as a separate quarterly premium (pointer only). | https://lni.wa.gov/insurance/ | 2026-11-13 |
+| DOR income tax page. Read for "Washington does not currently have an individual income tax" and the 9.9% tax from 1 January 2028 (SB 6346). | https://dor.wa.gov/taxes-rates/income-tax | 2026-11-14 |
+| ESD 2026 tax rates for employers (PDF). Qualified rows 1, 39 and 40 from prior review. Class 8 and delinquent examples are held below. | https://esd.wa.gov/media/pdf/4819/2026-unemployment-tax-rates-employerspdf/download?inline | 2026-11-14 |
+| ESD news release, new average annual wage estimates. Read for "employers will pay unemployment payroll taxes on the first $82,000 paid to each employee, up from $78,200 in 2026". | https://esd.wa.gov/about-us/news-release/2026/new-average-annual-wage-estimates-adjust-unemployment-insurance-and-paid-leave-benefits | 2026-11-14 |
+| ESD how we determine tax rates. Read for the 5.4% experience and 1.22% flat social caps, EAF 0.02% to 0.03%, the 6% total, and "For 2026, you will pay 115% of the average rate for all businesses in your industry. Federal law sets the minimum rate at 1%." | https://esd.wa.gov/employer-requirements/unemployment-taxes/how-we-determine-tax-rates | 2026-11-14 |
+| ESD how to file quarterly tax and wage reports. Read for "due on the last day of the month after the last day of each quarter". | https://esd.wa.gov/employer-requirements/quarterly-reports/how-file-your-quarterly-tax-and-wage-reports | 2026-11-14 |
+| ESD quarterly reports. Misclassification warning, retained official page. | https://esd.wa.gov/employer-requirements/quarterly-reports | 2026-12-22 |
+| Paid Leave employer roles and responsibilities. Read for "In 2026, the premium rate is 1.13% ... up to the 2026 Social Security cap ($184,500)", 71.43%, 28.57% and the 50-employee rule. | https://paidleave.wa.gov/employer-roles-responsibilities/ | 2026-11-14 |
+| Paid Leave reporting. Quarterly due dates, wage and hour rules, separate payments and general August notice. See the later program-specific schedule. | https://paidleave.wa.gov/reporting/ | 2026-11-14 |
+| WA Cares Fund employers. Read for "The premium is 0.58% of an employee's gross wages", no cap, and exemption handling. | https://wacaresfund.wa.gov/employers/ | 2026-11-14 |
+| L&I insurance. Read for workers' compensation as a separate quarterly premium (pointer only). | https://lni.wa.gov/insurance/ | 2026-12-22 |
+| Paid Leave small businesses, sizing and grant obligations | https://paidleave.wa.gov/small-businesses/ | 2026-11-14 |
+| WAC 192-510-040(1)–(5), Washington sizing | https://app.leg.wa.gov/wac/default.aspx?cite=192-510-040 | 2026-11-14 |
+| WAC 192-510-060(1)–(3), premium payment, postmarks and closure | https://app.leg.wa.gov/wac/default.aspx?cite=192-510-060 | 2026-11-14 |
+| ESD 2027 employer briefing pp. 8–12, 16, 22–25. Premium rates, implementation schedule and exemptions | https://paidleave.wa.gov/app/uploads/2025/12/Employer-Webinar-Final-2027-Changes-12.16.26.pdf | 2026-12-22 |
+| RCW 50A.10.030, premium allocation and size. Use 2027 schedule only for 2027 | https://app.leg.wa.gov/RCW/default.aspx?cite=50A.10.030 | 2026-12-22 |
+| WAC 192-905-008, visa election and change in status | https://app.leg.wa.gov/wac/default.aspx?cite=192-905-008 | 2026-12-22 |
+| WAC 192-910-015, WA Cares pay-period exceptions | https://app.leg.wa.gov/WAC/default.aspx?cite=192-910-015 | 2026-12-22 |
+| L&I quarterly reports, channels and dates | https://lni.wa.gov/insurance/quarterly-reports/file-quarterly-reports/ | 2026-12-22 |
 
-Not yet confirmed: workers' compensation rates (L&I publishes them by risk class; not stated here); the PFML premium due-date rule when the 31st falls on a weekend (not stated on the Paid Leave page read); the exact September headcount method for the 50-employee test (the page says it is "determined each September").
+Not yet confirmed: class 8 at 1.20% as a published rate, the delinquent class 1 illustration at 1.25%, complete delinquent or deferred tables, UI payment deadlines and extensions, electronic and joint-report weekend rules, detailed late-charge windows, L&I risk-class amounts and transition details beyond the published 2027 schedule. Do not rely on the older https://paidleave.wa.gov/updates/ pointer to calculate premiums. Use the dated employer briefing above for the 2027 calculation.
