@@ -133,7 +133,7 @@ expected:
 
 The intake files nothing. Record the following actions and responsible preparer.
 
-- Check [ordinary 2026 federal estimated payments](https://www.irs.gov/pub/irs-pdf/f1040es.pdf) due April 15, June 15 and September 15, 2026 and January 15, 2027 if required. For the fourth installment exception, verify the [2026 return was filed and the entire balance paid by February 1, 2027](https://www.irs.gov/pub/irs-pdf/f1040es.pdf). Review earlier shortfalls separately.
+- Check [ordinary 2026 federal estimated payments](https://www.irs.gov/pub/irs-pdf/f1040es.pdf) due April 15, June 15 and September 15, 2026 and January 15, 2027 if required. For the fourth installment exception, verify the [2026 return was filed by February 1, 2027 and the entire balance was paid with that return](https://www.irs.gov/pub/irs-pdf/f1040es.pdf). Review earlier shortfalls separately.
 - For an ordinary calendar-year filer, [file the federal return and pay by April 15, 2027](https://www.irs.gov/payments/pay-taxes-on-time). A filing extension does not move the payment deadline.
 - For the ordinary taxable LLC, record [May 17, 2027](https://comptroller.texas.gov/taxes/franchise/) for the PIR and any computation report and payment. Confirm any [extension request and payment requirements](https://comptroller.texas.gov/taxes/franchise/filing-extensions.php) separately.
 - For each sales permit check the [assigned filing frequency](https://texas-sos.appianportalsgov.com/rules-and-meetings?interface=VIEW_TAC_SUMMARY&recordId=197579) and next due date. Record TWC dates only after the payroll reviewer confirms the employer’s obligations.
@@ -159,7 +159,7 @@ The intake files nothing. Record the following actions and responsible preparer.
 | Texas Register, 34 TAC §3.587(c)–(e). Disregarded entities and total revenue. | https://www.sos.texas.gov/sites/default/files/register/issue-399648a4-2026-02-20/html/February202026/Adopted%20Rules/34.PUBLIC%20FINANCE.html | 2026-12-19 |
 | Comptroller. PIR filing duties, exceptions and forfeiture. | https://comptroller.texas.gov/taxes/franchise/pir-oir-filing-req.php | 2026-12-19 |
 | Comptroller. E-Z and Long Form routes. | https://comptroller.texas.gov/taxes/franchise/filing-requirements.php | 2026-12-19 |
-| Comptroller. Extension requirements. | https://comptroller.texas.gov/taxes/franchise/filing-extensions.php | 2026-12-19 |
+| Comptroller. Original payment date and extension requirements. | https://comptroller.texas.gov/taxes/franchise/filing-extensions.php | 2026-12-22 |
 | Texas Labor Code §204.002. Contributions for covered periods. | https://tcss.legis.texas.gov/resources/LA/htm/LA.204.htm | 2026-12-22 |
 | Texas Labor Code §§205.011–013. Reimbursing employers. | https://tcss.legis.texas.gov/resources/LA/htm/LA.205.htm | 2026-12-22 |
 | Texas Register, 40 TAC §815.107. Workforce information and commencement. | https://www.sos.texas.gov/sites/default/files/register/issue-92f35613-undated/html/December182026/Adopted%20Rules/40.SOCIAL%20SERVICES%20AND%20ASSISTANCE.html | 2026-12-22 |
@@ -170,6 +170,7 @@ The intake files nothing. Record the following actions and responsible preparer.
 | IRS. Business mileage periods. | https://www.irs.gov/tax-professionals/standard-mileage-rates | 2026-11-26 |
 | IRS Schedule C instructions. Box 1 comparison and statement. | https://www.irs.gov/instructions/i1040sc | 2026-11-22 |
 | IRS 2026 Form 1040-ES. Regular installments and early filing. | https://www.irs.gov/pub/irs-pdf/f1040es.pdf | 2026-11-26 |
+| Texas sales tax rule. Read for assigned filing frequency. | https://texas-sos.appianportalsgov.com/rules-and-meetings?interface=VIEW_TAC_SUMMARY&recordId=197579 | 2026-11-27 |
 | Comptroller permit FAQ. Taxable activities, changes of ownership, closure and nil returns. | https://comptroller.texas.gov/taxes/sales/faq/permit.php | 2026-12-22 |
 
 Not yet confirmed: specific 2027 report layouts, nonstandard reporting periods, individual sales classifications, payroll coverage and special deadline relief. Check this point with one of our partner accountants.
