@@ -202,7 +202,7 @@ expected:
 | Comptroller PIR instructions. Read for entity and ownership details, declaration and mailing. | https://comptroller.texas.gov/help/franchise/public-info-report.php | 2026-12-22 |
 | Comptroller extension FAQ. Read for exclusions from the prior-year option. | https://comptroller.texas.gov/taxes/franchise/faq/extensions.php | 2026-12-22 |
 | 26 USC §164. Read for categories, election, phase-down and 2027 adjustments. | https://uscode.house.gov/us/usc/t26/s164/ | 2026-12-19 |
-| TWC rate guidance. Read for 2026 taxable wages and official rates. | https://efte.twc.texas.gov/estimate_cbs_and_tax_rates.html | 2026-12-22 |
+| TWC rate guidance. Read for 2026 taxable wages and official rate notices. | https://efte.twc.texas.gov/estimate_cbs_and_tax_rates.html | 2026-12-22 |
 | Texas Labor Code §204.002. Read for contribution liability. | https://tcss.legis.texas.gov/resources/LA/htm/LA.204.htm | 2026-12-22 |
 | Texas Labor Code §§205.011–013. Read for the reimbursement alternative. | https://tcss.legis.texas.gov/resources/LA/htm/LA.205.htm | 2026-12-22 |
 | TWC adopted rule, TRD-202605189. Read for quarterly data requests, compliance and effective date. | https://www.sos.texas.gov/sites/default/files/register/issue-92f35613-undated/html/December182026/Adopted%20Rules/40.SOCIAL%20SERVICES%20AND%20ASSISTANCE.html | 2026-12-22 |
