@@ -15,7 +15,7 @@ domain: corporate-tax
 
 > **General reference only.** This skill is general tax/accounting reference material for AI-assisted workflows. It has not been reviewed for any specific person's facts, documents, elections, deadlines, residency, filing status, or local procedures. Do not rely on it to file, pay, amend, or take a tax position without review by a qualified professional in the relevant jurisdiction.
 
-**Start with the tax year.** The 2026 estimates below use 4.4%. For income tax years starting on or after January 1, 2027, [Amendment 87 §4](https://www.leg.colorado.gov/ballots/graduated-income-tax-2/files/text-of-measure) introduces six marginal rates on Colorado net income. Filing a 2026 return in 2027 does not move it to the new schedule. Check the deemed start date of a 52–53 week year with DOR before choosing a schedule. Confirm any adjustment under §39-22-627 before using a rate. Not yet approved.
+**Professional review of this Guide.** Not yet approved. **Start with the tax year.** The 2026 estimates below use 4.4%. For income tax years starting on or after January 1, 2027, [Amendment 87 §4](https://www.leg.colorado.gov/ballots/graduated-income-tax-2/files/text-of-measure) introduces six marginal rates on Colorado net income. Filing a 2026 return in 2027 does not move it to the new schedule. Check the deemed start date of a 52–53 week year with DOR before choosing a schedule. Confirm any adjustment under §39-22-627 before using a rate.
 
 ## Who this applies to
 
