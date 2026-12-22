@@ -95,14 +95,14 @@ Source: [Covered employee, tests 1–4](https://www.tax.ny.gov/bus/mctmt/def_ce.
 | Situation | Treatment | Source |
 | --- | --- | --- |
 | Employer at USD 312,500 across the district | No tax. With one busy quarter and three quiet ones, test each quarter on its own. | [Employer test](https://www.tax.ny.gov/bus/mctmt/emp.htm) |
-| Ordinary covered employer with USD 300,000 in Zone 1 and USD 100,000 in Zone 2 | Combined USD 400,000 passes. At 0.055% in each zone, USD 165 plus USD 55 gives USD 220. | [Tables 1b and 2b](https://www.tax.ny.gov/bus/mctmt/emp.htm) |
+| Ordinary covered employer over USD 312,500 across both zones, each positive zone payroll at most USD 375,000 | Apply 0.055% to each zone. See the combined payroll example below. | [Tables 1b and 2b](https://www.tax.ny.gov/bus/mctmt/emp.htm) |
 | Zone 1 payroll exactly USD 2,500,000 | Apply 0.60%. Only above this does the ordinary employer move to 0.895%. Local government stays at 0.60% and is exempt in Zone 2. | [Tables 1b and 2b](https://www.tax.ny.gov/bus/mctmt/emp.htm) |
 | Employer quarters starting 1 July 2023 through 30 June 2025 | Above the combined threshold, each zone applied 0.11% up to USD 375,000 and 0.23% above that through USD 437,500. Above this, Zone 1 used 0.60% and Zone 2 used 0.34%. | [2023 changes](https://www.tax.ny.gov/legal/2023/pit-corp-changes.htm) and [tables 1a and 2a](https://www.tax.ny.gov/bus/mctmt/emp.htm) |
-| Self-employed, 2023 through 2025 | Exceed USD 50,000 per person per zone. In 2023 the Zone 1 rate was 0.47%. In 2024 and 2025 it was 0.60%. Zone 2 used 0.34% throughout. | [Earlier rates](https://www.tax.ny.gov/legal/2023/pit-corp-changes.htm) and [threshold change](https://www.tax.ny.gov/pit/file/nyc_yonkers_residents.htm) |
+| Self-employed, 2023 through 2025 | Exceed USD 50,000 per person per zone. In 2023 the Zone 1 rate was .47 % (.0047). In 2024 and 2025 it was .60 % (.0060). Zone 2 used .34% (.0034) throughout. | [Earlier rates](https://www.tax.ny.gov/legal/2023/pit-corp-changes.htm) and [threshold change](https://www.tax.ny.gov/pit/file/nyc_yonkers_residents.htm) |
 | Some duties in Albany or New Jersey | Treat those locations as outside the district. Apply all four tests in order as needed. | [District](https://www.tax.ny.gov/bus/mctmt/) and [coverage](https://www.tax.ny.gov/bus/mctmt/def_ce.htm) |
 | Yonkers or White Plains | Both are in Westchester, Zone 2. | [County listing](https://www.tax.ny.gov/pit/property/learn/mostrecentmunicipalreassessments.htm) and [zones](https://www.tax.ny.gov/bus/mctmt/) |
-| USD 140,000 per zone in 2026 or exactly USD 150,000 in one zone | USD 280,000 across two zones in the first case still produces no tax. At equality the particular zone also fails. | [Individual test](https://www.tax.ny.gov/pit/file/nyc_yonkers_residents.htm) |
-| Spouses with USD 200,000 and USD 90,000 in Zone 1 in 2026 | Only the first spouse qualifies. On a joint resident return enter USD 200,000 on line 54a and USD 1,200 on line 54c. | [IT-201-I](https://www.tax.ny.gov/forms/html-instructions/2026/it/it201i-2026.htm) |
+| Ordinary self-employment at or below USD 150,000 in each zone for 2026 | Neither zone qualifies, even if the total across zones exceeds USD 150,000. | [Individual test](https://www.tax.ny.gov/pit/file/nyc_yonkers_residents.htm) |
+| Joint resident return, only one spouse over USD 150,000 in Zone 1 | Include only the qualifying base on line 54a. Calculate Zone 1 tax on line 54c. | [IT-201-I](https://www.tax.ny.gov/forms/html-instructions/2026/it/it201i-2026.htm) |
 | Nonresident working in Manhattan | Test the person's allocated Zone 1 net earnings. Working there alone does not establish that the threshold was met. | [IT-203-I](https://www.tax.ny.gov/forms/current-forms/it/it203i.htm) |
 | Limited partner who runs the business | Check actual involvement under step 7 before excluding any distributive share. | [IT-201-I](https://www.tax.ny.gov/forms/html-instructions/2026/it/it201i-2026.htm) |
 | Approved START-UP NY owner or partner with zone earnings | Test all allocated earnings before removing qualifying tax-free area earnings. Use IT-6-SNY lines 1 and 6 for zone totals and transfer lines 5 and 10 as applicable, even if the remaining amount is at or below the threshold. Verify the form and eligibility separately. | [IT-201-I](https://www.tax.ny.gov/forms/html-instructions/2026/it/it201i-2026.htm) and [IT-203-I](https://www.tax.ny.gov/forms/current-forms/it/it203i.htm) |
@@ -159,6 +159,49 @@ expected:
   zone2_over_2026: 0
   tax_2026: 1080.00
   tax_2025_rules: 1284.00
+```
+
+### Three boundary examples for 2026
+
+These are illustrative inputs. The cited rules determine the test and rate.
+
+- **Combined payroll.** Assume an ordinary covered employer with USD 300,000 of quarterly Zone 1 payroll and USD 100,000 in Zone 2. The USD 400,000 combined amount exceeds USD 312,500. Each zone stays within the [first band of tables 1b and 2b](https://www.tax.ny.gov/bus/mctmt/emp.htm). At 0.055%, the two amounts of USD 165 and USD 55 give USD 220.
+- **Two businesses.** Assume a sole proprietor earns USD 140,000 in each zone. USD 280,000 in total produces no MCTMT because neither individual zone exceeds the [USD 150,000 threshold](https://www.tax.ny.gov/pit/file/nyc_yonkers_residents.htm).
+- **Spouses.** Assume a couple filing jointly has ordinary net earnings in Zone 1 of USD 200,000 and USD 90,000 respectively. Only the first spouse qualifies. Enter USD 200,000 on [IT-201 line 54a](https://www.tax.ny.gov/forms/html-instructions/2026/it/it201i-2026.htm). Multiplying by 0.60% gives USD 1,200 on line 54c.
+
+```oa-check
+name: Combined employer test and separate individual tests for 2026
+inputs:
+  payroll_one: 300000
+  payroll_two: 100000
+  employer_threshold: 312500
+  first_rate: 0.00055
+  business_one: 140000
+  business_two: 140000
+  spouse_one: 200000
+  spouse_two: 90000
+  individual_threshold: 150000
+  zone_one_rate: 0.006
+steps:
+  - payroll: payroll_one + payroll_two
+  - payroll_excess: payroll - employer_threshold
+  - payroll_tax_one: payroll_one * first_rate
+  - payroll_tax_two: payroll_two * first_rate
+  - payroll_tax: payroll_tax_one + payroll_tax_two
+  - total_earnings: business_one + business_two
+  - highest_zone_margin: max(business_one, business_two) - individual_threshold
+  - joint_base: spouse_one * min(1, ceil(max(spouse_one - individual_threshold, 0) / individual_threshold)) + spouse_two * min(1, ceil(max(spouse_two - individual_threshold, 0) / individual_threshold))
+  - joint_zone_tax: joint_base * zone_one_rate
+expected:
+  payroll: 400000
+  payroll_excess: 87500
+  payroll_tax_one: 165
+  payroll_tax_two: 55
+  payroll_tax: 220
+  total_earnings: 280000
+  highest_zone_margin: -10000
+  joint_base: 200000
+  joint_zone_tax: 1200
 ```
 
 ## When to refuse or refer
