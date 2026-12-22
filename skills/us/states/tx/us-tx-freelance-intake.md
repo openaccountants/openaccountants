@@ -63,7 +63,7 @@ Request one secure upload covering the following records.
 - Forms 1099-NEC, 1099-MISC, 1099-K and 1095-A, B or C received.
 - Federal estimated tax payment confirmations for 2026.
 - The 2025 federal return.
-- For an LLC: the Certificate of Formation, the Texas taxpayer number and Webfile number, and any Comptroller letters or past PIRs.
+- For an LLC, the Certificate of Formation, Texas taxpayer number, redacted Comptroller letters and past PIRs. Confirm the authorized filer has the Webfile number. Keep access codes and login credentials out of the upload.
 - Texas sales tax permit and returns, if any.
 - TWC account letters and quarterly reports, if there are employees.
 - Retirement plan year-end statements and health insurance premium records.
