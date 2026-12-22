@@ -12,7 +12,7 @@ tier: 2
 domain: vat-gst
 ---
 
-# Czech VAT (DPH) — choosing the right Guide
+# Choosing the right Czech VAT (DPH) Guide
 
 > **Source-cited draft.** Built by Michael Cutajar and the OpenAccountants team. No accountant has reviewed this Guide yet.
 
