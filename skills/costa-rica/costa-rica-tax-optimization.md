@@ -12,7 +12,7 @@ description: >
 version: "1.2"
 jurisdiction: CR
 tax_year: 2026
-last_updated: 2026-12-20
+last_updated: 2026-12-22
 category: tax-optimization
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
@@ -40,7 +40,7 @@ The general limit is six people working in the business, regardless of contract 
 - If the tax authority finds that enrolled taxpayers belong to the same economic group, test the quantitative limits for the whole group. Check direct and indirect participation in management, control or capital, including cases where the same people participate on both sides.
 - Display the registration certificate. Keep [chronological purchase records](https://www.hacienda.go.cr/docs/IngresoRegimendeTributacionSimplificada.pdf#page=2) by VAT rate with amounts before and after VAT, receipts and evidence of wages paid. For retail, the [official correction to article 5](https://www.imprentanacional.go.cr/pub/2023/02/28/COMP_28_02_2023.pdf#page=2) places purchases taxed at 13% before those at 2% and 1%. Check the corrected table and later changes before calculating tax.
 
-**Period and assumptions.** [Law 10667, sole article and transition](https://www.imprentanacional.go.cr/pub/2025/04/24/ALCA51_24_04_2025.pdf#page=7), published on 24 April 2025, sets the individual business bands from 1 January 2026. Cost-of-living adjustments start in the second year, 2027. Obtain the official 2027 amounts before using the table for that year. The individual examples assume no salary or other income. The company examples assume ordinary taxation without incentives.
+**Period and assumptions.** [Law 10667, sole article and transition](https://www.imprentanacional.go.cr/pub/2025/04/24/ALCA51_24_04_2025.pdf#page=7), published on 24 April 2025, sets the individual business bands from 1 January 2026. Cost-of-living adjustments start in the second year, 2027. For the new figures see [Decree 46032-H, articles 1–6](https://www.imprentanacional.go.cr/pub/2026/12/21/ALCA173_21_12_2026.pdf) and the 2027 table below. The individual examples assume no salary or other income. The company examples assume ordinary taxation without incentives.
 
 **Salary and business income.** For constant monthly salary, retirement or pension income, use the lower of that amount and the [2026 monthly exemption of CRC 918,000](https://www.hacienda.go.cr/docs/TramosRenta2026.pdf). Multiply by the number of applicable months, up to twelve. Subtract that result from the annual business exemption of CRC 6,244,000, stopping at zero. Only the balance stays exempt. Tax the part of business income above that balance through the first taxable band at 10%. At or above CRC 6,244,000 of accumulated salary exemption, apply 10% from the first colón of business income. Keep the upper thresholds unchanged. Verify variable pay, overlapping payers and partial months before calculating. [Decree 43198-H, art. 24](https://www.imprentanacional.go.cr/pub/2021/12/17/ALCA257_17_12_2021.pdf#page=32) and [Form 101, annex 1](https://www.imprentanacional.go.cr/pub/2025/07/24/ALCA93_24_07_2025.pdf#page=119).
 
@@ -54,6 +54,23 @@ The general limit is six people working in the business, regardless of contract 
 
 ## Rates, bands and thresholds
 
+### Income earned from January 1, 2027
+
+[Decree 46032-H, articles 5 and 6](https://www.imprentanacional.go.cr/pub/2026/12/21/ALCA173_21_12_2026.pdf), published on December 21, 2026, replaces Decree 45333-H on January 1, 2027. Keep the 2026 amounts for the ordinary 2026 return filed in 2027. For a special period spanning the change, confirm which rules apply before calculating.
+
+Apply each rate only to the part of the relevant base in that band. The amounts below are in CRC. An upper limit belongs to the lower band.
+
+| 2027 base | Marginal rates and limits | Official source |
+| --- | --- | --- |
+| Annual taxable income of an individual in business, with no salary or pension | Untaxed through 6,278,000. Then 10% through 8,375,000, 15% through 10,471,000, 20% through 20,987,000 and 25% above that. | [Article 2](https://www.imprentanacional.go.cr/pub/2026/12/21/ALCA173_21_12_2026.pdf) |
+| Annual net income of a qualifying company with gross income **at or below 119,829,000** | 5% through 5,652,000, 10% through 8,479,000, 15% through 11,305,000 and 20% above that. If gross income exceeds the ceiling, stop using this table and verify the general rate separately. | [Article 1](https://www.imprentanacional.go.cr/pub/2026/12/21/ALCA173_21_12_2026.pdf) |
+| Covered salary or pension, monthly | Untaxed through 923,000. Then 10% through 1,354,000, 15% through 2,377,000, 20% through 4,753,000 and 25% above that. | [Article 3](https://www.imprentanacional.go.cr/pub/2026/12/21/ALCA173_21_12_2026.pdf) |
+| Family credits after calculating tax, subject to eligibility | Annual business credit of 20,640 per qualifying child and 31,200 for a qualifying spouse. The corresponding monthly credits are 1,720 and 2,600. Check prior use before allowing any credit. | [Articles 2 and 4](https://www.imprentanacional.go.cr/pub/2026/12/21/ALCA173_21_12_2026.pdf) |
+
+For comparison, take the same CRC 15,000,000 annual net income as in the 2026 examples below. Assume no other income, credits or incentives and a company within the 2027 gross income ceiling. Under [articles 1 and 2](https://www.imprentanacional.go.cr/pub/2026/12/21/ALCA173_21_12_2026.pdf), the 2027 individual calculation gives CRC 209,700 + 314,400 + 905,800 = **1,429,900**. The company calculation gives CRC 282,600 + 282,700 + 423,900 + 739,000 = **1,728,200** before any distribution tax. The difference is CRC 298,300. This comparison alone cannot establish which structure to use.
+
+### 2026 rates used in the original cases
+
 | Item | 2026 figure | Source |
 | --- | --- | --- |
 | Lucrative activity, not subject | Up to CRC 6,244,000 of renta neta | Hacienda, Tramos del impuesto sobre la renta 2026: https://www.hacienda.go.cr/docs/TramosRenta2026.pdf |
@@ -64,7 +81,7 @@ The general limit is six people working in the business, regardless of contract 
 
 ## The base
 
-Apply each marginal bracket to annual net business income. For individuals subtract only eligible credits. For a company test gross income first. Above CRC 119,174,000 the small table is unavailable. Keep the general rate on hold and check dividend withholding separately.
+Apply each marginal bracket to annual net business income. For individuals subtract only eligible credits. For a company test gross income first. For 2026, the small table is unavailable above CRC 119,174,000. For 2027, use the new ceiling above. Keep the general rate on hold and check dividend withholding separately.
 
 ## Deadlines and filing
 
@@ -109,6 +126,8 @@ Where withholding under article 59 of Law 7092 applies, [article 73 of Decree 43
 Check where the service was performed, property located or capital used. A foreign client or account alone does not establish foreign source. Hold foreign passive income, cross-border distribution tax, outbound remittance tax and treaty outcomes until their separate rules are verified. [Hacienda, source rules](https://www.hacienda.go.cr/docs/GeneralidsImpuestoUtilidades.pdf).
 
 ## Two worked examples that recompute
+
+Both original examples use 2026 amounts.
 
 ### Example 1: own name or small company at CRC 15,000,000
 
@@ -156,6 +175,7 @@ expected:
 
 | Source | URL | Read on |
 | --- | --- | --- |
+| La Gaceta 241, Alcance 173 of 21 December 2026. Decree 46032-H, recitals III and V–VII and arts. 1–6, 2027 rates, credits, repeal and commencement | https://www.imprentanacional.go.cr/pub/2026/12/21/ALCA173_21_12_2026.pdf | 2026-12-22 |
 | Decree 43881-H, arts. 1–3, 6, 13–16 and 18, pp. 4–9 | https://www.imprentanacional.go.cr/pub/2023/02/02/COMP_02_02_2023.pdf | 2026-12-21 |
 | Gazette 37, retail table correction to art. 5, p. 2 | https://www.imprentanacional.go.cr/pub/2023/02/28/COMP_28_02_2023.pdf | 2026-12-21 |
 | Hacienda, premises and fixed assets only | https://www.hacienda.go.cr/docs/RequisitosParaOptarPorElRegimenTributacionSimplificada.pdf | 2026-12-21 |
@@ -179,4 +199,4 @@ expected:
 
 **Above the small-company ceiling.** [Decree 43198-H, art. 23(a)](https://www.imprentanacional.go.cr/pub/2021/12/17/ALCA257_17_12_2021.pdf#page=31) prescribes a 30% rate on all net taxable income when gross income exceeds the ceiling and provides for annual updates to the monetary thresholds. The [2026 table](https://www.hacienda.go.cr/docs/TramosRenta2026.pdf) puts the inclusive small-company ceiling at CRC 119,174,000. Do not use the historical amount in the decree. Keep above-ceiling calculations conditional until the current statutory rate is confirmed. See [company method](costa-rica-corporate-income-tax.md).
 
-Not yet confirmed: the treatment of distributions outside the domestic dividend rules above, transitions into enterprise relief and full simplified-regime eligibility. Do not assume a universal 15% distribution rate or elect the simplified regime solely because the premises and asset tests are met. The former CRC 10,104,000 personal threshold is unusable for 2026. Use CRC 6,244,000 for the standalone annual business table.
+Not yet confirmed: the treatment of distributions outside the domestic dividend rules above, transitions into enterprise relief and full simplified-regime eligibility. Do not assume a universal 15% distribution rate or elect the simplified regime solely because the premises and asset tests are met. The former CRC 10,104,000 personal threshold is unusable for 2026. Use CRC 6,244,000 for the standalone 2026 annual business table.
