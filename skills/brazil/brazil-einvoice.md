@@ -17,7 +17,7 @@ category: invoicing
 domain: tax
 tax_year: 2026
 tier: 2
-last_updated: 2026-12-21
+last_updated: 2026-12-22
 status: needs_sources
 version: 1.4
 type: filing-howto
@@ -82,6 +82,16 @@ From 1 January 2027, [LC 238, articles 2, 3 and 10](https://www2.camara.leg.br/l
 **Check the activity and registration separately.** Verify that the occupation is permitted for MEI and no MEI disqualification applies. [Questions 18–19](https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/cnpj-da-pessoa-fisica/cnpj_para_pessoas_fisicas_guia_perguntas_respostas_1.2.pdf#page=10) illustrate the transport rule. If a qualifying driver receives R$10,000 gross in one month, R$2,500 counts toward the annual test. A qualifying nanoentrepreneur generally owes neither IBS nor CBS unless they elect the regular regime. An [individual CNPJ](https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/cnpj-da-pessoa-fisica/cnpj_para_pessoas_fisicas_guia_perguntas_respostas_1.2.pdf) identifies the economic activity. It does not create a company, replace the CPF or establish MEI status.
 
 [Decree 13,140, articles 1 and 3](https://www2.camara.leg.br/legin/fed/decret/2026/decreto-13140-21-outubro-2026-800072-publicacaooriginal-181679-pe.html) took effect on publication on 21 October 2026. For a qualifying nanoentrepreneur, the Union waives the CNPJ registration and electronic document requirements in [articles 105 §3 VI(b) and 115 VI(b)](https://www2.camara.leg.br/legin/fed/decret/2026/decreto-12955-29-abril-2026-799019-normaatualizada-pe.html). Neither waiver applies to a nanoentrepreneur who elects the regular IBS and CBS regime. For IBS, the decree requires both a date on or after 1 January 2029 and a favourable CGIBS position. Check separate local and legacy duties before deciding whether to issue a document.
+
+**Check the seller’s actual SIMEI status for January 2027.** For an ordinary full-year MEI that exceeded R$81,000 in 2026, first check the [2026 exit rules in LC 123, article 18-A §§7–10](https://www2.camara.leg.br/legin/fed/leicom/2006/leicomplementar-123-14-dezembro-2006-548099-normaatualizada-pl.html). Notify the excess by the last working day of the following month. If an earlier excess of up to 20% later exceeds 20% in the same year, [notify the excess again under DASN-SIMEI manual §4.8](https://www8.receita.fazenda.gov.br/SimplesNacional/Arquivos/manual/Manual_DASN-SIMEI.pdf). Leaving SIMEI alone does not end Simples Nacional.
+
+The [18 December 2026 Receita Federal guidance](https://www8.receita.fazenda.gov.br/Simplesnacional/Noticias/NoticiaCompleta.aspx?id=c89ad002-be81-401e-8b4f-9fdbd0879fd7) covers taxpayers who themselves made the mandatory excess-receipts notification. Subject to the budget condition above and all other eligibility requirements, check **Consulta Optantes** on the Simples Nacional portal before selecting a document route.
+
+- **Over R$81,000 through R$97,200.** Exactly R$97,200 is a 20% excess. The ordinary exit takes effect on 1 January 2027. Receita says it will restore eligible sellers automatically from that date. Check the separate 2026 excess payment with the January assessment.
+- **R$97,200.01 through R$110,000.** The exit reaches back to 1 January 2026. Reconcile 2026 obligations separately. Apply through the portal’s SIMEI option from **4 to 29 January 2027** and verify acceptance. An application does not undo the 2026 exit.
+- **Business opened in 2026.** Count each part month as a whole month through December. Use R$6,750 per counted month for the 2026 limit and prorate the R$110,000 re-entry ceiling separately. Apply the same 20% split to the proportional 2026 limit. Above that split the exit runs from the opening of the CNPJ. Confirm rounding before deciding a borderline case.
+
+Do not apply this procedure above the applicable re-entry ceiling, to an official removal for another reason or to the special freight limit. The notice addresses SIMEI status only. It does not authorise an invoice exemption.
 
 **MEI sales and services.** [Article 2](https://www2.camara.leg.br/legin/fed/decret/2026/decreto-13140-21-outubro-2026-800072-publicacaooriginal-181679-pe.html) allows the annual DASN-SIMEI to serve as an electronic tax document for final-consumer transactions subject to the decision required under LC 123, articles 2 §4-B and 26 §15. The [Finance Ministry](https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/outubro/novas-medidas-simplificam-obrigacoes-da-reforma-tributaria-para-nanoempreendedores-e-meis) describes individual final consumers. Do not extend this route to business customers. Keep the affected filing decision on hold until the applicable CGSN conditions and period are confirmed.
 
@@ -299,7 +309,9 @@ The original rows preserve actual 11 November reads, including the accepted one-
 | CGIBS announcement on Joint Act 12, transition for cancellation periods | https://www.cgibs.gov.br/receita-federal-e-comite-gestor-do-ibs-consolidam-regras-sobre-documentos-fiscais-eletronicos |2026-12-20|
 | Decree 12,955, articles 25 IV and §14, 105 §3 VI(b) and 115 VI(b), eligibility and underlying duties | https://www2.camara.leg.br/legin/fed/decret/2026/decreto-12955-29-abril-2026-799019-normaatualizada-pe.html | 2026-12-20 |
 | Decree 13,140, articles 1–3, federal relief, IBS conditions and MEI route | https://www2.camara.leg.br/legin/fed/decret/2026/decreto-13140-21-outubro-2026-800072-publicacaooriginal-181679-pe.html | 2026-12-20 |
-| LC 123, article 18-A §1, ordinary MEI reference | https://www2.camara.leg.br/legin/fed/leicom/2006/leicomplementar-123-14-dezembro-2006-548099-normaatualizada-pl.html | 2026-11-22 |
+| DASN-SIMEI manual §4.8, second notice after increased excess | https://www8.receita.fazenda.gov.br/SimplesNacional/Arquivos/manual/Manual_DASN-SIMEI.pdf | 2026-11-22 |
+| Simples Nacional 18 December guidance, January 2027 SIMEI option and automatic cases | https://www8.receita.fazenda.gov.br/Simplesnacional/Noticias/NoticiaCompleta.aspx?id=c89ad002-be81-401e-8b4f-9fdbd0879fd7 | 2026-12-22 |
+| LC 123, article 18-A §§1–2 and 7–10, ordinary MEI limits, exit and January assessment | https://www2.camara.leg.br/legin/fed/leicom/2006/leicomplementar-123-14-dezembro-2006-548099-normaatualizada-pl.html | 2026-11-22 |
 | LC 238, articles 2, 3 and 10, 2027 limit and budget condition | https://www2.camara.leg.br/legin/fed/leicom/2026/leicomplementar-238-21-outubro-2026-800071-publicacaooriginal-181678-pl.html | 2026-11-22 |
 | Congress, 2027 budget proposal revenue report, paragraph 13 | https://www.congressonacional.leg.br/documents/150599582/159576996/Relat%C3%B3rio%2Bda%2BReceita%2Bapres.%2BDep.%2BNeto%2BCarletto.pdf/ee1efcf4-a1fb-45ec-9e55-4583dd0d6b3e | 2026-12-21 |
 | Receita Federal, CNPJ for individuals v1.2, questions 1–2, 4–5 and 16–19 | https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/cnpj-da-pessoa-fisica/cnpj_para_pessoas_fisicas_guia_perguntas_respostas_1.2.pdf | 2026-12-21 |
