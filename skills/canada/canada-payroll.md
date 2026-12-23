@@ -4,9 +4,9 @@ description: Use this skill whenever asked about Canadian payroll, source deduct
 version: 1.3
 jurisdiction: CA
 tax_year: 2026
-tax_year_notes: Calendar 2026 payroll reference, with the published 2027 CPP, CPP2, EI, federal bracket, BPAF and QPP figures for pay dates from 1 January 2027; dated wage changes and original examples retained. Individual eligibility and referred branches require separate resolution.
+tax_year_notes: Calendar 2026 payroll reference, with the published 2027 CPP, CPP2, EI, federal bracket, BPAF, QPP and QPIP figures for pay dates from 1 January 2027; dated wage changes and original examples retained. Individual eligibility and referred branches require separate resolution.
 type: computation
-last_updated: 2026-12-11
+last_updated: 2026-12-23
 depends_on:
   - payroll-workflow-base
 category: payroll
@@ -139,11 +139,12 @@ The standard employer premium is 1.4 times the employee premium. [CRA standard/r
 
 #### Quebec Differences
 
-| Contribution | 2026 reference for covered earnings | Official source |
+| Contribution | Reference for covered earnings | Official source |
 | --- | --- | --- |
 | QPP base + first additional | 6.30% employee and employer; $74,600 pensionable ceiling, $3,500 exemption and $4,479.30 annual maximum each | [RQ QPP year table](https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/calculating-source-deductions-and-contributions/qpp-contributions/maximum-pensionable-earnings-and-contribution-rate/) |
-| QPIP (2026 only) | 0.430% employee / 0.602% employer; $103,000 insurable ceiling; maximum $442.90 / $620.06 respectively | [RQ QPIP year table](https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/calculating-source-deductions-and-contributions/qpip-premiums/maximum-insurable-earnings-and-premium-rate/) |
-| QPP base + first additional, 2027 | 6.30% employee and employer; $76,700 pensionable ceiling, $3,500 exemption and $4,611.60 annual maximum each | [T4127 January 2027](https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html) |
+| QPIP, 2026 | 0.430% employee / 0.602% employer; $103,000 insurable ceiling; maximum $442.90 / $620.06 respectively | [RQ QPIP year table](https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/calculating-source-deductions-and-contributions/qpip-premiums/maximum-insurable-earnings-and-premium-rate/) |
+| QPIP, 2027 | 0.430% employee / 0.602% employer; $106,000 insurable ceiling; maximum $455.80 / $638.12 respectively | [RQ principal changes for 2027](https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/employers-principal-changes-for-2027/) |
+| QPP base + first additional, 2027 | 6.30% employee and employer; $76,700 pensionable ceiling, $3,500 exemption and $4,611.60 annual maximum each | [RQ principal changes for 2027](https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/employers-principal-changes-for-2027/); [T4127 January 2027](https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html) |
 
 For QPP second-tier calculations, QPP/QPIP eligibility, actual contribution bases, Quebec income-tax deductions and complete individual Quebec payroll formulas: **Check this point with one of our partner accountants.** The table is a bounded reference, not a substitute for those calculations.
 
@@ -377,6 +378,7 @@ The 21/25 November completed reads were checked once for applicability. Exact Ca
 | [CRA T4032 Ontario2026](https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4032-payroll-deductions-tables/t4032on-jan/t4032on-january-general-information.html) | Read in the following part of the source: 2026 federal bracket table and payroll-table use | 2026-11-26 |
 | [Revenu Québec QPP year table](https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/calculating-source-deductions-and-contributions/qpp-contributions/maximum-pensionable-earnings-and-contribution-rate/) | Read in the following part of the source: 2026 base/first-additional row; individual formulas not certified | 2026-11-26 |
 | [Revenu Québec QPIP year table](https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/calculating-source-deductions-and-contributions/qpip-premiums/maximum-insurable-earnings-and-premium-rate/) | Read in the following part of the source: 2026 premium row; individual coverage referred | 2026-11-26 |
+| [Revenu Québec principal changes for 2027](https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/employers-principal-changes-for-2027/) | Read in the following part of the source: 2027 QPIP maximum insurable earnings, premium rates and maxima; 2027 QPP row | 2026-12-23 |
 | [CRA T4127 January 2027](https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html) | Read in the following part of the source: 124th edition, effective 1 January 2027; table 8.1 federal brackets and constants, BPAF 2027, CPP/CPP2 and QPP 2027 rows, table 8.7 EI and QC EI | 2026-12-11 |
 | [CRA CPP 2027 annual table](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html) | Read in the following part of the source: 2027 annual CPP row (rate, YMPE, exemption, maximum) and the base-rate change | 2026-12-11 |
 | [CRA CPP2 2027 annual table](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/calculating-deductions/making-deductions/second-additional-cpp-contribution-rates-maximums.html) | Read in the following part of the source: 2027 YAMPE, rate and maximum | 2026-12-11 |
