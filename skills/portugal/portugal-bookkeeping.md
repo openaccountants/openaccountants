@@ -55,7 +55,7 @@ Who is in: entities within the SNC and self-employed people whose applicable acc
 
 ## Rates, bands and thresholds
 
-Figures below were found on 2026-11-14 on the Portal das Finanças, the CNC, the Diário da República PDF of Decreto Regulamentar 25/2009 and the Segurança Social pages linked on each row. Tax rates are owned by `pt-corporate-tax`, `portugal-vat-return` and `pt-social-contributions`; they appear here because bookkeeping entries depend on them.
+Figures below were found on 2026-11-14 on the Portal das Finanças, the CNC, the Diário da República PDF of Decreto Regulamentar 25/2009 and the Segurança Social guides listed under Sources. The two social security rows now link to GOV.PT and to Decreto-Lei 2/2018, read on 2026-12-24. Tax rates are owned by `pt-corporate-tax`, `portugal-vat-return` and `pt-social-contributions`; they appear here because bookkeeping entries depend on them.
 
 | Item | Figure | Tax year | Source |
 | --- | --- | --- | --- |
@@ -70,8 +70,8 @@ Figures below were found on 2026-11-14 on the Portal das Finanças, the CNC, the
 | Depreciation: computers and software (DR 25/2009, codes 2240 and 2440) | 33.33% a year | 2026 | https://files.diariodarepublica.pt/1s/2009/09/17800/0627006285.pdf |
 | VAT return / VAT payment, monthly and quarterly | 20th / 25th of the 2nd month after the period. June and the second quarter: 20 September / 25 September | 2026 | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/iva41.aspx and https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/iva27.aspx |
 | VAT rates, mainland: reduced / intermediate / standard | 6% / 13% / 23% | 2026 | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/iva18.aspx |
-| Social security, employees: employer / employee | 23.75% / 11% | 2026 | https://www.seg-social.pt/ptss/pssd/documento/cmc1xlxpq00d9kl2y0p3inyft |
-| Social security, self-employed: general / sole traders and EIRL holders whose activity is exclusively commercial or industrial and declared as such (see Segurança Social below) | 21.4% / 25.2% | 2026 | https://www.seg-social.pt/ptss/pssd/documento/cmc1xyfxz00dekl2ynxz676sw |
+| Social security, employees of for-profit entities: employer / employee | 23.75% / 11% | 2026 | https://www.gov.pt/servicos/obter-informacoes-sobre-as-contribuicoes-para-a-seguranca-social-pagamento-de-entidade-empregadora-por-trabalhador-por-conta-de-outrem |
+| Social security, self-employed: general / sole traders and EIRL holders whose activity is exclusively commercial or industrial and declared as such (see Segurança Social below) | 21.4% / 25.2% | 2026 | https://files.diariodarepublica.pt/1s/2018/01/00600/0023800242.pdf |
 
 ## The method, step by step
 
@@ -819,6 +819,8 @@ The dates show when each source was read. Where two dates are given, the later o
 | Decreto Regulamentar 25/2009, versão AT (art. 19.º, elementos de reduzido valor) | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/outros_diplomas/Documents/Dec_Regulamentar25_2009.pdf | 2026-11-14 |
 | Portaria 467/2010, limites de custo das viaturas | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Portaria_467-2010.pdf | 2026-11-14; trechos aplicáveis lidos em 2026-12-01 |
 | Estatuto da Ordem dos Contabilistas Certificados (texto da OCC, 2024), art. 10.º | https://www.occ.pt/sites/default/files/public/2024-09/Estatuto_2024.pdf | 2026-11-14 |
+| GOV.PT, contribuições da entidade empregadora, atualizado em 19.10.2026 (23,75 % / 11 %) | https://www.gov.pt/servicos/obter-informacoes-sobre-as-contribuicoes-para-a-seguranca-social-pagamento-de-entidade-empregadora-por-trabalhador-por-conta-de-outrem | 2026-12-24 |
+| Decreto-Lei 2/2018, Código Contributivo, art. 168.º, n.os 1 e 4 (21,4 % / 25,2 %) | https://files.diariodarepublica.pt/1s/2018/01/00600/0023800242.pdf | 2026-12-24 |
 | Segurança Social, Guia Prático, Trabalhadores Independentes (21,4 %, 25,2 %, 70 %/20 %) | https://www.seg-social.pt/ptss/pssd/documento/cmc1xyfxz00dekl2ynxz676sw | 2026-11-14 |
 | Segurança Social, Guia Prático, Inscrição, Vinculação e Cessação de Atividade de Trabalhador por Conta de Outrem (19 May 2026: 23,75 % / 11 %) | https://www.seg-social.pt/ptss/pssd/documento/cmc1xlxpq00d9kl2y0p3inyft | 2026-11-14 |
 | AT, Ofício Circulado 25045/2024 (taxas do IVA nos Açores e na Madeira) | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/instrucoes_administrativas/Documents/Oficio_circulado_25045_2024.pdf | 2026-11-14 |
