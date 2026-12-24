@@ -36,7 +36,7 @@ Related skills: an overview in [sk-tax-overview](sk-tax-overview.md); individual
 | CIT rate, taxable revenue above EUR 100,000 and up to EUR 5,000,000 (§ 15(b)(1b)) | 21% | 2026 | https://static.slov-lex.sk/static/SK/ZZ/2003/595/20260101.html |
 | CIT rate, taxable revenue above EUR 5,000,000 (§ 15(b)(1c)) | 24% | 2026 | https://static.slov-lex.sk/static/SK/ZZ/2003/595/20260101.html |
 | Exit tax special base (§ 17f, rate in § 15(b)(3)) | 21% | 2026 | https://static.slov-lex.sk/static/SK/ZZ/2003/595/20260101.html |
-| Dividends received from a non-cooperating state, special base (§ 51e(4), rate in § 15(b)(2)) | 35% | 2026 | https://www.financnasprava.sk/_img/pfsedit/Dokumenty_PFS/Zverejnovanie_dok/Sprievodca/Sprievodca_danami/2026/2026.02.02_595_2003.pdf |
+| Dividends received from a non-cooperating state, special base (§ 51e(4), rate in § 15(b)(2)) | 35% | 2026 | https://static.slov-lex.sk/static/SK/ZZ/2003/595/20260101.html ; same text: https://www.financnasprava.sk/_img/pfsedit/Dokumenty_PFS/Zverejnovanie_dok/Sprievodca/Sprievodca_danami/2026/2026.02.02_595_2003.pdf |
 | Yield on Slovak, EU or EEA state bonds and treasury bills, special base (§ 51ea, rate in § 15(b)(4)) | 13% | 2026 | https://static.slov-lex.sk/static/SK/ZZ/2003/595/20260101.html |
 | Minimum tax, taxable revenue up to EUR 50,000 (§ 46b(2)(a)) | EUR 340 | 2026 | https://static.slov-lex.sk/static/SK/ZZ/2003/595/20260101.html |
 | Minimum tax, above EUR 50,000 up to EUR 250,000 (§ 46b(2)(b)) | EUR 960 | 2026 | https://static.slov-lex.sk/static/SK/ZZ/2003/595/20260101.html |
@@ -51,9 +51,11 @@ Related skills: an overview in [sk-tax-overview](sk-tax-overview.md); individual
 | Advances, prior-year tax above EUR 16,600 (§ 42(1)) | Monthly, 1/12 of prior-year tax | 2026 | https://static.slov-lex.sk/static/SK/ZZ/2003/595/20260101.html |
 | Advances, prior-year tax above EUR 5,000 up to EUR 16,600 (§ 42(2)) | Quarterly, 1/4 of prior-year tax | 2026 | https://static.slov-lex.sk/static/SK/ZZ/2003/595/20260101.html |
 | No advances, prior-year tax up to EUR 5,000 (§ 42(3)(a)) | None, unless the tax office orders them | 2026 | https://static.slov-lex.sk/static/SK/ZZ/2003/595/20260101.html |
-| Standard withholding for covered § 43(2) income before treaty relief (§ 43(1)(b)) | 19% | 2026 | https://podpora.financnasprava.sk/856318-Da%C5%88-vyberan%C3%A1-zr%C3%A1%C5%BEkou----43-ZDP--?r=1 |
-| Covered § 43(2) income paid to a taxpayer of a non-cooperating state (§ 43(1)(c)), check treaty | 35% | 2026 | https://podpora.financnasprava.sk/856318-Da%C5%88-vyberan%C3%A1-zr%C3%A1%C5%BEkou----43-ZDP--?r=1 |
-| Late payment interest (Tax Procedure Code § 156(2)) | 4 times the ECB main rate a year, at least 15% a year, for at most 4 years. At the ECB main refinancing rate of 2.90% (from 23 December 2026) four times the rate is 11.60%, so the 15% floor applies | 2026 | https://static.slov-lex.sk/static/SK/ZZ/2009/563/20260901.html |
+| Standard withholding for covered § 43(2) income before treaty relief (§ 43(1)(b)) | 19% | 2026 | https://static.slov-lex.sk/static/SK/ZZ/2003/595/20260101.html ; same text: https://www.financnasprava.sk/_img/pfsedit/Dokumenty_PFS/Zverejnovanie_dok/Sprievodca/Sprievodca_danami/2026/2026.02.02_595_2003.pdf |
+| Covered § 43(2) income paid to a taxpayer of a non-cooperating state (§ 43(1)(c)), check treaty | 35% | 2026 | https://static.slov-lex.sk/static/SK/ZZ/2003/595/20260101.html ; same text: https://www.financnasprava.sk/_img/pfsedit/Dokumenty_PFS/Zverejnovanie_dok/Sprievodca/Sprievodca_danami/2026/2026.02.02_595_2003.pdf |
+| Late payment interest (Tax Procedure Code § 156(2)) | 4 times the ECB main rate a year, at least 15% a year, for at most 4 years | 2026 | https://static.slov-lex.sk/static/SK/ZZ/2009/563/20260901.html |
+
+**Worked figure, late payment interest.** The [ECB main refinancing rate is 2.90% from 23 December 2026](https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html). Four times that rate is 11.60% (our multiplication), so the 15% floor applies.
 
 ## The taxable base
 
