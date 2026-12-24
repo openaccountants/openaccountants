@@ -44,7 +44,7 @@ Related skills in this pack:
 | Maximum social insurance base, which is the band threshold | EUR 105,300 a year | 2026 | https://likumi.lv/ta/id/45466-par-valsts-socialo-apdrosinasanu (s. 14(5)) |
 | Monthly wage tax withheld by employer | 25.5% | 2026 | https://likumi.lv/ta/id/56880-par-iedzivotaju-ienakuma-nodokli (s. 15(3)) |
 | Surcharge on total income above EUR 200,000 | 3%, with the exclusions in step 7 | 2026 | https://likumi.lv/ta/id/56880-par-iedzivotaju-ienakuma-nodokli (s. 15.1) |
-| Non-taxable minimum, fixed | EUR 550 a month (EUR 6,600 a year). Section 12(1) says EUR 570, but transitional provision 197 sets EUR 550 for 2026 (EUR 510 for 2025); EUR 570 applies from 2027 (EUR 6,840 for twelve eligible months) | 2026 | https://likumi.lv/ta/id/56880-par-iedzivotaju-ienakuma-nodokli (s. 12(1); transitional provision 197(2)) |
+| Non-taxable minimum, fixed | EUR 550 a month. Section 12(1) says EUR 570, but transitional provision 197 sets EUR 550 for 2026 (EUR 510 for 2025); EUR 570 applies from 2027 | 2026 | https://likumi.lv/ta/id/56880-par-iedzivotaju-ienakuma-nodokli (s. 12(1); transitional provision 197(2)) |
 | Pensioner non-taxable minimum | EUR 12,000 a year | 2026 | https://likumi.lv/ta/id/56880-par-iedzivotaju-ienakuma-nodokli (s. 12(5)) |
 | Relief for each dependant | EUR 250 a month (EUR 3,000 a year) | 2026 | https://likumi.lv/ta/id/56880-par-iedzivotaju-ienakuma-nodokli (s. 13(1.2)) |
 | Eligible expenses (education, medical, health insurance, donations) | Up to 50% of taxable income, max EUR 600 (EUR 600 per family member for education and medical) | 2026 | https://likumi.lv/ta/id/56880-par-iedzivotaju-ienakuma-nodokli (s. 10(1.3)) |
@@ -59,7 +59,7 @@ Related skills in this pack:
 | Employee insured for all risks, before solidarity reconciliation | 10.50% (total 34.09%, employer 23.59%) | 2026 | https://likumi.lv/ta/id/45466-par-valsts-socialo-apdrosinasanu (s. 18(1)) |
 | Late payment interest | 0.05% a day | 2026 | https://likumi.lv/ta/id/33946-par-nodokliem-un-nodevam (s. 29(2)) |
 
-The non-taxable minimum is a fixed amount. The old income-tested "differentiated" minimum was repealed from 1 January 2025 (PIT Law transitional provision 202). The minimum and dependant relief apply only to income taxed at the s. 15(2) and 15(3) rates, not to capital income (s. 12(9), s. 13(3)).
+The non-taxable minimum is a fixed amount. Calculated for twelve eligible months, it is EUR 6,600 in 2026 (550 × 12) and EUR 6,840 in 2027 (570 × 12). The old income-tested "differentiated" minimum was repealed from 1 January 2025 (PIT Law transitional provision 202). The minimum and dependant relief apply only to income taxed at the s. 15(2) and 15(3) rates, not to capital income (s. 12(9), s. 13(3)).
 
 ## The taxable base
 
