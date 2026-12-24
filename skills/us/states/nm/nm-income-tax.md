@@ -181,16 +181,16 @@ Late filing or payment can incur 2% of the tax per month or part month, up to 20
 
 | Source and scope actually read | URL | Read on |
 |---|---|---|
-| Income Tax Act and rules, department edition revised 20 May 2026. Read definitions, exemptions, rates, tax tables, return date, estimated tax, other-state credit, low income rebate, working families credit, child credit, capital gains, dependents and the credits starting in 2027. | https://realfile.tax.newmexico.gov/Income%20Tax%20Act.pdf | 2026-12-24 |
-| Tax Administration Act and rules, department edition revised 1 July 2026. Read 7-1-13, 7-1-67 and 7-1-69. | https://realfile.tax.newmexico.gov/Tax%20Administration%20Act.pdf | 2026-12-24 |
-| 2025 tax rate table. Read the line for USD 59,900 to USD 60,000 and page T-7, income over USD 100,000. | https://realfile.tax.newmexico.gov/2025trt.pdf | 2026-12-24 |
-| 2025 Form PIT-1. Read lines 5 to 42. | https://realfile.tax.newmexico.gov/2025pit-1.pdf | 2026-12-24 |
-| 2025 Schedule PIT-ADJ. Read lines 1 to 28. | https://realfile.tax.newmexico.gov/2025pit-adj.pdf | 2026-12-24 |
-| 2025 Schedule PIT-RC. Read sections 1 to 6. | https://realfile.tax.newmexico.gov/2025pit-rc.pdf | 2026-12-24 |
-| Child tax credit page. Read the 2025 and 2026 tables. | https://www.tax.newmexico.gov/new-mexico-child-tax-credit/ | 2026-12-24 |
-| Penalty and interest page. Read the quarterly rates to 31 March 2027. | https://www.tax.newmexico.gov/all-nm-taxes/penalty-interest-rates/ | 2026-12-24 |
-| Personal income tax overview. Read who must file, forms and PIT-B. | https://www.tax.newmexico.gov/individuals/personal-income-tax-information-overview/ | 2026-12-24 |
-| Extension of time to file. Read the payment warning. | https://www.tax.newmexico.gov/individuals/extension-of-time-to-file/ | 2026-12-24 |
+| Income Tax Act and rules, department edition revised 20 May 2026. Read for definitions, exemptions, rates, tax tables, return date, estimated tax, other-state credit, low income rebate, working families credit, child credit, capital gains, dependents and the credits starting in 2027. | https://realfile.tax.newmexico.gov/Income%20Tax%20Act.pdf | 2026-12-24 |
+| Tax Administration Act and rules, department edition revised 1 July 2026. Read for 7-1-13, 7-1-67 and 7-1-69. | https://realfile.tax.newmexico.gov/Tax%20Administration%20Act.pdf | 2026-12-24 |
+| 2025 tax rate table. Read for the line covering USD 59,900 to USD 60,000 and page T-7, income over USD 100,000. | https://realfile.tax.newmexico.gov/2025trt.pdf | 2026-12-24 |
+| 2025 Form PIT-1. Read for lines 5 to 42. | https://realfile.tax.newmexico.gov/2025pit-1.pdf | 2026-12-24 |
+| 2025 Schedule PIT-ADJ. Read for lines 1 to 28. | https://realfile.tax.newmexico.gov/2025pit-adj.pdf | 2026-12-24 |
+| 2025 Schedule PIT-RC. Read for sections 1 to 6. | https://realfile.tax.newmexico.gov/2025pit-rc.pdf | 2026-12-24 |
+| Child tax credit page. Read for the 2025 and 2026 tables. | https://www.tax.newmexico.gov/new-mexico-child-tax-credit/ | 2026-12-24 |
+| Penalty and interest page. Read for the quarterly rates to 31 March 2027. | https://www.tax.newmexico.gov/all-nm-taxes/penalty-interest-rates/ | 2026-12-24 |
+| Personal income tax overview. Read for who must file, forms and PIT-B. | https://www.tax.newmexico.gov/individuals/personal-income-tax-information-overview/ | 2026-12-24 |
+| Extension of time to file. Read for the payment warning. | https://www.tax.newmexico.gov/individuals/extension-of-time-to-file/ | 2026-12-24 |
 | TRD release, 12 January 2026, TAP limits for first-year filers | https://www.tax.newmexico.gov/wp-content/uploads/2026/01/20260112_New-Mexico-to-begin-accepting-electronic-income-tax-returns-Jan.-16_Final.pdf | 2026-12-24 |
 
 Not yet confirmed: 2026 PIT-1/PIT-ADJ/PIT-B/PIT-CR/PIT-RC and their line numbers; the 2026 tax table; interest rates after 31 March 2027; old no-local-income-tax assertion; detailed technology-jobs/angel credit conditions; community-property allocation. Check this point with one of our partner accountants. Old federal standard-deduction dollar figures were unsourced and are replaced by the federal-owner link; old unconditional Social Security exemption and reversed age-exemption AGI thresholds are corrected above. The old local GRT ranges and rates now route to `nm-sales-tax`. EY is not an authoritative source and is replaced by the department's edition of the law.
