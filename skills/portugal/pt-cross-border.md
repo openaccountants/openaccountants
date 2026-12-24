@@ -4,7 +4,7 @@ description: "Portuguese cross-border tax for tax year 2026: tax residence under
 version: 0.4
 jurisdiction: PT
 tax_year: 2026
-last_updated: 2026-12-19
+last_updated: 2026-12-24
 category: international
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
@@ -20,13 +20,13 @@ Sibling skills, which this one links to and does not repeat:
 
 - `pt-foreign-source-treaties`: foreign income of a Portuguese resident, the foreign tax credit (CIRS art. 81) and Anexo J. Tax year 2026.
 - `pt-nhr-ifici`: the old NHR regime and IFICI (20% rate), the activity lists, the registration steps. This skill only runs the IFICI entry test for a new arrival.
-- `pt-irs-employees-investment`: the 2026 IRS bands, the specific deductions and the resident computation. The applicable bands and deductions reuse its completed primary-source proof; new conditions are identified below.
+- `pt-irs-employees-investment`: the 2026 IRS bands, the specific deductions and the resident computation. The bands and deductions used here are the same as in that skill.
 - `pt-income-tax`: self-employed income (Category B). Tax year 2025.
 - `portugal-crypto-tax`: crypto, including the deemed sale of crypto on loss of residence (CIRS art. 10(25), numbered art. 10(22) before Decreto-Lei 97/2026 renumbered it).
 - `pt-corporate-tax`: IRC rates, the participation exemption on dividends paid to EU and treaty parents (CIRC art. 14(3)), payments on account.
 - `pt-transfer-pricing`: related-party pricing, including the exit values of assets moved abroad.
 
-The law is the IRS Code (CIRS), the IRC Code (CIRC), the General Tax Law (LGT) and the Tax Offences Regime (RGIT). The earlier review read the original sources on 23 October 2026. This update reuses applicable completed quotations with their actual dates and reads the remaining clauses; it does not assert a fresh independent review or final 2027 procedures. Specific unresolved outcomes below are non-usable. Check this point with one of our partner accountants.
+The law is the IRS Code (CIRS), the IRC Code (CIRC), the General Tax Law (LGT) and the Tax Offences Regime (RGIT). The Sources table gives the date each source was read. Points this skill does not settle are listed after it. For those: Check this point with one of our partner accountants.
 
 ## Who this applies to
 
@@ -58,7 +58,7 @@ A day of presence is any day, full or part, that includes a night spent in Portu
 |---|---|---|---|
 | Non-resident, salary and all business and professional income from Portuguese sources | 25% final withholding | 2026 | CIRS art. 71(4)(a): https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs71.aspx |
 | Non-resident, pensions | 25% final withholding, on the pension less the art. 53 deduction | 2026 | CIRS art. 71(4)(c) and (8) https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs71.aspx |
-| No withholding on monthly salary or services up to the minimum wage, single payer, written declaration | 25% only on the excess | 2026 | CIRS art. 71(5) and (6) https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs71.aspx |
+| No withholding on monthly salary or services up to the minimum wage, single payer, written declaration | 25% only on the excess. Overtime pay has its own separate limit of the same amount, for pay from the first 100 hours of overtime; 25% applies to overtime pay above that limit or beyond those hours | 2026 | CIRS art. 71(5) to (7) https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs71.aspx |
 | Nonresident with Portuguese employment, business or professional income (including isolated acts) or pensions outside the legal scope of withholding | 25% autonomous rate | 2026 | CIRS art. 72(6)(b): https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs72.aspx |
 | Non-resident with a Portuguese permanent establishment | 25% autonomous rate on its income | 2026 | CIRS art. 72(6)(a) https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs72.aspx |
 | Non-resident individual, capital income under art. 71(1)(a), including qualifying dividends and interest | 28% final withholding through the specified Portuguese payer/intermediary with organised accounts, subject to the special 25%/35% branches | 2026 | CIRS art. 71(1)(a) https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs71.aspx |
@@ -66,6 +66,7 @@ A day of presence is any day, full or part, that includes a night spent in Portu
 | Residential leases for permanent housing of 5 to under 10 years / 10 to under 20 years / 20 years or more | 25% less 10 / 15 / 20 points, subject to the cap, contract and recapture conditions below; compare any more favourable EBF rate | 2026 | CIRS art. 72(3) to (5) https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs72.aspx |
 | Non-resident individual, other rent (shops, offices) | 28% autonomous rate | 2026 | CIRS art. 72(1)(e) https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs72.aspx |
 | Nonresident individual, residual income neither attributable to a Portuguese PE nor subject to final withholding | 28% autonomous rate | 2026 | CIRS art. 72(1)(b) https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs72.aspx |
+| Non-resident individual, gain on shares, bonds and similar securities taxable in Portugal | 28% autonomous rate on the positive balance of gains and losses, unless exempt under EBF art. 27 (conditions under "The taxable base") | 2026 | CIRS art. 72(1)(c) https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs72.aspx and EBF art. 27 https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/bf_rep/Pages/ebf-artigo-27-ordm-.aspx |
 | Non-resident individual, gain on Portuguese property (not through a permanent establishment) | Normally 50% of the balance is included; art. 43(2)(a) includes 100% if non-repayable public support for purchase or works exceeded 30% of the IMI taxable value, the sale took place less than 10 years after the applicable event (purchase, signing the works acceptance declaration or paying the last supported expense), and no legal or regulatory burden or special regime restricts or conditions disposal. It is aggregated; the art. 68 rate is set on all income, foreign included. The old 28% rate of art. 72(1)(a) is repealed | 2026 | CIRS art. 43(2)(b), art. 22(3)(a) and (10): https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs22.aspx |
 | Capital income within the specified listed-state or unidentified-third-party branches | 35%, with the actual art. 71(17) / CIRC art. 87(4) population; identifying the beneficial owner restores the general rules where stated | 2026 | CIRS art. 71(17); CIRC art. 87(4)(h) and (i): https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/Pages/irc87.aspx |
 | Non-resident company without a permanent establishment, general IRC rate | 25% | 2026 | CIRC art. 87(4) https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/Pages/irc87.aspx |
@@ -91,6 +92,14 @@ A day of presence is any day, full or part, that includes a night spent in Portu
 
 **Non-resident individuals: gross or net?** The 25% and 28% final withholding rates apply to gross income. Pensions are the exception: the art. 53 deduction comes off first (art. 71(8)). Rent is assessed on the net amount after the costs actually borne, paid and documented under art. 41: mandatory condominium charges and qualifying IMI/stamp tax are conditional; finance costs, depreciation, furnishings/comfort items and AIMI are excluded (see `pt-irs-employees-investment`). Rent withholding is on gross payments, not this net assessment base. Art. 78(5) generally restricts those personal tax credits to residents; art. 17-A(4) supplies the specified exception, not an unrestricted credit entitlement.
 
+**Non-resident individuals: gains on shares and securities.** First check whether a treaty stops Portugal taxing the gain. Then check EBF art. 27(1): it exempts gains on shares and other securities made by a person with no domicile in Portugal and no Portuguese permanent establishment to which the gain belongs. For individuals, the exemption does not apply to:
+
+- a person domiciled in a place on the government's list of clearly more favourable tax regimes (art. 27(3)(a));
+- shares in a Portuguese-resident company whose assets are more than 50% property in Portugal, or in a holding company that controls Portuguese-resident companies of that kind (art. 27(3)(b));
+- shares or similar rights in a foreign entity if, at any time in the previous 365 days, more than 50% of their value came directly or indirectly from property in Portugal. Property used in an agricultural, industrial or commercial activity other than buying and selling property does not count (art. 27(2)(d)).
+
+A gain that is taxable in Portugal and not exempt pays 28% on the positive balance of the year's gains and losses (CIRS art. 72(1)(c)).
+
 **Option 1: art. 17-A (resident rules, 90% test).** A resident of another EU or EEA state (with exchange of information) whose Portuguese income is at least 90% of their worldwide income for the year may opt to be taxed as an unmarried resident (art. 17-A(1)). Spouses who are not legally separated, or partners in an equivalent situation under article 14, can elect joint taxation if both are resident in a qualifying EU or EEA state with tax information exchange, the household's Portuguese income is at least 90% of its total, and both opt (art. 17-A(2)). How it works:
 
 1. Compute taxable income under the normal rules, including the foreign income.
@@ -105,7 +114,7 @@ The option is made in the Modelo 3, within the normal filing period, with proof 
 
 **Option 3: refund under art. 71(11) to (13).** A resident of another EU state or an EEA state obliged to provide equivalent tax administrative cooperation who suffered final withholding on salary, directors' fees, royalties, business income, services, pensions or performers' fees (art. 18(1)(a) to (d), (f), (m) and (o)) may reclaim the excess of tax withheld and paid over the tax at the art. 68 bands on all their income. Up to the amount of the income, deduct documented costs necessary to earn it and related directly and exclusively to the Portuguese income, or the article 25 deduction for employment income (art. 71(12)). The request goes to AT within two years counted from the end of the calendar year after the year the income arose. AT refunds by the end of the third month after the month the full proof is presented, or pays interest (art. 71(13)). AT informs the state of residence (art. 71(16)).
 
-**Which to use.** Compare complete permitted computations, including the actual source, category, net base, available exemptions/reductions and credits. A high marginal band or a small Portuguese amount alone does not determine the better route. Example 1 retains a conditional comparison, not a confirmed election.
+**Which to use.** Compare complete permitted computations, including the actual source, category, net base, available exemptions/reductions and credits. A high marginal band or a small Portuguese amount alone does not determine the better route. As a first check on the same net income and before credits, the resident bands cost less only when the average art. 68 rate on worldwide taxable income is below the flat rate (25% or 28%). Example 1 retains a conditional comparison, not a confirmed election.
 
 **Residential rent: check the 2026 amendment first.** EBF art. 45-C(1), added by DL 97/2026 with effect from 1 January 2026, sets 10% for income through 31 December 2029 from contracts exclusively for housing within the prescribed moderate monthly rent limit, unless a lower rate applies. The initial limit is 2.5 × the [2026 mainland minimum wage](https://portugal.gov.pt/gc25/comunicacao/noticias/o-que-muda-em-2026) of EUR 920 = EUR 2,300. Check for any later cap update. Count all consideration, including the specified linked furniture/equipment/accessory services and co-tenant amounts; for the annual test divide by the actual number of months elapsed in that year. Do not invent twelve months from an annual rent figure. Art. 101(1)(f) also gives 10% withholding for qualifying Category F rent.
 
@@ -120,11 +129,23 @@ For permanent-housing long leases, the art. 72(3) reductions include two points 
 - the option is made in the return for the period of cessation, with a form listing the assets; AT may ask for a bank guarantee of the tax plus 25% (art. 83(4));
 - the first instalment is due by the cessation-return deadline: ordinarily the last day of the third month after cessation under CIRC art. 120(3), with its prior-return condition. Later instalments fall due by the last day of May, even if not a working day (art. 83(7)).
 
-The instalments stop if the assets are sold, cease or leave the activity, or are moved outside the EU/qualifying-EEA collection-assistance perimeter: the tax on those assets is due by the end of May of the next year (art. 83(16)(a) and (b), (17)(a)). If the company subsequently moves outside the EU/qualifying-EEA collection-assistance perimeter, all remaining tax is due by the date of the move (art. 83(16)(c), (17)(b)). Insolvency or liquidation makes every instalment due (art. 83(16)(d), (19)). The art. 83(15) shareholding route is confined to the specified EU/qualifying-EEA residence transfer and requires all art. 51-C conditions at cessation; it is not an automatic exemption. The printed wording of art. 83(9) and the later-transfer triggers in (16)(c)/(17)(b) need particular care for a subsequent move within the EEA: continuation of an existing plan on such a move is not established here. Check this point with one of our partner accountants.
+The instalments stop if the assets are sold, cease or leave the activity, or are moved outside the EU/qualifying-EEA collection-assistance perimeter: the tax on those assets is due by the end of May of the next year (art. 83(16)(a) and (b), (17)(a)). If that payment is missed, all the instalments fall due at once (art. 83(18)(a)). If the company subsequently moves outside the EU/qualifying-EEA collection-assistance perimeter, all remaining tax is due by the date of the move (art. 83(16)(c), (17)(b)). Insolvency or liquidation makes every instalment due (art. 83(16)(d), (19)). The art. 83(15) shareholding route is confined to the specified EU/qualifying-EEA residence transfer and requires all art. 51-C conditions at cessation; it is not an automatic exemption. The printed wording of art. 83(9) and the later-transfer triggers in (16)(c)/(17)(b) need particular care for a subsequent move within the EEA: continuation of an existing plan on such a move is not established here. Check this point with one of our partner accountants.
 
 **Permanent establishments.** Art. 83 applies with the necessary adaptations when a non-resident company's Portuguese permanent establishment stops trading or its attributed assets are moved out of Portugal (CIRC art. 84(1)). The five-instalment option applies if the assets go to another EU or qualifying EEA state (art. 84(2)).
 
-**Individuals leaving.** The specific crypto provision treats loss of residence as a sale of crypto (CIRS art. 10(25), numbered art. 10(22) before Decreto-Lei 97/2026; the income is the positive difference between departure market value and acquisition value including necessary acquisition expenses actually borne, art. 43(12); see `portugal-crypto-tax`). This does **not** establish that every share, reorganisation or other asset escapes an exit-related charge. Those unestablished individual outcomes are non-usable here: Check this point with one of our partner accountants.
+**Individuals leaving.** The specific crypto provision treats loss of residence as a sale of crypto (CIRS art. 10(25), numbered art. 10(22) before Decreto-Lei 97/2026; the income is the positive difference between departure market value and acquisition value including necessary acquisition expenses actually borne, art. 43(12); see `portugal-crypto-tax`).
+
+A second rule covers gains you deferred earlier. If you were not taxed at the time on a share exchange, a merger or division, or the transfer of your whole business to a company in return for its shares (CIRS art. 38), that deferred gain is taxed in the year you stop being resident (art. 10-A(1)). For a share exchange, or a merger or division where you received shares, the gain is the market value of the shares received less the acquisition value of the old ones. For a merger or division without new shares, and for a business transferred to a company, it is the real value of the shares less the acquisition value the law gives them. If you leave within five years of transferring the business to the company, the gain can be treated as category B business income instead (arts. 10-A(2) and 38(3)).
+
+If you move to another EU state, or to an EEA state bound to tax cooperation equivalent to the EU's, you can pay that tax in one of three ways (art. 10-A(3)):
+
+- in full, with the return for the year;
+- holding by holding, in the year after each one is sold, transferred or extinguished. An official form is also due every year (art. 10-A(6));
+- in five equal yearly instalments, by the end of August of the year the return is filed and of each of the next four years (art. 10-A(8)).
+
+The second and third options carry interest at the late-payment rate. Choose in the return for the year you left, and file the official form listing the shares by 31 August of the following year. AT may ask for a bank guarantee of the tax plus 25% if it has good reason to fear non-payment (art. 10-A(4) and (5)). Missing one instalment makes the rest due at once (art. 10-A(9)). If you later move outside the EU and the EEA states with exchange of information, the unpaid tax and interest fall due (art. 10-A(10)).
+
+Articles 10 and 10-A contain no other charge triggered only by leaving. This skill did not search the rest of the code. For any other asset: Check this point with one of our partner accountants.
 
 ## Deadlines and filing
 
@@ -138,6 +159,7 @@ The instalments stop if the assets are sold, cease or leave the activity, or are
 | Form 21-RFI and residence certificate received by the Portuguese withholding agent | By the deadline for paying over the tax that would have been withheld | CIRC art. 98(2) |
 | Refund claim (forms 22-RFI to 24-RFI) where tax was withheld in full | Claim within 2 years of the end of the year of the taxable event unless the treaty allows longer. Include proof of residence and liability to income tax there for the period. AT has 1 year from submission of the claim and all required evidence. The clock stops during delays attributable to the claimant. Late refunds accrue interest at the compensatory rate | CIRC art. 98(7)–(10) and CIRS art. 101-C(7)–(10) for individuals |
 | Art. 71(11) refund of excess withholding (EU/EEA individuals) | Within 2 years from the end of the year after the income arose | CIRS art. 71(13) |
+| Individual leaving with a deferred share gain who chose to pay later | Form listing the shares by 31 August of the year after the move. Instalments by the end of August of the year the return is filed and of each of the next four years | CIRS art. 10-A(5) and (8): https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs10a.aspx |
 | IRC exit tax instalments | First by the cessation-return deadline; then by 31 May each year, even if not a working day | CIRC art. 83(7) |
 
 For non-resident income reporting, CIRS art. 119(7), incorporated for IRC withholding by CIRC art. 128, sets the general Modelo 30 deadline at the end of the **second month** following the applicable payment, maturity (including presumed maturity), disposal, liquidation or quantification event. Use the actual statutory trigger, not automatically the remittance month.
@@ -159,7 +181,7 @@ For non-resident income reporting, CIRS art. 119(7), incorporated for IRC withho
 - Confirm substantial activity in Portugal case by case. ISS considers local establishment, turnover in Portugal and staff beyond administration. [About 25% of total turnover in Portugal](https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/network-legal-experts-moves/z-social-security-coordination-faqs/z-social-security-coordination-faqs-p_en) may suffice as an indicator. A lower share calls for closer scrutiny. No single indicator decides the test. A self-employed person must meet the separate conditions in ISS C.1(2) and request the A1 personally under C.2.1(b). Check [habitual substantial activity in Portugal, continued ability to resume it on return and similar work abroad](https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/network-legal-experts-moves/z-social-security-coordination-faqs/z-social-security-coordination-faqs-p_en).
 - A longer EU posting requires the competent authorities to agree an exception in the worker’s interest. ISS describes a possible maximum of five years in total with exceptional authorisation. Acceptance is not automatic. Incoming postings use the home institution’s A1 and the Portuguese acceptance process. Simultaneous or alternating work in several states requires a separate assessment. Do not assume remote work is an ordinary posting.
 
-On the Portal da Segurança Social, open Trabalho > Entrada, Saída e Destacamento de Trabalhadores > Destacamento de Trabalhadores. Start the EU request and select the employee or self-employed option for one Member State or several Member States as applicable. For an employer’s exception request choose Pedido de Exceção. These are attributed practical processes, not a read of primary Regulation 883/2004. Unestablished coverage, nationality, telework, bilateral or extension outcomes are non-usable: Check this point with one of our partner accountants. Rates remain in `pt-social-contributions` and `portugal-payroll`.
+On the Portal da Segurança Social, open Trabalho > Entrada, Saída e Destacamento de Trabalhadores > Destacamento de Trabalhadores. Start the EU request and select the employee or self-employed option for one Member State or several Member States as applicable. For an employer’s exception request choose Pedido de Exceção. These steps come from Social Security and EU guidance, not from the text of Regulation 883/2004. Coverage, nationality, telework, bilateral-agreement and extension questions are not settled here: Check this point with one of our partner accountants. Rates remain in `pt-social-contributions` and `portugal-payroll`.
 
 ## Penalties and interest
 
@@ -267,22 +289,25 @@ expected:
 2. Were you resident in Portugal on any day of the previous year, or in any of the last five years? Have you ever had NHR, IFICI or the art. 12-A regime? (Art. 16(3), IFICI eligibility.)
 3. Where are you tax resident now, and do you hold a residence certificate from that country? Is it in the EU or EEA? (Treaty relief, the art. 17-A and 72(15) options, the need for a representative.)
 4. List all your income for the year by type and country, Portuguese and foreign. (The 90% test and the band rate on worldwide income.)
-5. If you are leaving: will you have Portuguese-taxable income after the day you leave, and do you plan to come back next year? (Art. 16(14) and (16).)
+5. If you are leaving: will you have Portuguese-taxable income after the day you leave, and do you plan to come back next year? Do you hold crypto, or shares from an earlier tax-deferred share exchange, merger, division or transfer of your business to a company? (Art. 16(14) and (16), 10(25) and 10-A.)
 6. For a company: is the seat or effective management moving, which assets stay in a Portuguese permanent establishment, and where is the company going? (Exit tax and the five-instalment option.)
 
 ## Sources
 
-The historical review/source index began on 23 October 2026; the dates below identify the actual completed primary reads reused or filled for this update. No primary text is claimed read merely because its URL opens. Both machine blocks retain their original inputs and conditional baseline arithmetic.
+The dates show when each source was read.
 
 | Source | URL | Read on |
 |---|---|---|
 | CIRS art. 15, scope of IRS | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs15.aspx | 2026-12-01 |
-| CIRS art. 16, residence | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs16.aspx | 2026-12-01 (completed read reused) |
+| CIRS art. 16, residence | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs16.aspx | 2026-12-01 |
 | CIRS art. 17-A, option for EU/EEA residents | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs17a.aspx | 2026-12-01 |
-| CIRS art. 10, capital gains (crypto on loss of residence, n.º 25) | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs10.aspx | 2026-12-01 (completed read reused) |
+| CIRS art. 10, capital gains (crypto on loss of residence, n.º 25) | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs10.aspx | 2026-12-24 |
+| CIRS art. 10-A, deferred share gains on loss of residence | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs10a.aspx | 2026-12-24 |
+| CIRS art. 38, transfer of a business to a company | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs38.aspx | 2026-12-24 |
+| EBF art. 27, non-residents' gains on shares and securities | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/bf_rep/Pages/ebf-artigo-27-ordm-.aspx | 2026-12-24 |
 | CIRS art. 18, income obtained in Portugal | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs18.aspx | 2026-12-01 |
-| CIRS art. 22, aggregation (non-residents' property gains, n.º 3(a) and 10) | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs22.aspx | 2026-12-01 (completed read reused) |
-| CIRS art. 25, Category A deduction | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs25.aspx | 2026-12-01 (completed read reused) |
+| CIRS art. 22, aggregation (non-residents' property gains, n.º 3(a) and 10) | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs22.aspx | 2026-12-01 |
+| CIRS art. 25, Category A deduction | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs25.aspx | 2026-12-01 |
 | Lei 71/2018, p. 89, CIRS art. 43(2)(a) and (b), public support and inclusion | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Lei_71_2018.pdf | 2026-12-20 |
 | Lei 24-D/2022, pp. 92 and 96–97, CIRS art. 43, property balance and crypto exit | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Lei_24_D_2022.pdf | 2026-12-20 |
 | Lei 31/2024, art. 2, CIRS art. 43, securities and renumbering | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Lei_31_2024.pdf | 2026-12-20 |
@@ -294,29 +319,29 @@ The historical review/source index began on 23 October 2026; the dates below ide
 | LGT art. 44, late payment | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/lgt/Pages/lgt44.aspx | 2026-11-27–28 |
 | Portugal, European Judicial Network, civil legal rate under Civil Code art. 559(1) and Portaria 291/2003 | https://e-justice.europa.eu/topics/taking-legal-action/where-and-how/interest-rates/pt_pt | 2026-12-20 |
 | Cascais tax enforcement, 2026 interest on public debts | https://www.cascais.pt/node/17095 | 2026-12-20 |
-| CIRS art. 53, pension deduction | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs53.aspx | 2026-12-01 (completed read reused) |
-| CIRS art. 57, returns (two residence statuses) | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs57.aspx | 2026-12-01 (completed read reused) |
-| CIRS art. 60, filing period | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs60.aspx | 2026-11-28 (reused) |
-| CIRS art. 68. Read for the 2026 bands in the wording of Decreto-Lei 212/2026 | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs68.aspx | 2026-11-28 (reused) |
-| Decreto-Lei 212/2026 of 4 November 2026 (AT copy). Read for the new rates of bands 1 to 6 and their effect from 1 January 2026 | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Decreto-Lei-212-2026.pdf | 2026-11-28 (reused) |
-| CIRS art. 70, minimum existence | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs70.aspx | 2026-12-01 (completed read reused) |
-| CIRS art. 71, final withholding rates and refunds | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs71.aspx | 2026-12-01 (completed read reused) |
-| CIRS art. 72, special rates | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs72.aspx | 2026-12-01 (completed read reused) |
+| CIRS art. 53, pension deduction | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs53.aspx | 2026-12-01 |
+| CIRS art. 57, returns (two residence statuses) | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs57.aspx | 2026-12-01 |
+| CIRS art. 60, filing period | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs60.aspx | 2026-11-28 |
+| CIRS art. 68. Read for the 2026 bands in the wording of Decreto-Lei 212/2026 | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs68.aspx | 2026-11-28 |
+| Decreto-Lei 212/2026 of 4 November 2026 (AT copy). Read for the new rates of bands 1 to 6 and their effect from 1 January 2026 | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Decreto-Lei-212-2026.pdf | 2026-11-28 |
+| CIRS art. 70, minimum existence | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs70.aspx | 2026-12-01 |
+| CIRS art. 71, final withholding rates and refunds | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs71.aspx | 2026-12-24 |
+| CIRS art. 72, special rates | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs72.aspx | 2026-12-24 |
 | CIRS art. 101, withholding on other categories | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs101.aspx | 2026-12-01 |
 | CIRS art. 101-C, treaty relief and refunds for non-resident individuals | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs101c.aspx | 2026-12-01 |
 | CIRS art. 130, representatives | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs130.aspx | 2026-12-01 |
 | CIRC art. 2, residence of entities | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/Pages/irc2.aspx | 2026-12-01 |
 | CIRC art. 4, scope of IRC | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/Pages/irc4.aspx | 2026-12-01 |
 | CIRC art. 14, directive exemptions | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/Pages/irc14.aspx | 2026-12-01 |
-| CIRC art. 83, transfer of residence (exit tax) | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/Pages/irc83.aspx | 2026-12-01 |
+| CIRC art. 83, transfer of residence (exit tax) | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/Pages/irc83.aspx | 2026-12-24 |
 | CIRC art. 84, permanent establishment ceasing or moving assets | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/Pages/irc84.aspx | 2026-12-01 |
 | CIRC art. 87, rates (and Lei 64/2025 transition) | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/Pages/irc87.aspx | 2026-12-01 |
 | CIRC art. 94, IRC withholding | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/Pages/irc94.aspx | 2026-12-01 |
 | CIRC art. 98, relief and refunds for non-residents | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/Pages/irc98.aspx | 2026-12-01 |
 | CIRC art. 126, representation of non-resident entities | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/Pages/irc126.aspx | 2026-12-01 |
-| EBF art. 58-A, IFICI | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/bf_rep/Pages/ebf58a.aspx | 2026-12-01 (completed NHR read reused) |
+| EBF art. 58-A, IFICI | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/bf_rep/Pages/ebf58a.aspx | 2026-12-01 |
 | LGT art. 19, tax domicile and representative | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/lgt/Pages/lgt19.aspx | 2026-12-01 |
-| RGIT art. 114, 116 and 117, fines | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/rgit/Pages/rgit114.aspx | 2026-11-27 (reused) |
+| RGIT art. 114, 116 and 117, fines | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/rgit/Pages/rgit114.aspx | 2026-11-27 |
 | AT form 21-RFI, relief at source, delivery and validity | https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/modelos_formularios/convencoes_dupla_trib_internacional/documents/rfi_21_uk.pdf | 2026-12-20 |
 | AT form 22-RFI, refunds on share dividends and debt securities | https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/modelos_formularios/convencoes_dupla_trib_internacional/Documents/RFI_22_uk.pdf | 2026-12-20 |
 | AT form 23-RFI, royalties and other dividends and interest | https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/modelos_formularios/convencoes_dupla_trib_internacional/Documents/RFI_23_uk.pdf | 2026-12-20 |
@@ -328,20 +353,20 @@ The historical review/source index began on 23 October 2026; the dates below ide
 | Segurança Social, practical guide: postings from Portugal (A1, 24 months, Reg. 883/2004 art. 12 and 13), N49 v1.20, sections C.1–C.2 and E, published 2 December 2026 | https://www.seg-social.pt/ptss/pssd/documento/cmc2117bg00thkl2y1r0iz21r | 2026-12-20 |
 | Segurança Social, practical guide: postings to Portugal | https://www.seg-social.pt/ptss/pssd/documento/cmc21059n00tbkl2yjgp69iw9 | 2026-12-01 |
 
-| DL 97/2026: 2026 EBF art. 45-C moderate-rent rate/withholding and application conditions; original statutory publication read in the employee/investment proof | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/decreto-lei-97-2026.pdf | 2026-12-01 (reused) |
-| Portaria 352/2024/1: prescribed IFICI profession/qualification, company window and registration | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Portaria_352_2024_1.pdf | 2026-12-01 (completed NHR read reused) |
+| DL 97/2026: 2026 EBF art. 45-C moderate-rent rate/withholding and application conditions | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/decreto-lei-97-2026.pdf | 2026-12-01 |
+| Portaria 352/2024/1: prescribed IFICI profession/qualification, company window and registration | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Portaria_352_2024_1.pdf | 2026-12-01 |
 | CIRC arts. 73(10)/74(3–4), exit retained-PE continuity and anti-abuse | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/Pages/irc74.aspx | 2026-12-01 |
 | CIRC art. 128 and CIRS art. 119(7), non-resident income reporting | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs119.aspx | 2026-12-01 |
-| CIRC art. 120(3), cessation return deadline | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/Pages/irc120.aspx | 2026-11-27 (reused) |
-| RGIT art. 26, corporate limits; art. 29, waiver routes | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/rgit/Pages/rgit29.aspx | 2026-11-27 (reused) |
+| CIRC art. 120(3), cessation return deadline | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/Pages/irc120.aspx | 2026-11-27 |
+| RGIT art. 26, corporate limits; art. 29, waiver routes | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/rgit/Pages/rgit29.aspx | 2026-11-27 |
 
-Not yet confirmed: the following specific outcomes are **non-usable**, not assumptions to put into a return.
+Not yet confirmed: do not put any of the following into a return as if it were settled.
 
 - Art. 72(13) residential-rent aggregation within an art. 17-A election; the exact gross/net interpretation of the 90% test for borderline facts. Claire's original comparison remains conditional.
 - Actual IFICI qualification equivalence, export reference year and grant for Mark; the numerical comparison does not establish approval.
-- Individual share/reorganisation departure outcomes beyond the quoted crypto clause; a universal no-exit-tax conclusion is withdrawn.
-- Actual foreign social-cover entitlement, nationality/telework/multi-state/extension conflicts and bilateral-agreement outcomes beyond the attributed ISS process. Primary Regulation 883/2004 remains unread and its stopped route was not retried.
-- The full current listed-state membership and any specific treaty rate, foreign filing or refund result; the general domestic list gateways above do not establish an individual counterparty's status.
-- Unestablished contract/local/updated moderate-rent cap application, special proof/electronic-original acceptance, or a final 2027 form/calendar/extension/interest-rate outcome.
+- Any charge on an individual who leaves beyond the crypto rule (art. 10(25)) and the deferred share gains rule (art. 10-A).
+- Actual foreign social-cover entitlement, nationality/telework/multi-state/extension conflicts and bilateral-agreement outcomes beyond the attributed ISS process. The text of Regulation 883/2004 was not read.
+- The full current listed-state membership and any specific treaty rate, foreign filing or refund result; the general rules above do not establish an individual counterparty's status.
+- Whether a given contract meets the local or updated moderate-rent limit, whether AT accepts an electronic original, and the 2027 forms, calendar and interest rates.
 
-For each such outcome: Check this point with one of our partner accountants. General filing exemptions apply to split-status returns; no automatic second empty return is required. The general Modelo 30 statutory deadline is now stated above; the separate actual 2027 rate remains unconfirmed.
+For each such outcome: Check this point with one of our partner accountants. General filing exemptions apply to split-status returns; no automatic second empty return is required. The general Modelo 30 deadline is stated above.
