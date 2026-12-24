@@ -79,7 +79,7 @@ For comparison, take the same CRC 15,000,000 annual net income as in the 2026 ex
 | Gross income ceiling for the small table | CRC 119,174,000 | same |
 | Family credits, annual, general regime only | CRC 20,520 per child, CRC 31,080 spouse | same |
 
-**General company rate, above the gross income ceiling.** Once gross income passes the ceiling (CRC 119,174,000 for 2026, CRC 119,829,000 for 2027), the small-company table no longer applies and **30%** applies to all net taxable income, with no blended calculation. [Decree 43198-H, article 23(a)](https://www.imprentanacional.go.cr/pub/2021/12/17/ALCA257_17_12_2021.pdf#page=31) sets the rate. The decree prints an older ceiling of CRC 106,000,000, so do not use that amount. The current text of Law 7092 article 15(a) was not confirmed for this version. Check this point with one of our partner accountants before filing above the ceiling. See [company method](costa-rica-corporate-income-tax.md).
+**General company rate, above the gross income ceiling.** Once gross income passes the ceiling (CRC 119,174,000 for 2026, CRC 119,829,000 for 2027), the small-company table no longer applies and **30%** applies to all net taxable income, with no blended calculation. [Decree 43198-H, article 23(a)](https://www.imprentanacional.go.cr/pub/2021/12/17/ALCA257_17_12_2021.pdf#page=31) sets the rate. The decree prints an older ceiling of CRC 106,000,000, so do not use that amount. An earlier reading of [Law 7092 article 15(a) on the official SINALEVI database](https://sinalevi.go.cr/ResultadosNormativa/Informacion?param1=10969&param2=148972&param3=1), on 14 November 2026, also recorded 30%. Its exact wording was not kept and the page could not be reopened for this version, so the current text of the law is not confirmed here. Check this point with one of our partner accountants before filing above the ceiling. See [company method](costa-rica-corporate-income-tax.md).
 
 ## The base
 
@@ -89,11 +89,12 @@ Apply each marginal bracket to annual net business income. For individuals subtr
 
 For 2025, individuals filed form 101 and legal persons form 102 through TRIBU-CR OVi. Filing and payment were due 16 March 2026 (CP-11-2026). For the ordinary year ending 31 December 2026, the filing and payment rule gives **15 March 2027** (two months and 15 calendar days after closing). Confirm any special period or extension separately. [Decree 43198-H, article 28](https://www.imprentanacional.go.cr/pub/2021/12/17/ALCA257_17_12_2021.pdf).
 
-**Advance payments during the year.** Profits taxpayers must pay part of the tax in advance (pagos parciales). Do not wait for the March return.
+**Advance payments during the year.** Profits taxpayers must pay part of the tax in advance (pagos parciales). Do not wait for the March return, unless the farming exception below applies.
 
 - **Base.** Use the tax determined for the previous year or the average of the last three tax periods, whichever is higher. A taxpayer with fewer returns uses those already filed.
 - **Amount.** 75% of that base, split into three equal instalments.
 - **Dates.** The last business day of June, September and December for the ordinary calendar year. The third instalment for 2026 therefore falls on the last business day of December 2026. An approved special period has its own months.
+- **Farming or livestock only.** A business whose income comes only from these activities may instead pay the whole year’s tax in one payment, within two months and 15 calendar days after the year ends.
 - **Late or missed instalments** bear interest, even though the annual return is not yet due.
 - **At year end** deduct the instalments paid from the annual tax and pay the balance with the return.
 
