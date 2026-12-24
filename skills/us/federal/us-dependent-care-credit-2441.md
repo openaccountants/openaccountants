@@ -34,9 +34,9 @@ Out of scope, and where it goes:
 ## Ask the client first
 
 1. **Filing status.** Married couples must generally file jointly to claim the credit. A married client filing separately can claim it only if all three facts hold for 2026: the spouses lived apart during the last 6 months, the client's home was the qualifying person's main home for more than half the year, and the client paid more than half the cost of keeping up that home (Form 2441 instructions).
-2. **Each qualifying person:** name, date of birth, SSN, whether they were under 13 when the care was given, or physically or mentally unable to care for themselves, and how long they lived with the client in 2026. If the parents are divorced, separated or living apart, ask with which parent the child spent more nights.
+2. **Each qualifying person:** name, date of birth, SSN, whether they were under 13 when the care was given, or physically or mentally unable to care for themselves, and how long they lived with the client in 2026. If the parents are divorced, separated or living apart, ask with which parent the child spent more nights and, if the nights were equal, each parent's AGI.
 3. **Care expenses paid in 2026** for each person, and each care provider's name, address and TIN (SSN or EIN). A tax-exempt provider has no TIN to report: enter "Tax-Exempt" on line 1c. The provider cannot be the client's spouse, the qualifying child's parent, a person the client can claim as a dependent, or the client's own child (including a stepchild or foster child) under 19 at the end of 2026. Ask whether the care let the client, and the spouse if filing jointly, work or look for work.
-4. **Earned income for each spouse** in 2026, and the months in which the client or the spouse was a full-time student or unable to care for themselves.
+4. **Earned income for each spouse** in 2026, and the months in which a spouse was a full-time student or unable to care for themselves. Ask this about the client too only if they file a joint return.
 5. **Form W-2 box 10** for each spouse: employer dependent care benefits, including dependent care FSA amounts, and any amount forfeited.
 6. **AGI for 2026** (Form 1040 line 11a) or an estimate.
 
@@ -55,7 +55,7 @@ Out of scope, and where it goes:
 | Second phase-down, joint return (1 point per USD 4,000 or part) | USD 150,000 | [Public Law 119-21, section 70405](https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm) |
 | Floor after the second phase-down | 20% | [Public Law 119-21, section 70405](https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm) |
 | Qualifying child age limit | under 13 | [26 U.S.C. 21(b)(1)(A)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec21.htm) |
-| Deemed earned income of a client or spouse who is a full-time student or disabled, per month (one / two or more persons) | USD 250 / USD 500 | [26 U.S.C. 21(d)(2)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec21.htm) |
+| Deemed earned income of a spouse who is a full-time student or disabled, per month (one / two or more persons). The client gets it for their own months only on a joint return | USD 250 / USD 500 | [26 U.S.C. 21(d)(2)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec21.htm) and [Pub. 503](https://www.irs.gov/publications/p503) |
 | Dependent care assistance statutory ceiling, subject to the plan limit | USD 7,500 | [Form 2441, line 21](https://www.irs.gov/pub/irs-pdf/f2441.pdf) |
 | Dependent care assistance exclusion, separate return requiring spouse income on line 19 | USD 3,750 | [Public Law 119-21, section 70404](https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm) |
 
@@ -63,9 +63,9 @@ For 2025 the top rate was 35% and the exclusion ceiling was USD 5,000 (USD 2,500
 
 ### Before the numbers: does the care qualify?
 
-- **Work purpose.** The care must let the client, and the spouse if filing jointly, work or look for work. Care for an evening out does not count. A client who looked for work but had no earned income for the year gets neither the credit nor the exclusion, unless the student or disability rule in step 7 applies.
+- **Work purpose.** The care must let the client, and the spouse if filing jointly, work or look for work. Care for an evening out does not normally count. A client who looked for work but had no earned income for the year gets neither the credit nor the exclusion, unless they file a joint return and the student or disability rule in step 7 applies.
 - **Qualifying person.** This is a child under 13 whom the client can claim as a dependent, a spouse unable to care for themselves, or another person unable to care for themselves whom the client can claim as a dependent. That other person still qualifies if the only bar to claiming them is gross income of USD 5,300 or more (2026), a joint return they filed, or the client (or spouse if filing jointly) being someone else's dependent. The person must generally have lived with the client for more than half of 2026.
-- **Divorced, separated or living apart.** Generally only the custodial parent, the one with whom the child spent more nights, can treat the child as a qualifying person. This holds even if the other parent claims the child as a dependent.
+- **Divorced, separated or living apart.** Generally only the custodial parent, the one with whom the child spent more nights, can treat the child as a qualifying person. If the nights were equal, it is the parent with the higher AGI. This holds even if the other parent claims the child as a dependent.
 - **Care centers.** A center that cares for more than six people for a fee, payment or grant must meet all state and local rules, or its charges do not count.
 
 Source: [2026 instructions for Form 2441](https://www.irs.gov/instructions/i2441) and [26 U.S.C. 21(b) and (e)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec21.htm).
@@ -81,7 +81,7 @@ Source: [2026 instructions for Form 2441](https://www.irs.gov/instructions/i2441
 
 5. For current expenses omit line 28 benefits from line 2 column (d) and total the remainder on line 30. Expenses prepaid in 2026 for 2027 care wait for the 2027 credit. For 2025 costs paid in 2026 where the 2025 maximum was not claimed, use Worksheet A and carry its line 13 to line 9b.
 6. When Part III applies, carry the smaller of lines 29 and 30 through line 31 to line 3. Otherwise cap eligible expenses directly at USD 3,000 for one qualifying person or USD 6,000 for two or more. The USD 6,000 limit applies with two or more qualifying persons even if all the spending was on one of them.
-7. **Earned income limit.** The expenses used cannot exceed the client's earned income, or, if married, the lower-earning spouse's. For each month or part of a month in which the client or the spouse was a full-time student or unable to care for themselves, count the higher of actual earnings and USD 250 (USD 500 with two or more qualifying persons). A full-time student is one enrolled full-time at a school for some part of each of 5 calendar months in 2026. If both spouses were students or disabled in the same month, only one of them can use this rule for that month. Check the box on line B when using it. Source: [2026 instructions, lines 4 and 5](https://www.irs.gov/instructions/i2441) and [26 U.S.C. 21(d)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec21.htm).
+7. **Earned income limit.** The expenses used cannot exceed the client's earned income, or, if married, the lower-earning spouse's. For each month or part of a month in which the spouse was a full-time student or unable to care for themselves, count the higher of actual earnings and USD 250 (USD 500 with two or more qualifying persons). The client's own months count this way only on a joint return. An unmarried client, or one filing separately, uses only their actual earnings on line 4. A full-time student is one enrolled full-time at a school for some part of each of 5 calendar months in 2026. On-the-job training, correspondence schools and schools that teach only through the internet do not count. If both spouses were students or disabled in the same month, only one of them can use this rule for that month. Check the box on line B when using it. Source: [2026 instructions, lines 4 and 5](https://www.irs.gov/instructions/i2441), [26 U.S.C. 21(d)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec21.htm) and [Pub. 503](https://www.irs.gov/publications/p503).
 8. **Credit rate.** Start at 50. Subtract 1 for each USD 2,000, or part of USD 2,000, of AGI above USD 15,000, stopping at 35. Then subtract 1 for each USD 2,000 (USD 4,000 joint), or part of it, of AGI above USD 75,000 (USD 150,000 joint), stopping at 20. "Or fraction thereof" means round up: AGI of USD 15,001 already loses a point.
 9. **Credit.** Multiply the nonnegative minimum of lines 3, 4 and 5 by the line 8 decimal for line 9a. Add line 9b. Limit the result to Form 1040 line 18 less Schedule 3 lines 1 and 6l. No credit remains if that ceiling is zero or negative. Carry the allowed amount from line 11 to Schedule 3 line 2.
 
@@ -90,7 +90,7 @@ Source: [2026 instructions for Form 2441](https://www.irs.gov/instructions/i2441
 | Situation | Treatment |
 | --- | --- |
 | Child turned 13 during 2026 | Only expenses for care before the 13th birthday count |
-| Married filing separately | No credit, unless all three tests in question 1 are met. Without them the client can still generally take the exclusion for employer benefits; apply the separate-return exclusion ceiling only when spouse income is required on line 19 |
+| Married filing separately | No credit, unless all three tests in question 1 are met. If they are met, check the box on line A. If not, the client can still generally take the exclusion for employer benefits; apply the separate-return exclusion ceiling only when spouse income is required on line 19 |
 | Benefits forfeited from a dependent care FSA | Keep the amount included on line 12 and subtract it once on line 14 |
 | Care by a relative | Qualifies if the relative is not the client's spouse, the qualifying child's parent or a person the client can claim as a dependent. The age 19 test applies only to the client's own child, stepchild or foster child. The relative's TIN is required |
 | Overnight camp, school tuition for kindergarten and above, lessons | Not qualified expenses; day camp is qualified |
@@ -186,7 +186,7 @@ Form 2441 is attached to the 2026 Form 1040, due **15 April 2027**. Parts I and 
 - Care let the client (and spouse, if filing jointly) work or look for work; who counts as the custodial parent settled where parents live apart.
 - Every qualifying person's age and SSN checked; care for a child counted only before the 13th birthday.
 - Part III completed first, with the deducted and excluded amounts taken off the USD 3,000 or USD 6,000 limit.
-- Expenses capped at the lower earner's earned income, with deemed income for student or disabled months, for one spouse only in any month.
+- Expenses capped at the lower earner's earned income, with deemed income for a spouse's student or disabled months (the client's own only on a joint return), for one spouse only in any month.
 - Rate worked out with the 2026 rules (50% start, two phase-downs, round up each step), not the 2025 35% table.
 - Credit limited to tax; provider names, addresses and TINs on line 1.
 
@@ -202,6 +202,7 @@ Form 2441 is attached to the 2026 Form 1040, due **15 April 2027**. Parts I and 
 | IRS Form 2441 (2026), Parts II and III | https://www.irs.gov/pub/irs-pdf/f2441.pdf | 2026-12-24 |
 | IRS Form 2441 instructions (2026), qualifying persons, qualified expenses, separate filers, providers, deemed income, rate schedule, Worksheet A routing, credit limit and plan rules | https://www.irs.gov/instructions/i2441 | 2026-12-24 |
 | 26 U.S.C. 21 (govinfo, 2024 edition), (b) work purpose and care centers, (d)(2) deemed income and (e) special rules | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec21.htm | 2026-12-24 |
+| IRS Publication 503 (2025 edition), deemed income of the client on a joint return only, and care for an evening out | https://www.irs.gov/publications/p503 | 2026-12-24 |
 | IRS Pub. 519 (2025), child and dependent care credit for nonresident aliens | https://www.irs.gov/publications/p519 | 2026-12-24 |
 | Public Law 119-21 §§70404–70405, operative amendments and effective dates | https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm | 2026-12-19 |
 
