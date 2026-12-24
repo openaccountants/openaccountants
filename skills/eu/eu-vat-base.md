@@ -1,6 +1,6 @@
 ---
 name: eu-vat-base
-description: "EU VAT workflow for 2026, related 2027 deadlines and the changes from 1 January 2027. Covers territory, VAT status, place, liability, the 2026 rate table for all 27 Member States, input recovery, invoicing, cross-border goods and services, triangulation, call-off stock, OSS, IOSS, SME exemptions and the ViDA timetable to 2035. Do not use this Guide alone. Always load the country VAT Guide with it, such as ie-vat-return or germany-vat-return, and follow the country Guide on national rules. Companion reference eu-vat-directive."
+description: "EU VAT workflow for 2026, related 2027 deadlines and the changes from 1 January 2027. Covers territory, VAT status, place, liability, the 2026 rate table for all 27 Member States, input recovery, invoicing, cross-border goods and services, triangulation, call-off stock, OSS, IOSS, SME exemptions and the ViDA timetable to 2035. Do not use this skill alone. Always load the country VAT skill with it, such as ie-vat-return or germany-vat-return, and follow the country skill on national rules. Companion reference eu-vat-directive."
 jurisdiction: EU
 tax_year: 2026
 last_updated: 2026-12-24
@@ -15,7 +15,7 @@ type: situation-rules
 
 ## Scope
 
-Use this workflow for 2026 transactions with the relevant country Guide, such as `ie-vat-return` or `germany-vat-return`. Use `eu-vat-directive` for the common rules. Check national implementation and derogations before relying on any result. The 2027 dates below cover filings for 2026, a specific Swedish transition and the changes listed in Step 8. They do not carry the full 2026 rule set into 2027. Where this Guide and the country Guide conflict on a national rule, follow the country Guide.
+Use this workflow for 2026 transactions with the relevant country skill, such as `ie-vat-return` or `germany-vat-return`. Use `eu-vat-directive` for the common rules. Check national implementation and derogations before relying on any result. The 2027 dates below cover filings for 2026, a specific Swedish transition and the changes listed in Step 8. They do not carry the full 2026 rule set into 2027. Where this skill and the country skill conflict on a national rule, follow the country skill.
 
 Contributed by Open Accounting Skills Registry.
 
@@ -25,7 +25,7 @@ Establish supplier and customer locations and fixed establishments, customer sta
 
 ## The method, step by step
 
-**How firm each rule is.** The Directive rules below apply in every Member State unless a derogation exists. Where the text says Member States may choose, set or permit something, the country Guide decides. Intrastat, SAF-T, national e-invoice dates, VAT groups and capital-goods adjustment periods are outside this Guide.
+**How firm each rule is.** The Directive rules below apply in every Member State unless a derogation exists. Where the text says Member States may choose, set or permit something, the country skill decides. Intrastat, SAF-T, national e-invoice dates, VAT groups and capital-goods adjustment periods are outside this skill.
 
 Work out the place of supply before deciding who accounts for VAT. Record the supply, the acquisition or import, and the deduction separately. For national options obtain the rule in force on the transaction date.
 
@@ -59,7 +59,7 @@ Use these limits to check national choices. The [Commission overview](https://ta
 | Electronic services | Article 98(3) excludes reduced rates/exemptions except Annex III points (6), (7), (8), (13). | [VAT Directive](https://eur-lex.europa.eu/eli/dir/2006/112/2025-04-14/eng) |
 | Acquisition/import rate | Like domestic goods under Article 94(1)–(2). Article 94(3) permits a reduced import rate for specified art, collectors' items and antiques despite a domestic standard rate. | [VAT Directive](https://eur-lex.europa.eu/eli/dir/2006/112/2025-04-14/eng) |
 
-For the country table, record the country and region, product, supply date, exemption basis, applicable rate and national provision. Keep standard, reduced, super-reduced, domestic zero and parking treatments separate. The table shows which rates exist, not which rate a product takes. Get the product's rate from the country Guide.
+For the country table, record the country and region, product, supply date, exemption basis, applicable rate and national provision. Keep standard, reduced, super-reduced, domestic zero and parking treatments separate. The table shows which rates exist, not which rate a product takes. Get the product's rate from the country skill.
 
 ### 2026 rate table for all Member States
 
@@ -67,7 +67,7 @@ These are the main rates the EU showed for July 2026, plus the later changes lis
 
 - **EU rate page**, read on 24 December 2026. The page itself says it was last checked on 13 July 2026 ([EU rate page](https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm)).
 - **Taxes in Europe Database (TEDB)**, the Commission's database, asked on 24 December 2026 for the rates of that day. It answered with entries dated 1 July 2026 for 26 countries and 1 January 2026 for Portugal ([TEDB](https://ec.europa.eu/taxation_customs/tedb/ws/VatRetrievalService.wsdl)). The "Shown as at" column gives that date. TEDB does not yet show Hungary's September 2026 changes, so it can miss other late changes too.
-- **National sources** for changes after those dates were read on 24 December 2026 for Hungary and the Czech Republic only. For the other 25 countries, later changes were not checked. Confirm the rate in the country Guide for the date of supply.
+- **National sources** for changes after those dates were read on 24 December 2026 for Hungary and the Czech Republic only. For the other 25 countries, later changes were not checked. Confirm the rate in the country skill for the date of supply.
 
 | Country | Code | Standard | Reduced 1 | Reduced 2 | Below 5% | Parking (12% or more) | Shown as at | Official source |
 |---|---|---|---|---|---|---|---|---|
@@ -99,16 +99,16 @@ These are the main rates the EU showed for July 2026, plus the later changes lis
 | Spain | ES | 21% | 10% | none | 4% | none | 1 July 2026 | [EU rate page](https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm) |
 | Sweden | SE | 25% | 6% | 12% | none | none | 1 July 2026 | [EU rate page](https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm) |
 
-- **Zero rates.** Exports are exempt with a right to deduct, which works like a 0% rate ([Articles 146 and 169(b)](https://publications.europa.eu/resource/cellar/03c42d77-512a-11f0-a9d0-01aa75ed71a1.0007.02/DOC_1)). So are qualifying intra-Community supplies (Article 138). The exporter must send the goods out of the EU, or a customer not established in that state must do so. Domestic zero rates are national. The EU rate page lists a 0% rate for the Czech Republic and Denmark, Hungary has one for prescription-only medicines since 1 September 2026 ([Hungarian tax office](https://nav.gov.hu/ado/afa/Tajekoztato_a_venykoteles_gyogyszerek_adomertekerol)), and TEDB lists zero-rated or exempt products in several other states. **Cyprus** may have temporary 0% rates on some basic goods that the table does not show. The official Cyprus page could not be read, so check the current decree with the Cyprus Tax Department before using 5% or 19% on food. Check the product in the country Guide.
+- **Zero rates.** Exports are exempt with a right to deduct, which works like a 0% rate ([Articles 146 and 169(b)](https://publications.europa.eu/resource/cellar/03c42d77-512a-11f0-a9d0-01aa75ed71a1.0007.02/DOC_1)). So are qualifying intra-Community supplies (Article 138). The exporter must send the goods out of the EU, or a customer not established in that state must do so. Domestic zero rates are national. The EU rate page lists a 0% rate for the Czech Republic and Denmark, Hungary has one for prescription-only medicines since 1 September 2026 ([Hungarian tax office](https://nav.gov.hu/ado/afa/Tajekoztato_a_venykoteles_gyogyszerek_adomertekerol)), and TEDB lists zero-rated or exempt products in several other states. **Cyprus** may have temporary 0% rates on some basic goods that the table does not show. The official Cyprus page could not be read, so check the current decree with the Cyprus Tax Department before using 5% or 19% on food. Check the product in the country skill.
 - **Regions.** TEDB lists 19% for Jungholz and Mittelberg in Austria, 17% for Lesvos, Kos, Samos, Chios, Leros and other Aegean islands in Greece, and special rates of 16% for the Azores and 22% for Madeira in Portugal. In Corsica it lists 0.9%, 2.1%, 10% and 13% for set products. In Martinique, Guadeloupe and Réunion the standard rate is 8.5%, but these territories and the Canary Islands are outside the EU VAT area under Article 6 ([TEDB](https://ec.europa.eu/taxation_customs/tedb/ws/VatRetrievalService.wsdl)).
 
-**Rate changes since 2024.** Use the rate in force on the date of supply. Unless a row names another source, TEDB shows the old rate on the day before each date and the new rate on the date itself ([TEDB](https://ec.europa.eu/taxation_customs/tedb/ws/VatRetrievalService.wsdl)).
+**Rate changes since 2024.** Use the rate in force on the date of supply. Unless a row names another source, TEDB shows the old rate on the day before each date and the new rate on the date itself ([TEDB](https://ec.europa.eu/taxation_customs/tedb/ws/VatRetrievalService.wsdl)). For Germany on 1 January 2024 and Poland on 1 April 2024, the dates come only from the comments in TEDB.
 
 This list is a selection. It was made by comparing TEDB for 31 December 2023, 1 January 2024 and 24 December 2026. It gives every change in a standard rate that this comparison shows, and the countries where a reduced rate above 0% was added or dropped. It does **not** cover:
 
 - a rate that came and went between 1 January 2024 and July 2026
 - most products that moved between two existing rates, or that became or stopped being exempt or zero-rated
-- the start date of the Greek 4% rate, which TEDB first shows on 1 January 2024 but which may be older
+- the start dates of the Greek 4% and Cypriot 3% rates, which TEDB first shows on 1 January 2024, and of the Spanish 4% rate, which it first shows on 1 January 2025. All three may be older. For some Cypriot goods, TEDB's own comment gives 21 July 2023
 - changes after July 2026 outside Hungary and the Czech Republic.
 
 | Country | Change | From |
@@ -222,7 +222,7 @@ For quarterly Union OSS pay by the filing deadline. For non-Union OSS pay when s
 
 ### Step 7. Filing and payment
 
-Each Member State sets the return period at one, two or three months, or another period of up to one year. The return deadline may not be more than two months after the period ends ([Articles 250 and 252](https://publications.europa.eu/resource/cellar/03c42d77-512a-11f0-a9d0-01aa75ed71a1.0007.02/DOC_1)). The net VAT is due when the return is submitted, unless the state sets another date or requires interim payments ([Article 206](https://publications.europa.eu/resource/cellar/03c42d77-512a-11f0-a9d0-01aa75ed71a1.0007.02/DOC_1)). Take the actual period, filing date and payment date from the country Guide. Separately check the EC Sales List, Intrastat statistical thresholds, domestic SAF-T and real-time reporting. Do not substitute an OSS return for national reporting outside its scope.
+Each Member State sets the return period at one, two or three months, or another period of up to one year. The return deadline may not be more than two months after the period ends ([Articles 250 and 252](https://publications.europa.eu/resource/cellar/03c42d77-512a-11f0-a9d0-01aa75ed71a1.0007.02/DOC_1)). The net VAT is due when the return is submitted, unless the state sets another date or requires interim payments ([Article 206](https://publications.europa.eu/resource/cellar/03c42d77-512a-11f0-a9d0-01aa75ed71a1.0007.02/DOC_1)). Take the actual period, filing date and payment date from the country skill. Separately check the EC Sales List, Intrastat statistical thresholds, domestic SAF-T and real-time reporting. Do not substitute an OSS return for national reporting outside its scope.
 
 ### Step 8. Apply the ViDA changes by supply date
 
@@ -243,7 +243,7 @@ Use Step 1 for the domestic e-invoice option. Do not apply a later change to a 2
 | 1 July 2028 | **Import VAT** on imported distance sales that could use IOSS (consignments up to EUR 150) falls on the supplier, or on the platform treated as supplier, not on the customer. If that supplier is in a non-EU country without a mutual assistance agreement, it must appoint a tax representative in the state of import. The representative is not needed where the import is exempt because IOSS is used. | [Directive 2025/1539, new Article 201, Council text](https://data.consilium.europa.eu/doc/document/ST-9255-2025-INIT/en/pdf) |
 | 30 June 2029 | The call-off stock scheme stops applying. From 1 July 2029 its register and its EC Sales List entry are removed. | [Directive 2025/516, Articles 2 and 4, Council text](https://data.consilium.europa.eu/doc/document/ST-15342-2024-INIT/en/pdf) |
 | 1 July 2030 | Digital reporting, based on e-invoices, applies to cross-border business sales in the EU. Invoices for exempt intra-Community supplies and for reverse charge supplies must issue within 10 days of the chargeable event. The supplier reports each sale when the invoice is issued, and the customer within 5 days of receiving it. | [Commission ViDA page](https://taxation-customs.ec.europa.eu/taxation/vat/vat-digital-age-vida_en), [Irish Revenue](https://www.revenue.ie/en/vat/vida-vat-modernisation/digital-age-vida.aspx) and [Directive 2025/516, Article 5, Council text](https://data.consilium.europa.eu/doc/document/ST-15342-2024-INIT/en/pdf) |
-| 1 July 2032 | Last stage of the changes to cooperation between tax authorities. It changes no rule for businesses in this Guide. | [Regulation 2025/517, Council draft of May 2024](https://data.consilium.europa.eu/doc/document/ST-9683-2024-INIT/en/pdf) |
+| 1 July 2032 | Last stage of the changes to cooperation between tax authorities. It changes no rule for businesses in this skill. | [Regulation 2025/517, Council draft of May 2024](https://data.consilium.europa.eu/doc/document/ST-9683-2024-INIT/en/pdf) |
 | 1 January 2035 | National real-time reporting systems must match the EU system by this date. This later date is only for states that had such a system in place on 1 January 2024, or had it authorised or enacted before that date. | [Directive 2025/516, Article 6(5), Council text](https://data.consilium.europa.eu/doc/document/ST-15342-2024-INIT/en/pdf) and [Commission ViDA page](https://taxation-customs.ec.europa.eu/taxation/vat/vat-digital-age-vida_en) |
 
 **How the later dates were read.** The rules from June 2028 were read in Directives 2025/516 and 2025/1539 and Regulation 2025/517 at EUR-Lex on 30 October 2026. They were not read there again on 24 December 2026, because the site refuses automated reading. On that day the directive rules were read in the texts the Council issued for adoption, and the 1 July 2032 date only in an earlier Council draft. Read the Official Journal text before acting on them.
@@ -350,7 +350,7 @@ Do not approve an exemption without the required evidence, assume reverse charge
 - Never exempt an intra-Community supply without the customer's VAT number, proof of transport and the EC Sales List entry ([Article 138(1), (1a)](https://publications.europa.eu/resource/cellar/03c42d77-512a-11f0-a9d0-01aa75ed71a1.0007.02/DOC_1); transport evidence in Step 3).
 - Never apply the services reverse charge to a hotel, restaurant or taxi bill, or to imported goods, unless the national rule provides for it ([Articles 47, 48, 55, 196 and 201](https://publications.europa.eu/resource/cellar/03c42d77-512a-11f0-a9d0-01aa75ed71a1.0007.02/DOC_1)).
 - Never apply a ViDA change to a supply made before its start date ([Directive 2025/516, Article 6, Council text](https://data.consilium.europa.eu/doc/document/ST-15342-2024-INIT/en/pdf)).
-- Never use this Guide without the country Guide, and never override the country Guide on a national rule. This is a rule for using the Guide, not a tax rule: the Directive leaves many choices to each state.
+- Never use this skill without the country skill, and never override the country skill on a national rule. This is a rule for using the skill, not a tax rule: the Directive leaves many choices to each state.
 
 ## Filing and payment
 
@@ -362,7 +362,7 @@ Confirm territory, establishments, customer capacity, transport evidence, taxabl
 
 ## Disclaimer
 
-This Guide and its outputs are provided for informational and computational purposes only and do not constitute tax, legal, or financial advice. Open Accountants and its contributors accept no liability for any errors, omissions, or outcomes arising from the use of this skill. All outputs must be reviewed and signed off by a qualified professional (such as a CPA, EA, tax attorney, or equivalent licensed practitioner in your jurisdiction) before filing or acting upon.
+This skill and its outputs are provided for informational and computational purposes only and do not constitute tax, legal, or financial advice. Open Accountants and its contributors accept no liability for any errors, omissions, or outcomes arising from the use of this skill. All outputs must be reviewed and signed off by a qualified professional (such as a CPA, EA, tax attorney, or equivalent licensed practitioner in your jurisdiction) before filing or acting upon.
 
 ## Sources
 
@@ -409,7 +409,7 @@ This Guide and its outputs are provided for informational and computational purp
 Not yet confirmed. **Do not use the following points for pricing, returns or advice.** Check this point with one of our partner accountants.
 
 - Product-level rates, domestic zero rates and special rates for regions need the national rule. The table in Step 2 shows only which rates exist.
-- Intrastat, SAF-T, national e-invoice dates, VAT groups, capital-goods adjustment periods, special invoices and national return and payment dates come from the country Guide.
+- Intrastat, SAF-T, national e-invoice dates, VAT groups, capital-goods adjustment periods, special invoices and national return and payment dates come from the country skill.
 - Whether each state has extended its own Article 199a reverse charge beyond 31 December 2026.
 - The detailed conditions of the changes from 1 July 2028 and each state's law on them. Step 8 gives the dates and main conditions.
 - Rate changes after July 2026 outside Hungary and the Czech Republic, including any temporary 0% rates in Cyprus.
