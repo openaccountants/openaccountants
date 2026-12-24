@@ -75,12 +75,12 @@ Standard rates only. Refer special rates, refunds and payroll spanning a rate ch
 
 ## Boundary and exception table
 
+**Example with assumed rates.** These rates are assumed to show the rule. They are not figures from the linked pages. If the home rate is 1.7% and the work nonresident rate is 1.0%, withhold 1.7%, and all of it is credited on the home return. If the home rate is 1.0% and the work nonresident rate is 2.0%, withhold 2.0%, and the home return credits only 1.0%. Sources for the rule: [DCED, withhold the higher rate](https://dced.pa.gov/local-government/local-income-tax-information/local-withholding-tax-faqs/) and [annual return, line 10, credit limit](https://dced.pa.gov/download/gclgs-32-1-2014f-pdf/?wpdmdl=57777).
+
 | Situation | Rule | Source |
 | --- | --- | --- |
 | Out-of-state home, ordinary PA work | Resident PSD 880000 and resident rate 0%. Apply worksite nonresident EIT and check LST separately | [DCED](https://dced.pa.gov/local-government/local-income-tax-information/local-withholding-tax-faqs/) |
 | PA resident physically works only outside PA for an out-of-state employer | DCED does not require this employer to complete the Residency Certification Form or withhold local EIT. Courtesy withholding is optional. Otherwise the employee handles quarterly estimates with the home collector | [DCED](https://dced.pa.gov/local-government/local-income-tax-information/local-withholding-tax-faqs/) |
-| Home rate 1.7%, work nonresident rate 1.0% | Withhold 1.7%. All of it is credited on the home return | [DCED](https://dced.pa.gov/local-government/local-income-tax-information/local-withholding-tax-faqs/); [annual return, line 10](https://dced.pa.gov/download/gclgs-32-1-2014f-pdf/?wpdmdl=57777) |
-| Home rate 1.0%, work nonresident rate 2.0% | Withhold 2.0%. The home return credits only 1.0% | [DCED](https://dced.pa.gov/local-government/local-income-tax-information/local-withholding-tax-faqs/); [annual return, line 10](https://dced.pa.gov/download/gclgs-32-1-2014f-pdf/?wpdmdl=57777) |
 | All tax was withheld by the employer | Still file the annual return | [Annual return, A.1](https://dced.pa.gov/download/gclgs-32-1-2014f-pdf/?wpdmdl=57777) |
 | Business loss and W-2 wages | No offset. Tax the full wages | [Annual return, lines 5 and 6](https://dced.pa.gov/download/gclgs-32-1-2014f-pdf/?wpdmdl=57777) |
 | Active duty military pay, clergy housing allowance, interest and dividends | Not taxable | [Annual return, line 1](https://dced.pa.gov/download/gclgs-32-1-2014f-pdf/?wpdmdl=57777) |
