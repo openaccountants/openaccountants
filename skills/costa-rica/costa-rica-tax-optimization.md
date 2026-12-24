@@ -12,7 +12,7 @@ description: >
 version: "1.2"
 jurisdiction: CR
 tax_year: 2026
-last_updated: 2026-12-22
+last_updated: 2026-12-24
 category: tax-optimization
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
@@ -48,9 +48,9 @@ The general limit is six people working in the business, regardless of contract 
 
 **Concurrent employers.** If the worker receives covered pay from several payers at the same time, even for part of a month, notify one payer. That payer must combine the income and apply the allowance and eligible credits only once. If the worker fails to notify a payer, the tax authority may assess the tax due. To claim family credits, the worker must give the employer a Civil Registry or notarial certificate showing marital status and the number of registered children as applicable, plus proof of the qualifying conditions. [Decree articles 25, 58 and 61](https://www.imprentanacional.go.cr/pub/2021/12/17/ALCA257_17_12_2021.pdf#page=67)
 
-**Family credits.** Individuals cannot deduct family credits against simplified-regime tax under [article 14](https://www.imprentanacional.go.cr/pub/2023/02/02/COMP_02_02_2023.pdf#page=8). For eligible business taxpayers in the general regime, apply the annual credit after calculating the tax and subtracting any applicable enterprise reduction. Where both spouses are taxpayers, only one may claim the credits. Verify eligibility and previous use before deducting anything, and leave any claim for a student aged 25 out of the result until eligibility is confirmed. [Decree 43198-H, art. 25](https://www.imprentanacional.go.cr/pub/2021/12/17/ALCA257_17_12_2021.pdf#page=34).
+**Family credits.** Individuals cannot deduct family credits against simplified-regime tax under [article 14](https://www.imprentanacional.go.cr/pub/2023/02/02/COMP_02_02_2023.pdf#page=8). For eligible business taxpayers in the general regime, apply the annual credit after calculating the tax and subtracting any applicable enterprise reduction. Where both spouses are taxpayers, only one may claim the credits. Verify eligibility and previous use before deducting anything, and leave any claim for a student aged 25 out of the result until eligibility is confirmed. Check this point with one of our partner accountants. [Decree 43198-H, art. 25](https://www.imprentanacional.go.cr/pub/2021/12/17/ALCA257_17_12_2021.pdf#page=34).
 
-**Micro and small enterprises.** Check general profits tax registration and qualifying micro or small enterprise status. For companies, first check the gross income ceiling. Hacienda names MEIC or MAG on page one and lists both on page two. If only one registration is shown, confirm eligibility before using the relief. Hacienda counts the first operating year from tax registration. If registration and operations began in different years, verify the start year before applying the schedule. For a qualifying business, the share of the calculated profits tax payable is 0% in years one to three, 25% in years four and five and 50% in year six. Apply those percentages to tax, never directly to profit. Check transition cases and any proposed combination with other regimes separately. [Hacienda, benefits under article 15(b) and (c)](https://www.hacienda.go.cr/docs/BeneficiosPymes1.pdf). Under [article 23(b)](https://www.imprentanacional.go.cr/pub/2021/12/17/ALCA257_17_12_2021.pdf), the authority may challenge artificial splitting to obtain the corporate benefit improperly. Do not assume automatic aggregation or penalties.
+**Micro and small enterprises.** Check general profits tax registration and qualifying micro or small enterprise status. For companies, first check the gross income ceiling. Hacienda names MEIC or MAG on page one and lists both on page two. If only one registration is shown, confirm eligibility before using the relief. Hacienda counts the first operating year from tax registration. If registration and operations began in different years, verify the start year before applying the schedule. For a qualifying business, the share of the calculated profits tax payable is 0% in years one to three, 25% in years four and five and 50% in year six. Apply those percentages to tax, never directly to profit. Check transition cases and any proposed combination with other regimes separately. [Hacienda, benefits under article 15(b) and (c)](https://www.hacienda.go.cr/docs/BeneficiosPymes1.pdf). Under [article 23(b)](https://www.imprentanacional.go.cr/pub/2021/12/17/ALCA257_17_12_2021.pdf), the authority may challenge artificial splitting to obtain the corporate benefit improperly. It may also impose the administrative and criminal penalties that apply. Neither aggregation nor a penalty is automatic. The same article still prints an older relief of 100%, 75% and 50% off the tax over three years. Do not mix it with the six-year scale above.
 
 ## Rates, bands and thresholds
 
@@ -63,7 +63,7 @@ Apply each rate only to the part of the relevant base in that band. The amounts 
 | 2027 base | Marginal rates and limits | Official source |
 | --- | --- | --- |
 | Annual taxable income of an individual in business, with no salary or pension | Untaxed through 6,278,000. Then 10% through 8,375,000, 15% through 10,471,000, 20% through 20,987,000 and 25% above that. | [Article 2](https://www.imprentanacional.go.cr/pub/2026/12/21/ALCA173_21_12_2026.pdf) |
-| Annual net income of a qualifying company with gross income **at or below 119,829,000** | 5% through 5,652,000, 10% through 8,479,000, 15% through 11,305,000 and 20% above that. If gross income exceeds the ceiling, stop using this table and verify the general rate separately. | [Article 1](https://www.imprentanacional.go.cr/pub/2026/12/21/ALCA173_21_12_2026.pdf) |
+| Annual net income of a qualifying company with gross income **at or below 119,829,000** | 5% through 5,652,000, 10% through 8,479,000, 15% through 11,305,000 and 20% above that. If gross income exceeds the ceiling, stop using this table and use the general rate below. | [Article 1](https://www.imprentanacional.go.cr/pub/2026/12/21/ALCA173_21_12_2026.pdf) |
 | Covered salary or pension, monthly | Untaxed through 923,000. Then 10% through 1,354,000, 15% through 2,377,000, 20% through 4,753,000 and 25% above that. | [Article 3](https://www.imprentanacional.go.cr/pub/2026/12/21/ALCA173_21_12_2026.pdf) |
 | Family credits after calculating tax, subject to eligibility | Annual business credit of 20,640 per qualifying child and 31,200 for a qualifying spouse. The corresponding monthly credits are 1,720 and 2,600. Check prior use before allowing any credit. | [Articles 2 and 4](https://www.imprentanacional.go.cr/pub/2026/12/21/ALCA173_21_12_2026.pdf) |
 
@@ -79,13 +79,25 @@ For comparison, take the same CRC 15,000,000 annual net income as in the 2026 ex
 | Gross income ceiling for the small table | CRC 119,174,000 | same |
 | Family credits, annual, general regime only | CRC 20,520 per child, CRC 31,080 spouse | same |
 
+**General company rate, above the gross income ceiling.** Once gross income passes the ceiling (CRC 119,174,000 for 2026, CRC 119,829,000 for 2027), the small-company table no longer applies and **30%** applies to all net taxable income, with no blended calculation. [Decree 43198-H, article 23(a)](https://www.imprentanacional.go.cr/pub/2021/12/17/ALCA257_17_12_2021.pdf#page=31) sets the rate. The decree prints an older ceiling of CRC 106,000,000, so do not use that amount. The current text of Law 7092 article 15(a) was not confirmed for this version. Check this point with one of our partner accountants before filing above the ceiling. See [company method](costa-rica-corporate-income-tax.md).
+
 ## The base
 
-Apply each marginal bracket to annual net business income. For individuals subtract only eligible credits. For a company test gross income first. For 2026, the small table is unavailable above CRC 119,174,000. For 2027, use the new ceiling above. Keep the general rate on hold and check dividend withholding separately.
+Apply each marginal bracket to annual net business income. For individuals subtract only eligible credits. For a company test gross income first. For 2026, the small table is unavailable above CRC 119,174,000. For 2027, use the new ceiling above. Above the ceiling use the general company rate stated above. Check dividend withholding separately.
 
 ## Deadlines and filing
 
-For 2025, individuals filed form 101 and legal persons form 102 through TRIBU-CR OVi. Filing and payment were due 16 March 2026 (CP-11-2026). For the ordinary year ending 31 December 2026, the filing and payment rule gives **15 March 2027** (two months and 15 calendar days after closing). Confirm any special period or extension separately. [Hacienda, filing and payment](https://www.hacienda.go.cr/docs/GeneralidsImpuestoUtilidades.pdf).
+For 2025, individuals filed form 101 and legal persons form 102 through TRIBU-CR OVi. Filing and payment were due 16 March 2026 (CP-11-2026). For the ordinary year ending 31 December 2026, the filing and payment rule gives **15 March 2027** (two months and 15 calendar days after closing). Confirm any special period or extension separately. [Decree 43198-H, article 28](https://www.imprentanacional.go.cr/pub/2021/12/17/ALCA257_17_12_2021.pdf).
+
+**Advance payments during the year.** Profits taxpayers must pay part of the tax in advance (pagos parciales). Do not wait for the March return.
+
+- **Base.** Use the tax determined for the previous year or the average of the last three tax periods, whichever is higher. A taxpayer with fewer returns uses those already filed.
+- **Amount.** 75% of that base, split into three equal instalments.
+- **Dates.** The last business day of June, September and December for the ordinary calendar year. The third instalment for 2026 therefore falls on the last business day of December 2026. An approved special period has its own months.
+- **Late or missed instalments** bear interest, even though the annual return is not yet due.
+- **At year end** deduct the instalments paid from the annual tax and pay the balance with the return.
+
+Sources: [Law 7092 article 22 and Tax Code article 57, reproduced as current text in opinion PGR-OJ-122-2024](https://www.pgrweb.go.cr/DOCS/DICTAMENES/1/P/J/2020-2029/2020-2024/2024/16EA96.HTML); [Decree 43198-H, article 26(a) and Transitional Provision I, point 2](https://www.imprentanacional.go.cr/pub/2021/12/17/ALCA257_17_12_2021.pdf) for the June, September and December dates, which replace the older months printed in article 22; [Resolution on special periods, article 5](https://www.imprentanacional.go.cr/pub/2025/07/24/ALCA93_24_07_2025.pdf). A bill printed in the same Gazette of July 2025 proposes changes to article 22, including for new businesses. Its outcome was not checked. For a first year of activity, or a reduced instalment: Check this point with one of our partner accountants.
 
 **Choosing the return.** Check the taxpayer’s registered activity in TRIBU-CR. [Hacienda’s form directory](https://www.hacienda.go.cr/docs/a_1NuevaCodificacionDeDeclaracionesEnTRIBU-CR-Consolidado_PP_PJ_PF.pdf) lists annual profits forms 101 for individuals and 102 for companies. For simplified profits tax, the quarterly forms are 104 for individuals and 105 for companies. Confirm eligibility and the form offered for the period before filing.
 
@@ -115,7 +127,7 @@ For 2025, individuals filed form 101 and legal persons form 102 through TRIBU-CR
 
 ## Penalties and interest
 
-For 2026 a late self-assessment attracts half a salario base (CRC 231,100) before reductions. Late payment incurs 1% per month or fraction on unpaid tax, capped at 20%, without reduction. Do not apply 2026 fine amounts to a 2027 default. Keep source records and do not split a business artificially.
+For 2026 a late self-assessment attracts half a salario base (CRC 231,100) before reductions. If the taxpayer files before the tax authority acts, the penalty falls by 75% to CRC 57,775. If the taxpayer also self-assesses and pays the penalty at the same time, it falls by 80% to CRC 46,220. Late payment incurs 1% per month or fraction on unpaid tax, capped at 20%, without reduction. Do not apply 2026 fine amounts to a 2027 default. Advance payments paid late bear interest separately. Keep source records and do not split a business artificially.
 
 ## Cross-border points
 
@@ -123,7 +135,7 @@ For 2026 a late self-assessment attracts half a salario base (CRC 231,100) befor
 
 Where withholding under article 59 of Law 7092 applies, [article 73 of Decree 43198-H](https://www.imprentanacional.go.cr/pub/2021/12/17/ALCA257_17_12_2021.pdf#page=72) treats it as final for that beneficiary income. The withholding agent deposits it with an authorised collector using the authorised form within the first 15 calendar days of the month after withholding. Check the filing calendar separately. Hold the actual liability, applicable rate, any exemption and treaty treatment for review.
 
-Check where the service was performed, property located or capital used. A foreign client or account alone does not establish foreign source. Hold foreign passive income, cross-border distribution tax, outbound remittance tax and treaty outcomes until their separate rules are verified. [Hacienda, source rules](https://www.hacienda.go.cr/docs/GeneralidsImpuestoUtilidades.pdf).
+Check where the service was performed, property located or capital used. A foreign client or account alone does not establish foreign source. Hold foreign passive income, cross-border distribution tax, outbound remittance tax and treaty outcomes until their separate rules are verified. [Law 9635, amending Law 7092 article 1](https://www.imprentanacional.go.cr/pub/2018/12/04/ALCA202_04_12_2018.pdf), defines Costa Rican source income as income generated in the national territory from services performed, property located or capital used.
 
 ## Two worked examples that recompute
 
@@ -149,7 +161,7 @@ expected:
 
 ### Example 2: the CRC 119,174,000 gross income cliff
 
-A company with CRC 20,000,000 of net income pays CRC 2,735,150 on the small table if gross income stays at or below CRC 119,174,000. One colón more removes access to that table. **Conditional comparison only.** At an assumed 30% on all CRC 20,000,000 the result would be CRC 6,000,000, a difference of CRC 3,264,850. The general rate is on source hold. Do not use this illustration to file or recommend a structure.
+A company with CRC 20,000,000 of net income pays CRC 2,735,150 on the small table if gross income stays at or below CRC 119,174,000. One colón more removes access to that table. At the general 30% rate on all CRC 20,000,000 the tax is CRC 6,000,000, which is CRC 3,264,850 more. Read the general rate note above before relying on this. Watch gross income near the ceiling and do not split the business artificially to stay under it.
 
 ```oa-check
 name: CR 2026 small company table at renta neta 20 million
@@ -191,12 +203,13 @@ expected:
 | Hacienda, TRIBU-CR salary and remittance codes on pp. 3–5 | https://www.hacienda.go.cr/docs/a_1NuevaCodificacionDeDeclaracionesEnTRIBU-CR-Consolidado_PP_PJ_PF.pdf | 2026-12-21 |
 | Hacienda, Aplicación TRIBU-CR of 24 August 2026, pp. 17–18, withholding certificate and declarations | https://www.hacienda.go.cr/docs/GuiaAplicacionTRIBU-CR.pdf | 2026-12-20 |
 | Hacienda, CP-68-2026 of 25 November 2026, preparer details and first periods | https://www.hacienda.go.cr/docs/CP_68_2026.pdf#page=1 | 2026-12-20 |
-| Hacienda, ordinary source, taxable base, filing and payment period | https://www.hacienda.go.cr/docs/GeneralidsImpuestoUtilidades.pdf | 2026-12-19 |
+| Decree 43198-H, arts. 23, 26(a), 28 and Transitional Provision I point 2, general rate, splitting, advance payments, filing and payment period | https://www.imprentanacional.go.cr/pub/2021/12/17/ALCA257_17_12_2021.pdf | 2026-12-24 |
+| Law 9635, Title II, amending Law 7092 arts. 1, 15(b) and 24, source rule, company bands and deductions from tax | https://www.imprentanacional.go.cr/pub/2018/12/04/ALCA202_04_12_2018.pdf | 2026-12-24 |
+| Attorney General’s Office, opinion PGR-OJ-122-2024 of 14 October 2024, text of Law 7092 art. 22 and Tax Code art. 57 | https://www.pgrweb.go.cr/DOCS/DICTAMENES/1/P/J/2020-2029/2020-2024/2024/16EA96.HTML | 2026-12-24 |
+| Gazette supplement 93 of 24 July 2025, resolution on special tax periods, art. 5, advance payments | https://www.imprentanacional.go.cr/pub/2025/07/24/ALCA93_24_07_2025.pdf | 2026-12-24 |
 | Hacienda, questions 4–5, salary overlap only. Earlier examples do not establish current deduction eligibility | https://www.hacienda.go.cr/docs/ElementosAConsiderarEnLaDeclaracion.pdf | 2026-12-19 |
 | Read for Hacienda, Tramos del impuesto sobre la renta 2026: lucrative activity and small legal person tables, credits | https://www.hacienda.go.cr/docs/TramosRenta2026.pdf | 2026-11-14 |
 | Read for Hacienda notice CP-11-2026: forms and the 16 March 2026 deadline | https://www.hacienda.go.cr/docs/CP11-2026.pdf | 2026-11-14 |
 | Read for Hacienda, Infracciones y sanciones administrativas mas relevantes (2026) | https://www.hacienda.go.cr/docs/InfraccionesYSancionesAdministrativasMasRelevantes.pdf | 2026-11-14 |
 
-**Above the small-company ceiling.** [Decree 43198-H, art. 23(a)](https://www.imprentanacional.go.cr/pub/2021/12/17/ALCA257_17_12_2021.pdf#page=31) prescribes a 30% rate on all net taxable income when gross income exceeds the ceiling and provides for annual updates to the monetary thresholds. The [2026 table](https://www.hacienda.go.cr/docs/TramosRenta2026.pdf) puts the inclusive small-company ceiling at CRC 119,174,000. Do not use the historical amount in the decree. Keep above-ceiling calculations conditional until the current statutory rate is confirmed. See [company method](costa-rica-corporate-income-tax.md).
-
-Not yet confirmed: the treatment of distributions outside the domestic dividend rules above, transitions into enterprise relief and full simplified-regime eligibility. Do not assume a universal 15% distribution rate or elect the simplified regime solely because the premises and asset tests are met. The former CRC 10,104,000 personal threshold is unusable for 2026. Use CRC 6,244,000 for the standalone 2026 annual business table.
+Not yet confirmed: the treatment of distributions outside the domestic dividend rules above; transitions into enterprise relief or its combination with other regimes; full simplified-regime eligibility; the liability and rate for payments abroad; foreign passive income; treaty outcomes. For each of these: Check this point with one of our partner accountants. Do not assume a universal 15% distribution rate or elect the simplified regime solely because the premises and asset tests are met. The former CRC 10,104,000 personal threshold is unusable for 2026. Use CRC 6,244,000 for the standalone 2026 annual business table.
