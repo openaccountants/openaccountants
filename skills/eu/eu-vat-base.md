@@ -1,9 +1,9 @@
 ---
 name: eu-vat-base
-description: "EU VAT workflow for 2026 and related 2027 deadlines. Check territory, VAT status, place, liability, rates, input recovery, invoicing, cross-border goods and services, OSS, IOSS and SME exemptions with the relevant national Guide. Companion reference eu-vat-directive."
+description: "EU VAT workflow for 2026, related 2027 deadlines and the changes from 1 January 2027. Covers territory, VAT status, place, liability, the 2026 rate table for all 27 Member States, input recovery, invoicing, cross-border goods and services, triangulation, call-off stock, OSS, IOSS, SME exemptions and the ViDA timetable to 2035. Do not use this Guide alone. Always load the country VAT Guide with it, such as ie-vat-return or germany-vat-return, and follow the country Guide on national rules. Companion reference eu-vat-directive."
 jurisdiction: EU
 tax_year: 2026
-last_updated: 2026-12-19
+last_updated: 2026-12-24
 version: 2.4
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
@@ -15,7 +15,7 @@ type: situation-rules
 
 ## Scope
 
-Use this workflow for 2026 transactions with the relevant country Guide, such as `ie-vat-return` or `germany-vat-return`. Use `eu-vat-directive` for the common rules. Check national implementation and derogations before relying on any result. The 2027 dates below cover filings for 2026 and a specific Swedish transition. They do not carry the full 2026 rule set into 2027.
+Use this workflow for 2026 transactions with the relevant country Guide, such as `ie-vat-return` or `germany-vat-return`. Use `eu-vat-directive` for the common rules. Check national implementation and derogations before relying on any result. The 2027 dates below cover filings for 2026, a specific Swedish transition and the changes listed in Step 8. They do not carry the full 2026 rule set into 2027. Where this Guide and the country Guide conflict on a national rule, follow the country Guide.
 
 Contributed by Open Accounting Skills Registry.
 
@@ -25,11 +25,14 @@ Establish supplier and customer locations and fixed establishments, customer sta
 
 ## The method, step by step
 
+**How firm each rule is.** The Directive rules below apply in every Member State unless a derogation exists. Where the text says Member States may choose, set or permit something, the country Guide decides. Intrastat, SAF-T, national e-invoice dates, VAT groups and capital-goods adjustment periods are outside this Guide.
+
 Work out the place of supply before deciding who accounts for VAT. Record the supply, the acquisition or import, and the deduction separately. For national options obtain the rule in force on the transaction date.
 
 ### Step 0. Check jurisdiction
 
 - The 27 Member States are Austria, Belgium, Bulgaria, Croatia, Cyprus, Czech Republic, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Ireland, Italy, Latvia, Lithuania, Luxembourg, Malta, Netherlands, Poland, Portugal, Romania, Slovakia, Slovenia, Spain and Sweden ([EU country list](https://european-union.europa.eu/principles-countries-history/eu-countries_en)). EU membership alone does not establish VAT territory.
+- A VAT number starts with the two-letter ISO country code of the state that issued it, shown in the Step 2 table. Greece may use EL. Northern Ireland uses XI ([Article 215](https://publications.europa.eu/resource/cellar/03c42d77-512a-11f0-a9d0-01aa75ed71a1.0007.02/DOC_1)).
 - The UK is outside the EU. Northern Ireland remains within the EU VAT regime for goods, but not services. Preserve that distinction for goods movements ([Revenue, postponed accounting](https://www.revenue.ie/en/tax-professionals/tdm/value-added-tax/part07-provisions-relating-to-imports-exports/postponed-accounting.pdf)). Norway, Switzerland, Iceland, USA, Canada, Australia and UAE are not Member States.
 - Article 6 excludes Mount Athos, Canary Islands, the specified French territories under TFEU Articles 349/355(1), Åland Islands, Channel Islands, Campione d'Italia, Italian waters of Lake Lugano, Heligoland, Büsingen, Ceuta, Melilla and Livigno. Check third-territory treatment before classifying a movement ([Articles 5–6](https://eur-lex.europa.eu/eli/dir/2006/112/2025-04-14/eng)).
 
@@ -56,20 +59,92 @@ Use these limits to check national choices. The [Commission overview](https://ta
 | Electronic services | Article 98(3) excludes reduced rates/exemptions except Annex III points (6), (7), (8), (13). | [VAT Directive](https://eur-lex.europa.eu/eli/dir/2006/112/2025-04-14/eng) |
 | Acquisition/import rate | Like domestic goods under Article 94(1)–(2). Article 94(3) permits a reduced import rate for specified art, collectors' items and antiques despite a domestic standard rate. | [VAT Directive](https://eur-lex.europa.eu/eli/dir/2006/112/2025-04-14/eng) |
 
-For the country table, record the country and region, product, supply date, exemption basis, applicable rate and national provision. Keep standard, reduced, super-reduced, domestic zero and parking treatments separate. Do not price a transaction from an old country table. The national examples below have narrower coverage.
+For the country table, record the country and region, product, supply date, exemption basis, applicable rate and national provision. Keep standard, reduced, super-reduced, domestic zero and parking treatments separate. The table shows which rates exist, not which rate a product takes. Get the product's rate from the country Guide.
+
+### 2026 rate table for all Member States
+
+These are the main rates in force on 24 December 2026. They come from the EU rate page and the Commission's Taxes in Europe Database (TEDB), read through its public web service.
+
+| Country | Code | Standard | Reduced 1 | Reduced 2 | Below 5% | Parking (12% or more) | Official source |
+|---|---|---|---|---|---|---|---|
+| Austria | AT | 20% | 10% | 13% | 4.9% (food in Annex 3 to §10 of the Austrian VAT Act, from 1 July 2026) | 13% | [EU rate page](https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm) and [TEDB](https://ec.europa.eu/taxation_customs/tedb/ws/VatRetrievalService.wsdl) for 4.9% |
+| Belgium | BE | 21% | 6% | 12% | none | 12% | [EU rate page](https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm) |
+| Bulgaria | BG | 20% | 9% | none | none | none | [EU rate page](https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm) |
+| Croatia | HR | 25% | 5% | 13% | none | none | [EU rate page](https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm) |
+| Cyprus | CY | 19% | 5% | 9% | 3% | none | [EU rate page](https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm) |
+| Czech Republic | CZ | 21% | 12% | none | none | none | [EU rate page](https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm) |
+| Denmark | DK | 25% | none | none | none | none | [EU rate page](https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm) |
+| Estonia | EE | 24% | 9% | 13% | none | none | [EU rate page](https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm) and [TEDB](https://ec.europa.eu/taxation_customs/tedb/ws/VatRetrievalService.wsdl) for 13% |
+| Finland | FI | 25.5% | 10% | 13.5% | none | none | [EU rate page](https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm) |
+| France | FR | 20% | 5.5% | 10% | 2.1% | none | [EU rate page](https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm) |
+| Germany | DE | 19% | 7% | none | none | none | [EU rate page](https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm) |
+| Greece | GR (EL in VAT numbers) | 24% | 6% | 13% | 4% (certain renovation work for people with disabilities) | 13% | [EU rate page](https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm) and [TEDB](https://ec.europa.eu/taxation_customs/tedb/ws/VatRetrievalService.wsdl) for the parking rate |
+| Hungary | HU | 27% | 5% | 18% | none | none | [EU rate page](https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm) |
+| Ireland | IE | 23% | 9% | 13.5% | 4.8% (livestock) | none | [EU rate page](https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm) and [Irish VAT Act §46](https://revisedacts.lawreform.ie/eli/2010/act/31/section/46/revised/en/html) for 4.8% |
+| Italy | IT | 22% | 5% | 10% | 4% | none | [EU rate page](https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm) |
+| Latvia | LV | 21% | 5% | 12% | none | none | [EU rate page](https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm) |
+| Lithuania | LT | 21% | 5% | 12% | none | none | [EU rate page](https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm) |
+| Luxembourg | LU | 17% | 8% | none | 3% | 14% | [EU rate page](https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm) |
+| Malta | MT | 18% | 5% | 7% | none | 12% | [EU rate page](https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm) |
+| Netherlands | NL | 21% | 9% | none | none | none | [EU rate page](https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm) |
+| Poland | PL | 23% | 5% | 8% | none | none | [EU rate page](https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm) |
+| Portugal | PT | 23% | 6% | 13% | none | 13% | [EU rate page](https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm) |
+| Romania | RO | 21% | 11% | none | none | none | [EU rate page](https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm) |
+| Slovakia | SK | 23% | 5% | 19% | none | none | [EU rate page](https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm) |
+| Slovenia | SI | 22% | 5% | 9.5% | none | none | [EU rate page](https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm) |
+| Spain | ES | 21% | 10% | none | 4% | none | [EU rate page](https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm) |
+| Sweden | SE | 25% | 6% | 12% | none | none | [EU rate page](https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm) |
+
+- **Zero rates.** Exports are exempt with a right to deduct, which works like a 0% rate ([Articles 146 and 169(b)](https://publications.europa.eu/resource/cellar/03c42d77-512a-11f0-a9d0-01aa75ed71a1.0007.02/DOC_1)). So are qualifying intra-Community supplies (Article 138). The exporter must send the goods out of the EU, or a customer not established in that state must do so. Domestic zero rates are national. The EU rate page lists a 0% rate for the Czech Republic and Denmark, and TEDB lists zero-rated or exempt products in several other states. Check the product in the country Guide.
+- **Regions.** TEDB lists 19% for Jungholz and Mittelberg in Austria, 17% for Lesvos, Kos, Samos, Chios, Leros and other Aegean islands in Greece, and special rates of 16% for the Azores and 22% for Madeira in Portugal. In Corsica it lists 0.9%, 2.1%, 10% and 13% for set products. In Martinique, Guadeloupe and Réunion the standard rate is 8.5%, but these territories and the Canary Islands are outside the EU VAT area under Article 6 ([TEDB](https://ec.europa.eu/taxation_customs/tedb/ws/VatRetrievalService.wsdl)).
+
+**Rate changes since 2024.** Use the rate in force on the date of supply. TEDB shows the old rate on the day before each date and the new rate on the date itself ([TEDB](https://ec.europa.eu/taxation_customs/tedb/ws/VatRetrievalService.wsdl)).
+
+| Country | Change | From |
+|---|---|---|
+| Luxembourg | Standard rate from 16% to 17%, parking rate from 13% to 14% | 1 January 2024 |
+| Finland | Standard rate from 24% to 25.5% | 1 September 2024 |
+| Estonia | Accommodation from 9% to 13% | 1 January 2025 |
+| Slovakia | Standard rate from 20% to 23%, reduced rates now 5% and 19% | 1 January 2025 |
+| Estonia | Standard rate from 22% to 24% | 1 July 2025 |
+| Romania | Standard rate from 19% to 21%, reduced rates of 5% and 9% replaced by 11% | 1 August 2025 |
+| Finland | 14% reduced rate becomes 13.5% | 1 January 2026 |
+| Lithuania | 9% rate becomes 12%, for example for hotel accommodation and domestic passenger transport | 1 January 2026 |
+| Netherlands | Short stays from 9% to 21%, except camping, which stays at 9% ([Dutch tax authority](https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/btw-logies)) | 1 January 2026 |
+| Belgium | Hotel accommodation from 6% to 12% | 1 March 2026 |
+| Sweden | Food from 12% to 6% | 1 April 2026 |
+| Ireland | Restaurant food and hairdressing from 13.5% to 9% | 1 July 2026 |
+| Austria | 4.9% rate for listed foods | 1 July 2026 |
 
 ### Step 3. Match intra-Community movements and reporting
 
 - An acquisition is obtaining the right to dispose as owner of movable tangible goods transported between Member States (Article 20). For ordinary goods, test Article 2(1)(b)(i) for a purchaser acting as a taxable person or non-taxable legal person. The vendor must act as a taxable person outside the SME exemption and the supply must fall outside Articles 33 and 36. Article 3 exclusions and Article 4 margin-scheme exclusions prevent an automatic charge merely because goods cross a border. New means of transport and excise goods have separate Article 2 rules. [Articles 2–4, 20](https://eur-lex.europa.eu/eli/dir/2006/112/2025-04-14/eng).
-- Acquisition place is where transport ends. Using another Member State's VAT number can also trigger Article 41 taxation there until destination taxation is established. The Article 42 triangulation exception has separate conditions. The person making a taxable acquisition is liable under Article 200. [Articles 40–42, 200](https://eur-lex.europa.eu/eli/dir/2006/112/2025-04-14/eng).
+- Acquisition place is where transport ends. Using another Member State's VAT number can also trigger Article 41 taxation there until destination taxation is established. The Article 42 triangulation exception is set out below. The person making a taxable acquisition is liable under Article 200. [Articles 40–42, 200](https://eur-lex.europa.eu/eli/dir/2006/112/2025-04-14/eng).
 - Supplier exemption requires actual transport to another Member State, a qualifying customer acting there, and its VAT identification in a different Member State from dispatch communicated to the supplier. A missing/incorrect recapitulative statement defeats exemption unless duly justified to the authority. Check Article 139's SME, acquisition-exclusion and margin-scheme exceptions. [Articles 138–139](https://eur-lex.europa.eu/eli/dir/2006/112/2025-04-14/eng).
 - Self-assess at the applicable rate. Deduction is separate and limited to deductible use, exclusions and formalities. For an acquisition, Article 178(c) requires the return information and invoice. Equal output/input VAT and a zero net amount arise only with full deduction. [Articles 94, 168(c), 173, 176, 178](https://eur-lex.europa.eu/eli/dir/2006/112/2025-04-14/eng).
-- For an ordinary taxable acquisition, the buyer accounts for VAT when the invoice is issued or, if none has been issued by the Article 222 deadline, when that deadline expires. The invoice for the qualifying supply is due by the fifteenth day of the month after the chargeable event. Refer supplier chargeability separately. [Articles 69 and 222](https://eur-lex.europa.eu/eli/dir/2006/112/2025-04-14/eng).
+- For an ordinary taxable acquisition, the buyer accounts for VAT when the invoice is issued or, if none has been issued by the Article 222 deadline, when that deadline expires. The invoice for the qualifying supply is due by the fifteenth day of the month after the chargeable event. The supplier's tax point for the exempt supply follows the same rule: the invoice date, or the Article 222 deadline if no invoice has been issued by then. [Articles 69 and 222](https://eur-lex.europa.eu/eli/dir/2006/112/2025-04-14/eng). [Article 67](https://publications.europa.eu/resource/cellar/03c42d77-512a-11f0-a9d0-01aa75ed71a1.0007.02/DOC_1).
 - Article 45a's rebuttable transport presumption needs two non-contradictory transport items, or one transport item plus a qualifying insurance/bank, official-arrival or destination-warehouse item. Issuers must be independent of each other, vendor and acquirer. Where the acquirer arranges transport, also obtain its statement with all Article 45a(1)(b)(i) particulars by the tenth day of the following month. The authority may rebut the presumption. Failure of the presumption is not automatically proof that transport did not occur. [Regulation 282/2011, Article 45a](https://eur-lex.europa.eu/eli/reg_impl/2011/282/2025-04-14/eng).
 
 **Chains and call-off stock.** For successive supplies of the same goods moving directly from A to C across Member States, first identify who arranged transport. If B is the intermediary supplier arranging it directly or through an agent, attribute transport to A’s supply to B unless B gave A a VAT number issued by the dispatch state. In that case attribute it to B’s supply to C. Test exemption separately. Article 14a platform transactions are excluded from this chain rule. [Articles 36a and 36b](https://publications.europa.eu/resource/cellar/03c42d77-512a-11f0-a9d0-01aa75ed71a1.0007.02/DOC_1)
 
-For goods sent to stock for a known customer, keep the agreement, customer VAT number, register, movement and drawdown dates, returns and substitutions. Refer Article 17a eligibility before treating the transfer as call-off stock.
+**Triangulation.** A sells to B, B resells to C, and the goods go straight from A's state to C's state. B pays no acquisition VAT in C's state when all of these hold ([Article 141](https://publications.europa.eu/resource/cellar/03c42d77-512a-11f0-a9d0-01aa75ed71a1.0007.02/DOC_1)):
+
+1. B is not established in C's state but is VAT registered in another Member State.
+2. B buys the goods to resell them in C's state.
+3. The goods go straight to C from a Member State other than the one where B is VAT registered.
+4. C is a business or a non-taxable legal person with a VAT number in its own state.
+5. C is named as the person who must pay the VAT on B's sale.
+
+C then pays the VAT on B's sale, if B's invoice meets the invoice rules ([Article 197](https://publications.europa.eu/resource/cellar/03c42d77-512a-11f0-a9d0-01aa75ed71a1.0007.02/DOC_1)). B must also show its own VAT number, C's VAT number and the total sold to C on its EC Sales List. If B does so, the Article 41 charge in the state that issued B's VAT number falls away ([Articles 42 and 265](https://publications.europa.eu/resource/cellar/03c42d77-512a-11f0-a9d0-01aa75ed71a1.0007.02/DOC_1)). If any condition fails, do not use this simplification.
+
+**Call-off stock.** Goods sent to a known customer's stock in another Member State are not treated as a supply when they move, if all of these hold ([Article 17a](https://publications.europa.eu/resource/cellar/03c42d77-512a-11f0-a9d0-01aa75ed71a1.0007.02/DOC_1)):
+
+1. The customer is entitled to take the goods under an agreement that already exists.
+2. The supplier has no business seat or fixed establishment in the state of arrival.
+3. The customer is VAT registered there, and the supplier knows its name and that VAT number when transport begins.
+4. The supplier records the move in its register and puts the customer and its VAT number on the EC Sales List.
+
+When the customer takes the goods within 12 months of arrival, the supplier makes one exempt supply and the customer makes one acquisition. If the goods are still untaken after 12 months, a taxable transfer is treated as made on the day after the 12 months end. The same happens when a condition fails, for example when the goods are sold to someone else, sent to another country, lost or destroyed. Goods returned to the state of dispatch within 12 months, and a replacement customer who meets the conditions, are not taxable transfers if the register shows them. The digital VAT package changes this scheme. For goods sent from mid-2028, Check this point with one of our partner accountants.
 
 **EC Sales List**
 
@@ -86,9 +161,9 @@ For goods sent to stock for a known customer, keep the agreement, customer VAT n
 
 - Article 44 ordinarily locates a service to a taxable person acting as such at its business establishment, or the receiving fixed establishment, with permanent address/usual residence as fallback. Article 196 makes the qualifying customer liable when the supplier is not established in that Member State. This includes non-EU suppliers and VAT-identified non-taxable legal persons. It is not supplier zero-rating. Deduction still depends on entitlement and Article 178(f) formalities. [Articles 44, 168, 178, 196](https://eur-lex.europa.eu/eli/dir/2006/112/2025-04-14/eng).
 - Software, cloud hosting, consulting, digital services, IP licences and advertising require the actual supply and contracting entity to be checked. Check the contract for AWS, Google Workspace, Microsoft 365, Notion, Slack, Stripe fees or LinkedIn ads. Payment or financial services can be exempt. A supplier's local fixed establishment counts only if it intervenes in the supply. A local VAT number alone is not an establishment. [Articles 135, 192a–196](https://eur-lex.europa.eu/eli/dir/2006/112/2025-04-14/eng). [Regulation 282/2011, Article 11(3)](https://eur-lex.europa.eu/eli/reg_impl/2011/282/2025-04-14/eng).
-- In 2026, Article 194 permits Member States to shift liability for taxable supplies by a non-established supplier to the customer. Article 199a separately permits specified fraud-prone supplies through 31 December 2026, with national conditions. Neither is a universal domestic reverse charge. [Articles 194, 199a](https://eur-lex.europa.eu/eli/dir/2006/112/2025-04-14/eng).
+- In 2026, Article 194 permits Member States to shift liability for taxable supplies by a non-established supplier to the customer. Article 199a separately permits a reverse charge on specified fraud-prone supplies, with national conditions. It was due to end on 31 December 2026 and now runs until 31 December 2030. The Council adopted the extension on 30 November 2026 ([Commission](https://taxation-customs.ec.europa.eu/news/council-extends-until-2030-vat-reverse-charge-mechanism-and-quick-reaction-mechanism-fight-vat-fraud-2026-11-30_en), [Council record](https://data.consilium.europa.eu/doc/document/ST-16648-2026-REV-1/en/pdf)). Neither is a universal domestic reverse charge. [Articles 194, 199a](https://eur-lex.europa.eu/eli/dir/2006/112/2025-04-14/eng).
 
-Check each national rule for mobile phones, integrated circuits, energy supplied to dealers and emission allowances. Pause any 2027 Article 199a conclusion until the operative EU and domestic texts for that period are established.
+Check each national rule for mobile phones, integrated circuits, energy supplied to dealers and emission allowances. For supplies from 1 January 2027, check that the national rule was extended too. The EU extension is an option for each state, not an automatic renewal.
 
 **Imported goods**
 
@@ -105,7 +180,7 @@ Identify where the goods entered the EU and whether a specified suspensive arran
 
 ### Step 6. Test the distance threshold, OSS, IOSS and SME exemption
 
-- Article 59c's EUR 10,000 total, excluding VAT, combines qualifying intra-Community distance sales of goods and cross-border B2C telecoms/broadcasting/electronic services. The supplier must be established in just one Member State or, without an establishment, have its permanent address or usual residence in just one. For goods sent from outside that state, refer the origin issue before using this relief. The customer for those services or the destination for those goods must be in another Member State, and the total must not exceed the limit in either the current or preceding calendar year. Other B2C services and imported-goods distance sales do not use this threshold. [Articles 33, 58, 59c](https://eur-lex.europa.eu/eli/dir/2006/112/2025-04-14/eng).
+- Article 59c's EUR 10,000 total, excluding VAT, combines qualifying intra-Community distance sales of goods and cross-border B2C telecoms/broadcasting/electronic services. The supplier must be established in just one Member State or, without an establishment, have its permanent address or usual residence in just one. Leave out goods sent from stock in another Member State. They are taxed where transport ends. The Commission describes this as existing practice, written into the law from 1 January 2027 ([Commission notes, section 3.2.7a](https://vat-one-stop-shop.ec.europa.eu/document/download/774b31ca-03c6-4fb1-8209-9e447aeeb1e9_en?filename=Explanatory%20Notes_revised_1Jan2027_0.pdf)). The customer for those services or the destination for those goods must be in another Member State, and the total must not exceed the limit in either the current or preceding calendar year. Other B2C services and imported-goods distance sales do not use this threshold. [Articles 33, 58, 59c](https://eur-lex.europa.eu/eli/dir/2006/112/2025-04-14/eng).
 - Destination taxation starts with the whole sale that crosses the threshold. A supplier still within the limit can elect destination treatment for at least two calendar years. At or below the threshold, apply the otherwise applicable origin rule and national treatment unless the option is used. [Article 59c](https://eur-lex.europa.eu/eli/dir/2006/112/2025-04-14/eng).
 - Union OSS covers intra-Community distance sales, specified deemed-supplier domestic goods and B2C services where the supplier is not established in the Member State of consumption. It is optional and applies to all supplies within its scope. It does not remove registration obligations for activities outside it. [Articles 369b, 369j](https://eur-lex.europa.eu/eli/dir/2006/112/2025-04-14/eng).
 - Non-Union OSS covers qualifying B2C services by suppliers with no EU business/fixed establishment. [Articles 358a, 359](https://eur-lex.europa.eu/eli/dir/2006/112/2025-04-14/eng).
@@ -125,11 +200,26 @@ For quarterly Union OSS pay by the filing deadline. For non-Union OSS pay when s
 
 ### Step 7. Filing and payment
 
-Determine the domestic return period, filing and payment dates and any interim payments from the applicable national rules. Separately check the EC Sales List, Intrastat statistical thresholds, domestic SAF-T and real-time reporting. Do not substitute an OSS return for national reporting outside its scope.
+Each Member State sets the return period at one, two or three months, or another period of up to one year. The return deadline may not be more than two months after the period ends ([Articles 250 and 252](https://publications.europa.eu/resource/cellar/03c42d77-512a-11f0-a9d0-01aa75ed71a1.0007.02/DOC_1)). The net VAT is due when the return is submitted, unless the state sets another date or requires interim payments ([Article 206](https://publications.europa.eu/resource/cellar/03c42d77-512a-11f0-a9d0-01aa75ed71a1.0007.02/DOC_1)). Take the actual period, filing date and payment date from the country Guide. Separately check the EC Sales List, Intrastat statistical thresholds, domestic SAF-T and real-time reporting. Do not substitute an OSS return for national reporting outside its scope.
 
-### Step 8. Separate ViDA commencement from the supply date
+### Step 8. Apply the ViDA changes by supply date
 
-Use Step 1 for the domestic e-invoice option. Do not apply a later change to a 2026 supply simply because it is reported in 2027. Refer later implementation dates under Sources.
+Use Step 1 for the domestic e-invoice option. Do not apply a later change to a 2026 supply simply because it is reported in 2027. The 1 January 2027 changes apply to supplies made from that date.
+
+| From | What changes | Official source |
+|---|---|---|
+| 14 April 2025 | Member States may require domestic e-invoices without asking the EU first. See Step 1. | [Commission ViDA page](https://taxation-customs.ec.europa.eu/taxation/vat/vat-digital-age-vida_en) |
+| 1 January 2027 | Only distance sales of goods sent from the supplier's own Member State count towards the EUR 10,000 limit. Sales from stock in another Member State do not count and are taxed where transport ends. | [Commission notes, 3.2.7a](https://vat-one-stop-shop.ec.europa.eu/document/download/774b31ca-03c6-4fb1-8209-9e447aeeb1e9_en?filename=Explanatory%20Notes_revised_1Jan2027_0.pdf) |
+| 1 January 2027 | A supplier that registers for Union OSS is treated as having chosen destination taxation and gives up the EUR 10,000 limit. | [Commission notes, 3.2.7a](https://vat-one-stop-shop.ec.europa.eu/document/download/774b31ca-03c6-4fb1-8209-9e447aeeb1e9_en?filename=Explanatory%20Notes_revised_1Jan2027_0.pdf) |
+| 1 January 2027 | The non-Union scheme covers consumer services in the EU to any customer, not only customers established or living in the EU. | [Commission notes, 3.1.3a](https://vat-one-stop-shop.ec.europa.eu/document/download/774b31ca-03c6-4fb1-8209-9e447aeeb1e9_en?filename=Explanatory%20Notes_revised_1Jan2027_0.pdf) |
+| 1 January 2027 to 30 June 2028 | Gas, electricity, heat and cooling energy sold to consumers in a Member State where the supplier is not established can go in Union OSS. This includes electric car charging. For car charging, VAT stays due where the car is charged. | [Commission notes, 3.2.5a](https://vat-one-stop-shop.ec.europa.eu/document/download/774b31ca-03c6-4fb1-8209-9e447aeeb1e9_en?filename=Explanatory%20Notes_revised_1Jan2027_0.pdf) and [Commission news](https://taxation-customs.ec.europa.eu/news/vat-obligations-electricity-suppliers-made-simpler-2026-12-08_en) |
+| 1 January 2027 | National tax point options under Article 66, such as cash accounting, no longer apply to sales in the Union and non-Union schemes. The general tax point rules apply. Platform sales stay taxable when payment is accepted. | [Commission notes, topic 3](https://vat-one-stop-shop.ec.europa.eu/document/download/774b31ca-03c6-4fb1-8209-9e447aeeb1e9_en?filename=Explanatory%20Notes_revised_1Jan2027_0.pdf) |
+| 1 July 2028 | Platforms for short-term accommodation and passenger transport by road account for the VAT when the underlying supplier does not. Member States may delay this until 1 January 2030. | [Commission ViDA page](https://taxation-customs.ec.europa.eu/taxation/vat/vat-digital-age-vida_en) |
+| 1 July 2028 | OSS covers more supplies, including domestic consumer sales of goods by suppliers not established in that state, and a new scheme covers transfers of own goods. The reverse charge becomes mandatory for suppliers not VAT identified in the state. | [Commission notes, 3.2.5a](https://vat-one-stop-shop.ec.europa.eu/document/download/774b31ca-03c6-4fb1-8209-9e447aeeb1e9_en?filename=Explanatory%20Notes_revised_1Jan2027_0.pdf) and [Commission ViDA page](https://taxation-customs.ec.europa.eu/taxation/vat/vat-digital-age-vida_en) |
+| 1 July 2030 | Digital reporting, based on e-invoices, applies to cross-border business sales in the EU. Irish Revenue says invoices for these sales must issue within 10 days of the supply. | [Commission ViDA page](https://taxation-customs.ec.europa.eu/taxation/vat/vat-digital-age-vida_en) and [Irish Revenue](https://www.revenue.ie/en/vat/vida-vat-modernisation/digital-age-vida.aspx) |
+| 1 January 2035 | Existing national real-time reporting systems must match the EU system by this date. | [Commission ViDA page](https://taxation-customs.ec.europa.eu/taxation/vat/vat-digital-age-vida_en) |
+
+The conditions of the 2028 and later changes, the end of the call-off stock scheme and the new import VAT liability for distance sales are not set out here. Check this point with one of our partner accountants.
 
 ## Boundary and exception table
 
@@ -154,7 +244,7 @@ A Paris hotel stay is located in France, in-person admission to a Berlin confere
 
 ### Case 1: Intra-community acquisition
 
-In 2026 a German business buys EUR 10,000 of goods from a French supplier, with a valid customer VAT number and transport to Germany. Assume ordinary standard-rated goods, both acting as taxable persons, no SME/margin or acquisition exclusion, satisfied Article 138/139 reporting and transport conditions, and full German input deduction with required documents. Supplier exemption and purchaser self-assessment then follow. The German standard rate is 19% ([Berlin tax administration, UStG §12(1)](https://service.berlin.de/dienstleistung/324715/)).
+In 2026 a German business buys EUR 10,000 of goods from a French supplier, with a valid customer VAT number and transport to Germany. Assume ordinary standard-rated goods, both acting as taxable persons, no SME/margin or acquisition exclusion, satisfied Article 138/139 reporting and transport conditions, and full German input deduction with required documents. Supplier exemption and purchaser self-assessment then follow. The German standard rate is 19% ([EU rate page](https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm)).
 
 ```oa-check
 name: Acquisition of EUR 10,000 at 19%, full deduction
@@ -172,7 +262,7 @@ expected:
 
 ### Case 2: Should the seller charge home or destination VAT
 
-In 2026 an Irish seller established only in Ireland makes EUR 12,000 of qualifying distance sales into Germany, followed by a further EUR 1,000 net sale. Assume the preceding year was within the threshold and no destination election was made. Assume standard-rated goods, ordinary taxation without SME exemption, dispatch from Ireland, and no excluded special arrangements. Destination taxation has applied from the crossing transaction, not retroactively to earlier sales. The further sale bears German 19%. The Irish 23% comparison applies only to otherwise home-taxed ordinary goods ([Article 59c](https://eur-lex.europa.eu/eli/dir/2006/112/2025-04-14/eng). [German standard rate, UStG §12(1)](https://service.berlin.de/dienstleistung/324715/). [Irish §46(1)(a)](https://revisedacts.lawreform.ie/eli/2010/act/31/section/46/revised/en/html)). Use eligible Union OSS or destination registration for these taxable sales.
+In 2026 an Irish seller established only in Ireland makes EUR 12,000 of qualifying distance sales into Germany, followed by a further EUR 1,000 net sale. Assume the preceding year was within the threshold and no destination election was made. Assume standard-rated goods, ordinary taxation without SME exemption, dispatch from Ireland, and no excluded special arrangements. Destination taxation has applied from the crossing transaction, not retroactively to earlier sales. The further sale bears German 19%. The Irish 23% comparison applies only to otherwise home-taxed ordinary goods ([Article 59c](https://eur-lex.europa.eu/eli/dir/2006/112/2025-04-14/eng). [German standard rate](https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm). [Irish §46(1)(a)](https://revisedacts.lawreform.ie/eli/2010/act/31/section/46/revised/en/html)). Use eligible Union OSS or destination registration for these taxable sales.
 
 ```oa-check
 name: VAT on a further EUR 1,000 sale, home against destination rate
@@ -193,18 +283,18 @@ expected:
 
 ### Edge Case Registry
 
-| # | Scenario | Decision under Steps 1–6 |
-|---|---|---|
-| 1 | EU business buys SaaS from US company | For taxable B2B SaaS received from a US supplier not established locally, apply Articles 44 and 196. Deduct only eligible input VAT. |
-| 2 | Employee hotel stay in another EU country | Use the hotel location and determine supplier liability. Test the separate refund route for correctly invoiced local VAT. |
-| 3 | Physical goods imported from China | Determine import state, importer, payment method and evidence before deducting import VAT. |
-| 4 | B2B sale of goods to EU customer without valid VAT number | Pause the Article 138 exemption. Check identification, status, transport and place before deciding whether local VAT applies. |
-| 5 | B2C distance sales under EUR 10,000, supplier established in one member state | Check both years, dispatch, destination, establishment, combined turnover and election before using origin treatment. |
-| 6 | B2C distance sales above EUR 10,000 | If qualifying sales cross the limit, use destination from the entire crossing sale. Check OSS or destination registration. |
-| 7 | Chain transaction (A sells to B, B sells to C, goods go direct A to C) | Identify the transporting intermediary and number communicated. Apply Step 3 before exempting any leg. |
-| 8 | Business attends a conference online, organiser in another member state | Virtual B2B attendance generally follows Article 44. Apply Article 196 only if its liability conditions hold. |
-| 9 | Business established in two member states sells online B2C below EUR 10,000 | No single-state threshold relief. Check destination treatment on qualifying intra-EU distance sales from the outset. |
-| 10 | Small business uses the SME exemption in another member state | Check both turnover tests, prior years, sector limits, notification, EX confirmation and effective date. |
+| # | Scenario | Decision under Steps 1–6 | Common mistake |
+|---|---|---|---|
+| 1 | EU business buys SaaS from US company | For taxable B2B SaaS received from a US supplier not established locally, apply Articles 44 and 196. Deduct only eligible input VAT. | Leaving the purchase out of the VAT return. |
+| 2 | Employee hotel stay in another EU country | Use the hotel location and determine supplier liability. Test the separate refund route for correctly invoiced local VAT. | Applying the reverse charge to the hotel bill. |
+| 3 | Physical goods imported from China | Determine import state, importer, payment method and evidence before deducting import VAT. | Applying the services reverse charge instead of import VAT. |
+| 4 | B2B sale of goods to EU customer without valid VAT number | Pause the Article 138 exemption. Check identification, status, transport and place before deciding whether local VAT applies. | Zero-rating without a valid VAT number. |
+| 5 | B2C distance sales under EUR 10,000, supplier established in one member state | Check both years, dispatch, destination, establishment, combined turnover and election before using origin treatment. | Applying the customer's rate while still under the limit without choosing to. |
+| 6 | B2C distance sales above EUR 10,000 | If qualifying sales cross the limit, use destination from the entire crossing sale. Check OSS or destination registration. | Keeping the home rate after crossing the limit. |
+| 7 | Chain transaction (A sells to B, B sells to C, goods go direct A to C) | Identify the transporting intermediary and number communicated. Apply Step 3 before exempting any leg. | Exempting both sales. |
+| 8 | Business attends a conference online, organiser in another member state | Virtual B2B attendance generally follows Article 44. Apply Article 196 only if its liability conditions hold. | Paying the organiser's local VAT. |
+| 9 | Business established in two member states sells online B2C below EUR 10,000 | No single-state threshold relief. Check destination treatment on qualifying intra-EU distance sales from the outset. | Applying the home rate. |
+| 10 | Small business uses the SME exemption in another member state | Check both turnover tests, prior years, sector limits, notification, EX confirmation and effective date. | Assuming the home exemption covers the whole EU. |
 
 ### Test Suite
 
@@ -220,13 +310,18 @@ Use the case facts and the conditions in Steps 1–6. Rates in individual exampl
 | T6 | Slovak business supplies standard-rated goods to Czech business, invalid VAT number on VIES | Pause exemption. A failed VIES check alone does not determine place. If the result is an ordinary taxable Slovak domestic supply, apply 23%. [§27](https://static.slov-lex.sk/static/SK/ZZ/2004/222/20260101.html) |
 | T7 | Romanian business, standard rate question | For an ordinary taxable Romanian supply in 2026 outside reduced rates, use 21%. [Law 141/2025, Article II point 42, amending Fiscal Code Article 291(1)](https://static.anaf.ro/static/10/Anaf/legislatie/L_141_2025.pdf) |
 | T8 | Swedish grocer, sale of food on 15 May 2026 | For an ordinary qualifying grocery sale, use 6%. The food transition below also covers 2027. [Swedish VAT Act, Chapter 9](https://data.riksdagen.se/dokument/sfs-2023-200.text) |
-| T9 | German business sells goods to a French customer and issues the invoice on 20 November 2026 for goods shipped on 3 October 2026 | Assume an Article 138 supply, a taxable French acquisition and a chargeable event on 3 October. Article 222 gives 15 November 2026, so the invoice is late. With no earlier invoice the purchaser accounts on 15 November under Article 69. Refer the separate supplier tax point. |
+| T9 | German business sells goods to a French customer and issues the invoice on 20 November 2026 for goods shipped on 3 October 2026 | Assume an Article 138 supply, a taxable French acquisition and a chargeable event on 3 October. Article 222 gives 15 November 2026, so the invoice is late. With no earlier invoice the purchaser accounts on 15 November under Article 69. The supplier's tax point is 15 November 2026 too ([Article 67](https://publications.europa.eu/resource/cellar/03c42d77-512a-11f0-a9d0-01aa75ed71a1.0007.02/DOC_1)). |
 
 **Swedish food dates for T8.** For qualifying food sold as goods, apply [12% through 31 March 2026](https://www.skatteverket.se/foretagochorganisationer/moms/saljavarorochtjanster/momssatspavarorochtjanster.4.58d555751259e4d66168000409.html) and 6% from 1 April 2026 through 31 December 2027. The rate returns to 12% on 1 January 2028. Use the prior rules for taxable events before each change. Exclude the specified drinking water other than water bottled or packaged for sale, spirits, wine and strong beer. Distinguish restaurant service from a grocery sale. [Chapter 9 §§19 and 3, SFS 2026:118 and 2026:119](https://data.riksdagen.se/dokument/sfs-2023-200.text).
 
 ## When to refuse or refer
 
-Do not approve an exemption without the required evidence, assume reverse charge from a supplier name, deduct solely because VAT was self-assessed, or apply a country rate without the transaction date and classification. Refer triangulation, stock arrangements and unresolved national rules before filing.
+Do not approve an exemption without the required evidence, assume reverse charge from a supplier name, deduct solely because VAT was self-assessed, or apply a country rate without the transaction date and classification. Refer unresolved national rules before filing.
+
+- Never exempt an intra-Community supply without the customer's VAT number, proof of transport and the EC Sales List entry.
+- Never apply the services reverse charge to a hotel, restaurant or taxi bill, or to imported goods, unless the national rule provides for it.
+- Never apply a ViDA change to a supply made before its start date.
+- Never use this Guide without the country Guide, and never override the country Guide on a national rule.
 
 ## Filing and payment
 
@@ -250,8 +345,16 @@ This Guide and its outputs are provided for informational and computational purp
 | Directive 2008/9/EC, consolidated Articles 2–7, 15, 18 | https://eur-lex.europa.eu/eli/dir/2008/9/2010-10-01/eng | 2026-11-27 |
 | Directive 2025/516, Article 6 commencement conditions for current domestic e-invoicing permission | https://eur-lex.europa.eu/eli/dir/2025/516/oj/eng | 2026-11-27 |
 | EU Member State list, both pages | https://european-union.europa.eu/principles-countries-history/eu-countries_en | 2026-11-27 |
-| Service Berlin, Umsatzsteuer, German standard rate | https://service.berlin.de/dienstleistung/324715/ | 2026-12-20 |
-| Irish VATCA §46(1)(a), ordinary standard rate | https://revisedacts.lawreform.ie/eli/2010/act/31/section/46/revised/en/html | 2026-11-26 |
+| EU rate page, rates in all 27 Member States, last checked by the EU on 13 July 2026 | https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm | 2026-12-24 |
+| Commission Taxes in Europe Database, web service, rates on 24 December 2026 and on each change date in Step 2 | https://ec.europa.eu/taxation_customs/tedb/ws/VatRetrievalService.wsdl | 2026-12-24 |
+| Commission, extension of the Article 199a reverse charge to 31 December 2030 | https://taxation-customs.ec.europa.eu/news/council-extends-until-2030-vat-reverse-charge-mechanism-and-quick-reaction-mechanism-fight-vat-fraud-2026-11-30_en | 2026-12-24 |
+| Council record, adoption of the extension on 30 November 2026 | https://data.consilium.europa.eu/doc/document/ST-16648-2026-REV-1/en/pdf | 2026-12-24 |
+| Commission explanatory notes on the changes from 1 January 2027, sections 3.1.3a, 3.2.5a, 3.2.7a and topic 3 | https://vat-one-stop-shop.ec.europa.eu/document/download/774b31ca-03c6-4fb1-8209-9e447aeeb1e9_en?filename=Explanatory%20Notes_revised_1Jan2027_0.pdf | 2026-12-24 |
+| Commission, electricity suppliers and Union OSS from 1 January 2027 | https://taxation-customs.ec.europa.eu/news/vat-obligations-electricity-suppliers-made-simpler-2026-12-08_en | 2026-12-24 |
+| Commission, VAT in the Digital Age, dates to 2035 | https://taxation-customs.ec.europa.eu/taxation/vat/vat-digital-age-vida_en | 2026-12-24 |
+| Irish Revenue, VAT in the Digital Age, invoice time limit | https://www.revenue.ie/en/vat/vida-vat-modernisation/digital-age-vida.aspx | 2026-12-24 |
+| Directive 2006/112/EC, Articles 17a, 42, 67, 141, 146, 169, 197, 206, 215, 250, 252 and 265 | https://publications.europa.eu/resource/cellar/03c42d77-512a-11f0-a9d0-01aa75ed71a1.0007.02/DOC_1 | 2026-12-24 |
+| Irish VATCA §46(1)(a) ordinary standard rate and (d) livestock rate | https://revisedacts.lawreform.ie/eli/2010/act/31/section/46/revised/en/html | 2026-12-24 |
 | Revenue postponed accounting, NI goods/services distinction | https://www.revenue.ie/en/tax-professionals/tdm/value-added-tax/part07-provisions-relating-to-imports-exports/postponed-accounting.pdf | 2026-11-26 |
 | Directive 2006/112/EC, Articles 14, 14a, 30–36b, 45, 47, 49–56, 59(c), 60–61, 364, 367, 369f and 369i | https://publications.europa.eu/resource/cellar/03c42d77-512a-11f0-a9d0-01aa75ed71a1.0007.02/DOC_1 | 2026-11-27 |
 | Regulation 282/2011, Articles 31a and 59a | https://publications.europa.eu/resource/cellar/5bc93f0b-2a93-11f0-8a44-01aa75ed71a1.0006.02/DOC_1 | 2026-11-27 |
@@ -266,6 +369,7 @@ This Guide and its outputs are provided for informational and computational purp
 
 Not yet confirmed. **Do not use the following points for pricing, returns or advice.** Check this point with one of our partner accountants.
 
-- The full country rate table, domestic zero rates, blanket export relief, mid-year changes and regional exceptions require separate proof. Check Austria, Belgium, Estonia, Finland, Ireland, Lithuania, Luxembourg, Romania, Slovakia and Sweden independently outside the dated cases. Regional checks include Jungholz and Mittelberg, Greek islands, Azores, Madeira and Corsica. Hold French energy and Irish livestock categories separately.
-- Refer the Article 17a stock period and conditions, Article 67 supplier timing, detailed triangulation, post-2026 Article 199a authority, national VAT prefixes and special invoices. Confirm ordinary filing periods, maximum deadlines, payments and instalments under Articles 206 and 250–252, Intrastat, SAF-T, national e-invoice dates, VAT groups and capital-goods adjustment periods with the country specialist.
-- Later ViDA provisions on cash accounting, threshold dispatch, non-Union and energy OSS, platform accommodation and transport, mandatory reverse charge, own-goods OSS, call-off stock closure, digital invoicing, reporting, administrative cooperation and legacy alignment remain outside this workflow. Refer the import supplier and representative changes separately.
+- Product-level rates, domestic zero rates and special rates for regions need the national rule. The table in Step 2 shows only which rates exist.
+- Intrastat, SAF-T, national e-invoice dates, VAT groups, capital-goods adjustment periods, special invoices and national return and payment dates come from the country Guide.
+- Whether each state has extended its own Article 199a reverse charge beyond 31 December 2026.
+- The conditions of the ViDA changes from 1 July 2028, the closing dates of the call-off stock scheme, and the later import VAT and tax representative changes for distance sales.
