@@ -46,7 +46,7 @@ Separate motor vehicle, aircraft, watercraft, communications, local occupancy an
 
 | Item | Rate, threshold and conditions | Source |
 |---|---|---|
-| General rate, most localities | 5.3%, made up of 4.3% state and 1% local. This covers the 94 counties and cities not named in the next rows. | [§58.1-603](https://law.lis.virginia.gov/vacode/title58.1/chapter6/section58.1-603/), [§58.1-605](https://law.lis.virginia.gov/vacode/title58.1/chapter6/section58.1-605/) B, [Virginia Tax](https://www.tax.virginia.gov/retail-sales-and-use-tax) |
+| General rate, most localities | 5.3%, made up of 4.3% state and 1% local. This covers every county and city not named in the next rows. | [§58.1-603](https://law.lis.virginia.gov/vacode/title58.1/chapter6/section58.1-603/), [§58.1-605](https://law.lis.virginia.gov/vacode/title58.1/chapter6/section58.1-605/) B, [Virginia Tax](https://www.tax.virginia.gov/retail-sales-and-use-tax) |
 | Central Virginia | 6%, including 0.70% regional tax: Charles City, Chesterfield, Goochland, Hanover, Henrico, New Kent, Powhatan and Richmond City. Chesterfield changes on 1 July 2027, see below. | [§58.1-603.1](https://law.lis.virginia.gov/vacode/title58.1/chapter6/section58.1-603.1/), [Virginia Tax](https://www.tax.virginia.gov/retail-sales-and-use-tax) |
 | Hampton Roads | 6%, including 0.70% regional tax: Chesapeake, Franklin City, Hampton, Isle of Wight, Newport News, Norfolk, Poquoson, Portsmouth, Southampton, Suffolk and Virginia Beach. | [§58.1-603.1](https://law.lis.virginia.gov/vacode/title58.1/chapter6/section58.1-603.1/), [Virginia Tax](https://www.tax.virginia.gov/retail-sales-and-use-tax) |
 | Northern Virginia | 6%, including 0.70% regional tax: Alexandria, Arlington, Fairfax City, Fairfax County, Falls Church, Loudoun, Manassas, Manassas Park and Prince William. | [§58.1-603.1](https://law.lis.virginia.gov/vacode/title58.1/chapter6/section58.1-603.1/), [Virginia Tax](https://www.tax.virginia.gov/retail-sales-and-use-tax) |
@@ -60,7 +60,7 @@ Separate motor vehicle, aircraft, watercraft, communications, local occupancy an
 | Home products | Up to $2,500 per qualifying Energy Star or WaterSense product for noncommercial home or personal use. Verify the statutory product list and designation. | [§58.1-639.1](https://law.lis.virginia.gov/vacode/title58.1/chapter6/section58.1-639.1/) B3 |
 | Emergency supplies | Portable generators up to $1,000 for light, communications or food preservation during outages. Gas-powered chain saws up to $350 each. Other eligible hurricane equipment including chain saw accessories up to $60 per item. | [§58.1-639.1](https://law.lis.virginia.gov/vacode/title58.1/chapter6/section58.1-639.1/) B4–5 |
 
-The full locality list is in the Virginia Tax [locality rate workbook](https://www.tax.virginia.gov/sites/default/files/inline-files/sales-and-use-tax-rates-by-locality-by-date.xlsx).
+The full locality list is in the Virginia Tax [locality rate workbook](https://www.tax.virginia.gov/sites/default/files/inline-files/sales-and-use-tax-rates-by-locality-by-date.xlsx). By our own count of that list, 94 counties and cities are at the general rate.
 
 ### The extra 1% local tax from 1 July 2026
 
@@ -104,8 +104,12 @@ The full locality list is in the Virginia Tax [locality rate workbook](https://w
 | Remote seller sells only through a marketplace facilitator | No registration needed for those sales where C1–9 do not apply and it makes no direct sales. The facilitator collects, unless a waiver was granted. Inventory or another C1–9 contact in Virginia changes this. |
 | All marketplace sellers are registered | A waiver is available upon the required showing to the Commissioner. Alternatively check sufficient seller nexus plus undue burden or hardship to either party. If granted, the seller must collect under [§58.1-612.1](https://law.lis.virginia.gov/vacode/title58.1/chapter6/section58.1-612.1/) D3. |
 | Computer sold with software and updates installed, with a maintenance contract covering both | Taxable in full under [P.D. 25-98](https://www.tax.virginia.gov/laws-rules-decisions/rulings-tax-commissioner/25-98), even if the software updates are delivered electronically and listed separately. |
-| Individual catalog purchases total $100 or $101 | If no Virginia tax was charged, report the purchases in both cases. The 2019 law repealed the old exemption for out-of-state mail order purchases of less than $100 ([P.D. 20-43](https://www.tax.virginia.gov/laws-rules-decisions/rulings-tax-commissioner/20-43)), and [§58.1-604](https://law.lis.virginia.gov/vacode/title58.1/chapter6/section58.1-604/) has no such exemption now. |
-| Holiday jacket at $110 and shoes at $90 | Assuming final selling prices and eligible items, only the shoes qualify under [§58.1-639.1](https://law.lis.virginia.gov/vacode/title58.1/chapter6/section58.1-639.1/). |
+| Individual makes small out-of-state catalog purchases | If no Virginia tax was charged, report them whatever the total. The 2019 law repealed the old exemption for out-of-state mail order purchases of less than $100 ([P.D. 20-43](https://www.tax.virginia.gov/laws-rules-decisions/rulings-tax-commissioner/20-43)), and [§58.1-604](https://law.lis.virginia.gov/vacode/title58.1/chapter6/section58.1-604/) has no such exemption now. |
+| Clothing and footwear sold in the holiday | An eligible item qualifies only if its final selling price is $100 or less, under [§58.1-639.1](https://law.lis.virginia.gov/vacode/title58.1/chapter6/section58.1-639.1/). |
+
+Example, our own figures: untaxed catalog purchases that total $100 or $101 are both reported.
+
+Example, our own figures: with a holiday jacket at $110 and shoes at $90, assuming final selling prices and eligible items, only the shoes qualify.
 
 ### Defaults when a fact is missing
 
