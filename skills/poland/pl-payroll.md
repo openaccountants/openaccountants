@@ -16,7 +16,7 @@ type: computation
 
 > **General reference only.** This skill is general tax reference material for AI-assisted work. It has not been reviewed for any specific employer's or employee's facts. Do not rely on it to run a payroll, file or pay without review by a qualified professional in Poland.
 
-**What rests on guidance rather than the Act.** The rates, thresholds and methods below apply to an ordinary Polish payroll on the stated conditions. Three points rest on official guidance and not on the text of the law itself: how to compute the health-contribution cut on low pay (Health Act art. 83 sets the rule, ZUS shows the calculation), the Bridging Pension Fund (ZUS), and which country's social security applies to work in several EU countries (ZUS and the European Commission). The staff-recharge method is settled for companies only.
+**What rests on guidance rather than the Act.** The rates, thresholds and methods below apply to an ordinary Polish payroll on the stated conditions. Four points rest on official guidance and not only on the text of the law itself: how to compute the health-contribution cut on low pay (Health Act art. 83 sets the rule, the 2021 PIT text gives the rates, ZUS shows the calculation), when a part-month base is converted to a full month for the Labour Fund (ZUS), the Bridging Pension Fund (ZUS), and which country's social security applies to work in several EU countries (ZUS and the European Commission). The staff-recharge method is settled for companies only.
 
 **Which text of the law.** PIT Act, consolidated text Dz.U. 2026 poz. 592; the payer, cost and filing provisions used here were checked against the PIT-amending parts of poz. 779, 846, 1079, 1098, 1123, 1287, 1347, 1354 and 1371. ZUS Act, consolidated text Dz.U. 2026 poz. 1474 (the rate rows below still link to the earlier text, poz. 199). Labour Market Act, consolidated text Dz.U. 2026 poz. 1575 (earlier text: Dz.U. 2025 poz. 620). Wage-base regulation Dz.U. 2025 poz. 316. Health Act Dz.U. 2025 poz. 1461. Budget Act Dz.U. 2026 poz. 62. The dates in the Sources table show when each text was read.
 
@@ -56,7 +56,7 @@ The PIT amounts below require the associated eligibility and statement condition
 | Accident insurance (wypadkowe) | Payers with 9 or fewer accident-insured persons under art. 28 counting rules: 50% of the highest activity-group rate, rounded to 1.67%; 10 or more: group rate and correction factor subject to art. 33 exceptions below; all employer | 2026 | ZUS Act art. 22(1)(4), 16(3); Accident Insurance Act art. 28(1), https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20250001644 (text: https://api.sejm.gov.pl/eli/acts/DU/2025/1644/text.pdf); ZUS, https://www.zus.pl/baza-wiedzy/skladki-wskazniki-odsetki/skladki/wysokosc-skladek-na-ubezpieczenia-spoleczne |
 | Accident rates by activity group (10 or more insured) | Annex 2 activity-group rates 0.67%–3.33%; apply the correction factor only where required, subject to art. 33. The rate is fixed for the contribution year 1 April to 31 March | 2026 | Regulation on accident rates, Dz.U. 2025 poz. 1874, https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20250001874 (text: https://api.sejm.gov.pl/eli/acts/DU/2025/1874/text.pdf) |
 | Annual cap on pension and disability base (30 x forecast average wage) | PLN 282,600 (average wage PLN 9,420) | 2026 | ZUS Act art. 19(1); M.P. 2025 poz. 1206, https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WMP20250001206 (text: https://api.sejm.gov.pl/eli/acts/MP/2025/1206/text.pdf) |
-| Labour Fund (FP) + Solidarity Fund (FS) | 1.0% + 1.45% = 2.45% (total computed), employer; base not capped; due only when the employee's monthly base, added up across sources, is at least the minimum wage (PLN 4,806) | 2026 | Budget Act 2026 art. 25-26, https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000062 (text: https://api.sejm.gov.pl/eli/acts/DU/2026/62/text.pdf); Labour Market Act art. 259(1), 261-263, https://api.sejm.gov.pl/eli/acts/DU/2026/1575/text.pdf; Solidarity Fund Act art. 4(1), https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20240001848 (text: https://api.sejm.gov.pl/eli/acts/DU/2024/1848/text.pdf) |
+| Labour Fund (FP) + Solidarity Fund (FS) | 1.0% + 1.45% = 2.45% (total computed), employer; base not capped; due only when the employee's base, converted to a full month and added up across sources, is at least the minimum wage (PLN 4,806) | 2026 | Budget Act 2026 art. 25-26, https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000062 (text: https://api.sejm.gov.pl/eli/acts/DU/2026/62/text.pdf); Labour Market Act art. 259(1), 261-263, https://api.sejm.gov.pl/eli/acts/DU/2026/1575/text.pdf; Solidarity Fund Act art. 4(1), https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20240001848 (text: https://api.sejm.gov.pl/eli/acts/DU/2024/1848/text.pdf) |
 | Guaranteed Employee Benefits Fund (FGŚP) | 0.10%, employer that is a business (przedsiębiorca); base not capped | 2026 | Budget Act 2026 art. 27; Employee Claims Act art. 9, 9a-9c, 29(1), https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000186 (text: https://api.sejm.gov.pl/eli/acts/DU/2026/186/text.pdf) |
 | Bridging Pension Fund (FEP) | 1.5%, employer, only for work in special conditions or of a special nature; base limited by the annual cap above; conditions below | 2026 | ZUS guidance, https://www.zus.pl/pracujacy/fundusze-pozaubezpieczeniowe/fep |
 | Health contribution (zdrowotna) | 9% of the pension/disability base after the statutory Health Act adjustments, including subtraction of insured-funded social contributions actually withheld; no pension annual cap; sickness pay retained; cut on low pay under art. 83, method below. No employee scale-PIT deduction | 2026 | Health Act art. 79(1), 81(1), (5) and (6), https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20250001461 (text: https://api.sejm.gov.pl/eli/acts/DU/2025/1461/text.pdf); PIT Act arts. 26, 27 and repealed 27b |
@@ -76,7 +76,7 @@ Use the pension and disability base. Stop when that base reaches the shared PLN 
 
 For two employment contracts with the same employer, count only the contract covering qualifying duties. If those duties arise solely under an additional civil contract with or for the employer, ZUS says no FEP is due in that situation. Where the employment itself qualifies, include civil-contract income already in the pension and disability base under art. 18(1a), even if the additional work itself would not qualify.
 
-**FP and FS.** Budget arts. 25–26 set FP 1% and FS 1.45%. Both are due only when the monthly pension and disability base is at least the minimum wage: PLN 4,806 in 2026, PLN 4,950 from 1 January 2027. Below that, with no other base to add, neither is due. The pension/disability base is used without the annual cap. For the covered population, the monthly minimum-wage test aggregates bases from different sources; the insured supplies the declaration to the payers (Labour Market Act art. 259(1)–(3)). Contributions follow the period of compulsory pension/disability insurance (art. 265(1)). They cease at age 55 for women and 60 for men (art. 261). The 12-month exemptions for qualifying 50-plus unemployed hires and referred unemployed hires under 30 begin in the month after the employment contract; the 36-month return-from-leave exemption begins in the month after return, including supplementary maternity leave (arts. 262–263). Art. 264 separately exempts specified organisations for employees with significant or moderate disabilities. FS follows compulsory FP rules and is computed and declared jointly with FP (Solidarity Fund Act arts. 4–5). Determine the actual person/employer category and exemption facts before charging the funds.
+**FP and FS.** Budget arts. 25–26 set FP 1% and FS 1.45%. Both are due only when the pension and disability base, converted to a full month, is at least the minimum wage: PLN 4,806 in 2026, PLN 4,950 from 1 January 2027 ([Labour Market Act art. 259(1)](https://api.sejm.gov.pl/eli/acts/DU/2026/1575/text.pdf)). Below that, with no other base to add, neither is due. If the employee started, left, was sick or took unpaid leave during the month, work out what the base would have been for the full month. If that figure reaches the minimum wage, FP and FS are due, and they are charged on the actual base. For example, an employee hired mid-month on PLN 6,000 a month and paid PLN 3,000 for that month passes the test, and FP and FS are 2.45% of PLN 3,000 = PLN 73.50. Part-time pay is not converted to full-time pay. The cases for conversion come from the [ZUS funds handbook](https://www.zus.pl/documents/10182/167567/Zasady%2Bop%C5%82acania%2Bsk%C5%82adek%2Bna%2BFundusz%2BPracy%2C%2BFundusz%2BGwarantowanych%2B%C5%9Awiadcze%C5%84%2BPracowniczych%2Boraz%2BFundusz%2BEmerytur%2BPomostowych), pp. 25–26. The pension/disability base is used without the annual cap. For the covered population, the monthly minimum-wage test aggregates bases from different sources; the insured supplies the declaration to the payers (Labour Market Act art. 259(1)–(3)). Contributions follow the period of compulsory pension/disability insurance (art. 265(1)). They cease at age 55 for women and 60 for men (art. 261). The 12-month exemptions for qualifying 50-plus unemployed hires and referred unemployed hires under 30 begin in the month after the employment contract; the 36-month return-from-leave exemption begins in the month after return, including supplementary maternity leave (arts. 262–263). Art. 264 separately exempts specified organisations for employees with significant or moderate disabilities. FS follows compulsory FP rules and is computed and declared jointly with FP (Solidarity Fund Act arts. 4–5). Determine the actual person/employer category and exemption facts before charging the funds.
 
 **FGŚP.** Budget art. 27 sets 0.10%. Employee Claims Act arts. 9–10 define the covered employer and worker, including qualifying contracts subject to compulsory pension/disability insurance and excluding domestic help employed by an individual. Arts. 9a–9c contain the age and 12/36-month exemptions, starting in the following month where stated. Art. 29 uses the pension/disability payment base without the annual cap and does not impose FP's minimum-wage test. Contributions are employer operating costs and are not due after its insolvency date (art. 28). Individual employer coverage still needs confirmation.
 
@@ -86,9 +86,14 @@ For two employment contracts with the same employer, count only the contract cov
 1. the 9% contribution above;
 2. the tax advance computed under the PIT Act as it stood on 31 December 2021 (art. 83(1) and (2b)).
 
-ZUS computes the second figure as: pay, less the employee's social contributions and costs, rounded to whole złoty, times **17%**, less **PLN 43.76**. Subtract the PLN 43.76 only if you also take 1/12 of the tax-reducing amount (PLN 300) off this employee's current advance; otherwise subtract nothing. Do not compare with the current 12% advance. In [ZUS's own example](https://www.zus.pl/documents/10182/3996913/Polski+%C3%83%E2%80%A6%C3%82%C2%81ad+-+poradnik.pdf/f4f5043f-4487-2e82-e93a-8f8d7cc6c5f9) (example 37, January 2022), pay of PLN 800 gives 440 x 17% - 43.76 = PLN 31.04 against a 9% contribution of PLN 62.13, so PLN 31.04 is due. ZUS explains the PLN 43.76 in a [question and answer paper](https://www.zus.pl/documents/10182/3996913/prezentacja_07_02_2022+KIDP.pdf/1b9e04a7-d320-41a3-e303-857d50bae1bb) (question 8). Example 3 below applies the method to 2026 pay.
+For the second figure, take pay less the employee's social contributions and costs, rounded to whole złoty. This is the month's income. Apply the 2021 rates to it ([Dz.U. 2021 poz. 1128, art. 32(1)](https://api.sejm.gov.pl/eli/acts/DU/2021/1128/text.pdf)):
+- while the employee's income with you since January is within **PLN 85,528**: **17%**;
+- in the month it passes PLN 85,528: 17% on the part up to that amount and **32%** on the rest;
+- in later months: **32%**.
 
-Pay exempt under the under-26, returner, four-child or working-senior relief uses the same comparison, computed as though the pay were taxable (art. 83(2a)). So health, like ZUS contributions, is still due on pay that is exempt from PIT under these reliefs. Other exempt pay on which the payer computes no advance has a zero contribution, except the cases listed in art. 83(3), such as income exempt under a tax treaty, where the full 9% applies. The method rests on the Act and on ZUS guidance; the 2021 text of the PIT Act was not read. ZUS does not say what to subtract when the employee splits the reduction between payers (1/24 or 1/36). Check this point with one of our partner accountants.
+In the first two cases subtract **PLN 43.76**, but only if you also take 1/12 of the tax-reducing amount (PLN 300) off this employee's current advance; otherwise subtract nothing. In the later 32% months subtract nothing, because the 2021 reduction covers only the first two cases (art. 32(3)). ZUS's general answer does not mention the 32% months, so this follows the text of the Act. An employee's statement about joint or single-parent taxation can change these rates (art. 32(1a)). Do not compare with the current 12% advance. In [ZUS's own example](https://www.zus.pl/documents/10182/3996913/Polski+%C3%83%E2%80%A6%C3%82%C2%81ad+-+poradnik.pdf/f4f5043f-4487-2e82-e93a-8f8d7cc6c5f9) (example 37, January 2022), pay of PLN 800 gives 440 x 17% - 43.76 = PLN 31.04 against a 9% contribution of PLN 62.13, so PLN 31.04 is due. ZUS explains the PLN 43.76 in a [question and answer paper](https://www.zus.pl/documents/10182/3996913/prezentacja_07_02_2022+KIDP.pdf/1b9e04a7-d320-41a3-e303-857d50bae1bb) (question 8). Example 3 below applies the method to 2026 pay.
+
+Pay exempt under the under-26, returner, four-child or working-senior relief uses the same comparison, computed as though the pay were taxable (art. 83(2a)). So health, like ZUS contributions, is still due on pay that is exempt from PIT under these reliefs. Other exempt pay on which the payer computes no advance has a zero contribution, except the cases listed in art. 83(3), such as income exempt under a tax treaty, where the full 9% applies. The method rests on the Health Act, the June 2021 consolidated text of the PIT Act and ZUS guidance. Later 2021 changes to that text were not checked. ZUS does not say what to subtract when the employee splits the reduction between payers (1/24 or 1/36). Check this point with one of our partner accountants.
 
 **PPK.** The table's rates apply to PPK remuneration: the participant's pension/disability contribution base without the annual ceiling, excluding the statutory childcare-leave/maternity-benefit assessment bases (art. 2 pkt 40). Covered persons under pkt 18 must meet the compulsory Polish pension/disability-insurance test; the employee definition has express exclusions, including young workers and specified mining leave.
 
@@ -160,7 +165,7 @@ An employee of a Polish sp. z o.o. with 9 or fewer insured earns PLN 10,000 gros
 
 **Employee social contributions.** Pension 9.76% = PLN 976.00. Disability 1.5% = PLN 150.00. Sickness 2.45% = PLN 245.00. Total PLN 1,371.00.
 
-**Health.** Base PLN 10,000 − 1,371 = PLN 8,629. At 9%: PLN 776.61. Low-pay check: 8,379 x 17% − 43.76 = PLN 1,380.67, which is higher, so there is no cut.
+**Health.** Base PLN 10,000 − 1,371 = PLN 8,629. At 9%: PLN 776.61. Low-pay check: 8,379 x 17% − 43.76 = PLN 1,380.67, which is higher, so there is no cut. This is the figure for January to October. Income since January passes PLN 85,528 in November, so the figure is higher still in November (PLN 2,376.82) and December (PLN 2,681.28).
 
 **PIT advance.** Income = 10,000 − 250 − 1,371 = PLN 8,379. 12% is PLN 1,005.48; less the PIT-2 reduction of PLN 300 gives PLN 705.48, rounded to PLN 705. Cumulative income for the year is 12 x 8,379 = PLN 100,548, under PLN 120,000, so all twelve months stay at 12%.
 
@@ -182,6 +187,9 @@ steps:
   - health: round(pct(gross - ee_social, 9), 2)
   - income: round(gross - kup - ee_social, 0)
   - health_ceiling: round(pct(income, 17) - 43.76, 2)
+  - room_nov: 85528 - income * 10
+  - health_ceiling_nov: round(pct(room_nov, 17) + pct(income - room_nov, 32) - 43.76, 2)
+  - health_ceiling_dec: round(pct(income, 32), 2)
   - advance: round(pct(income, 12) - reduction, 0)
   - net: gross - ee_social - health - advance
   - er_pension: round(pct(gross, 9.76), 2)
@@ -196,6 +204,9 @@ expected:
   ee_social: 1371.00
   health: 776.61
   health_ceiling: 1380.67
+  room_nov: 1738
+  health_ceiling_nov: 2376.82
+  health_ceiling_dec: 2681.28
   income: 8379
   advance: 705
   net: 7147.39
@@ -216,7 +227,7 @@ Same employer and facts, but pay is PLN 20,000 gross every month. Employee socia
 
 **From September (32%).** 17,008 x 32% = 5,442.56, less 300 = PLN 5,142.56, rounded to PLN 5,143. The PIT-2 reduction still applies in 32% months (art. 31b(1) covers all advances under art. 32).
 
-**August net pay.** Health is (20,000 − 2,742) x 9% = PLN 1,553.22. Low-pay check: 17,008 x 17% − 43.76 = PLN 2,847.60, which is higher, so there is no cut. Net is 20,000 − 2,742 − 1,553.22 − 4,954 = PLN 10,750.78, against PLN 13,963.78 in July. The difference is the higher advance only.
+**August net pay.** Health is (20,000 − 2,742) x 9% = PLN 1,553.22. Low-pay check: income before August is PLN 119,056, already above PLN 85,528, so the 2021 rate is 32%. 17,008 x 32% = PLN 5,442.56, which is higher, so there is no cut. July gives the same figure, because PLN 85,528 was passed in June. Net is 20,000 − 2,742 − 1,553.22 − 4,954 = PLN 10,750.78, against PLN 13,963.78 in July. The difference is the higher advance only.
 
 ```oa-check
 name: PLN 20,000 gross, crossing PLN 120,000 in August 2026
@@ -236,7 +247,7 @@ steps:
   - adv_aug: round(pct(at_12, 12) + pct(at_32, 32) - reduction, 0)
   - adv_sep: round(pct(income, 32) - reduction, 0)
   - health: round(pct(gross - ee_social, 9), 2)
-  - health_ceiling: round(pct(income, 17) - 43.76, 2)
+  - health_ceiling: round(pct(income, 32), 2)
   - net_july: gross - ee_social - health - adv_july
   - net_aug: gross - ee_social - health - adv_aug
 expected:
@@ -250,7 +261,7 @@ expected:
   adv_aug: 4954
   adv_sep: 5143
   health: 1553.22
-  health_ceiling: 2847.60
+  health_ceiling: 5442.56
   net_july: 13963.78
   net_aug: 10750.78
 ```
@@ -267,7 +278,7 @@ Same employer and facts as Example 1, but the employee works about one fifth of 
 
 **Net pay.** 1,000 − 137.10 − 60.45 − 0 = PLN 802.45.
 
-**Employer cost.** Pension PLN 97.60, disability PLN 65.00, accident PLN 16.70 and FGŚP PLN 1.00. Total PLN 180.30, so the full cost is PLN 1,180.30. FP and FS are not due, because the base of PLN 1,000 is below the minimum wage of PLN 4,806.
+**Employer cost.** Pension PLN 97.60, disability PLN 65.00, accident PLN 16.70 and FGŚP PLN 1.00. Total PLN 180.30, so the full cost is PLN 1,180.30. FP and FS are not due, because the base of PLN 1,000 is below the minimum wage of PLN 4,806. This is steady part-time pay for a full month, so there is nothing to convert.
 
 ```oa-check
 name: Employee PLN 1,000 gross, 2026, health contribution cut under art. 83
@@ -318,10 +329,12 @@ The advances are only prepayments. If the employee has other income or reliefs (
 | Health Act, Dz.U. 2025 poz. 1461 (art. 83) | https://api.sejm.gov.pl/eli/acts/DU/2025/1461/text.pdf | 2026-12-24 |
 | ZUS guide "Polski Ład", pp. 28-29, example 37 (health contribution cut) | https://www.zus.pl/documents/10182/3996913/Polski+%C3%83%E2%80%A6%C3%82%C2%81ad+-+poradnik.pdf/f4f5043f-4487-2e82-e93a-8f8d7cc6c5f9 | 2026-12-24 |
 | ZUS questions and answers of 7 February 2022, question 8 (PLN 43.76) | https://www.zus.pl/documents/10182/3996913/prezentacja_07_02_2022+KIDP.pdf/1b9e04a7-d320-41a3-e303-857d50bae1bb | 2026-12-24 |
+| PIT Act as consolidated in June 2021, Dz.U. 2021 poz. 1128. Read for art. 27, 32 and 41 (health contribution cut) | https://api.sejm.gov.pl/eli/acts/DU/2021/1128/text.pdf | 2026-12-24 |
 | CIT Act, Dz.U. 2026 poz. 554 (art. 11n(10)) | https://api.sejm.gov.pl/eli/acts/DU/2026/554/text.pdf | 2026-12-24 |
 | ZUS employee FEP guidance, coverage, timing, rate and base | https://www.zus.pl/pracujacy/fundusze-pozaubezpieczeniowe/fep | 2026-12-24 |
 | ZUS, Zabezpieczenie społeczne w Polsce 2026, FEP | https://bip.zus.pl/documents/10182/167567/Zabezpieczenie%2Bspo%C5%82eczne%2Bw%2BPolsce.pdf/387eb8f7-0522-4f74-ace3-907cd6b1e80f#page=47 | 2026-12-20 |
 | ZUS funds handbook, part III §§ 1–2 and examples 29–31, 37 | https://www.zus.pl/documents/10182/167567/Zasady%2Bop%C5%82acania%2Bsk%C5%82adek%2Bna%2BFundusz%2BPracy%2C%2BFundusz%2BGwarantowanych%2B%C5%9Awiadcze%C5%84%2BPracowniczych%2Boraz%2BFundusz%2BEmerytur%2BPomostowych#page=36 | 2026-12-20 |
+| ZUS funds handbook, pp. 25–26 (conversion to a full month) | https://www.zus.pl/documents/10182/167567/Zasady%2Bop%C5%82acania%2Bsk%C5%82adek%2Bna%2BFundusz%2BPracy%2C%2BFundusz%2BGwarantowanych%2B%C5%9Awiadcze%C5%84%2BPracowniczych%2Boraz%2BFundusz%2BEmerytur%2BPomostowych | 2026-12-24 |
 | 2027 minimum pay, Dz.U. 2026 poz. 1213 §§ 1–3 | https://eli.gov.pl/api/acts/DU/2026/1213/text.pdf | 2026-12-19 |
 | 2027 annual pension and disability base limit, M.P. 2026 poz. 1098 | https://monitorpolski.gov.pl/M2026000109801.pdf | 2026-12-19 |
 | PIT Act, consolidated text Dz.U. 2026 poz. 592 (art. 21, 22, 27, 31a-32, 38, 39, 42g, 45ba) | https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000592 (text: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf) | 2026-10-23 |
@@ -345,7 +358,7 @@ The advances are only prepayments. If the employee has other income or reliefs (
 | ZUS posting, employer activity and exceptional replacement warning | https://www.zus.pl/pracujacy/pracujacy-w-ue-eog-szwajcarii/delegowanie/pracownicy-delegowani | 2026-12-20 |
 | Read for PIT scale, second band, Tax-free amount (effect of the PLN 3,600 reduction), Monthly advance rate, Monthly reduction with PIT-2 statement: official text of Dz.U. 2026 poz. 592 (Sejm ELI) | https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf | 2026-11-14 |
 
-Not yet confirmed: the text of the Bridging Pensions Act (Dz.U. 2024 poz. 1696), Regulation (EC) No 883/2004, the PIT Act text in force on 31 December 2021 and the current NBP rate table. These were not read. The skill uses ZUS or Commission guidance for the first three and gives the interest formula for the last. The employer must still check whether a given job is on the Bridging Pensions Act's lists.
+Not yet confirmed: the text of the Bridging Pensions Act (Dz.U. 2024 poz. 1696), Regulation (EC) No 883/2004, changes made to the PIT Act between June and 31 December 2021, and the current NBP rate table. These were not read. The skill uses ZUS or Commission guidance for the first two, the June 2021 consolidated text for the third, and gives the interest formula for the last. The employer must still check whether a given job is on the Bridging Pensions Act's lists.
 
 **Also used.** [PPK Act](https://api.sejm.gov.pl/eli/acts/DU/2026/192/text.pdf) arts. 2, 13, 15–16, 23 and 133, with [poz. 989](https://api.sejm.gov.pl/eli/acts/DU/2026/989/text.pdf); [PFR Portal guidance](https://www.mojeppk.pl/strefa-wiedzy/kiedy-powstaje-przychod-uczestnika-ppk-z-tytulu-wplaty-do-ppk-finansowanej-przez-podmiot-zatrudniajacy) on when the employer's PPK payment is taxed; [wage-base regulation, Dz.U. 2025 poz. 316](https://api.sejm.gov.pl/eli/acts/DU/2025/316/text.pdf); [Tax Ordinance](https://api.sejm.gov.pl/eli/acts/DU/2026/622/text.pdf) art. 61b; tax account regulation [Dz.U. 2025 poz. 1305](https://api.sejm.gov.pl/eli/acts/DU/2025/1305/text.pdf), its [amendment poz. 1351](https://api.sejm.gov.pl/eli/acts/DU/2026/1351/text.pdf) and [replacement poz. 1510](https://api.sejm.gov.pl/eli/acts/DU/2026/1510/text.pdf) from 1 January 2027. All read on 5 December 2026.
 
