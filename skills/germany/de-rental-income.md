@@ -131,7 +131,7 @@ Source for the letter: [BMF letter of 21 May 2025 on § 7b EStG](https://www.bun
 
 ### Furniture
 
-Furniture premiums are rent. Depreciate furniture and fitted kitchens over their normal useful life (§ 7(1) EStG; lines 42 to 45). An item that can be used on its own and cost not more than EUR 800 without VAT may be deducted in full in the year of purchase; enter it in lines 80 to 82 ([§ 6(2) EStG](https://lsth.bundesfinanzministerium.de/lsth/2026/A-Einkommensteuergesetz/II-Einkommen-2-24b/3-Gewinn-4-7i/Paragraf-6/inhalt.html) through § 9(1) no. 7; [ELSTER 2026](https://www.elster.de/eportal/helpGlobal?themaGlobal=help_est_ufa_10_2026)). This Guide gives no fixed number of years for a kitchen or furniture. For the cheap-let comparison, use a furniture adjustment already provided by the local rent index without adding it twice. Otherwise add a surcharge only if it can be established from the local market for furnished lets; if no market value can be determined, no surcharge is added. Never derive it from monthly furniture AfA or a standard investment return ([BFH, 6 February 2018, IX R 14/17, paras. 18 to 20](https://www.bundesfinanzhof.de/de/entscheidung/entscheidungen-online/detail/pdf/STRE201810105?type=1646225765)).
+Furniture premiums are rent. Depreciate furniture and fitted kitchens over their normal useful life (§ 7(1) EStG; lines 42 to 45). An item that can be used on its own and cost not more than EUR 800 without VAT may be deducted in full in the year of purchase; enter it in lines 80 to 82 ([§ 6(2) EStG](https://lsth.bundesfinanzministerium.de/lsth/2026/A-Einkommensteuergesetz/II-Einkommen-2-24b/3-Gewinn-4-7i/Paragraf-6/inhalt.html) through § 9(1) no. 7; [ELSTER 2026](https://www.elster.de/eportal/helpGlobal?themaGlobal=help_est_ufa_10_2026)). This skill gives no fixed number of years for a kitchen or furniture. For the cheap-let comparison, use a furniture adjustment already provided by the local rent index without adding it twice. Otherwise add a surcharge only if it can be established from the local market for furnished lets; if no market value can be determined, no surcharge is added. Never derive it from monthly furniture AfA or a standard investment return ([BFH, 6 February 2018, IX R 14/17, paras. 18 to 20](https://www.bundesfinanzhof.de/de/entscheidung/entscheidungen-online/detail/pdf/STRE201810105?type=1646225765)).
 
 ### Cheap lets: the 50% and 66% rules ([§ 21(2) EStG](https://www.gesetze-im-internet.de/estg/__21.html))
 
@@ -247,7 +247,7 @@ Fix the building share before the three-year 15% test, which measures against it
 | 80 to 83 | Other costs 80 to 82 (travel, adviser, tenant broker, items up to EUR 800, input VAT as above); total 83 |
 | 85 to 89 | Result 85; share of each spouse 86; cheap-let cut 87 to 88; acquisition grants 89 |
 
-Keyword placements the instructions do not name, such as GRUNDSTEUER, management, travel and adviser fees, are this Guide's reading of the headings. They do not change the total in line 83. **Leave out**: principal (TILGUNG), own transfers, deposit refunds, reserve payments until spent and personal taxes. Transfer tax (GRUNDERWERBSTEUER) goes into acquisition cost.
+Keyword placements the instructions do not name, such as GRUNDSTEUER, management, travel and adviser fees, are this skill's reading of the headings. They do not change the total in line 83. **Leave out**: principal (TILGUNG), own transfers, deposit refunds, reserve payments until spent and personal taxes. Transfer tax (GRUNDERWERBSTEUER) goes into acquisition cost.
 
 ## Penalties and interest
 
