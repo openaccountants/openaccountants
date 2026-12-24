@@ -85,7 +85,7 @@ Figures below were found on 2026-11-14 on the Portal das Finanças, the CNC, the
 
 ### Plano de Contas Padrão (Código de Contas SNC)
 
-O Código de Contas da Portaria n.º 218/2015 é obrigatório para as entidades sujeitas ao SNC e está estruturado em 8 classes. As contas abaixo seguem a numeração e as designações da Portaria. Algumas contas não existem para as microentidades (ex.: 37 Ativos biológicos) e a Portaria assinala-o no Quadro Síntese. Na tabela oficial, a linha 6811 está impressa sem designação. Não atribuir a essa linha uma designação oficial de «IMI» ou «impostos diretos»; distinguir as subcontas internas da entidade do Código publicado.
+O Código de Contas da Portaria n.º 218/2015 é obrigatório para as entidades sujeitas ao SNC e está estruturado em 8 classes. As contas abaixo seguem a numeração e as designações da Portaria. Algumas contas não existem para as microentidades (ex.: 37 Ativos biológicos) e a Portaria assinala-o no Quadro Síntese. Usar a Portaria com a [Declaração de Retificação 41-A/2015](https://files.diariodarepublica.pt/1s/2015/09/18401/0000200002.pdf), que corrige, entre outras, as designações das contas 61 e 6811: a conta 6811 é «Impostos diretos». Distinguir as subcontas internas da entidade do Código publicado.
 
 A tabela seguinte mostra contas de base, não uma lista automaticamente utilizável por toda microentidade. Aplicar os ajustamentos específicos da Portaria: entre outros, as contas 37, 42, 46, 57, 66, 77, 274 e 8122 não são contas de base aplicáveis às ME; a conta 14 tem a designação simplificada «Outros». A existência de um código não decide a norma de reconhecimento nem a dedução fiscal.
 
@@ -220,7 +220,7 @@ A tabela seguinte mostra contas de base, não uma lista automaticamente utilizá
 
 | Código | Conta | Descrição |
 | --- | --- | --- |
-| 61 | Custo dos inventários vendidos e das matérias consumidas | No Quadro Síntese: custo das mercadorias vendidas e das matérias consumidas (CMVMC) |
+| 61 | Custo das mercadorias vendidas e das matérias consumidas (CMVMC) | Designação fixada pela Declaração de Retificação 41-A/2015 |
 | 62 | Fornecimentos e serviços externos (FSE) | Fornecimentos e serviços externos |
 | 621 | Subcontratos | Subcontratos |
 | 622 | Serviços especializados | Serviços especializados |
@@ -271,6 +271,7 @@ A tabela seguinte mostra contas de base, não uma lista automaticamente utilizá
 | 67 | Provisões do período | Provisões do período |
 | 68 | Outros gastos | Outros gastos |
 | 681 | Impostos | Impostos (ex.: IMI, imposto do selo) |
+| 6811 | Impostos diretos | Impostos diretos |
 | 6812 | Impostos indiretos | Impostos indiretos |
 | 6813 | Taxas | Taxas |
 | 682 | Descontos de pronto pagamento concedidos | Descontos de pronto pagamento concedidos |
@@ -668,7 +669,7 @@ Para o tratamento do regime de Residente Não Habitual (RNH) e do Incentivo Fisc
 
 #### Imposto sobre o Rendimento das Pessoas Coletivas (IRC)
 
-- **IES e registo da prestação de contas.** O prazo ordinário da declaração anual é 15 de julho do ano seguinte ou o dia 15 do 7.º mês para período não civil, sem prejuízo das regras de cessação e prorrogação (art. 121.º do CIRC). O [IRN](https://registo.justica.gov.pt/Empresas/Registar-prestacao-de-contas) identifica as sociedades comerciais e civis sob forma comercial, sociedades anónimas europeias, empresas públicas, estabelecimentos individuais de responsabilidade limitada e sociedades estrangeiras com representação permanente em Portugal. Neste último caso, apresentam-se as contas da representação. Só o contabilista certificado da entidade pode entregar a declaração de contas anuais. Para o registo automático, submeter a IES/DA no Portal das Finanças, declarar que as contas foram aprovadas e pagar a referência multibanco gerada. O registo tem como prazo ordinário o dia 15 do 7.º mês após o fim do exercício.
+- **IES e registo da prestação de contas.** O prazo ordinário da declaração anual é 15 de julho do ano seguinte ou o dia 15 do 7.º mês para período não civil, sem prejuízo das regras de cessação e prorrogação (art. 121.º do CIRC). Segundo a [GOV.PT](https://www.gov.pt/servicos/pedir-a-prestacao-de-contas-do-registo-comercial), estão sujeitas a registo as sociedades comerciais e civis sob forma comercial, sociedades anónimas europeias, empresas públicas, estabelecimentos individuais de responsabilidade limitada e sociedades estrangeiras com representação permanente em Portugal. Neste último caso, apresentam-se as contas da representação. O registo faz-se com a IES/DA, submetida no Portal das Finanças até ao dia 15 do 7.º mês após o fim do exercício (DL 8/2007, arts. 2.º e 5.º, na redação do [DL 87/2018](https://files.diariodarepublica.pt/1s/2018/10/21000/0513005131.pdf)), com as contas já aprovadas e pagando a referência gerada ([Portaria 499/2007, art. 4.º](https://files.diariodarepublica.pt/1s/2007/04/08300/27982799.pdf)). Podem tratar do registo o contabilista certificado e o representante legal da entidade. Com contabilidade organizada, a IES/DA exige o NIF do contabilista certificado.
 - **Outras obrigações.** A IES/DA reúne informação contabilística, fiscal e estatística. Segundo as [instruções da folha de rosto da IES/DA](https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/modelos_formularios/decl_anual_inf_contabilistica_fiscal/Documents/IES_DA_Folha_de_Rosto.pdf), agrega num único ato a declaração anual de informação contabilística e fiscal, o registo da prestação de contas, a informação estatística ao INE, a informação contabilística anual ao Banco de Portugal, a informação estatística à DGAE e a confirmação do beneficiário efetivo. Confirmar quais destas obrigações se aplicam à entidade.
 - **Confirmação anual do beneficiário efetivo (RCBE).** A informação do registo confirma-se por declaração anual até 31 de dezembro. As entidades que apresentam a IES podem fazê-lo na própria IES: no Quadro 11, selecionar o campo 1 e confirmar que a informação está exata, suficiente e atual com referência ao último dia do ano civil a que a declaração respeita. Entregar a IES sem o fazer não confirma o registo. A confirmação é dispensada se a entidade já atualizou a informação no mesmo ano civil e nada mudou desde então (Regime Jurídico do RCBE, art. 15.º).
 - **Modelo 22**: Até ao último dia de maio (CIRC art. 120.º, n.º 1); período diferente do ano civil: até ao último dia do 5.º mês após o fim do período (n.º 2)
@@ -775,12 +776,13 @@ The dates show when each source was read. Where two dates are given, the later o
 
 | Source | URL | Read on |
 |---|---|---|
-| DL 158/2009 (SNC), republicado pelo DL 98/2015: arts. 9.º a 11.º (categorias, NC-ME, NCRF-PE, dispensa, demonstrações financeiras) | https://www.cnc.min-financas.pt/pdf/SNC/2016/DL_98_2015_2_jun.pdf | 2026-11-14 |
-| DL 126-B/2025: novos limites de dimensão a partir de 2026 (arts. 9.º e 9.º-B do DL 158/2009) | https://www.cnc.min-financas.pt/pdf/SNC/DL126_B_2025_05Dez.pdf | 2026-11-14 |
-| Portaria 218/2015, Código de Contas SNC | https://www.cnc.min-financas.pt/pdf/SNC/2016/Portaria_218_2015_23Jul_CContas.pdf | 2026-11-14; 176 linhas de contas e contexto da linha 6811 confirmados em 2026-12-01 |
-| Portaria 220/2015, modelos de demonstrações financeiras | https://www.cnc.min-financas.pt/pdf/SNC/2016/Portaria_220_2015_24Jul_DF.pdf | 2026-11-14 |
-| Aviso 8255/2015, NC-ME | https://www.cnc.min-financas.pt/pdf/SNC/2016/Aviso_8255_2015_29Jul_NC_ME.pdf | 2026-11-14 |
-| Aviso 8256/2015, NCRF (NCRF 20 Rédito) | https://www.cnc.min-financas.pt/pdf/SNC/2016/Aviso_8256_2015_29Jul_NCRF_RG.pdf | 2026-11-14 |
+| DL 158/2009 (SNC), republicado pelo DL 98/2015: arts. 9.º a 11.º (categorias, NC-ME, NCRF-PE, dispensa, demonstrações financeiras) | https://files.diariodarepublica.pt/1s/2015/06/10600/0347003493.pdf | 2026-11-14; Diário da República lido em 2026-12-24 |
+| DL 126-B/2025: novos limites de dimensão a partir de 2026 (arts. 9.º e 9.º-B do DL 158/2009) | https://files.diariodarepublica.pt/1s/2025/12/23501/0000400005.pdf | 2026-11-14; Diário da República lido em 2026-12-24 |
+| Portaria 218/2015, Código de Contas SNC | https://files.diariodarepublica.pt/1s/2015/07/14200/0495804979.pdf | 2026-11-14; Diário da República lido em 2026-12-24 |
+| Declaração de Retificação 41-A/2015, contas 61, 68, 69, 78 e 6811 | https://files.diariodarepublica.pt/1s/2015/09/18401/0000200002.pdf | 2026-12-24 |
+| Portaria 220/2015, modelos de demonstrações financeiras | https://files.diariodarepublica.pt/1s/2015/07/14300/0498405018.pdf | 2026-11-14; Diário da República lido em 2026-12-24 |
+| Aviso 8255/2015, NC-ME | https://files.diariodarepublica.pt/2s/2015/07/146000000/2074220749.pdf | 2026-11-14; Diário da República lido em 2026-12-24 |
+| Aviso 8256/2015, NCRF (NCRF 20 Rédito) | https://files.diariodarepublica.pt/2s/2015/07/146000000/2074920845.pdf | 2026-11-14; Diário da República lido em 2026-12-24 |
 | CIRC art. 8.º, período de tributação | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/Pages/irc8.aspx | 2026-11-14; trechos aplicáveis lidos em 2026-12-01 |
 | CIRC art. 18.º, periodização | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/Pages/irc18.aspx | 2026-11-14; trechos aplicáveis lidos em 2026-12-01 |
 | CIRC art. 23.º-A, encargos não dedutíveis | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/Pages/irc23a.aspx | 2026-11-14; trechos aplicáveis lidos em 2026-12-01 |
@@ -804,7 +806,9 @@ The dates show when each source was read. Where two dates are given, the later o
 | DL 28/2019 (versão consolidada AT): arts. 3.º, 4.º, 19.º e 20.º | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Decreto_Lei_28_2019.pdf | 2026-11-14 e 2026-12-22 (art. 4.º, n.os 1, 4 e 5) |
 | AT, Newsletter 39, faturas em PDF | https://info.portaldasfinancas.gov.pt/pt/at/Divulgacao/publicacoes_internas/Newsletter_AT/Documents/Newsletter-39-janeiro-2026.pdf | 2026-12-20 |
 | AT, FAQ 5766 e 5767, inventários | https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/questoes_frequentes/pages/faqs-00628.aspx | 2026-12-20 |
-| IRN, registo da prestação de contas | https://registo.justica.gov.pt/Empresas/Registar-prestacao-de-contas | 2026-12-22 |
+| GOV.PT, registo da prestação de contas, atualizado em 27.11.2026 | https://www.gov.pt/servicos/pedir-a-prestacao-de-contas-do-registo-comercial | 2026-12-24 |
+| Decreto-Lei 87/2018, novo art. 5.º do DL 8/2007 (prazo da IES) | https://files.diariodarepublica.pt/1s/2018/10/21000/0513005131.pdf | 2026-12-24 |
+| Portaria 499/2007, art. 4.º (envio da IES e pagamento do registo) | https://files.diariodarepublica.pt/1s/2007/04/08300/27982799.pdf | 2026-12-24 |
 | Portaria 191/2025/1, art. 3.º, n.º 2 | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Portaria_191_2025_1.pdf | 2026-12-01 |
 | DL 198/2012 (versão consolidada AT): arts. 3.º e 3.º-A | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Decreto-Lei%20n%20_198_2012_24_08.pdf | 2026-11-14; art. 3.º-A lido em 2026-12-24 |
 | AT, FAQ 5108 a 5769, comunicação de inventários | https://info.portaldasfinancas.gov.pt/pt/faturas/Pages/faqs-00981.aspx | 2026-12-24 |
@@ -831,7 +835,7 @@ The dates show when each source was read. Where two dates are given, the later o
 | CIRC art. 31.º, taxas, fatores e meses de utilização | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/CIRC_2R/Pages/irc31.aspx | 2026-12-01 |
 | CIVA arts. 7.º e 8.º, facto gerador e exigibilidade | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/iva7.aspx ; https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/iva8.aspx | 2026-12-01 |
 
-Not yet confirmed. The 2027 State Budget had not been confirmed as published on 24 December 2026. The bill would excuse every business from valuing stock for the 2026 period, move the accounting SAF-T to 2028 periods delivered in 2029, and accept PDF invoices until 31 December 2027. Do not rely on any of these until the law is published; check it before filing in January 2027. Any change after July 2018 to the conditions for the 25.2% social security rate, the CAE revision in force and the tax treatment of goodwill recognised before 2024 are also not settled. The old claim that the micro-entity annex is limited to 15 items has no source and must not be used. For each of these: Check this point with one of our partner accountants. Ask the client for the actual bank export format. Account 6811 is printed without a label in the official table.
+Not yet confirmed. The 2027 State Budget had not been confirmed as published on 24 December 2026. The bill would excuse every business from valuing stock for the 2026 period, move the accounting SAF-T to 2028 periods delivered in 2029, and accept PDF invoices until 31 December 2027. Do not rely on any of these until the law is published; check it before filing in January 2027. Any change after July 2018 to the conditions for the 25.2% social security rate, the CAE revision in force and the tax treatment of goodwill recognised before 2024 are also not settled. The old claim that the micro-entity annex is limited to 15 items has no source and must not be used. For each of these: Check this point with one of our partner accountants. Ask the client for the actual bank export format.
 
 ## Disclaimer
 
