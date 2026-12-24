@@ -18,13 +18,13 @@ depends_on:
 
 > **General reference only.** No accountant approval. Statewide rules here come from the state's local tax pages and its standard forms, not from the text of the Local Tax Enabling Act, which could not be read. Points that need the Act are listed under "Not confirmed from the Act". Get professional review before filing.
 
-**Answer first.** A Pennsylvania resident with wages or business profit owes local earned income tax (EIT) at the rate for their home address, and files a local return by 15 April even if the employer withheld all of it. Employers withhold the higher of the home resident rate and the work nonresident rate. Pay with no local withholding, and business profit, need quarterly estimates. A business loss does not reduce wages. Philadelphia has its own taxes. Sources: [annual return instructions](https://dced.pa.gov/download/gclgs-32-1-2014f-pdf/?wpdmdl=57777); [DCED FAQs](https://dced.pa.gov/local-government/local-income-tax-information/local-withholding-tax-faqs/).
+**Answer first.** A Pennsylvania resident who lives outside Philadelphia, in a place that levies the tax, owes local earned income tax (EIT) on wages and business profit at the rate for their home address. That person files a local return by 15 April even if the employer withheld all of it. Employers withhold the higher of the home resident rate and the work nonresident rate. Pay with no local withholding, and business profit, need quarterly estimates. A business loss does not reduce wages. Philadelphia residents pay the city's own taxes instead, and this return rule does not apply to them. Sources: [annual return instructions](https://dced.pa.gov/download/gclgs-32-1-2014f-pdf/?wpdmdl=57777); [DCED FAQs](https://dced.pa.gov/local-government/local-income-tax-information/local-withholding-tax-faqs/).
 
 **Quick reference, tax year 2026**
 
 | Item | Rule | Source |
 | --- | --- | --- |
-| Annual local return | 15 April 2027, even if no tax is due. File with the collector for every district lived in during the year | [Annual return, A.1 and A.2](https://dced.pa.gov/download/gclgs-32-1-2014f-pdf/?wpdmdl=57777) |
+| Annual local return | 15 April 2027 for everyone subject to the tax, even if no tax is due. File with the collector for every district lived in during the year | [Annual return, A.1 and A.2](https://dced.pa.gov/download/gclgs-32-1-2014f-pdf/?wpdmdl=57777) |
 | Quarterly estimates | Required if you expect net profits or wages without local withholding. The Lancaster collector uses 15 April, 15 July and 15 October 2026 and 15 January 2027. Confirm the dates with your own collector | [Annual return, line 11](https://dced.pa.gov/download/gclgs-32-1-2014f-pdf/?wpdmdl=57777); [Lancaster collector](https://www.lctcb.org/wp-content/uploads/2026-Estimated-Payment-Instructions.pdf) |
 | Employer quarterly return | Within 30 days after the quarter ends | [DCED](https://dced.pa.gov/local-government/local-income-tax-information/local-withholding-tax-faqs/) |
 | Employer annual reconciliation (W2-R) | By the last day of February | [Form W2-R](https://dced.pa.gov/download/w2r-annual-reconciliation-earned-income-tax-pdf/?wpdmdl=57776) |
@@ -219,5 +219,7 @@ These points sit in the Local Tax Enabling Act (Act 511 of 1965, as changed by A
 | City of Philadelphia, Wage Tax (employers). Read for the rate history (3.735% and 3.425% from 1 July 2026; 3.74% and 3.43% from 1 July 2025), quarterly filing and no annual reconciliation. | https://www.phila.gov/services/payments-assistance-taxes/taxes/business-taxes/business-taxes-by-type/wage-tax-employers/ | 2026-12-20 |
 | City of Philadelphia, Net Profits Tax. Read for who pays, the 2025 rates (3.74% and 3.43%), due date and the 15 April and 15 June estimates at 25% of the prior year's tax. | https://www.phila.gov/services/payments-assistance-taxes/taxes/business-taxes/business-taxes-by-type/net-profits-tax/ | 2026-12-20 |
 | City of Philadelphia, "What you need to know about changes to Philly's Use and Occupancy Tax" (11 June 2026). Read for the 2026 wage, earnings and net profits tax rates (3.735% and 3.425%). | https://www.phila.gov/2026-06-11-what-you-need-to-know-about-changes-to-phillys-use-and-occupancy-tax/ | 2026-12-20 |
+
+The Philadelphia rates and dates were read on 20 December 2026. The city's pages could not be read again on 24 December, so check them before use.
 
 Not yet confirmed: the points under "Not confirmed from the Act", any actual local rate, the city rule for pay that spans 1 July 2026, the Sterling Act credit, whether an out-of-state employer must withhold for a home-based Pennsylvania employee, special rates, and each collector's own procedures.
