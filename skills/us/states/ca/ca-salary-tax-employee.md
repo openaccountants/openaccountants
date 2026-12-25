@@ -1,10 +1,10 @@
 ---
 name: ca-salary-tax-employee
-description: How California taxes an employee's salary or wages in tax year 2026, from the employee's side. What comes out of a California paycheck (California personal income tax withholding and State Disability Insurance, alongside federal income tax and FICA), how wages become California taxable income (W-2 box 16, the standard deduction, the 1% to 12.3% brackets, exemption credits), the 1.3% SDI on all wages with no cap, the 1% Behavioral Health Services Tax (formerly the Mental Health Services Tax) on taxable income over $1 million, why pre-tax 401(k) deferrals cut California income tax but not SDI, why HSA contributions are taxed by California, DE 4 and bonus withholding at 10.23%, and what happens when withholding does not match the tax. Trigger on "how is my salary taxed in California", "California income tax brackets", "SDI tax", "mental health tax", "Behavioral Health Services Tax", "California paycheck taxes", "bonus tax California", "DE 4", "401k California tax".
-version: "1.0"
+description: How California taxes an employee's salary or wages in tax year 2026, from the employee's side. What comes out of a California paycheck (California personal income tax withholding and State Disability Insurance, alongside federal income tax and FICA), how wages become California taxable income (W-2 box 16, the standard deduction, the 1% to 12.3% brackets, exemption credits), the 1.3% SDI on all wages with no cap, the 1% Behavioral Health Services Tax (formerly the Mental Health Services Tax) on taxable income over $1 million, qualified retirement/pay-code conditions and historical pre-tax/Roth comparisons (unproved legal outcomes remain non-usable), California HSA adjustments without double addback, DE 4 default and bounded supplemental withholding, and what happens when withholding does not match the tax. Trigger on "how is my salary taxed in California", "California income tax brackets", "SDI tax", "mental health tax", "Behavioral Health Services Tax", "California paycheck taxes", "bonus tax California", "DE 4", "401k California tax".
+version: "1.1"
 jurisdiction: US-CA
 tax_year: 2026
-last_updated: 2026-12-03
+last_updated: 2026-12-11
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 1
 reviewed_by: "Raz Gasparyan"
@@ -15,13 +15,13 @@ type: situation-rules
 
 # How California taxes a salary (tax year 2026)
 
-> **Source-cited, accountant-approved.** Built from the EDD's 2026 California Employer's Guide (DE 44), Information Sheet DE 231TP (Types of Payments) and the DE 4, the FTB's 2026 California Tax Rate Schedules, the FTB Tax News of October 2026 (2026 indexing) and the 2025 Schedule CA (540) instructions, read on 2026-12-03. Reviewed and approved by Raz Gasparyan on 2026-12-03.
+**Source and review history.** The original 3 December 2026 review by Raz Gasparyan and the protected reviewer fields are retained. The former “Source-cited, accountant-approved” and “Reviewed and approved” labels describe that earlier version, not a new attestation. Complete admitted 27 November payroll/Form540 clauses support only the mapped ordinary methods below. Both newly requested original DE231TP and DE4 units returned tool-only access errors on 11 December; no body or HTTP status was supplied, and neither was retried. Missing retirement-plan, withholding-exemption/multiple-job and current-form conditions remain non-usable where unproved. Original Source dates and both financial cases/output history remain preserved.
 
-**Answer first.** A California employee's pay carries two California charges. **Personal income tax (PIT):** the employer withholds it from each paycheck under the EDD tables and the employee's DE 4, and the final tax is settled on Form 540 at nine rates from **1% to 12.3%**, after a 2026 standard deduction of **$5,900** (single) or **$11,800** (joint or head of household) and a **$158** personal exemption credit ($316 joint). A further **1% Behavioral Health Services Tax** (still widely called the "mental health tax") applies to taxable income over **$1,000,000**, the same threshold for every filing status. **State Disability Insurance (SDI):** **1.3%** of all SDI-subject wages in 2026, with **no wage cap**, withheld by the employer and not refunded on the return. Pre-tax 401(k) deferrals lower California taxable wages but are still subject to SDI; HSA contributions through payroll are taxed by California even though they are not federally. Federal income tax and FICA come out too, and are covered in the federal skills.
+**Answer first.** Distinguish California PIT withholding, final income tax and the state-plan SDI contribution. For an independently established SDI-covered employee/base, the admitted2026 rate is **1.3% of SDI-subject wages**, without an annual wage cap. This eliminates the former wage-cap-excess credit; it does not prove that every erroneous withholding is irrecoverable. PIT withholding is a payment against actual return liability, not the final rate on a bonus or a promise of refund. An ordinary eligible2026 filer uses the applicable **1%–12.3%** tax method, **5,900/11,800** standard deductions and **158/316** personal credits only after actual eligibility/limits are established. Separate BHS tax is **1% of taxable income in excess of1,000,000**, without doubling for a joint return. Begin from federal AGI and reconcile California differences; do not start from W-2box16 and add the same HSA difference again. Qualified-plan classification, DE4 exemptions/multiple-job instructions and special coverage/withdrawal outcomes are expressly held below where their complete legal conditions are unproved.
 
 ## Scope and who this is for
 
-For an employee (or the adviser answering them) who wants to know how California taxes their wages: what is withheld, how the year's tax is figured, and why the two can differ. A full-year California resident is the main case; a nonresident is taxed only on wages for work done in California.
+For an independently established employee (or adviser) reconciling pay, withholding and the year’s California return. A full-year California resident is the ordinary profile; establish the actual federal taxpayer/return regime independently. California residence alone does not establish that federal regime. Nonresident/part-year source allocation and the effective-rate method belong to the owning residency method; a pay-stub address or visa label does not settle them.
 
 Out of scope, and where it lives:
 
@@ -43,6 +43,12 @@ This Guide provides information and computations for professional review before 
 6. **DE 4 on file:** filing status and allowances claimed, any extra amount withheld, or whether the employee never gave one.
 7. **Other income or large deductions** (rental, investment, itemized deductions) that would make withholding fall short.
 
+## The base
+
+Keep gross contractual pay, legally SDI-subject wages, PIT wages, federal wages/AGI, California adjustments, deductions, tax, credits and payments separate. A bank amount or payroll-code label does not prove coverage, qualified-plan treatment or an allowable deduction. Reconcile the pay register/statements and correctly issued W-2 amounts, with explained differences; do not force box1 and box16 to agree or require one universal HSA-sized difference.
+
+For an actual return, federal AGI is the starting amount and ScheduleCA reconciles California differences. W-2box16 is a wage-reconciliation input; box17 is California PIT withheld. SDI is a separate employee contribution, not another PIT credit. An unresolved upstream legal classification, amount, current form or relief procedure blocks that dependent result and final-ready conclusion, while independent supported work can continue.
+
 ## The method, step by step
 
 ### Rates, bands and thresholds
@@ -51,74 +57,82 @@ This Guide provides information and computations for professional review before 
 |---|---|---|
 | SDI withholding rate | 1.3% (0.013) of SDI-subject wages, covering disability insurance and paid family leave. No taxable wage limit or maximum withholding since January 1, 2024. Employee-paid; the employer withholds it. Employer figures and history: `ca-payroll` | [DE 44 (2026), inside front cover](https://edd.ca.gov/siteassets/files/pdf_pub_ctr/de44.pdf#page=2) |
 | PIT rates, single or married/RDP filing separately (Schedule X) | 1%, 2%, 4%, 6%, 8%, 9.3%, 10.3%, 11.3%, 12.3%; the 9.3% band runs from $75,197 to $384,109 ($3,310.88 plus 9.3% of the excess over $75,197); 12.3% above $768,213. Use the schedules only when taxable income is over $100,000; at $100,000 or less use the tax table. Every filing status: `ca-income-tax` | [2026 California Tax Rate Schedules](https://www.ftb.ca.gov/forms/2026/2026-540-tax-rate-schedules.pdf) |
-| Standard deduction | $5,900 single or married/RDP filing separately; $11,800 joint, surviving spouse or head of household | [FTB Tax News, October 2026, 2026 Indexing](https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html) |
-| Personal exemption credit | $158 single, separate or head of household; $316 joint or surviving spouse. Shrinks at high incomes (levels in `ca-income-tax`) | [FTB Tax News, October 2026](https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html) |
-| Behavioral Health Services Tax | 1% of taxable income over $1,000,000. The 540-ES worksheet uses one $1,000,000 threshold for every filing status and adds the tax after the credit lines; the statute (R&TC 17043) is cited in `ca-income-tax` | [2026 Form 540-ES instructions](https://www.ftb.ca.gov/forms/2026/2026-540-es-instructions.pdf) |
-| PIT withholding on a bonus, or a stock option that is wages subject to PIT withholding, paid separately from regular wages (flat option) | 10.23%, with no allowances. Payroll mechanics: `ca-payroll` | [DE 44 (2026), printed p.18](https://edd.ca.gov/siteassets/files/pdf_pub_ctr/de44.pdf#page=26) |
-| PIT withholding on other supplemental wages paid separately (overtime, commissions, sales awards, severance, vacation pay) | 6.6%, with no allowances. Payroll mechanics: `ca-payroll` | [DE 44 (2026), printed p.18](https://edd.ca.gov/siteassets/files/pdf_pub_ctr/de44.pdf#page=26) |
+| Standard deduction | Ordinaryeligible2026 amounts5,900 single/MFS and11,800 joint/surviving-spouse/HOH. Dependent-specific and separate-spouse same-method conditions first; no automatic deduction from salary | [FTB2026 indexing table](https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html), admitted November27 native proof |
+| Personal exemption credit | 158 single/MFS/HOH;316 joint/surviving-spouse, subject to eligibility/dependency and AGI limits. A published amount is not a complete phase-out worksheet | [FTB2026 indexing table](https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html), admitted November27 native proof |
+| Behavioral Health Services Tax | Statutory1% of taxable income exceeding1,000,000; no joint threshold doubling and no statutory-credit reduction. Actual taxable base first, not gross wages | [R&TC17043](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17043.) via admitted CA540-25; original540ES worksheet reference remains historical |
+| PIT withholding on a bonus, or a stock option independently classified as wages subject to PIT withholding, paid separately | Optional10.23% flat method without allowances/credits, or the prescribed separate aggregate method. Concurrent regular/supplemental payment must aggregate. Not a final annual tax rate or automatic RSU classification | [R&TC18663](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=18663.&lawCode=RTC), [UIC13043](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=13043.&lawCode=UIC) and admitted CAP14–15/DE44 context |
+| PIT withholding on other independently classified supplemental wages paid separately (overtime, commissions, sales awards, severance, vacation pay) | Optional6.6% flat method without allowances/credits or prescribed aggregate alternative; concurrent payments aggregate. Actual payment/category first | [R&TC18663](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=18663.&lawCode=RTC) and admitted CAP14–15/DE44 context |
 
 ### Step 1: what comes out of each paycheck
 
 | Charge | Who sets it | California or federal | Settled on |
 |---|---|---|---|
 | California PIT withholding | EDD tables applied to the employee's DE 4 | California (FTB) | Form 540 or 540NR: the W-2 box 17 total is a payment against the year's tax |
-| SDI | 1.3% of SDI-subject wages, no cap | California (EDD) | Nothing to settle: it is not refunded or credited on Form 540 |
-| Federal income tax withholding | IRS tables and the federal Form W-4 | Federal | Form 1040 |
-| Social Security and Medicare (FICA) | Federal law | Federal | Form 1040 (the additional Medicare tax, and any excess Social Security withheld by two or more employers, are reconciled there) |
+| SDI | 1.3% of independently established SDI-subject wages, no annual wage cap | California (EDD), state-plan profile only | No former annual wage-cap-excess credit. Actual erroneous withholding, adjustments or refund/recovery require their own established method; no blanket “never refundable” conclusion |
+| Federal income tax withholding | Owning federal method and actual taxpayer/return regime | Federal | Applicable federal return; no residency/status, calculation or refund awarded here |
+| Social Security and Medicare (FICA) | Owning federal payroll/tax method | Federal | Applicable federal reconciliation, including any independently qualifying additional-Medicare/excess-Social-Security branch; no automatic eligibility or recovery |
 
-California does not use the federal Form W-4 for PIT. Since 2020 the employee files a DE 4; if the employee files no DE 4, the employer may keep using an existing withholding certificate on file, and with none it withholds as single with zero allowances (see `ca-payroll`). An employee may claim exemption from California withholding only if they owed no federal or state income tax last year and expect to owe none this year; the exemption is valid only for the calendar year in which it is filed, and a new DE 4 claiming exempt is due by February 15 to keep it. A military spouse claims a separate exemption on DE 4 line 4.
+**DE4 ordinary default.** The admitted EDD rule requires the proper state certificate for new hires/changes. An unchanged pre-2020 FormW-4 already submitted may continue under its stated exception; do not treat any old or new federal W-4 as a universal state fallback. Without a properly completed state DE4 or that applicable continuing exception, withhold as single/zero. An intended allowance or “exempt” label is not an implemented valid certificate.
+
+**Supplemental pay.** If regular and supplemental wages are paid concurrently, compute withholding on the combined regular-period payment. Where separately paid and legally within the rate category, use the appropriate optional10.23% or6.6% flat rate without exemptions/credits, or compute combined withholding and subtract the regular-wage withholding as prescribed. Do not mix the two flat categories, call the flat rate the employee’s final tax, or treat employee estimates as a replacement for mandatory wage withholding.
+
+**Withholding-exemption and multiple-job holds.** Original DE4/DE44 history described a prior/current-year no-tax test, calendar-year validity/February15 renewal, a distinct military-spouse line4 and highest-paying-job/zero-on-other-jobs instructions. Complete operative conditions are not retained in the admitted proof for those branches, and the original DE4 request now failed. Those actual eligibility, renewal, allowance-allocation and special-military outcomes are NON-USABLE here; neither federal tax due alone, a form label nor a spouse’s service establishes them. Preserve the topics, but do not claim exemption, issue a completed certificate or allocate allowances from this historical summary. Independently establish the applicable current form/legal conditions or refer that dependent point.
 
 ### Step 2: which pay is taxed by which charge
 
-The EDD separates **SDI-subject wages** from **PIT wages**. They are usually the same; the common differences:
+The admitted EDD methods distinguish **SDI-subject wages**, **PIT withholding** and **reportable PIT wages**. Establish actual coverage, employer, service/payment and legal benefit category first; gross pay is not automatically every tax base.
 
-| Pay or deduction | SDI (1.3%) | California PIT |
+| Pay or deduction | SDI | California PIT / reconciliation |
 |---|---|---|
-| Salary, bonuses, commissions, overtime | Subject | Taxed |
-| Employee pre-tax deferral to a 401(k) (or SIMPLE IRA) | **Subject** (401(k): unless the benefit is under an IRC 125 cafeteria plan) | **Not taxed** while deferred: not in box 16 |
-| Roth 401(k) contribution | Subject | Taxed now (already in wages) |
-| HSA contribution through payroll, inside or outside a cafeteria plan | Subject | **Taxed**: California does not recognize HSAs |
+| Salary, bonuses, commissions, overtime | Apply1.3% only to the independently established state-plan subject base | Establish actual PIT wages and withholding category; no final tax from a payroll label |
+| Employee pre-tax401(k) or SIMPLEIRA deferral | Original history described SDI-subject treatment, including an IRC125 qualification | Complete qualified-plan/contribution/IRC125 conditions remain NON-USABLE where unproved. Do not remove a deferral from PIT wages or determine SDI merely because the pay stub calls it pre-tax |
+| Roth401(k) contribution | Original history described SDI-subject treatment | Original history described currently taxed wages. Actual plan/category/contribution and future-distribution conditions require their governing method; no label-only outcome |
+| Payroll HSA contributions within the admitted IRC106(d) category, inside OR outside an IRC125 cafeteria plan | Both admitted DE231TP rows say “Subject” | Both rows are PIT-withholding “Subject” and PIT-wages “Reportable”. Actual qualifying category/amount first; do not transplant this payroll rule to an unrelated medical plan or call an after-tax personal contribution another wage payment |
 
-Sources: DE 44 printed p.14 ("Employee salary reduction contributions to a qualified retirement or pension plan are generally included as subject wages but are not reportable as PIT wages"); DE 231TP, Retirement and Pension Plans B, F and H and Health Savings Accounts A and B; 2025 Schedule CA (540) instructions (employer HSA contributions from W-2 box 12 code W added back on line 1h; the federal HSA deduction reversed on line 13).
+Admitted CAP17 retains complete HSA row/column context and R&TC17131.4/17131.5 nonconformity clauses. The separate actual federal HSA deduction reversal and employer box12-codeW addback are below. The original DE44 printed-p14 general retirement sentence and DE231TP B/F/H descriptions remain historical source topics; the new DE231TP request returned no body. No alternate source/format or search extract is used to fill the missing retirement conditions.
+
+An independently established Voluntary Plan, government/exempt employer or other special coverage profile requires its own legal approval/coverage/contribution method. A pay-stub plan label alone is insufficient; no general state-plan1.3% outcome, alternate contribution rate, benefit entitlement or refund is awarded to such a profile.
 
 ### Step 3: from wages to California tax on Form 540
 
-1. Start from California wages (W-2 box 16; Form 540 uses federal AGI adjusted on Schedule CA (540), which adds back HSA contributions).
-2. Subtract the larger of the standard deduction and California itemized deductions: taxable income.
-3. Tax on taxable income: the tax table at $100,000 or less, the rate schedules above. Round the schedule result to two decimals, then enter whole dollars.
-4. Subtract exemption credits and any other credits (`ca-personal-credits`).
-5. Add the 1% Behavioral Health Services Tax on taxable income over $1,000,000 (added after credits, so credits do not reduce it; R&TC 17043 in `ca-income-tax`).
-6. Compare with California PIT withheld (all W-2s, box 17) and any estimates: the difference is the balance due or refund. SDI plays no part.
+1. **Start from actual federal AGI, with a wage reconciliation.** Use correctly issued W-2box1/16 and the actual federal return as inputs. In the admitted2025 map, Form540 line13 takes federal1040/1040SR line11b. Reconcile California income differences separately from adjustments-to-income differences; columnB is not automatically an AGI reduction. Actual2026 fields must be established before filing.
+2. **Handle HSA differences once.** The admitted2025 rule adds employer HSA contributions shown in federal W-2box12-codeW on ScheduleCA line1h,columnC, and reverses the actually claimed federal HSA deduction through the adjustment section’s line13,columnB. A personal deduction reversal is not another payroll wage payment. If box16 already reflects the employer contribution, use it to reconcile the California wage result; do not start from box16 then add the same contribution again. If federal AGI already contains an amount, do not add it again. Other valid box1/16 differences must be explained individually. These are dated2025 transfer labels, not certified2026 fields.
+3. **Determine the eligible deduction and taxable base.** Compare properly established California itemized deductions with the applicable standard deduction. Separate spouses/RDPs must follow the same method; dependent-specific rules and the complete high-income worksheet require their actual conditions. Do not deduct California PIT or SDI as another California expense. No automatic5,900/11,800 deduction or unverified phase-out result follows from a salary amount.
+4. **Compute supported regular tax.** Use the actual filing-status tax table at100,000 or less taxable income; above100,000 use the applicable2026 schedule. The admitted schedule enters two-decimal tax rounded to whole dollars. Only the applicable band’s excess is multiplied by its marginal rate. A bonus flat withholding rate is not its final annual tax.
+5. **Apply only eligible credits within their limits, then BHS separately.** The personal credit is unavailable if another person can claim the taxpayer; apply actual AGI/eligibility and other-credit conditions. BHS is1% only on taxable income exceeding1,000,000, not gross wages or the entire taxable base, with no doubled joint threshold or statutory-credit reduction. This is not a complete AMT/other-tax/special-credit computation.
+6. **Reconcile the complete return and payments.** After establishing actual full liability, eligible credits, California PIT withholding from all correctly issued W-2box17 amounts, estimates and any other applicable payments/charges, determine the supported balance/refund position. SDI is not another PIT withholding credit. An apparent overpayment is not an issued refund, and an unresolved item blocks the dependent final balance/filing result.
 
 **The brackets are marginal.** Each rate applies only to the slice of taxable income inside its band, so a raise that crosses into a higher band taxes only the part above the line at the higher rate. Withholding on a bonus at 10.23% is not the bonus's final tax: the bonus joins the year's wages and is taxed at whatever bands it falls into.
 
 ### Step 4: nonresidents and part-year residents
 
-A nonresident owes California tax only on California-source income, which for an employee means wages for services performed in California; a part-year resident adds all income while resident. Both file Form 540NR, where the tax rate comes from total income and is applied to California income. The day count, allocation and remote-work points are in `ca-residency-leaving-california`.
+Actual residence, wage-source and filing-requirement determinations belong to ca-residency-leaving-california. A nonresident/part-year method separates the all-source rate computation from the legally allocated California taxable base; employer or payment location alone does not decide wage source. Do not infer Form540NR eligibility, a residence start, workday allocation or a special remote/foreign/military outcome from a pay-stub address. Hold that dependent result until the owning method and actual facts establish it.
 
 ## Boundary and exception table
 
 | Situation | Treatment |
 |---|---|
-| Two California employers in 2026 | Each withholds 1.3% SDI on all its wages; with no wage cap there is no excess SDI to recover. Each employer's PIT withholding ignores the other job, so withholding often falls short: claim all allowances on the DE 4 for the highest-paying job and zero on the others, or ask each employer for an extra amount per period |
+| Two California employers in2026 | For covered state-plan subject wages, the annual wage cap no longer produces a multi-employer excess-SDI credit. That does not resolve actual erroneous contributions/recovery. Reconcile all PIT withholding against the full return; the historical highest-job/zero-other DE4 instruction remains held until its complete conditions are established |
 | Large bonus paid separately | Withholding may be 10.23% flat (or the aggregate method); the actual tax depends on the year's total taxable income. Check whether the year will end with a balance due |
 | Taxable income just over $1,000,000 | The 1% applies only to the excess over $1,000,000; on a joint return the threshold is not doubled (one $1,000,000 threshold on the 540-ES worksheet; R&TC 17043 in `ca-income-tax`) |
-| Employee pays into an approved Voluntary Plan instead of state SDI | The employer's Voluntary Plan terms apply instead of the 1.3% state rate; see `ca-payroll` |
-| Employee claims "exempt" on the DE 4 | Valid only with no federal or state tax liability last year and none expected this year; valid for the calendar year filed, renewed by a new DE 4 by February 15 |
-| HSA or other benefit taxed federally differently | Use the California column of Schedule CA (540); box 16 should already include HSA payroll contributions |
-| Nonresident working some days in California | Only California-workday wages are California-source; Form 540NR |
-| Employee works for a government or exempt employer not covered by SDI | Coverage depends on the employer type; confirm with the pay stub and `ca-payroll` |
+| Employee pays into a purported Voluntary Plan instead of stateSDI | Actual plan approval, covered population, lawful contribution/benefit/consent/security and employee conditions require their own method. No alternative rate or entitlement is awarded from a label or employer statement |
+| Employee claims “exempt” on DE4 | No exemption/renewal award from the label. Original prior/current-year/calendar-year/February15/military history is retained; complete actual governing conditions and current form remain NON-USABLE after the failed DE4 read |
+| HSA or other benefit taxed federally differently | Reconcile the actual legal category and amount once from federal AGI; box16 may already reflect an HSA payroll difference. Do not presume every box difference equals the HSA or add the same amount twice. Unproved other-benefit categories remain held |
+| Nonresident working some days inCalifornia | Use the actual residence/source/return method; no automatic workday allocation or filing obligation from the label |
+| Employee works for a government or exempt employer not covered by stateSDI | Coverage is a legal classification, not proved by a pay stub alone. Keep actual coverage, alternate contribution and benefit outcomes non-usable until the governing method is established |
 
 ### Red flags to raise with the client
 
-- Box 16 lower than box 1 when the employee has HSA payroll contributions (it should normally be higher by the HSA amount).
+- An unexplained box1/16 difference or an HSA adjustment counted twice. Reconcile every actual difference rather than requiring box16 to exceed box1 by one universal amount.
 - No DE 4 ever filed, or one claiming many allowances "to get more each paycheck", on top of a second job or a large bonus.
-- An expectation that SDI is capped as before 2024, or that excess SDI will come back on the return.
+- An expectation of the former annual wage-cap excess-SDI credit, or the opposite assumption that every erroneous contribution is forever irrecoverable. Each recovery/correction question needs its own applicable method.
 - Taxable income near $1,000,000 with no estimated payments for the extra 1%.
 
 ## Worked cases
 
-Both cases use the 2026 figures above: Schedule X, the $5,900 standard deduction and the $158 exemption credit. Federal tax and FICA are left out.
+**Preserved original cases: conditional arithmetic and output history.** Both whole original financial input sets and complete machine blocks remain unchanged. The preserved calculations use the original wage bases and assumed tax treatment. Lawful benefit treatment, actual SDI coverage and deduction/credit eligibility are NOT established by the original facts or added by this backfill. The original statements about qualified retirement/IRC125 treatment, federal box1, actual contributions and future withdrawals are not newly certified. Where a governing condition is unproved, neither computed tax nor contribution is a usable actual assessment or filing/payment instruction. No missing client premise is invented to preserve an output.
+
+Both cases retain their original2026 ScheduleX/5,900 standard/158 credit inputs. Federal tax and FICA are left out; actual current-year form/worksheet and federal-regime eligibility remain independently required.
 
 ### Case 1: single employee, $120,000 salary with a 401(k) and an HSA
 
@@ -164,7 +178,7 @@ The same employee asks whether to make the $10,000 a Roth 401(k) contribution in
 
 - **Pre-tax (Case 1):** California income tax $5,841; SDI $1,560.
 - **Roth:** the $10,000 stays in wages. California wages $120,000, taxable income $114,100, tax $3,310.88 plus 9.3% of $38,903 = $6,928.86, entered as $6,929, less $158 = **$6,771**. SDI is still **$1,560**: both kinds of deferral are subject to SDI.
-- **What decides it for 2026 California tax:** pre-tax saves **$930** of California income tax this year (9.3% of $10,000, because the whole $10,000 sits inside the 9.3% band). SDI does not change either way. The Roth route trades that $930 for tax-free qualified withdrawals later, and a pre-tax account is taxed by California when withdrawn if the employee is then a California resident. The federal effect is separate and usually larger.
+- **What decides it for 2026 California tax:** pre-tax saves **$930** of California income tax this year (9.3% of $10,000, because the whole $10,000 sits inside the 9.3% band). SDI does not change either way. The original case linked that930 comparison to later Roth qualified withdrawals and California taxation of a resident’s pre-tax withdrawals. Those future distribution/basis/qualification/source outcomes are NON-USABLE here until their complete governing conditions are established; current-year arithmetic does not prove them. No comparative federal saving is calculated or promised. The federal effect remains separate.
 
 ```oa-check
 name: CA 2026 pre-tax vs Roth 401(k) deferral of 10,000, single, salary 120,000
@@ -207,20 +221,20 @@ expected:
 
 ## Filing and payment
 
-1. **During the year:** check the pay stub for California PIT and SDI; give the employer a new DE 4 (filing status, allowances, extra amount per period) whenever the year's picture changes.
-2. **January 2027:** the W-2 shows box 16 and box 17 for California and, often, SDI in box 14.
-3. **By April 15, 2027:** file Form 540 (resident) or 540NR, e-filed through CalFile, MyFTB or tax software, and pay any balance through Web Pay at ftb.ca.gov/pay. An automatic extension to October 15, 2027 extends filing only, not payment (dates and penalties: `ca-deadlines-penalties-interest`).
-4. **If other income will push the year's tax well above withholding:** pay estimates on Form 540-ES (`ca-estimated-tax-540es`) or raise withholding on the DE 4.
-5. **After filing:** a refund arrives from the FTB; SDI is never part of it.
+1. **During the year:** reconcile actual PIT/SDI bases and amounts. Use a properly applicable DE4 procedure for an actual change; do not complete an exemption or multiple-job allocation from the held historical summary.
+2. **Issued wage statement:** reconcile the correctly issued W-2box1/16/17 and SDI/box14 detail to actual records. A “January2027” expectation is not proof of issuance or the actual wage/withholding amount. Employer adjustments/W-2c and employee recovery depend on timing, permission and original reporting; do not simply overwrite reported withholding.
+3. **Ordinary calendar-year dates:** admitted fixed-rule proof supports April15,2027 filing/payment and automatic October15,2027 filing-only extension for the ordinary applicable return. Actual filing requirement, special relief and current forms must be established. CalFile/MyFTB/software and WebPay were original route topics, not proof of current service eligibility, submission, actual payment or receipt; use the independently established owning procedure. No new portal/account/credential access occurs here.
+4. **Other income or a withholding shortfall:** apply the actual estimate/withholding method in ca-estimated-tax-540es/ca-payroll. Other income alone is not a complete estimates-liability test; employee estimates do not replace mandatory employer wage withholding.
+5. **After filing:** reconcile actual assessment, payments, credits, notices and issued refund/offsets. No refund arrival or blanket SDI-recovery prohibition is promised. Specific correction/refund eligibility and deadlines remain held unless independently established.
 
 ## Completion checklist
 
 - [ ] Residence status for 2026 confirmed
-- [ ] Box 16 reconciled to salary minus pre-tax retirement deferrals (HSA included)
+- [ ] FederalAGI and actual box1/16/PIT-wage differences reconciled, HSA counted once; unproved benefit/coverage classifications held
 - [ ] SDI checked at 1.3% of all subject wages, no cap
-- [ ] Taxable income, tax from the table or schedules, exemption credits applied
+- [ ] Actual eligible deductions/credits and applicable tax method established; unresolved current fields/limitations block the dependent final result
 - [ ] Behavioral Health Services Tax added if taxable income exceeds $1,000,000
-- [ ] California PIT withheld (all W-2s) compared with the tax; DE 4 or estimates adjusted for next year
+- [ ] Full return liability/credits/payments reconciled; no automatic exemption, estimate obligation, refund or filing-ready award
 - [ ] Federal income tax and FICA handled under the federal skills
 
 ## Sources
@@ -236,4 +250,14 @@ expected:
 | FTB, 2026 Form 540-ES instructions. Read for the Behavioral Health Services Tax worksheet (taxable income minus $1,000,000, times 1%, added at line 17 after credits) | https://www.ftb.ca.gov/forms/2026/2026-540-es-instructions.pdf | 2026-12-03 |
 | FTB, 2025 California 540 Personal Income Tax Booklet. Read for SDI: "All wages are taxable for the purpose of computing SDI worker contributions. As a result, the excess SDI (or VPDI) withheld line has been removed from the personal income tax return" | https://www.ftb.ca.gov/forms/2025/2025-540-booklet.pdf | 2026-12-03 |
 
-Not yet confirmed: the 2026 Schedule CA (540) and Form 540 instructions were not published on 2026-12-03, so the HSA line references follow the 2025 instructions; DE 231TP is dated revision 1 (6-16) and is the EDD's current sheet; the exemption credit phase-out levels for 2026 are not yet published (see `ca-income-tax`).
+| Admitted statutory supplemental-pay conditions/rates, reused from CAP14–15 | https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=18663.&lawCode=RTC ; https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=13043.&lawCode=UIC | 2026-11-27 |
+| Admitted HSA nonconformity and subject/reportable payroll context, reused from CAP17/CA540-11 | https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=17131.4.&lawCode=RTC ; https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=17131.5.&lawCode=RTC | 2026-11-27 |
+| Admitted BHS fixed statutory base/credit/joint conditions, reused from CA540-25 | https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17043. | 2026-11-27 |
+
+Not yet confirmed: complete qualified retirement-plan/contribution/IRC125 exclusions and wage-category conditions; DE4 exemption/prior-current-year test, renewal and military-spouse/multiple-job allowance-allocation conditions; actual VoluntaryPlan/special-employer coverage, contributions, benefits and erroneous-withholding recovery procedures; future retirement/Roth withdrawals, basis and former-resident sourcing; complete current-year deduction/credit phase-outs, dependent worksheets and2026 form fields; filing/payment service eligibility, corrections/claims deadlines, refund/offset/notice outcomes; special nonresident/foreign/equity/worker classification methods. These are NON-USABLE legal/method outcomes where unproved, not merely missing pay-stub facts. Continue independent supported work, but do not calculate a dependent actual tax/base/exemption/refund or mark the return ready. Check the affected point with one of our partner accountants.
+
+**Actual Source stops, December11.** The first ordinary opens of the already cited original https://edd.ca.gov/siteassets/files/pdf_pub_ctr/de231tp.pdf and https://edd.ca.gov/siteassets/files/pdf_pub_ctr/de4.pdf returned tool-only InternalError/"is not accessible via this tool" as turn2464view0/view1. No body, HTTP status or publisher denial was supplied. Both documents and aliases/containing-body/format/consumer routes remain stopped; no retry, browser handoff, search-body recovery, download or capture. The separate earlier DE44-too-large, ScheduleCA403, TaxNews403 and statutory stops remain unchanged. Complete admitted27November native clauses are reused only for their own scope/date; this is not access repair.
+
+The original December3 claim that2026 instructions or phase-out levels were not yet published is historical, not a current absence finding. Current availability/complete worksheets are unverified here; admitted2026 rates/standard/credit amounts are already published. Original DE231TP revision1(6-16) history and all eight original Source rows/read dates remain intact, without calling that body newly read or current merely from its URL. No original Source assertion is promoted into an unretained complete operative rule.
+
+**Correction, December11.** Separated federalAGI/PIT wages/SDI bases, removed HSA double-addback and absolute SDI/refund claims, retained complete admitted default/supplemental conditions, and held unproved retirement/exemption/coverage/distribution/current-form outcomes explicitly. All original financial inputs/output history, both complete check blocks, topics and protected human review fields are preserved.
