@@ -1,30 +1,34 @@
 # Owner scope: some owners may merge only inside their own folders.
 # A renamed file counts under its old name too, so a rename cannot move a file out of scope unseen.
 #
-# 1. Required check "owner-scope": a pull request opened by a scoped owner that changes files
-#    outside their folders fails until the approver approves that exact version.
+# 1. Check "owner-scope": a pull request opened by a scoped owner that changes files outside
+#    their folders fails until the approver approves that exact version. It blocks a merge only
+#    if a ruleset on main lists it as required.
 # 2. Watcher: if a scoped owner merges a pull request that changes files outside their folders,
 #    an issue is opened for the approver.
 #
-# Owners are listed by the SHA-256 of their GitHub login. pull_request_target reads this file
-# from main, so a pull request cannot change the rule that judges it; nothing from the pull
-# request is checked out or run.
+# Owners are listed by the SHA-256 of their GitHub login.
+#
+# Not pull_request_target: since 2 Dec 2026 GitHub blocks that event by default in public
+# repositories, and every run died as "startup_failure" without posting a check.
+# pull_request runs this file as the pull request would leave it, so a pull request could edit
+# the rule that judges it. CODEOWNERS stops that: a change under .github/ needs the founder's
+# review to merge. Nothing from the pull request is checked out or run.
+# The watcher runs on the push to main, because a pull request from a fork gets a read-only
+# token and could not open the issue. A merge made by a workflow's own token fires no push.
 name: owner-scope
 
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened, ready_for_review, closed]
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   pull_request_review:
     types: [submitted, dismissed]
+  push:
+    branches: [main]
 
 permissions:
   contents: read
   pull-requests: read
-  issues: write
-
-concurrency:
-  group: owner-scope-${{ github.event.pull_request.number }}-${{ github.event.action == 'closed' }}
-  cancel-in-progress: true
 
 env:
   SCOPED_OWNER_SHA256: 413d03f39cd906d6d6f0b90a341751445d1057d58efb09f71854bad0100ee413
@@ -34,7 +38,7 @@ env:
 
 jobs:
   owner-scope:
-    if: github.event.action != 'closed'
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     steps:
       - name: Check the files against the owner's folders
@@ -49,7 +53,9 @@ jobs:
           if [ "$(printf '%s' "$AUTHOR" | sha256sum | cut -c1-64)" != "$SCOPED_OWNER_SHA256" ]; then
             echo "Not a scoped pull request: nothing to check."; exit 0
           fi
-          outside=$(gh api --paginate "repos/$REPO/pulls/$PR/files" -q '.[] | .filename, (.previous_filename // empty)' | grep -Ev "$ALLOWED" || true)
+          # Read the list first: a failed read must stop the job, not look like "nothing outside".
+          files=$(gh api --paginate "repos/$REPO/pulls/$PR/files" -q '.[] | .filename, (.previous_filename // empty)')
+          outside=$(grep -Ev "$ALLOWED" <<<"$files" || true)
           if [ -z "$outside" ]; then
             echo "Every file is inside the owner's folders."; exit 0
           fi
@@ -65,19 +71,33 @@ jobs:
           exit 1
 
   watch-merge:
-    if: github.event_name == 'pull_request_target' && github.event.action == 'closed' && github.event.pull_request.merged == true
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: write
     steps:
       - name: Tell the approver if a scoped owner merged outside their folders
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
-          PR: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.sha }}
         run: |
           set -euo pipefail
+          # The pull request whose merge made this commit. GitHub can take a moment to link them.
+          PR=""
+          for wait in 0 10 30 60; do
+            sleep "$wait"
+            PR=$(gh api "repos/$REPO/commits/$SHA/pulls" -q ".[] | select(.merge_commit_sha == \"$SHA\") | .number" | head -n 1) || PR=""
+            [ -z "$PR" ] || break
+          done
+          [ -n "$PR" ] || { echo "::error::No merged pull request found for $SHA: not checked."; exit 1; }
           merger=$(gh api "repos/$REPO/pulls/$PR" -q '.merged_by.login')
           [ "$(printf '%s' "$merger" | sha256sum | cut -c1-64)" = "$SCOPED_OWNER_SHA256" ] || { echo "Nothing to check."; exit 0; }
-          outside=$(gh api --paginate "repos/$REPO/pulls/$PR/files" -q '.[] | .filename, (.previous_filename // empty)' | grep -Ev "$ALLOWED" || true)
+          # Read the list first: a failed read must stop the job, not look like "nothing outside".
+          files=$(gh api --paginate "repos/$REPO/pulls/$PR/files" -q '.[] | .filename, (.previous_filename // empty)')
+          outside=$(grep -Ev "$ALLOWED" <<<"$files" || true)
           [ -n "$outside" ] || { echo "Inside the owner's folders."; exit 0; }
           body=$(printf '#%s changed files outside the merging owner'"'"'s folders:\n\n```\n%s\n```' "$PR" "$(echo "$outside" | head -50)")
           gh issue create -R "$REPO" --title "Owner scope: #$PR merged outside its folders" --assignee "$APPROVER" --body "$body"
