@@ -32,16 +32,28 @@ jobs:
           python -m build mcp --outdir dist
           python -m pip install -r scripts/requirements-validation.txt
           python scripts/probe-installed-publication.py --write-expected dist/publication-expectations.json
-      - name: Install and exercise the wheel outside the checkout
+      - name: Install the wheel for outside-checkout checks
         run: |
           TEST_ROOT="$(mktemp -d)"
           python -m venv "$TEST_ROOT/venv"
           "$TEST_ROOT/venv/bin/pip" install dist/*.whl
+          echo "TEST_ROOT=$TEST_ROOT" >> "$GITHUB_ENV"
+      - name: Test fictional publication holds outside the checkout
+        run: |
+          cd "$TEST_ROOT"
+          "$TEST_ROOT/venv/bin/python" "$GITHUB_WORKSPACE/mcp/tests/test_publication_holds.py"
+      - name: Test fictional startup methods outside the checkout
+        run: |
+          cd "$TEST_ROOT"
+          "$TEST_ROOT/venv/bin/python" "$GITHUB_WORKSPACE/mcp/tests/test_startup_method.py"
+      - name: Check installed publication against the source manifest
+        run: |
           cd "$TEST_ROOT"
           "$TEST_ROOT/venv/bin/python" "$GITHUB_WORKSPACE/scripts/probe-installed-publication.py" \
             --check "$GITHUB_WORKSPACE/dist/publication-expectations.json"
-          "$TEST_ROOT/venv/bin/python" "$GITHUB_WORKSPACE/mcp/tests/test_publication_holds.py"
-          "$TEST_ROOT/venv/bin/python" "$GITHUB_WORKSPACE/mcp/tests/test_startup_method.py"
+      - name: Check the installed bundled catalogue outside the checkout
+        run: |
+          cd "$TEST_ROOT"
           "$TEST_ROOT/venv/bin/python" - <<'PY'
           from openaccountants_mcp import server
 
