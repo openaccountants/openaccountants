@@ -7,12 +7,12 @@ metadata:
   openaccountants_url: "https://www.openaccountants.com/skills/sg-gst-return"
   jurisdiction: "SG"
   tax_year: "2026"
-  last_updated: "2026-12-01"
+  last_updated: "2026-12-17"
 ---
 
-# Singapore GST: registration, GST F5, input tax and reverse charge v1.2 (2026)
+# Singapore GST: registration, GST F5, input tax and reverse charge v1.3 (2026)
 
-The rules apply to 2026 unless stated otherwise. The source table records when each source was checked, including targeted checks on 1 December 2026. All amounts are Singapore dollars. [IRAS GST returns](https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/filing-gst/completing-gst-returns)
+The rules apply to 2026 unless stated otherwise. The source table records when each source was checked, including targeted checks on 1 and 17 December 2026. All amounts are Singapore dollars. [IRAS GST returns](https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/filing-gst/completing-gst-returns)
 
 ## Scope and who this is for
 
@@ -102,6 +102,7 @@ File electronically on myTax Portal. Payment is due by the return deadline unles
 - No extension is granted as a rule. IRAS may extend for a newly registered business's first return (up to one month) or for listed reasons such as a computer breakdown (up to two weeks); the request must reach IRAS at least 5 working days before the due date.
 - A nil return is required when there was no activity.
 - Refunds are normally processed within a period equal to the accounting period (quarterly: three months after receipt), subject to exceptions such as outstanding returns or audit review. GIRO/PayNow is the refund route; it is not an unconditional payment guarantee.
+- **myTax Portal enhancement downtime (December 2026):** All digital services in myTax Portal are unavailable from 22 December 2026 at 12:00 am to 29 December 2026 at 8:00 am. File GST F5 or F8 returns by 21 December 2026 or after 28 December 2026, and save offline copies of unsubmitted GST drafts (including drafts pending approval), which do not transfer to the enhanced portal. For GST F5 or F8 returns due between 22 December 2026 and 3 January 2027, the due date is automatically extended to 9 January 2027. IRAS refers to this as a filing extension and notifies affected businesses separately; do not assume a payment or GIRO deduction extension. Existing GIRO payment plans are unaffected by the downtime, whilst eGIRO applications in myTax Portal are unavailable from 17 December 2026 at 11:00 pm to 4 January 2027 at 10:00 am and deductions for new GIRO applications start from February 2027. [IRAS myTax Portal downtime notice](https://www.iras.gov.sg/digital-services/others/service-downtime-for-mytax-portal-enhancement)
 
 ### The GST F5 box by box ([IRAS: Completing GST return](https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/filing-gst/completing-gst-returns))
 
@@ -473,9 +474,10 @@ The penalty month count reproduces the published 2025 case only: the source spec
 | GST (General) Regulations 59, for payment by the return deadline and Comptroller discretion. | https://sso.agc.gov.sg/SL/GSTA1993-RG1?ProvIds=pr59- | 2026-12-01 |
 | IRAS reverse-charge guide, paragraph 4.1.7, for the declaration and accounting under an election. | https://www.iras.gov.sg/docs/default-source/e-tax/gst-taxing-imported-services-by-way-of-reverse-charge-%282nd-edition%29.pdf?sfvrsn=64fc1f4a_53 | 2026-12-01 |
 | IRAS gifts and samples, for recipient and occasion aggregation, market value and when input tax is treated as claimed. | https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/charging-gst-%28output-tax%29/common-scenarios---do-i-charge-gst/gifts-and-samples | 2026-12-01 |
+| IRAS, Service Downtime for myTax Portal Enhancement, for the 22 to 29 December 2026 outage, automatic 9 January 2027 GST F5/F8 filing extension and GIRO arrangements. | https://www.iras.gov.sg/digital-services/others/service-downtime-for-mytax-portal-enhancement | 2026-12-17 |
 
 Not yet confirmed: recovery for green, buggy and locker fees, client-specific registration, return and GIRO dates and any extension approval, export and customer-belonging evidence, special-scheme approval, residual input recovery and longer-period adjustment, permitted posting-date claim conditions and detailed F8 and TRS procedures. The statutory checks cover the provisions listed in the source table. The 2025 examples retain their historical dates. Check the applicable InvoiceNow cohort before acting on an announced phase.
 
 ## Today's figures and who stands behind this skill
 
-This file is an AI skill (tax rules your AI follows) from OpenAccountants, copied on 2026-12-01. Rates, thresholds and deadlines change. For the current version of this skill, its official sources and the named accountant (if any) who stands behind it, call `get_skill` with slug `sg-gst-return` on the OpenAccountants connector (https://www.openaccountants.com/connect), or read https://www.openaccountants.com/skills/sg-gst-return. If neither is available, confirm every figure against the official source pages cited above before relying on it.
+This file is an AI skill (tax rules your AI follows) from OpenAccountants, copied on 2026-12-17. Rates, thresholds and deadlines change. For the current version of this skill, its official sources and the named accountant (if any) who stands behind it, call `get_skill` with slug `sg-gst-return` on the OpenAccountants connector (https://www.openaccountants.com/connect), or read https://www.openaccountants.com/skills/sg-gst-return. If neither is available, confirm every figure against the official source pages cited above before relying on it.
