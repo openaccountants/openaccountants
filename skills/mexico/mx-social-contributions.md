@@ -1,73 +1,92 @@
 ---
 name: mx-social-contributions
 description: >
-  Mexico social contributions (IMSS) reference for 2026. Covers employer and worker quotas under the Ley del Seguro Social (Arts. 28, 38, 39, 73, 147, 168, 211), the five occupational-risk classes, the SBC base and its 25x minimum-wage ceiling, INFONAVIT 5%, the retirement branch, state payroll taxes, monthly cedula payment by the 17th, and PTU. Trigger on Mexico IMSS, cuotas obrero patronales, salario base de cotizacion, INFONAVIT, PTU, prima de riesgo. Source-cited draft.
+  Mexico social-contribution component reference for 2026. Covers selected quoted employer/worker rates, daily remuneration-reference rules, conditional initial risk premiums, INFONAVIT employer contribution and PTU allocation/cap framework. It does not determine registration/coverage, final SBC or current reference-unit application, complete payroll liability, actual payment deadlines or an individual PTU pool. Both original partial worksheets are arithmetic records only. Trigger on Mexico IMSS, cuotas obrero patronales, salario base de cotizacion, INFONAVIT, PTU, prima de riesgo. Source-cited draft.
 jurisdiction: MX
 category: international
 tax_year: 2026
 tier: 2
-last_updated: 2026-11-14
-version: 0.5
+last_updated: 2026-12-03
+version: 0.7
 type: computation
 ---
 
 # Mexico social contributions (IMSS, INFONAVIT, PTU)
 
-> **Source-cited draft.** Built from the Cámara de Diputados consolidated texts of the Ley del Seguro Social (LSS) and the Ley del Instituto del Fondo Nacional de la Vivienda para los Trabajadores (LIFNVT), and the INFONAVIT employer help pages, read on 2026-10-28. No accountant has reviewed it. Do not run a payroll from it without review by a qualified Mexican professional.
+> **Limited component reference.** This Guide supplies the quoted contribution components, remuneration-reference rules and conditional PTU framework below. It supplies no registration/coverage determination, final SBC, current ceiling/floor/reference-unit application, 2026 employer cesantía/vejez schedule, complete contribution/withholding total, actual payment calendar, sanction calculation or individual PTU entitlement/pool. Those outcomes are withdrawn from its usable method. The original cases are partial arithmetic records, not payroll or payment instructions. The remaining statutory components cannot fill a missing gateway, base, rate or filing condition.
 
-Tax year: the calendar year. Currency: Mexican peso (MXN). The Instituto Mexicano del Seguro Social (IMSS) collects social security quotas; INFONAVIT receives the housing contribution.
-
-See also: `mx-payroll-withholding` (ISR on wages), `mx-corporate-income-tax` (PTU deduction).
+Scope: Mexico, calendar-year 2026, Mexican pesos (MXN). IMSS and INFONAVIT contributions, employee withholding, PTU and state payroll taxes are separate determinations. See `mx-payroll-withholding` for ISR on wages and `mx-corporate-income-tax` for the corporate PTU deduction.
 
 ## Who this applies to
 
-Every employer (patrón) with workers in Mexico registers with IMSS, withholds the worker quotas from wages (LSS Art. 38) and pays the combined obrero-patronal quotas. Cooperatives pay the employer quota and their members pay as workers (Art. 19). Independent workers can affiliate voluntarily.
+Record the actual employer, worker relationship, cooperative/voluntary-independent category and registration evidence. This Guide supplies no mandatory/voluntary gateway, registration procedure or coverage determination. A label, nationality or a component-rate worksheet does not establish that a person belongs in the contribution population.
+
+Under LSS Article 38 the employer withholds the worker quota when paying wages and determines/remits the combined quotas. If withholding is missed, no more than four accumulated weekly contributions may later be deducted from the worker; the remainder is the employer's cost. Article 36 makes the employer pay the entire worker quota where the worker receives the minimum wage as their daily wage; do not deduct mechanically from a minimum-wage worker.
+
+Sources: [LSS Articles 36–39](https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf).
 
 ## Rates, bands and thresholds
 
-Quotas are on the salario base de cotización (SBC). LSS Art. 28 sets the ceiling at 25 times the general minimum wage of the Distrito Federal and the floor at the general minimum wage of the area (whether the ceiling is read as 25 UMA is on the Not yet confirmed line).
+All rows below are statutory component references, not a combined contribution rate or a determination that they apply to a particular worker. An actual charge requires independently established legal coverage, daily SBC, contribution days, floor/ceiling, branch base and special-category treatment. This Guide does not determine those outcomes. Do not use the historical worksheets or mix a fixed reference-day component with a percentage of the entire SBC to supply a total liability.
 
-| Branch | Employer | Worker | Tax year | Source |
+| Branch | Employer component | Worker component | Period | Source |
 |---|---|---|---|---|
-| Disability and life (invalidez y vida) | 1.75% | 0.625% | 2026 | [LSS Art. 147](https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf) |
-| Retirement (retiro, SAR) | 2% | none | 2026 | [LSS Art. 168 fr. I](https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf) |
-| Old age and severance (cesantía en edad avanzada y vejez) | By SBC band, rising with pay; the LSS table shows the final schedule (3.150% at 1 minimum wage to 11.875% at 4.01 UMA and above); the 2026 transitional rates are on the Not yet confirmed line | 1.125% | 2026 | [LSS Art. 168 fr. II](https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf) |
-| Illness and maternity, cash benefits (prestaciones en dinero) | 0.70% (70% of a 1% quota) | 0.25% (25% of the 1% quota) | 2026 | [LSS Art. 107](https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf) |
-| Daycare and social benefits (guarderías y prestaciones sociales) | 1% | none | 2026 | [LSS Art. 211](https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf) |
-| Housing (INFONAVIT) | 5% of wages | none | 2026 | [LIFNVT Art. 29 fr. II](https://www.diputados.gob.mx/LeyesBiblio/pdf/LIFNVT.pdf); [INFONAVIT employer FAQ](https://portalmx.infonavit.org.mx/wps/portal/infonavitmx/mx2/patrones/centro_ayuda/preguntas_frecuentes/!ut/p/z0/04_Sj9CPykssy0xPLMnMz0vMAfIjo8zizTxdDAwtnA2MLA0NDAzM_J193ZxMTQ09w0z1C7IdFQHkqnMl/) |
-| Occupational risk, average premium on first registration or change of activity | 0.54355% (class I), 1.13065% (II), 2.59840% (III), 4.65325% (IV), 7.58875% (V) | none | 2026 | [LSS Art. 73](https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf) |
+| Disability and life | 1.75% of SBC | 0.625% of SBC | 2026 | [LSS 147](https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf) |
+| Retirement, retiro | 2% of SBC | No worker retirement quota specified in Article 168(I) | 2026 | [LSS 168(I)](https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf) |
+| Cesantía y vejez | No 2026 employer rate, band selection or contribution amount supplied | 1.125% of SBC | 2026 | [LSS 168 and 2020 transitory II](https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf) |
+| Illness/maternity cash benefits | 0.70% of SBC (70% of 1%) | 0.25% of SBC (25% of 1%) | 2026 | [LSS 107](https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf) |
+| Pensioner/beneficiary medical benefits | 1.05% of SBC | 0.375% of SBC | 2026 | [LSS 25](https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf) |
+| Daycare and social benefits | 1% of SBC, entirely employer-funded | No worker quota under Article 212 | 2026 | [LSS 211–212](https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf) |
+| Housing | 5%, with salary integration and upper-limit rules linked to LSS | This row is the employer contribution only | 2026 | [LIFNVT 29(II)](https://www.diputados.gob.mx/LeyesBiblio/pdf/LIFNVT.pdf) |
+| Occupational risk, initial registration or activity change | Class I 0.54355%; II 1.13065%; III 2.59840%; IV 4.65325%; V 7.58875% | The cited provision charges the company | 2026 | [LSS 73](https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf) |
+
+**Risk classification.** The five average premiums concern first registration or a change of activity. This Guide supplies no actual activity class, reassessment or employer-specific premium. Obtain that determination separately; the original class I input in the example is an arithmetic assumption, not a classification result.
+
+**Illness/maternity benefits in kind.** Article 106's printed historical starting percentages are changed by the original 1995 law's nineteenth transitory article. Ten annual steps,1998–2007, give a fixed employer rate of **13.9% +10×0.65 percentage points =20.4%** of the relevant daily reference, calculated on that reference rather than the entire SBC. The additional rates on the amount above three references become **6%−10×0.49=1.1% employer** and **2%−10×0.16=0.4% worker**. These are statutory rate-adjustment derivations only. This Guide assigns no current reference unit, excess threshold or applicable reference-day period to them and supplies no monetary assessment. In particular, do not multiply them by the INEGI value below to infer a charge.
+
+**Ceiling and reference units.** This Guide supplies no current contribution ceiling, minimum-wage floor, indexed substitution or excess-threshold amount. Those outcomes must not be inferred from historical statutory wording. INEGI's independently read 2026 release supplies its own daily UMA of **MXN 117.31 from 1 February 2026**, monthly 3566.22 and annual 42794.64. Those values do not determine their application to any contribution branch, a January value, geographic/professional minimum wage or final SBC. No current minimum-wage amount is supplied here.
+
+Sources: [LSS 25,28,73,106–107,147,168,211–212 and nineteenth transitory](https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf); [INEGI 2026 release](https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/uma/uma2026.pdf).
 
 ## The taxable base
 
-**SBC** is built from fixed pay plus, where pay has variable elements, the average of variable pay over the prior two months (LSS Art. 30). Cash plus in-kind payments and the proportional aguinaldo and seniority premium form part of it.
+Article 27's quoted remuneration rule includes cash daily pay, gratuities, benefits, food/housing, premiums, commissions and in-kind amounts. Its accounting requirement does not by itself establish an exclusion. This Guide supplies no specific allowance/benefit exclusion, absence, salary-change, seniority, termination-payment or PTU-in-SBC determination. Do not classify one from its label or infer it from the separate ISR deduction below.
 
-**Accrual.** Quotas accrue by months in arrears (Art. 39).
+Under Article 30, add known regular periodic remuneration to fixed pay. For variable remuneration, total the immediately preceding two months and divide by the days of salary earned in that period; use probable pay for a new entrant. For mixed remuneration, add the fixed elements to that variable average. Under Article 29, weekly/fortnightly/monthly remuneration is divided by 7/15/30 to obtain the daily figure. Article29 describes the natural-month rule; that alone does not determine a branch's current collection period. These are remuneration-reference rules only, not a final SBC calculation. The required actual contribution-day and exclusion/special-category facts are not supplied. A monthly salary of 30000 therefore does not automatically establish a 30000 aggregate contribution base in every month.
 
-**PTU.** PTU paid is deductible for ISR (LISR Art. 9 fr. I). The PTU computation itself is on the "Not yet confirmed" line under Sources.
+**Distinguish PTU allocation, SBC classification and the employer's ISR deduction.** No PTU-in-SBC classification is supplied by this Guide. The quoted corporate LISR9(I) fiscal-result rule subtracts PTU paid in the year; that deduction does not determine an SBC outcome or prove the same subtraction belongs in the employees' PTU allocation base. For the corporate PTU base, Article 9 says not to subtract paid PTU or prior unused tax losses, and to subtract the prescribed amounts not deductible under Article 28(XXX) from cumulative income. This Guide supplies neither the current Commission percentage nor a completed distributable pool. Retain the actual income/deduction/PTU records; do not turn the quoted tax-base distinction into a pool or individual entitlement calculation.
+
+Sources: [LSS 27–30](https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf); [LISR 9](https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf).
 
 ## Deadlines and filing
 
-| Obligation | Deadline | Source |
+| Obligation | Limited statutory reference | Source |
 |---|---|---|
-| IMSS cédula de determinación plus payment | By the 17th of the following month | LSS Art. 39 |
-| Worker quota withholding by employer | Each payroll; if not withheld on time, the employer may recover at most four accumulated weekly quotas from the worker | LSS Art. 38 |
+| Ordinary IMSS monthly determination/cédula | Article39 states the nominal following-month 17th and still requires determination when payment is missed. This is not a selection of the actual branch collection period or dated payment deadline | [LSS39](https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf) |
+| Worker withholding | Article38 ties withholding to wage payment, with the four-week recovery rule; Article36 has the minimum-wage exception. No complete individual withholding amount is determined here | [LSS36/38](https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf) |
+| INFONAVIT | Article35's monthly text has the conditional 1997 transitory VI bimonthly proviso. This Guide selects neither a current frequency/collection period nor a final date, calendar or filing/payment procedure | [LIFNVT35/transitoryVI](https://www.diputados.gob.mx/LeyesBiblio/pdf/LIFNVT.pdf) |
+
+No branch-specific current payment frequency, bimonthly exception outcome, actual deadline/calendar or holiday extension is supplied. The nominal 17th and accrual rule must not be used as a final payment instruction. Obtain the actual operative branch/period and dated obligation independently; neither the partial cases nor the adjacent general clause fills that dependency.
 
 ## Penalties and interest
 
-Quotas or capitales constitutivos not paid on time bear inflation updating and surcharges (recargos) under the Código Fiscal de la Federación from the date they became due, without prejudice to fines (LSS Art. 40 A). Article 304 A lists the employer acts and omissions that are infractions. IMSS can assess capitales constitutivos for individual claims; they are definitive on notification (Art. 39).
+LSS39 states that capitales constitutivos are definitive on notification; this Guide supplies no particular assessment, payment or dispute outcome. No inflation update, recargo, fine, infraction or payment-date-adjustment calculation is supplied. Preserve the actual assessment, notice, balances and payment records; do not calculate a sanction or payable debt from this reference.
+
+Source for the limited notification statement: [LSS 39](https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf).
 
 ## Cross-border points
 
-- **Foreign employers.** A foreign employer with Mexican staff must register through a PE or a Mexican representative.
-- Totalisation agreements and the coverage of seconded staff are on the "Not yet confirmed" line under Sources.
+This Guide supplies no foreign-employer PE/representative registration route, secondment/totalisation outcome or coverage exemption. Mexico–US agreement status, applicability and any certificate result are not determined here. Retain the employer, establishment, work-location/period and actual agreement/certificate records; no registration obligation or exemption follows from the country labels.
 
 ## Worked examples
 
-Both examples use only the percentage-of-SBC quotas confirmed in the table above. They leave out the illness-and-maternity benefits-in-kind quotas (a fixed quota per worker plus a quota on SBC above three times the reference wage) and the employer cesantía y vejez quota, so they are **partial** costs, not a payroll total.
+The original 2026 monthly-SBC input of **MXN30000**, class I and component values are retained as worksheet inputs only. Article29's monthly-pay divisor gives a daily reference of 1000. The existing **30 contribution-day** premise and absence/special-category/minimum-wage assumptions remain stipulations, not new client facts or established legal classifications. Neither worksheet determines that 30000 is a correct branch base, that the person is insured, or that a contribution is charged. The inputs, formula and expected values prove arithmetic only; no complete payroll, housing payment or worker withholding result is supplied.
 
-### Example 1: employer quotas on a MXN 30,000 monthly SBC, class I (confirmed branches only)
+Both omit the benefits-in-kind fixed/excess quotas, employer cesantía/vejez and **pensioner-health components of 1.05% employer and 0.375% worker**. The second worksheet therefore is not the worker's total statutory withholding.
 
-Disability and life 1.75%, retirement 2%, daycare 1%, INFONAVIT 5%, class I risk premium 0.54355% and illness-and-maternity cash benefits 0.70%: together 10.99355% of SBC, MXN 3,298.07 a month.
+### Example 1: employer component arithmetic on the original MXN 30,000 monthly SBC, class I
+
+These six worksheet percentages sum to 10.99355%: disability/life 1.75%, retirement 2%, daycare 1%, housing 5%, class I risk 0.54355% and cash benefits 0.70%. Their product with the original 30000 input is **MXN3298.07** rounded as arithmetic to two decimals. This is not a charged contribution, statutory rounding determination, final combined rate or payroll total.
 
 ```oa-check
 name: employer quotas on 30000 SBC, confirmed branches, class I
@@ -85,9 +104,9 @@ expected:
   total_patron: 3298.07
 ```
 
-### Example 2: worker quotas withheld on the same SBC (confirmed branches only)
+### Example 2: worker component arithmetic on the same original SBC
 
-The employer withholds disability and life 0.625%, cesantía y vejez 1.125% and cash benefits 0.25%: 2.0% of SBC, MXN 600 a month (LSS Arts. 147, 168 fr. II, 107). If the employer fails to withhold on time it may later recover at most four accumulated weekly quotas from the worker; the rest is its own cost (LSS Art. 38).
+The original worksheet has 0.625% disability/life +1.125% cesantía/vejez +0.25% cash benefits =2.0%, or **MXN600** on the original 30000 input. That arithmetic is not an amount to withhold. The quoted four-week recovery rule and Article36 minimum-wage exception remain relevant, but neither establishes coverage, full base or complete individual quotas.
 
 ```oa-check
 name: worker quotas on 30000 SBC, confirmed branches
@@ -104,22 +123,39 @@ expected:
 
 ## Ask the client first
 
-1. **Which risk class is registered, and does it match the actual activities** (Art. 73)?
-2. **Is the SBC complete** (aguinaldo, premiums, allowances, variable pay)?
-3. **Any foreign nationals or seconded staff** who may need a coverage certificate?
-4. **PTU exposure:** what is the modified fiscal result, and which cap applies?
-5. **In which states does the employer have staff?** State payroll tax follows the state.
+1. What are the actual employer, worker category, registration and voluntary/cooperative facts?
+2. What risk class/premium applies to the actual activities and assessment period?
+3. What fixed, variable and mixed pay, aguinaldo, seniority/termination payments, benefits, allowances, absences and contribution days make up the base?
+4. Which geographic/professional minimum wage, reference-unit value and legally applicable ceiling apply in the actual period?
+5. Are any workers seconded or covered by an actual treaty/certificate?
+6. Which states have staff? State payroll tax is separate; no CDMX rate is established here.
+7. What PTU base, allocation facts, employee eligibility and cap apply?
+
+### PTU conditions retained for review
+
+LFT117/120 assigns the percentage to the National Commission. No current Commission percentage or PTU pool multiplication is supplied. The taxpayer-specific distributable pool and eligible-worker set must be independently established before applying the quoted allocation framework below.
+
+Once the actual distributable pool and eligible workers are established, Article 123 divides the pool equally: half by days worked, half in proportion to qualifying wages. Article 124 uses cash daily pay, excluding the listed gratuities/other benefits/overtime; variable pay uses the year's average.
+
+Under Article 127(VIII), the general maximum is **three months of the worker's salary or the average PTU received in the previous three years, whichever is more favourable to the worker**. The original alternative based on 20 minimum wages or three times an average wage is withdrawn. Individual eligibility, wage-comparison and special-cap outcomes are not supplied here; the general cap cannot establish them. There is no blanket non-resident-worker exclusion proved here. Directors, administrators and general managers are excluded by 127(I); domestic workers by 127(VI); no individual casual/platform-worker or other special-category entitlement is determined here. Do not infer one from nationality or job title.
+
+Article 122 ties the ordinary payment period to **60 days after the date the annual tax should be paid**, not 60 days after an actual late return filing. No employer-exemption, objection, supplemental-distribution or individual category/cap/entitlement outcome is supplied. The quoted nominal period is not a taxpayer-specific payment date. No final pool, individual share or payment obligation follows from this component reference.
+
+Sources: [LFT 117–127](https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf); [corporate PTU deduction, LISR 9](https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf).
 
 ## Sources
 
-| Source | URL | Read on |
+| Source | URL | Actual read scope/date |
 |---|---|---|
-| Ley del Seguro Social, consolidated (Cámara de Diputados), Arts. 19, 28, 30, 38, 39, 40 A, 73, 106, 107, 147, 168, 211, 304 A (last reform DOF 15-01-2026) | https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf | 2026-10-29 |
-| Ley del Instituto del Fondo Nacional de la Vivienda para los Trabajadores, consolidated (Cámara de Diputados), Art. 29 | https://www.diputados.gob.mx/LeyesBiblio/pdf/LIFNVT.pdf | 2026-10-28 |
-| INFONAVIT, employer help centre: frequently asked questions | https://portalmx.infonavit.org.mx/wps/portal/infonavitmx/mx2/patrones/centro_ayuda/preguntas_frecuentes/!ut/p/z0/04_Sj9CPykssy0xPLMnMz0vMAfIjo8zizTxdDAwtnA2MLA0NDAzM_J193ZxMTQ09w0z1C7IdFQHkqnMl/ | 2026-10-28 |
-| Ley del Impuesto Sobre la Renta, consolidated (Cámara de Diputados, last reform DOF 01-04-2024), Art. 9 | https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf | 2026-10-28 |
+| LSS, last reform 15 January 2026 | https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf | 2026-12-01: selected 25,27–30,36–39,73,106/107,147,168 finalschedule,211/212 and 1995 transitory XIX; not an entire 181-page read |
+| LIFNVT, last reform 21 February 2025 | https://www.diputados.gob.mx/LeyesBiblio/pdf/LIFNVT.pdf | 2026-12-01:29(II),35 and 1997 transitory VI |
+| LFT, last reform 14 May 2026 | https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf | 2026-12-01:117–127 PTU scope, allocation, cap and payment clauses |
+| LISR 9(I), corporate fiscal-result/PTU-paid deduction | https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf | 2026-12-01 completed corporate-writer read reused; not a new whole-law read |
+| INEGI 2026 UMA press release | https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/uma/uma2026.pdf | 2026-12-01: complete one-page value/effective-date release; not a contribution-unit ruling |
 
-Not yet confirmed: the 2026 illness-and-maternity benefits-in-kind quotas (Art. 106 in the consolidated text still shows the original 13.9% fixed quota and 6% / 2% excess quotas, which the 1995 law's transitional articles changed; v0.2 carried "20.6% employer and 3.0% worker" of SBC, which matches neither and overstated cost when applied to the whole SBC); the 2026 transitional employer cesantía y vejez rates under the DOF 16-12-2020 decree; whether the Art. 28 ceiling of 25 times the minimum wage is applied as 25 UMA; a "retirement, disability, survivors" employer rate of 2.375% (earlier drafts cited Art. 134; the text read puts the employer cesantía y vejez quota in Art. 168 fr. II); a daycare/INSH upper rate of 1.75% (earlier drafts cited Art. 201; Art. 211 sets 1%); the resulting employer total of roughly 20.6% plus a fixed 11.125% plus risk premium, about 31.5% at the top class; the 2026 minimum wage and SBC ceiling in pesos (DOF annual decree); INFONAVIT payment timing (earlier drafts said monthly with the IMSS cédula) and earlier drafts' citation of "INFONAVIT Art. 45"; state payroll tax (impuesto sobre nómina) rates, including the CDMX rate (v0.2 used 3% in a worked example; the CDMX Fiscal Code was not read and the example is removed); a 10% surcharge on unpaid quotas under "LSS Art. 14-A"; PTU of 10% of the modified fiscal result, half split equally and half by wages, capped per worker at the lower of 20 times the local minimum wage or three times the average wage, with directors and non-resident workers excluded (LFT Arts. 123-127), and payment within 60 days of the annual ISR return (no archived copy of the LFT); the list of totalisation agreements and the coverage of seconded staff under the Mexico-US agreement; IMSS circulars (imss.gob.mx refused scripted access).
+Not yet confirmed: the excluded registration/coverage, final base/reference-unit/floor,2026 employer pension-schedule, actual payment/calendar, sanction, individual PTU and state-tax outcomes. They are not supplied by this Guide; a source value, component rate or nominal period cannot replace their operative conditions. No current state payroll-tax rate/base or CDMX liability is supplied.
+
+Earlier combined-contribution shortcuts are withdrawn. The useful remaining outputs are the separately quoted component/rate references, remuneration-reference mechanism and conditional PTU allocation/cap framework, not complete payroll or filing instructions.
 
 <!-- openaccountants-cta-block -->
 
