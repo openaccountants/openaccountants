@@ -2,11 +2,11 @@
 name: za-travel-allowance-tables
 description: >
   South African travel allowance and logbook rate tables for the 2027 year of assessment (1 March 2026 to 28 February 2027, written 2026/27) and the 2026 year of assessment, each row linked to the SARS page it was read on. Holds the cost scale (fixed cost, fuel cost and maintenance cost by vehicle value) used for the deemed-cost business travel deduction under section 8(1)(b), the simplified rate per kilometre for reimbursive allowances, and the 80 percent and 20 percent PAYE inclusion rules. Use for any South African travel allowance, logbook claim, rate per kilometre, company car versus allowance, or ITR12 travel deduction question for 2026/27 or 2025/26. Earlier years sit in the accountant-approved travel allowance tables file.
-version: 1.0
+version: 1.1
 jurisdiction: ZA
 tax_year: 2026
 tax_year_notes: "2026-27, the 2027 year of assessment (1 March 2026 to 28 February 2027); the 2026 year of assessment (2025-26) is kept for returns now being filed"
-last_updated: 2026-11-14
+last_updated: 2026-12-08
 depends_on:
   - workflow-base
 category: international
@@ -45,10 +45,10 @@ Fixed cost is an annual rand amount. Fuel and maintenance are in **cents per kil
 | Over 460,000 to 575,000 | 152,097 | 185.5 | 86.9 | same |
 | Over 575,000 to 690,000 | 180,078 | 212.8 | 102.0 | same |
 | Over 690,000 to 805,000 | 208,106 | 216.5 | 114.5 | same |
-| Over 805,000 to 920,000 (maintenance: see note) | 237,679 | 220.1 | see note below the table | same |
+| Over 805,000 to 920,000 | 237,679 | 220.1 | 126.9 | https://www.sars.gov.za/wp-content/uploads/IncomeTaxNotices/Legal-LSec-IT-GN-2026-03-Notice-7182-GG-54228-Vehicle-Rate-Table-Budget-2026-27-February-2026.pdf |
 | exceeding 920,000 | 237,679 | 220.1 | 126.9 | same |
 
-Note on the 805,001 to 920,000 band: the SARS schedule (PAYE-GEN-01-G03-A01, Revision 19) gives **126.1 c/km** for maintenance; the SARS Budget Tax Guide 2026 gives **126.9 c/km** for the same band. The Government Notice fixing the rate (the law text) was not opened today, so the figure is listed under "Not yet confirmed" and neither value is used here. For a vehicle in that band, read the notice before claiming maintenance cost.
+Source conflict resolved: Revision 19 of the SARS administrative schedule prints 126.1 c/km for R805,001–R920,000. **Government Notice 7182, GG54228, 27 February 2026, Schedule paragraph 3 gives 126.9 c/km**, as does the Budget guide. The legislative notice controls; the two top bands have equal maintenance rates in this year. Its paragraph 5 applies to years commencing on or after 1 March 2026. The completed 22 November notice read is reused; the operative English table was actually reread 8 December to obtain the missing literal quotation. The old September copy still contains 126.1 and must not be treated as a verified fallback.
 
 ### Cost scale, YoA 2026 (2025/26), from 1 March 2025
 
@@ -70,7 +70,7 @@ Note on the 805,001 to 920,000 band: the SARS schedule (PAYE-GEN-01-G03-A01, Rev
 | --- | --- | --- | --- |
 | Simplified rate per kilometre (reimbursive allowance, no other vehicle compensation except parking or tolls) | 495 cents (R4.95) | R4.76 | https://www.sars.gov.za/wp-content/uploads/Docs/PAYE/Tables/tables2026/PAYE-GEN-01-G03-A01-Rate-per-Kilometre-Schedule-External-Annexure.pdf (2027); https://www.sars.gov.za/budget-tax-guide-21-may-2025/ (2026) |
 | Share of a fixed travel allowance included in remuneration for PAYE | 80% | 80% | https://www.sars.gov.za/tax-rates/employers/rates-per-kilometre/ |
-| Reduced share where the employer is satisfied business use is at least 80% | 20% | 20% | same |
+| Reduced PAYE share subject to the current statutory employer-satisfaction/business-use test; exact 80% equality held (see Sources) | 20% | 20% | same |
 
 ### How the cost scale is applied
 
@@ -79,7 +79,7 @@ The rate per kilometre is the sum of: the fixed cost divided by the **total** ki
 ### Edge cases and traps
 
 - **The rate can go down.** The simplified rate was R4.76 for YoA 2026 and 495 cents for YoA 2027, and the approved sibling file shows it fell into YoA 2026. A table that only ever rises is wrong.
-- **The open top band does not always repeat the band below.** In the 2027 schedule the open band carries 126.9 c/km maintenance; the band below is in dispute between two SARS documents (see the note). Never "tidy" a top band to match the one beneath it: read the schedule for the year.
+- **Read each row.** In the 2027 legislative notice, BOTH top bands carry 126.9 c/km maintenance. The administrative Revision 19 discrepancy does not justify an invented difference between the bands. Never copy a row from a different year or infer a universal rule from equal values here.
 - **Band widths changed in YoA 2027**, from R100,000 steps to R115,000 steps. Do not carry a prior-year band structure forward.
 - **Value, not market value today**, sets the band: the schedule's definition (para 1.3) uses original cost including VAT for a vehicle bought at arm's length, the cash value under an instalment credit lease, or market value plus notional VAT in other cases.
 - **The simplified rate is not available** if any other allowance or reimbursement (other than parking or tolls) is paid for the same vehicle.
@@ -118,13 +118,14 @@ expected:
 
 | Source | URL | Read on |
 | --- | --- | --- |
+| Government Notice 7182, operative English Schedule paragraphs 1–5; resolves the maintenance conflict, governs determined value, formula and 495 cents | https://www.sars.gov.za/wp-content/uploads/IncomeTaxNotices/Legal-LSec-IT-GN-2026-03-Notice-7182-GG-54228-Vehicle-Rate-Table-Budget-2026-27-February-2026.pdf | 2026-12-08 |
 | SARS, PAYE-GEN-01-G03-A01 Rate per Kilometre Schedule (2027 Tax Year), Revision 19, effective 1 March 2026: read for paras 1.1 to 1.4, the cost scale, the value definition and the 495 cents simplified rate | https://www.sars.gov.za/wp-content/uploads/Docs/PAYE/Tables/tables2026/PAYE-GEN-01-G03-A01-Rate-per-Kilometre-Schedule-External-Annexure.pdf | 2026-11-14 |
 | SARS, Rates per kilometre page (updated 26 February 2026): read for the 80% and 20% PAYE inclusion and the fuel, maintenance and pro rata rules | https://www.sars.gov.za/tax-rates/employers/rates-per-kilometre/ | 2026-11-14 |
 | SARS, Budget Tax Guide 2026: read for the 2026/27 travelling allowance table (cross-check; differs on the 805,001 to 920,000 maintenance cost) and the R4.95 simplified rate | https://www.sars.gov.za/budget-tax-guide-2026-online-version-for-printing/ | 2026-11-14 |
 | SARS, Budget Tax Guide 21 May 2025 (1 March 2025 to 28 February 2026): read for the YoA 2026 travelling allowance table and the R4.76 rate | https://www.sars.gov.za/budget-tax-guide-21-may-2025/ | 2026-11-14 |
 | SARS, PAYE-GEN-01-G03 Guide for Employers in respect of Allowances: read for the general allowance rules (opened, not quoted for any figure) | https://www.sars.gov.za/wp-content/uploads/Ops/Guides/PAYE-GEN-01-G03-Guide-for-Employers-in-respect-of-Allowances-External-Guide.pdf | 2026-11-14 |
 
-Not yet confirmed: the maintenance cost for the 805,001 to 920,000 band in YoA 2027 (SARS schedule Revision 19 says 126.1 c/km; SARS Budget Tax Guide 2026 says 126.9 c/km; the Government Notice under s 8(1)(b)(ii) and (iii) was not found on the SARS income tax notices pages, which returned errors). The YoA 2023, 2024 and 2025 cost scales and simplified rates were not reopened today: they stay in `travel-allowance-and-logbook-rate-tables-2023-to-2027`.
+Not yet confirmed: the exact current statutory PAYE business-use equality boundary (the existing rate page says at least 80%; a SARS travel FAQ says more than 80%) is NON-USABLE at exactly 80% pending the Fourth Schedule text. No taxpayer entitlement or actual logbook is validated. The YoA 2023–2025 source proof completed 22 November is retained separately; no edits or retirement of the older September file are made here.
 
 ## Disclaimer
 
