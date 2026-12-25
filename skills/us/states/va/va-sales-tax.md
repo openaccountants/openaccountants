@@ -60,7 +60,7 @@ Separate motor vehicle, aircraft, watercraft, communications, local occupancy an
 | Home products | Up to $2,500 per qualifying Energy Star or WaterSense product for noncommercial home or personal use. Verify the statutory product list and designation. | [§58.1-639.1](https://law.lis.virginia.gov/vacode/title58.1/chapter6/section58.1-639.1/) B3 |
 | Emergency supplies | Portable generators up to $1,000 for light, communications or food preservation during outages. Gas-powered chain saws up to $350 each. Other eligible hurricane equipment including chain saw accessories up to $60 per item. | [§58.1-639.1](https://law.lis.virginia.gov/vacode/title58.1/chapter6/section58.1-639.1/) B4–5 |
 
-The full locality list is in the Virginia Tax [locality rate workbook](https://www.tax.virginia.gov/sites/default/files/inline-files/sales-and-use-tax-rates-by-locality-by-date.xlsx). By our own count of that list, 94 counties and cities are at the general rate.
+For the full locality list, download the Virginia Tax [locality rate workbook](https://www.tax.virginia.gov/sites/default/files/inline-files/sales-and-use-tax-rates-by-locality-by-date.xlsx), which gives sales tax rates and locality codes for each city or county.
 
 ### The extra 1% local tax from 1 July 2026
 
