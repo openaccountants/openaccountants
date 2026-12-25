@@ -1213,6 +1213,11 @@
   },
   {
    "slug": "za-income-tax-tables",
+   "section": "Rates, bands and thresholds / Donations, interest exemption and foreign dividends",
+   "quote": "YoA | s 18A donations limit | Interest exemption, under 65 | Interest exemption, 65 and older\n2027 (2026/27) | 10% of taxable income | R23,800 | R34,500"
+  },
+  {
+   "slug": "za-income-tax-tables",
    "section": "Rates, bands and thresholds / Medical scheme fees tax credits (s 6A), per month",
    "quote": "The credit cannot create a refund. The medical scheme fees tax credit is a rebate, not a deduction: it is not refundable and cannot exceed the normal tax payable, because it is limited to the tax payable before employees' tax and provisional tax are set off. Any excess is lost; it is not carried forward to a later year"
   },
@@ -1263,8 +1268,18 @@
   },
   {
    "slug": "za-income-tax-tables",
+   "section": "Rates, bands and thresholds / Retirement fund contributions (s 11F)",
+   "quote": "YoA | Percentage | Annual rand cap | Source\n2027 (2026/27) | 27.5% | R430,000"
+  },
+  {
+   "slug": "za-income-tax-tables",
    "section": "Rates, bands and thresholds / Tax thresholds",
    "quote": "YoA | Under 65 | 65 and older | 75 and older\n2026 (2025/26) | R95,750 | R148,217 | R165,689"
+  },
+  {
+   "slug": "za-income-tax-tables",
+   "section": "Rates, bands and thresholds / Tax thresholds",
+   "quote": "YoA | Under 65 | 65 and older | 75 and older\n2027 (2026/27) | R99,000 | R153,250 | R171,300"
   }
  ]
 }
