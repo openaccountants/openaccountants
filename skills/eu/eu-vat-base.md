@@ -67,7 +67,7 @@ These are the main rates the EU showed for July 2026, plus the later changes lis
 
 - **EU rate page**, read on 24 December 2026. The page itself says it was last checked on 13 July 2026 ([EU rate page](https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm)).
 - The "Shown as at" column gives the date of the rates; later changes may be missing.
-- For the other 25 countries, changes after July 2026 were not checked. Confirm the rate in the country skill for the date of supply.
+- Outside Hungary and the Czech Republic, changes after July 2026 were not checked. Confirm the rate in the country skill for the date of supply.
 
 | Country | Code | Standard | Reduced 1 | Reduced 2 | Below 5% | Parking (12% or more) | Shown as at | Official source |
 |---|---|---|---|---|---|---|---|---|
