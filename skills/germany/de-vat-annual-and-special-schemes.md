@@ -4,7 +4,7 @@ description: "Germany 2026 annual VAT return (USt 2 A): annual reconciliation, f
 version: 0.7
 jurisdiction: DE
 tax_year: 2026
-last_updated: 2026-11-26
+last_updated: 2026-12-04
 category: international
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
@@ -118,7 +118,9 @@ Domestic businesses must be able to receive e-invoices from 1 January 2025; an e
 
 ### Union OSS (§ 18j)
 
-The following filing rules apply only after eligibility and valid participation have been established. Goods/consumer-service classification, place of supply, the distance-sales/TBE turnover test and election, multiple establishments, excluded goods, platforms, VAT groups, margin schemes (§§ 25, 25a), farmers (§ 24), non-Union OSS (§ 18i) and import IOSS (§ 18k): Check this point with one of our partner accountants. No eligibility or foreign rate is inferred here.
+A supplier established in only one Member State keeps the place of an intra-Community distance sale, together with the cross-border B2C telecommunications, broadcasting and electronic services counted with it, in that Member State while the combined consideration did not exceed EUR 10,000 (€10,000) in the previous calendar year and does not exceed EUR 10,000 in the current calendar year ([§ 3c(4) UStG](https://www.gesetze-im-internet.de/ustg_1980/__3c.html)). The supplier can waive that home-state treatment for at least two calendar years. Once the current-year total exceeds EUR 10,000, the place of an intra-Community distance sale is the Member State where transport to the customer ends ([§ 3c(1)](https://www.gesetze-im-internet.de/ustg_1980/__3c.html)). Destination-country VAT is then due, and a supplier using Germany as the identification state declares it on the Union OSS return below ([§ 18j](https://www.gesetze-im-internet.de/ustg_1980/__18j.html)).
+
+Goods classification, multiple establishments, excluded goods, platforms, VAT groups, margin schemes (§§ 25, 25a), farmers (§ 24), non-Union OSS (§ 18i) and import IOSS (§ 18k): Check this point with one of our partner accountants. No foreign rate is inferred here.
 
 For the normal advance registration route, notify the BZSt before the quarter from which participation is to apply. Participation covers all eligible supplies and member states; for services it excludes member states where the supplier has a seat or fixed establishment (§ 18j(1)). Special first-supply commencement cases: Check this point with one of our partner accountants.
 
@@ -239,6 +241,7 @@ Read scope: completed exact official-source reads from 23 November 2026 are reus
 | § 15(1)–(4), entitlement conditions and allocation | https://www.gesetze-im-internet.de/ustg_1980/__15.html | 2026-11-26 (saved official read; unchanged prior reading reused) |
 | § 16(1)–(4), ordinary/Union OSS periods and computation | https://www.gesetze-im-internet.de/ustg_1980/__16.html | 2026-11-26 (saved official read; unchanged prior reading reused) |
 | § 18j(1), (4), (6)–(7), OSS reporting scope and procedure | https://www.gesetze-im-internet.de/ustg_1980/__18j.html | 2026-11-26 (saved official read; unchanged prior reading reused) |
+| § 3c(1) and (4): EUR 10,000 home-state exception and destination place once it is exceeded | https://www.gesetze-im-internet.de/ustg_1980/__3c.html | 2026-12-04 |
 | § 168 AO, assessment/consent | https://www.gesetze-im-internet.de/ao_1977/__168.html | 2026-11-26 (saved official read; unchanged prior reading reused) |
 | 2026 USt 2 A/E: cover para. 4, line 21, 39, 53, 124–126 and Anlage UN | https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Umsatzsteuer/2025-12-29-muster-USt-erklaerung-2026.pdf?__blob=publicationFile&v=5 | 2026-11-26 (saved official read; unchanged prior reading reused) |
 | 2026 USt 1 E, line 46/Kz 65 after-tax | https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Umsatzsteuer/2025-12-29-vordruckmuster-USt-voranmeldung-2026.pdf?__blob=publicationFile&v=2 | 2026-11-26 (saved official read; unchanged prior reading reused) |
