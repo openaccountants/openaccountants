@@ -2,7 +2,7 @@
 name: au-objections
 description: >
   Use this guide to prepare an objection to an ATO assessment or decision under
-  Part IVC of the Taxation Administration Act 1953, on the law at 2 November 2026
+  Part IVC of the Taxation Administration Act 1953, on the law at 14 December 2026
   (2026-27), for individuals, sole traders, companies, trusts, partnerships and
   super funds. Covers the objection right, section 14ZW periods by decision and
   taxpayer type, amended assessments, late objection requests under sections 14ZW
@@ -14,140 +14,172 @@ jurisdiction: AU
 category: international
 type: filing-howto
 tax_year: 2026
-tax_year_notes: "2026-27 (law as at 2 November 2026)"
+tax_year_notes: "2026-27. Apply the new refusal review period only to written notices given from 27 November 2026. Check earlier law and individual notices."
 tier: 2
-last_updated: 2026-11-11
-version: 0.1
+last_updated: 2026-12-14
+version: "0.2"
 depends_on:
   - workflow-base
 license: FSL-1.1-ALv2
 ---
 
-# Australian Objections to ATO Decisions v0.1
+# Australian objections to ATO decisions
 
 > **General reference only.** This skill is general tax/accounting reference material for AI-assisted workflows. It has not been reviewed for any specific person's facts, documents, elections, deadlines, residency, filing status, or local procedures. Do not rely on it to file, pay, amend, or take a tax position without review by a qualified professional in the relevant jurisdiction.
 
-## Scope
+## Scope and who this is for
 
-This guide prepares a federal taxation objection under Part IVC of the *Taxation Administration Act 1953* (TAA) for a registered tax agent to review, sign and lodge. Part IVC applies only where another provision says that a dissatisfied person may object in the manner it sets out (TAA s 14ZL). The law is TAA compilation 227 (C2026C00468, in force from 1 October 2026), read on 2 November 2026.
+Prepare a draft for the taxpayer and registered tax agent. Record **what can be challenged, who can object, the last day and what the evidence proves**. An ordinary amendment request, a complaint and an objection have different consequences. Never let one process run down another deadline.
 
-**Covered:** whether a decision can be objected to; the objection period under s 14ZW for the common decision types, including amended assessments, penalty assessments and private rulings; limits on grounds (ss 14ZV, 14ZVA); the request to treat a late objection as lodged in time (ss 14ZW(2)-(3), 14ZX, PS LA 2003/7); grounds, evidence and the burden of proof (ss 14ZU, 14ZZK, 14ZZO); payment whilst the dispute runs (ss 14ZZM, 14ZZR, PS LA 2011/4); and the objection decision, deemed disallowance, review by the Administrative Review Tribunal (ART) and appeal to the Federal Court (ss 14ZY to 14ZZN). The taxpayer can be an individual, sole trader, company, trust, partnership or super fund.
+Use Part IVC of the *Taxation Administration Act 1953* (TAA), compilation 228 from 27 November 2026. Check the law when the event occurred. This guide covers federal assessments and selected decisions for individuals, sole traders, companies, trustees, partnerships and super funds. Identify the entity or person to whom the decision relates. The guide does not decide whether to lodge, sign for anyone or conduct proceedings.
 
-**Not covered, and where it goes:**
-
-- Correcting the taxpayer's own mistake by amendment request, and the section 170 amendment periods: `au-amending-individual-income-tax-return-period` for individuals; business routes in `au-lodgment-deadlines-penalties` Section 10.
-- Penalty and interest amounts, GIC and SIC rates, penalty units and remission requests: `au-lodgment-deadlines-penalties`.
-- Applying for a private ruling and its 60-day delay notice: `au-private-rulings`. This guide holds the period for objecting against a ruling.
-- Director penalty notices: `au-director-penalties` (Division 269 of Schedule 1 contains no objection provision; the ATO describes a defence route instead).
-- State and territory taxes, which follow each jurisdiction's own Act and revenue office: `au-land-tax` (Section 8 objection table) and `au-stamp-duty`.
-- Division 7A assessments raised on the pre-*Bendel* view of unpaid present entitlements: `au-div7a` Rule 11. R&D amendment and objection windows: `au-rd-incentive`. Transfer pricing determinations: `australia-transfer-pricing`. The super guarantee charge computation: `au-super-guarantee`.
-- Conducting ART or court proceedings, settlement and litigation strategy (refusal R-AU-OBJ-1).
+- For an ordinary correction check `au-amending-individual-income-tax-return-period` and `au-lodgment-deadlines-penalties`. Use the latter for general interest charge (GIC), shortfall interest charge (SIC), penalties and remission amounts.
+- Use `au-private-rulings` for an application or delay, `au-super-guarantee` for the charge and `au-director-penalties` for an urgent director notice. A director defence is a different process from objecting to an assessment.
+- Refer unpaid present entitlements and Division 7A to `au-div7a`, R&D to `au-rd-incentive` and transfer pricing to `australia-transfer-pricing`. Check the relevant decision and its own review provision first.
+- Send state and territory matters to the relevant revenue office. Check availability and currency before using any companion guide.
 
 ## Ask the client first
 
-1. Every notice for the period and matter in dispute: original assessment or decision, each amended notice, penalty assessments and the objection decision if one exists. For each: the issue date, how it was sent (online services, email, post) and any evidence of when it was received.
-2. The taxpayer's type and, for income tax, the facts that decide which item of the s 170(1) table applies: individual, company or trustee; whether a business was carried on; small or medium business entity status for the year; any partnership or trust interests.
-3. The result the taxpayer contends for, item by item, with the documents behind each point.
-4. Earlier amendments, objections, private rulings, audit or review correspondence for the same matter (these can limit grounds).
-5. The ATO account statement for the liability, payments made, any payment plan and any recovery action already taken.
-6. If the period may have ended: when the taxpayer first disagreed, whether and how it told the ATO, what caused the delay and whether an adviser was involved.
-7. The agent's authority to act for the taxpayer.
+1. Who received which decision and in what capacity? Get the period, amount, legislative provision, client authority and required declarations.
+2. Obtain each original and amended notice, penalty, ruling, audit request, objection and outcome. When was each made, issued, sent, given or served? Record the delivery channel, representative, address and dates supported by receipts, electronic records, envelopes or correspondence.
+3. Which income tax classification applied that year? Ask about the business, aggregated turnover, partnerships, trusts, beneficiaries, trustee capacity and exceptions.
+4. What should each amount or decision have been? Get the competing calculations and evidence for each fact. Check whether a prior objection covered the issue or could have covered it.
+5. If late, when did the taxpayer disagree, tell the Australian Taxation Office (ATO) or instruct an adviser? What prevented timely lodgment and when did it stop? Get a dated chronology.
+6. Which amounts are undisputed, which are challenged and which have been paid? Obtain the account, plans, credit offsets, recovery notices and any written recovery arrangement.
 
 ## The method, step by step
 
-### Key figures
+### 1. Establish a right before calculating a period
 
-Every figure below was read on 2 November 2026. 'TAA' means TAA compilation 227; full URLs are in Sources.
+Section 14ZL needs a provision in an Act or legislative instrument allowing this person to object under Part IVC. Identify it and the actual decision. Under section 14ZR a single notice can combine several decisions for this purpose. Check any required separation for review or appeal. If the right is missing or uncertain, list the alternative routes for professional review.
 
-| Item | Value | Source |
-| --- | --- | --- |
-| Income tax assessment, where s 170(1) item 1, 2, 3 or 3A applies | 2 years after notice of the assessment is given | TAA s 14ZW(1)(aa)(i) ([TAA 1953, compilation 227, Part IVC](https://www.legislation.gov.au/C1953A00001/2026-10-01/2026-10-01/text/original/epub/OEBPS/document_1/document_1.html)) |
-| Income tax assessment, otherwise | 4 years after notice of the assessment is given | TAA s 14ZW(1)(aa)(ii) ([TAA 1953, compilation 227, Part IVC](https://www.legislation.gov.au/C1953A00001/2026-10-01/2026-10-01/text/original/epub/OEBPS/document_1/document_1.html)) |
-| Who is in the 2-year group (ATO summary) | Most individuals, small businesses and medium businesses; medium business means aggregated turnover of at least $10 million but less than $50 million, for income years starting on or after 1 July 2021 | ATO, What you can object to, and the time limits (last updated 3 July 2026); ITAA 1936 s 170(1) items 1 to 3A and the 'medium business entity' definition in s 170(14) ([ATO time limits page](https://www.ato.gov.au/individuals-and-families/your-tax-return/if-you-disagree-with-an-ato-decision/object-to-a-decision/what-you-can-object-to-and-the-time-limits)) |
-| FBT assessment (FBTAA s 78A) | 4 years after notice of the decision is given | TAA s 14ZW(1)(aaa) ([TAA 1953, compilation 227, Part IVC](https://www.legislation.gov.au/C1953A00001/2026-10-01/2026-10-01/text/original/epub/OEBPS/document_1/document_1.html)) |
-| Amended assessment where the 2-year rule would apply | Whichever ends last: 2 years after notice of the assessment that was amended was served, or 60 days after notice of the amended assessment was served | TAA s 14ZW(1BA) ([TAA 1953, compilation 227, Part IVC](https://www.legislation.gov.au/C1953A00001/2026-10-01/2026-10-01/text/original/epub/OEBPS/document_1/document_1.html)) |
-| Amended assessment where a 4-year rule would apply | Whichever ends last: 4 years after notice of the assessment that was amended was served (the first assessment for the year if amended more than once), or 60 days after notice of the amended assessment was served | TAA s 14ZW(1B), (1C) ([TAA 1953, compilation 227, Part IVC](https://www.legislation.gov.au/C1953A00001/2026-10-01/2026-10-01/text/original/epub/OEBPS/document_1/document_1.html)) |
-| Penalty assessment under Division 284 relating to an assessment of the person | 60 days, or the longer period for objecting to that assessment if there is one | TAA s 14ZW(1BB), (1)(c) ([TAA 1953, compilation 227, Part IVC](https://www.legislation.gov.au/C1953A00001/2026-10-01/2026-10-01/text/original/epub/OEBPS/document_1/document_1.html)) |
-| GST and other indirect tax assessment under Subdivision 155-C | The period in Sch 1 s 155-35(2)(a); the ATO states it as 4 years and one day from the date the assessment was given | TAA s 14ZW(1)(bg); ATO time limits page ([TAA 1953, compilation 227, Part IVC](https://www.legislation.gov.au/C1953A00001/2026-10-01/2026-10-01/text/original/epub/OEBPS/document_1/document_1.html)) |
-| Private ruling relating to an income year (not indirect tax or excise) | Whichever ends last: 60 days after the ruling was made, or 2 years (2-year group) or 4 years (otherwise) after the last day allowed for lodging the return for that year | TAA s 14ZW(1A) ([TAA 1953, compilation 227, Part IVC](https://www.legislation.gov.au/C1953A00001/2026-10-01/2026-10-01/text/original/epub/OEBPS/document_1/document_1.html)) |
-| Private indirect tax ruling | Whichever ends last: 60 days after the ruling was made, or 4 years after the last day allowed for lodging the return for the assessment to which it relates | TAA s 14ZW(1AAC) ([TAA 1953, compilation 227, Part IVC](https://www.legislation.gov.au/C1953A00001/2026-10-01/2026-10-01/text/original/epub/OEBPS/document_1/document_1.html)) |
-| Any other case | 60 days after notice of the decision is served | TAA s 14ZW(1)(c) ([TAA 1953, compilation 227, Part IVC](https://www.legislation.gov.au/C1953A00001/2026-10-01/2026-10-01/text/original/epub/OEBPS/document_1/document_1.html)) |
-| When a posted notice counts as given (ATO practice) | Currently 7 business days from the date it was issued through Australia Post | ATO time limits page; *Acts Interpretation Act 1901* s 29 (posted service is taken to occur when the letter would be delivered in the ordinary course of post, unless the contrary is proved) ([ATO time limits page](https://www.ato.gov.au/individuals-and-families/your-tax-return/if-you-disagree-with-an-ato-decision/object-to-a-decision/what-you-can-object-to-and-the-time-limits)) |
-| Commissioner's decision period before the taxpayer can require one | 60 days after lodgment (or after the s 14ZX agreement), extended to 60 days after receipt of information requested within that period | TAA s 14ZYA(1) ([TAA 1953, compilation 227, Part IVC](https://www.legislation.gov.au/C1953A00001/2026-10-01/2026-10-01/text/original/epub/OEBPS/document_1/document_1.html)) |
-| Deemed disallowance | 60 days after the taxpayer gives notice requiring a decision | TAA s 14ZYA(3) ([TAA 1953, compilation 227, Part IVC](https://www.legislation.gov.au/C1953A00001/2026-10-01/2026-10-01/text/original/epub/OEBPS/document_1/document_1.html)) |
-| Applying to the ART for review of an objection decision | Within 60 days after being served with notice of the decision | TAA s 14ZZC(1) ([TAA 1953, compilation 227, Part IVC](https://www.legislation.gov.au/C1953A00001/2026-10-01/2026-10-01/text/original/epub/OEBPS/document_1/document_1.html)) |
-| Appeal to the Federal Court | Within 60 days after being served with notice of the decision | TAA s 14ZZN ([TAA 1953, compilation 227, Part IVC](https://www.legislation.gov.au/C1953A00001/2026-10-01/2026-10-01/text/original/epub/OEBPS/document_1/document_1.html)) |
-| Counting 'after' a day; weekend or holiday last day | The day named is excluded; a last day on a Saturday, Sunday or holiday moves to the next day that is none of those | *Acts Interpretation Act 1901* s 36(1) item 6, s 36(2) ([Acts Interpretation Act 1901](https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub/OEBPS/document_1/document_1.html)) |
-| Disputed-debt 50:50 arrangement | Pay all undisputed debts and at least 50% of the disputed principal tax debt; the ATO defers recovery of the balance and remits 50% of the GIC on it (75% for a Test Case Litigation Program dispute). Subject to a risk assessment; not available for an SGC debt, a diverted profits tax assessment, an objection the decision-maker considers frivolous or without merit, or where it would disadvantage the revenue | PS LA 2011/4 paras 25, 27, 28, 33, 38 ([PS LA 2011/4](https://www.ato.gov.au/law/view/document?docid=PSR/PS20114/NAT/ATO/00001)) |
+- **Income tax.** Start with section 175A of the *Income Tax Assessment Act 1936* (ITAA 1936). For no taxable income, or taxable income with no tax payable, check the bar in subsection (2). Subsection (3) preserves the route for a taxpayer seeking an increase in liability or in total tax offset refunds. A larger loss alone does not meet that exception.
+- **Amendment.** Identify the altered or added particular and matters relating to it. Section 14ZV limits grounds on the amended assessment or determination. For other particulars check the original objection right and deadline separately (TR 2011/5 paragraphs 154 to 165). Refuse to treat the amendment as reopening everything.
+- **Prior objection.** Section 14ZVA covers a prior objection against a private ruling or a listed determination. For a later assessment or relevant indirect tax or excise decision on that matter retain only grounds that were not and could not have been grounds of the earlier objection. Check special contribution cases under sections 14ZVB and 14ZVC.
+- **Private ruling.** Schedule 1 section 359-60 requires a ruling applying to the person. Check whether an assessment already exists for the period, the relevant withholding tax is due and payable or a reviewable excise decision covers the goods. These can bar the ruling objection even whilst the nominal period runs. Check the assessment route instead. Under section 359-65, new information can require an opportunity to respond. If the Commissioner considers the scheme materially different, the Commissioner must request another application and the objection is taken not to have been made.
+- **Penalty.** Distinguish an assessed administrative penalty under Schedule 1 section 298-30 from a refusal to remit. Check the penalty notice and any underlying assessment together. A request for remission alone does not protect an assessment objection deadline.
 
-The ATO page lists further decisions with other periods, including 21 days for some superannuation regulatory decisions and 6 months for disputed excise liabilities. Read that page and the enabling provision for any decision not in this table.
+### 2. Build the notice chain
 
-### Step 1: Confirm the decision can be objected to
+Record the statutory event for each period. A ruling can be **made** before the taxpayer receives it. An issue date alone does not establish service. For a notice to the taxpayer or representative through Australia Post the ATO currently uses 7 business days from issue as an estimate. Where section 29 of the *Acts Interpretation Act 1901* applies, test correct addressing, prepayment and posting, ordinary delivery and any contrary proof. For an electronic or deemed notice check its own rule and the delivery record. Do not add postal days.
 
-Record the decision's type, date, period, amount and the provision under which it was made. Find the provision that gives the objection right: for an income tax assessment it is ITAA 1936 s 175A(1). Under s 175A(2) a taxpayer cannot object against an assessment of no taxable income, or of taxable income with no tax payable, unless it seeks an increase in its liability or its tax offset refunds (s 175A(3)). For any other decision, find the objection provision in the Act under which it was made. If none is found, record the decision as not shown to be objectable and list the alternatives for the agent (refusal R-AU-OBJ-3).
+Under section 36, exclude the event day when counting a period **after** it. For the last day to act, check Saturday, Sunday, a public holiday in the relevant place and closure of the relevant office for the whole day. Where the rule applies use the next day that is none of those. For an approved form also check Schedule 1 section 388-52 and the ATO business day rule. Do not use the ATO calendar for a court or tribunal. Record the unadjusted date, adjustment, place and filing cut-off. Target an earlier open day.
 
-Separate a correction from a dispute. Where a late objection is lodged without a written request but within the amendment period, and the claim is reasonable and likely to be allowed in full, the ATO treats it as an amendment request (PS LA 2003/7 para 8). Route a simple correction to the amendment guides.
+### 3. Apply the specific time limit
 
-### Step 2: Build the notice chain
+Unless stated otherwise the section references in this table are to section 14ZW. Keep the **earliest plausible date** in the diary until the reviewer confirms the calculation.
 
-List every notice with its issue date, channel and the evidence of when it was given or served. Section 14ZW uses 'given' for some periods and 'served' for others; record which applies. Where the date of giving is unsupported, show the period end under each date the evidence allows and mark the timing `UNVERIFIED`. Do not label the objection in time or late: the registered tax agent decides.
+| Decision and enabling provision | Period to test | Authority |
+|---|---|---|
+| Income tax assessment under ITAA 1936 section 175A | For section 170(1) table items 1, 2, 3 or 3A, 2 years after notice is given. Otherwise 4 years. | [(1)(aa)](https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub/OEBPS/document_1/document_1.html) [ITAA](https://www.legislation.gov.au/C1936A00027/2026-10-01/2026-10-01/text/original/epub/OEBPS/document_3/document_3.html) |
+| Employer's fringe benefits tax (FBT) assessment under FBT Assessment Act section 78A | 4 years after notice is given. | [(1)(aaa)](https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub/OEBPS/document_1/document_1.html) [FBT Act](https://www.legislation.gov.au/C2004A03280/2026-07-01/2026-07-01/text/original/epub/OEBPS/document_1/document_1.html) |
+| Amended decision within section 14ZV and the shorter income tax group | Later of 2 years after service of the notice of the assessment or determination being amended and 60 days after service of the amended assessment notice. | [(1BA)](https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub/OEBPS/document_1/document_1.html) |
+| Amended decision within section 14ZV and the cases listed in subsection (1B), including ordinary longer-period income tax, FBT and GST assessments | Later of 4 years after service of the notice of the assessment or determination being amended and 60 days after service of the amended notice. Check the first notice for repeated amendments under (1C). | [(1B) and (1C)](https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub/OEBPS/document_1/document_1.html) |
+| Assessed Division 284 penalty relating to the person's assessment | Normally 60 days after service of the penalty notice. Use the longer underlying objection period if it gives more time. Check other penalties separately. | [(1)(c) and (1BB)](https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub/OEBPS/document_1/document_1.html) [Penalty assessment](https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub/OEBPS/document_2/document_2.html) |
+| Qualifying refusal to remit a penalty or SIC | Check 60 days after service of the refusal notice. For ordinary failure to lodge on time (FTL) check more than 2 penalty units still payable. For SIC on additional income tax check unremitted SIC **over** 20% of that additional amount. Do not assume a GIC refusal qualifies. | [ATO refusals](https://www.ato.gov.au/individuals-and-families/your-tax-return/if-you-disagree-with-an-ato-decision/object-to-a-decision/what-you-can-object-to-and-the-time-limits) [(1)(c)](https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub/OEBPS/document_1/document_1.html) [Schedule 1 sections 298-20 and 280-170](https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub/OEBPS/document_2/document_2.html) |
+| GST net amount and other ordinary Subdivision 155-C assessments under Schedule 1 section 155-90 | Use the period in section 155-35(2)(a). It begins on first notice and ends on the last day of 4 years starting the next day. Check deemed notice on giving a GST return under section 155-15. | [(1)(bg)](https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub/OEBPS/document_1/document_1.html) [Review period](https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub/OEBPS/document_2/document_2.html) |
+| Income year private ruling outside indirect tax and excise | Later of 60 days after the ruling was made and 2 years after the last day allowed for the relevant return for the shorter group above, or 4 years after that day otherwise. | [(1A)](https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub/OEBPS/document_1/document_1.html) [Ruling restrictions](https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub/OEBPS/document_3/document_3.html) |
+| Private indirect tax ruling | Later of 60 days after it was made and 4 years after the last day allowed for the relevant return. Check the assessment bar before lodging a business activity statement (BAS). | [(1AAC)](https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub/OEBPS/document_1/document_1.html) [Ruling restrictions](https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub/OEBPS/document_3/document_3.html) |
+| Residual case after excluding all specific rules | 60 days after service of notice of the taxation decision. | [(1)(c)](https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub/OEBPS/document_1/document_1.html) |
 
-### Step 3: Work out the period
+**Income tax classification.** Test item 1 for individuals, item 2 for qualifying small or medium companies and item 3 for trustees of qualifying trusts. Check business status, partnership and beneficiary interests, trustee capacity, schemes and prescribed exceptions. The ATO describes medium businesses here as having aggregated turnover of at least $10 million and below $50 million for years starting from 1 July 2021. Use the actual statutory item. For eligible businesses from 2024-25, item 3A can permit a taxpayer application for amendment within 4 years once the ordinary 2 years end. It is expressly in the **2-year objection** group. Do not assume the 4-year amendment route buys 2 more years to object.
 
-Select the row in Key figures from the provision found in Step 1 and the s 170(1) item facts from intake. For an amended assessment, apply s 14ZV first: the right is limited to the alterations or additions and the matters relating to them. An earlier objection against a private ruling or a listed determination on the same matter limits later grounds to those that were not, and could not have been, grounds for that objection (s 14ZVA). Count with the *Acts Interpretation Act 1901* s 36 rules and show the arithmetic.
+**Keep these limits separate.**
 
-### Step 4: Draft the late objection request if needed
+- Subsection (1C) expressly refers to (1B)(c). For multiple amendments under (1BA) record all service dates, keep the earlier protective deadline and get advice on which notice controls. Do not restart the whole period.
+- The ATO describes the ordinary GST period as 4 years and one day. Count from first notice under the statutory formula above, including that day. Do not add a spare day to the fourth anniversary. Check other indirect tax assessments under the same provision. Exclude the three special categories in (1)(bga) to (bgc), covering the Laminaria and Corallina decommissioning levy, Australian IIR/UTPR and DMT taxes and the news media bargaining charge. Those provisions use 60 days after notice is given. A review extension or credit entitlement period does not automatically extend the objection period.
+- For private rulings use the statutory date made even where general ATO wording refers to receipt. Check assessment on lodgment, particularly for GST. Refer excise, petroleum projects, special levies and other regimes to their specific rules.
+- Check shorter or different procedures first. The ATO lists 21 days for specified super fund regulatory decisions and 6 months from duty deposit for disputed excise liabilities. A direction to pay super guarantee charge has its own period under (1)(bi). An education direction has its own rule under (1)(bj). Check refund retentions separately under (1)(aad) and (aae).
 
-If the period may have passed, draft the written request that s 14ZW(2) requires to be lodged with the objection. It must state fully and in detail the circumstances concerning, and the reasons for, the failure to lodge in time (s 14ZW(3)). The ATO cannot consider a request until the objection itself is lodged (PS LA 2003/7 para 7).
+**Super guarantee charge (SGC).** An employer may object to an assessment under section 42 of the *Superannuation Guarantee (Administration) Act 1992*. For the ordinary charge assessment check 60 days after service under section 14ZW(1)(c). Identify the correct notice before calculating. Check [Schedule 1 item 182](https://www.legislation.gov.au/C2025A00057/asmade/2025-11-06/text/original/epub/OEBPS/document_1/document_1.html) for the transition.
 
-Map the facts to the PS LA 2003/7 para 10 factors, with evidence for each: whether the objection and request were lodged as soon as circumstances permitted; the explanation; the length of the delay; whether the taxpayer kept the ATO informed that it disagreed; any negligent failure by an adviser to follow instructions; whether the taxpayer was told it could object; whether there is an arguable case; prejudice to the Commissioner; and any intent to let a review period expire. Para 11 lists cases where an extension would generally be allowed, including an individual or small business with a 2-year time limit that lodges, within 4 years, an objection disclosing an arguable case; para 12 lists cases where it normally would not.
+- **Quarters ending before 1 July 2026.** Use the law at quarter end. Where no earlier statement or assessment exists, check former section 35. A qualifying first statement counts as the assessment and notice on the later of lodgment and the specified statutory day. For example, for the June 2026 quarter a qualifying first statement lodged on 20 August 2026 gives a deemed notice on 28 August. Assuming service then, day 60 is 27 October. The ATO's quarterly summary refers to receipt. Protect the earlier date if there is doubt. Check a default or amended assessment notice separately.
+- **Qualifying earnings (QE) days from 1 July 2026.** Check sections 33, 36 and 40. A voluntary disclosure in the approved form before the assessment day can inform the Commissioner's assessment. Record the written assessment notice and service. Do not use the disclosure day as a deemed quarterly assessment. A form submitted after assessment may be an amendment request. Protect the objection period separately.
 
-The Commissioner decides the request and gives written notice (s 14ZX(1)-(2)). If it is agreed, the objection is taken to have been lodged in time (s 14ZX(3)); a refusal can be reviewed by the ART (s 14ZX(4)). Whether to make the request, alone or in the alternative to an in-time position, is the agent's decision.
+### 4. If late or uncertain, prepare the request as well
 
-### Step 5: Draft the grounds
+Under sections 14ZW(2) and (3) lodge the objection **with** the written request to treat it as in time. Explain the circumstances and reasons fully and in detail. The ATO cannot consider the request alone. Preserve an arguable in-time position and prepare the request in the alternative for the agent to consider.
 
-An objection must be in the approved form, lodged within the s 14ZW period and state fully and in detail the grounds relied on (s 14ZU). The ATO asks for full details of the decision, including the year or period, and the reasons supported by documents (ATO, What to include in your objection); a tax agent lodges through the ATO's objection form for tax professionals (ATO, Complete and lodge your objection; no fee). Number each ground and give: the item disputed, the result as decided, the result contended for, the facts, the provision and the authority.
+Use PS LA 2003/7 paragraphs 5 to 15.
 
-On ART review or a court appeal the taxpayer is limited to the grounds in the objection unless the ART or court orders otherwise, and must prove that an assessment is excessive or otherwise incorrect and what it should have been, or for another decision that it should not have been made or should have been made differently (ss 14ZZK, 14ZZO). List alternative grounds for the agent to consider so they are not lost.
+- Explain the purpose of the limit, what went wrong, the length of delay and why the taxpayer acted as soon as circumstances allowed. Show earlier disagreement, notice of objection rights, instructions to advisers, any failure to follow them and steps to contest the decision.
+- Demonstrate an arguable case. Identify missing documents, unavailable witnesses, lost avenues of enquiry and any prejudice to the Commissioner. Address any intention to let another review period expire.
+- An individual or small business with a 2-year limit, lodging within 4 years with an arguable case, is a favourable example subject to other factors. An unexplained delay, a change of adviser alone or a case without merit can count against the request. Neither outcome is automatic.
+- The ATO instructs officers to treat a late objection without a written request as an amendment request where amendment is still open and the claim is reasonable and likely to succeed in full. Where allowance is doubtful the ATO requires a written request. Do not rely on conversion to preserve objection rights.
 
-### Step 6: Tie evidence to each ground
+The Commissioner must decide and give written notice under section 14ZX. If agreed, the objection counts as lodged in time. If refused, **check the separate 28-day review rule in step 8 immediately**.
 
-Build a schedule: document, the fact it proves, its source and whether it is held. A ground that depends on a fact with no supporting document is marked `UNSUPPORTED` and stays in the draft only with that flag and the evidence needed. Label a client's statement as a representation, not evidence. Supply no facts, figures or documents that the file does not contain.
+### 5. Prepare the approved form, grounds and evidence
 
-### Step 7: Record the payment position
+Section 14ZU requires the approved form, timely lodgment with the Commissioner and the grounds in full and in detail. For each ground state the disputed item, decision, correct result sought, amount and reconciliation, facts, law and authority. Set out alternatives expressly. For each fact list the document, date, origin and what it proves. Distinguish a client's account from independent corroboration. Mark each missing link `UNSUPPORTED` and record what is needed. Never invent a receipt or a fact.
 
-A pending ART review or court appeal does not affect the decision, and the amount may be recovered as if none were pending (ss 14ZZM(1), 14ZZR); for a small business taxation assessment decision the ART may stay it, subject to s 14ZZH (ss 14ZZB(6), 14ZZM(2)). The ATO can recover a disputed debt (PS LA 2011/4 para 2) and GIC keeps accruing (para 23). For straightforward, low-risk cases it does not take recovery action whilst an objection, review or appeal is on foot (para 22); large business and wealthy group taxpayers must pay in full or enter a 50:50 arrangement (para 6). A 50:50 arrangement is subject to a risk assessment (para 25) and is not available for a debt under the *Superannuation Guarantee (Administration) Act 1992* or a diverted profits tax assessment, amongst the para 38 exclusions; security does not satisfy it (para 31). Tie amounts due and paid to the account statement and route GIC rates, deductibility and remission to `au-lodgment-deadlines-penalties`.
+Under sections 14ZZK and 14ZZO the applicant or appellant is ordinarily limited to those grounds unless the Administrative Review Tribunal (ART) or court orders otherwise. For an assessment the taxpayer must prove both that it is excessive or otherwise incorrect **and what it should have been**. For another decision show why it should not have been made or should have been different.
 
-### Step 8: Give the reviewer the later steps (information only)
+Record contacts, taxpayer details, authority, the full decision and period and supporting material. Keep identifying details in the secure file. Check Schedule 1 sections 388-50 and 388-60 to 388-75. Before agent lodgment obtain the taxpayer's written declaration of authority and accuracy, provide it to the agent and check form signatures and any agent declaration. The taxpayer generally keeps the declaration or copy for 5 years after making it, subject to any applicable shorter period. A tax professional uses the current ATO objection form for tax professionals. The objection itself is free. Save the submission, evidence and acknowledgment.
 
-- The Commissioner allows the objection in whole or part, or disallows it, and serves written notice (s 14ZY).
-- If no decision is made within the s 14ZYA(1) period, the taxpayer may give written notice requiring one; 60 days later the objection is taken to be disallowed (s 14ZYA(2)-(3)).
-- A dissatisfied taxpayer may apply to the ART or appeal to the Federal Court against a reviewable objection decision (s 14ZZ(1)(a)); the ART replaced the Administrative Appeals Tribunal from 14 October 2024 (ATO, Seek an external review of ATO decisions; TAA s 14ZQ defines ART as the Administrative Review Tribunal and the ART Act as the *Administrative Review Tribunal Act 2024*). The ART application must be in writing with a statement of reasons (s 14ZZC(2)-(3)), and the hearing is in private if the applicant asks (s 14ZZE).
-- The ART may extend the period to apply under s 19 of the ART Act (note to s 14ZZC(1)). The period for applying to the ART against an extension-of-time refusal is not set by s 14ZZC(1), and s 14ZZB(2) disapplies the ART Act's general time rule: **Needs Input**, verify before advising.
-- Complaints about ATO administration go to the Tax Ombudsman, separately from these review rights (ATO external review page).
+### 6. Record payment and recovery separately
 
-### Permitted factual defaults
+An objection does not by itself postpone payment. GIC can continue. Under sections 14ZZM and 14ZZR a pending review or appeal generally leaves the decision and recovery in place. For an assessment of tax-related liabilities concerning a business of a small business entity, urgently check the precise section 14ZQ definition and any stay application under sections 14ZZB and 14ZZH and ART Act section 32. An order is required. Check the restrictions on applications without substance or intended to impede tax administration. A stay of recovery does not itself defer the due date or remit interest.
 
-| Missing fact | Default | Disclose |
-| --- | --- | --- |
-| Date a notice was given or served | Use the earliest date the evidence supports to set the period end; show the alternatives | The timing is `UNVERIFIED` |
-| Which s 170(1) item applies | Work to the 2-year period until the facts are confirmed | The 4-year period may be available |
-| Whether the period has ended | Prepare the s 14ZW(2) request in the alternative | The agent decides whether to lodge it |
-| A last day that falls on a weekend or holiday | Target the earlier calendar day; note the s 36(2) day | Holidays depend on the place of lodgment |
+Under [PS LA 2011/4](https://www.ato.gov.au/law/view/document?Docid=PSR%2FPS20114%2FNAT%2FATO%2F00001&PiT=99991231235958) the ATO generally holds recovery for straightforward low-risk disputes whilst an objection, review or appeal is on foot. Risk can change. Large business and wealthy group taxpayers are expected to pay in full or enter a 50:50 arrangement. Check the definition, including group turnover above $250 million, private group net assets above $250 million or significant global entity status.
 
-No default is permitted for the decision, its enabling provision, the grounds or the evidence. Return Needs Input for each.
+**For a proposed 50:50 arrangement** record each condition and the ATO's written position.
 
-### Working paper additions
+| Check | Amount or rate | Source |
+|---|---|---|
+| Minimum disputed payment, plus all undisputed debt | 50% of disputed principal | [PS LA 2011/4 paragraph 27](https://www.ato.gov.au/law/view/document?Docid=PSR%2FPS20114%2FNAT%2FATO%2F00001&PiT=99991231235958) ([archived 14 Dec 2026](https://web.archive.org/web/20261214105750/https://www.ato.gov.au/law/view/document?Docid=PSR%2FPS20114%2FNAT%2FATO%2F00001&PiT=99991231235958)) |
+| Ordinary GIC remission | 50% of eligible GIC | [PS LA 2011/4 paragraph 33](https://www.ato.gov.au/law/view/document?Docid=PSR%2FPS20114%2FNAT%2FATO%2F00001&PiT=99991231235958) ([archived 14 Dec 2026](https://web.archive.org/web/20261214105750/https://www.ato.gov.au/law/view/document?Docid=PSR%2FPS20114%2FNAT%2FATO%2F00001&PiT=99991231235958)) |
+| Test Case Litigation Program | 75% of eligible GIC | [PS LA 2011/4 paragraph 33](https://www.ato.gov.au/law/view/document?Docid=PSR%2FPS20114%2FNAT%2FATO%2F00001&PiT=99991231235958) ([archived 14 Dec 2026](https://web.archive.org/web/20261214105750/https://www.ato.gov.au/law/view/document?Docid=PSR%2FPS20114%2FNAT%2FATO%2F00001&PiT=99991231235958)) |
 
-Add to the base outputs: (1) the notice chain with period workings and timing status; (2) the objection provision and any limit on grounds; (3) the numbered grounds; (4) the evidence schedule; (5) any draft s 14ZW(2) request mapped to PS LA 2003/7 para 10; (6) the payment and charges note; and (7) a blank decision block for the agent.
+1. Confirm risk acceptance. Exclude a debt under the *Superannuation Guarantee (Administration) Act 1992*, a diverted profits tax assessment, an objection the responsible officer considers frivolous or without merit and arrangements inappropriate or adverse to revenue. A disputed debt of at least $50 million requires specific ATO approvals. Never promise acceptance.
+2. Separate principal from penalties, SIC and GIC. Use the minimum in the table and any higher amount required under the terms. Security does not substitute for payment. Check the special treatment of withholding tax already remitted under paragraph 32.
+3. Cooperate fully. Supply requested information within 28 days or the agreed period, pay later undisputed liabilities unless covered by another deferral or payment arrangement and meet subsequent lodgment obligations.
+4. Check the recovery deferral on the balance. In the ordinary continuing case it runs until 14 days after the applicable objection determination or final tribunal or court decision. Check changed risk and any revocation. Revocation ends the deferral, with no refund of amounts paid under the arrangement or GIC remission under it. Check whether later credits will be refunded or offset.
+5. Apply full GIC until **but excluding** the qualifying payment day. During a continuing arrangement use the relevant remission percentage above for GIC on the unpaid balance from the qualifying payment day through day 14 after the applicable decision. Full GIC resumes on day 15 on any unpaid balance. The ATO generally processes remission after finalisation. Use actual daily balances and the written terms.
+
+### 7. Track the decision and any delay
+
+Normally the Commissioner allows the objection in full or part or disallows it, then serves written notice under section 14ZY. Keep proof of service. For delay distinguish these routes.
+
+- **Ordinary objection, section 14ZYA.** Count 60 days after the later of lodgment and any decision agreeing to a section 14ZX request. If a written request for relevant information was served within those original 60 days, also count 60 days after the Commissioner **receives** that information. Use the later end. If still undecided after that period the taxpayer may give a written notice requiring a decision. Only if still undecided at the end of 60 days after that notice is given is the objection deemed disallowed at that point.
+- **Failure to make a ruling or assessment.** Check Schedule 1 sections 359-50 and 155-30. For the ruling route first test the 60 days after application, any statutory extensions, whether a ruling was made or declined and a written demand. For the assessment route first check the 6-month condition and written demand. If the applicable 30-day period passes without the required action, check the 60-day objection period under section 14ZW(1)(ba) or (bf). Include a draft ruling for a ruling failure. Section 14ZY requires the Commissioner to make the ruling, possibly in different terms, or the assessment as applicable. Under section 14ZYB, if still undecided at the end of 60 days after the later of objection lodgment and any extension agreement, the objection is deemed disallowed. Do not add a section 14ZYA demand.
+
+For a deemed disallowance refer **on or before the deeming date**. Record both the statutory event and any actual service. Get advice immediately on protective steps, timing and whether a notice has been served. Do not wait for a letter or assume that a new 60 days runs from an expected letter.
+
+### 8. Flag external review for the agent and lawyer
+
+The ART replaced the Administrative Appeals Tribunal on 14 October 2024. Under section 14ZZ, a dissatisfied person can generally choose ART review or a Federal Court appeal for a reviewable objection decision. Check sections 14ZQ and 14ZS for excluded income tax remission decisions and the court route. Check the special rule for related charity decisions.
+
+| Event | Action and time |
+|---|---|
+| Reviewable objection decision | ART review within 60 days after service of notice of the decision, [section 14ZZC(1)](https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub/OEBPS/document_1/document_1.html). |
+| Objection decision for a Federal Court appeal | Lodge within 60 days after service of notice of the decision, [section 14ZZN](https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub/OEBPS/document_1/document_1.html). |
+| Refusal to treat a late objection as in time | Section 14ZX(4) allows ART review. Under [section 14ZZC(1A)](https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub/OEBPS/document_1/document_1.html) apply within **28 days** after notice under section 14ZX(2) is given, for written notices given **on or after 27 November 2026** ([application provision](https://www.legislation.gov.au/C2026A00110/asmade/2026-11-26/text/original/epub/OEBPS/document_1/document_1.html)). For an earlier notice, refer immediately for the law then applicable. |
+
+The commencement test is **when written notice was given**, even if the refusal was decided earlier. See the *Administrative and Judicial Review Legislation Amendment Act 2026*, section 2 and Schedule 1 item 28. Section 14ZZB displaces the general ART timing rule. Do not use a generic tribunal period for a reviewable objection decision.
+
+- **ART.** Apply in writing. Include the statement of reasons and information required by practice directions. Section 14ZZC(5) protects validity if the statement is missing. Do not rely on that exception. Check fees and apply for a private hearing if wanted under section 14ZZE. The ART can extend time under ART Act section 19 if reasonable in all the circumstances, even after expiry. Check the reinstatement exception. Give written reasons for lateness. A request is not an extension.
+- **Federal Court.** Refer to a lawyer immediately. For a reviewable objection decision check Federal Court Rules 2011 rules 33.01 and 33.02, Form 73, the correct registry and service of a sealed copy on the Commissioner through the appropriate Australian Government Solicitor office. A private ruling appeal has a 6-day service requirement after filing. Under rule 2.25(3), if accepted, an electronic document wholly received by 4.30 pm on a registry business day counts that day, otherwise the next registry business day. Aim earlier and verify acceptance. An upload alone is insufficient.
+- **Administration complaint.** If unresolved with the ATO, consider the Tax Ombudsman separately. Preserve all review dates.
+
+### 9. Use protective dates and label gaps
+
+| Missing or uncertain fact | Working assumption for review |
+|---|---|
+| A notice date | Use the earliest supported date, show alternatives and mark timing `UNVERIFIED`. |
+| Which income tax item applies | For an ordinary income assessment work to the 2-year limit pending verification. Check all shorter special periods first. |
+| Whether time has expired | Draft the late request in the alternative. The taxpayer and agent decide whether to lodge it. |
+| Holiday, place or time of receipt | Target the earlier open day and show the possible adjusted date separately. |
+
+Never default the decision, right, grounds or evidence. Return `Needs Input` for each gap and alert the reviewer immediately.
 
 ## Worked cases
 
-All facts are hypothetical. Day counts follow *Acts Interpretation Act 1901* s 36.
+The following cases use hypothetical facts. Assume no additional holiday, closure, special period or extension unless stated.
 
-### Case 1: ART application after an objection decision served on 14 October 2026 (2026-27)
+### 1. Review of a decision served on 14 October 2026
 
-Notice of a disallowed objection was served on Wednesday 14 October 2026. Under s 14ZZC(1) the ART application is due within 60 days after service, so 14 October is excluded.
+A reviewable objection decision is served on Wednesday 14 October 2026. Exclude the service day and count the 60 days.
 
 ```oa-check
 name: ART application period after an objection decision served on 14 October 2026 (2026-27)
@@ -166,11 +198,13 @@ expected:
   last_day_in_december: 13
 ```
 
-Day 60 is Sunday 13 December 2026, so s 36(2) allows lodgment on Monday 14 December 2026 if that day is not a holiday in the place of lodgment. The conservative default targets Friday 11 December. The same count applies to a Federal Court appeal (s 14ZZN).
+Day 60 is Sunday 13 December 2026. If section 36(2) applies and the next day is open, the adjusted date is Monday 14 December. Target Friday 11 December. A Federal Court appeal against that decision has the same statutory count. Check the registry and acceptance separately.
 
-### Case 2: A 50:50 arrangement for a disputed debt (2026-27)
+**Different notice.** For a refusal of extra time under section 14ZX, written notice given on Friday 27 November 2026 instead gives 28 days. Day 28 is Friday 25 December. Check the holidays and office closures before setting a final date. Target an earlier open day. For written notice given on 26 November do not apply the new period.
 
-A company owes $6,000 of undisputed debt and disputes $84,000 of principal tax (penalties, SIC and GIC excluded from the principal). It is not a large business or wealthy group, the debt is not SGC or diverted profits tax, and the ATO's risk assessment allows the arrangement. The GIC that will accrue on the unpaid balance during the arrangement is stipulated at $2,400 for the example; actual GIC needs the daily rates in `au-lodgment-deadlines-penalties`.
+### 2. Disputed principal and GIC
+
+A company owes $6,000 undisputed and disputes $84,000 of principal. Assume an accepted continuing 50:50 arrangement, no exclusions, all ongoing obligations met, no additional payments and $2,400 GIC **in the eligible interval**. The GIC is stipulated. For a real account calculate it daily. Show the Test Case Litigation Program as a separate alternative.
 
 ```oa-check
 name: 50:50 arrangement payment and GIC remission under PS LA 2011/4 (2026-27)
@@ -197,11 +231,11 @@ expected:
   gic_remitted_test_case: 1800
 ```
 
-GIC runs at the full rate until the 50% payment and again from the 15th day after the objection decision or final tribunal or court decision (PS LA 2011/4 para 33). The remission applies only to GIC in between.
+The minimum payment is $48,000, leaving $42,000 of principal. The ordinary $1,200 remission leaves $1,200 GIC for the interval. A qualifying test case gives $1,800 remission and $600 remaining. Reconcile full-rate amounts outside the interval separately.
 
-### Case 3: Earliest deemed disallowance after an information request (2026-27)
+### 3. Ordinary objection delayed by an information request
 
-An objection is lodged in time on day 0. Within the first 60 days the Commissioner serves a notice requiring information, which the taxpayer supplies on day 75.
+The objection is lodged in time on day 0. The Commissioner serves a written request within the original 60 days and receives all the information on day 75. Assume all relevant last days and the demand day are available and no actual decision intervenes.
 
 ```oa-check
 name: Earliest deemed disallowance under s 14ZYA after an information request (2026-27)
@@ -222,23 +256,25 @@ expected:
   deemed_disallowance_day: 196
 ```
 
-A notice given before day 136 is premature. Whether and when a deemed decision starts the s 14ZZC or s 14ZZN period is not settled by the text read here: **Needs Input**.
+A section 14ZYA notice on day 135 is premature. If given on day 136, the deemed disallowance is at the end of day 196. A later receipt date can change both results. Refer the external review timing immediately.
 
-### Case 4: Objecting to an amended assessment late in the 2-year period
+### 4. Original issue and amended deduction
 
-An individual in the 2-year group was given notice of assessment on 30 September 2024. Within the 2 years that ITAA 1936 s 170(1) item 1 allows, the ATO amended one deduction by notice served on 25 September 2026. Under s 14ZW(1BA) the objection is due by whichever ends last: 2 years after the original notice (30 September 2026) or 60 days after the amended notice (24 November 2026), so 24 November 2026. Under s 14ZV the objection is limited to the amended deduction and matters relating to it; a ground on unrelated income needs a late objection request against the original assessment.
+An individual in the 2-year group was given and served the original notice on 30 September 2024. An amended notice changing a deduction was served on 25 September 2026. Compare 30 September 2026 with 24 November 2026, 60 days after service of the amendment. Under section 14ZW(1BA) the deduction and related matters can use 24 November.
 
-### Case 5: A late objection inside 4 years
+For unrelated income left unchanged, on 28 September 2026 check an objection against the original assessment by 30 September. On 1 October 2026 the ordinary original period has expired on these facts. Prepare the late request with the original objection. The November date does not rescue that item.
 
-A sole trader in the 2-year group missed the period by 9 months, has documents showing an arguable case and told the ATO by email before the period ended that she disagreed. Draft the s 14ZW(2) request mapping these facts to PS LA 2003/7 paras 10 and 11 (lodged within 4 years with an arguable case; the ATO was kept informed). Do not predict the outcome; the Commissioner decides under s 14ZX.
+### 5. Nine months late but within 4 years
 
-### Case 6: A nil assessment
+A sole trader with a 2-year limit missed it by 9 months. The file supports an arguable case and includes an email sent to the ATO before the deadline disputing the outcome. Map both points to PS LA 2003/7 paragraphs 10 and 11, establish the reasons for all 9 months and address any prejudice. Give both drafts to the reviewer. The email alone does not establish a valid objection or guarantee an extension.
 
-A taxpayer assessed with a loss and no taxable income wants to object to increase the loss. Section 175A(2) bars an objection under s 175A(1) against an assessment of no taxable income unless the taxpayer seeks an increase in its liability or tax offset refunds (s 175A(3)); on that text a larger loss is neither. Record the assessment as not shown to be objectable under s 175A and ask the agent whether another provision or an amendment request applies (refusal R-AU-OBJ-3).
+### 6. Nil assessment and a larger loss
+
+A taxpayer with no taxable income wants only a larger loss. Neither liability nor tax offset refunds would increase. Record the section 175A(2) bar, check the amendment route and refer any other statutory right under R-AU-OBJ-3. Revisit subsection (3) if the requested result changes.
 
 ## When to refuse or refer
 
-Stop the affected work where a fact, condition or source in this guide is unresolved, and return Needs Input or refer it for qualified review.
+Stop the affected step and flag the applicable code. Refer state matters directly to the relevant revenue office if the companion guide is offline.
 
 | Code | Trigger | Message (verbatim) |
 | --- | --- | --- |
@@ -248,49 +284,49 @@ Stop the affected work where a fact, condition or source in this guide is unreso
 | R-AU-OBJ-4 | Fraud, evasion, a promoter penalty or a Part IVA determination is in issue | 'This dispute needs specialist and legal advice before any objection is drafted. Refer it.' |
 | R-AU-OBJ-5 | A state or territory tax assessment | 'State and territory objections follow that jurisdiction's Act and revenue office, not Part IVC. Route to au-land-tax, au-stamp-duty or the relevant revenue office.' |
 
-**Reviewer attention thresholds.** These are this guide's review settings, not statutory figures. Flag for reviewer attention regardless of confidence:
-
-| Trigger | Why |
-| --- | --- |
-| Tax, penalty and interest in dispute of $25,000 or more | Grounds, evidence and payment strategy need senior review |
-| Any late objection request | The request is refused or granted on its explanation and evidence |
-| Any period end within 14 days, or any `UNVERIFIED` timing | A missed period can end the objection right |
-| Any recovery action already started, or a large business or wealthy group taxpayer | Disputed-debt rules differ (PS LA 2011/4) |
-| Any `UNSUPPORTED` ground | The burden of proof is on the taxpayer (ss 14ZZK, 14ZZO) |
-
-**Prohibitions.** Never state an objection period from a generic figure without the provision. Never treat a pending objection as deferring payment. Never add facts or documents the file does not hold.
+**Reviewer attention.** These are internal review settings. Escalate a combined dispute of $25,000 or more in tax, penalties and interest, any late request, any period ending within 14 days, `UNVERIFIED` timing, recovery action, a large business or wealthy group or any `UNSUPPORTED` ground. Escalate earlier where action is urgent.
 
 ## Completion checklist
 
-- [ ] The decision, its enabling objection provision and any s 175A(2), 14ZV or 14ZVA limit are recorded.
-- [ ] Every notice has its issue date, channel and evidence of giving or service.
-- [ ] The period row cites its s 14ZW paragraph, and the arithmetic follows the *Acts Interpretation Act 1901* s 36.
-- [ ] Any late request states the circumstances and reasons in full and maps to PS LA 2003/7 para 10.
-- [ ] Each ground gives the result contended for, the facts, the provision and the authority.
-- [ ] Each ground traces to evidence or carries `UNSUPPORTED`.
-- [ ] The payment position ties to the ATO account statement, and the disputed-debt options are noted.
-- [ ] Penalties, interest, private ruling applications, director penalties and state taxes were routed.
-
-Change log: v0.1 (2 November 2026), first draft from TAA Part IVC (compilation 227), ITAA 1936 ss 170 and 175A, PS LA 2003/7, PS LA 2011/4 and the ATO objection pages.
+- [ ] Decision, taxpayer, authority, right and limits on grounds recorded.
+- [ ] Original, amended and later notices, deemed events, service evidence and dates linked to each statutory rule. Check actual receipt where required.
+- [ ] Earliest protective date, adjusted date and any late request with chronology and PS LA factors ready.
+- [ ] Each numbered ground, alternative, corrected amount, source and evidence gap recorded.
+- [ ] Debt, charges, payment and recovery arrangements reconciled to the account. Other tax issues routed.
+- [ ] Approved form, declarations, attachments, receipt tracking and review deadlines checked.
+- [ ] Leave the agent's decision, signature, date and lodgment authority blank for completion by the authorised reviewer.
 
 ## Sources
 
-All read on 2 November 2026; figures and dates rechecked against the same sources on 11 November 2026.
+| Official source | Provisions checked | Read on |
+|---|---|---|
+| [Taxation Administration Act 1953, volume 1](https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub/OEBPS/document_1/document_1.html) | Part IVC from 27 November 2026. Sections 14ZL to 14ZZR on rights, timing, late requests, limits on grounds, delay, review, burden and payment. | 2026-12-13 |
+| [Administrative and Judicial Review Legislation Amendment Act 2026](https://www.legislation.gov.au/C2026A00110/asmade/2026-11-26/text/original/epub/OEBPS/document_1/document_1.html) | Section 2 and Schedule 1 Part 7, items 26 to 28. Read for the commencement and written notice test. | 2026-12-14 |
+| [Administration Act, volume 2](https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub/OEBPS/document_2/document_2.html) | Schedule 1 sections 155-15, 155-30, 155-35, 155-90, 280-170, 298-20 and 298-30. Read for self-assessment, review and penalty rights. | 2026-12-13 |
+| [Administration Act, volume 3](https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub/OEBPS/document_3/document_3.html) | Schedule 1 sections 359-50, 359-60, 359-65 and 388-50 to 388-75. Read for ruling bars, the delay route, approved forms and declarations. | 2026-12-14 |
+| [Income Tax Assessment Act 1936](https://www.legislation.gov.au/C1936A00027/2026-10-01/2026-10-01/text/original/epub/OEBPS/document_3/document_3.html) | Sections 170 and 175A. Read for taxpayer classification, application periods and nil assessments. | 2026-12-14 |
+| [ATO business amendment periods](https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/fix-a-mistake-or-amend-your-tax-return/request-an-amendment-to-a-business-or-super-tax-return) | Read for the 2024-25 change and the notice date. | 2026-12-14 |
+| [Fringe Benefits Tax Assessment Act 1986](https://www.legislation.gov.au/C2004A03280/2026-07-01/2026-07-01/text/original/epub/OEBPS/document_1/document_1.html) | Section 78A. Read for the employer’s objection right. | 2026-12-13 |
+| [Acts Interpretation Act 1901](https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub/OEBPS/document_1/document_1.html) | Sections 29 and 36. Read for postal service, counting days and holidays. | 2026-12-13 |
+| [Administrative Review Tribunal Act 2024](https://www.legislation.gov.au/C2024A00040/2026-11-27/2026-11-27/text/original/epub/OEBPS/document_1/document_1.html) | Sections 19, 32 and 34. Read for extension, stay and application rules as modified for taxation. | 2026-12-14 |
+| [ATO decisions and time limits](https://www.ato.gov.au/individuals-and-families/your-tax-return/if-you-disagree-with-an-ato-decision/object-to-a-decision/what-you-can-object-to-and-the-time-limits) | Read for Australia Post estimates, medium business years, assessed penalties, remission refusals, indirect taxes, rulings and exceptions. | 2026-12-14 |
+| [ATO objection particulars](https://www.ato.gov.au/individuals-and-families/your-tax-return/if-you-disagree-with-an-ato-decision/object-to-a-decision/what-to-include-in-your-objection) | Read for decision details, reasons, authorisation and supporting information. | 2026-12-14 |
+| [ATO lodgment channels](https://www.ato.gov.au/individuals-and-families/your-tax-return/if-you-disagree-with-an-ato-decision/object-to-a-decision/complete-and-lodge-your-objection) | Read for client and professional forms and the fee position. | 2026-12-14 |
+| [ATO PS LA 2003/7](https://www.ato.gov.au/law/view/document?DocID=PSR/PS20037/NAT/ATO/00001&PiT=99991231235958) | Paragraphs 5 to 15. Read for incomplete and late requests, discretion, examples and review. | 2026-12-14 |
+| [ATO PS LA 2011/4](https://www.ato.gov.au/law/view/document?Docid=PSR%2FPS20114%2FNAT%2FATO%2F00001&PiT=99991231235958) | Definitions and paragraphs 2, 6 to 12, 22 to 33, 38 and 45 to 49. Read for recovery, partial payment, conditions, remission and risk. | 2026-12-14 |
+| [ATO external review](https://www.ato.gov.au/individuals-and-families/your-tax-return/if-you-disagree-with-an-ato-decision/seek-an-external-review-of-ato-decisions) | Read for review routes, the transition to the ART and the Tax Ombudsman. | 2026-12-14 |
+| [ART taxation reviews](https://www.art.gov.au/applying-review/taxation) | Read for applications, review fees and late requests. Use the specific statutory time limit. | 2026-12-14 |
+| [ATO director penalty regime](https://www.ato.gov.au/individuals-and-families/paying-the-ato/if-you-don-t-pay/firmer-action-we-may-take/director-penalty-regime) | Read for urgent response, the defence route and review rights. | 2026-12-14 |
+| [ATO super guarantee charge objections](https://www.ato.gov.au/businesses-and-organisations/super-for-employers/quarterly-super-to-30-june-2026/missed-and-late-super-guarantee-payments/the-super-guarantee-charge/super-guarantee-charge-amendments-or-objections) | Read for earlier quarterly charge objections and continued payment. Check former section 35 for the precise notice day. | 2026-12-14 |
+| [ATO TR 2011/5](https://www.ato.gov.au/law/view/document?docid=TXR%2FTR20115%2FNAT%2FATO%2F00001) | Paragraphs 154 to 165 and 172 to 173. Read for the effect of an amendment on other particulars and earlier objections. | 2026-12-14 |
+| [Federal Court notice of filing](https://www.fedcourt.gov.au/forms-and-fees/filing/notice-of-filing) | Read for the time of electronic receipt and the registry business day. Check rule 2.25 itself for the exact boundary. | 2026-12-14 |
+| [Federal Court Rules 2011](https://www.legislation.gov.au/F2011L01551/2026-06-11/2026-06-11/text/original/epub/OEBPS/document_1/document_1.html) | Rules 2.25 and 33.01 to 33.02. Read for receipt and acceptance, form, registry and service. | 2026-12-14 |
+| [Superannuation Guarantee (Administration) Act 1992 at 30 June 2026](https://www.legislation.gov.au/C2004A04402/2026-03-27/2026-03-27/text/original/epub/OEBPS/document_1/document_1.html) | Sections 35, 40 and 42. Read for a qualifying first quarterly statement, notices and objections. | 2026-12-14 |
+| [Superannuation Guarantee (Administration) Act 1992 from 1 July 2026](https://www.legislation.gov.au/C2004A04402/2026-07-01/2026-07-01/text/original/epub/OEBPS/document_1/document_1.html) | Sections 33, 36, 40 and 42. Read for voluntary disclosures, assessments and objections for qualifying earnings days. | 2026-12-14 |
+| [Treasury Laws Amendment (Payday Superannuation) Act 2025](https://www.legislation.gov.au/C2025A00057/asmade/2025-11-06/text/original/epub/OEBPS/document_1/document_1.html) | Schedule 1 item 182. Read for the change from quarters and the earlier law that continues to apply. | 2026-12-14 |
+| [ATO voluntary disclosure for Payday Super](https://www.ato.gov.au/businesses-and-organisations/super-for-employers/missed-or-late-payday-super-payments/what-to-do-if-you-miss-a-payday-super-contribution/making-a-voluntary-disclosure-for-payday-super) | Read for disclosures before assessment and subsequent amendment requests. | 2026-12-14 |
 
-| Source | URL | Read on |
-| --- | --- | --- |
-| TAA 1953, compilation 227 (C2026C00468, from 1 October 2026), Volume 1: Part IVC, ss 14ZL to 14ZZS | https://www.legislation.gov.au/C1953A00001/2026-10-01/2026-10-01/text/original/epub/OEBPS/document_1/document_1.html | 2 November 2026 |
-| ITAA 1936 s 175A (ATO legal database) | https://www.ato.gov.au/law/view/document?docid=PAC/19360027/175A | 2026-11-02 |
-| ITAA 1936 s 170, items 1 to 4 and the 'medium business entity' definition (ATO legal database) | https://www.ato.gov.au/law/view/document?docid=PAC/19360027/170 | 2026-11-02 |
-| *Acts Interpretation Act 1901*, compilation 39 (C2026C00117): ss 29 and 36 | https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub/OEBPS/document_1/document_1.html | 2 November 2026 |
-| ATO, What you can object to, and the time limits (QC107660, last updated 3 July 2026) | https://www.ato.gov.au/individuals-and-families/your-tax-return/if-you-disagree-with-an-ato-decision/object-to-a-decision/what-you-can-object-to-and-the-time-limits | 2026-11-02 |
-| ATO, What to include in your objection (QC102388) | https://www.ato.gov.au/individuals-and-families/your-tax-return/if-you-disagree-with-an-ato-decision/object-to-a-decision/what-to-include-in-your-objection | 2026-11-02 |
-| ATO, Complete and lodge your objection (QC33792, last updated 4 June 2026) | https://www.ato.gov.au/individuals-and-families/your-tax-return/if-you-disagree-with-an-ato-decision/object-to-a-decision/complete-and-lodge-your-objection | 2026-11-02 |
-| ATO, Seek an external review of ATO decisions (QC33793, last updated 30 September 2025) | https://www.ato.gov.au/individuals-and-families/your-tax-return/if-you-disagree-with-an-ato-decision/seek-an-external-review-of-ato-decisions | 2026-11-02 |
-| PS LA 2003/7, How to treat a request to lodge a late objection (amended 2 April 2026): paras 7, 8, 10 to 12, 15 | https://www.ato.gov.au/law/view/document?DocID=PSR/PS20037/NAT/ATO/00001&PiT=99991231235958 | 2026-11-02 |
-| PS LA 2011/4, Collection and recovery of disputed debts: paras 2, 6, 22, 23, 25, 27, 28, 31, 33, 38 | https://www.ato.gov.au/law/view/document?docid=PSR/PS20114/NAT/ATO/00001 | 2026-11-02 |
-
-Not yet confirmed: the period for applying to the ART against an extension-of-time refusal, and how a deemed disallowance interacts with the s 14ZZC and s 14ZZN periods (both Needs Input). Sch 1 s 155-35 was not reread for this draft; `au-lodgment-deadlines-penalties` holds it. No accountant has reviewed this draft.
+Not yet confirmed: the taxpayer's classification, notice and service dates, position under any earlier law, objection scope, evidence, recovery risk, actual registry cut-offs and protective steps following a deemed disallowance. Check this point with one of our partner accountants. No accountant has reviewed this draft.
 
 Method adapted by its author from the `au-ato-objection` skill in ryanduguid/australian-accounting-skills (commit 3e110da). This guide is licensed under FSL-1.1-ALv2, not the OA Guide License; see LICENSING.md.
 
