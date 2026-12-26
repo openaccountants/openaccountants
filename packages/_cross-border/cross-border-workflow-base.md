@@ -7,7 +7,7 @@ description: >
   income, relocation, foreign subsidiaries, importing/exporting, or remote workers abroad.
   This skill activates BEFORE any single-country skill when a cross-border element is detected.
   It produces a consolidated compliance map across all involved jurisdictions.
-version: 1.1
+version: 1.2
 category: foundation
 depends_on:
   - tax-residency-planning
@@ -17,14 +17,14 @@ depends_on:
   - eu-directives-cross-border
   - oecd-model-treaty-defaults
 jurisdiction: GLOBAL
-last_updated: 2026-11-14
+last_updated: 2026-12-19
 tax_year: 2026
 type: cross-country-method
 tier: 2
 domain: cross-border
 ---
 
-# Cross-Border Workflow Base v1.1: Multi-Jurisdiction Method
+# Cross-Border Workflow Base v1.2: Multi-Jurisdiction Method
 
 > **General reference only.** This skill is general tax/accounting reference material for AI-assisted workflows. It has not been reviewed for any specific person's facts, documents, elections, deadlines, residency, filing status, or local procedures. Do not rely on it to file, pay, amend, or take a tax position without review by a qualified professional in the relevant jurisdiction.
 
@@ -81,7 +81,7 @@ A single country may have multiple roles. List all. Read the complete record and
 
 ### Step 2 , Classify the cross-border scenario type
 
-Every cross-border case fits one or more of these types:
+Use these six starting points. Combine them as needed and record any additional workstream, such as a goods import, even if none of the six fits.
 
 | Type | Description | Primary domains triggered |
 |------|-------------|--------------------------|
@@ -106,14 +106,14 @@ For each jurisdiction identified in Step 1, determine which domain skills are ne
 6. **Financial statements** , if filing obligations exist there
 7. **Transfer pricing** , if related-party transactions cross that border
 
-Load only the required country/domain methods using their actual returned slugs, versions, dates and approval labels. Check publication availability, not merely source presence. At the checked catalogue snapshot, `withholding-tax-matrix` and `eu-social-security-coordination` are held for sources and this method is consequently held as their dependent. Preserve the topics, but report an unavailable load honestly and use current official country/treaty evidence for any supported work; never pretend a held companion was retrieved. This update does not change their status or the generated catalogue.
+Check the current catalogue and the six required companions in Section 8, including `withholding-tax-matrix` and `eu-social-security-coordination`. Record the slugs, versions, dates and approval labels actually returned. Publication alone does not establish proof. If a required companion is unavailable, stop the dependent workflow and report what is missing. If its evidence is incomplete, hold each dependent conclusion until independently supported by current official country, treaty or coordination rules. Preserve the supported work and never report a successful load for a missing Guide.
 
 ### Step 4 , Determine tax residency
 
 For each individual involved, determine their tax residency:
 
 1. Apply each actual domestic residence test for the correct person/entity and tax year, retaining days, homes, family/economic ties, management and historic facts. A domestic day-count test is not interchangeable with a treaty employment exemption or PE test.
-2. Only if an applicable treaty and dual domestic residence exist, apply its actual tie-breaker. For individuals, the familiar sequence investigates permanent home, closer personal/economic ties, habitual abode, nationality and competent-authority agreement when required. Apply the branches properly: no available permanent home moves to habitual abode, not a fabricated home test. Treaties can differ; do not substitute the model or assume nationality always resolves the case. [HMRC 2026 tie-breaker explanation](https://www.gov.uk/government/publications/dual-residents-hs302-self-assessment-helpsheet/dual-residents-2026-hs302).
+2. Apply the actual treaty tie-breaker only after establishing dual domestic residence and treaty scope. In the [HMRC 2026 individual example](https://www.gov.uk/government/publications/dual-residents-hs302-self-assessment-helpsheet/dual-residents-2026-hs302), test a permanent home first. With homes in both countries compare the centre of vital interests. With no home in either, or if those ties do not resolve the question, check habitual abode. If unresolved, check nationality and the treaty’s competent-authority procedure where needed. Stop at a conclusive test. Do not copy this sequence to an entity or a different treaty without checking its text.
 3. Keep domestic residence, treaty residence, split-year treatment, tax scope and filing/claim duties separate. The individual cascade is not automatically the entity tie-breaker. No generic day count proves residence or non-residence.
 4. Document supported conclusions, alternatives, required claims and unresolved facts. If ambiguous, show both potential domestic claims and the treaty/competent-authority work needed. Do not declare both final full-year residences or instruct duplicate filings merely to maximise obligations.
 ### Step 5 , Assess PE risk in each non-resident country
@@ -123,7 +123,7 @@ For each country where the user or their entity is NOT tax-resident but has acti
 1. Check the actual domestic taxable-presence rule and applicable treaty, protocol/MLI changes and dates; load the available PE method without treating it as enacted law.
 2. Investigate actual place, permanence, disposal, business activity, construction/projects, exceptions/anti-fragmentation and agent authority or principal-role conditions under that instrument. No single generic three-part or fixed-days shortcut settles every PE type.
 3. Preserve the service-PE inquiry, but use the treaty's actual inclusion, aggregation, activity and time threshold, not a universal UN-model number.
-4. For home/remote work, distinguish the 2025 OECD Model Commentary from the wording and interpretation of the applicable treaty. Paragraphs 44.8 to 44.15 describe a generally-under-fifty-percent working-time indicator in a specified twelve-month window and fact/commercial-reason assessment at or above that level. It is not a worldwide automatic exemption or an automatic PE above the line, and does not decide agent or other PE grounds. [OECD Model update](https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/11/the-2025-update-to-the-oecd-model-tax-convention_c7031e1b/5798080f-en.pdf).
+4. For an employee’s home or similar workplace, the [2025 OECD Model Commentary on Article 5, paragraphs 44.8–44.15](https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/11/the-2025-update-to-the-oecd-model-tax-convention_c7031e1b/5798080f-en.pdf) looks at actual time worked there for the enterprise as a share of total work time for it in any twelve-month period beginning or ending in the fiscal year. Below 50%, the home generally does not constitute a place of business of the enterprise in that context. At 50% or more assess the facts, including any commercial reason for that location. Check whether physical presence facilitates the business. Staff retention alone is insufficient. Neither result decides the applicable treaty, other PE grounds or the position of a freelancer running their own business.
 5. Record evidenced no identified PE, conditional exposure or a supported PE determination separately from internal low/medium/high review priority. A risk flag alone does not prove a filing duty. Keep profit attribution as a specialist task, with the precise facts/instrument and deadlines to resolve.
 ### Step 6 , Determine VAT/GST treatment for cross-border supplies
 
@@ -131,14 +131,14 @@ For each supply that crosses a border:
 
 1. Classify goods/services, actual customer status and establishments, goods dispatch/destination, ownership/chain, importer, consideration and dates.
 2. For goods, test actual intra-Community supply/acquisition, export, import, stock transfer, chain/triangulation or distance-sale conditions and documentary proof. Cross-border movement alone does not prove exemption/zero rating, importer status or registration.
-3. For services, apply the jurisdiction's actual place-of-supply rule and exceptions. The EU B2B/customer and B2C/supplier general rules have material property, transport, event/virtual-event, digital and other exceptions; they are not worldwide defaults. [Commission place-of-taxation guide](https://taxation-customs.ec.europa.eu/taxation/vat/vat-directive/place-taxation_en).
+3. For services, check special place rules first, including property, transport, event admission, virtual participation and digital supplies. Under the EU general rules use the business establishment of the [customer acting as a taxable person](https://eur-lex.europa.eu/eli/dir/2006/112/2025-04-14/eng) for B2B or the [supplier](https://publications.europa.eu/resource/cellar/03c42d77-512a-11f0-a9d0-01aa75ed71a1.0007.02/DOC_1) for B2C. Use the relevant receiving or supplying fixed establishment instead if elsewhere. Absent either establishment, use that party’s permanent address or usual residence. Check actual customer capacity, VAT identification and any exception. See the [Commission place-of-taxation guide](https://taxation-customs.ec.europa.eu/taxation/vat/vat-directive/place-taxation_en).
 4. Separately determine liability, rate/exemption, supplier charge, customer reverse charge, import/deferred accounting and registrations/representative duties. A destination place of supply does not itself mean the supplier charges tax.
-5. Preserve ordinary/OSS/IOSS and any SME or triangulation route as conditional enquiries. IOSS is not a digital-services route. If unclear, report the exact supply/fact/law gap and conditional treatments; do not assume destination treatment merely because it produces more obligations.
+5. Preserve ordinary/OSS/IOSS and any SME or triangulation route as conditional enquiries. [IOSS](https://eur-lex.europa.eu/eli/dir/2006/112/2025-04-14/eng) concerns qualifying distance sales of imported goods, not digital services. If unclear, report the exact supply/fact/law gap and conditional treatments; do not assume destination treatment merely because it produces more obligations.
 ### Step 7 , Determine withholding tax exposure
 
 For each cross-border payment:
 
-1. Load `withholding-tax-matrix.md`
+1. Check availability and proof of `withholding-tax-matrix.md` as in Step 3.
 2. Determine actual source and residence separately by income type and facts; payer location may matter for some income but is not a general services sourcing rule. [IRS services sourcing](https://www.irs.gov/individuals/international-taxpayers/source-of-income-personal-service-income)
 3. Classify the payment: services / royalties / interest / dividends
 4. Look up domestic WHT rate in source country
@@ -153,9 +153,9 @@ For each cross-border payment:
 For each individual working across borders:
 
 1. Determine personal, territorial and material scope of the actual EU/EEA/Swiss coordination instrument, UK Withdrawal Agreement/TCA or bilateral agreement, with current implementing and competent-institution rules. Tax residence is not automatically social-security residence.
-2. Distinguish ordinary work-state coverage, qualifying temporary posting, simultaneous employed/self-employed work, civil-service or other special categories. In the EU guidance, eligible posting can retain sending-state coverage for up to twenty-four months subject to conditions and A1 evidence; it does not preserve every host-country payroll/employment exemption. [Commission posting FAQ](https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/frequently-asked-questions/faq-social-security-which-rules-apply-me_en).
-3. Multi-state activity requires the actual residence/employer/activity analysis. The Commission describes at-least-twenty-five-percent working time/remuneration as a substantial-part indicator with the projected next twelve months and other circumstances considered; it is not a stand-alone rule for every mixed activity or telework exception.
-4. Obtain the competent institution's determination/A1 and actual period, eligibility and any exceptional agreement. Where institutions disagree, the coordination system can apply one law provisionally; do not invent final double contributions as a default. If no applicable agreement exists, assess each domestic liability separately and identify genuine duplication. [Commission multi-state/provisional coverage](https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/frequently-asked-questions/faq-social-security-which-rules-apply-me_en).
+2. Separate temporary posting from ordinary work, concurrent employment or self-employment, civil service and special categories. For an employee posted within the EU, the [Commission’s posting guidance (50.1–50.4)](https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/network-legal-experts-moves/z-social-security-coordination-faqs/z-social-security-coordination-faqs-p_en) describes five tests for keeping sending-state coverage. Check anticipated work of at most 24 months, a continuing direct employment relationship and work on the posting employer’s behalf, substantial activity by that employer in the sending state beyond internal administration, no replacement of another posted worker and prior coverage under the sending state’s law. The Commission’s guidance generally treats one month of prior coverage under the sending state’s legislation as sufficient. Assess shorter prior periods individually. Check any third undertaking and who directs the work. Ask the employer to seek [A1 evidence before posting](https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/frequently-asked-questions/faq-social-security-which-rules-apply-me_en). Separately check any exception agreement and host payroll or labour duties.
+3. For employment in multiple states under EU coordination, notify the institution in the country of residence. The [Commission FAQ](https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/frequently-asked-questions/faq-social-security-which-rules-apply-me_en) uses at least 25% of working time and/or pay in the residence country as a substantial-activity indicator. Assess the projected next twelve months, other circumstances, employers and applicable exceptions. Do not use this indicator alone for mixed activities or telework.
+4. Obtain the competent institution's determination/A1 and actual period, eligibility and any exceptional agreement. In EU coordination, where institutions disagree, the coordination system can apply one law provisionally; do not invent final double contributions as a default. If no applicable agreement exists, assess each domestic liability separately and identify genuine duplication. [Commission multi-state/provisional coverage](https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/frequently-asked-questions/faq-social-security-which-rules-apply-me_en).
 ### Step 9 , Identify transfer pricing requirements
 
 If related-party cross-border transactions exist (intercompany services, management fees, IP licensing, loans):
@@ -224,7 +224,7 @@ A narrative summary (similar to the VAT reviewer brief format) containing:
 - Highest-priority items requiring human verification
 - Documents the reviewer should request from the client
 - Evidence gaps, actual supported alternatives, legal application/claim deadlines and amounts potentially irrecoverable; no invented final obligation
-- Refusal triggers checked and cleared
+- Refusal triggers checked, any affected work stopped and the required referral recorded
 
 ---
 
@@ -235,21 +235,21 @@ A narrative summary (similar to the VAT reviewer brief format) containing:
 - **Primary chart of accounts**: use the actual reporting entity's approved chart and statutory/accounting/tax mappings; tax residence alone does not choose the chart
 - **Multi-entity**: preserve each entity's separate records and actual applicable accounting framework; assess group control/consolidation requirements and exemptions separately
 - **Intercompany eliminations**: identify actual consolidation scope/control, reconcile intragroup balances and eliminate only as required within that group/framework; not all related entities are subsidiaries. [IFRS 10 control-based scope](https://www.ifrs.org/issued-standards/list-of-standards/ifrs-10-consolidated-financial-statements/)
-- **Currency**: functional, bookkeeping, tax and presentation currencies may differ. Distinguish transaction recognition/monetary versus non-monetary measurement from foreign-operation translation; historical-cost items are not all retranslated at closing. [AASB 121 paras. 20 to 26 and 38 to 42](https://standards.aasb.gov.au/aasb-121-oct-2023)
+- **Currency**. Record functional, bookkeeping, tax and presentation currencies separately. For the [AASB 121 example, paragraphs 20–26](https://standards.aasb.gov.au/aasb-121-oct-2023), use this compilation for reporting periods starting from 1 January 2025 through 31 December 2026. A period starting on 1 January 2027 or later needs the applicable later text. For earlier periods check the applicable version and any early adoption. For exchangeable currencies, record transactions at the transaction-date spot rate. At reporting date translate monetary items at closing, non-monetary historical cost at transaction-date rates and non-monetary fair value at the rate on the measurement date. Keep presentation translation separate.
 - **Cross-border transactions**: apply actual entity recognition/control, contractual substance and reporting framework, reconcile counterparties, dates/currency and explain legitimate differences; risk alone does not determine every accounting entry
 
 ### Payroll coordination
 
 - **Which country's payroll system**: separately assess wage withholding, social coverage, labour/employer registration and any shadow payroll. A social-security determination does not choose every income-tax payroll duty
-- **EU workers**: Regulation 883/2004 determines the single applicable legislation; employer registers with that country's authority
+- **EU workers**. For people within Regulation 883/2004, identify the single applicable social-security legislation. For work in one country, start with the actual work state and check exceptions. Obtain the [competent institution’s determination](https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/which-rules-apply-you_en) and verify the employer’s registration and contribution duties there.
 - **Posted workers (EU)**: a valid coverage determination/A1 supports the specified social-security legislation for its actual scope/period; host income-tax payroll, labour and notification duties remain separate
 - **Non-EU bilateral**: Check totalization agreement for which country gets contributions
 - **No agreement**: Employee may need payroll in both countries; flag for specialist
-- **Remote workers**: The country where work is physically performed generally claims payroll obligations
+- **Remote workers**. Map the actual work locations and check each country’s withholding, registration and payroll rules alongside any applicable treaty.
 
 ### E-invoicing coordination
 
-- **Domestic supplies**: Use the format of the country where the supply is taxable
+- **Domestic supplies**. Identify where the supply is taxable, then check the actual invoicing jurisdiction, scope, permitted format, mandate dates and exceptions for that supplier and customer.
 - **Intra-EU B2B services**: determine actual place/liability/exemption and invoice legal references first; reverse charge does not itself settle structured-invoice or digital-reporting scope
 - **Cross-border goods (intra-EU)**: verify both parties' actual invoicing/reporting/recipient and transaction conditions; buyer acquisition accounting does not prove supplier format compliance
 - **Export to non-EU**: assess invoice/digital-reporting scope and export evidence separately; zero-rating eligibility does not remove a format or reporting duty
@@ -269,15 +269,15 @@ A narrative summary (similar to the VAT reviewer brief format) containing:
 - **GAAP conflicts**: retain German HGB/UK GAAP and other local-to-group mapping enquiries, applying the actual required group framework and consistent policies; consolidation is not a free choice between an arbitrary parent framework and IFRS
 - **Audit requirements**: Check each country's audit threshold independently; an entity may require audit in one country but not another
 - **Related-party disclosures**: apply actual framework definitions, materiality, required relationships/balances/terms and exemptions; do not assert every individual transaction must be separately disclosed
-- **Consolidation exemptions**: Small groups may be exempt from consolidation in their parent state; check the size thresholds (total assets, revenue, employees) per country
-- **Currency translation**: for the cited non-hyperinflationary foreign-operation presentation method, assets/liabilities use closing rate, income/expenses actual transaction-date rates and resulting differences OCI; an average is only a reliable approximation, not mandatory when FX fluctuates. Distinguish this from transaction remeasurement and hyperinflation. [AASB 121 paras. 38 to 42](https://standards.aasb.gov.au/aasb-121-oct-2023)
+- **Consolidation exemptions**. Check any local small-group exemption and its asset, revenue, employee, group and exclusion tests for the reporting period.
+- **Currency translation**. In the same [AASB 121 example, paragraphs 38–42](https://standards.aasb.gov.au/aasb-121-oct-2023), translating from a non-hyperinflationary functional currency into another presentation currency, translate assets and liabilities at each statement’s closing rate and income and expenses at transaction-date rates. Recognise resulting exchange differences in other comprehensive income. Use an average only if it approximates actual rates. Significant fluctuations rule it out. Check hyperinflation separately.
 
 ### VAT/GST coordination across borders
 
 | Supply type | VAT treatment | Registration trigger |
 |-------------|--------------|---------------------|
 | B2B services (general-rule enquiry) | Actual customer status, establishment, supply type, exceptions and tax liability | Reverse charge may affect registration, but it is not a universal supplier exemption |
-| B2C digital services | Actual customer location, supplier establishment and applicable EU/non-EU scheme | Assess ordinary/OSS and any qualifying SME route; IOSS is for qualifying imported goods, not digital services |
+| B2C digital services | Actual customer location, supplier establishment and applicable EU/non-EU scheme | Assess ordinary/OSS and any qualifying SME route; [IOSS](https://eur-lex.europa.eu/eli/dir/2006/112/2025-04-14/eng) is for qualifying imported goods, not digital services |
 | Intra-EU goods | Confirm actual exempt/zero-rated supply and acquisition conditions/evidence | Establish actual supplier/buyer registrations and exceptions |
 | Export of goods | Confirm actual destination, customs/export proof and exemption conditions | No automatic zero-rating or absence of registration/format duties |
 | Import of goods | Identify importer, customs procedure, actual place/time and VAT liability | Determine registration, fiscal representation and any import/deferred/special route; entry alone is not automatic registration |
@@ -286,10 +286,10 @@ A narrative summary (similar to the VAT reviewer brief format) containing:
 These are assessment workstreams. [Commission place-of-taxation guidance](https://taxation-customs.ec.europa.eu/taxation/vat/vat-directive/place-taxation_en) supports separating supply/transaction conditions; it does not certify a particular country's registration conclusion.
 ### Income tax coordination
 
-- **Worldwide vs territorial**: Residence countries generally tax worldwide income; source countries tax only locally-sourced income
-- **Credit vs exemption**: The treaty between the pair determines whether the residence country gives a credit for foreign tax or exempts the foreign income (see OECD Art 23A/23B)
-- **Foreign tax credit limitations**: Credits are usually limited to the residence-country tax attributable to the foreign income , excess credits may carry forward (country-specific)
-- **CFC rules**: If a controlled foreign subsidiary is in a low-tax jurisdiction, the parent's country may tax the subsidiary's undistributed profits (ATAD in EU; Subpart F/GILTI in US; § 7-14 AStG in Germany)
+- **Worldwide vs territorial**. Check each residence and source country’s actual charge, exclusions, income classification, tax period and taxpayer status. A residence claim alone does not settle worldwide taxation.
+- **Credit vs exemption**. Check domestic and unilateral relief, then the actual treaty, method, eligibility and procedural requirements. Treat OECD Articles 23A and 23B as model references only. [HMRC’s example](https://www.gov.uk/tax-foreign-income/taxed-twice) includes cases requiring a source-country claim.
+- **Foreign tax credit limitations**. Establish the eligible foreign tax and local cap for each item, then check ordering, refund and any statutory carryforward. See the [UK non-trading individual example](https://www.gov.uk/hmrc-internal-manuals/international-manual/intm165040) below.
+- **CFC rules**. Check actual control, low-tax and income tests, exemptions and any inclusion of undistributed profits. Preserve the EU ATAD and domestic implementation, US Subpart F and GILTI (check the applicable year’s successor rules) and German AStG §§7–14 enquiries. No inclusion follows from this list alone.
 - **Legal interaction**: establish domestic charge/relief, actual treaty scope/eligibility/effective text and relevant EU law/implementation/anti-abuse separately. There is no blanket domestic-law-to-treaty-to-directive ladder that guarantees the most generous result
 
 ### Formation and substance coordination
@@ -338,9 +338,9 @@ Assumed German-resident freelancer receives USD 50,000 from a US client and spen
 
 **Check 2 , No conflicting determinations.** If country A says "resident" and country B says "resident," the treaty tie-breaker is applied or both are flagged. Never deliver a map that says "resident in A" AND "non-resident in A" without explanation.
 
-**Check 3 , Double taxation addressed.** Every income item taxed in two countries has an entry in the double-taxation relief summary. No double-taxed income is left without a relief mechanism identified.
+**Check 3 , Double taxation addressed.** Enter every item taxed in two countries. Record the supported relief route, evidence of no relief or the unresolved claim and actual deadline.
 
-**Check 4 , Filing calendar complete.** Every "Yes" in the obligation matrix has a corresponding entry in the filing calendar with a specific deadline.
+**Check 4 , Filing calendar complete.** Enter each filing, payment and evidence task with its proven deadline. If a date is unresolved, assign urgent follow-up and withhold deadline clearance.
 
 **Check 5 , Risk flags populated.** Record evidenced risks and unresolved required checks. An assessed cross-border case can have no identified material risk; do not invent a flag to satisfy a count.
 
@@ -382,7 +382,7 @@ Assumed German-resident freelancer receives USD 50,000 from a US client and spen
 
 ### Credit relief does not guarantee recovery of all foreign tax
 
-Assume a UK-resident individual's eligible non-trading foreign-income item has supported foreign tax 3,000 and UK Income Tax attributable to that same item 2,000. Assume all eligibility/source/treaty and ordering conditions are established. Under the cited UK individual credit limit, credit is 2,000, remaining UK tax on the item is nil and foreign excess of 1,000 is not refunded or deducted merely through that credit claim. It is not an automatic carryforward or a rule for every country's corporate/trading credit system. [HMRC limit of credit](https://www.gov.uk/hmrc-internal-manuals/international-manual/intm165040).
+Assume a UK-resident individual's eligible non-trading foreign-income item has minimum foreign tax chargeable of 3,000 and UK Income Tax attributable to that same item 2,000. Assume all eligibility/source/treaty and ordering conditions are established. Under the cited UK individual credit limit, credit is 2,000, remaining UK tax on the item is nil and foreign excess of 1,000 is not refunded or deducted merely through that credit claim. It is not an automatic carryforward or a rule for every country's corporate/trading credit system. [HMRC limit of credit](https://www.gov.uk/hmrc-internal-manuals/international-manual/intm165040).
 
 ```oa-check
 name: Foreign tax credit is limited and excess is not automatically recovered
@@ -401,7 +401,7 @@ expected:
 
 ### Home-office time indicator does not itself decide PE
 
-Assume actual enterprise working time in the relevant twelve-month window totals 240 days, of which 96 are at the foreign home. The fraction is 40%, with 24 days to the halfway point. If home-working rises to 120 days, it is exactly 50%, requiring the model's facts/commercial-reason analysis rather than an automatic yes/no PE. Actual treaty interpretation, country reservations and other PE grounds still need their own evidence. This is a Model Commentary illustration, not a country safe harbour or a real employee conclusion. [OECD 2025 Model update, paragraphs 44.8 to 44.15](https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/11/the-2025-update-to-the-oecd-model-tax-convention_c7031e1b/5798080f-en.pdf).
+Assume equal-length workdays for an employee. Actual enterprise working time in the relevant twelve-month window totals 240 days, of which 96 are at the foreign home. The fraction is 40%, with 24 days to the halfway point. If home-working rises to 120 days, it is exactly 50%, requiring the model's facts/commercial-reason analysis rather than an automatic yes/no PE. Actual treaty interpretation, country reservations and other PE grounds still need their own evidence. This is a Model Commentary illustration, not a country safe harbour or a real employee conclusion. [OECD 2025 Model update, paragraphs 44.8 to 44.15](https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/11/the-2025-update-to-the-oecd-model-tax-convention_c7031e1b/5798080f-en.pdf).
 
 ```oa-check
 name: Homeworking ratio distinguishes below and at the model indicator
@@ -425,7 +425,7 @@ expected:
 
 ### Section 7: Refusals
 
-This skill MUST refuse to proceed and escalate to a human specialist when any of the following are detected:
+Stop the affected work immediately for a hard refusal. For a soft escalation, continue supported work and refer the flagged issue to a qualified specialist.
 
 ### Hard refusals (immediate stop)
 
@@ -436,7 +436,7 @@ This skill MUST refuse to proceed and escalate to a human specialist when any of
 | R-CB-3 | Request to evade tax, conceal income/accounts or deliberately avoid required filing | Refuse concealment/evasion and refer the affected legal issue. Lawful reconstruction, correction and disclosure of past errors remain supported evidence/filing enquiries |
 | R-CB-4 | Potential applicable sanctions/prohibited transaction or a user-set excluded scope | Hold the affected transaction for current party/activity/jurisdiction and licence/exemption screening by the appropriate legal specialist. No static country list in this tax method establishes a blanket legal prohibition |
 | R-CB-5 | Concealment or evasion of required CRS/FATCA reporting | Refuse assistance hiding reportable accounts/persons or evading a required report; actual lawful scope/exemption and correction/disclosure enquiries remain subject to the applicable rules |
-| R-CB-6 | Artificial profit shifting without substance | "Profit shifting to low-tax jurisdictions without corresponding economic activity and substance fails BEPS standards. I cannot advise on structures lacking substance." |
+| R-CB-6 | Artificial profit shifting without substance | Refuse assistance with artificial profit shifting. Preserve the BEPS and substance issues for specialist review. |
 | R-CB-7 | Design intended to evade or conceal mandatory disclosure | Refuse concealment/evasion. A lawful arrangement being reportable is not itself illegal; retain assistance identifying existing DAC6 obligations and obtaining actual specialist reporting advice |
 
 ### Soft escalations (proceed with flag)
@@ -444,7 +444,7 @@ This skill MUST refuse to proceed and escalate to a human specialist when any of
 | Code | Trigger | Action |
 |------|---------|--------|
 | R-CB-S1 | More than 5 jurisdictions | Proceed but flag: "This case involves [N] jurisdictions and exceeds typical complexity. Output is indicative only. Specialist review essential." |
-| R-CB-S2 | Profit attribution to PE | Proceed but do NOT compute attribution. Flag: "PE profit attribution requires specialist analysis. Filing obligation flagged but quantum not computed." |
+| R-CB-S2 | Profit attribution to PE | Proceed but do NOT compute attribution. Flag: "PE profit attribution requires specialist analysis. Potential filing obligation flagged for separate verification but quantum not computed." |
 | R-CB-S3 | Exit tax computation | Flag the exit tax trigger but do NOT compute the tax liability. "Potential exit-tax trigger in [country] requires the actual person/asset/law and departure facts; specialist calculation if established." |
 | R-CB-S4 | Mutual Agreement Procedure needed | "Unresolved treaty/competent-authority issue: determine the actual MAP eligibility, claim deadline and process. No generic completion time or guaranteed resolution." |
 
@@ -464,7 +464,7 @@ global-router.md
           - permanent-establishment-risk.md (Type A, C, D, E)
           - withholding-tax-matrix.md (Type A, D)
           - eu-social-security-coordination.md (Type C, E , EU only)
-          - eu-directives-cross-border.md (Type D , EU only)
+          - eu-directives-cross-border.md (Types D and F, EU only)
           - oecd-model-treaty-defaults.md (all types , treaty interpretation)
 ```
 
@@ -475,13 +475,13 @@ global-router.md
 | Type A (foreign clients) | Country tax skill(s) + WHT matrix + PE risk + OECD defaults | Obligation matrix + WHT relief map |
 | Type B (relocation) | Residency planning + country tax skills (both countries) + OECD Art 4 | Residency determination + split-year filing plan |
 | Type C (foreign employees) | EU SS coordination (if EU) + country payroll skills | SS determination + payroll registration guidance |
-| Type D (multi-entity) | TP skills + EU directives + PE risk + country tax skills | TP documentation plan + PE risk map + consolidated compliance |
-| Type E (digital nomad) | Residency planning + PE risk + SS coordination + OECD defaults | Residency establishment plan + PE avoidance guidance |
+| Type D (multi-entity) | TP skills + EU directives if applicable + PE risk + country tax skills | TP documentation plan + PE risk map + consolidated compliance |
+| Type E (digital nomad) | Residency planning + PE risk + SS coordination + OECD defaults | Residency establishment plan + lawful PE risk assessment and prevention review |
 | Type F (foreign formation) | Country formation skill + EU directives (if EU) + OECD defaults | Formation checklist + substance requirements + CFC analysis |
 
 ### Conflict resolution
 
-- **If two country skills conflict on the same fact**: the country whose domestic law governs that fact wins (e.g., source country determines domestic WHT rate)
+- **If two country Guides conflict**. Reconcile the facts against the record. Check domestic law separately in each country, including source-country withholding and any applicable treaty limits. Hold unresolved conflicts.
 - **If a country skill and a cross-border skill conflict**: the actual applicable law/treaty/coordination instrument and facts decide; neither a generic cross-border file nor a country file wins merely by its label
 - **If this orchestrator and a country skill specify different workflow steps**: follow this orchestrator's Steps 1–10 for the overall case; defer to the country skill's workflow for country-specific deliverables within each step
 
@@ -497,7 +497,7 @@ global-router.md
 
 ### Validation status
 
-This file is v1.1 of `cross-border-workflow-base`, updated as a shared 2026 evidence/coordination method. Illustrative cases below test method controls, not a live multi-country filing or accountant-reviewed legal conclusion.
+This file is v1.2 of `cross-border-workflow-base`, updated as a shared 2026 evidence/coordination method. Illustrative cases below test method controls, not a live multi-country filing or accountant-reviewed legal conclusion.
 
 ### Known gaps
 
@@ -505,7 +505,7 @@ This file is v1.1 of `cross-border-workflow-base`, updated as a shared 2026 evid
 2. Transfer pricing documentation thresholds vary significantly by country and are not fully captured here , they come from individual country skills.
 3. Multilateral claims require all actual bilateral instruments and domestic computations, source/credit ordering and unresolved facts; the former maximum-obligation defaults are not retained as usable tax guidance.
 4. Social security coordination for non-EU cases relies on bilateral totalization agreements which this skill does not contain , it only flags the need and defers to country-specific bilateral agreement content.
-5. The 2025 OECD update on remote work PE is in the Commentary, not the Model Articles themselves; many existing treaties have not been updated.
+5. The 2025 OECD home-working discussion is Commentary. Check each operative treaty text, dates, reservations and domestic interpretation.
 
 ### Test suite
 
@@ -550,6 +550,7 @@ This file is v1.1 of `cross-border-workflow-base`, updated as a shared 2026 evid
 
 ### Change log
 
+- **v1.2 (19 December 2026)**. Check current companion evidence, posting conditions, VAT place rules, currency periods and actual credit limits.
 - **v1.1 (14 November 2026):** Replaces unsupported maximum-obligation defaults, separates source/residence/payroll/social/VAT/PE questions, corrects coordination and retains ten steps, six scenario types, five map components, eighteen checks, refusal IDs and four original scenarios.
 
 - **v1.0 (May 2026):** Initial draft. Ten-step workflow, six scenario types, five-component compliance map output, eighteen self-checks, seven hard refusals plus four soft escalations. Four test cases.
@@ -564,15 +565,19 @@ This skill and its outputs are provided for informational and computational purp
 
 | Source and what was actually read | Official URL | Read on |
 |---|---|---|
-| HMRC HS302 2026. Read for individual treaty tie-breaker purpose and full permanent-home/centre/habitual-abode/nationality sequence; not every US saving-clause or FIG claim detail | https://www.gov.uk/government/publications/dual-residents-hs302-self-assessment-helpsheet/dual-residents-2026-hs302 | 2026-11-14 |
-| IRS personal service source. Read for actual place-of-performance, mixed-location/time allocation and benefit-specific exceptions; no automatic US withholding rate supplied | https://www.irs.gov/individuals/international-taxpayers/source-of-income-personal-service-income | 2026-11-14 |
-| HMRC taxed twice. Read for relief-at-source/after-tax claims, correct residence evidence, treaty/unilateral relief and non-recoverable limits; not every specialist gain rule | https://www.gov.uk/tax-foreign-income/taxed-twice | 2026-11-14 |
-| HMRC INTM165040. Read for opening individual credit limit and one/multiple income-source calculation; example confined to supported non-trading individual facts | https://www.gov.uk/hmrc-internal-manuals/international-manual/intm165040 | 2026-11-14 |
-| Commission place of taxation. Read for goods movement/import procedure discussion and services B2B/B2C general rules, property/transport/event/digital exceptions; registration/invoicing not inferred from place alone | https://taxation-customs.ec.europa.eu/taxation/vat/vat-directive/place-taxation_en | 2026-11-14 |
-| Commission applicable-social-legislation FAQ. Read for posting/A1 and full substantial-part/residence, future-period and provisional-law/multi-state coordination sections | https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/frequently-asked-questions/faq-social-security-which-rules-apply-me_en | 2026-11-14 |
-| IFRS 10 About. Read for control-based consolidation and investment-entity exception, not the full paid standard | https://www.ifrs.org/issued-standards/list-of-standards/ifrs-10-consolidated-financial-statements/ | 2026-11-14 |
-| OECD 2025 Model Tax Convention update. Read for Article 5 Commentary paragraphs 44.8 to 44.15, actual working-time window/conduct and commercial-reason conditions; not every example, country reservation or an enacted bilateral treaty | https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/11/the-2025-update-to-the-oecd-model-tax-convention_c7031e1b/5798080f-en.pdf | 2026-11-14 |
-| AASB 121 October 2023 compilation, applicable from January 2025 before January 2027. Read for paragraphs 20 to 34 and 38 to 42, transaction versus presentation translation, monetary/non-monetary treatment, reliable-average condition and OCI/hyperinflation distinctions | https://standards.aasb.gov.au/aasb-121-oct-2023 | 2026-11-14 |
-| HMRC INTM483030. Read for opening proportionate documentation and accounting/adjustment/controlled-transaction/arm-length evidence classes; no foreign Local File threshold inferred | https://www.gov.uk/hmrc-internal-manuals/international-manual/intm483030 | 2026-11-14 |
+| HMRC HS302 2026. Individual treaty tie-breaker, including homes in both or neither country, habitual abode and nationality. Check each treaty for unresolved cases. | https://www.gov.uk/government/publications/dual-residents-hs302-self-assessment-helpsheet/dual-residents-2026-hs302 | 2026-12-19 |
+| IRS personal service source. Read for actual place-of-performance, mixed-location/time allocation and benefit-specific exceptions; no automatic US withholding rate supplied | https://www.irs.gov/individuals/international-taxpayers/source-of-income-personal-service-income | 2026-11-28 |
+| HMRC taxed twice. UK relief and source-country recovery limits. | https://www.gov.uk/tax-foreign-income/taxed-twice | 2026-11-26 |
+| HMRC INTM165040. Read for opening individual credit limit and one/multiple income-source calculation; example confined to supported non-trading individual facts | https://www.gov.uk/hmrc-internal-manuals/international-manual/intm165040 | 2026-12-19 |
+| Commission place of taxation. Read for goods movement/import procedure discussion and services B2B/B2C general rules, property/transport/event/digital exceptions; registration/invoicing not inferred from place alone | https://taxation-customs.ec.europa.eu/taxation/vat/vat-directive/place-taxation_en | 2026-12-19 |
+| Commission applicable-social-legislation FAQ. Read for posting/A1 and full substantial-part/residence, future-period and provisional-law/multi-state coordination sections | https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/frequently-asked-questions/faq-social-security-which-rules-apply-me_en | 2026-12-19 |
+| IFRS 10 About. Read for control-based consolidation and investment-entity exception, not the full paid standard | https://www.ifrs.org/issued-standards/list-of-standards/ifrs-10-consolidated-financial-statements/ | 2026-12-19 |
+| OECD 2025 Model Tax Convention update. Read for Article 5 Commentary paragraphs 44.8 to 44.15, actual working-time window/conduct and commercial-reason conditions; not every example, country reservation or an enacted bilateral treaty | https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/11/the-2025-update-to-the-oecd-model-tax-convention_c7031e1b/5798080f-en.pdf | 2026-11-28 |
+| AASB 121 October 2023 compilation. Read for the 2025–26 start dates, paragraphs 20–26 and 38–42 on transaction measurement, non-hyperinflationary presentation and the restriction on average rates. | https://standards.aasb.gov.au/aasb-121-oct-2023 | 2026-12-19 |
+| HMRC INTM483030. Read for opening proportionate documentation and accounting/adjustment/controlled-transaction/arm-length evidence classes; no foreign Local File threshold inferred | https://www.gov.uk/hmrc-internal-manuals/international-manual/intm483030 | 2026-12-19 |
+| Commission, Which rules apply to you? Read for single applicable legislation and ordinary work-state rule within scope. | https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/which-rules-apply-you_en | 2026-12-19 |
+| Commission, A-Z posting guidance. Read for A1, employee posting questions 50.1–50.4, five conditions and third undertaking. | https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/network-legal-experts-moves/z-social-security-coordination-faqs/z-social-security-coordination-faqs-p_en | 2026-12-19 |
+| EU VAT Directive. Read for Articles 44 and 369l on B2B services and IOSS goods scope. | https://eur-lex.europa.eu/eli/dir/2006/112/2025-04-14/eng | 2026-11-27 |
+| EU VAT Directive. Read for Article 45 on B2C services. | https://publications.europa.eu/resource/cellar/03c42d77-512a-11f0-a9d0-01aa75ed71a1.0007.02/DOC_1 | 2026-11-27 |
 
-Not yet confirmed: every actual bilateral treaty/protocol/MLI effective text, residence/entity tie-breaker, split-year/exit/CFC/beneficial-owner/anti-abuse determination, domestic source/withholding and relief forms/rates/deadlines; Germany/India sample relief and ESt/UStVA calendar, correct Form 10F purpose and any actual refund limitation; current EU directive implementation/eligibility, VAT exemption/registration/OSS/IOSS/triangulation and invoice/digital-reporting scope; UK TCA/Withdrawal Agreement, EU telework/mixed-activity exceptions and non-EU bilateral social agreements; actual PE country interpretation/reservations and service/project thresholds; current TP/CbCR scopes and documentation thresholds; each actual reporting framework/control/audit/disclosure/FX rule and local formation/substance requirement. The four original country scenarios remain assessment cases, not verified legal outcomes. Former blanket dual-residence/contribution, destination-VAT, global ownership/markup, sample WHT percentages, fixed filing/refund dates and generic MAP-time shortcuts are not retained as usable guidance. Held companions remain unavailable until separately completed and published; this source rewrite alone does not make them live.
+Not yet confirmed: every actual bilateral treaty/protocol/MLI effective text, residence/entity tie-breaker, split-year/exit/CFC/beneficial-owner/anti-abuse determination, domestic source/withholding and relief forms/rates/deadlines; Germany/India sample relief and ESt/UStVA calendar, correct Form 10F purpose and any actual refund limitation; current EU directive implementation/eligibility, VAT exemption/registration/OSS/IOSS/triangulation and invoice/digital-reporting scope; UK TCA/Withdrawal Agreement, EU telework/mixed-activity exceptions and non-EU bilateral social agreements; actual PE country interpretation/reservations and service/project thresholds; current TP/CbCR scopes and documentation thresholds; each actual reporting framework/control/audit/disclosure/FX rule and local formation/substance requirement. The four original country scenarios remain assessment cases, not verified legal outcomes. Former blanket dual-residence/contribution, destination-VAT, global ownership/markup, sample WHT percentages, fixed filing/refund dates and generic MAP-time shortcuts are not retained as usable guidance. Any conclusion depending on unverified companion evidence remains on hold.
