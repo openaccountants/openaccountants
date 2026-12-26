@@ -11,10 +11,10 @@ description: >
   Brazilian VAT, PIS, Cofins, CBS, IBS, Imposto Seletivo, nota fiscal, imported SaaS,
   EFD-Contribuições and consumption tax reform. Load br-indirect-tax for ICMS/ISS/IPI
   computation and br-simples-nacional for annexes, thresholds, DAS and the Simples election.
-version: 3.1
+version: 3.2
 jurisdiction: BR
 tax_year: 2026
-last_updated: 2026-11-11
+last_updated: 2026-12-26
 category: international
 type: situation-rules
 domain: tax
@@ -24,11 +24,18 @@ depends_on:
   - income-tax-workflow-base
 ---
 
-# Brazil federal consumption taxes and CBS/IBS transition v 3.1
+# Brazil federal consumption taxes and CBS/IBS transition v 3.2
 
 > **General reference only.** This Guide is general tax/accounting reference material for AI-assisted workflows. It has not been reviewed for any specific person's facts, documents, elections, deadlines, residency, filing status, or local procedures. Do not rely on it to file, pay, amend, or take a tax position without review by a qualified professional in the relevant jurisdiction.
 
 ## Who this applies to
+
+**Collection starts on 1 March 2027.** Charging and collection of CBS, IBS and the selective tax (IS) start on **1 March 2027**, not on the earlier dates in the laws cited below. [Receita Federal and CGIBS announced this on 24 December 2026](https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs). It follows a settlement approved by the reporting justice at the Supreme Court (STF) with immediate effect. The full court still has to confirm it, so check its status before relying on these dates. It overrides any later passage here that gives an earlier collection date.
+
+- **Through 28 February 2027.** PIS/Cofins, IPI and IOF on insurance stay under the current rules and filing duties. CBS and IBS shown on documents remain a test. Neither tax is charged or paid for January or February.
+- **Documents from 1 January 2027.** Show the actual 2027 rates of 10.4% CBS and 0.1% IBS, after any reduction. Simples Nacional businesses outside the regular IBS/CBS regime need not show either tax until 28 February.
+- **Selective tax.** The duty to show it on documents starts on 1 March 2027. Until then show and pay IPI only.
+- **Errors before 1 March.** The announcement says mistakes in showing CBS and IBS bring no liability if the conformity programme (PNCT) requirements are met.
 
 This Guide owns the 2026 PIS/Cofins and CBS/IBS transition computation. A Brazilian legal person's actual revenue category and regime control PIS/Cofins; an individual service importer can also have import obligations. Determine the taxpayer and establishment, legal form/CNPJ or CPF, actual activity/CNAE and contracts, assessment period, goods/service and NCM/local service item, tax-regime/election records, invoice bases, business use and supporting payments before computing. The purchaser's regime is a different question from the seller's output liability. [Leis 10637 arts.1,8;10833 arts.1,10](https://www2.camara.leg.br/legin/fed/lei/2002/lei-10637-30-dezembro-2002-491384-normaatualizada-pl.html), [Lei 10833](https://www2.camara.leg.br/legin/fed/lei/2003/lei-10833-29-dezembro-2003-497045-normaatualizada-pl.html); [Lei 10865 arts.1,3–5](https://www2.camara.leg.br/legin/fed/lei/2004/lei-10865-30-abril-2004-531830-normaatualizada-pl.html).
 
@@ -113,6 +120,8 @@ These are investigation routes, not classifications by merchant name. Separate t
 
 ### Later transition enacted at the read date
 
+The table and the note below it give the dates in the laws as enacted. CBS, IBS and the selective tax are charged only from 1 March 2027, and PIS/Cofins, IPI and IOF on insurance run to 28 February 2027, under the [announcement of 24 December 2026](https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs).
+
 | Period | Actual rule and boundary | Official source |
 |---|---|---|
 |2026 |Conditional test year described above; legacy PIS/Cofins/ICMS/ISS/IPI still operate as applicable | [ADCT125](https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html); [LC214 art.348](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm) |
@@ -147,20 +156,22 @@ Ordinary ICMS/ISS/IPI state/municipal books, calendars and local payment fields 
 
 ###2026 new-system electronic-document phases
 
-Use the actual supply category and taxpayer, not a single “all invoices from January” rule. JointAct 4's dates are **new-system duty starts**, not permission to stop legacy invoices/taxes.
+Use the actual supply category and taxpayer, not a single “all invoices from January” rule. JointAct 4's dates are **new-system duty starts**, not permission to stop legacy invoices/taxes. Joint Acts 7 and 27 later amended Joint Act 4. [Receita Federal and CGIBS keep the amended calendar](https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs), including documents that become mandatory on 1 January, 15 February and 1 March 2027. A row that cites only Joint Act 4 shows its original date, so check the RFB chronology, which the announcement links, before using it.
 
 | Document/supply category | New-system start/condition | Official source |
 |---|---|---|
 | NF-e 55, NFC-e 65, CT-e 57/CT-eOS67, MDF-e 58, GTV-e 64, NF3 e 66, DC-e 99, NFS-eVia; BP-e 63 outside the stated later passenger categories |3 August 2026, subject to the actual exceptions below | [JointAct 4 art.1 I–II,IV–IX,XII–XIII](https://cgibs.gov.br/upload/arquivos/202607/31091735-20260730-16h30-ato-conjunto-rfb-cgibs-na-c2-ba-4-260731-090909.pdf) |
 | Ordinary ISS-listed NFS-e services other than art.1 IIIa–c |1 October 2026 | [JointAct 4 art.1 IIId](https://cgibs.gov.br/upload/arquivos/202607/31091735-20260730-16h30-ato-conjunto-rfb-cgibs-na-c2-ba-4-260731-090909.pdf) |
-| Platform/intermediated cases in art.1 IIIa; ISSitems 1.03,1.05,1.09 and 16.01; other listed later NFS-e categories, including specified intangible/condominium/rental/other services |1 December 2026 with the exact statutory supply exception applied | [JointAct 4 art.1 IIIa–c,e–h](https://cgibs.gov.br/upload/arquivos/202607/31091735-20260730-16h30-ato-conjunto-rfb-cgibs-na-c2-ba-4-260731-090909.pdf) |
-| Semiurban/metropolitan or air passenger BP-e; NFGas 76; NFAg 75; NF-eABI77 |1 December 2026 | [JointAct 4 art.1 VIa–b,XI,XVI,XVIII](https://cgibs.gov.br/upload/arquivos/202607/31091735-20260730-16h30-ato-conjunto-rfb-cgibs-na-c2-ba-4-260731-090909.pdf) |
+| Platform and intermediated NFS-e services in art. 1 III(a); ISS subitems 1.03, 1.05, 1.09 and 16.01; services outside items (a) to (g) | Joint Act 4 set 1 December 2026. Joint Act 7 later amended the calendar, so check the RFB chronology before using this date | [Joint Act 4 art. 1 III(a)–(c),(h)](https://cgibs.gov.br/upload/arquivos/202607/31091735-20260730-16h30-ato-conjunto-rfb-cgibs-na-c2-ba-4-260731-090909.pdf); [RFB and CGIBS announcement, item 3](https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs) |
+| NFS-e for intangibles outside the LC 116 list and ICMS, condominium income, rentals of movable goods and rentals, assignments and leasing of real estate outside item (d) | 1 March 2027, under Joint Act 27 | [Joint Act 27, article 1](https://www.cgibs.gov.br/upload/arquivos/202612/23212123-ato-conjunto-rfb-cgibs-27pdf-261223-212048.pdf) |
+| Semiurban/metropolitan or air passenger BP-e; NFGas 76; NFAg 75; NF-e ABI 77 | Joint Act 4 set 1 December 2026. Joint Act 7 later amended the calendar, so check the RFB chronology before using this date | [Joint Act 4 art. 1 VI(a)–(b),XI,XVI,XVIII](https://cgibs.gov.br/upload/arquivos/202607/31091735-20260730-16h30-ato-conjunto-rfb-cgibs-na-c2-ba-4-260731-090909.pdf); [RFB and CGIBS announcement, item 3](https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs) |
 | NFCom 62; import DIR |1 October 2026 | [JointAct 4 art.1 X,XV](https://cgibs.gov.br/upload/arquivos/202607/31091735-20260730-16h30-ato-conjunto-rfb-cgibs-na-c2-ba-4-260731-090909.pdf) |
 | Import Duimp; material-goods import substituted NF-e start; NF-e monophase supplies |1 January 2027 under the respective conditions | [JointAct 4 art.1 XIV,§§2–3](https://cgibs.gov.br/upload/arquivos/202607/31091735-20260730-16h30-ato-conjunto-rfb-cgibs-na-c2-ba-4-260731-090909.pdf) |
 | Non-ICMS taxpayer's stated NF-e supplies/movements/returns |1 December 2026 under §4, rather than the ordinary August start | [JointAct 4 art.1§4](https://cgibs.gov.br/upload/arquivos/202607/31091735-20260730-16h30-ato-conjunto-rfb-cgibs-na-c2-ba-4-260731-090909.pdf) |
-| Simples taxpayer |1 January 2027 new-system schedule; actual MEI rules separately checked | [JointAct 4 art.1§1](https://cgibs.gov.br/upload/arquivos/202607/31091735-20260730-16h30-ato-conjunto-rfb-cgibs-na-c2-ba-4-260731-090909.pdf) |
+| Simples taxpayer that has not opted into the regular CBS and IBS regime, every document | 1 March 2027, under Joint Act 27; actual MEI rules separately checked | [Joint Act 27, article 1](https://www.cgibs.gov.br/upload/arquivos/202612/23212123-ato-conjunto-rfb-cgibs-27pdf-261223-212048.pdf) |
+| Simples taxpayer that has opted into the regular CBS and IBS regime | The Simples date does not apply. Use the date for the document and supply in this table | [Joint Act 27, article 1](https://www.cgibs.gov.br/upload/arquivos/202612/23212123-ato-conjunto-rfb-cgibs-27pdf-261223-212048.pdf) |
 | DeRE table events |1 October 2026; actual specific-regime duty and technical event apply | [JointAct 4 art.1 XVIIa](https://cgibs.gov.br/upload/arquivos/202607/31091735-20260730-16h30-ato-conjunto-rfb-cgibs-na-c2-ba-4-260731-090909.pdf) |
-| Listed DeRE monthly events |First 15 November 2026 for October data; then 15 th following month. Events D-1101,D-1106,D-1121,D-2101,D-1198,D-1199 listed in the act. Other events start 1 January 2027 | [JointAct 4 art.1 XVIIb–c,§5](https://cgibs.gov.br/upload/arquivos/202607/31091735-20260730-16h30-ato-conjunto-rfb-cgibs-na-c2-ba-4-260731-090909.pdf) |
+| Listed DeRE monthly events |First 15 November 2026 for October data; then 15 th following month. Events D-1101,D-1106,D-1121,D-2101,D-1198,D-1199 listed in the act. Other events start 1 January 2027. These are the dates in Joint Act 4. Joint Act 7 later amended the calendar, so check the RFB chronology before using them | [JointAct 4 art.1 XVIIb–c,§5](https://cgibs.gov.br/upload/arquivos/202607/31091735-20260730-16h30-ato-conjunto-rfb-cgibs-na-c2-ba-4-260731-090909.pdf); [RFB and CGIBS announcement, item 3](https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs) |
 
 Retain XML/authorisation/cancellation and corrections, actual accessory-duty submission/receipt, PNCT response evidence and accountant designation where relevant. Compare the general schedule with actual platform/sector specifications and current exception. The signed official JointAct 6 PDF retains a “MINUTA” header; it is linked in the official CGIBS acts collection, and this Guide identifies the exact source rather than presenting a private draft as a certified DOU copy. Its proposed nanoentrepreneur exemption remains a named partial item pending the final published original; no exemption is applied from this attachment. The full operative CGSN194/195 MEI provisions were not readable, so the draft does not certify a universal new MEI invoice exception.
 
@@ -292,6 +303,8 @@ Retain bank/export clues from BB, Caixa, Itaú, Bradesco, Santander, Nubank, Int
 | JointAct 5 complete act:arts.1–3, all PNCT fallback/notice/authorisation conditions read | https://cgibs.gov.br/upload/arquivos/202608/13065932-ato-conjunto-rfb-cgibs-n-c2-ba-5-2026-regulamenta-o-programa-nacional-de-conformidade-tributaria-docx-assinado.pdf |2026-11-11|
 | JointAct 6 official signed attachment:arts.1–3 read, but retains MINUTA header; proposed nano exemption is unconfirmed pending final published original and is not applied | https://cgibs.gov.br/upload/arquivos/202608/28193542-ade-rfb-cgibs-n-6-28-8-2026-com-paragrafo-unico-assinado.pdf |2026-11-11|
 | RFB chronology 28 October 2026:read for subsequent document phases and distinction from technical-layout forecasts | https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/orientacoes-da-reforma-tributaria/cronograma |2026-11-11|
+| Receita Federal and CGIBS joint announcement, 24 December 2026, start of collection on 1 March 2027 | https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs | 2026-12-24 |
+| Joint Act 27 of 22 December 2026, read in full | https://www.cgibs.gov.br/upload/arquivos/202612/23212123-ato-conjunto-rfb-cgibs-27pdf-261223-212048.pdf | 2026-12-24 |
 | CBS official publication metadata:read for original DOU30 April 2026 publication date | https://www2.camara.leg.br/legin/fed/decret/2026/decreto-12955-29-abril-2026-799019-norma-pe.html |2026-11-11|
 | Current Constitution:ADCT124–130 read with all 126–128 conditions, future phases and IPI residual | https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html |2026-11-11|
 | MP1399 complete original:arts.1–19 read; AnnexesI–VI framework opened, product tables not certified for an individual future supply | https://www2.camara.leg.br/legin/fed/medpro/2026/medidaprovisoria-1399-4-novembro-2026-800091-publicacaooriginal-181743-pe.html |2026-11-11|
