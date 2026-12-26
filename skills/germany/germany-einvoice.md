@@ -1,10 +1,10 @@
 ---
 name: germany-einvoice
 description: Use this skill whenever asked about German e-invoicing, XRechnung, ZUGFeRD, ERechV, E-Rechnungsverordnung, Peppol BIS Billing Germany, Leitweg-ID, OZG-RE invoice portal, B2B e-invoicing mandate Germany, Wachstumschancengesetz, EN 16931 Germany, GoBD e-invoice archiving, or any question about issuing, receiving, validating, or archiving electronic invoices in Germany. Also trigger when preparing XRechnung XML invoices, configuring Peppol endpoints for German public-sector invoicing, handling B2B e-invoice reception requirements, or advising on ZUGFeRD profile selection. This skill covers XRechnung CIUS, ZUGFeRD hybrid format, Peppol transmission, mandatory fields, validation rules, GoBD archiving, penalties, and interaction with German VAT returns. ALWAYS read this skill before touching any German e-invoicing work.
-version: 2.0
+version: 2.1
 jurisdiction: DE
 tax_year: 2026
-last_updated: 2026-11-14
+last_updated: 2026-11-30
 drafted_by: OpenAccountants
 approved_by: pending
 depends_on:
@@ -20,9 +20,11 @@ type: filing-howto
 
 ## Scope
 
-When a German business must issue an e-invoice, when a paper or PDF invoice is still allowed, what every business must be able to receive, which formats count, how to correct, check and store e-invoices, and how invoicing federal authorities differs. It is for businesses, freelancers, landlords and associations in Germany, for foreign businesses that invoice German customers, and for the people who keep their books. Figures are for tax year 2026. The rules are read from the consolidated federal law pages (UStG, UStDV, AO, ERechV), from the finance ministry's letter of 15 October 2025, which writes the e-invoice rules into the VAT application decree (Umsatzsteuer-Anwendungserlass), from the ministry's questions and answers page (as of March 2026), and from the GoBD change letters of 11 March 2024 and 14 July 2025. The reduced VAT rate is printed as a digit only in the ministry's tax booklet, 2025 edition; the statute states it in words. The ministry's first e-invoice letter, of 15 October 2024, is no longer at its address on the ministry's site, so nothing in this Guide rests on it alone.
+When a German business must issue an e-invoice, when a paper or PDF invoice is still allowed, what every business must be able to receive, which formats count, how to correct, check and store e-invoices, and how invoicing federal authorities differs. It is for businesses, freelancers, landlords and associations in Germany, for foreign businesses that invoice German customers, and for the people who keep their books. Figures are for tax year 2026. Applicable completed October source reads are reused below, with the 15 October 2026 BMF supplement actually read on 30 November for the changed dependencies. The rules are read from the consolidated federal law pages (UStG, UStDV, AO, ERechV), from the finance ministry's letter of 15 October 2025, which writes the e-invoice rules into the VAT application decree (Umsatzsteuer-Anwendungserlass), from the ministry's questions and answers page (current header 29 October 2026), and from the GoBD change letters of 11 March 2024 and 14 July 2025. The reduced VAT-rate figure is supported by the statutory wording and the separately retained 2025 tax booklet; the booklet is not proof of a new 2026 eligibility rule. No rule relies solely on a historical URL-availability observation. The 2026 supplement applies to post-2024 supplies, subject to the statutory transition; its additional requirements are not objected to for an e-invoice issued by 31 December 2026 that complies with the 2024/2025 letters, including for input tax. [BMF 15 October 2026, application provision](https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Umsatzsteuer/Umsatzsteuer-Anwendungserlass/2026-10-15-obligatorische-elektronische-rechnung.pdf?__blob=publicationFile&v=2).
 
 ## Ask the client first
+
+Read the existing client record and source documents before asking for a missing fact.
 
 - Are you and your customer both established in Germany (seat, management, or a fixed establishment that takes part in the supply), and does the customer buy for its business?
 - When was the supply made, and when will the invoice be sent? The relief depends on both dates.
@@ -37,7 +39,7 @@ When a German business must issue an e-invoice, when a paper or PDF invoice is s
 2. Check whether it must be an e-invoice. Yes, if supplier and customer are both established in Germany and the customer buys for its business (§ 14(2) sentence 2 no. 1 UStG). No, if one of them is established abroad, or the customer is a consumer or a legal person that is not a business. Same page as step 1.
 3. Check the lasting exceptions: small invoices (§ 33 UStDV), passenger tickets (§ 34 UStDV), invoices of a Kleinunternehmer (§ 34a UStDV). These may always be other invoices. https://www.gesetze-im-internet.de/ustdv_1980/__33.html and https://www.gesetze-im-internet.de/ustdv_1980/__34.html and https://www.gesetze-im-internet.de/ustdv_1980/__34a.html
 4. Check the transition relief in § 27(38) UStG: the year of the supply, the day the invoice is sent and, for 2027 sales, the issuer's total turnover of the previous calendar year. If the relief applies and the issuer wants to use it: paper, or with the recipient's consent another electronic format. https://www.gesetze-im-internet.de/ustg_1980/__27.html
-5. If an e-invoice is due or wanted, pick an allowed format: XRechnung, ZUGFeRD from version 2.0.1 without MINIMUM and BASIC-WL, another format that meets the European standard, or an agreed format that allows full extraction. Put every detail of § 14(4) and § 14a UStG into the structured part. Ministry letter of 15 October 2025: https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Umsatzsteuer/Umsatzsteuer-Anwendungserlass/2025-10-15-einfuehrung-obligatorische-e-rechnung.pdf?__blob=publicationFile&v=5
+5. If an e-invoice is due or wanted, pick an allowed format: XRechnung, ZUGFeRD from version 2.0.1 without MINIMUM and BASIC-WL, another format that meets the European standard, or an agreed format that allows full extraction. Put the required § 14(4)/§ 14a details into the structured part, subject only to the specifically bounded 2026 concessions described in Sections 7 and 11. Ministry letter of 15 October 2025: https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Umsatzsteuer/Umsatzsteuer-Anwendungserlass/2025-10-15-einfuehrung-obligatorische-e-rechnung.pdf?__blob=publicationFile&v=5
 6. Validate the file, keep the validation report, and send it by a channel agreed with the customer. Apply the consent table before transmission: no consent for the domestic duty or its stated domestic § 33/34/34a cases; obtain consent for the remaining voluntary cases. Keep proof of sending. Same letter as step 5.
 7. On the receiving side: make sure e-invoices can be received, display the XML with a viewer (the tax administration offers one at https://www.elster.de/eportal/e-rechnung ), and check the invoice details before deducting input tax under § 15 UStG. https://www.gesetze-im-internet.de/ustg_1980/__15.html
 8. Correct a faulty invoice under § 31(5) UStDV with a document that refers specifically and clearly to it. Where an e-invoice was due, the correction is an e-invoice too. https://www.gesetze-im-internet.de/ustdv_1980/__31.html
@@ -67,9 +69,9 @@ Germany; currency EUR.
 
 **Five things older material gets wrong**
 
-- **The duty to RECEIVE has no exceptions.** A Kleinunternehmer, a landlord of flats, a doctor and an association with a business side must all be able to receive e-invoices since 1 January 2025. Kleinunternehmer are released from ISSUING only.
-- **Paper needs no consent.** During the transition a paper invoice may always be sent. Only an invoice in another electronic format, for example a plain PDF by e-mail, needs the recipient's consent.
-- **An e-invoice to a German business needs no consent.** The recipient cannot insist on paper or PDF.
+- **Domestic businesses must be able to RECEIVE.** A Kleinunternehmer, a landlord of flats, a doctor and an association with a business side must all be able to receive e-invoices since 1 January 2025. Kleinunternehmer are released from ISSUING only.
+- **Paper needs no consent where permitted.** During the transition, paper may be sent only when the actual relief and any separate public-procurement rules permit it. Only an invoice in another electronic format, for example a plain PDF by e-mail, needs the recipient's consent.
+- **Consent follows the actual domestic category.** No consent is needed where the duty or its stated domestic § 33/34/34a cases applies; the recipient then cannot insist on paper or PDF. Other voluntary categories use the consent table.
 - **A plain PDF is not an e-invoice.** A hybrid ZUGFeRD file, a PDF that carries the structured data, can be one.
 - **The turnover limit is a test of the ISSUER, for sales made in 2027 only.** It is not a phase that starts a duty. The duty exists since 2025; the limit decides who may still use the relief in 2027.
 
@@ -80,8 +82,8 @@ Germany; currency EUR.
 | Scope | Requirement |
 | --- | --- |
 | B2G (federal) | Suppliers must issue and send invoices to federal contracting authorities in electronic form (§ 3(1) ERechV, in force since 27 November 2020). The standard is XRechnung, or another standard that meets the European norm (§ 4(1) ERechV). Invoices go through a federal administration portal, after sign-up for a user account (§ 4(3) ERechV). Not for invoices after a direct award up to the amount in the ERechV table below |
-| B2G (Länder) | The federal states have their own rules for invoices to state and local authorities. They are not on the pages read for this Guide. The legacy Guide said all of them were in force by 2024; that was not checked |
-| B2B (reception) | Every business established in Germany must be able to receive e-invoices since 1 January 2025. No exceptions |
+| B2G (Länder) | Actual state/local authority requirements are outside this federal method. The historical blanket “all in force by 2024” assertion is not a usable rule. Check this point with one of our partner accountants. |
+| B2B (reception) | Every business established in Germany must have reception capability since 1 January 2025; this does not turn an association’s non-business purchases into business transactions |
 | B2B (issuance) | Duty under § 14(2) sentence 2 no. 1 UStG when supplier AND customer are both established in Germany and the supply is for the customer's business. Transition relief: see Transitional Rules below |
 | B2C | Not covered. An invoice to a consumer may be on paper. In an electronic format, e-invoice included, it needs the consumer's consent (§ 14(1) sentence 5 UStG) |
 | Outside the duty to ISSUE an e-invoice | Small invoices within the limit in the table below (§ 33 UStDV). Passenger tickets (§ 34 UStDV). Invoices issued by a Kleinunternehmer (§ 34a UStDV). Supplies exempt under § 4 nos. 8 to 29 UStG, for which there is no duty to invoice at all. Supplies to legal persons that are not businesses. Certain property-related services to consumers. Any supply where the supplier or the customer is not established in Germany |
@@ -147,7 +149,7 @@ Germany; currency EUR.
 | No duty to invoice electronically for an invoice issued after a direct award (Direktauftrag) up to | EUR 1,000 | § 3(3) no. 1 ERechV: "die nach Erfüllung eines Direktauftrags bis zu einem Betrag von 1 000 Euro gestellt werden" | https://www.gesetze-im-internet.de/erechv/__3.html |
 
 - **Other ERechV exceptions:** invoice data that must be kept secret (§ 8), the foreign service and other purchases abroad (§ 9), and Organleihe cases (§ 3(3) no. 3).
-- **The ERechV does not say** whether its amount is net or gross. The federal e-invoicing site gives the line as "1.000 Euro netto": https://www.e-rechnung-bund.de/ (read 2026-10-31)
+- **The ERechV does not say** whether its amount is net or gross. The official federal site describes “1.000 Euro netto”; its looser “ab” wording does not override the statute’s inclusive “bis zu” exception at the exact boundary. Use the statutory limit, actual procurement scope and any contractual requirement together. https://www.e-rechnung-bund.de/ (scoped wording read 2026-11-30; earlier record 2026-10-31 retained)
 - **Two sets of rules, side by side.** The ministry says there is no ranking between the UStG and the ERechV: each applies in its own field, and one can in practice narrow a choice the other leaves open (questions and answers, no. 4a). An invoice to a public body falls under the VAT e-invoice rules only when the body acts as a business.
 
 ### Receiving e-invoices
@@ -201,12 +203,12 @@ All from § 27(38) UStG: https://www.gesetze-im-internet.de/ustg_1980/__27.html
 | 27 November 2020 | Duty to invoice federal authorities electronically (§ 11(3) ERechV) |
 | 1 January 2025 | New definition of the e-invoice. Every German business must be able to receive e-invoices. Duty to issue, with transition relief |
 | 14 July 2025 | GoBD changed for e-invoice archiving, with immediate effect |
-| September 2025 | The federal administration receives e-invoices through one platform, OZG-RE, after the older ZRE platform was merged into it. Source: the federal e-invoicing information site named in the ministry's questions and answers page. It is not an allowed host for this Guide and is not linked |
+| September 2025 | The federal administration receives e-invoices through one platform, OZG-RE, after the older ZRE platform was merged into it. Source: the official federal e-invoicing site named by the ministry, linked in Sources. Its completed operational-source reads are reused |
 | 15 October 2025 | The ministry writes the e-invoice rules into the VAT application decree |
 | 31 December 2026 | End of the relief for sales made in 2025 and 2026 |
 | 31 December 2027 | End of the relief for small issuers and for EDI, for sales made in 2027 |
 | 1 January 2028 | E-invoices between German businesses with no transition relief |
-| Later, no date | A reporting system for invoice data to the tax administration is planned. The ministry says the government will propose the law "zu gegebener Zeit" (questions and answers, no. 1) |
+| Later, no operative filing date supplied here | A reporting system for invoice data is described as planned. The current ministry FAQ says the government will propose the required law "zu gegebener Zeit" (questions and answers, no. 1) |
 
 ## Section 3: Technical Format
 
@@ -223,7 +225,7 @@ All from § 27(38) UStG: https://www.gesetze-im-internet.de/ustg_1980/__27.html
 - **Which allowed format is used** is a civil law question between the parties (decree section 14.1(12)).
 - **Syntax names.** The ministry says only that the standard prescribes XML. KoSIT's specification names the same two syntaxes, UBL and the UN/CEFACT Cross Industry Invoice (CII).
 - **Hybrid files: the XML leads.** Before 2025 the picture part led. Now the structured part is the leading part, and if the two differ the structured data decide (decree section 14.4(3); questions and answers, no. 12a). Input tax can be deducted only from the structured part. A picture part with different invoice details can count as a further (other) invoice, for which § 14c UStG must be checked: that section makes a person owe tax that is shown wrongly or without the right to show it (decree section 14c.1(4a)). Small technical differences, such as a shortened description or rounding differences, are not objected to.
-- **Everything the VAT law demands must be in the structured part.** All details under §§ 14 and 14a UStG belong there. A mere reference in the data to an attachment that holds them in unstructured form is not enough. A link to an outside target is not enough. Extra detail, such as a timesheet as a PDF, may sit in an attachment inside the e-invoice (decree section 14.5(1) and (15)).
+- **The structured part must carry the required VAT control information.** The ordinary §§ 14/14a rule applies subject to the specific 2026 building, gross-price and final-invoice concessions in Sections 7 and 11. Outside those concessions, required details belong in the structured data. A mere reference in the data to an attachment that holds them in unstructured form is not enough. A link to an outside target is not enough. Extra detail, such as a timesheet as a PDF, may sit in an attachment inside the e-invoice (decree section 14.5(1) and (15)).
 
 ### XRechnung Technical Details
 
@@ -231,13 +233,13 @@ The identifiers below are checked against KoSIT’s XRechnung 3.0.2 specificatio
 
 | Parameter | Value | Source |
 | --- | --- | --- |
-| Version | The ELSTER viewer states: "Es wird die aktuell gültige XRechnung Version 3.0.1 verwendet." See https://www.elster.de/eportal/e-rechnung . KoSIT's own version page, read on 19 September 2026 but not linked, also lists a release 3.0.2 as in force and announces a version 4.0 for 2027. The ERechV asks for the standard "in der jeweils aktuellen Fassung" (§ 4(1)); changes are announced in the Bundesanzeiger (§ 4(2)). Confirm the version in your software |  |
+| Version | KoSIT’s current version list read on 30 November retains normative XRechnung 3.0, including the 3.0.2 bundle dated 31 August 2026, through at least 31 July 2027. The 4.0 text is a preliminary release, with final publication expected in spring 2027, not an operative 2026 replacement. The historical ELSTER 3.0.1 viewer label does not set the standard. ERechV § 4(1)–(2) requires the applicable current standard/announcement; match the actual implementation bundle | https://xeinkauf.de/xrechnung/versionen-und-bundles/ |
 | CustomizationID (UBL) | `urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0` | https://xeinkauf.de/app/uploads/2024/07/302-XRechnung-2024-06-20.pdf |
 | ProfileID (BT-23) | `urn:fdc:peppol.eu:2017:poacc:billing:01:1.0` | https://xeinkauf.de/app/uploads/2024/07/302-XRechnung-2024-06-20.pdf |
 | Encoding | UTF-8 | https://xeinkauf.de/app/uploads/2024/07/302-XRechnung-2024-06-20.pdf |
-| Schema download | KoSIT's site xeinkauf.de (named in the ministry's questions and answers, no. 16; not linked here) | https://www.bundesfinanzministerium.de/Content/DE/FAQ/e-rechnung.html |
+| Schema download | KoSIT’s published versions/bundles; select the actual normative version and implementation release | https://www.bundesfinanzministerium.de/Content/DE/FAQ/e-rechnung.html |
 
-Schema identifiers and the validator, from the schemas in the XRechnung bundle rather than the specification text (bundles listed at https://xeinkauf.de/xrechnung/versionen-und-bundles/): UBL namespace `urn:oasis:names:specification:ubl:schema:xsd:Invoice-2`; CII namespace `urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100`; validation with the KoSIT Validator (open source, Java based). These were not re-read in the schema files in this pass.
+Schema identifiers and the validator, from the schemas in the XRechnung bundle rather than the specification text (bundles listed at https://xeinkauf.de/xrechnung/versionen-und-bundles/): UBL namespace `urn:oasis:names:specification:ubl:schema:xsd:Invoice-2`; CII namespace `urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100`; validation with the KoSIT Validator (open source, Java based). The exact namespaces and selected configuration clauses were actually read on 29 October and are reused from the retained proof; no new bundle download or validator execution is claimed.
 
 - **Extension.** Besides the core data model, XRechnung offers an extension for sector needs. The ministry says the VAT details are all in the core model, so using an extension does not touch the VAT rules (decree sections 14.1(13) and 14.5(1)).
 
@@ -262,10 +264,12 @@ From the ministry's letter of 15 October 2025 (decree sections 14.1(2), 14.1(11)
 
 | Kind of error | What it is | Result for VAT |
 | --- | --- | --- |
-| Format error | The file does not follow the allowed syntax or its technical rules, or an agreed format does not allow correct and complete extraction | The file is not an e-invoice. It is an other invoice in another electronic format. Where an e-invoice was due, it is not a proper invoice |
+| Format error | The file does not follow the allowed structured syntax, or an agreed format does not allow correct and complete extraction; a business-rule failure is classified separately | The file is not an e-invoice. It is an other invoice in another electronic format. Where an e-invoice was due, it is not a proper invoice |
 | Business rule error on VAT content | The file breaks the format's logic checks on a detail that §§ 14 or 14a UStG demand, for example the tax amount does not agree with the stated rate | A content error: not a proper invoice until corrected |
 | Business rule error on other content | For example no entry in the mandatory field "BT-10 Buyer reference" of an XRechnung | Irrelevant for VAT ("umsatzsteuerlich unbeachtlich") |
 | Content error that no validator finds | For example a wrong tax rate that is consistent in itself | Not a proper invoice, even though validation passes |
+
+The 2026 BMF supplement distinguishes tax treatment from technical validation: a business-rule failure alone is not a VAT format error. Even where the technical EN 16931 view rejects the file, it can remain an e-invoice for VAT; §§ 14/14a data must still be correct and complete. This does not require a public portal to accept a technically invalid file (BMF 2026 paragraphs 22–25).
 
 ## Section 4: Mandatory Fields
 
@@ -281,16 +285,16 @@ The field codes and cardinalities below are checked against KoSIT’s XRechnung 
 | BT-5 | Invoice currency code | Yes |
 | BT-9 | Payment due date | Optional on its own. If the amount due for payment is positive, either the payment due date (BT-9) or the payment terms (BT-20) must be present (rule BR-CO-25) |
 | BT-10 | Buyer reference (Leitweg-ID for B2G) | Yes. The ministry calls it a mandatory field of an XRechnung. Between businesses no Leitweg-ID is needed, and for VAT a placeholder such as "-" is enough (questions and answers, no. 6) |
-| BT-23 | Business process type (ProfileID) | Yes (mandatory since XRechnung 3.0.1, per the legacy Guide) |
+| BT-23 | Business process type (ProfileID) | Yes (cardinality checked in the retained 3.0.2 specification) |
 | BT-24 | Specification identifier (CustomizationID) | Yes |
 | BT-27 | Seller name | Yes |
 | BT-40 | Seller country code | Yes |
 | BT-31 | Seller VAT identifier | The law asks for the tax number OR the VAT identification number (§ 14(4) no. 2 UStG), and it must be in the structured part (decree section 14.5(9)). A Kleinunternehmer may give the Kleinunternehmer identification number instead (§ 34a UStDV). KoSIT's specification has a separate field BT-32 (Seller tax registration identifier, "eine örtliche steuerrechtliche Kennung des Verkäufers"); for the mapping see the joint KoSIT and FeRD table |
-| BT-34 | Seller electronic address + scheme ID | Yes (mandatory since XRechnung 3.0.1, per the legacy Guide) |
+| BT-34 | Seller electronic address + scheme ID | Yes (cardinality checked in the retained 3.0.2 specification) |
 | BT-44 | Buyer name | Yes |
 | BT-55 | Buyer country code | Yes |
 | BT-48 | Buyer VAT identifier | § 14a(1) and (3) UStG demand both VAT identification numbers for services under § 3a(2) UStG performed in another member state and for intra-Community supplies. For a domestic reverse-charge supply § 14a(5) UStG demands the words "Steuerschuldnerschaft des Leistungsempfängers" instead |
-| BT-49 | Buyer electronic address + scheme ID | Yes (mandatory since XRechnung 3.0.1, per the legacy Guide) |
+| BT-49 | Buyer electronic address + scheme ID | Yes (cardinality checked in the retained 3.0.2 specification) |
 
 ### XRechnung-Specific Additional Requirements
 
@@ -358,6 +362,8 @@ KoSIT’s own Peppol explanation and identifier guidance support the four points
 
 ### KoSIT Validator
 
+**Validation limit:** this Guide supplies a rule map and conditional cases, not a complete validated XML sample. An actual payload, exact schema/configuration and suitable tool results are needed before claiming schema, signature, routing or portal acceptance. The shared workflow dependency does not supply those results.
+
 The current KoSIT bundle describes its validator as a Java tool, with configuration resources for XML schemas, EN 16931 Schematron and XRechnung CIUS/extension Schematron. The layers below describe those supplied components; no particular invoice or validator run has been tested here.
 
 | Layer | Description |
@@ -395,8 +401,8 @@ Carried over from the legacy Guide, with the ministry's view added where it has 
 | What | Value | Note | Source |
 | --- | --- | --- | --- |
 | Source | all figures below | https://www.gesetze-im-internet.de/ustg_1980/__12.html |  |
-| Standard rate (Regelsteuersatz), on every taxable supply | 19% | § 12(1) UStG: "Die Steuer beträgt für jeden steuerpflichtigen Umsatz 19 Prozent der Bemessungsgrundlage" | https://www.gesetze-im-internet.de/ustg_1980/__12.html |
-| Zero rate, only for the supply and installation of solar modules and storage for certain buildings | 0% | § 12(3) UStG: "Die Steuer ermäßigt sich auf 0 Prozent für die folgenden Umsätze" | same |
+| Standard rate (Regelsteuersatz), subject to the statutory reduced/zero-rate exceptions | 19% | § 12(1) UStG: "Die Steuer beträgt für jeden steuerpflichtigen Umsatz 19 Prozent der Bemessungsgrundlage" | https://www.gesetze-im-internet.de/ustg_1980/__12.html |
+| Zero rate, for qualifying solar transactions within § 12(3), subject to its full conditions | 0% | § 12(3) UStG: "Die Steuer ermäßigt sich auf 0 Prozent für die folgenden Umsätze" | same |
 
 | What | Value | Note | Source |
 | --- | --- | --- | --- |
@@ -408,14 +414,16 @@ Carried over from the legacy Guide, with the ministry's view added where it has 
 
 ### Rounding
 
-These points describe the data format. The amount datatype and line-net formula are checked against XRechnung 3.0.2 sections 8.1 and 12.5 (PEPPOL-EN16931-R120); the tax-group rule is BR-CO-17. The specification of the format in use decides, and no rounding mode is inferred.
+BMF 15 October 2026 paragraph 17 expressly requires VAT to be calculated to cents and rounded commercially (kaufmännisch). That tax rule must be distinguished from what a particular technical specification says. These points describe the data format. The amount datatype and line-net formula are checked against XRechnung 3.0.2 sections 8.1 and 12.5 (PEPPOL-EN16931-R120); the tax-group rule is BR-CO-17. The specification of the format in use decides; the separate tax rounding rule above still applies.
 
 - **Line net amount (BT-131):** quantity × (item net price / price-base quantity), plus line charges, less line allowances (PEPPOL-EN16931-R120). Amounts are expressed with two decimal places (section 8.1). Quantity × unit price alone describes only the case with a price-base quantity of one and no line charges or allowances.
 - **Tax amount rounding:** the format has no tax amount per line. The tax is worked out once per VAT breakdown group (BG-23), that is per tax category and rate: the group's taxable amount (BT-116) times its rate (BT-119), divided by 100, rounded to two decimal places (rule BR-CO-17). The legacy Guide's tax amount per line was wrong
 - **Category totals:** for each tax category and each rate within it, the taxable amount (BT-116) must equal the sum of the line net amounts (BT-131) with that category and rate, plus document level charges, less document level allowances with that category and rate (rule BR-S-8 for category S)
-- **Validation tolerance:** the legacy Guide stated a one-cent tolerance per tax subtotal group. No allowed page prints it, so the amount was removed
-- **Rounding mode:** KoSIT's specification says only "gerundet auf zwei Dezimalstellen" and names no rounding mode. The legacy Guide's line on banker's rounding is not in it and was removed
+- **Validation tolerance:** the legacy Guide stated a one-cent tolerance per tax subtotal group. The retained source reads did not establish that assertion, so the amount was removed; no current absence claim is made
+- **Rounding mode:** the retained KoSIT excerpt says “gerundet auf zwei Dezimalstellen”; it does not establish banker’s rounding. BMF 2026 paragraph 17 supplies the tax rule of commercial rounding to cents. Do not turn either statement into an unsupported implementation-specific algorithm
 - **What the ministry says:** rounding differences between the picture part and the structured part of a hybrid invoice are not objected to (decree section 14c.1(4a)).
+
+**Gross-price exception:** where gross-price calculation causes incompatibility with the net-based EN 16931 model or tax rounding, BMF 2026 paragraphs 17–19 discuss an agreed permissible gross-invoice format. For EN 16931 e-invoices based on gross prices issued **by 31 December 2027**, the authority accepts structured totals split by tax rate/exemption, rate and VAT amount/exemption note, with a proper itemised description in an embedded human-readable attachment clearly referenced in the structured part. This is a bounded concession, not permission for every invoice to omit structured line details.
 
 ### Multi-Rate Invoice Handling
 
@@ -443,7 +451,7 @@ German VAT law (§ 14(4) UStG, https://www.gesetze-im-internet.de/ustg_1980/__14
 10. The word "Gutschrift" where the customer issues the invoice (self-billing)
 
 - **Date of supply.** A phrase such as "Leistungsdatum entspricht Rechnungsdatum" is enough only on an other invoice. In an e-invoice the date must be in the structured field. A reference to a delivery note works only for other invoices (decree section 14.5(16)). The calendar month may be given as the time of supply, so several supplies of one month can go on one collective e-invoice (§ 31(4) UStDV; questions and answers, no. 7b).
-- **Cash discount.** A note such as the agreed discount terms is enough; the discount need not be shown as an amount (decree section 14.5(19)).
+- **Cash discount/rebate agreement.** Identify an agreed price reduction not already reflected in the price. A general reference to a written agreement is accepted only if the relevant § 22 records can be produced promptly and checked easily and clearly; a later change to a pre-invoice agreement does not itself require correction (BMF 2026 paragraphs 15–16 and amended 14.5(19)).
 - **Small invoices, tickets and Kleinunternehmer invoices** need no sequential number (decree section 14.5(14)).
 
 ## Section 8: Archiving Requirements
@@ -478,11 +486,11 @@ Sources for this section: § 14b UStG at https://www.gesetze-im-internet.de/ustg
 | Other invoice where an e-invoice was due: input VAT deduction | The invoice is not proper under §§ 14/14a, so it gives no deduction in principle (UStAE 15.2a(1)). A later e-invoice referring specifically and clearly to it supplies the ordinary cure (15.2a(7)). Without cure, the full 15.2a(1a) strict-evidence route requires an actual invoice, although formally faulty, and objective evidence allowing easy, unambiguous verification of every material condition: actual goods/services supplied by another entrepreneur for the claimant's taxable outputs and VAT actually paid. An invoice or copy openly showing VAT is necessary to prove payment of that tax; an invoice cannot be dispensed with entirely. Establish supply timing rather than automatically assuming it equals the invoice date where there are doubts. The authority need not find missing information itself; doubts and gaps fall on the claimant. Sentences 12–14 expressly apply this to wrong-format invoices and say an otherwise correct, complete invoice regularly meets the conditions. Stipulated ordinary domestic taxable supply above the small-invoice limit: a complete PDF showing EUR 1,000 net/EUR 190 legally due VAT, actual business supply and EUR 1,190 payment, all otherwise eligible under § 15 with objective records, can support EUR 190 input despite the wrong format. A missing invoice/open VAT, unproved supply/payment or other failed material gate is not presumed to support that deduction. Contested evidence requires actual resolution; neither any-PDF credit nor all-PDF denial is the method. |
 | Estimated tax assessment | The tax office estimates the tax base where books or records that must be kept cannot be presented (§ 162(2) AO) |
 | GoBD non-compliance | § 158 AO makes books and records the basis of taxation if they meet §§ 140 to 148 AO, and not so far as there is reason to doubt that they are correct. Where they are not taken as the basis, the tax office estimates (§ 162(2) AO). The legacy Guide's "safety margins" and "penalty surcharges" are not on the pages read and were removed |
-| Repeated/wilful violations | Tax evasion (Steuerhinterziehung) under § 370 AO for deliberate cases. Refer to a specialist |
+| Repeated/wilful violations | Potential § 370 AO exposure requires its actual statutory elements, not merely a deliberate format defect. The actual criminal outcome is NON-USABLE. Check this point with one of our partner accountants. |
 
 - **Correction.** The legacy Guide gave a fine of up to thirty thousand euros for "serious" retention breaches. The statute has no such case: that ceiling belongs to § 26a(1) UStG, which is about not paying VAT prepayments and similar amounts on time. It is not an invoicing fine.
-- **Not settled on the pages read:** whether sending a paper or PDF invoice where an e-invoice was due counts as "not issuing" an invoice for the fine in the first row. The statute's wording is in the table. Refer.
-- **No fault of the issuer.** A breach of the e-invoice duty is not held against an issuer who did not know, and with a prudent merchant's care could not have seen, that the customer bought as a business. Use of a VAT identification number or a business identification number (W-IdNr.) can be a sign that the customer is a business (decree section 14.1(6)).
+- **Wrong-format fine question resolved:** BMF 15 October 2026 paragraph 28 expressly states that issuing an other invoice instead of a required e-invoice is **not** an offence under § 26a(2) no. 1 UStG. This does not make that invoice proper for input VAT, waive other obligations or excuse actually issuing no invoice. Preserve those separate tests.
+- **No knowledge of business use.** A breach is not objected to where the issuer neither knew nor could have recognised business acquisition with a prudent merchant’s care. For recurring mass-market contracts with mixed customers, checking at contract start/change suffices; no periodic enquiry is required (BMF 2026 paragraphs 5–7). Input tax remains a separate test. Use of a VAT identification number or a business identification number (W-IdNr.) can be a sign that the customer is a business (decree section 14.1(6)).
 
 **Refusing data access**
 
@@ -507,7 +515,7 @@ Sources for this section: § 14b UStG at https://www.gesetze-im-internet.de/ustg
 ### Income Tax Integration
 
 - For Einzelunternehmer (sole proprietors) and Freiberufler (freelancers), e-invoice revenue data feeds into the Einkommensteuer return (Anlage S or Anlage G)
-- **Correction.** Under the EÜR (Einnahmenüberschussrechnung, cash basis, § 4(3) EStG) income counts in the calendar year in which it flows in (§ 11(1) EStG, https://www.gesetze-im-internet.de/estg/__11.html), not at the invoice date. The legacy Guide's advice to align e-invoice dates with payment dates was wrong: an invoice is dated when it is issued, and must be issued within six months of the supply
+- **Correction.** Under the ordinary EÜR receipts rule (Einnahmenüberschussrechnung, § 4(3) EStG), income counts in its receipt year, subject to statutory special timing such as the recurring year-boundary rule; do not apply this shorthand to an unsettled exception (§ 11(1) EStG, https://www.gesetze-im-internet.de/estg/__11.html), not at the invoice date. The legacy Guide's advice to align e-invoice dates with payment dates was wrong: an invoice is dated when it is issued, and must be issued within six months of the supply
 - **Correction.** Under Bilanzierung (accruals basis) income is booked whatever the payment date, and profit counts when it is realised (§ 252(1) nos. 4 and 5 HGB, https://www.gesetze-im-internet.de/hgb/__252.html). The invoice date does not decide. See the bookkeeping Guide, `germany-bookkeeping`
 
 ### Intra-EU Reporting
@@ -525,7 +533,7 @@ Sources for this section: § 14b UStG at https://www.gesetze-im-internet.de/ustg
 
 ## Section 11: Cases the ministry has settled
 
-All from the letter of 15 October 2025 (decree sections in brackets) at https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Umsatzsteuer/Umsatzsteuer-Anwendungserlass/2025-10-15-einfuehrung-obligatorische-e-rechnung.pdf?__blob=publicationFile&v=5 or from the questions and answers page at https://www.bundesfinanzministerium.de/Content/DE/FAQ/e-rechnung.html
+Unchanged settled cases reuse the letter of 15 October 2025 (decree sections in brackets); changed or clarified cases expressly identify the [15 October 2026 supplement](https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Umsatzsteuer/Umsatzsteuer-Anwendungserlass/2026-10-15-obligatorische-elektronische-rechnung.pdf?__blob=publicationFile&v=2). Earlier sources at https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Umsatzsteuer/Umsatzsteuer-Anwendungserlass/2025-10-15-einfuehrung-obligatorische-e-rechnung.pdf?__blob=publicationFile&v=5 or from the questions and answers page at https://www.bundesfinanzministerium.de/Content/DE/FAQ/e-rechnung.html
 
 - **Self-billing (Gutschrift).** The e-invoice rules apply in the same way when the customer issues the invoice. If a self-billing document and an ordinary invoice cannot be combined in one e-invoice for technical reasons, separate e-invoices are issued (14.3(1) and (2)).
 - **Special schemes.** The duty also covers supplies under the special rules of §§ 23a to 25c UStG (for example travel services and the margin scheme) and reverse-charge supplies under § 13b UStG between German businesses (14.1(4)).
@@ -535,19 +543,19 @@ All from the letter of 15 October 2025 (decree sections in brackets) at https://
 - **Bank statements** that bill the bank's own service are invoices. They are e-invoices only if they meet the format and content rules (14.1(16)).
 - **Inside one business.** Documents for movements between departments of the same business, or inside a VAT group (Organkreis), are internal vouchers, not invoices (14.1(1)). The e-invoice duty does not reach them.
 - **Customer with a business and a private side.** For a legal person that buys for both sides, the e-invoice duty takes priority (14.1(8)). Where several persons buy jointly and businesses are among them, the invoice to that community must be an e-invoice once no transition relief applies (15.2a(3)).
-- **Corrections.** Where an e-invoice was due, the correction must also be an e-invoice, using the invoice type for corrections. Sending the missing or wrong detail in another form is not enough (14.11(1)). Single line items may be corrected in a later e-invoice if it refers specifically and clearly to the first one (questions and answers, no. 7b).
+- **Corrections.** Where required, correct by e-invoice with a suitable invoice type and clear specific reference. The original invoice and corrections together must make the final actual data clear. BMF 2026 paragraphs 20–21 do not yet prescribe one technical type for every replacement/cumulative/commercial-credit process; the source-backed BT-3 codes above remain technical meanings, not a universal tax correction mandate. The recipient may correct by agreed self-billing with a specific and unambiguous reference under amended 14.11(2). Actual unsettled correction/type mapping is NON-USABLE. Check this point with one of our partner accountants.
 - **Price changes are not corrections.** Cash discounts, rebates and bonuses paid later, and price cuts after a complaint that leave the supply itself unchanged, change the tax base under § 17 UStG; the invoice need not be corrected. A change in what was supplied, such as changed quantities on a building invoice, does need a correction, at least of the description (14.11(4), 17.1(3a)).
 - **Building work.** For now it is enough if the structured part lists the single trades with their sums, and a human-readable attachment, clearly referred to in the structured part, gives the detailed breakdown (questions and answers, no. 7b).
-- **Final invoices.** Part payments already received may be deducted in an unstructured attachment, if the structured part points to it expressly. The ministry says this can also be used after 31 December 2027 (questions and answers, no. 7b).
-- **Fee notices of public bodies** that count as invoices follow the general rules, e-invoice duty included; one issued as an other invoice can be corrected by an e-invoice later (14.1(1)).
+- **Final invoices.** Under BMF 2026 paragraphs 3–4, through **30 June 2030** received part payments may be deducted using BT-113 with required details in BT-22, or in an embedded unstructured attachment meeting UStAE 14.8(8) no. 2 and expressly referenced in the structured part. The attachment concession therefore continues after the original 31 December 2027 date, with the stated 2030 endpoint; it is not indefinite.
+- **Fee notices of public bodies** can be invoices under the general rules. BMF 2026 paragraphs 26–27 accept notices issued as other invoices **by 30 June 2030**, notwithstanding the e-invoice/transition requirements. Avoid a double § 14c tax display if issuing a separate invoice. The statutory baseline and possible later correction remain distinct from this concession.
 
 ## Worked cases
 
 Amounts are example inputs. Rules: [§ 27(38) UStG](https://www.gesetze-im-internet.de/ustg_1980/__27.html), [§ 33 UStDV](https://www.gesetze-im-internet.de/ustdv_1980/__33.html).
 
-**Case 1: a supplier's 2027 sales to German businesses.** The supplier's total turnover (§ 19(2) UStG) in 2026 was EUR 640,000. That is not more than EUR 800,000, so for supplies made in 2027 it may still send paper invoices, or another electronic format with the customer's consent. A second supplier with 2026 turnover of EUR 950,000 must issue e-invoices for its 2027 domestic business sales (unless it uses EDI under the relief's own terms). Both must already be able to receive e-invoices.
+**Case 1: a supplier's 2027 sales to German businesses.** Assume ordinary taxable domestic business acquisitions, both parties established domestically, invoices above EUR 250, no permanent exception, and transmission by 31 December 2027; the EDI alternative must meet its own conditions. These are conditional model facts, not replacements for the original inputs. The supplier's total turnover (§ 19(2) UStG) in 2026 was EUR 640,000. That is not more than EUR 800,000, so for supplies made in 2027 it may still send paper invoices, or another electronic format with the customer's consent. A second supplier with 2026 turnover of EUR 950,000 must issue e-invoices for its 2027 domestic business sales (unless it uses EDI under the relief's own terms). Both must already be able to receive e-invoices.
 
-**Case 2: a taxi receipt of EUR 38.50 gross.** At or below EUR 250 gross, a small invoice may always be an other invoice; no e-invoice is due.
+**Case 2: a taxi receipt of EUR 38.50 gross.** Assume an ordinary domestic taxable taxi service and no § 33 exclusion under §§ 3c, 6a or 13b. At or below EUR 250 gross, this small invoice may be an other invoice; no e-invoice is due. The original amount/year context is unchanged; this is not a universal small-amount waiver for excluded supplies.
 
 ```oa-check
 name: DE e-invoice relief for 2027 supplies, previous-year turnover test
@@ -563,9 +571,11 @@ expected:
   b_over_limit: 1
 ```
 
-Reading the check: 0 means the issuer is within the limit and may use the 2027 relief; 1 means it must issue e-invoices.
+Reading the check: 0 satisfies the turnover gate; 1 fails that gate. The actual duty also requires the supply/transmission dates, domestic business conditions and permanent exceptions; the separate qualifying EDI route remains possible. The block does not decide those other facts.
 
 ## When to refuse or refer
+
+Each unestablished outcome below is a NON-USABLE HOLD, rather than an inferred entitlement or implementation result. Check this point with one of our partner accountants. The ordinary proved method and cases remain usable under their stated conditions.
 
 - Invoices to state and local authorities: each federal state has its own rules, which this Guide does not cover.
 - Technical set-up: field mapping, validator messages, Peppol access, portal sign-up. Refer to the software vendor and to the KoSIT and FeRD material.
@@ -578,11 +588,11 @@ Reading the check: 0 means the issuer is within the limit and may use the 2027 r
 - For an ordinary December 2026 supply first invoiced in January 2027, apply the selected default-duty method in Section 2, not a blanket referral. For other late 2025/2026 invoices, test the actual § 14 duty and § 27(38) supply/transmission dates; refer only unresolved establishment, exemption, prior advance/standing-invoice or other facts outside the stated ordinary fixture.
 - E-invoicing duties of other countries, and invoices under § 14(7) UStG that follow another member state's rules.
 - GoBD procedural documentation and the choice of an archive system.
-- The planned reporting system: there is no law yet.
+- The planned reporting system: the current BMF FAQ describes future legislation; actual reporting duty, format or date is NON-USABLE until established.
 
 ## Sources
 
-Every address below was opened again on the read date shown; the figures quoted in the body come from the page linked on their row or in their table.
+The table below preserves the previous version’s source log. Its November dates are historical writer records, not a new claim that this writer reopened every address. The retained exact primary quotations with actual 29 October read scopes are reused; the new 30 November reads concern the 2026 BMF supplement, current version list and scoped statute applicability.
 
 | Source | URL | Read on |
 | --- | --- | --- |
@@ -636,7 +646,16 @@ Earlier reading notes kept from the previous version:
 - [Official BMF 2026 AO annex, GoBD 76/135/150–155/185](https://usth.bundesfinanzministerium.de/ao/2026/Anhaenge/BMF-Schreiben-und-gleichlautende-Laendererlasse/Anhang-33/inhalt.html): selected operative conditions/effect actually read on 29 October 2026. This completes the stated outgoing-copy, conversion and documentation scopes; no full archive-system audit is claimed. (read 2026-10-31)
 - Selected legal clauses actually read on 29 October 2026: UStG §§ 14(1)/(2),27(38),26a(2)/(3); ERechV 4(3); BMF 15 October 2025 consent/input/effect clauses. The complete strict input-evidence conditions were actually read in the [retained full UStAE, section 15.2a(1a)](https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Umsatzsteuer/Umsatzsteuer-Anwendungserlass/Umsatzsteuer-Anwendungserlass-31-12-2025.pdf?__blob=publicationFile&v=2), not inferred from the amending letter alone. (read 2026-10-31)
 
-Not yet confirmed: the exact Leitweg-ID validation pattern and the three additional portal checks in Section 6; whether wrong-format invoicing attracts the non-issue fine; the UBL and CII schema namespaces were not re-read in the bundle schema files in this pass.
+### Current correction evidence
+
+| Source and scope | URL | Read date |
+|---|---|---|
+| BMF 15 October 2026 supplement: structured detail, rounding, corrections, public fee notices, wrong-format offence, concessions and applicability | https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Umsatzsteuer/Umsatzsteuer-Anwendungserlass/2026-10-15-obligatorische-elektronische-rechnung.pdf?__blob=publicationFile&v=2 | 2026-11-30 |
+| Current KoSIT 3.0 normative version, 3.0.2 implementation bundle and preliminary 4.0 status | https://xeinkauf.de/xrechnung/versionen-und-bundles/ | 2026-11-30; unchanged technical 3.0.2 quotations reused from 2026-10-29 |
+| Statutory 2025–27 transition and invoice-retention commencement, paragraphs 38/40 | https://www.gesetze-im-internet.de/ustg_1980/__27.html | 2026-11-30 applicability comparison; matching 29 October quotations retained |
+| Current BMF FAQ introduction, domestic scope and future reporting status; detailed 2026 letter controls changed issues | https://www.bundesfinanzministerium.de/Content/DE/FAQ/e-rechnung.html | 2026-11-30 scoped read; unchanged detailed clauses retain 2026-10-29 scope |
+
+Not yet confirmed for implementation: the exact Leitweg-ID validation pattern and the three additional portal checks in Section 6, state/local authority requirements and individual disputed outcomes listed above. These are NON-USABLE. Check this point with one of our partner accountants. The namespace clauses are supported by actual retained 29 October source reads; no new bundle execution is claimed. The wrong-format fine question is resolved by the 2026 supplement, paragraph 28, and is no longer held.
 
 ## Disclaimer
 

@@ -1,7 +1,7 @@
 # OpenAccountants — GitHub Skills Repository
 
 <!-- The counts sentence below is restamped from the `counts` block of index.json by scripts/build-index.py on every default build; do not edit its figures by hand. The README stats block carries the platform-wide totals. -->
-> Open-source AI skills (tax rules your AI follows) for AI agents. 2,558 AI skills across 290 jurisdictions in this repository, 129 of them accountant-reviewed and signed off by named Partners (CPAs/CAs/EAs). Live counts: the `counts` block of `index.json`.
+> Open-source AI skills (tax rules your AI follows) for AI agents. 2,576 AI skills across 290 jurisdictions in this repository, 153 of them accountant-reviewed and signed off by named Partners (CPAs/CAs/EAs). Live counts: the `counts` block of `index.json`.
 
 ## What this repo is
 
@@ -29,7 +29,7 @@ Use the hosted OpenAccountants MCP server first for tax and accounting questions
 
 1. Call `start({ intent, jurisdiction })` with the user's question and country or state.
 2. If `start` returns `menu`, choose the relevant entries and open each with `get_skill({ slug })`. Otherwise open the relevant slugs in `skills_to_load`. An empty `skills_to_load` does not mean missing coverage when `menu` has entries.
-3. Use `search_skills` to find further relevant skills, `search_rules` for specific rules and figures, and `get_deadlines` for filing dates. Fetch additional skills and deferred sections as the task requires, using the advertised tool schema.
+3. Rates, thresholds and their official sources are in the skill you opened: read them there. Use `get_deadlines` for filing dates. Fetch additional skills and deferred sections as the task requires, using the advertised tool schema.
 4. Preserve each skill's current approval label, named accountant and source attribution. Confirm regulatory figures against their official sources for the applicable period.
 
 Setup: https://www.openaccountants.com/connect

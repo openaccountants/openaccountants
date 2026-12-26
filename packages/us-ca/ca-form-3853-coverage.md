@@ -1,19 +1,21 @@
 ---
 name: ca-form-3853-coverage
 description: California's individual health coverage mandate and the Individual Shared Responsibility Penalty on form FTB 3853 for California residents, tax year 2026 returns. Month by month test of minimum essential coverage for each household member, the exemption codes A to N (short coverage gap of 3 months or less, unaffordable coverage, income below the filing threshold, health care sharing ministry, part-year resident and others), the penalty as the larger of a flat dollar amount ($950 per adult, $475 per child, capped at $2,850 in 2025) or 2.5% of household income over the filing threshold, capped at the state average bronze premium, and where it lands on Form 540 line 92. Uses the 2025 FTB 3853 amounts for the 2025-2026 filing cycle until the 2026 instructions are published. Trigger on "California health insurance penalty", "FTB 3853", "California individual mandate", "Covered California penalty", "no health insurance California tax", "line 92".
-version: "1.0"
+version: "1.1"
 jurisdiction: US-CA
 tax_year: 2026
-last_updated: 2026-11-13
+last_updated: 2026-12-03
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
-tier: 2
+tier: 1
+reviewed_by: "Raz Gasparyan"
+reviewed_on: 2026-12-03
 domain: income-tax
 type: situation-rules
 ---
 
 # California health coverage mandate and form FTB 3853
 
-> **Source-cited draft.** Built from the 2025 Instructions for form FTB 3853 (revised 03-26), the 2025 Form 540 and R&TC 61015, read on 2026-11-13. No accountant has reviewed it. All outputs must be reviewed by a qualified tax professional before filing.
+> **Source-cited, accountant-approved.** Built from the 2025 Instructions for form FTB 3853 (revised 03-26), the 2025 Form 540 and R&TC 61015, read on 2026-11-13. Reviewed and approved by Raz Gasparyan on 2026-12-03. All outputs must be reviewed by a qualified tax professional before filing.
 
 **Answer first.** Every California resident, and each spouse and dependent, must have minimum essential coverage (MEC) for each month or an exemption for that month. A month with neither carries a penalty, paid with the return on Form 540 line 92. The annual penalty for a household uncovered all year is the **larger** of a flat amount ($950 per adult and $475 per child under 18, capped at $2,850) or **2.5%** of household income above the filing threshold, but never more than the state average bronze premium ($377 per person per month, $4,524 a year for one person). Those are the **2025** amounts; the FTB had not published the 2026 instructions on 2026-11-13, and the 2026 amounts are indexed. Coverage on any one day of a month counts for the whole month.
 
