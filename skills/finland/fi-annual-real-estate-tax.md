@@ -11,10 +11,10 @@ description: >
   decision, building value, annual tax, municipal real-estate rate or property
   information corrections. Transfer tax on buying property and income tax on
   rent or gains are separate computations in the companion skills.
-version: 0.3
+version: "0.4"
 jurisdiction: FI
 tax_year: 2026
-last_updated: 2026-11-14
+last_updated: 2026-12-02
 category: international
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
@@ -22,11 +22,11 @@ domain: estate-wealth-tax
 type: computation
 ---
 
-# Finland annual real-estate tax v0.3
+# Finland annual real-estate tax v0.4
 
 ## Who this applies to
 
-The owner or qualifying owner-equivalent holder on **1 January 2026** owes the whole year's annual property tax. A later sale does not transfer that public-law liability even if the parties allocate its cost in the contract. A building owner on leased land owes building tax and the landowner owes land tax. Allocate co-owned property to each owner's share. A housing-company shareholder does not separately own the underlying building: the company is assessed. [Real Estate Tax Act 654/1992 §§2,5–9][law].
+The owner or qualifying owner-equivalent holder on **1 January 2026** owes the year’s tax; a later sale/private cost allocation does not transfer that liability. Separate building and land owners owe their components; co-owners owe their shares. A housing-company shareholder owns shares, while the company is assessed on its property. [Real Estate Tax Act 654/1992 §§2,5–9][law].
 
 Forests, agricultural land and the other §3–4 exempt components are excluded, but a building or its site does not automatically share the agricultural/forest exemption. Identify each taxable component, municipality, use and owner. Power generation, mines and other special industrial valuations need their specific statutory calculations. [Act §§2–4,14–15][law].
 
@@ -45,23 +45,23 @@ Forests, agricultural land and the other §3–4 exempt components are excluded,
 | Ordinary small-house replacement unit | EUR 770.58/m² before adjustments; older wooden exceptions EUR 614.75 before 1960 / EUR 695.54 for 1960–69 | Regulation 1073/2025 §5 [text](https://www.finlex.fi/fi/lainsaadanto/2025/1073) |
 | Collection floor | Tax below EUR 10 not imposed | Act §22 [text](https://www.finlex.fi/fi/lainsaadanto/1992/654) |
 
-These are legal ranges, not a default municipal rate. Obtain the property's actual **2026** municipal decision/rate from the assessment or [Vero municipality tables][rates]. Åland has its own permitted lower bounds below.
+Select the actual **2026** adopted rate from the assessment or [Vero tables][rates]. These are legal ranges; Åland has separate lower bounds.
 
 ## The base
 
 ### Establish the correct value year
 
-The 2026 tax uses the **31 December 2025** taxable value, not the purchase price and not 2026 replacement-cost parameters. Apply Valuation Act chapter 5 and the annual 2025 valuation instruments: building Regulation **1073/2025**, whose §22 expressly applies to 2025 values, and land decision **VH/5812/00.01.00/2025**. The later land decision issued 7 October 2026 concerns 2026 values used for 2027 annual tax. Do not select it merely because it is the latest linked page. [Act §15][law]; [Regulation §22][building]; [2025 land decision §6][land].
+Use the **31 December 2025** taxable value for 2026 tax, not purchase price or 2026 replacement parameters. Apply Valuation Act chapter 5, building Regulation **1073/2025** (expressly 2025 values under §22) and land decision **VH/5812/00.01.00/2025**. A decision governing 2026 values is for 2027 tax; select the valuation year, not simply the latest publication. [Act §15][law]; [Regulation §22][building]; [2025 land decision §6][land].
 
 ### Land
 
-Identify the mapped zone unit value and whether it is per square metre of land or building right. Apply the municipality's map/assessment instructions for use, building rights, infrastructure, location and any comparable-zone fallback where no zone is assigned. Do not substitute the negotiated purchase price for the statutory zone. Apply the unused-building-right reduction under Valuation Act §29(3) where the conditions hold. [Valuation Act §29][valuation]; [land decision §1][land].
+Identify the zone unit per square metre of land or building right. Apply municipal map/assessment instructions for use, rights, infrastructure, location and comparable-zone fallback; purchase price does not replace them. Apply the qualified unused-building-right reduction under §29(3). [Valuation Act §29][valuation]; [land decision §1][land].
 
 For a standard rural site, weight the first 3,000 m² at 100% of the zone unit, next 2,000 at 50%, next 5,000 at 25%, excess over 10,000 at 10%; retain the decision's alternative 2,000 m² first tier for existing sites to which it applies. Zoned industrial/storage large sites use 100% through 20,000 m², 50% to 50,000 and 25% thereafter. The resulting unit zone price is at least EUR 1/m². Target value is **75%** of the 2025 zone value. If 2024 taxable value is below that target, raise it by 30% where below 80% of target, otherwise 20%, capped at target and floored at EUR 0.75/m². Corrections of an erroneous base/zone/building-right quantity do not get the transition cap. Apply a proven lower fair value under §5 where appropriate. [2025 land decision §§2–5][land].
 
 ### Buildings
 
-Classify each building and measure whole square/cubic metres under Regulation §§2–3: external floor area includes cellars and insulated attic rooms but excludes balconies, canopies and space under 160 cm; designated office/storage/parking internal areas use the specific rule. Apply the relevant unit table **with all feature adjustments**, then age reductions, completion percentage, material damage and major renovation corrections. The standard unit already represents the regulatory replacement basis; do not multiply it by 75% again. [Regulation §§1–21][building]; [Valuation Act §30][valuation].
+Classify and measure each building in whole square/cubic metres under §§2–3. External area includes cellars/insulated attic rooms; exclude balconies, canopies and spaces below 160 cm. Designated office/storage/parking areas use internal measurements. Apply the relevant unit table **with all feature adjustments**, then age reductions, completion percentage, material damage and major renovation corrections. The standard unit already represents the regulatory replacement basis; do not multiply it by 75% again. [Regulation §§1–21][building]; [Valuation Act §30][valuation]; [unfinished buildings][completion].
 
 For a small house under §§4–6, begin with the unit above. Over 60 through 120 m² reduce the unit by EUR 1.316 for each m² over 60; above 120 m² the unit reduction is EUR 78.96. Missing water/sewer reduces EUR 49.65/m², central heating EUR 56.27/m², electricity EUR 29.70/m². Qualifying unfinished storage cellar has the separate EUR 264.38/m² unit. Use separate areas rather than both valuing the cellar at the main unit and adding it again. [Regulation §§4–6][building].
 
@@ -73,13 +73,13 @@ Subtract **straight-line** annual age reduction from replacement value, with the
 
 ### Rate classification and final tax
 
-Use the permanent-residence building rate where at least half the floor area is used for permanent residence under §12; qualifying ancillary buildings follow it. Land keeps the general land rate. Apply the other-residence rate under §13 where its conditions hold, including the business-lodging exception. An unbuilt site's separate rate requires all §12a conditions: qualifying residential zoning in force more than a year, over half building rights residential, no residence built/started, road access, water/sewer availability, no relevant building prohibition and the stated common ownership. Being empty alone is insufficient. Multiply each established component value by its municipal category rate, sum, and allocate the taxpayer's ownership. [Act §§9,11–13][law].
+Use the permanent-residence rate where at least half the apartments’ floor area is used for permanent residence under §12; qualifying ancillary buildings follow it. Land keeps the general land rate. Apply the other-residence rate under §13 where its conditions hold, including the business-lodging exception. An unbuilt site needs all §12a conditions: qualifying zoning in force for at least one year before the calendar year starts; over half the building rights residential; no residential building in residential use or qualifying construction begun before that date; usable road access or the possibility of arranging it; water/sewer connection; no relevant building prohibition; and statutory common ownership, including qualifying co-ownership/company groups. Holiday-zoned sites are excluded. Vacancy alone is insufficient. Multiply each established component value by its municipal category rate, sum, and allocate the taxpayer's ownership. [Act §§9,11–13][law].
 
-Åland Act **1993:15 §§1–2a** incorporates national assessment/valuation with regional changes: the rates referred to in national §§11–14 can be as low as **0.00%**; the §13 other-residence rate is capped at 0.90% and at permanent-residence rate +0.90 percentage points, with its exclusively-rented leisure-home exception. Use the actual Åland municipality's adopted rate, not the mainland minimum. Special wind-power provisions are separate. [Åland Act][aland].
+Åland Act **1993:15 §§1–2a** incorporates national assessment/valuation with regional changes: the rates referred to in national §§11–14 can be as low as **0.00%**; the §13 other-residence rate is capped at 0.90% and at permanent-residence rate +0.90 percentage points, with its exclusively-rented leisure-home exception. Use the adopted Åland municipal rate; mainland minima do not apply. Wind-power provisions are separate. [Åland Act][aland].
 
 ## Deadlines and filing
 
-Check every owner's 2026 decision and report missing/incorrect **2025** property details by **14 April 2026**. Changes occurring during 2026 belong to spring 2027 reporting. If all prefilled information is correct, no correction is required. Each co-owner has a duty; spouses follow Vero's shared-property correction instructions. After a correction, wait for the replacement assessment before paying the superseded amount and reconcile the new dates. [Act §§16–18][law]; [Vero 2026 decision procedure][decision].
+The deadline for reporting missing/incorrect **2025** details on every owner’s 2026 decision was **14 April 2026**. Changes occurring during 2026 belong to spring 2027 reporting. If all prefilled information is correct, no correction is required. Each co-owner has a duty; spouses follow Vero's shared-property correction instructions. For spring detail corrections, follow Vero’s instruction to wait for the replacement decision before paying; reconcile its new amount and dates. [Act §§16–18][law]; [Vero 2026 decision procedure][decision].
 
 Assessment ends on the taxpayer's own date, no later than 31 October. Tax **EUR 170 or more** is split into two instalments. For an assessment ending June 2026, ordinary dates are 6 August/6 October; July: 7 September/6 November; August: 6 October/7 December; September: 6 November/7 January 2027; October: 7 December/8 February 2027. Corporate May completion has 6 July/7 September. Use the actual decision and property-tax reference. After assessment completion use the claim-for-adjustment route stated on the decision; do not treat an income-tax return amendment as the property correction. [Vero payment calendar][payment]; [Act §§22,24–26][law].
 
@@ -161,15 +161,15 @@ expected:
 
 | Official source | Provisions / parameters | Read date |
 |---|---|---|
-| [Real Estate Tax Act 654/1992][law] | §§1–18,22–26 | 2026-10-26 |
-| [Valuation Act 1142/2005][valuation] | Chapter 5, especially §§29–30,32; preceding-year values | 2026-10-26 |
-| [Regulation 1073/2025][building] | §§1–22, building values for 2025 used in 2026 tax | 2026-10-26 |
-| [Land decision VH/5812/00.01.00/2025][land] | §§1–6, 2025 zone/transition rules | 2026-10-26 |
-| [Helsinki 2026 council decision][helsinki] | §262, actual municipal rates | 2026-10-26 |
-| [Åland Act 1993:15][aland] | §§1–2a, national incorporation and deviations, read in browser | 2026-10-26 |
-| [Vero 2026 decision procedure][decision], [payment calendar][payment], [sanctions][penalty] | Corrections, dates, instalments, fees and 2026 interest | 2026-10-26 |
+| [Real Estate Tax Act 654/1992][law] | Full selected §§1–18,22–26; ordinary ownership/rates/valuation/procedure | 2026-12-02 |
+| [Valuation Act 1142/2005][valuation] | Full §§28–32 from the same healthy response acquired for PIT; newly read property scope | 2026-12-02 |
+| [Regulation 1073/2025][building] | Full §§1–22 and all feature tables,2025 values for 2026 tax | 2026-12-02 |
+| [Land decision VH/5812/00.01.00/2025][land] | Full §§1–6 and transition table for2025 values | 2026-12-02 |
+| [Helsinki 2026 council decision][helsinki] | Adopted §262 rates; normal publisher redirect recorded | 2026-12-02 |
+| [Åland Act 1993:15][aland] | Full §§1–2a with2024/24 annotation | 2026-12-02 |
+| [Vero decision procedure][decision], [calendar][payment], [sanctions][penalty]; [value/rates][rates], [completion][completion] | Complete applicable conditions,2026 dates, instalments and sanctions; completion percentage | 2026-12-02 |
 
-Not yet confirmed: case-specific municipal zone inputs and actual building features. These are required taxpayer inputs, not assumed national constants. Power plants, extraction rights and other specialist valuations are outside the ordinary scope.
+Not yet confirmed: actual municipal zones and building features, which are required taxpayer inputs. Power plants, extraction rights and specialist valuations remain outside this ordinary method.
 
 [law]: https://www.finlex.fi/fi/lainsaadanto/1992/654
 [valuation]: https://www.finlex.fi/fi/lainsaadanto/2005/1142
@@ -180,6 +180,7 @@ Not yet confirmed: case-specific municipal zone inputs and actual building featu
 [rates]: https://www.vero.fi/en/individuals/property/real-estate-tax/value-of-real-estate-and-real-estate-tax-rates/
 [decision]: https://www.vero.fi/en/individuals/property/real-estate-tax/
 [payment]: https://www.vero.fi/en/individuals/property/real-estate-tax/paying-real-estate-tax/
+[completion]: https://www.vero.fi/en/individuals/property/real-estate-tax/value-of-real-estate-and-real-estate-tax-rates/buildings/
 [penalty]: https://www.vero.fi/en/individuals/property/real-estate-tax/real-estate-tax-decision/late-filing-penalty-fees-and-punitive-tax-increases-in-real-estate-taxation/
 
 > Contributed by OpenAccountants.

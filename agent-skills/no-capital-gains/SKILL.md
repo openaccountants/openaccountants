@@ -7,7 +7,7 @@ metadata:
   openaccountants_url: "https://www.openaccountants.com/skills/no-capital-gains"
   jurisdiction: "NO"
   tax_year: "2026"
-  last_updated: "2026-11-15"
+  last_updated: "2026-12-05"
 ---
 
 # Norway capital gains: individual investment method
@@ -100,7 +100,7 @@ Check the Shareholder's tax report against transaction records. Incorrect acquis
 
 For other assets use the asset's relevant return card and its current help text; retain a schedule linking each total to transactions. Do not invent legacy box numbers. Report foreign dividends gross and document any separately claimed foreign-tax credit. [Foreign](https://www.skatteetaten.no/en/person/to-from-norway/assets/income-wealth/report/)
 
-The ordinary individual deadline and the sole-proprietor deadline are in the table. If the return is not submitted by the deadline, it is treated as submitted with the pre-filled information. Corrections require re-submission, including after a corrected provider report arrives. Previous-year self-amendments are generally available for the last three years; check the current amendment/appeal route for the affected year. Retain the submission acknowledgement and compare the resulting assessment. [Return](https://www.skatteetaten.no/en/person/taxes/tax-return/tax-return-person/)
+The ordinary individual deadline and the sole-proprietor deadline are in the table. Wage earners and pensioners who receive a pre-filled return may omit submission only when it is correct and complete; for that population, failure to submit by the deadline is treated as providing the pre-filled information. This is not a general filing exemption for sole proprietors: businesses must submit the return electronically. [Tax Administration Act § 8-2(4)](https://lovdata.no/dokument/NL/lov/2016-05-27-14); [Tax Administration Regulation § 8-1-2(2)(a)](https://lovdata.no/dokument/SF/forskrift/2016-11-23-1360/*). Corrections require re-submission, including after a corrected provider report arrives. A self-amendment must reach the tax authorities no later than three years after the return’s filing deadline. It is unavailable for a tax basis already set by the authorities or an area where they have notified that the assessment is under control; check the affected year’s amendment/appeal route in those cases. [Tax Administration Act § 9-4(1)–(2)](https://lovdata.no/dokument/NL/lov/2016-05-27-14). Retain the submission acknowledgement and compare the resulting assessment. [Return](https://www.skatteetaten.no/en/person/taxes/tax-return/tax-return-person/)
 
 ## Worked cases
 
@@ -338,6 +338,8 @@ expected:
 
 | Actual scope read | Official URL | Read on |
 |---|---|---|
+| Tax Administration Act § 8-2(4) and Tax Administration Regulation § 8-1-2(2)(a): pre-filled-return population/conditions and business electronic filing | https://lovdata.no/dokument/NL/lov/2016-05-27-14 ; https://lovdata.no/dokument/SF/forskrift/2016-11-23-1360/* | 2026-12-05; actual selected clauses read for corporate-tax dependency, reused here |
+| Tax Administration Act § 9-4(1)–(2): income-tax self-amendment gateway and deadline | https://lovdata.no/dokument/NL/lov/2016-05-27-14 | 2026-12-05 |
 | Read for scope, input value/continuity, per-share annual and unused shield, disposal cap/expiry; exclude its stale exit-tax footer | https://www.skatteetaten.no/en/person/taxes/get-the-taxes-right/shares-and-securities/about-shares-and-securities/the-shareholder-model/ | 2026-11-15 |
 | Read for crypto realisations, 22% capital treatment, documentary expenses, fraud and bankruptcy | https://www.skatteetaten.no/en/person/taxes/get-the-taxes-right/shares-and-securities/about-shares-and-securities/digital-currency/tax-regulations-virtual-currency/ | 2026-11-15 |
 | Read for general share uplift/rates, Tax Decision § 3-2 regional owner-income rates, Tax Act § 2-36(5) local-tax exclusion and general/regional ordinary rates | https://www.skatteetaten.no/en/rates/factor-for-upward-adjustment-of-gainloss-or-dividend-on-shares/ ; https://lovdata.no/dokument/STV/forskrift/2025-12-18-2747 ; https://lovdata.no/dokument/NL/lov/1999-03-26-14/* ; https://www.skatteetaten.no/satser/alminnelig-inntekt/ | 2026-11-15 |
@@ -363,4 +365,4 @@ Not yet confirmed: the final annual shielding rate for income year 2026, publish
 
 ## Today's figures and who stands behind this skill
 
-This file is an AI skill (tax rules your AI follows) from OpenAccountants, copied on 2026-11-15. Rates, thresholds and deadlines change. For the current version of this skill, its official sources and the named accountant (if any) who stands behind it, call `get_skill` with slug `no-capital-gains` on the OpenAccountants connector (https://www.openaccountants.com/connect), or read https://www.openaccountants.com/skills/no-capital-gains. If neither is available, confirm every figure against the official source pages cited above before relying on it.
+This file is an AI skill (tax rules your AI follows) from OpenAccountants, copied on 2026-12-05. Rates, thresholds and deadlines change. For the current version of this skill, its official sources and the named accountant (if any) who stands behind it, call `get_skill` with slug `no-capital-gains` on the OpenAccountants connector (https://www.openaccountants.com/connect), or read https://www.openaccountants.com/skills/no-capital-gains. If neither is available, confirm every figure against the official source pages cited above before relying on it.

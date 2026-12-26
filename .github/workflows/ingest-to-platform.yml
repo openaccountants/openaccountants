@@ -10,8 +10,11 @@ on:
   workflow_dispatch:
     inputs:
       since_sha:
-        description: "Last commit whose skills reached the platform"
-        required: true
+        description: "Last delivered commit (required unless only_path is set)"
+        required: false
+      only_path:
+        description: "Recover exactly one existing skills/.../*.md at current main, without the shared work list"
+        required: false
   schedule:
     - cron: "17 6 * * *"
 
@@ -47,6 +50,7 @@ jobs:
         env:
           PLATFORM_INGEST_SECRET: ${{ secrets.PLATFORM_INGEST_SECRET }}
           SINCE_SHA: ${{ github.event.before || inputs.since_sha }}
+          ONLY_PATH: ${{ inputs.only_path }}
           DELIVERY_EVENT: ${{ github.event_name }}
           GH_TOKEN: ${{ github.token }}
           PLATFORM_GITHUB_RUN_TOKEN: ${{ github.token }}
@@ -55,6 +59,16 @@ jobs:
           HEAD_SHA="$(git rev-parse HEAD)"
           if [ "${DELIVERY_EVENT:-}" = "schedule" ]; then
             python3 scripts/deliver-to-platform.py --lookback-days 7 --head "$HEAD_SHA" --batch-size 5 --work-list --send
+          elif [ "${DELIVERY_EVENT:-}" = "workflow_dispatch" ] && [ -n "${ONLY_PATH:-}" ]; then
+            if [ -n "${SINCE_SHA:-}" ]; then
+              echo "Choose only_path or since_sha, not both." >&2
+              exit 1
+            fi
+            python3 scripts/deliver-to-platform.py --only-path "$ONLY_PATH" --send
           else
+            if [ -z "${SINCE_SHA:-}" ]; then
+              echo "since_sha is required unless manual only_path is set." >&2
+              exit 1
+            fi
             python3 scripts/deliver-to-platform.py --since "$SINCE_SHA" --head "$HEAD_SHA" --batch-size 5 --work-list --send
           fi

@@ -8,21 +8,28 @@
 1. `foundation.md`
 2. `intake.md`
 3. `README.md`
-4. `lu-corporate-tax.md`
-5. `lu-cross-border.md`
-6. `lu-transfer-pricing.md`
-7. `luxembourg-income-tax.md`
-8. `luxembourg-payroll.md`
-9. `luxembourg-social-contributions.md`
-10. `luxembourg-tax-optimization.md`
-11. `luxembourg-vat-return.md`
-12. `eu-vat-base.md`
-13. `eu-vat-directive.md`
-14. `payroll-workflow-base.md`
-15. `transfer-pricing-workflow-base.md`
-16. `workflow-base.md`
-17. `income-tax-workflow-base.md`
-18. `social-contributions-workflow-base.md`
+4. `lu-company-formation.md`
+5. `lu-corporate-tax.md`
+6. `lu-cross-border.md`
+7. `lu-transfer-pricing.md`
+8. `luxembourg-bookkeeping.md`
+9. `luxembourg-business-grants.md`
+10. `luxembourg-form-100.md`
+11. `luxembourg-income-tax.md`
+12. `luxembourg-payroll.md`
+13. `luxembourg-self-employed-profit.md`
+14. `luxembourg-social-contributions.md`
+15. `luxembourg-tax-optimization.md`
+16. `luxembourg-vat-return.md`
+17. `eu-vat-base.md`
+18. `eu-vat-directive.md`
+19. `bookkeeping-workflow-base.md`
+20. `payroll-workflow-base.md`
+21. `company-formation-workflow-base.md`
+22. `transfer-pricing-workflow-base.md`
+23. `workflow-base.md`
+24. `income-tax-workflow-base.md`
+25. `social-contributions-workflow-base.md`
 
 ## How to use
 

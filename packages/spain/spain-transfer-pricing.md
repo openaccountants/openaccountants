@@ -1,10 +1,10 @@
 ---
 name: spain-transfer-pricing
 description: Use this Guide for Spanish common-territory transfer pricing in tax periods beginning in 2026. It covers related-party identification, arm's-length valuation, group and taxpayer documentation, the separate Modelo 232 disclosure tests, private country-by-country reporting on Modelo 231, advance pricing agreements, and documentation penalties. Apply it to Spanish corporate taxpayers and the Spanish permanent establishments identified in the cited rules. Trigger phrases include operaciones vinculadas, precios de transferencia, master file, local file, Modelo 232, Modelo 231, professional shareholder remuneration and intercompany services. Obtain the ownership chart, transaction ledger, turnover and group reporting arrangements first. Documentation exemptions do not remove market-value pricing or automatically exempt information returns. Foral taxes and public corporate-reporting obligations need separate territorial or accounting analysis.
-version: 1.3
+version: 1.4
 jurisdiction: ES
 tax_year: 2026
-last_updated: 2026-11-14
+last_updated: 2026-11-30
 depends_on:
   - transfer-pricing-workflow-base
 category: transfer-pricing
@@ -14,9 +14,9 @@ domain: transfer-pricing
 type: situation-rules
 ---
 
-# Spain transfer pricing v1.3
+# Spain transfer pricing v1.4
 
-Tax periods beginning in 2026. Common-territory corporate tax rules, checked against the official texts on 25 October 2026. Independent pack review is pending; no accountant has signed off this revision.
+Tax periods beginning in 2026. Common-territory corporate tax rules. Completed exact-clause proof read on 28 October 2026 is reused; the missing conditions and bounded historical destinations below were checked on 30 November. Independent pack review is pending; no accountant has signed off this revision.
 
 > **General reference only.** Prepare a valuation working paper and filing checklist for a qualified Spanish reviewer. This Guide does not determine a position for an unidentified taxpayer.
 
@@ -44,6 +44,8 @@ This Guide applies the state common-territory regime. Confirm whether a Basque o
 
 Equality matters. EUR 250,000 exactly satisfies the counterparty documentation exemption and does not trigger the ordinary disclosure test. EUR 100,000 exactly and 50% exactly do not trigger their respective disclosure tests. **EUR 45 million exactly is outside the below-EUR-45-million simplifications.** Test the other filing limbs even if one is not met.
 
+**Measure turnover before testing the file threshold.** The EUR 45 million documentation tests use the net-turnover definition in [LIS art. 101](https://www.boe.es/buscar/act.php?id=BOE-A-2014-12328#a101): use the immediately preceding tax period, the first actual-activity period for a new entity, and annualise a short preceding period or short activity. Aggregate the art. 42 control group, regardless of residence or consolidation accounts, with the accounting eliminations/incorporations; the specified individual/family control through the second degree also aggregates. Do not substitute one company's turnover for that required group amount. The separate art. 101 status needed for the standard document is not earned merely by being below EUR 45 million: test its own eligibility and continuation provisions.
+
 ## The base
 
 1. **Build the transaction register.** Identify every counterparty, relationship, residence, contract, income or payment, transaction type, booked consideration and market-value consideration. Aggregate all relevant transactions with the same counterparty for the EUR 250,000 tests; that exemption is not a separate EUR 250,000 allowance for every type (LIS arts. 18.2–18.3).
@@ -58,7 +60,7 @@ Equality matters. EUR 250,000 exactly satisfies the counterparty documentation e
 
 The special valuation rule is an option, not a compulsory salary. If its conditions fail, use the supported general arm's-length methods above rather than automatically assessing the shareholder at the failed threshold (LIS arts. 18.4/18.6). Separate full-year control: a company with EUR 100,000 total revenue, EUR 80,000 professional revenue, adequate resources and EUR 80,000 result before professional remuneration pays two professional shareholders EUR 36,000 each under evidenced written contribution criteria. Professional revenue is 80%, above 75%; aggregate remuneration of EUR 72,000 exceeds the 75% result minimum of EUR 60,000; each reaches the derived EUR 36,000 individual minimum. If one instead receives EUR 35,999.99, that person fails the individual limb even though aggregate remuneration still exceeds EUR 60,000; the other person's qualifying treatment is not automatically lost. The second executable block also recomputes this separate variant; it does not change the Modelo 232 scenario.
 
-Documentation exemptions also cover the qualifying fiscal-consolidation, AIE/UTE and public-offer transactions in LIS art. 18.3.a–c and RIS art. 13.3. The statutory UTE exception must be tested. Do not extend an exemption merely because two entities prepare consolidated accounts.
+Documentation exemptions also cover the qualifying fiscal-consolidation, AIE/UTE and public-offer transactions in LIS art. 18.3.a–c and RIS art. 13.3. The statutory UTE exception must be tested: UTEs or analogous arrangements using LIS art. 22 still require the documentation. Do not extend an exemption merely because two entities prepare consolidated accounts.
 
 ## Deadlines and filing
 
@@ -73,7 +75,7 @@ For Modelo 232, test the counterparty, specific-type and turnover limbs separate
 
 For private CbCR, the threshold alone does not make every subsidiary the reporting entity. A Spanish ultimate parent reports. A Spanish subsidiary or permanent establishment of a foreign-parent group reports under the absence-of-equivalent-parent-obligation, absent exchange agreement or notified systemic-failure conditions in RIS art. 13.1, subject to the EU designated-entity and qualifying surrogate exceptions. Record who files, the exchange arrangements and any parent refusal to supply information. If required information is refused, file the available information and notify AEAT as that article requires. The report aggregates revenues, profits, taxes, capital and retained earnings, employees, tangible assets and entity activities by jurisdiction (RIS art. 14; order art. 2). Private CbCR is separate from public corporate-reporting requirements.
 
-An APA application includes an arm's-length proposal. Foreign authorities can participate; older periods can be covered only within the unexpired assessment and no-final-assessment conditions in LIS art. 18.9. Follow the application, review, modification, extension and annual compliance requirements in [RIS arts. 21–30](https://www.boe.es/buscar/act.php?id=BOE-A-2015-7771#a21). Do not assume that an application has approved the proposed method.
+An APA application includes an arm's-length proposal. Foreign authorities can participate; older periods can be covered only within the unexpired assessment and no-final-assessment conditions in LIS art. 18.9. Follow the application, review, modification, extension and annual compliance requirements in [RIS arts. 21–30](https://www.boe.es/buscar/act.php?id=BOE-A-2015-7771#a21). An application does not approve the proposed method. RIS art. 25 gives a six-month procedure with possible deemed rejection, not deemed approval; the approved proposal binds both administration and taxpayer, subject to verification of the actual facts and correct application. The annual application report accompanies the relevant income-tax return; where foreign administrations signed the agreement, the annual documentation follows that agreement (art. 28).
 
 ## Penalties and interest
 
@@ -87,7 +89,7 @@ An APA application includes an arm's-length proposal. Foreign authorities can pa
 | Incorrect information return: monetary data | Up to 2% of affected operations, minimum EUR 500; art. 199.5 sets the affected-proportion bands at over 10%, 25%, 50% and 75%, with respective rates 0.5%, 1%, 1.5% and 2% | [LGT art. 199.5](https://www.boe.es/buscar/act.php?id=BOE-A-2003-23186#a199) |
 | Tax overdue after an adjustment | Interest on unpaid tax for the applicable delay, using each period's rate. AEAT documents 4.0625% for 2026 under the continued budget, until a new budget rate takes effect | [LGT art. 26](https://www.boe.es/buscar/act.php?id=BOE-A-2003-23186#a26); [AEAT, 2026 interest calculation](https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c18-cuota-liquida-resultante-autoliquidacion/incremento-cuotas-liquidas-estatal-autonomica/calculo-intereses-demora/reglas-calculo.html) |
 
-Classify the offence before computing a penalty. The specific documentation penalty is not the ordinary Modelo 232 return penalty; incorrect and late returns have different rules. RIS arts. 15.3 and 16.6 define the documentation data items and sets. LIS art. 18.13.3 protects the specified tax-adjustment bases from listed LGT penalties where the required specific documentation was complied with; this is not an immunity for a false return. Art. 18.13.4 preserves obstruction penalties and directs the stated reductions to LGT arts. 188.1.b and 188.3. Check those conditions and the repeat-offence increase in LGT art. 199.6 before finalising the sanction.
+Classify the offence before computing a penalty. The old blanket 20% adjustment penalty for every non-cooperative-jurisdiction transaction is not an established rule here; a case-specific sanction based on that historical assertion is NON-USABLE. Check this point with one of our partner accountants. The specific documentation penalty is not the ordinary Modelo 232 return penalty; incorrect and late returns have different rules. RIS arts. 15.3 and 16.6 define the documentation data items and sets. LIS art. 18.13.3 protects the specified tax-adjustment bases from listed LGT penalties where the required specific documentation was complied with; this is not an immunity for a false return. Art. 18.13.4 preserves obstruction penalties and directs the stated reductions to LGT arts. 188.1.b and 188.3. Check those conditions and the repeat-offence increase in LGT art. 199.6 before finalising the sanction.
 
 ### Provincial model232: information duty is separate from the valuation file
 
@@ -181,6 +183,18 @@ expected:
   professional_below_headroom_variant: -0.01
 ```
 
+## Historical topics and specific limits
+
+The earlier Guide covered tax year **2025**; it did not supply a separate numerical taxpayer example. Its core documentation, five valuation methods, information returns, CbCR and APA topics remain above under the stated **2026** scope. No 2025 case has been relabelled as 2026. The old per-transaction-type EUR 250,000 documentation allowance, blanket classification of professional services as specific transactions, CUP preference and conflation of late/incorrect-return penalties were corrected by the operative provisions above.
+
+The historical **5%** low-value-service benchmark is not a proven Spanish deemed margin in these selected sources. Use the evidenced general method and benefit/allocation test; a claim based only on that benchmark is NON-USABLE. The earlier blanket assertion that no other Spanish safe harbours, norms or deemed margins exist is also not established by these selected reads. Likewise, the historical categorical secret-comparables prohibition and fee-free APA assertion are not established here. Those specific positions are NON-USABLE. Check this point with one of our partner accountants. The old “Spanish” documentation-language label also lacks a responsive quotation here: an actual language or translation requirement inferred only from that label is NON-USABLE. Check this point with one of our partner accountants. This does not prevent the ordinary valuation or APA procedures above.
+
+The earlier “historically lengthy but improving” processing statement is not an operative timetable; use the six-month APA provision above. Its **2024** audit/Pillar Two news, **FY2025** expected public-CbCR claim, **2022** model-update news and ongoing Amount B monitoring do not establish a current filing position. A specific entitlement or obligation inferred only from those historical news claims is NON-USABLE. Check this point with one of our partner accountants. Private Modelo 231 remains separately usable above; public corporate CbCR and minimum-tax analysis require their own applicable law.
+
+The historic corporate-return topic remains separate from Modelo 232. [LIS art. 124.1](https://www.boe.es/buscar/act.php?id=BOE-A-2014-12328#a124) uses the 25 calendar days following six months after period end, with its special rule if the filing form has not been determined at the start of that window. The old calendar-year labels **25 July** and **30 November** were unadjusted illustrations, not a verified working-day calendar for every filing year. The current 2026 Modelo 232 example remains **November 2027**; obtain the competent administration's applicable operational calendar before using a particular last day. An actual deadline inferred solely from those old calendar labels is NON-USABLE. Check this point with one of our partner accountants.
+
+Bookkeeping records support the file and financial reconciliation; the income-tax adjustment remains in the corporate computation. Neither an old VAT/customs cross-reference nor the income-tax valuation itself establishes a customs or VAT outcome; apply art. 18.14's separate-tax rule. Unknown treaty relief, special foral circumstances outside the supplied methods, actual current filing codes/portal availability beyond the cited legal routes, and professional-shareholder part-year/apportionment or an unestablished numerical administrative ruling are NON-USABLE here. Check this point with one of our partner accountants. The reasoned full-calendar-year IPREM calculation and its original control facts above are retained with their stated limits.
+
 ## Ask the client first
 
 1. Which tax period, tax residence, common/foral territory and taxpayer type apply?
@@ -192,17 +206,19 @@ expected:
 
 ## Sources
 
+Read dates below follow the retained exact source-quotation records. Selected missing-condition contexts in LIS arts. 18/101/124, LGT art. 199.6, RIS arts. 13–16/25/28–30, the Modelo 232 order and the cached Spanish Gipuzkoa column were read on 30 November; existing quotations keep their original dates. Current BOE art. 18 retains its 22 September 2015 amendment despite the whole Act's later update; the RIS current consolidation remains dated 31 January 2024. This is an applicability check, not a new whole-source audit. The linked Gipuzkoa FAQ is supplementary and is not claimed as a new completed read.
+
 | Official source | Provisions used | Read on |
 |---|---|---|
-| [Ley 27/2014, consolidated corporate tax law](https://www.boe.es/buscar/act.php?id=BOE-A-2014-12328) | Arts. 18–20, 101: relationships, valuation, documentation, adjustments, APAs and penalties | 2026-10-25 |
-| [RD 634/2015, corporate tax regulations](https://www.boe.es/buscar/act.php?id=BOE-A-2015-7771) | Arts. 13–18, 20–30, 37: documentation, private CbCR, valuation and procedures | 2026-10-25 |
-| [Orden HFP/816/2017, Modelo 232](https://www.boe.es/buscar/doc.php?id=BOE-A-2017-10042) | Arts. 2–5: independent reporting tests, contents and filing month | 2026-10-25 |
-| [Orden HFP/1978/2016, Modelo 231](https://www.boe.es/buscar/doc.php?id=BOE-A-2016-12484) | Arts. 2–4: private CbCR contents, deadline and electronic filing | 2026-10-25 |
-| [Ley 58/2003, General Tax Law](https://www.boe.es/buscar/act.php?id=BOE-A-2003-23186) | Arts. 26, 188, 198–199: interest, reductions and information-return penalties | 2026-10-25 |
-| [AEAT, interest calculation](https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c18-cuota-liquida-resultante-autoliquidacion/incremento-cuotas-liquidas-estatal-autonomica/calculo-intereses-demora/reglas-calculo.html) | Explicit 2026 rate under the continued budget; page concerns the 2025 return filed in 2026 | 2026-10-25 |
-|[Bizkaia OF1047/2018](https://www.bizkaia.eus/lehendakaritza/Bao_bob/2018/06/20/I-614_cas.pdf?hash=2b88ef4ffa0b9176fffed62d97b059cb) |Confirmed provincial232 trigger/aggregation/electronic filing method |2026-10-27 |
-|[Bizkaia OF387/2023](https://www.bizkaia.eus/lehendakaritza/Bao_bob/2023/10/10/I-1187_cas.pdf) |Confirmed provincial232 trigger/aggregation/electronic filing method |2026-10-27 |
-|[Álava OF381/2018](https://www.araba.eus/botha/Boletines/2018/076/2018_076_02511_C.pdf) |Confirmed provincial232 trigger/aggregation/electronic filing method |2026-10-27 |
-|[Gipuzkoa OF444/2018](https://egoitza.gipuzkoa.eus/gao-bog/castell/bog/2018/09/20/c1806246.pdf) |Confirmed provincial232 trigger/aggregation/electronic filing method |2026-10-27 |
-| [Law 31/2022, DA 90(c)/(d)](https://www.boe.es/buscar/act.php?id=BOE-A-2022-22128), [RDL 3/2004, art. 2.3](https://www.boe.es/buscar/act.php?id=BOE-A-2004-12010), [SEPE current 2026 amounts](https://www.sepe.es/HomeSepe/prestaciones-desempleo/Cuantias-anuales.html) | Annual IPREM of EUR 7,200, the conditional EUR 8,400 for substituted SMI references, and the full-year direct-IPREM statutory construction; not a numerical administrative ruling | 2026-10-27 |
-Not yet confirmed: special foral documentation circumstances outside the ordinary four-territory methods in [foral corporate tax](es-foral-corporate-tax.md#cross-border-points); professional-shareholder part-year/apportionment treatment and any directly responsive numerical administrative interpretation beyond the full-year statutory construction above; public corporate CbCR reporting and case-specific treaty relief. These are not represented as confirmed computations here. Independent whole-pack review is pending.
+| [Ley 27/2014, consolidated corporate tax law](https://www.boe.es/buscar/act.php?id=BOE-A-2014-12328) | Arts. 18–20, 101: relationships, valuation, documentation, adjustments, APAs and penalties | 2026-10-28 |
+| [RD 634/2015, corporate tax regulations](https://www.boe.es/buscar/act.php?id=BOE-A-2015-7771) | Arts. 13–18, 20–30, 37: documentation, private CbCR, valuation and procedures | 2026-10-28 |
+| [Orden HFP/816/2017, Modelo 232](https://www.boe.es/buscar/doc.php?id=BOE-A-2017-10042) | Arts. 2–5: independent reporting tests, contents and filing month | 2026-10-28 |
+| [Orden HFP/1978/2016, Modelo 231](https://www.boe.es/buscar/doc.php?id=BOE-A-2016-12484) | Arts. 2–4: private CbCR contents, deadline and electronic filing | 2026-10-28 |
+| [Ley 58/2003, General Tax Law](https://www.boe.es/buscar/act.php?id=BOE-A-2003-23186) | Arts. 26, 188, 198–199: interest, reductions and information-return penalties | 2026-10-28 |
+| [AEAT, interest calculation](https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c18-cuota-liquida-resultante-autoliquidacion/incremento-cuotas-liquidas-estatal-autonomica/calculo-intereses-demora/reglas-calculo.html) | Explicit 2026 rate under the continued budget; page concerns the 2025 return filed in 2026 | 2026-10-28 |
+|[Bizkaia OF1047/2018](https://www.bizkaia.eus/lehendakaritza/Bao_bob/2018/06/20/I-614_cas.pdf?hash=2b88ef4ffa0b9176fffed62d97b059cb) |Confirmed provincial232 trigger/aggregation/electronic filing method |2026-10-28 |
+|[Bizkaia OF387/2023](https://www.bizkaia.eus/lehendakaritza/Bao_bob/2023/10/10/I-1187_cas.pdf) |Confirmed provincial232 trigger/aggregation/electronic filing method |2026-10-28 |
+|[Álava OF381/2018](https://www.araba.eus/botha/Boletines/2018/076/2018_076_02511_C.pdf) |Confirmed provincial232 trigger/aggregation/electronic filing method |2026-10-28 |
+|[Gipuzkoa OF444/2018](https://egoitza.gipuzkoa.eus/gao-bog/castell/bog/2018/09/20/c1806246.pdf) |Confirmed provincial232 trigger/aggregation/electronic filing method |2026-10-28 |
+| [Law 31/2022, DA 90(c)/(d)](https://www.boe.es/buscar/act.php?id=BOE-A-2022-22128), [RDL 3/2004, art. 2.3](https://www.boe.es/buscar/act.php?id=BOE-A-2004-12010), [SEPE current 2026 amounts](https://www.sepe.es/HomeSepe/prestaciones-desempleo/Cuantias-anuales.html) | Annual IPREM of EUR 7,200, the conditional EUR 8,400 for substituted SMI references, and the full-year direct-IPREM statutory construction; not a numerical administrative ruling | 2026-10-28 |
+**Not yet confirmed:** special foral documentation circumstances outside the ordinary four-territory methods in [foral corporate tax](es-foral-corporate-tax.md#cross-border-points); professional-shareholder part-year/apportionment treatment and any directly responsive numerical administrative interpretation beyond the full-year statutory construction above; public corporate CbCR reporting and case-specific treaty relief. These specific outcomes are NON-USABLE here. Check this point with one of our partner accountants. Independent review of this revision is pending.

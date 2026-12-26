@@ -1,10 +1,10 @@
 ---
 name: leaving-germany-exit-tax
-version: 1.0
+version: 1.1
 description: "German exit tax (Wegzugsteuer, Wegzugsbesteuerung, section 6 AStG) when a shareholder leaves Germany, for example a GmbH owner moving to Dubai: who it covers, the shareholding test, the triggers, how the deemed gain is taxed, seven yearly instalments, coming back, reporting after leaving, and the extended limited tax liability under section 2 AStG after a move to a low-tax country such as the UAE."
 jurisdiction: DE
 tax_year: 2026
-last_updated: 2026-11-14
+last_updated: 2026-11-30
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
 domain: cross-border
@@ -15,7 +15,7 @@ type: situation-rules
 
 ## Scope
 
-Figures are for tax year 2026. This Guide covers the German side only: the exit tax on company shares under § 6 of the Foreign Tax Act (Außensteuergesetz, AStG) and the extended limited tax liability under § 2 AStG that can follow a move to a low-tax country. It reads the current consolidated text on gesetze-im-internet.de, which applies to income tax from the 2022 assessment year onwards (§ 21(1) AStG). Departures before 1 January 2022 follow the old wording of § 6 (§ 21(3) AStG) and are out of scope. This is a working paper for review, not a filed return.
+Figures are for tax year 2026. This Guide covers the German side only: the exit tax on company shares under § 6 of the Foreign Tax Act (Außensteuergesetz, AStG) and the extended limited tax liability under § 2 AStG that can follow a move to a low-tax country. It reads the current consolidated text on gesetze-im-internet.de, whose general income-tax application starts with the 2022 assessment year, subject to the specific transition provisions (§ 21(1) AStG). Events before 1 January 2022 continue under the old wording of § 6, subject to the modifications in § 21(3) AStG, and are out of scope. This is a working paper for review, not a filed return.
 
 The rules of the arrival country must be checked separately. For a move to the United Arab Emirates, see `ae-tax-residency`. For a move to Switzerland, use `germany-to-switzerland-cross-border-tax`, which covers the Swiss side and the German rules for commuters and weekly stayers; this Guide stops at its edge. For a German sale of shares while still resident, see `de-capital-gains`. For a comparison of exit taxes in several countries, see `exit-taxes-when-a-family-moves`. For general German tax planning, see `germany-tax-optimization`.
 
@@ -26,18 +26,18 @@ The rules of the arrival country must be checked separately. For a move to the U
 - Which country are you moving to, and on what date will you give up your German home and habitual abode?
 - Will you keep German income, a German home, a German business or the shares in a German company after you leave?
 - Might you come back to Germany within seven years, and will the company pay dividends or return capital in the meantime?
-- Are you a German citizen?
+- Are you a German citizen, and were you fully taxable as a German for at least five of the ten years before full tax liability ended?
 
 ## The method, step by step
 
-1. Test the shares. § 6 AStG refers to shares within § 17(1) sentence 1 EStG. Test the holder's own direct or indirect minimum participation within the last five years, and the recent free-acquisition/predecessor exception below. This uses the combined-source reading of § 6(1) AStG with § 17(1) sentence 4 EStG described under "Which shares". The test concerns the company's capital, so shares in a German GmbH and in a foreign company both count. See [§ 17 EStG](https://www.gesetze-im-internet.de/estg/__17.html).
+1. Test the shares. § 6 AStG refers to shares within § 17(1) sentence 1 EStG. Test the holder's own direct or indirect minimum participation within the last five years, and the recent free-acquisition/predecessor exception below. This uses the combined-source reading of § 6(1) AStG with § 17(1) sentence 4 EStG described under "Which shares". The test concerns the company's capital. It covers a German GmbH and a foreign company comparable with a German AG or GmbH; foreign legal form alone does not establish that comparability. See [§ 17 EStG](https://www.gesetze-im-internet.de/estg/__17.html).
 2. Test the person. § 6 applies only to a natural person who was fully taxable in Germany (unbeschränkt steuerpflichtig under § 1(1) EStG) for at least seven years in total within the twelve years before the triggering event. For shares received free of charge (gift or inheritance), the periods of the giver count too, and overlapping periods count once. See [§ 6(2) AStG](https://www.gesetze-im-internet.de/astg/__6.html).
 3. Identify the trigger and its date. There are three triggers in § 6(1) AStG: the end of full tax liability because the person gives up the German residence or habitual abode (taxed at the moment liability ends); a free transfer of the shares to a person who is not fully taxable in Germany (taxed at the moment of transfer); and any other exclusion or restriction of Germany's right to tax the gain on the shares (taxed immediately before that happens). See [§ 6(1) AStG](https://www.gesetze-im-internet.de/astg/__6.html).
 4. Compute the deemed gain. The trigger counts as a sale of the shares at their fair market value (gemeiner Wert). The gain is that value less sale costs less acquisition cost (§ 17(2) EStG), and it is business income (§ 17(1) EStG). Apply the partial-income method: the exempt share in the § 3 table below (§ 3 no. 40 letter c EStG); sale costs and the acquisition cost just used to compute the gain are themselves deductible only at the share in the § 3c table below, because § 3c(2) EStG's second half-sentence extends the same limit to acquisition cost taken into account in determining income. Then apply the § 17(3) allowance, which is scaled to the share sold and shrinks as the gain grows. See [§ 17 EStG](https://www.gesetze-im-internet.de/estg/__17.html), [§ 3 EStG](https://www.gesetze-im-internet.de/estg/__3.html) and [§ 3c EStG](https://www.gesetze-im-internet.de/estg/__3c.html).
 5. Decide on instalments. On application, the tax on the deemed gain can be paid in seven equal yearly instalments, without interest, normally only against security. See [§ 6(4) AStG](https://www.gesetze-im-internet.de/astg/__6.html).
 6. If the move may be temporary, test the return rule. The tax lapses if the person becomes fully taxable again within seven years and the conditions in "Coming back" below are met. See [§ 6(3) AStG](https://www.gesetze-im-internet.de/astg/__6.html).
 7. Diary the reporting duties after leaving: an electronic notice within one month of any event that makes the remaining tax due, and a yearly confirmation of address and ownership by 31 July. See [§ 6(5) AStG](https://www.gesetze-im-internet.de/astg/__6.html).
-8. Test the extended limited tax liability for the ten years after the year of departure: a German citizen moving to a low-tax country (or to no country) while keeping substantial economic interests in Germany. See [§ 2 AStG](https://www.gesetze-im-internet.de/astg/__2.html).
+8. Test the extended limited tax liability through the end of the tenth year after the departure year: a German citizen moving to a low-tax country (or to no country) while keeping substantial economic interests in Germany. See [§ 2 AStG](https://www.gesetze-im-internet.de/astg/__2.html).
 
 ## Who and what § 6 AStG covers
 
@@ -51,7 +51,7 @@ The rules of the arrival country must be checked separately. For a move to the U
 
 **Who.** Only natural persons. The seven-year test counts years of full tax liability under § 1(1) EStG, in total, not in a row. Where the shares were received free of charge, the full tax liability of the giver (and of each earlier giver in a chain of free transfers) is added, and years in which both were fully taxable count only once. A person whose earlier exit tax lapsed because they came back is treated as covered without the seven-year test, and so is their direct or indirect successor (§ 6(2) sentence 4 AStG).
 
-**Which shares.** Shares within § 17(1) sentence 1 EStG. § 17(1) sentence 3 defines them: shares (Aktien), GmbH shares, profit participation rights (Genussscheine) and similar participations, rights to acquire such shares, and shares in a company that opted to be taxed as a corporation under § 1a KStG. Shares in a cooperative also count (§ 17(7) EStG). § 6(1) AStG applies subject to the rules of the Income Tax Act, the Corporation Tax Act and the Reorganisation Tax Act, so shares held as business assets need a separate check (see "When to refuse or refer").
+**Which shares.** Shares within § 17(1) sentence 1 EStG. § 17(1) sentence 3 defines them: shares (Aktien), GmbH shares, profit participation rights (Genussscheine) and similar participations, rights to acquire such shares, and shares in a company that opted to be taxed as a corporation under § 1a KStG. Shares in a cooperative also count (§ 17(7) EStG). For profit participation rights, the BMF guidance requires participation in liquidation proceeds; a profit-only right is insufficient. See [BMF H 17(2)](https://esth.bundesfinanzministerium.de/esth/2025/A-Einkommensteuergesetz/II-Einkommen-2-24b/8-Die-einzelnen-Einkunftsarten-13-24b/b-Gewerbebetrieb-15-17/Paragraf-17/paragraf-17.html). § 6(1) AStG applies subject to the rules of the Income Tax Act, the Corporation Tax Act and the Reorganisation Tax Act, so shares held as business assets need a separate check (see "When to refuse or refer").
 
 **Recent free acquisition: combined-source interpretation.** Read § 6(1) AStG's reference to § 17(1) sentence 1 EStG together with § 17(1) sentence 4, which expressly applies sentence 1 to the following predecessor case. If the relevant share was acquired free of charge within the five years before the deemed disposal, a holder who did not personally meet the 1% test must still be tested where the predecessor, or an earlier predecessor in a chain of free transfers, met that participation test within the relevant five-year period under sentence 1. Record the acquisition and each relevant transfer date, direct/indirect holdings and the predecessor's qualifying holding dates. A recent gift or inheritance of a 0.5% share therefore does not fail solely because the current holder never reached 1%, if the qualifying predecessor test is met. This is a separate shareholding rule from the residence-period aggregation in § 6(2) AStG; all other person, trigger and tax-chain conditions still apply.
 
@@ -81,7 +81,7 @@ The deemed sale is a sale under § 17(1) EStG, and § 17(1) sentence 1 makes tha
 |---|---|---| --- |
 | Share at which sale costs, other linked costs, and the acquisition cost used to compute the gain may be deducted (§ 3c(2) sentence 1) | 60% | "bei der Ermittlung der Einkünfte nur zu 60 Prozent abgezogen werden; Entsprechendes gilt, wenn bei der Ermittlung der Einkünfte der Wert des Betriebsvermögens oder des Anteils am Betriebsvermögen oder die Anschaffungs- oder Herstellungskosten oder der an deren Stelle tretende Wert mindernd zu berücksichtigen sind." | https://www.gesetze-im-internet.de/estg/__3c.html |
 
-The allowance in the § 17 table above is not a flat amount. It is the part of that amount that matches the share of the company being taxed, and it falls by the excess of the gain over the matching part of the taper amount, so for a large holding it is usually gone. Tax rates and the solidarity surcharge are not repeated here; see `de-einkommensteuer-freelancer` for the tariff.
+The allowance in the § 17 table above is not a flat amount. Both the EUR 9,060 maximum and the EUR 36,100 taper threshold are multiplied by the fraction of the company being taxed. Calculate the taper using the gain after the partial-income exemption and related cost restriction; the tax-free portion is excluded (BMF R 17(9)). Deduct the resulting allowance from that taxable portion. A large gain can exhaust the allowance even for a large holding. See [BMF R 17(9)](https://esth.bundesfinanzministerium.de/esth/2025/A-Einkommensteuergesetz/II-Einkommen-2-24b/8-Die-einzelnen-Einkunftsarten-13-24b/b-Gewerbebetrieb-15-17/Paragraf-17/paragraf-17.html). Tax rates and the solidarity surcharge are not repeated here; see `de-einkommensteuer-freelancer` for the tariff.
 
 ## Paying in instalments (§ 6(4) AStG)
 
@@ -90,7 +90,7 @@ The allowance in the § 17 table above is not a flat amount. It is the part of t
 - The first instalment is due within one month after the tax assessment is notified. The others are due on 31 July of each following year.
 - The instalments carry no interest.
 
-**Events that make the rest due at once.** The tax not yet paid falls due within one month after any of these:
+**Events that accelerate payment.** The tax not yet paid falls due within one month after events 1–3. For events 4–5, the statute limits acceleration to the affected extent ("soweit"); it does not automatically accelerate the entire balance:
 
 1. an instalment is not paid on time;
 2. the person does not meet the reporting duties in § 6(5) (below);
@@ -126,10 +126,10 @@ A transfer on death to a natural person does not break condition 1, if that pers
 | Applies only in years when the income caught by § 2 is in total more than | EUR 16,500 | "insgesamt beschränkt steuerpflichtigen Einkünfte mehr als 16 500 Euro betragen" | https://www.gesetze-im-internet.de/astg/__2.html |
 | Low-tax test: model taxable income of an unmarried resident of the other territory | EUR 77,000 | "die ein steuerpflichtiges Einkommen von 77 000 Euro bezieht, um mehr als ein Drittel geringer" | same |
 | Substantial interest: limited partner's share of the partnership's income, more than | 25% | "mehr als 25 Prozent der Einkünfte im Sinne des § 15 Abs. 1 Satz 1 Nr. 2" | same |
-| Substantial interest: German-source income as a share of all income, more than | 30% | "im Veranlagungszeitraum mehr als 30 Prozent ihrer sämtlichen Einkünfte betragen oder 62 000 Euro übersteigen" | same |
-| Substantial interest: German-source income exceeds | EUR 62,000 | "mehr als 30 Prozent ihrer sämtlichen Einkünfte betragen oder 62 000 Euro übersteigen" | same |
-| Substantial interest: German-source assets as a share of all assets, more than | 30% | "mehr als 30 Prozent ihres Gesamtvermögens beträgt oder 154 000 Euro übersteigt" | same |
-| Substantial interest: German-source assets exceed | EUR 154,000 | "mehr als 30 Prozent ihres Gesamtvermögens beträgt oder 154 000 Euro übersteigt" | same |
+| Substantial interest: income that would not be foreign income under § 34d EStG as a share of all income, more than | 30% | "im Veranlagungszeitraum mehr als 30 Prozent ihrer sämtlichen Einkünfte betragen oder 62 000 Euro übersteigen" | same |
+| Substantial interest: income that would not be foreign income under § 34d EStG exceeds | EUR 62,000 | "mehr als 30 Prozent ihrer sämtlichen Einkünfte betragen oder 62 000 Euro übersteigen" | same |
+| Substantial interest: assets whose yields would not be foreign income under § 34d EStG as a share of all assets, more than | 30% | "mehr als 30 Prozent ihres Gesamtvermögens beträgt oder 154 000 Euro übersteigt" | same |
+| Substantial interest: assets whose yields would not be foreign income under § 34d EStG exceed | EUR 154,000 | "mehr als 30 Prozent ihres Gesamtvermögens beträgt oder 154 000 Euro übersteigt" | same |
 
 **Who (§ 2(1) AStG).** A natural person who, in the ten years before their full tax liability ended, was fully taxable in Germany as a German (als Deutscher) for at least five years in total, AND who:
 
@@ -140,10 +140,10 @@ A person who was not German during those years is not caught by the wording.
 
 **Low tax (§ 2(2) AStG).** Either test is enough:
 
-- the foreign income tax on an unmarried resident of that territory with the taxable income in the table above is more than one third lower than German income tax on the same income; OR
+- the foreign income tax under its tariff, including tariff allowances, on an unmarried resident of that territory with the taxable income in the table above is more than one third lower than German income tax under otherwise identical conditions; OR
 - the person's foreign income tax can be cut substantially by a preferential regime compared with normal taxation.
 
-Under both tests, the person escapes the low-tax finding by proving that the taxes they pay on their total income are at least two thirds of the income tax they would owe if fully taxable in Germany.
+Under both tests, the person escapes the low-tax finding by proving that the taxes payable on their total income are at least two thirds of the income tax they would owe if fully taxable in Germany.
 
 **Substantial economic interests (§ 2(3) AStG).** Any one of these is enough:
 
@@ -151,31 +151,33 @@ Under both tests, the person escapes the low-tax finding by proving that the tax
 2. their income that would not be foreign income under § 34d EStG is, in the assessment year, more than the share of all income in the table above OR exceeds the amount in the table above;
 3. at the start of the assessment year, their assets whose yields would not be foreign income under § 34d EStG are more than the share of total assets in the table above OR exceed the amount in the table above.
 
-Interests held through a foreign company within § 5 AStG count in proportion to the holding (§ 2(4) AStG).
+For the person and substantial-interest tests, § 2(4) AStG also takes into account a foreign company’s business, holdings, income and assets in proportion to the participation, but only for a company within § 5 and a participation meeting that section’s conditions. Section 5(1) refers to income that would be taxable under §§ 7–13 if the person were fully taxable and that would not be foreign income under § 34d EStG. This is not automatic attribution from every foreign company. An actual foreign-company attribution calculation, including those conditions, is not usable from this Guide alone. Check this point with one of our partner accountants. See [§ 5 AStG](https://www.gesetze-im-internet.de/astg/__5.html).
 
 **How long.** Until ten years have passed after the end of the year in which full tax liability ended.
 
-**Which income.** Beyond normal limited tax liability, all income under § 2(1) sentence 1 first half-sentence EStG that would not be foreign income under § 34d EStG if the person were fully taxable. Income not earned through a foreign permanent establishment or a permanent representative abroad is treated as belonging to a deemed German place of management. The whole § 2 rule applies only in years when that income is in total more than the amount in the table above.
+**Which income.** Beyond normal limited tax liability, all income under § 2(1) sentence 1 first half-sentence EStG that would not be foreign income under § 34d EStG if the person were fully taxable. For applying this provision, income not earned through a foreign permanent establishment or a permanent representative active in a foreign state is attributed to a deemed domestic management permanent establishment. Apply the actual § 34d classification; the table does not mean ordinary German-source income under § 49 EStG. No particular income stream is classified here. The whole § 2 rule applies only in years when that income is in total more than the amount in the table above.
 
-**Rate and cap.** The tax rate is the rate on all the person's income worldwide, leaving out investment income taxed at the separate flat rate of § 32d(1) EStG (§ 2(5) AStG). If the person proves that § 2 leads to more German tax than they would owe if fully taxable and living only in Germany, the excess is not collected (§ 2(6) AStG).
+**Rate and cap.** The tax rate is the rate on all the person's income worldwide, leaving out investment income taxed at the separate flat rate of § 32d(1) EStG (§ 2(5) AStG). For income subject to withholding under § 50a EStG, § 50(2) EStG does not apply; § 43(5) EStG remains unaffected (§ 2(5) AStG). Under § 2(6), the person must prove that the additional tax under § 2(1) and (5) takes total domestic tax above the hypothetical tax with full German liability and sole German residence. The statutory relief for that excess is limited by the tax that would arise without § 2(1) and (5); it does not eliminate that baseline tax. A numerical cap, withholding result or treaty interaction is not usable without the complete income/source and tax facts. Check this point with one of our partner accountants.
 
 ## Worked cases
 
 ### Case 1: a GmbH owner moving to the UAE (hypothetical)
 
 
-All facts here are hypothetical. Anna is a German citizen. She has lived in Germany all her life and owns all the shares in a German GmbH, which she founded with a hypothetical capital contribution of 25,000 euros. In 2026 she gives up her German home and moves to Dubai. A valuation puts the shares at a hypothetical fair market value of 2,000,000 euros on the day she leaves.
+All facts here are hypothetical. Anna is a German citizen. She has lived in Germany all her life and owns all the shares in a German GmbH, which she founded with a hypothetical capital contribution of 25,000 euros. In 2026 she gives up her German home and moves to Dubai. A valuation puts the shares at a hypothetical fair market value of 2,000,000 euros on the day she leaves. For this model, assume that her German residence and habitual abode actually end, that the shares are privately held, that EUR 25,000 is the allowable acquisition cost, and that there are no sale costs. Also assume she meets the seven-of-twelve full-tax history and was fully taxable as a German for at least five of the prior ten years. Moving or deregistering alone does not establish the end of full tax liability.
 
 1. Shares: she holds all the capital, so the § 17 threshold in the table above is met. § 6 can apply.
 2. Person: she was fully taxable for far more than seven of the last twelve years. She is covered.
 3. Trigger: the end of her full tax liability when she gives up her German residence and habitual abode. The deemed sale happens at that moment.
 4. Deemed gain: 2,000,000 less 25,000 is a hypothetical gain of 1,975,000 euros, before sale costs. Under the partial-income method, 40% of the 2,000,000 fair market value is exempt, and the 25,000 acquisition cost is itself only 60% deductible against the taxable 60% (§ 3c(2) EStG), so, ignoring sale costs, the taxable amount before the allowance is 60% of 1,975,000, a hypothetical 1,185,000 euros. At this size the § 17(3) allowance is gone. The tax itself is computed with the normal tariff; this Guide does not compute it.
-5. Payment: she can apply for seven yearly instalments, without interest, normally against security. If she later sells the GmbH, or takes distributions above one quarter of the exit value in total, the rest falls due within one month.
+5. Payment: she can apply for seven yearly instalments, without interest, normally against security. A later sale or transfer accelerates the unpaid tax to the affected extent within one month, subject to the death-transfer exception. Distributions or capital returns above one quarter of the exit value in total also accelerate payment only to the statutory extent; they do not automatically make the whole balance due.
 6. Reporting: every year by 31 July she confirms her address and that she still owns the shares; any event that makes the tax due is reported within one month.
 7. Return: if her absence is only temporary and she becomes fully taxable again within seven years (extendable on application by up to five more), and the three conditions in "Coming back" hold, the tax lapses.
-8. Extended limited tax liability: as a German citizen with at least five years of full tax liability in the last ten, who still owns a § 17 shareholding in a German GmbH, she meets § 2(3) no. 1 at the start of each year she keeps the shares. Whether the UAE is a low-tax territory is tested under § 2(2); see `ae-tax-residency` for the UAE side. If both hold, her income that would not be foreign income under § 34d EStG is taxed under § 2 for the ten years after 2026, in each year it is in total above the § 2 threshold in the table above.
+8. Extended limited tax liability: as a German citizen with at least five years of full tax liability in the last ten, who still owns a § 17 shareholding in a German GmbH, she meets § 2(3) no. 1 at the start of each year she keeps the shares. Whether the UAE is a low-tax territory is tested under § 2(2); see `ae-tax-residency` for the UAE side. If both hold, her income that would not be foreign income under § 34d EStG is within the § 2 test through 31 December 2036, in each assessment year in which it is in total above the § 2 threshold in the table above. This end date does not exclude a potentially relevant post-exit period in 2026. Her actual low-tax finding, income classification and resulting bill remain conditional on those facts; no UAE tax or treaty result is assumed.
 
 ### Checks CI recomputes
+
+For a 100% holding with a EUR 40,000 raw gain, the taxable portion is EUR 24,000, below the EUR 36,100 taper threshold; the full EUR 9,060 allowance leaves EUR 14,940. The separate EUR 100,000 price/EUR 60,000 cost check stops at the partial-income gain before any allowance.
 
 ```oa-check
 name: DE exit tax 2026, Case 1 Anna, taxable deemed gain under the partial-income method
@@ -201,12 +203,14 @@ name: DE § 17(3) allowance, 100% holding, gain EUR 40,000
 inputs:
   gain: 40000
 steps:
-  - reduction: max(0, gain - 36100)
+  - taxable_before_allowance: pct(gain, 60)
+  - reduction: max(0, taxable_before_allowance - 36100)
   - allowance: max(0, 9060 - reduction)
-  - taxable: gain - allowance
+  - taxable: taxable_before_allowance - allowance
 expected:
-  allowance: 5160.00
-  taxable: 34840.00
+  taxable_before_allowance: 24000.00
+  allowance: 9060.00
+  taxable: 14940.00
 ```
 
 ```oa-check
@@ -224,14 +228,16 @@ expected:
 
 ## When to refuse or refer
 
-- Departures or transfers before 1 January 2022: the old wording of § 6 applies (§ 21(3) AStG). Refer.
+For any outcome below that is outside the model or lacks the necessary facts, no filing answer is usable from this Guide alone. Check this point with one of our partner accountants.
+
+- Events before 1 January 2022: the old wording of § 6 continues, subject to the modifications in § 21(3) AStG. This Guide does not calculate those cases. Check this point with one of our partner accountants.
 - Shares held as business assets, shares received in a reorganisation (§ 17(6) EStG), or a company moving its seat or management abroad (§ 17(5) EStG): other rules apply first. Refer.
 - The third trigger (Germany's taxing right restricted without a move, for example through a tax treaty): the page states the rule but not when a treaty restricts it. Refer to an adviser who can read the treaty.
 - Valuation of the shares at fair market value: this Guide gives no valuation method. Refer.
 - The arrival country's tax: not covered here. For the UAE see `ae-tax-residency`; for Switzerland see `germany-to-switzerland-cross-border-tax`.
 - Inheritance and gift tax after leaving, and trade tax: not covered.
 - Do not state a combined or effective rate. No allowed page prints one.
-- Whether the § 3 no. 40 exemption and the § 17(3) allowance apply to a § 6 AStG deemed gain rests on § 6(1)'s own wording treating the trigger as a sale "im Sinne des § 17 Absatz 1 Satz 1" EStG; no AStG or EStG page states the chain in one sentence. Confirm before relying on it for a large gain.
+- The partial-income calculation follows the statutory chain: § 6(1) AStG deems a disposal within § 17(1) sentence 1 EStG; § 3 no. 40(c) exempts part of the price or fair value within § 17(2), § 3c(2) restricts related deductions, and § 17(3), read with BMF R 17(9), supplies the allowance. This proves the model calculation, not the actual valuation, acquisition-cost history, foreign legal-form classification or effective tax bill. Those fact-dependent outcomes are not usable without their evidence. Check this point with one of our partner accountants.
 
 ## Sources
 
@@ -243,7 +249,10 @@ expected:
 | Read for § 17(1) 1% test and predecessor rule, § 17(2) gain, § 17(3) EUR 9,060 allowance and EUR 36,100 taper | https://www.gesetze-im-internet.de/estg/__17.html | 2026-11-14 |
 | Read for § 3 no. 40 letter c, 40% exempt | https://www.gesetze-im-internet.de/estg/__3.html | 2026-11-14 |
 | Read for § 3c(2), 60% deduction of costs and acquisition cost | https://www.gesetze-im-internet.de/estg/__3c.html | 2026-11-14 |
+| Additional read: § 2(1)–(6) and § 21(1), (3), (7); § 6(1), (2), (4), (5) targeted check | https://www.gesetze-im-internet.de/astg/__2.html ; https://www.gesetze-im-internet.de/astg/__21.html ; https://www.gesetze-im-internet.de/astg/__6.html | 2026-11-30 |
+| Additional read: § 17 and BMF R 17(9), H 17(2), R 17(1); allowance ordering, foreign companies, participation rights and business-asset boundary | https://www.gesetze-im-internet.de/estg/__17.html ; https://esth.bundesfinanzministerium.de/esth/2025/A-Einkommensteuergesetz/II-Einkommen-2-24b/8-Die-einzelnen-Einkunftsarten-13-24b/b-Gewerbebetrieb-15-17/Paragraf-17/paragraf-17.html | 2026-11-30 |
+| Additional read: § 5(1) conditional foreign-company attribution | https://www.gesetze-im-internet.de/astg/__5.html | 2026-11-30 |
 
 Selected § 6(1) to (2) AStG and § 17(1) EStG clauses were also read on 2026-10-29 for the predecessor share test; the combined-source interpretation is labelled above.
 
-Not yet confirmed: whether the § 3 no. 40 exemption and the § 17(3) allowance reach a § 6 AStG deemed gain is read from the wording chain, not from a BMF letter stating it in one sentence; no valuation method for fair market value is given.
+Not yet confirmed: the actual fair-market valuation, foreign-company attribution, source classification, treaty outcomes and complete personal bill for a particular taxpayer. These are non-usable outcomes pending the necessary facts and specialist analysis. The statutory calculation chain and allowance ordering are supported above; no valuation method or universal effective rate is supplied. Check this point with one of our partner accountants.
