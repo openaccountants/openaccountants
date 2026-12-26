@@ -18,7 +18,6 @@ domain: tax
 tax_year: 2026
 tier: 2
 last_updated: 2026-12-26
-status: needs_sources
 version: 1.4
 type: filing-howto
 depends_on:
