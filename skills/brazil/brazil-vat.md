@@ -15,7 +15,6 @@ version: 3.4
 jurisdiction: BR
 tax_year: 2026
 last_updated: 2026-12-26
-status: needs_sources
 category: international
 type: situation-rules
 domain: tax
