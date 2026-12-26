@@ -42,9 +42,12 @@ from html.parser import HTMLParser
 LINK_RE = re.compile(r"https?://(?:[^\s()|>\"\]]|\([^\s()|>\"\]]*\))+")
 # Identifiers that look like numbers but are not figures (statute and form numbers).
 IDENT_RE = re.compile(
-    r"(?i)\b(section|sec\.|§|art\.|article|rcw|a\.r\.s\.|ilcs|mcl|g\.s\.|r\.c\.|k\.s\.a\.|n\.d\.c\.c\.|nrs|cite=|"
+    r"(?i)\b(?:"
+    r"(?:arts?\.|articles?)\s*[\d.\-:()a-z\u2013]+(?:,(?![\d.\-:()a-z\u2013]*\s*%)[\d.\-:()a-z\u2013]+)*"
+    r"|(?:section|sec\.|§|rcw|a\.r\.s\.|ilcs|mcl|g\.s\.|r\.c\.|k\.s\.a\.|n\.d\.c\.c\.|nrs|cite=|"
     r"form|line|schedule|pub\.?|publication|notice|rev\. ?proc\.?|rev\. ?rul\.?|act|chapter|ch\.|p\.l\.|"
     r"public law|regulation|reg\.|no\.)\s*[\d.\-:()a-z]+"
+    r")"
 )
 # A word suffix must not force a grouped decimal back to its integer prefix.
 # Reject a continuation of the numeric run, but retain ordinary prose punctuation.
