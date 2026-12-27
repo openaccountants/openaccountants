@@ -5,6 +5,7 @@ import importlib.util
 import io
 import os
 from pathlib import Path
+import subprocess
 import tempfile
 import unittest
 from unittest import mock
@@ -17,6 +18,24 @@ SPEC.loader.exec_module(reader)
 
 
 class FigureReaderExitStatus(unittest.TestCase):
+    def test_failed_diff_cannot_pass_as_empty(self):
+        failure = subprocess.CompletedProcess(["git", "diff"], 128, "", "fatal: no merge base")
+        with mock.patch.object(reader.subprocess, "run", return_value=failure), \
+                self.assertRaisesRegex(SystemExit, "git diff exited 128.*no merge base"):
+            reader.main(["--changed-only"])
+
+    def test_successful_empty_diff_is_valid(self):
+        empty = subprocess.CompletedProcess(["git", "diff"], 0, "", "")
+        with mock.patch.object(reader.subprocess, "run", return_value=empty):
+            self.assertEqual(reader.changed_files(), [])
+
+    def test_changed_guide_path_stays_intact(self):
+        path = "skills/canada/ontario/guide été.md"
+        diff = subprocess.CompletedProcess(["git", "diff"], 0, f"{path}\0skills/canada/README.md\0", "")
+        with mock.patch.object(reader.subprocess, "run", return_value=diff) as run:
+            self.assertEqual(reader.changed_files(), [path])
+            self.assertIn("-z", run.call_args.args[0])
+
     def run_cli(self, results):
         with tempfile.TemporaryDirectory() as directory:
             paths = []

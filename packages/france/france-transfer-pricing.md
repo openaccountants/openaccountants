@@ -1,10 +1,10 @@
 ---
 name: france-transfer-pricing
 description: Use this skill whenever asked about France transfer pricing rules, documentation requirements, or prix de transfert compliance. Trigger on phrases like "transfer pricing France", "French TP documentation", "prix de transfert", "master file France", "local file France", "CbCR France", "APA France", "Article L.13 AA", "Form 2257-SD", or any question about intercompany pricing for French entities.
-version: 2.0
+version: 2.1
 jurisdiction: FR
 tax_year: 2026
-last_updated: 2026-11-14
+last_updated: 2026-11-30
 depends_on:
   - transfer-pricing-workflow-base
 category: transfer-pricing
@@ -14,9 +14,9 @@ domain: transfer-pricing
 type: situation-rules
 ---
 
-# France: transfer pricing (prix de transfert) v2.0
+# France: transfer pricing (prix de transfert) v2.1
 
-This skill covers the French transfer pricing duties of a company that deals with related entities abroad: the arm's length rule of article 57 of the Code général des impôts (CGI), the documentation file under article L. 13 AA of the Livre des procédures fiscales (LPF), the yearly declaration on form 2257-SD, the country-by-country report on form 2258-SD, the fines for each, the information request of article L. 13 B LPF, and advance pricing agreements. Figures are for tax year 2026. Transfer pricing figures attach to the accounting year (exercice), not to an income year, and the EUR 150 million documentation threshold and the documented-method presumption apply to accounting years opened on or after 1 January 2024. The raised EUR 50,000 minimum documentation fine is a separate amendment: BOFiP states it from 1 January 2024; article 116 III’s opened-year clause applies to I-1 and II, while the fine amendment is I-2. Do not decide the penalty for an earlier audited year solely from the year-opening test; establish the actual failure and applicable penalty law. The calculation change described here is on intra-group interest (Section 8) and it applies to accounting years closed on or after 31 December 2025, so to the 2025 calendar-year accounts as well. Every figure below was read on an official page between 19 September and 19 October 2026; each page's own date is given where it matters.
+This skill covers the French transfer pricing duties of a company that deals with related entities abroad: the arm's length rule of article 57 of the Code général des impôts (CGI), the documentation file under article L. 13 AA of the Livre des procédures fiscales (LPF), the yearly declaration on form 2257-SD, the country-by-country report on form 2258-SD, the fines for each, the information request of article L. 13 B LPF, and advance pricing agreements. Figures are for tax year 2026. Transfer pricing figures attach to the accounting year (exercice), not to an income year, and the EUR 150 million documentation threshold and the documented-method presumption apply to accounting years opened on or after 1 January 2024. The raised EUR 50,000 minimum documentation fine is a separate amendment: BOFiP states it from 1 January 2024; article 116 III’s opened-year clause applies to I-1 and II, while the fine amendment is I-2. Do not decide the penalty for an earlier audited year solely from the year-opening test; establish the actual failure and applicable penalty law. The calculation change described here is on intra-group interest (Section 8) and it applies to accounting years closed on or after 31 December 2025, so to the 2025 calendar-year accounts as well. The retained operative quotations were read on 29 and 31 October 2026. Their original dates and selected-representation limits are preserved; the Sources section distinguishes that evidence from the 30 November applicability checks.
 
 ## Scope
 
@@ -38,10 +38,10 @@ In scope: a company or permanent establishment taxed in France that deals with r
 1. **Map the related parties.** List every entity abroad linked to the French company under article 39, 12 CGI (majority of capital, de facto control, or common control), and every foreign branch. Source: https://bofip.impots.gouv.fr/bofip/11463-PGP.html
 2. **Test the documentation file (article L. 13 AA LPF).** Apply the four alternative tests in Section 2.1 for each accounting year, using turnover excluding VAT and gross balance sheet assets, and the year-end holdings. Use the threshold that matches the year (opened on or after 1 January 2024, or earlier). Source: https://bofip.impots.gouv.fr/bofip/11463-PGP.html
 3. **Test form 2257-SD (article 223 quinquies B CGI).** Apply the tests in Section 2.4, then the exemptions (no foreign related-party transactions, or all below the per-type amount, measured per company). Source: https://bofip.impots.gouv.fr/bofip/11462-PGP.html
-4. **Test the country-by-country report (article 223 quinquies C CGI).** Check the group's consolidated turnover for the year before, whether a parent or surrogate already files, and whether the French entity has been designated. Tick the boxes on form 2065-SD. Source: https://www.impots.gouv.fr/sites/default/files/formulaires/2258-sd/2025/2258-sd_4927.pdf and https://www.impots.gouv.fr/la-declaration-pays-par-pays
+4. **Test the country-by-country report (article 223 quinquies C CGI).** Check the group's consolidated turnover for the year before, whether a parent or surrogate already files, and whether the French entity has been designated. Complete the required country-by-country identification in the 2065-INT-SD annex to the results return. Source: https://www.impots.gouv.fr/sites/default/files/formulaires/2258-sd/2025/2258-sd_4927.pdf and https://www.impots.gouv.fr/la-declaration-pays-par-pays
 5. **Price each controlled transaction at arm's length (article 57 CGI).** Choose and apply a method from the list in Section 3.2 consistently, and keep the evidence for each transaction. For years opened on or after 1 January 2024, make sure the method actually applied is the one documented (Section 3.4). Source: https://bofip.impots.gouv.fr/bofip/9389-PGP.html and https://bofip.impots.gouv.fr/bofip/11463-PGP.html
 6. **Check intra-group interest.** Apply the article 212, I-a rate limit, then the article 212 bis cap (Section 8.1). Source: https://bofip.impots.gouv.fr/bofip/8420-PGP.html
-7. **Build or update the file.** Master file in its five categories and local file for each category above the amount in Section 2.1, in French, in a readable electronic format, reviewed every year, ready on the first day of any audit. Add the L. 13 AB file for any ETNC counterparty. Source: https://bofip.impots.gouv.fr/bofip/11463-PGP.html
+7. **Build or update the file.** Master file in its five categories and local file for each category above the amount in Section 2.1, in French, in a readable electronic format, reviewed every year, ready on the first day of any audit. Add the L. 13 AB file where the related counterparty is in an ETNC under the applicable list. Source: https://bofip.impots.gouv.fr/bofip/11463-PGP.html
 8. **File the yearly forms.** Form 2257-SD within six months after the results return deadline; form 2258-SD within twelve months after the group's year end. Source: https://bofip.impots.gouv.fr/bofip/11462-PGP.html and https://www.impots.gouv.fr/sites/default/files/formulaires/2258-sd/2025/2258-sd_4927.pdf
 9. **In an audit.** Produce the file at the start; answer a formal notice within thirty days or ask in writing for an extension; answer any valid L. 13 B request within its period, and distinguish no initial reply from the reasoned thirty-day completeness-notice branch in Section 6.3. Measure exposure with the tables in Section 6. Source: https://bofip.impots.gouv.fr/bofip/10389-PGP.html and https://bofip.impots.gouv.fr/bofip/4332-PGP.html
 10. **Consider certainty.** For a stable, material flow with a treaty partner, weigh a bilateral advance pricing agreement, applied for at least six months before the first year covered (Section 7). Source: https://bofip.impots.gouv.fr/bofip/1053-PGP.html
@@ -94,7 +94,7 @@ The value EUR 150 million is the pack value `fr.transfer-pricing.documentation.t
 
 ### 2.2 What the file contains
 
-The file has two parts, both following the OECD standard: a master file (fichier principal) giving an overview of the group's activities, its global transfer pricing policy and how profits are allocated worldwide, and a local file (fichier local) giving precise information on the intra-group transactions of the entity producing the documentation. The master file content is set by article L. 13 AA and article R. 13 AA-1 LPF in five categories: organisational structure; the group's business lines; its intangibles; its intercompany financial activities; and its financial and tax position. The local file describes the controlled transactions above the category amount in the table above; a company may add categories or sub-categories below that amount. Amounts come from the company's own statutory accounts, ordinarily without netting income against charges or acquisitions against disposals of assets. For the local file's defined “Flux sur instruments financiers à terme” category under CoMoFi art. L. 211-1, separately from ordinary financial income/charges, the BOFiP instruction uses the algebraic sum of all received and paid derivative flows, including contractual balancing payments: positive net in products, negative net in charges. It requires the net balance where either gross products or gross charges exceeds EUR 100,000. This narrow reporting exception does not authorize netting ordinary categories or determine derivative valuation. Where a company deals with an associated enterprise in a non-cooperative state or territory (ETNC, article 238-0 A CGI), article L. 13 AB LPF adds a further file for each beneficiary of the transfers, including the documents required of a company liable to corporation tax. Source: https://bofip.impots.gouv.fr/bofip/11463-PGP.html
+The file has two parts, both following the OECD standard: a master file (fichier principal) giving an overview of the group's activities, its global transfer pricing policy and how profits are allocated worldwide, and a local file (fichier local) giving precise information on the intra-group transactions of the entity producing the documentation. The master file content is set by article L. 13 AA and article R. 13 AA-1 LPF in five categories: organisational structure; the group's business lines; its intangibles; its intercompany financial activities; and its financial and tax position. The local file describes the controlled transactions above the category amount in the table above; a company may add categories or sub-categories below that amount. Amounts come from the company's own statutory accounts, ordinarily without netting income against charges or acquisitions against disposals of assets. For the local file's defined “Flux sur instruments financiers à terme” category under CoMoFi art. L. 211-1, separately from ordinary financial income/charges, the BOFiP instruction uses the algebraic sum of all received and paid derivative flows, including contractual balancing payments: positive net in products, negative net in charges. It requires the net balance where either gross products or gross charges exceeds EUR 100,000. This narrow reporting exception does not authorize netting ordinary categories or determine derivative valuation. Where a company deals with an associated enterprise in a non-cooperative state or territory (ETNC, article 238-0 A CGI), article L. 13 AB LPF adds a further file for each beneficiary of the transfers, including the documents required of a company liable to corporation tax. Source: https://bofip.impots.gouv.fr/bofip/11463-PGP.html . Actual ETNC-list status for a particular counterparty is not established here; a list-dependent conclusion is non-usable until that status is checked. Check this point with one of our partner accountants.
 
 ### 2.3 Form and timing of the file
 
@@ -115,13 +115,13 @@ A company in scope need not file where it has no transactions at all with relate
 | Exemption: transactions with related foreign entities below, per type of transaction | EUR 100,000 | "dont le montant est inférieur à 100 000 € par nature de transaction" https://bofip.impots.gouv.fr/bofip/11462-PGP.html |
 | Amounts listed on the form, per type of flow | aggregated amount above EUR 100,000 | "le montant agrégé des produits, charges, acquisitions et cessions d'actifs supérieurs à 100 000 €, par nature de flux" https://bofip.impots.gouv.fr/bofip/11462-PGP.html |
 
-The values EUR 50 million and EUR 100,000 (exemption) are the pack values `fr.transfer-pricing.declaration-2257.threshold` and `fr.transfer-pricing.declaration-2257.de-minimis`. The form threshold is lower than the documentation threshold in 2.1: a company can owe form 2257-SD without owing the full documentation file.
+The values EUR 50 million and EUR 100,000 (exemption) are the pack values `fr.transfer-pricing.declaration-2257.threshold` and `fr.transfer-pricing.declaration-2257.de-minimis`. The form threshold is lower than the documentation threshold in 2.1: a company can owe form 2257-SD without owing the full documentation file. Exactly EUR 100,000 does not meet BOFiP's strictly-below filing exemption; distinguish that test from the strictly-above threshold for listing a flow on the form. Do not net unlike products and charges to test the threshold.
 
 Content: general information on the group (main activities, main intangibles related to the declaring company and the state where their owner is located, the group's transfer pricing policy and changes during the year) and specific information on the declaring company (its activity and changes, a summary of transactions with associated enterprises by type and amount with the states concerned, and the main pricing method applied to each type of transaction, judged by the amount of transactions). Filing: electronically on form 2257-SD (CERFA n° 15221), within six months after the deadline for the company's results declaration. For a company whose year is the calendar year, BOFiP's own example puts the results return in early May of the following year and form 2257-SD six months later, in early November. The head of a French tax group files one form for each member that is actually liable. Source: https://bofip.impots.gouv.fr/bofip/11462-PGP.html (§ 1 to 170).
 
 ### 2.5 Country-by-country report (form 2258-SD, article 223 quinquies C CGI)
 
-The report is due, for accounting years opened from 1 January 2016, from (a) groups established in France that draw up consolidated accounts, hold or control companies or branches outside France, are not held by a French or foreign company already liable, and reach the consolidated turnover threshold below in the year BEFORE the year reported; and (b) a French company belonging to a foreign group meeting those criteria, where the group has designated it, or where it cannot show that another French or foreign entity has been designated (for example a French subsidiary of a group whose state has no country-by-country reporting). One report covers all entities of the group. It is filed by the ultimate parent or by a designated surrogate entity. The company liable or designated also ticks the matching box on its results return 2065-SD.
+The report is due, for accounting years opened from 1 January 2016, from (a) groups established in France that draw up consolidated accounts, hold or control companies or branches outside France, are not held by a French or foreign company already liable, and reach the consolidated turnover threshold below in the year BEFORE the year reported; and (b) a French company belonging to a foreign group meeting those criteria, where the group has designated it, or where it cannot show that another French or foreign entity has been designated (for example a French subsidiary of a group whose state has no country-by-country reporting). One report covers all entities of the group. It is filed by the ultimate parent or by a designated surrogate entity. The company liable or designated also supplies the required country-by-country identification in the 2065-INT-SD annex to its results return, as the retained 2258-SD instructions specify.
 
 | What | Value | Note |
 | --- | --- | --- |
@@ -159,7 +159,7 @@ Source: https://www.impots.gouv.fr/sites/default/files/formulaires/2257-sd/2017/
 
 ### 3.3 Choice of method
 
-- **Choice of method.** No allowed page sets a statutory order of methods. BOFiP says the OECD Transfer Pricing Guidelines' recommendations for documentation apply to the L. 13 AA file (§ 50, https://bofip.impots.gouv.fr/bofip/11463-PGP.html). On form 2257-SD only one method is ticked per type of transaction: the one applied to the larger share of the amount (§ 160, https://bofip.impots.gouv.fr/bofip/11462-PGP.html). A mere disagreement over which method is most appropriate does not justify the documentation fine (Section 6.1).
+- **Choice of method.** These selected clauses do not establish a universal priority among methods. BOFiP says the OECD Transfer Pricing Guidelines' recommendations for documentation apply to the L. 13 AA file (§ 50, https://bofip.impots.gouv.fr/bofip/11463-PGP.html). On form 2257-SD only one method is ticked per type of transaction: the one applied to the larger share of the amount (§ 160, https://bofip.impots.gouv.fr/bofip/11462-PGP.html). A mere disagreement over which method is most appropriate does not justify the documentation fine (Section 6.1). The historical claims that CUP always takes priority when available or that TNMM is the most commonly used method are not established here and are non-usable for choosing a method. Check this point with one of our partner accountants.
 
 ### 3.4 The documented method binds the company (accounting years opened on or after 1 January 2024)
 
@@ -174,7 +174,7 @@ Source: https://www.impots.gouv.fr/sites/default/files/formulaires/2257-sd/2017/
 | Master file and local file (L. 13 AA LPF) | Entities in 2.1 | Held, not filed; available from the start of an audit | https://bofip.impots.gouv.fr/bofip/11463-PGP.html |
 | Form 2257-SD (223 quinquies B CGI) | Entities in 2.4, unless an exemption in 2.4 applies | Yearly, electronically, within six months after the results return deadline | https://bofip.impots.gouv.fr/bofip/11462-PGP.html |
 | Form 2258-SD (223 quinquies C CGI) | Groups and French entities in 2.5 | Yearly, electronically, within twelve months after the group's year end | https://www.impots.gouv.fr/sites/default/files/formulaires/2258-sd/2025/2258-sd_4927.pdf |
-| Results return 2065-SD | Every company liable to corporation tax | The country-by-country boxes are ticked on it where 2.5 applies | https://www.impots.gouv.fr/la-declaration-pays-par-pays |
+| Results return 2065-SD and 2065-INT-SD annex | Company liable to the country-by-country reporting/identification duty | Complete the matching country-by-country identification where 2.5 applies | 2025 2258-SD instructions, page 1: https://www.impots.gouv.fr/sites/default/files/formulaires/2258-sd/2025/2258-sd_4927.pdf; older return-page explanation: https://www.impots.gouv.fr/la-declaration-pays-par-pays |
 | Answer to an L. 13 B request | Any audited company liable to income tax or corporation tax, including those outside 2.1 | At least two months from receipt (Section 6.3) | https://bofip.impots.gouv.fr/bofip/4332-PGP.html |
 
 The corporation tax return itself and its date are in `fr-business-accounting` and `france-financial-statements`.
@@ -222,16 +222,16 @@ A transfer pricing reassessment under article 57 bears the general surcharges on
 
 | What | Value | Note |
 | --- | --- | --- |
-| Source | all figures below | https://bofip.impots.gouv.fr/bofip/4911-PGP.html |
-| Deliberate breach (manquement délibéré) | 40% | "la majoration de 40 % pour manquement délibéré prévue par l’article 1729 du CGI" https://bofip.impots.gouv.fr/bofip/4911-PGP.html |
-| Abuse of law where principal initiative or principal benefit is established; fraudulent manoeuvres; concealed contractual price | 80%; abuse reduced to 40% otherwise | "80 % sur les droits résultant des rappels (1729)" https://bofip.impots.gouv.fr/bofip/4911-PGP.html |
+| Source | all figures below | https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000020051904/2026-10-29 |
+| Deliberate breach (manquement délibéré) | 40% | "40 % en cas de manquement délibéré" https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000020051904/2026-10-29 |
+| Abuse of law where principal initiative or principal benefit is established; fraudulent manoeuvres; concealed contractual price | 80%; abuse reduced to 40% otherwise | "80 % en cas d'abus de droit" https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000020051904/2026-10-29 |
 
 Both are pack values (`fr.penalty.deliberate-breach`, `fr.penalty.fraud`). The surcharge regime and late-payment interest in full are in `fr-tax-audit`.
 
 | What | Value | Note |
 | --- | --- | --- |
-| Source | all figures below | https://bofip.impots.gouv.fr/bofip/1458-PGP.html |
-| Late-payment interest (intérêt de retard, article 1727 CGI), per month | 0.2% | "taux de l'intérêt de retard de 0,2 % par mois" https://bofip.impots.gouv.fr/bofip/1458-PGP.html |
+| Source | all figures below | https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051213330/2026-10-29 |
+| Late-payment interest (intérêt de retard, article 1727 CGI), per month | 0.2% | "Le taux de l'intérêt de retard" https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051213330/2026-10-29 |
 
 The rate is the pack value `fr.penalty.late-interest.monthly`.
 
@@ -245,10 +245,10 @@ The fine for not filing form 2258-SD is capped at the amount in the table in Sec
 
 | Item | Detail | Source |
 | --- | --- | --- |
-| Legal basis | Article L. 80 B 7° LPF; the guarantee of article L. 80 A LPF applies once the agreement on the method is concluded | https://bofip.impots.gouv.fr/bofip/1053-PGP.html |
+| Legal basis | Article L. 80 B 7° LPF and L. 80 A guarantee, subject to the agreement's facts, obligations and assumptions; erroneous or concealed facts, non-compliance and fraud are exceptions | https://bofip.impots.gouv.fr/bofip/1053-PGP.html |
 | What it covers | The METHOD for future intra-group transactions, not the prices themselves | https://bofip.impots.gouv.fr/bofip/1053-PGP.html |
 | Bilateral agreement | Only with states whose tax treaty with France has a clause equivalent to article 25, paragraph 3, of the OECD Model | https://bofip.impots.gouv.fr/bofip/1053-PGP.html |
-| Unilateral agreement and simplified procedure for SMEs | BOI-BIC-BASE-80-10-20 (version of 18/07/2018) says a unilateral agreement is possible "Sous certaines conditions" and a simplified procedure is open to SMEs; the current unilateral and SME pages were not read for this skill | https://bofip.impots.gouv.fr/bofip/9389-PGP.html |
+| Unilateral agreement and simplified procedure for SMEs | BOI-BIC-BASE-80-10-20 (version of 18/07/2018) says a unilateral agreement is possible "Sous certaines conditions" and a simplified procedure is open to SMEs. Their actual current eligibility/procedure is not established here and remains non-usable. Check this point with one of our partner accountants. | https://bofip.impots.gouv.fr/bofip/9389-PGP.html |
 | Where to apply | Bureau SJCF-4B (Prévention et résolution des différends internationaux), DGFiP, by electronic means | https://www.impots.gouv.fr/professionnel/questions/ma-societe-situee-en-france-fait-partie-dun-groupe-international-comment |
 | When to apply | At least six months before the opening of the first accounting year covered | https://bofip.impots.gouv.fr/bofip/1053-PGP.html |
 | Duration | Set in the negotiation, generally five years | https://bofip.impots.gouv.fr/bofip/1053-PGP.html |
@@ -257,17 +257,19 @@ The fine for not filing form 2258-SD is capped at the amount in the table in Sec
 | Renewal | On request at least six months before expiry; otherwise the agreement ends at its term | https://bofip.impots.gouv.fr/bofip/1053-PGP.html |
 | Mutual agreement and arbitration | Available under bilateral tax treaties where a transfer pricing adjustment causes double taxation | https://bofip.impots.gouv.fr/bofip/9389-PGP.html |
 
-No allowed page states an application fee or a typical processing time; this skill gives neither.
+An APA application does not suspend an audit or change the administration's limitation periods; only the agreed years, transactions and conditions receive the stated protection. Source: https://bofip.impots.gouv.fr/bofip/1053-PGP.html .
+
+The historical claims of no formal APA application fee and a typical 18–36 month processing time are not established by these selected clauses. Those outcomes remain non-usable. Check this point with one of our partner accountants.
 
 ## Section 8: Safe harbours and interest
 
-- **General principle.** No allowed page sets a French transfer pricing safe harbour (no statutory margin for low-value services, no safe interest rate). Treat every controlled transaction as needing arm's length support.
+- **General principle.** These selected sources do not establish a general French transfer pricing safe harbour, a low-value-services margin or a safe interest rate. The historical assertion that a 5% cost-plus margin is accepted in practice is not a usable French safe harbour. Check this point with one of our partner accountants. Keep arm's length support for the actual controlled transaction.
 
 **Safe harbours table**
 
 | Area | Status | Source |
 | --- | --- | --- |
-| Low-value intra-group services | No French safe harbour on an allowed page; price at arm's length and document | https://bofip.impots.gouv.fr/bofip/11463-PGP.html |
+| Low-value intra-group services | No general margin established here; keep arm's length support. A claimed low-value-services safe harbour is non-usable until established. Check this point with one of our partner accountants. | https://bofip.impots.gouv.fr/bofip/11463-PGP.html |
 | Small transactions, local file | Categories at or below the local file amount in Section 2.1 need not be described, but the arm's length rule of article 57 CGI still applies to them | https://bofip.impots.gouv.fr/bofip/11463-PGP.html |
 | Small transactions, form 2257-SD | Exemption below the per-type amount in Section 2.4 | https://bofip.impots.gouv.fr/bofip/11462-PGP.html |
 | Interest paid to related lenders | Article 212, I-a CGI limit (8.1) | https://bofip.impots.gouv.fr/bofip/8420-PGP.html |
@@ -278,14 +280,14 @@ No allowed page states an application fee or a typical processing time; this ski
 The limits apply in this order: first the interest-rate limits (article 212, I-a CGI for associated or related lenders, or article 39, 1-3° CGI for shareholders' current accounts), then the general cap on net financial charges of article 212 bis CGI, each applied net of what the earlier one already added back (BOI-IS-BASE-35-10, version in force from 15/07/2026, § 70 and 80, https://bofip.impots.gouv.fr/bofip/8420-PGP.html)
 
 - **Interest rate (article 212, I-a CGI).** Interest paid to associated enterprises or to enterprises related under article 39, 12 CGI is deductible up to the rate of article 39, 1-3° CGI or, if higher, the market rate the company could have obtained from an independent lender in similar conditions. **2026 change:** the 2026 finance law (loi n° 2026-103 du 19 février 2026, art. 14) extended the market-rate option to interest paid to enterprises that are associated but NOT related under article 39, 12, for accounting years closed on or after 31 December 2025. Source: https://bofip.impots.gouv.fr/bofip/8420-PGP.html (§ 30).
-- **General cap (article 212 bis CGI).** Net financial charges are deductible up to the HIGHER of three million euros (per twelve-month accounting year, adjusted pro rata for a longer or shorter year) and the share of tax EBITDA in the table below. Tax EBITDA is built on the tax result and is not accounting EBITDA. BOFiP's worked example on BOI-IS-BASE-35-10 (https://bofip.impots.gouv.fr/bofip/8420-PGP.html) first checks whether the company is under-capitalised, comparing its debts owed to related enterprises with its equity against a ratio of 1.5, before applying the cap; the under-capitalisation rule itself is outside this skill.
+- **General cap (article 212 bis CGI).** Under the ordinary rules described here, net financial charges are deductible up to the HIGHER of three million euros (per twelve-month accounting year, adjusted pro rata for a longer or shorter year) and the share of tax EBITDA in the table below. Tax EBITDA is built on the tax result and is not accounting EBITDA. BOFiP's worked example on BOI-IS-BASE-35-10 (https://bofip.impots.gouv.fr/bofip/8420-PGP.html) first checks whether the company is under-capitalised, comparing its debts owed to related enterprises with its equity against a ratio of 1.5, before applying the cap; the under-capitalisation rule itself is outside this skill.
 
 | What | Value | Note |
 | --- | --- | --- |
 | Source | all figures below | https://bofip.impots.gouv.fr/bofip/11787-PGP.html |
 | Second cap: share of tax EBITDA | 30% | "30 % de son résultat fiscal avant impôts, intérêts, dépréciations et amortissements" (BOI-IS-BASE-35-40-10-20, version of 13/05/2020) https://bofip.impots.gouv.fr/bofip/11787-PGP.html |
 
-The under-capitalisation rules and the group safeguard clause are outside this skill: see "When to refuse or refer".
+The under-capitalisation method, tax-group method and group safeguard clause are not supplied here. Their specific deduction outcomes are non-usable; the ordinary cap is not a substitute. Check this point with one of our partner accountants.
 
 ## Section 9: Recent developments
 
@@ -393,41 +395,30 @@ expected:
 
 ## When to refuse or refer
 
-- Country-by-country reporting where the parent, current exchange-list status or alternative reporting designation is not established: obtain those facts before deciding the French entity’s duty. Exactly EUR 750 million meets the current statutory turnover limb; the older explanatory-page wording does not remove it.
-- Pillar Two (global minimum tax, form 2259-SD), under-capitalisation and the group safeguard clause of article 212 bis CGI: not covered. Refer.
-- Building the benchmark (comparables search, interquartile ranges) or valuing intangibles or a business restructuring: this skill states the duties, not the economics. Refer to a transfer pricing specialist.
-- Negotiating an advance pricing agreement, a mutual agreement procedure or an arbitration, or contesting a fine or a reassessment: refer.
-- Unilateral advance pricing agreements and the SME simplified procedure: the current BOFiP pages were not read (Section 7). Refer.
-- Customs valuation of related-party imports and the VAT effect of year-end transfer pricing adjustments: not covered. Refer.
-- Any accounting year opened before 1 January 2024 where the old threshold or the old minimum fine matters: check the version of BOFiP in force for that year before advising.
+- Country-by-country reporting where the current exchange-list status, filing-year form layout, parent or alternative reporting designation is not established: no filing/non-filing conclusion is usable until those conditions are established. Check this point with one of our partner accountants. Exactly EUR 750 million meets the current statutory turnover limb; the older explanatory-page wording does not remove it.
+- Pillar Two computations/filings beyond the stated scope/deadline illustration, under-capitalisation, the tax-group method and group safeguard clause: the specific outcomes are not supplied here. Check this point with one of our partner accountants.
+- Building the benchmark (comparables search, interquartile ranges) or valuing intangibles or a business restructuring: this skill states the duties, not the economics. The actual economic benchmark or valuation is not a usable output of this Guide. Check this point with one of our partner accountants.
+- Negotiating an advance pricing agreement, a mutual agreement procedure or an arbitration, or contesting a fine or a reassessment: the actual case outcome remains non-usable here. Check this point with one of our partner accountants.
+- Unilateral advance pricing agreements and the SME simplified procedure: the current eligibility/procedure remains non-usable here (Section 7). Check this point with one of our partner accountants.
+- Customs valuation of related-party imports and the VAT effect of year-end transfer pricing adjustments: the actual treatment is non-usable here. Check this point with one of our partner accountants.
+- Any earlier-period case where the old threshold or minimum fine matters: the historical EUR 400 million/EUR 10,000 figures are not permission to infer a penalty from the accounting-year opening alone. Establish the actual failure date, operative law and procedural facts. Until then the case outcome is non-usable. Check this point with one of our partner accountants.
 
 ## Sources
 
+The selected quotations were read on 2026-10-29 and 2026-10-31; those dates are preserved. Earlier independent review applies to its own version. The documentation and interest pages were checked for applicability on 2026-11-30.
 
-| Source and what was read | Official URL | Read on |
-|---|---|---|
-| BOI-BIC-BASE-80-10-40, documentation obligation (version in force from 10/12/2025): read for Local file: controlled transactions described; Turnover or gross assets threshold, accounting years opened on or after 1 Januar; Previous threshold, earlier accounting years | https://bofip.impots.gouv.fr/bofip/11463-PGP.html | 2026-11-14 |
-| BOI-BIC-BASE-80-10-30, form 2257-SD declaration (version in force from 18/07/2018): read for Exemption: transactions with related foreign entities below, per type of transac; Amounts listed on the form, per type of flow | https://bofip.impots.gouv.fr/bofip/11462-PGP.html | 2026-11-14 |
-| BOI-CF-INF-20-10-40, fines for the documentation and the declaration (version in force from 10/12/2025): read for Share of the transactions left undocumented after the notice; Share of the article 57 adjustments on those transactions; Minimum fine, from 1 January 2024; Minimum fine before 1 January 2024; Example 2: brand royalty not booked and not documented, arm's length value and a; Example 2: fine on the transactions test; and 10 more rows | https://bofip.impots.gouv.fr/bofip/10389-PGP.html | 2026-11-14 |
-| BOI-BIC-BASE-80-10-20, audit policy (version in force from 18/07/2018): read for the procedure and conditions this skill cites from it | https://bofip.impots.gouv.fr/bofip/9389-PGP.html | 2026-11-14 |
-| BOI-CF-IOR-60-50, article L. 13 B request (version in force from 10/12/2025):  (selected prior-information/response/completeness scopes reread31October2026; local-file derivative-flow scope in BOI-BIC-BASE-80-10-40 also reread then; earlier dates preserved): read for Fixed fine per accounting year covered by the request | https://bofip.impots.gouv.fr/bofip/4332-PGP.html | 2026-11-14 |
-| BOI-SJ-RES-20-10, bilateral advance pricing agreement (version in force from 15/04/2026): read for EUR 160, EUR 170, EUR 100, EUR 150 and the conditions next to them | https://bofip.impots.gouv.fr/bofip/1053-PGP.html | 2026-11-14 |
-| BOI-IS-BASE-35-10, order of the interest limits (version in force from 15/07/2026): read for 30%, EUR 212 and the conditions next to them | https://bofip.impots.gouv.fr/bofip/8420-PGP.html | 2026-11-14 |
-| BOI-IS-BASE-35-40-10-20, cap on net financial charges (version of 13/05/2020): read for Second cap: share of tax EBITDA | https://bofip.impots.gouv.fr/bofip/11787-PGP.html | 2026-11-14 |
-| Surcharges, article 1729 CGI: read for Deliberate breach (manquement délibéré); Abuse of law where principal initiative or principal benefit is established; fra | https://bofip.impots.gouv.fr/bofip/4911-PGP.html | 2026-11-14 |
-| Late-payment interest, article 1727 CGI: read for Late-payment interest (intérêt de retard, article 1727 CGI), per month | https://bofip.impots.gouv.fr/bofip/1458-PGP.html | 2026-11-14 |
-| Form 2258-SD, 2025 edition: read for Fine for not filing; Consolidated turnover excluding VAT, previous accounting year | https://www.impots.gouv.fr/sites/default/files/formulaires/2258-sd/2025/2258-sd_4927.pdf | 2026-11-14 |
-| La déclaration pays par pays (modified 24/05/2022): read for Same threshold as printed on the administration's explanatory page | https://www.impots.gouv.fr/la-declaration-pays-par-pays | 2026-11-14 |
-| Form 2257-SD, 2017 edition: read for EUR 100,000, EUR 2,257, EUR 223 and the conditions next to them | https://www.impots.gouv.fr/sites/default/files/formulaires/2257-sd/2017/2257-sd_1338.pdf | 2026-11-14 |
-| Securing a transfer pricing policy (modified 04/07/2022): read for EUR 2,257 and the conditions next to them | https://www.impots.gouv.fr/professionnel/questions/ma-societe-situee-en-france-fait-partie-dun-groupe-international-comment | 2026-11-14 |
-| Form 2259-SD user guide, Pillar Two (November 2025): read for Pillar Two scope: consolidated turnover in at least two of the four previous acc | https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professionnel/EV/2_gestion/210_declarer_payer/impot_mondial_15pc_pilier2/gu-2259-sd---2025-v1.pdf | 2026-11-14 |
-| Current CGI art. 223 quinquies B and C, selected filing and exact-threshold clauses (not reopened today: the site refuses scripted reads): read for the procedure and conditions this skill cites from it | https://www.legifrance.gouv.fr/codes/id/LEGISCTA000006162534/ | 2026-10-29 |
-| Original finance law for 2024, article 116, separate threshold/presumption and fine commencements (not reopened today: the site refuses scripted reads): read for the procedure and conditions this skill cites from it | https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000048727469 | 2026-10-29 |
-| Current CGI art. 1729 abuse-of-law reduced-rate conditions (not reopened today: the site refuses scripted reads): read for the procedure and conditions this skill cites from it | https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000020051904/2026-10-29 | 2026-10-29 |
+- [Documentation: BOI-BIC-BASE-80-10-40](https://bofip.impots.gouv.fr/bofip/11463-PGP.html), version 10 December 2025: scope/PE tests, files, ordinary/derivative categories, format, updates, method presumption and notice. Selected clauses read 2026-10-29/2026-10-31; applicability checked 2026-11-30.
+- [Form 2257: BOI-BIC-BASE-80-10-30](https://bofip.impots.gouv.fr/bofip/11462-PGP.html), version 18 July 2018: separate EUR 50 million threshold, exemption, contents and filing; selected read 2026-10-29.
+- [Documentation/2257 fines: BOI-CF-INF-20-10-40](https://bofip.impots.gouv.fr/bofip/10389-PGP.html), version 10 December 2025: notice, gravity, floor, examples, sign-off, treaty rights and repair; selected read 2026-10-29.
+- [Audit policy](https://bofip.impots.gouv.fr/bofip/9389-PGP.html), [L.13B request](https://bofip.impots.gouv.fr/bofip/4332-PGP.html): selected read 2026-10-29; response/completeness continuation read 2026-10-31. No-answer and insufficient-answer branches differ.
+- [Bilateral APA](https://bofip.impots.gouv.fr/bofip/1053-PGP.html), version 15 April 2026; [competent bureau](https://www.impots.gouv.fr/professionnel/questions/ma-societe-situee-en-france-fait-partie-dun-groupe-international-comment): selected read 2026-10-29. Actual unilateral/SME eligibility and fee/processing-time outcomes remain bounded above.
+- [Interest ordering/2026 amendment](https://bofip.impots.gouv.fr/bofip/8420-PGP.html), version 15 July 2026; [ordinary net-charge cap](https://bofip.impots.gouv.fr/bofip/11787-PGP.html), version 13 May 2020: selected read 2026-10-29; interest version/commencement checked 2026-11-30. The known 2026 market-rate extension is covered, without claiming an exhaustive review of every 2026 finance-law measure.
+- [CGI1729 surcharges](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000020051904/2026-10-29), [CGI1727 interest](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051213330/2026-10-29): actual rendered official clauses read 2026-10-29, including principal-initiative/benefit conditions; raw HTTP bodies were not acquired.
+- [2258-SD 2025 instructions](https://www.impots.gouv.fr/sites/default/files/formulaires/2258-sd/2025/2258-sd_4927.pdf), [older explanatory page](https://www.impots.gouv.fr/la-declaration-pays-par-pays), [CGI223quinquiesB/C](https://www.legifrance.gouv.fr/codes/id/LEGISCTA000006162534/): selected body/web-reader clauses read 2026-10-29. The inclusive statutory threshold controls; actual exchange-list/designation and later layouts are not certified.
+- [2257-SD 2017 method labels](https://www.impots.gouv.fr/sites/default/files/formulaires/2257-sd/2017/2257-sd_1338.pdf), [Pillar Two2259-SD guide 2025](https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professionnel/EV/2_gestion/210_declarer_payer/impot_mondial_15pc_pilier2/gu-2259-sd---2025-v1.pdf): selected read 2026-10-29; not a later form layout or full Pillar Two computation.
+- [Finance law 2024 article 116](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000048727469): official indexed original-language excerpt read 2026-10-29; full direct-page access failed. The opened-year commencement for I-1/II differs from the separate I-2 fine amendment. No new full-body read is claimed.
 
-Selected-source update, 29 October 2026: actual selected operative clauses and the retained form instructions are pinned in the figure ledger separately from source acquisition and earlier author reads. Article116 was actually read in the official indexed original-language excerpt; a direct full-body request returned403. The full current country-by-country exchange list and every future filing-year form layout have not been reproduced here. The statutory threshold is supplied; exchange/list status and designation still require the actual group facts. A general safe-harbour margin, current unilateral/SME APA procedure, economic benchmark and special thin-capitalisation method are not established merely by the pages cited here.
-
-Not yet confirmed: the CGI art. 223 quinquies B and C texts and the 2024 finance law article 116 were not reopened today (Legifrance refuses scripted reads); the thresholds above rest on the BOFiP and impots.gouv pages read today. Any transfer pricing change made by the loi de finances pour 2026 was not found on those pages.
+Not yet confirmed: actual ETNC/exchange-list status, a later form layout, unilateral/SME APA eligibility, fee or 18–36 month processing-time claims, a general or 5% French services safe harbour, economic benchmarks, thin-capitalisation/tax-group deductions and actual disputed/historical-period outcomes remain specifically non-usable. Check this point with one of our partner accountants. The core duties, thresholds, notice branches and conditional computations remain supported by the selected clauses; a source or earlier review does not establish an unread standard, current list, new layout or actual client's benchmark.
 
 ## Disclaimer
 

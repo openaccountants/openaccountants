@@ -29,6 +29,7 @@ import os
 import re
 import subprocess
 import sys
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -130,12 +131,25 @@ def table_rows(text):
             yield s, urls
 
 
+class EGPFigure(str):
+    """Only explicit EGP amounts may use Egyptian pound word evidence."""
+
+
+# Match complete whole-pound cells or ranges in one pass. FIG_RE alone
+# accepts a grouped prefix even when there is a percentage or scale suffix.
+_EGP_INTEGER = r"[1-9][0-9]{0,2}(?:,[0-9]{3})+"
+_EGP_AMOUNTS = re.compile(
+    rf"\bEGP\s+({_EGP_INTEGER})(?:\s+to\s+(?:under\s+)?(?:EGP\s+)?({_EGP_INTEGER}))?"
+    r"(?=\s*(?:\||$|\bplus tax\b|\bat\s+[0-9]))")
+
+
 def figures(row):
     """Grouped money/percentages, plus a literal official NBP EUR/PLN rate cell."""
     t = re.sub(r"\]\([^)]*\)", "]", row)
     t = LINK_RE.sub("", t)
     t = IDENT_RE.sub("", t)
-    result = [f.strip() for f in FIG_RE.findall(t)]
+    pounds = {m.span(i) for m in _EGP_AMOUNTS.finditer(t) for i in (1, 2) if m[i]}
+    result = [EGPFigure(m[0]) if m.span() in pounds else m[0].strip() for m in FIG_RE.finditer(t)]
     cells = row.strip().strip('|').split('|')
     urls = LINK_RE.findall(row)
     # Explicit operand row: one official endpoint, exact currency-pair label,
@@ -441,12 +455,14 @@ class PageValues(set):
     fraction never enters that set, and an explicitly labelled percentage is
     not also evidence of a bare decimal ratio one hundred times as large.
     Verified NBP mid values use a separate exact-decimal FX channel.
+    German cardinal money stays separate so it cannot prove a percentage or ratio.
     """
-    def __init__(self, values=(), *, ratio_values=(), fraction_percents=(), fx_rates=()):
+    def __init__(self, values=(), *, ratio_values=(), fraction_percents=(), fx_rates=(), money_values=()):
         super().__init__(values)
         self.ratio_values = set(ratio_values)
         self.fraction_percents = set(fraction_percents)
         self.fx_rates = set(fx_rates)
+        self.money_values = set(money_values)
 
 
 _NUMERIC_PERCENT_SUFFIX_RE = re.compile(r'\s*(?:%|' + PERCENT_WORDS + r'\b)', re.I)
@@ -559,6 +575,83 @@ def spanish_money_values(text):
                 total += tail
         if valid and total > 0:
             values.add(total)
+    return values
+
+
+_DE_UNITS = dict(zip("ein zwei drei vier fünf sechs sieben acht neun".split(), range(1, 10)))
+_DE_SMALL = _DE_UNITS | dict(zip(
+    "zehn elf zwölf dreizehn vierzehn fünfzehn sechzehn siebzehn achtzehn neunzehn".split(),
+    range(10, 20))) | {"eins": 1}
+_DE_TENS = dict(zip(
+    "zwanzig dreißig vierzig fünfzig sechzig siebzig achtzig neunzig".split(),
+    range(20, 100, 10)))
+_DE_SMALL |= _DE_TENS | {one + "und" + ten: u + t
+                          for one, u in _DE_UNITS.items() for ten, t in _DE_TENS.items()}
+_DE_SMALL = {word.casefold(): value for word, value in _DE_SMALL.items()}
+_DE_MONEY_RE = re.compile(
+    r"(?<![\w./:\u2010-\u2015-])(?P<word>[^\W\d_]+)\s+euros?(?![\w\u2010-\u2015-])", re.I)
+_DE_NUMBER_MODIFIERS = {
+    "null", "eine", "einer", "einem", "einen", "million", "millionen", "milliarde", "milliarden",
+    "billion", "billionen", "trillion", "trillionen", "komma", "punkt", "minus", "plus",
+    "negativ", "negative", "negativer", "negativen", "negativem", "negatives",
+    "halb", "halbe", "halben", "hälfte", "drittel", "viertel",
+}
+_DE_NUMBER_RUN_RE = re.compile(
+    r"(?:" + "|".join(re.escape(w) for w in sorted(
+        set(_DE_SMALL) | _DE_NUMBER_MODIFIERS | {"hundert", "tausend", "und"},
+        key=len, reverse=True)) + r")++")
+_DE_MONEY_IDENTIFIER_RE = re.compile(
+    r"(?:§|\b(?:art\.?|artikel|absatz|nr\.?|nummer|formular|zeile|kapitel|ref|id)[:.#]?)\s*$", re.I)
+
+
+def _de_cardinal(word):
+    """One whole German compound, 1–999999; unsupported scales never yield a suffix."""
+    def small(text):
+        if "hundert" not in text:
+            return _DE_SMALL.get(text)
+        if text.count("hundert") != 1:
+            return None
+        head, tail = text.split("hundert")
+        h = _DE_UNITS.get(head) if head else 1
+        t = _DE_SMALL.get(tail) if tail else 0
+        return h * 100 + t if h and t is not None else None
+
+    word = word.casefold()
+    if len(word) > 100 or word.count("tausend") > 1:
+        return None
+    if "tausend" not in word:
+        return small(word)
+    head, tail = word.split("tausend")
+    h = small(head) if head else 1
+    t = small(tail) if tail else 0
+    if head.endswith("eins"):
+        return None  # The compound coefficient uses "ein", not standalone "eins".
+    return h * 1000 + t if h and t is not None else None
+
+
+def german_money_values(text):
+    """Literal cardinal Euro amounts, excluding malformed runs, signs and ratios."""
+    values = set()
+    for match in _DE_MONEY_RE.finditer(text):
+        value = _de_cardinal(match['word'])
+        if value is None:
+            continue
+        start = max(0, match.start() - 200)
+        prefix, suffix = text[start:match.start()], text[match.end():match.end() + 80]
+        prefix = re.sub(r'(?:\bEUR|€)\s*$', '', prefix, flags=re.I)
+        if (_DE_MONEY_IDENTIFIER_RE.search(prefix)
+                or re.search(r"(?:\d[\w.,]*[\s,./:+\-\u2212]*|[+/÷\-\u2010-\u2015\u2212%$£]\s*)$", prefix)
+                or re.match(r"\s*(?:[%/÷]|[.,]\s*\d|prozent\b|vom\s+hundert\b)", suffix, re.I)):
+            continue
+        if re.search(r"\b(?:USD|GBP|CHF|DKK|SEK|NOK|PLN|RON|CAD|AUD|JPY|KRW)\s*$", prefix, re.I):
+            continue
+        previous = re.search(r"([^\W\d_]+)[\s,.:;]+(?:und[\s,.:;]+)?$", prefix, re.I)
+        if previous:
+            word = previous[1].casefold()
+            if ((previous.start(1) == 0 and start and text[start - 1].isalnum())
+                    or _DE_NUMBER_RUN_RE.fullmatch(word)):
+                continue
+        values.add(value)
     return values
 
 
@@ -804,7 +897,8 @@ def page_values(page_text):
         number = GROUP_SPACE_RE.sub('', number).replace('.', '').replace(',', '.')
         other_values.add(round(float(Decimal(number) * 1_000_000), 6))
     return PageValues(vals | other_values | danish, ratio_values=ratio_values | other_values,
-                      fraction_percents=half_fraction_percent_values(page_text))
+                      fraction_percents=half_fraction_percent_values(page_text),
+                      money_values=german_money_values(page_text))
 
 
 def found(fig, vals):
@@ -812,6 +906,8 @@ def found(fig, vals):
         return bool(NBP_DECIMAL_RE.fullmatch(fig)) and Decimal(fig) in getattr(vals, 'fx_rates', ())
     v = _value(fig)
     if v is None:
+        return True
+    if not fig.endswith("%") and round(v, 6) in getattr(vals, 'money_values', ()):
         return True
     if round(v, 6) in vals:
         return True
@@ -1291,9 +1387,40 @@ def fetch(url):
     return _cache[url]
 
 
+# In ETA statutes both the coefficient and scale can be written in words.
+# Accept a whole threshold after a statutory comparison, never a suffix of a
+# compound amount. The dual construct forms already include the multiplier.
+_EGP_COUNTS = {
+    "ثلاثة": 3, "أربعة": 4, "خمسة": 5, "ستة": 6, "سبعة": 7, "ثمانية": 8, "تسعة": 9, "عشرة": 10,
+    "عشرين": 20, "ثلاثين": 30, "أربعين": 40, "خمسين": 50, "ستين": 60,
+    "سبعين": 70, "ثمانين": 80, "تسعين": 90, "مائة": 100, "خمسمائة": 500,
+}
+_EGP_SCALE = {"ألف": 1000, "آلاف": 1000, "مليون": 1000000, "ملايين": 1000000}
+_EGP_THRESHOLD = re.compile(
+    r"\b(?:عن|على|تجاوز|يجاوز|السنوي|السنوى)\s+"
+    r"(?:(?P<dual>مليوني|مليونى|ألفي|ألفى)|(?P<count>\w+)\s+(?P<scale>ملايين|مليون|آلاف|ألف))"
+    r"\s+جنيه(?=\s*(?:$|\.(?=\s|$)(?!\s*(?:[\d%٪]|و|إسترليني|قرش|قروش))|(?:ويقل|ولا|وال|عن|كل|التى|التي|فضلا)\b))")
+
+
+def eta_pounds(text):
+    """Read only complete whole-pound thresholds from Egyptian tax authority text."""
+    text = ''.join(c for c in unicodedata.normalize("NFKC", text)
+                   if unicodedata.category(c) not in ("Cf", "Mn") and c != "ـ")
+    amounts = set()
+    for m in _EGP_THRESHOLD.finditer(text):
+        if m["dual"]:
+            amounts.add(2000 if m["dual"].startswith("ألف") else 2000000)
+            continue
+        count = _EGP_COUNTS.get(m["count"])
+        if count and (count <= 10) == (m["scale"] in ("ملايين", "آلاف")):
+            amounts.add(count * _EGP_SCALE[m["scale"]])
+    return amounts
+
+
 def check_text(text, fetcher=fetch):
     """Return (rows_checked, misses, unreadable). misses: (figure, urls, row)."""
     misses, unreadable, n = [], [], 0
+    eta = {}
     for row, urls in table_rows(text):
         figs = figures(row)
         if not figs:
@@ -1308,11 +1435,18 @@ def check_text(text, fetcher=fetch):
         vals = PageValues(set().union(*evidence),
                           ratio_values=set().union(*(p.ratio_values for p in evidence)),
                           fraction_percents=set().union(*(p.fraction_percents for p in evidence)),
-                          fx_rates=set().union(*(p.fx_rates for p in evidence)))
+                          fx_rates=set().union(*(p.fx_rates for p in evidence)),
+                          money_values=set().union(*(p.money_values for p in evidence)))
         derived = bool(re.search(r"(?i)\b(derived|computed)\b|in words on the page", row))
         for f in figs:
             if (_value(f) == 0 and not isinstance(f, NBPFXFigure)) or derived:
                 continue
+            if isinstance(f, EGPFigure):
+                for url, page in zip(urls, pages):
+                    if page and url.startswith("https://eta.gov.eg/") and url not in eta:
+                        eta[url] = eta_pounds(page)
+                if any(_value(f) in eta.get(url, ()) for url in urls):
+                    continue
             if not found(f, vals):
                 if len(readable) < len(pages):
                     unreadable.append((urls, row))
@@ -1323,9 +1457,13 @@ def check_text(text, fetcher=fetch):
 
 def changed_files():
     base = os.environ.get("BASE_REF", "main")
-    out = subprocess.run(["git", "diff", "--name-only", "--diff-filter=AM", f"origin/{base}...HEAD", "--", "skills/"],
-                         capture_output=True, text=True).stdout.split()
-    return [f for f in out if f.endswith(".md") and not f.endswith("README.md")]
+    diff = subprocess.run(
+        ["git", "diff", "--name-only", "-z", "--diff-filter=AM", f"origin/{base}...HEAD", "--", "skills/"],
+        capture_output=True, text=True,
+    )
+    if diff.returncode:
+        raise SystemExit(f"Cannot determine changed Guides (git diff exited {diff.returncode}). {diff.stderr.strip()}")
+    return [f for f in diff.stdout.split("\0") if f.endswith(".md") and not f.endswith("README.md")]
 
 
 def main(argv):

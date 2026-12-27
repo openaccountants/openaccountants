@@ -12,10 +12,11 @@ description: >
   and separate country-by-country reporting obligations. Includes ordinary transaction calculations and two
   recomputable examples. Specialist arrangements require a separately scoped
   transaction analysis; no professional attestation is claimed.
-version: 0.9
+version: 1.0
 jurisdiction: FI
 tax_year: 2026
-last_updated: 2026-11-14
+tax_year_notes: Applies to tax year 2026; transaction facts, group status and the applicable reporting period must be established separately.
+last_updated: 2026-12-02
 category: international
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
@@ -23,13 +24,13 @@ domain: transfer-pricing
 type: situation-rules
 ---
 
-# Finland transfer-pricing documentation v0.9
+# Finland transfer-pricing documentation v1.0
 
 ## Who this applies to
 
 The Finnish Tax Administration's guidance addresses foreign related-party transactions of Finnish taxpayers and dealings between a foreign enterprise and its Finnish PE. The pricing principle also applies to small enterprises outside the full documentation obligation. [Obligation guidance][obligation]
 
-Apply the current Assessment Procedure Act §§14a–14c and 31–32a. The older Vero documentation page is flagged for updating; use the current statute where wording differs. This skill supplies the ordinary documentation and pricing method, not a benchmark rate for an unidentified business. [Current Act][law].
+Apply the current Assessment Procedure Act §§14a–14c and 31–32a. The older Vero documentation page is flagged for updating; use the current statute where wording differs. This Guide supplies the ordinary documentation and pricing method, not a benchmark rate for an unidentified business. [Current Act][law].
 
 ### Related parties and the actual transaction
 
@@ -73,20 +74,20 @@ The following are calculation identities for the **supported selected method**, 
 | CUP | Comparable unit price, adjusted for supported differences, × controlled quantity; reconcile with booked consideration. |
 | Resale price | Independent resale revenue × (1 − comparable **gross** resale margin) gives supported purchase price, after consistent functional/accounting adjustments. |
 | Cost plus | Comparable qualifying gross cost base × (1 + supported gross markup). Reconcile cost inclusions consistently with comparables. |
-| TNMM | Select the less complex tested party and reliable net indicator. Net-cost route: qualifying operating costs × supported net markup = target operating profit; required revenue = those costs + target profit. Sales route: target profit = comparable net margin × sales, and derive the controlled price from the segment reconciliation. |
+| TNMM | Select the tested party for which the method and comparables are most reliable, often the less complex party, and a reliable net indicator. Net-cost route: qualifying operating costs × supported net markup = target operating profit; required revenue = those costs + target profit. Sales route: target profit = comparable net margin × sales, and derive the controlled price from the segment reconciliation. |
 | Profit split | Establish combined relevant profit and supported allocation of contributions; where residual analysis is selected, compensate routine functions first, then allocate the residual on evidenced contributions. The allocation key is not automatically ownership or country revenue. |
 
 Method selection and the gross/net distinction follow [Vero detailed guidance §§6.6–6.7][detailed]. The algebra above is a workpaper implementation; it does not establish the comparable margin or authorise selection of a convenient point in a range. Keep internal/external searches, acceptance/rejection criteria, comparability adjustments and the actual calculation with the file.
 
 For routine intragroup services, establish a concrete recipient benefit and exclude shareholder-only activities. Identify direct/indirect service costs and support allocation keys reflecting use, then apply a supported method/markup; do not charge all central costs by revenue merely because it is available. CUP is useful where comparable independent services exist; a net-cost TNMM must use a consistent operating-cost base. A higher-value activity involving unique intangibles is not automatically routine support. [Vero services guidance][services].
 
-For an ordinary loan, delineate debt, actual borrower capacity and terms first. Price the borrower/instrument at the origination date using internal/external comparable lending adjusted for currency, maturity, security, subordination, repayment, fixed/floating rate and creditworthiness. A parent's external borrowing rate is not automatically its subsidiary's rate. Compute interest from principal outstanding by period × supported annual rate × contractual day fraction; separate fees and retain the interest-limit calculation. Guarantees, cash pools and intangibles/restructuring require their own economic analysis; do not reuse the routine-loan spread blindly. [Vero loan guidance][loans]; [Act §31][law].
+For an ordinary loan, delineate debt, actual borrower capacity and terms first. Retain the origination date and agreement as evidence; price the accurately delineated loan in its relevant economic circumstances using internal/external comparable lending adjusted for currency, maturity, security, subordination, repayment, fixed/floating rate and creditworthiness. A parent's external borrowing rate is not automatically its subsidiary's rate. Compute interest from principal outstanding by period × supported annual rate × contractual day fraction; separate fees and retain the interest-limit calculation. Guarantees, cash pools and intangibles/restructuring require their own economic analysis; do not reuse the routine-loan spread blindly. [Vero loan guidance][loans]; [Act §31][law].
 
 ### Documentation contents
 
-Section 14b identifies these group-level categories: organisation; business; intangibles activity; financing; financial statements or corresponding available information; and advance tax positions/agreements concerning cross-border income allocation. [Section 14b(1); 2016 amending Act][amendment]
+Section 14b identifies these group-level categories: organisation; business; intangibles activity; financing; financial statements or corresponding available information; and advance tax positions/agreements concerning cross-border income allocation. [Current section 14b(1)][law]
 
-At taxpayer level it requires organisation/management; business; related-party relationships; controlled transactions and PE dealings; functional analysis; comparability analysis and available comparables; method and application; financial statements or equivalent; and relevant foreign advance tax positions/agreements. These are content categories, not permission to replace transaction evidence with headings. [Section 14b(2)][amendment]
+At taxpayer level it requires organisation/management; business; related-party relationships; controlled transactions and PE dealings; functional analysis; comparability analysis and available comparables; method and application; financial statements or equivalent; and relevant foreign advance tax positions/agreements. These are content categories, not permission to replace transaction evidence with headings. [Current section 14b(2)][law]
 
 A separable independently operated business area can be described at group level, but central group functions/transactions remain included and the authority can request other business areas. Section 14b also addresses a standalone foreign enterprise with a Finnish PE. Apply the specific simplifications above separately. [Section 14b(3)–(5)][law]
 
@@ -105,9 +106,11 @@ A documentation exemption does not establish an acceptable price. Nor does an au
 
 ## Deadlines and filing
 
-The obligation guidance states: annual documentation; Finnish, Swedish or English; submission within 60 days of request; supplementary information within 90 days. Section 14c sets the earliest presentation date for that year's documentation at six months after the financial-year-end month; this is not worded as a ban on issuing an earlier request. Extensions can be requested. It describes a two-consecutive-year size transition and a maximum EUR 25,000 documentation sanction. Calendar the request and statutory presentation restriction together. The authority may extend the presentation/supplement deadlines on request; section 14c says that extension decision cannot be appealed. Current penalty conditions remain a separate check. [Section 14c][law]; [Obligation guidance][obligation]
+The obligation guidance states: annual documentation; Finnish, Swedish or English; submission within 60 days of request; supplementary information within 90 days. Section 14c sets the earliest presentation date for that year's documentation at six months after the financial-year-end month; this is not worded as a ban on issuing an earlier request. Calendar the request and statutory presentation restriction together. The authority may extend the presentation/supplement deadlines on request; section 14c says that extension decision cannot be appealed. Current penalty conditions remain a separate check. [Section 14c][law]; [Obligation guidance][obligation]
 
-Form 78 is separate from the documentation. Its instructions say documentation is provided on request rather than attached to the return. Where no foreign related-party transactions occurred during the year, those instructions say Form 78 is unnecessary. Check the taxpayer's facts and the applicable return instructions before filing. [Form 78][form]
+For ordinary changes in size, documentation starts in the second consecutive above-threshold year and continues through the first below-threshold year. The detailed guidance excludes an acquisition into an above-threshold group from that grace rule: SME status is lost immediately and documentation is required for the acquisition year, where the other documentation conditions hold. Check ownership changes as well as year-end figures. [Detailed guidance, section 4.3.2][detailed]
+
+Form 78 is separate from the documentation and accompanies the annual tax return where the documentation obligation applies. The instructions also expressly cover dealings between a foreign enterprise and its Finnish PE. Their no-foreign-related-party-transactions exception must be read with that PE rule. The documentation itself is provided on request rather than attached to the return. Check the taxpayer's facts and the applicable return instructions before filing. [Form 78][form]
 
 ## Penalties and interest
 
@@ -117,7 +120,7 @@ For income tax paid after its due date, the 2026 ordinary late-payment interest 
 
 ## Cross-border points
 
-Reconcile a proposed adjustment with the foreign counterparty, accounts and returns. Corresponding adjustment, treaty dispute relief and APA routes need a separate procedure; this draft establishes neither automatic foreign relief nor an agreed pricing result. The [CbCR skill](fi-country-by-country-reporting.md) addresses a separate reporting obligation.
+Reconcile a proposed adjustment with the foreign counterparty, accounts and returns. Corresponding adjustment, treaty dispute relief and APA routes need a separate procedure; this draft establishes neither automatic foreign relief nor an agreed pricing result. The [CbCR Guide](fi-country-by-country-reporting.md) addresses a separate reporting obligation.
 
 ## Two worked examples that recompute
 
@@ -175,22 +178,22 @@ expected:
 
 ## Sources
 
-The 23 October source work and independent review remain preserved in the country research records. On 26 October, the current Act and Vero documentation/return sources were rechecked for this revision. The English documentation guidance is a translation; Finnish and Swedish versions prevail.
+The recorded 23 and 26 October research dates and completed independent country review are preserved. On 2 December, the selected current statutory clauses and Vero passages used below were actually read; this is not a whole-instrument audit. Sections 31–32a and the interest passages reuse the completed same-day corporate-tax source packet. The English detailed documentation guidance is an unofficial translation; Finnish and Swedish versions prevail. Older operational pages remain flagged for updating, so the current statute controls conflicting wording.
 
-| Official source | URL | Read on |
+| Official source | URL | Recorded read / current selected scope |
 |---|---|---|
-| Finlex, current Act on Assessment Procedure 1558/1995, sections 14a–14c, 31, 32 and 32a | https://www.finlex.fi/fi/lainsaadanto/1995/1558 | 2026-10-26 |
-| Vero, documentation obligation (page flagged for updating) | https://www.vero.fi/en/businesses-and-corporations/business-operations/transfer-pricing/transfer-pricing-documentation/obligation-to-compile-a-transfer-pricing-documentation/ | 2026-10-26 |
-| Vero, detailed documentation guidance, including method selection and simplification | https://www.vero.fi/en/detailed-guidance/guidance/47978/transfer-pricing-documentation/ | 2026-10-26 |
-| Vero, Form 78 instructions | https://www.vero.fi/en/About-us/contact-us/forms/filling-instructions/78-explanation-of-transfer-prices-how-to-fill-out-the-form/ | 2026-10-26 |
-| Vero, 2026 Form 78 | https://vero.fi/en/About-us/contact-us/forms/descriptions/78_explanation_of_transfer_prices_3054/ | 2026-10-26 |
-| Vero, documentation FAQ (retained source for the recorded threshold-wording discrepancy) | https://www.vero.fi/en/businesses-and-corporations/business-operations/foreign-business-in-finland/supporting-high-growth-companies-with-international-tax-questions/faq---transfer-pricing/faq/when-does-a-company-need-to-maintain-and-submit-transfer-pricing-documentation-in-finland/ | 2026-10-23 |
+| Finlex, current Act on Assessment Procedure 1558/1995, sections 14a–14c, 31, 32 and 32a | https://www.finlex.fi/fi/lainsaadanto/1995/1558 | 2026-10-26 recorded; full selected clauses 2026-12-02 |
+| Vero, documentation obligation (page flagged for updating) | https://www.vero.fi/en/businesses-and-corporations/business-operations/transfer-pricing/transfer-pricing-documentation/obligation-to-compile-a-transfer-pricing-documentation/ | 2026-10-26 recorded; population, annual language/presentation and SME pricing passages 2026-12-02 |
+| Vero, detailed documentation guidance, including method selection and simplification | https://www.vero.fi/en/detailed-guidance/guidance/47978/transfer-pricing-documentation/ | 2026-10-26 recorded; selected SME, aggregation, methods and implementation passages 2026-12-02 |
+| Vero, Form 78 instructions | https://www.vero.fi/en/About-us/contact-us/forms/filling-instructions/78-explanation-of-transfer-prices-how-to-fill-out-the-form/ | 2026-10-26 recorded; population, PE dealings and annual-return attachment passages 2026-12-02 |
+| Vero, 2026 Form 78 | https://vero.fi/en/About-us/contact-us/forms/descriptions/78_explanation_of_transfer_prices_3054/ | 2026-10-26 recorded; landing page and 2026 link observed 2026-12-02; PDF not reread |
+| Vero, documentation FAQ (retained source for the recorded threshold-wording discrepancy) | https://www.vero.fi/en/businesses-and-corporations/business-operations/foreign-business-in-finland/supporting-high-growth-companies-with-international-tax-questions/faq---transfer-pricing/faq/when-does-a-company-need-to-maintain-and-submit-transfer-pricing-documentation-in-finland/ | 2026-10-23 recorded; conflicting threshold sentence observed 2026-12-02, not adopted |
 | Finlex, 2016 amending Act (historical source retained; current Act governs) | https://www.finlex.fi/api/media/statute/699004/mainPdf/main.pdf?timestamp=2016-12-28T22%3A00%3A00.000Z | 2026-10-23 |
-| Vero, routine services | https://www.vero.fi/en/businesses-and-corporations/business-operations/transfer-pricing/transfer-pricing-of-sale-of-services/ | 2026-10-26 |
-| Vero, intragroup loans | https://www.vero.fi/en/businesses-and-corporations/business-operations/transfer-pricing/intra-group-financing/intercompany-lending-and-borrowing/ | 2026-10-26 |
-| Vero, 2026 late-payment interest and interest with relief | https://www.vero.fi/en/individuals/payments/paying-taxes/interest-on-late-payments/ | 2026-10-26 |
+| Vero, routine services | https://www.vero.fi/en/businesses-and-corporations/business-operations/transfer-pricing/transfer-pricing-of-sale-of-services/ | 2026-10-26 recorded; benefit, shareholder exclusion, costs and methods 2026-12-02 |
+| Vero, intragroup loans | https://www.vero.fi/en/businesses-and-corporations/business-operations/transfer-pricing/intra-group-financing/intercompany-lending-and-borrowing/ | 2026-10-26 recorded; comparable terms, creditworthiness and methods 2026-12-02 |
+| Vero, 2026 late-payment interest and interest with relief | https://www.vero.fi/en/individuals/payments/paying-taxes/interest-on-late-payments/ | 2026-10-26 recorded; completed corporate-tax packet 2026-12-02 reused |
 
-Not yet confirmed: taxpayer-specific benchmarks, foreign corresponding adjustments, APA/MAP case outcomes and special financing/intangible/restructuring terms. These are transaction inputs or specialist procedures; no universal margin, treaty outcome or professional sign-off is asserted. Independent review of this revision is recorded in the pack README.
+Not yet confirmed: taxpayer-specific benchmarks, foreign corresponding adjustments, APA/MAP case outcomes and special financing/intangible/restructuring terms. These are transaction inputs or specialist procedures; no universal margin, treaty outcome or professional sign-off is asserted. The completed earlier country review is reused for unchanged content and case arithmetic.
 
 [obligation]: https://www.vero.fi/en/businesses-and-corporations/business-operations/transfer-pricing/transfer-pricing-documentation/obligation-to-compile-a-transfer-pricing-documentation/
 [detailed]: https://www.vero.fi/en/detailed-guidance/guidance/47978/transfer-pricing-documentation/

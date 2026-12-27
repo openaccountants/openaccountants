@@ -1,10 +1,10 @@
 ---
 name: spain-financial-statements
 description: Use this skill when preparing, reviewing, or advising on annual financial statements (cuentas anuales) for a Spanish company. Trigger on phrases like "cuentas anuales", "Registro Mercantil", "depósito de cuentas", "Plan General de Contabilidad", "PGC", "PGC PYMES", "balance", "cuenta de pérdidas y ganancias", "memoria", "auditoría España", "ICAC", or any question about preparing and filing statutory accounts under Spanish commercial law. Covers PGC/PGC-PYMES frameworks, size thresholds, required statements, formats, notes, filing deadlines, and audit requirements.
-version: 2.0
+version: 2.1
 jurisdiction: ES
 tax_year: 2026
-last_updated: 2026-11-14
+last_updated: 2026-11-30
 drafted_by: OpenAccountants
 approved_by: pending
 depends_on:
@@ -18,11 +18,11 @@ domain: financial-statements
 
 # Spanish annual accounts: the cuentas anuales, the models, the audit and the deposit
 
-How a Spanish company draws up its annual accounts, which official model it must use, which size tests decide the abbreviated forms and the audit, and how the accounts are deposited at the Registro Mercantil. Figures are for tax year 2026. Almost every threshold in this area is printed in the Ley de Sociedades de Capital and in the accounting decrees in WORDS, not in digits, so this Guide prints them in words too: writing them as amounts would put a number in the Guide that no official page carries. The deposit models in force are the ones approved by the resolution of 19 May 2026; the accounting and company law texts are consolidated statutes that carry no year of their own.
+How a Spanish company draws up its annual accounts, which official model it must use, which size tests decide the abbreviated forms and the audit, and how the accounts are deposited at the Registro Mercantil. This Guide covers financial years closing in 2026. Statutory amounts written in words are also shown as their numerical equivalents. The deposit models checked on 30 November 2026 are those amended by the resolution of 19 May 2026, published on 29 May. Accounts closing in 2026 will ordinarily be deposited in 2027: recheck the model in force on the actual presentation date; this Guide does not establish a future 2027 form.
 
 ## Scope
 
-**Spain financial statements: Guide version 2.0.** The annual accounts of a Spanish SL or SA for financial years closing in 2026: which plan and which models, the memoria, the audit test and the formulate, approve and deposit clock at the Registro Mercantil. The books themselves are `spain-bookkeeping`; tax is `es-corporate-tax`.
+**Spain financial statements: Guide version 2.1.** The annual accounts of a Spanish SL or SA for financial years closing in 2026: which plan and which models, the memoria, the audit test and the formulate, approve and deposit clock at the Registro Mercantil. The books themselves are `spain-bookkeeping`; tax is `es-corporate-tax`.
 
 ## Section 1: Quick Reference
 
@@ -38,9 +38,9 @@ How a Spanish company draws up its annual accounts, which official model it must
 | Formulation deadline | Three months from the close of the financial year (article 253.1, https://www.boe.es/buscar/act.php?id=BOE-A-2010-10544) |
 | Meeting deadline | The ordinary general meeting is held within the first six months of each financial year (article 164.1, https://www.boe.es/buscar/act.php?id=BOE-A-2010-10544) |
 | Filing deadline | Within the month following approval of the accounts (article 279.1, https://www.boe.es/buscar/act.php?id=BOE-A-2010-10544) |
-| Latest ordinary filing | End of July for a company whose year ends on the thirty first of December. DERIVED, not published: no official page prints this date. It is six months (article 164.1) plus one month (article 279.1), and it holds only where the year ends on the thirty first of December AND the meeting is held on the last day of the six month window. A company that approves its accounts in April must deposit them in May, and a year ending on another date moves the whole thing |
-| Filing fee | Set by the registry tariff. No page on the official hosts this Guide may cite prints it, so no amount is given here |
-| Digital filing | Electronic deposit through the registrars' portal (registradores.org), or on paper at the registry |
+| Latest ordinary filing | End of July for a company whose year ends on the thirty first of December. DERIVED from the statutory periods: It is six months (article 164.1) plus one month (article 279.1), and it holds only where the year ends on the thirty first of December AND the meeting is held on the last day of the six month window. A company that approves its accounts in April must deposit them in May, and a year ending on another date moves the whole thing |
+| Filing fee | Obtain the applicable registry tariff. The historical EUR 20–40 estimate is unverified and is not usable for a client quote. Check this point with one of our partner accountants. |
+| Digital filing | Use the registrars' portal for complete electronic presentation or mixed presentation with the certificate subsequently delivered to the registry; follow the current official instructions linked below |
 | Official models | The models approved by the resolution of 19 May 2026 of the Dirección General de Seguridad Jurídica y Fe Pública: Normal, Abreviado and Pyme |
 
 ## Section 2: Reporting Framework
@@ -65,7 +65,7 @@ The three size tests below are the ones this Guide owns for the filing and audit
 ### Abbreviated accounts (cuentas anuales abreviadas): Art. 257 TRLSC
 
 - **Eligibility condition.** A company may draw up an abbreviated balance sheet and an abbreviated statement of changes in equity if, during two consecutive financial years, it meets at the closing date of each of them at least two of the three circumstances below (article 257.1).
-- **It is two of three, not all three,** and it is tested at the CLOSE of each of the two years, not on an average.
+- **It is two of three, not all three,** tested at each closing date; the employee criterion is the average employed during that year.
 - **Losing it also takes two years.** The company loses the facility if it fails to meet two of the circumstances for two consecutive financial years (article 257.1, final paragraph).
 - **A new company is tested on one year.** In the first financial year from incorporation, transformation or merger, the company may use the abbreviated forms if it meets at least two of the three at the close of that year (article 257.2).
 
@@ -73,19 +73,21 @@ The three size tests below are the ones this Guide owns for the filing and audit
 
 | Criterion | Abbreviated balance sheet, article 257 | Abbreviated profit and loss account, article 258 | Source |
 | --- | --- | --- | --- |
-| Total activo (total assets) | Not above four million euros | Not above eleven million four hundred thousand euros | https://www.boe.es/buscar/act.php?id=BOE-A-2010-10544 |
-| Cifra de negocios (net annual turnover) | Not above eight million euros | Not above twenty two million eight hundred thousand euros | https://www.boe.es/buscar/act.php?id=BOE-A-2010-10544 |
-| Empleados (average employees in the year) | Not more than fifty | Not more than two hundred and fifty | https://www.boe.es/buscar/act.php?id=BOE-A-2010-10544 |
+| Total activo (total assets) | Not above EUR 4,000,000 (four million euros) | Not above EUR 11,400,000 (eleven million four hundred thousand euros) | https://www.boe.es/buscar/act.php?id=BOE-A-2010-10544 |
+| Cifra de negocios (net annual turnover) | Not above EUR 8,000,000 (eight million euros) | Not above EUR 22,800,000 (twenty two million eight hundred thousand euros) | https://www.boe.es/buscar/act.php?id=BOE-A-2010-10544 |
+| Empleados (average employees in the year) | Not more than 50 (fifty) | Not more than 250 (two hundred and fifty) | https://www.boe.es/buscar/act.php?id=BOE-A-2010-10544 |
 
-- Every one of the six amounts above is printed in the Ley de Sociedades de Capital in words. The law does not print them as digits anywhere, so neither does this Guide.
+- The numerical amounts above translate the Spanish statutory words; they do not change the inclusive ceilings.
 - **The two tests are independent.** A company can qualify for the abbreviated profit and loss account and still be barred from the abbreviated balance sheet, and that combination changes what it must file.
-- Source: https://www.boe.es/buscar/act.php?id=BOE-A-2010-10544
+- **Group and public-interest restrictions also apply.** PGC preparation rule 4.ª adds group assets, turnover and average staff with consolidation eliminations and incorporations, except where the company's financial information is integrated into its parent's consolidated accounts. Public-interest entities cannot use abbreviated annual accounts. Article 258 separately applies the two-year acquisition/loss test and first-year incorporation, transformation or merger rule to the abbreviated profit and loss account.
+- Sources: https://www.boe.es/buscar/act.php?id=BOE-A-2010-10544 and https://www.boe.es/buscar/act.php?id=BOE-A-2007-19884
 
 ### PGC-PYMES eligibility
 
 - **The same three amounts, a different rule.** Article 2.1 of Real Decreto 1515/2007 opens the Pymes plan to any business, whatever its legal form and whether individual or a company, that during two consecutive financial years meets at the close of each of them at least two of: total assets not above four million euros, net annual turnover not above eight million euros, average employees not more than fifty. The amounts are the same as in article 257 of the Ley de Sociedades de Capital, but the consequence is the accounting plan, not the filing model.
 - **A group is tested on group figures.** Where the business is part of a group, the assets, the turnover and the headcount of all the entities in the group are added, with the eliminations and incorporations of the consolidation rules (article 2.1).
 - **The choice sticks.** A business inside the scope that opts for one plan or the other must keep the choice for at least three financial years, unless it loses the facility first (article 2.3).
+- **Entry and exit.** Article 2 allows the Pymes plan in the incorporation year if two criteria are met at that close; loss takes two consecutive failing closes. This first-year wording is not the separate transformation/merger rule in article 257.
 - Source: https://www.boe.es/buscar/act.php?id=BOE-A-2007-19966
 
 ### Micro-entity criteria (within PGC-PYMES)
@@ -94,14 +96,15 @@ The three size tests below are the ones this Guide owns for the filing and audit
 
 | Criterion | Threshold | Source |
 | --- | --- | --- |
-| Total activo | Not above one million euros | https://www.boe.es/buscar/act.php?id=BOE-A-2007-19966 |
-| Cifra de negocios | Not above two million euros | https://www.boe.es/buscar/act.php?id=BOE-A-2007-19966 |
-| Empleados | Not more than ten | https://www.boe.es/buscar/act.php?id=BOE-A-2007-19966 |
+| Total activo | Not above EUR 1,000,000 (one million euros) | https://www.boe.es/buscar/act.php?id=BOE-A-2007-19966 |
+| Cifra de negocios | Not above EUR 2,000,000 (two million euros) | https://www.boe.es/buscar/act.php?id=BOE-A-2007-19966 |
+| Empleados | Not more than 10 (ten) | https://www.boe.es/buscar/act.php?id=BOE-A-2007-19966 |
 
-- These are printed in the decree in words as well ("el millón de euros", "los dos millones de euros", "diez").
+- For the microempresa asset test, add the outstanding financial commitments under the lease arrangements described in article 4.3, rule 1.ª. Article 4 uses the sum of group figures; do not import article 2's separate consolidation-elimination wording into this test.
 - **The criteria live in article 4, not article 2.** The earlier version of this Guide cited article 2 for them. Article 2 is the scope of the Pymes plan; article 4 is the microempresa option inside it.
 - **They are an option and they are taken together.** A business that opts for them must follow all of them jointly, and must keep the choice for at least three financial years.
 - **The test itself is the same shape:** two of the three, at the close of each of two consecutive financial years, group figures where there is a group, one year only in the year of incorporation or transformation.
+- **Loss and election.** Two consecutive failing closes remove the microempresa facility. Keep the election to apply or not apply the criteria for at least three years unless eligibility is lost first; disclose the election in the memoria.
 - Source: https://www.boe.es/buscar/act.php?id=BOE-A-2007-19966
 
 ## Section 4: Required Financial Statements
@@ -114,7 +117,7 @@ The three size tests below are the ones this Guide owns for the filing and audit
 | Estado de flujos de efectivo | Not compulsory where the abbreviated balance sheet may be drawn up (article 257.3) | Required |
 | Memoria (notes) | Required, abbreviated memoria, ten notes | Required, normal memoria, twenty five notes |
 | Informe de gestión (management report) | Not required where the abbreviated balance sheet and abbreviated statement of changes in equity are drawn up (article 262.3) | Required |
-| Informe de auditoría (audit report) | Where the company is obliged to audit by a legal provision, or an auditor was appointed on the minority's request or voluntarily and the appointment was registered (article 279.1). Being inside the article 263.2 size exception is NOT enough on its own: check the triggers outside the size test in Section 10 first | Required |
+| Informe de auditoría (audit report) | Where legally required, requested by the minority, or voluntarily audited with the auditor's appointment registered (article 279.1). Being inside the article 263.2 size exception is NOT enough on its own: check the triggers outside the size test in Section 10 first | Required |
 
 - **The exemption from the estado de cambios and the estado de flujos hangs on the BALANCE SHEET test, not on the profit and loss test.** A company that qualifies for the abbreviated profit and loss account but not for the abbreviated balance sheet must still file both statements.
 - **A company drawing up abbreviated accounts that has acquired its own shares or its parent's shares** must still give the information required by article 148.d in the memoria, even though it files no management report (article 262.3).
@@ -123,23 +126,23 @@ The three size tests below are the ones this Guide owns for the filing and audit
 
 ## Section 5: Year-End Adjustments Checklist
 
-The valuation rules cited are the normas de registro y valoración in part two of the Plan General de Contabilidad, Real Decreto 1514/2007. They are numbered the same way in the Pymes plan for the items the Pymes plan keeps.
+The valuation rules cited are the normas de registro y valoración in part two of the Plan General de Contabilidad, Real Decreto 1514/2007. Use the corresponding Pymes provisions when that plan applies; its rule numbers are not generally the same. The microempresa lease and income-tax exceptions below require a separate election.
 
 | # | Adjustment | Spain-specific notes |
 | --- | --- | --- |
-| 1 | Amortización (depreciation) | Valuation rule 2.ª, inmovilizado material. Systematic over the useful life. A small company often aligns the accounting rate with the tax table, which is a choice, not a rule |
+| 1 | Amortización (depreciation) | Valuation rule 2.ª, inmovilizado material. Systematic over the useful life. A tax-table rate is usable for accounting only if it represents the asset's actual useful life and residual value |
 | 2 | Provisiones (provisions) | Valuation rule 15.ª, provisiones y contingencias. Present obligation, probable outflow, reliable estimate |
-| 3 | Periodificación (accruals and prepayments) | Accrual basis. The balance sheet carries periodificaciones at both short and long term on both sides |
-| 4 | Deterioro de créditos comerciales (bad debts) | Valuation rule 9.ª, instrumentos financieros, decides the accounting impairment on the evidence available. The six month rule is the TAX test in article 13.1.a of Ley 27/2014 for deductibility, not the accounting trigger. Do not use one for the other |
-| 5 | Existencias (inventory) | Valuation rule 10.ª. Lower of cost and net realisable value, with weighted average cost or first in first out |
-| 6 | Impuesto diferido (deferred tax) | Valuation rule 13.ª, impuestos sobre beneficios. Temporary differences. The rate to apply is the corporate tax rate the company expects: take it from `es-corporate-tax`, which carries the rate table and the transitional step down, not from this Guide |
+| 3 | Periodificación (accruals and prepayments) | Accrual basis. Recognise expenses and income in the period to which they relate, independently of payment or collection; classify the resulting asset or liability on the applicable model |
+| 4 | Deterioro de créditos comerciales (bad debts) | Valuation rule 9.ª, instrumentos financieros, decides the accounting impairment on the evidence available. The six month rule is one TAX condition in article 13.1.a of Ley 27/2014, subject to its exclusions, not the accounting trigger. Other statutory tax routes exist; use `es-corporate-tax` for deductibility |
+| 5 | Existencias (inventory) | Valuation rule 10.ª. Write down below cost where net realisable value is lower, subject to the raw-material exception where finished products are expected to sell above cost. Interchangeable goods normally use weighted average or acceptable FIFO consistently for similar nature/use; non-interchangeable goods and specific projects use identified cost |
+| 6 | Impuesto diferido (deferred tax) | Valuation rule 13.ª, impuestos sobre beneficios. Temporary differences, subject to recognition exceptions. Use the rate expected on reversal under law in force or approved and pending publication at the close, and the expected manner of recovery or settlement; no universal 25% rate. The elected microempresa criteria instead use the current fiscal liquidation under article 4.3, rule 2.ª |
 | 7 | Diferencias de cambio (foreign currency) | Valuation rule 11.ª, moneda extranjera. Monetary items retranslated at the closing rate |
-| 8 | Indemnizaciones por despido (severance) | Provision where there is a present obligation, for example a communicated restructuring plan |
-| 9 | Vacaciones devengadas (holiday accrual) | Provision for untaken leave and the social security on it |
-| 10 | Subvenciones de capital (capital grants) | Valuation rule 18.ª. A non-refundable grant is recognised directly in equity and taken to profit and loss over the life of the asset |
-| 11 | Arrendamientos financieros (finance leases) | Valuation rule 8.ª, arrendamientos. Capitalised, substance over form. A business using the microempresa criteria does NOT capitalise: it charges the instalments of the year to profit and loss and recognises the asset when the purchase option is exercised, and explains the lease in the memoria (article 4.3, rule 1.ª of Real Decreto 1515/2007) |
-| 12 | Impuesto sobre Sociedades (corporate tax charge) | Current tax plus the movement on deferred tax. The accounting result is the starting point for the tax base; the adjustments belong to `es-corporate-tax` |
-| 13 | Hechos posteriores al cierre (events after the reporting date) | Valuation rule 23.ª. An event that shows a condition already existing at the close changes the accounts; one that does not is disclosed in the memoria |
+| 8 | Indemnizaciones por despido (severance) | Recognise an existing legal, contractual or valid constructive obligation when the liability recognition criteria are met; an internal restructuring plan alone is insufficient |
+| 9 | Vacaciones devengadas (holiday accrual) | Accrue earned but unpaid holiday remuneration and associated employer charges where an obligation exists. Use a provision only where its amount or settlement date is uncertain |
+| 10 | Subvenciones de capital (capital grants) | Valuation rule 18.ª. A non-refundable third-party asset grant is generally recognised in equity and released in proportion to depreciation, or on disposal, impairment or derecognition. Establish the grant, satisfied conditions and absence of reasonable doubt about receipt; owner contributions follow the separate rule |
+| 11 | Arrendamientos financieros (finance leases) | Valuation rule 8.ª, arrendamientos. Capitalised, substance over form. An electing microempresa lessee expenses accrued instalments for leases other than land, plots or other non-depreciable assets, and recognises the asset at the purchase-option price when exercised, with the required memoria disclosures. Land and other non-depreciable assets retain the Pymes finance-lease rules (article 4.3, rule 1.ª of Real Decreto 1515/2007) |
+| 12 | Impuesto sobre Sociedades (corporate tax charge) | Current plus deferred tax expense or income under PGC; apply the elected microempresa current-tax exception where applicable. Under direct estimation the tax base starts with the accounting result and statutory adjustments in `es-corporate-tax` |
+| 13 | Hechos posteriores al cierre (events after the reporting date) | Valuation rule 23.ª. Existing-condition events require an adjustment, memoria information or both according to their nature. New-condition events do not adjust the figures but require disclosure if material; later information can also invalidate the going-concern basis |
 
 - Sources: https://www.boe.es/buscar/act.php?id=BOE-A-2007-19884 and https://www.boe.es/buscar/act.php?id=BOE-A-2007-19966
 
@@ -315,7 +318,7 @@ The memoria completes, expands and comments on the other documents (article 259 
 
 - **The abbreviated memoria is not a shortened version of the normal one; it is a different list with different note numbers.** In the abbreviated memoria the tax note is note eight; in the normal memoria it is note twelve. Cross-references in a set of accounts must use the right list.
 - **What may not be omitted.** Article 261 of the Ley de Sociedades de Capital lets a company that may draw up an abbreviated balance sheet omit the indications set by regulation, but the first, fifth, sixth, tenth (as to the average number of people employed), fourteenth, fifteenth, nineteenth and twenty first indications of article 260 must always be supplied, and the seventh and twelfth must be given in global terms, together with the name and registered office of the company that draws up the consolidated accounts of the smallest group the company belongs to.
-- **The tax note has changed for 2026.** Note twelve of the individual memoria was amended to carry the temporary exemption from recognising deferred tax assets and liabilities arising from the global minimum taxation rules, following the tenth final provision of Ley 7/2024.
+- **The 2026 deposit model reflects an existing accounting amendment.** Note twelve of the individual memoria reflects the mandatory temporary exception in the PGC's eighth transitional provision, added by Ley 7/2024 and effective from 22 December 2024. Do not recognise those global-minimum-tax deferred balances; disclose use of the exception and the separately required current-tax and exposure information. This is not a general exemption from deferred tax.
 - Sources: https://www.boe.es/buscar/act.php?id=BOE-A-2007-19884 and https://www.boe.es/buscar/act.php?id=BOE-A-2010-10544
 
 ## Section 9: Filing Requirements
@@ -324,24 +327,25 @@ The memoria completes, expands and comments on the other documents (article 259 
 | --- | --- |
 | Filing authority | Registro Mercantil of the registered office (article 279.1 of the Ley de Sociedades de Capital; article 365.1 of the Reglamento del Registro Mercantil) |
 | Who must file | Directors of a sociedad anónima, a sociedad de responsabilidad limitada, a comanditaria por acciones and a sociedad de garantía recíproca, pension funds, and generally any trader required to publish accounts. Liquidators file the annual liquidation statement. Any other registered trader may file voluntarily (article 365) |
-| Filing method | Electronic deposit through the registrars' portal, or on paper at the registry |
+| Filing method | Complete electronic presentation or mixed presentation through the registrars' portal; the mixed route requires the subsequent certificate and supporting presentation documents at the registry. See the official instructions below |
 | Formulation deadline | Directors formulate the accounts, the management report and the proposed appropriation of the result within three months of the close (article 253.1), and all directors sign them |
 | Meeting approval deadline | The ordinary general meeting is held within the first six months of each financial year. The meeting is valid even if convened or held out of time (article 164) |
 | Filing deadline | Within the month following approval (article 279.1) |
-| Latest ordinary filing | End of July for a company whose year ends on the thirty first of December. DERIVED, not published: six months to the meeting plus one month to the deposit. The statutory deadline is one month from APPROVAL, so an earlier meeting brings the deposit forward, and a year ending on another date moves it entirely |
-| Documents to file | Signed application; notarially attested certificate of the approval and appropriation resolutions, stating whether any document was drawn up in abbreviated form and why, and that all directors signed; one copy of the accounts; one copy of the management report; one copy of the audit report where the company is audited or an auditor was appointed by the minority; the own shares document where required; a certificate that the deposited accounts are the audited ones (article 366.1) |
+| Latest ordinary filing | End of July for a company whose year ends on the thirty first of December. DERIVED from six months to the meeting plus one month to the deposit. The statutory deadline is one month from APPROVAL, so an earlier meeting brings the deposit forward, and a year ending on another date moves it entirely |
+| Documents to file | Signed application; certificate of the approval and appropriation resolutions, with notarially legitimated signatures under article 366.1.2.º or the applicable electronic certification route, stating abbreviated presentation and its reason and all directors' signatures (or identifying a missing signature and its cause); one copy of the accounts; one copy of the management report; one copy of the audit report where the company is audited or an auditor was appointed by the minority; the own shares document where required; a certificate that the deposited accounts are the audited ones (article 366.1) |
 | Extra declarations in the model | The identification of the beneficial owner (titularidad real), and, in the normal model, the new IP sheet for the public country by country corporate tax report |
 | Certification wording for 2026 | The directors must state in the approval certificate whether they used the option to re-formulate the accounts in the first additional provision of Real Decreto-ley 4/2025 |
 | Registrar's review | Within fifteen days of the presentation entry (article 280.1) the registrar checks only that the documents are the ones the law requires, that they were properly approved and that the required signatures are there (article 280.1; scope of the review under article 368.1) |
 | Presentation entry | Valid for five months (article 367) |
 | Format | The models approved by the resolution of 19 May 2026, mandatory for accounts presented for deposit after its publication in the Boletín Oficial del Estado |
 | Activity code | The CNAE-2025 classification only. Every reference to the previous 2009 classification was removed from the models and from the error tests |
-| Language | Spanish, or a co-official language of the autonomous community |
+| Language | Use the official Spanish model or the published co-official-language model; the resolution provides for those translations |
 | Retention by the registry | Six years (article 280.2) |
 | Publicity | Anyone may obtain information on all deposited documents (article 281), by registrar's certificate or by copy (article 369) |
-| XBRL | The resolution does not impose XBRL on the individual accounts themselves; the digital deposit format is set in its Anexo II. The public country by country report has its own common template and electronic format set by European Union regulation |
+| XBRL | Follow the resolution's Anexo II for the digital deposit. Its public country by country report uses the separate common template and electronic XBRL format. Do not substitute listed-group ESEF/XBRL requirements for the individual-accounts deposit instructions |
 
 - Sources: https://www.boe.es/buscar/act.php?id=BOE-A-2010-10544 , https://www.boe.es/buscar/act.php?id=BOE-A-1996-17533 and https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-11581
+- Electronic and mixed presentation instructions: https://www.registradores.org/-/%C2%BFque-diferencia-hay-entre-una-presentacio-n-de-cuentas-completa-y-una-presentacio-n-mixta- . The mixed route is not a wholly paper substitute for its electronic ZIP submission. Article 366's missing-signature disclosure and article 279's voluntary registered-auditor rule still apply.
 
 ### Consequences of non-filing
 
@@ -364,9 +368,9 @@ The memoria completes, expands and comments on the other documents (article 259 
 
 - **Who is fined.** The company, not the directors, and the fine is imposed by the Instituto de Contabilidad y Auditoría de Cuentas.
 - **How it is sized.** By the company's total assets and its sales figure, both taken from the last year declared to the tax administration. The company must supply those figures; not supplying them counts against it. Where they are not available the fine is set from the share capital, which the registry supplies (article 283.2).
-- **Filing before the penalty file is opened cuts it.** The fine is then imposed at its minimum grade and reduced by fifty per cent (article 283.3). The statute writes that reduction in words, so this Guide does too.
+- **Filing before the penalty file is opened cuts it.** The fine is then imposed at its minimum grade and reduced by fifty per cent (article 283.3). The numerical equivalent of cincuenta por ciento is 50%.
 - **These infringements prescribe in three years** (article 283.4).
-- This is the only one of the three deadlines that carries a fine. Missing the three month formulation deadline or the six month meeting deadline has consequences for the directors, but no fine under this article.
+- Article 283 addresses failure to deposit; it does not itself impose a separate fine for late formulation or a late ordinary meeting. Do not treat that as freedom from other directors' obligations or liability.
 
 ## Section 10: Audit Requirements
 
@@ -380,17 +384,17 @@ The memoria completes, expands and comments on the other documents (article 259 
 
 | Criterion | Threshold for the exemption | Source |
 | --- | --- | --- |
-| Total activo (total assets) | Not above two million eight hundred and fifty thousand euros | https://www.boe.es/buscar/act.php?id=BOE-A-2010-10544 |
-| Cifra neta de negocios (net annual turnover) | Not above five million seven hundred thousand euros | https://www.boe.es/buscar/act.php?id=BOE-A-2010-10544 |
-| Número medio de empleados (average employees in the year) | Not more than fifty | https://www.boe.es/buscar/act.php?id=BOE-A-2010-10544 |
+| Total activo (total assets) | Not above EUR 2,850,000 (two million eight hundred and fifty thousand euros) | https://www.boe.es/buscar/act.php?id=BOE-A-2010-10544 |
+| Cifra neta de negocios (net annual turnover) | Not above EUR 5,700,000 (five million seven hundred thousand euros) | https://www.boe.es/buscar/act.php?id=BOE-A-2010-10544 |
+| Número medio de empleados (average employees in the year) | Not more than 50 (fifty) | https://www.boe.es/buscar/act.php?id=BOE-A-2010-10544 |
 
-- All three are printed in the Ley de Sociedades de Capital in words. The earlier version of this Guide printed them as amounts and stated them the wrong way round, as thresholds a company must EXCEED to be audited, with a total row that did not add up. The statute frames them as ceilings a company must stay at or below, two out of three, for two years running, in order to escape the audit.
-- **Cessation of the audit obligation, and this sentence is a reading, not the statute's words.** Article 263.2 states the exception and states how the facility is lost; it does not spell out the return journey. This Guide takes it that a company that was audited and then meets two of the three at the close of two consecutive years falls back inside the exception from then on, which is the natural reading of the same sentence. An accountant should confirm that before relying on it, because nothing in article 263 says it in those terms.
+- The statute frames these as inclusive ceilings: meet at least two in each of two consecutive years for the size exception, subject to the other audit triggers.
+- **Cessation under the size test.** Article 263.2's exception requires the qualifying conditions in two consecutive years; it does not cancel an audit required on another ground or an existing appointment. A disputed cessation or outstanding audit mandate is a non-usable special-case hold. Check this point with one of our partner accountants.
 - Source: https://www.boe.es/buscar/act.php?id=BOE-A-2010-10544
 
 ### Always subject to audit (regardless of size)
 
-The first additional provision of Ley 22/2015 says these entities must be audited in any case, whatever their legal form:
+The first additional provision of Ley 22/2015 sets these mandatory-audit routes regardless of legal form, subject to the stated limits. Its paragraph 2 excludes public-sector entities other than public-sector commercial companies; paragraph 3 separately covers specified foreign-bank branch information:
 
 - Entities that issue securities admitted to trading on official secondary securities markets or on multilateral trading facilities.
 - Entities that issue bonds in a public offering.
@@ -443,16 +447,16 @@ Both Guides touch the annual accounts. They are written to agree; if they ever d
 
 ## Ask the client first
 
-- **What are the total assets, the net turnover and the average headcount at the close of each of the last two financial years?** Three tests hang on them, they are tested at the close and not on an average, and two of three is enough.
+- **What are the total assets, the net turnover and the average headcount at the close of each of the last two financial years?** Apply each test at the close of each relevant year; headcount itself is the average employed during that year. Two of three is enough, subject to the plan and model exclusions.
 - **Is the company part of a group?** Group figures replace the company's own in the accounting plan test, and a company in a group that consolidates cannot use the Pymes plan at all.
 - **Did the company receive public subsidies, or contract with the public sector, during the year?** Either can force an audit on a company that sits inside the article 263.2 exception and would otherwise not be audited at all, and the contract trigger also catches the following year.
 - **Which financial year do the articles set, and has it ever been changed?** Every deadline in this Guide runs from the close, and a short or changed year moves all of them.
-- **Has an auditor been appointed, and when?** The appointment must be made before the end of the year to be audited. An appointment made afterwards does not cure the gap; the registrar appoints instead.
-- **Were last year's accounts deposited, and is the registry sheet open?** Ask for the deposit receipt. A closed sheet blocks every other filing the client may be waiting on.
+- **Has an auditor been appointed, and when?** The appointment must be made before the end of the year to be audited. For a compulsory audit without timely appointment, article 265.1 permits the directors or any shareholder to seek appointment by the registrar; do not assume an informal late appointment resolves it.
+- **Were last year's accounts deposited, and is the registry sheet open?** Ask for the deposit receipt. A closed sheet may block a pending filing; apply the express exceptions in Section 9.
 
 ## The method, step by step
 
-1. **Fix the financial year and the two prior years' figures first.** Article 26 of the [Ley de Sociedades de Capital](https://www.boe.es/buscar/act.php?id=BOE-A-2010-10544) ends the year on the thirty first of December where the articles are silent. Write down the total assets, the net turnover and the average headcount at the CLOSE of each of the last two financial years. Every question below turns on those six numbers, and on a group they are the group's, not the company's.
+1. **Fix the financial year and the two prior years' figures first.** Article 26 of the [Ley de Sociedades de Capital](https://www.boe.es/buscar/act.php?id=BOE-A-2010-10544) ends the year on the thirty first of December where the articles are silent. Write down the total assets, the net turnover and the average headcount at the CLOSE of each of the last two financial years. Average headcount is an annual average, not a headcount snapshot. Apply the group rules separately: article 2 for Pymes, article 4 for microempresa and PGC preparation rule 4.ª for abbreviated models. Do not automatically aggregate group figures for the individual company's article 263 audit test.
 2. **Decide the plan, then the models.** Test article 2 of [Real Decreto 1515/2007](https://www.boe.es/buscar/act.php?id=BOE-A-2007-19966) for the Pymes plan and article 4 for the microempresa criteria, then test article 257 of the Ley de Sociedades de Capital for the abbreviated balance sheet and article 258 for the abbreviated profit and loss account. The balance sheet test, not the profit and loss test, is what removes the estado de cambios en el patrimonio neto, the estado de flujos de efectivo and the informe de gestión.
 3. **Draw up the statements on the official model.** The normal and abbreviated balance sheet and profit and loss layouts are in part three of [Real Decreto 1514/2007](https://www.boe.es/buscar/act.php?id=BOE-A-2007-19884). Article 255 of the Ley de Sociedades de Capital requires the items to appear separately and in the model's order; you may subdivide an item or add a new one whose content is not already covered, and you may group items that are individually irrelevant provided they are shown separately in the memoria (article 256).
 4. **Write the memoria against the right list**, ten notes for the abbreviated memoria and twenty five for the normal one, and check what article 261 of the [Ley de Sociedades de Capital](https://www.boe.es/buscar/act.php?id=BOE-A-2010-10544) says may never be omitted.
@@ -465,7 +469,7 @@ Both Guides touch the annual accounts. They are written to agree; if they ever d
 
 ### Case 1: audit or not, abbreviated or normal? (a decision)
 
-An SL closes 2025 and 2026 with total assets of EUR 3,100,000, net turnover of EUR 5,200,000 and 45 average staff in each year, and has no subsidies or public contracts. The law prints the thresholds in words; they are converted to digits here only to show the test. Audit (art 263.2): assets are above two million eight hundred and fifty thousand euros, but turnover is within five million seven hundred thousand euros and staff within fifty, so two of three are met in both years and the company is not obliged to audit. Abbreviated balance sheet (art 257.1): assets within four million, turnover within eight million, staff within fifty, so all three are met and the abbreviated balance sheet and memoria may be used. The figure that decides the audit is assets: had turnover also passed EUR 5,700,000, only staff would be met and the audit would be compulsory.
+An SL closes 2025 and 2026 with total assets of EUR 3,100,000, net turnover of EUR 5,200,000 and 45 average staff in each year, and has no subsidies or public contracts. The numerical thresholds translate the statutory words. The conclusion below proves the size exemption only: no other mandatory audit trigger, registered voluntary appointment or successful minority request has been established by these input facts. Audit (art 263.2): assets are above two million eight hundred and fifty thousand euros, but turnover is within five million seven hundred thousand euros and staff within fifty, so two of three are met in both years and the company meets the article 263.2 size exemption; other audit routes still require checking. Abbreviated balance sheet (art 257.1): assets within four million, turnover within eight million, staff within fifty, so all three entity-level criteria are met. The abbreviated balance sheet and memoria remain subject to the group and public-interest restrictions above; the case supplies no group facts to resolve them. Assets already fail the audit criterion: had turnover also passed EUR 5,700,000 in both years, only staff would be met and the size exemption would be unavailable.
 
 ```oa-check
 name: Spain 2026 audit and abbreviated accounts headroom
@@ -492,17 +496,18 @@ A negative headroom means the criterion is not met. Two non-negative audit headr
 ## When to refuse or refer
 
 - **Consolidated accounts.** Article 42 and following of the Código de Comercio, the exemptions from consolidating, and article 43 bis on which framework applies, are outside this Guide.
-- **The foral territories.** Bizkaia, Gipuzkoa, Araba and Navarra have their own rules and their own official sites. This Guide is written from state law.
-- **Whether a specific company must be audited.** The size test is only one of several routes into an audit, other laws add more, and the consequence of getting it wrong falls on the directors. Refer it to an auditor.
-- **Sector adaptations of the accounting plan.** Construction, insurance, non-profit entities, health service entities and others have adapted plans that override parts of the general one.
+- **The foral territories.** Foral tax issues in Bizkaia, Gipuzkoa, Araba and Navarra are outside this state-law annual-accounts Guide; do not infer different commercial-accounting rules merely from a foral tax regime.
+- **Unresolved non-size audit triggers or an existing appointment.** The worked size calculation is usable for its stated purpose; it does not determine every sector-specific audit obligation. An unresolved special-case conclusion is not usable. Check this point with one of our partner accountants.
+- **Sector adaptations of the accounting plan.** Construction, insurance, non-profit and health service cases require an applicable-framework assessment that this Guide does not settle. Do not use its general layouts as a sector-specific filing conclusion. Check this point with one of our partner accountants.
 - **Public interest entities.** The rules on their audit, their audit committee and their reporting are in Ley 22/2015 and are not covered here.
+- **Paper-only filing and listed consolidated ESEF/XBRL execution.** The proved presentation workflow here is complete electronic or mixed filing. This Guide does not establish a wholly paper filing route or validate a listed group's electronic reporting package. Those technical outputs are not usable from this Guide. Check this point with one of our partner accountants.
 - **The corporate tax return.** The accounting result is the starting point, not the answer. Read `es-corporate-tax`.
-- **Any amount printed in the law in words.** Where this Guide writes a threshold in words it is because no official page prints the digits. The worked case converts them to digits only to show the test; for a client decision, have an accountant confirm the conversion and the figures.
-- **The registry fee, and any quoted cost of filing.** No page on the hosts this Guide may cite prints a tariff.
+- **Special cases outside the proved tests.** A sector adaptation, group structure or disputed appointment can change the answer. An unresolved outcome is not usable as filing advice. Check this point with one of our partner accountants.
+- **The registry fee, and any quoted cost of filing.** The historical EUR 20–40 estimate is not proved and must not be quoted to a client. Check this point with one of our partner accountants.
 
 ## Sources
 
-The quoted figures in the tables above were found again on the linked consolidated texts on 14 November 2026.
+The prior Guide records reads on 14 November 2026. The operative provisions used for this revision were read directly on 30 November 2026: company-law deadlines, models, size and audit tests, deposit, closure and penalties; PGC preparation, valuation rules and model lists; Pymes articles 2 and 4; the audit additional provisions and ROAC rule; the 2026 deposit resolution; and corporate-tax articles 10.3 and 13.1. The earlier dates below remain the historical read record, not a claim of a fresh full-statute review.
 
 | Source | What was read | URL | Read on |
 |---|---|---|---|

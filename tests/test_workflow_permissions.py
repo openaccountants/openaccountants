@@ -12,6 +12,7 @@ Both properties here were live defects:
 
 from __future__ import annotations
 
+import os
 import re
 import unittest
 from pathlib import Path
@@ -397,6 +398,10 @@ class SkillReviewWorkflowTests(unittest.TestCase):
     # Item 5 and item 9: the frontmatter guard in push-fix, run on real cases.
 
     def _guard(self):
+        # push-fix exports SANCT_FOLDERS from scripts/data/sanctioned.yml on main; do the same.
+        folders = re.findall(r"^\s*folder:\s*[\"']?([a-z0-9-]+)", (REPO_ROOT / "scripts" / "data" / "sanctioned.yml").read_text(), re.M)
+        self.assertGreaterEqual(len(folders), 18)
+        os.environ["SANCT_FOLDERS"] = "|".join(folders)
         push = self.doc["jobs"]["push-fix"]["steps"][-1]["run"]
         m = re.search(r"<<'PY'\n(.*?)\nPY\n", push, re.S)
         self.assertIsNotNone(m, "guard.py heredoc not found in push-fix")
@@ -469,8 +474,10 @@ class SkillReviewWorkflowTests(unittest.TestCase):
         held_main = "---\nname: x\njurisdiction: DE\ntier: 1\nreviewed_by: Jane\n---\nbody\n"
         self.assertIsNotNone(check("skills/germany/x.md", held_main, None, held_main), "deleting an approved file")
         self.assertIsNone(check("skills/germany/x.md", new_ok, None, new_ok), "deleting an open file")
-        for folder in ("skills/malta/x.md", "library/australia/figures.json", "skills/Russia/x.md", "skills/iran/x.md"):
+        for folder in ("skills/malta/x.md", "library/australia/figures.json", "skills/Russia/x.md", "skills/iran/x.md",
+                       "skills/venezuela/x.md", "library/libya/x.md"):
             self.assertIsNotNone(check(folder, new_ok, new_ok, new_ok), folder)
+        self.assertIsNone(check("skills/myanmar/x.md", new_ok, new_ok, new_ok), "myanmar stays covered")
         self.assertIsNotNone(check("skills/germany/x.md", new_ok, new_ok, "---\nname: [x\n---\n"), "main unparseable")
 
 

@@ -1,10 +1,10 @@
 ---
 name: us-nonresident-withholding-1042-w-8
-description: How a US payer withholds and reports tax on payments to foreign persons in 2026 under chapter 3. Covers collecting Forms W-8BEN, W-8BEN-E, W-8ECI, W-8IMY and W-8EXP (and W-9 for US persons), their 3-year validity, the 30% rate on US-source fixed or determinable income (dividends, rents, royalties, services performed in the US), treaty rates claimed on the W-8, the exemptions for portfolio interest and bank deposit interest, deposits (USD 2,000 and USD 200 rules), and Forms 1042 and 1042-S due 15 March 2027, e-filed through IRIS. Points to chapter 4 (FATCA) withholding. Trigger on "Form 1042", "Form 1042-S", "W-8BEN", "W-8BEN-E", "withholding on foreign contractors", "paying a foreign person", "30% withholding", "NRA withholding", "treaty rate withholding", "chapter 3 withholding". Federal only.
-version: "1.0"
+description: Documented chapter 3 withholding and reporting on payments to foreign beneficial owners for 2026. Covers the individual and corporate statutory populations, W-8 documentation and validity, ordinary US-source income and rates, qualified ECI and portfolio-interest boundaries, scholarship rates, deposit timing and carryovers, and Forms 1042/1042-S filing and reconciliation. Does not determine undocumented-payee presumptions, entity or worker classification, treaty entitlement, portfolio qualification, FATCA execution, or contractual gross-ups. Trigger on "Form 1042", "Form 1042-S", "W-8BEN", "W-8BEN-E", "foreign payee withholding", "chapter 3 withholding", "NRA withholding". Federal only.
+version: "1.1"
 jurisdiction: US
 tax_year: 2026
-last_updated: 2026-11-13
+last_updated: 2026-12-03
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
 domain: cross-border
@@ -13,102 +13,116 @@ type: situation-rules
 
 # US withholding on payments to foreign persons: W-8 forms, Forms 1042 and 1042-S, 2026
 
-> **Source-cited draft.** Built from IRS Pub. 515 (2026), the 2025 Instructions for Form 1042, the 2026 Instructions for Form 1042-S, the Instructions for Form W-8BEN and 26 U.S.C. 1441 and 1471, read on 2026-11-13. No accountant has reviewed it. All outputs must be reviewed by a qualified tax professional before filing.
+> **Working draft.** Uses the selected IRS instructions and statutory provisions listed below. Apply the actual documented population and exceptions before calculating withholding; a form name, foreign address or registered-bond label does not itself establish an exemption.
 
-**Answer first.** A US payer (the withholding agent) must withhold **30%** of the gross amount of US-source fixed or determinable income paid to a foreign person, such as dividends, rents, royalties and fees for services performed in the US, unless a valid Form W-8 supports a lower treaty rate or an exemption. Fees for services performed entirely outside the US are not US-source, so no withholding. Portfolio interest and bank deposit interest are exempt. The agent deposits the tax under the USD 2,000 and USD 200 rules, then files **Form 1042** and **Forms 1042-S** by **15 March 2027** for 2026 payments, and gives each payee a Form 1042-S. For 2026 Forms 1042-S, e-filing must use IRIS.
+**Answer first.** For an ordinary documented foreign beneficial owner receiving taxable US-source fixed or determinable annual or periodical income, chapter 3 withholding is generally **30% of taxable gross**, subject to its actual statutory exceptions and a properly established treaty reduction. Section 1441 covers nonresident individuals and foreign partnerships; section 1442 supplies the foreign-corporation rule. Qualifying noncompensatory scholarships have a separate **14%** branch. Establish source and documentation, apply the proper rule, deposit on time, and reconcile Forms 1042 and 1042-S. The general filing/furnishing date for 2026 payments is **15 March 2027**, with the applicable holiday rule. Required electronic Forms 1042-S for that filing season use IRIS.
 
 ## Scope and who this is for
 
-In scope: a US business, partnership, trust or individual paying US-source income to a foreign person in 2026; documentation; the chapter 3 rate; deposits; Forms 1042, 1042-S and 1042-T.
+In scope: ordinary direct payments to documented foreign beneficial owners, the applicable chapter 3 base/rate, actual ECI/portfolio-exemption boundaries, deposit timing, annual reconciliation, and ordinary filing/corrections. A withholding agent may be US or foreign and may remain an agent even where another person has withheld. The full tax is collected only once.
 
-Out of scope, and where it goes:
+This method does not determine residence, employee status, entity classification, treaty entitlement or securities qualification. These are legal determinations, not facts created by checking a box. An unestablished gateway produces no exemption or payable calculation under this Guide.
 
-| Topic | Skill |
+| Original topic | Route / supplied boundary |
 | --- | --- |
-| Buying US real property from a foreign seller (FIRPTA, Form 8288) | `us-firpta-withholding-8288` |
-| The foreign person's own US return | `us-form-1040-nr-nonresident-return` |
-| A foreign-owned US company's Form 5472 | `us-form-5472-foreign-owned-us` |
-| Paying US contractors (Form W-9 and Form 1099-NEC) | `us-1099-nec-issuance` |
-| Wages paid to nonresident employees (Form W-2, Form 941) | `us-form-941-940-payroll` |
-| Whether a person is a US resident for tax | `us-tax-residency` |
-| Chapter 4 (FATCA) withholding on payments to foreign financial institutions and entities | refer (see the refusal table) |
-| Partnership withholding on effectively connected income (section 1446) | refer |
+| FIRPTA/Form 8288 | `us-firpta-withholding-8288`; no real-property withholding computation here |
+| Foreign person's own US return | `us-form-1040-nr-nonresident-return` |
+| Foreign-owned US company/Form 5472 | `us-form-5472-foreign-owned-us`; no entity-classification election method here |
+| US contractors/W-9/1099-NEC | `us-1099-nec-issuance`; actual US status does not remove other reporting/backup duties |
+| Nonresident employee wages/W-2/941 | `us-form-941-940-payroll`; no worker-classification or wage computation here |
+| US tax residence | `us-tax-residency`; foreign address alone is insufficient |
+| FATCA/intermediaries/flow-through entities | System and documentation boundary only; no chapter 4/pooling/default-rate application supplied |
+| Section 1446/foreign partners | Separate partnership regime; no ECTI or partnership-interest transfer calculation supplied |
 
 ## Ask the client first
 
-1. **Who is the payee** (individual or entity, country), and do you hold a signed Form W-8 or W-9? When was it signed?
-2. **What is the payment for** (dividend, interest, rent, royalty, service fee, prize, scholarship), and **where were any services performed**? Days in the US and days outside, if a person worked in both.
-3. **Amounts and dates** of every 2026 payment to each foreign payee.
-4. **Does the W-8 claim a treaty rate?** Which article and rate is on Part II of Form W-8BEN (line 10) or Part III of Form W-8BEN-E?
-5. **Is the income connected with a US business of the payee?** If yes, the payee should give Form W-8ECI instead.
-6. **Does the payer have an EIN and an EFTPS enrolment** for deposits?
+1. Identify the actual payee, beneficial owner, legal/tax status and any intermediary, joint ownership or special entity status. Obtain the proper signed documentation and assess its reliability.
+2. Record the payment's nature, source, taxable gross, dates and amounts. For services, establish actual performance locations and the appropriate allocation; do not decide worker classification here.
+3. Record every 2026 payment to each recipient. Distinguish income type, applicable rate, account and reporting capacity where required.
+4. Identify any claimed treaty article/rate, actual eligibility, required TIN and additional representations. For individual service exemptions, a W-8BEN is not the exemption form; this Guide does not implement Form 8233's effective-exemption procedure.
+5. For ECI or portfolio claims, establish the applicable legal gateway. The conditional effects below do not determine eligibility from a label or certificate alone.
+6. Obtain the payer's EIN, applicable filing/e-file obligations and approved electronic deposit arrangements. Determine actual outstanding liabilities and deposits before applying the carryover rules.
 
 ## The method, step by step
 
 ### Rates, bands and thresholds
 
-| Item | Amount, 2026 | Source |
+| Item | Rate, amount or deadline | Conditions / source |
 | --- | --- | --- |
-| Statutory withholding rate on US-source FDAP income paid to a foreign person | 30% | [26 U.S.C. 1441(a)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap3-subchapA-sec1441.htm); [IRS Pub. 515 (2026)](https://www.irs.gov/pub/irs-pdf/p515.pdf) |
-| Chapter 4 (FATCA) withholding rate on withholdable payments to non-compliant foreign entities | 30% | [26 U.S.C. 1471(a)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap4-sec1471.htm); [IRS Pub. 515 (2026)](https://www.irs.gov/pub/irs-pdf/p515.pdf) |
-| Deposit within 3 business days after a quarter-monthly period ends, if undeposited tax is at least | USD 2,000 | [Instructions for Form 1042 (2025)](https://www.irs.gov/pub/irs-pdf/i1042.pdf) |
-| Deposit within 15 days after month end, if undeposited tax at month end is at least (and under USD 2,000) | USD 200 | [Instructions for Form 1042 (2025)](https://www.irs.gov/pub/irs-pdf/i1042.pdf) |
-| Forms 1042 and 1042-S for 2026 payments due | 15 March 2027 | [IRS Pub. 515 (2026)](https://www.irs.gov/pub/irs-pdf/p515.pdf); [Instructions for Form 1042-S (2026)](https://www.irs.gov/pub/irs-pdf/i1042s.pdf) |
-| Forms 1042-S must be e-filed if the filer has this many information returns in the year | 10 or more | [Instructions for Form 1042-S (2026)](https://www.irs.gov/pub/irs-pdf/i1042s.pdf) |
-| Form W-8BEN validity | signing date to the last day of the third following calendar year | [Instructions for Form W-8BEN](https://www.irs.gov/pub/irs-pdf/iw8ben.pdf) |
+| Ordinary taxable US-source FDAP | 30% of taxable gross | Actual 1441/1442 population and exceptions, not every foreign payment; [1441](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap3-subchapA-sec1441.htm), [1442](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap3-subchapA-sec1442.htm), [2026 Pub 515](https://www.irs.gov/pub/irs-pdf/p515.pdf) |
+| Specified taxable noncompensatory scholarship | 14% | Full degree/nondegree/F/J/M/Q/grantor conditions below, not every scholarship; [1441](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap3-subchapA-sec1441.htm) / [Pub 515](https://www.irs.gov/pub/irs-pdf/p515.pdf) |
+| Treaty reduction | No country rate supplied | Actual treaty entitlement, documentation and effective procedure required; [Pub 515](https://www.irs.gov/pub/irs-pdf/p515.pdf) / [W-8BEN instructions](https://www.irs.gov/pub/irs-pdf/iw8ben.pdf) |
+| Deposit threshold at quarter-month end | At least USD 2000 undeposited | 3 business days; complete monthly/December carryover conditions below; [1042 instructions](https://www.irs.gov/pub/irs-pdf/i1042.pdf) |
+| Monthly deposit threshold | At least USD 200 but less than USD 2000 | 15 days after month end, subject to the carryover/December rules; [1042 instructions](https://www.irs.gov/pub/irs-pdf/i1042.pdf) |
+| General 2026 filing/furnishing date | 15 March 2027 | Separate return/recipient obligations and holiday rule; [2026 Form 1042-S instructions](https://www.irs.gov/pub/irs-pdf/i1042s.pdf) |
 
-Treaty rates are not listed here: they differ by country and income type. Take the rate from the article the payee cites, checked against the IRS tax treaty tables and the treaty text, and refuse a rate that is not on a valid form.
+### 1. Associate the payment with reliable documentation
 
-### Steps
+Use W-9 for an actual US person; W-8BEN for a foreign individual beneficial owner; W-8BEN-E for a foreign entity beneficial owner and its required chapter 4 status; W-8ECI only within its actual ECI scope; W-8EXP for its specified government/organization population; W-8IMY for an intermediary/flow-through arrangement with the required additional information. W-8IMY does not universally mean a simple stack of owners' forms: statements and pooling depend on the actual regime. W-8EXP does not itself prove tax exemption.
 
-1. **Is the payee foreign?** Collect Form W-9 from US persons and the right Form W-8 from foreign ones:
-   - **W-8BEN**: foreign individual who is the beneficial owner;
-   - **W-8BEN-E**: foreign entity that is the beneficial owner (it also states the chapter 4 status);
-   - **W-8ECI**: income effectively connected with the payee's US trade or business (no chapter 3 withholding; the payee files a US return);
-   - **W-8IMY**: intermediary, flow-through entity or a foreign branch, with the owners' forms behind it;
-   - **W-8EXP**: foreign government, international organisation, foreign central bank, tax-exempt organisation.
-2. **No valid form?** Apply the presumption rules in Pub. 515: an undocumented payee is often presumed foreign, so withhold at 30%. A form is invalid if unsigned, expired, or the payer knows it is wrong.
-3. **Is the income US-source and FDAP?** Dividends from US corporations, interest paid by US persons, rents from US property, royalties for use in the US, and pay for services performed in the US are US-source. Services performed outside the US are foreign-source: no chapter 3 withholding and no Form 1042-S. Split a fee by days worked in and out of the US where needed.
-4. **Exemptions.** Portfolio interest (on registered obligations, not paid to a 10% shareholder, a bank on an ordinary loan, or a related controlled foreign corporation) and bank deposit interest not connected with a US business are not subject to chapter 3 withholding, though portfolio interest is still reported on Form 1042-S. Effectively connected income documented on Form W-8ECI is not withheld under chapter 3.
-5. **Rate.** 30%, or the treaty rate claimed on a valid W-8BEN or W-8BEN-E (with a US or foreign TIN where the form requires one, and the limitation on benefits box on W-8BEN-E).
-6. **Withhold from the gross amount** when paid (credited, or made available). If the payer agrees to bear the tax instead, the tax is computed on the grossed-up amount (refer if this arises).
-7. **Chapter 4 check.** For payments to foreign entities, read the chapter 4 status on Form W-8BEN-E. A non-participating foreign financial institution, or a passive entity that does not identify its US owners, is withheld at 30% under chapter 4. Credit chapter 4 withholding against chapter 3, so the total does not exceed 30% (refer for the detail).
-8. **Deposit** the tax by EFTPS: USD 2,000 or more undeposited at the end of a quarter-monthly period (the 7th, 15th, 22nd and last day of the month) within 3 business days; USD 200 to USD 1,999 at month end within 15 days after the month; under USD 200 at year end, with Form 1042 or by 15 March.
-9. **Report.** One Form 1042-S per payee per type of income (including exempt amounts). File with the IRS and give to the payee by 15 March 2027. File Form 1042 (the annual return) by the same date, reconciling the tax withheld with the deposits. Paper Forms 1042-S go with Form 1042-T. Form 7004 extends filing of Form 1042, not payment.
+Obtain the appropriate documentation before payment and reliably associate the amount with it. An unsigned, incomplete, expired, inconsistent or otherwise unreliable form cannot support the claimed treatment. Actual knowledge and reason to know matter; a claim that contradicts relevant account information cannot simply be accepted. Joint payees require their own documentation; do not presume all are foreign.
 
-## Boundary and exception table
+W-8BEN normally runs from signature through the last day of the third succeeding calendar year, unless a change makes it incorrect; some forms remain valid indefinitely under the applicable conditions. A W-8BEN signed **10 June 2023** therefore ordinarily runs through **31 December 2026**, absent a relevant change, but determine the actual applicable validity rule before requiring a new form for **2027**. If a change makes information incorrect, notify the withholding agent, payer or FFI within 30 days and provide a new W-8BEN or other appropriate form. The instructions' new-form caution allows an exception to its 30-day requirement when the person is no longer an account holder of the requester that is an FFI and will receive no future payment with respect to the account.
 
-| Situation | Treatment |
-| --- | --- |
-| Foreign freelancer works entirely abroad | Foreign-source: no withholding, no Form 1042-S; keep a W-8BEN on file to show foreign status (no Form 1099 needed) |
-| Foreign freelancer worked some days in the US | Withhold on the US-source share (days in the US over total days), unless a treaty or Form 8233 exempts it |
-| Payee gives Form W-9 | US person: no chapter 3 withholding; Form 1099 rules apply |
-| W-8BEN signed 10 June 2023 | Valid to 31 December 2026; get a new one for 2027 payments |
-| Dividends to a foreign corporation through a US broker | The broker is usually the withholding agent; the issuer does not withhold twice |
-| Interest on a loan from a foreign parent to its US subsidiary | Not portfolio interest (10% shareholder); 30% or treaty rate; check the US subsidiary's Form 5472 too |
-| Payee claims treaty benefits for services (independent personal services) | Individuals use Form 8233, not Form W-8BEN, for compensation for personal services |
+The beneficial owner or legally authorized representative signs/dates the form; a proper POA is needed for an agent. A genuine electronic signature may be accepted with the required evidence; a typed name alone is not an electronic signature.
 
-### Defaults when a fact is missing
+**No valid documentation:** the old universal “presume foreign and withhold 30%” instruction is withdrawn. Pub 515 requires the specific incorporated presumption rules. This Guide does not supply their complete branches or an undocumented-payee withholding or backup amount, zero or exemption. Resolve that legal analysis before using a rate; do not convert the unread branch into an assumed client fact.
 
-| Missing fact | Default, and flag it |
-| --- | --- |
-| No W-8 or W-9 | Presume foreign under Pub. 515 and withhold 30%; get a form before the next payment |
-| Treaty rate not stated on the form | 30% |
-| Where services were performed | Ask; do not assume all abroad |
-| Chapter 4 status on a W-8BEN-E | Refer before paying |
+### 2. Establish source and taxable gross
 
-### Red flags to raise with the client
+For ordinary services, source follows where the services were performed, not the contract location, payment location or payer residence. For mixed services, make an accurate allocation based on the facts and circumstances; a time allocation is usual, not universal. The ordinary time calculation is total compensation multiplied by US service days divided by total service days.
 
-| Flag | Why it matters |
-| --- | --- |
-| Foreign payees paid for years with no forms and no withholding | The withholding agent is liable for the tax not withheld, plus penalties and interest |
-| A treaty rate claimed by a payee in a country with no treaty, or by an entity with no limitation on benefits box ticked | The claim fails: withhold 30% |
-| Royalties or rents paid to a foreign person with no W-8 | 30% due on the gross amount |
-| Forms 1042-S not matched to Form 1042 | IRS notices; reconcile before filing |
+Under the general source summary, dividends depend on the corporation's source status, interest on payer residence, rents on property location, patent/copyright royalties on where the property is used, and natural-resource royalties on where the property is located. Apply the actual specific rule and any exceptions rather than using the payer's address for every income type. The ordinary fully foreign-source service fee to a documented foreign individual is not a US-source chapter 3 payment; no 1042-S is required for that ordinary foreign-source fee. This is not a presumption for an undocumented person or a special-source/other-regime result.
+
+Withhold on taxable gross without ordinary deductions when the payment is made, credited or made available for the payee's benefit. Liability is not limited to cash transfers. The agent is liable for required tax; collection occurs once. If the payee actually satisfies its US tax liability, the agent may still owe withholding-related interest/penalties rather than the tax again.
+
+A payer's agreement to bear tax raises a separate gross-up issue. **No contractual net-to-gross calculation is supplied here.** Establish the taxable gross under the applicable law before calculating an amount. The rule for reporting tax paid from the agent's own funds in 1042-S box 11 is not proof of that gross-up formula.
+
+### 3. Apply only established exceptions or reductions
+
+**ECI.** A W-8ECI must represent actual beneficial ownership, ECI and the required gross-income inclusion. The ordinary exemption does not cover individual personal services, partnership ECTI, US-real-property disposition income, or the specified foreign-corporation personal-service branch. The corporate exclusion concerns a corporation otherwise qualifying as a personal holding company, a contract for an individual’s services whom it has no right to designate, and the specified individual’s ownership of at least 25% of stock value during the tax year. Its legal status and full conditions must be established; this Guide supplies no exemption outcome for an unresolved case. Do not equate any W-8ECI with zero withholding. Reporting is a separate question, even when withholding is exempt.
+
+**Portfolio interest.** Sections 1441(c)(9) and 1442 provide the effect of qualifying portfolio interest, subject to their knowledge/exception conditions. However, **this Guide does not determine portfolio qualification** from registered status, a foreign-parent label or a brief checklist. Obligation vintage, registration/documentation, contingent interest, ownership/attribution, bank-loan and related-CFC rules can matter. No eligibility or exemption is established by those labels alone, and no incomplete ownership/relationship test is supplied as a calculator. The original worked case expressly stipulates qualifying portfolio interest; that stipulated input is retained without certifying a real bond's eligibility.
+
+**Bank deposit interest.** The ordinary chapter 3 exemption concerns interest not connected with a US business from deposits with persons carrying on a banking business; qualifying deposits or withdrawable accounts with federally or state-chartered and supervised savings institutions where the interest is or would be deductible; or amounts left with an insurer under an agreement to pay interest. It is not a universal reporting exemption or a chapter 4 determination. Actual 2026 Form 1042-S instructions direct the applicable deposit-interest reporting population to Rev. Proc. 2024-42 or a superseding procedure effective 1 January 2026. This Guide does not choose or certify that jurisdiction list, its supersession or a particular country's reporting outcome. Establish that separately before deciding reportability; no country facts are invented.
+
+**Scholarships.** First distinguish noncompensatory scholarship/grant income from pay for services. For a degree candidate at the qualifying educational organization, amounts required by the grant conditions to be used for tuition/enrollment fees and required course fees/books/supplies/equipment are outside the taxable scholarship amount; the taxable nonqualified part paid to a nonresident temporarily present in F/J/M/Q status has the 14% branch; other immigration statuses have 30% withholding. For a nondegree recipient in F/J/M/Q status, 14% applies to a US-source study/training/research grant only when made by an organization described in section 501(c)(3) and exempt under 501(a), a foreign government, the United States or its instrumentality/agency, a state/possession/political subdivision or DC, or an international or qualifying binational/multinational Fulbright-Hays organization. Otherwise the taxable US-source grant has 30% withholding. The compensatory or alternate-wage procedures are not calculated here.
+
+**Treaties.** A rate written on a form is not enough. Establish treaty residence/beneficial ownership, derivation and applicable LOB test for an entity, required TIN and reliable documentation, then the actual income article and conditions. W-8BEN Part II line 9 identifies the country; line 10 is for additional conditions, not every interest/dividend claim. Personal-service treaty exemptions use Form 8233 rather than W-8BEN. The old alternative “get 8233 before payment and pay without withholding” is withdrawn: its effective-exemption procedure is not supplied here. No zero result follows merely from receipt of that form.
+
+### 4. Screen other systems before using chapter 3
+
+Actual chapter 4 withholding on the same payment displaces chapter 3 withholding to that extent; do not charge two 30% amounts. A chapter 3 exemption need not be a chapter 4 exemption. The full FATCA status/payment/IGA procedure, generic passive-NFFE rate, intermediary pools, government/tax-exempt applications, special possessions-corporation treatment under 1442(c), and section 1446 calculations are not supplied. If one is implicated, no rate/exemption/payable result for that branch is provided here. This preserves the system boundary rather than turning ordinary uncertainty into a generic referral or assumed zero.
+
+### 5. Deposit the liability on the complete timing rules
+
+Keep liability separate from deposits and reconcile both. Quarter-monthly periods end on the **7th, 15th, 22nd and month-end**. For this rule a business day excludes Saturday, Sunday and District-of-Columbia legal holidays.
+
+1. At least USD 2000 undeposited at a period end: deposit within 3 business days after that end.
+2. At month-end, at least USD 200 but less than USD 2000 undeposited: normally deposit within 15 days. **After a USD 2000-or-more deposit in a month other than December, carry a month-end balance under USD 2000 to the next month.** After such a December deposit, remit a December-end balance under USD 2000 with Form 1042 by 15 March following year.
+3. If total undeposited tax at year end is under USD 200, pay with Form 1042 or deposit the entire balance by 15 March following year.
+
+Use electronic deposits through EFTPS or IRS Direct Pay, not a mailed tax deposit. The ordinary EFTPS cutoff is 8 p.m. Eastern the preceding day; the instructions also permit eligible business same-day EFTPS payments of USD 1 million or less submitted before 3 p.m. Eastern on a business day. Other payments follow the applicable earlier cutoff; a same-day wire requires the institution's arrangements/deadlines. Do not assume the bank or third-party cutoff equals the IRS cutoff.
+
+### 6. Reconcile, file, furnish and retain
+
+For 2026 payments, the general Forms 1042/1042-S filing and 1042-S recipient date is 15 March 2027; apply the actual Saturday/Sunday/legal-holiday rule. Report actual reportable US-source amounts even where an exemption or treaty means no withholding; apply the particular reporting exceptions. Qualified scholarship, certain short-term obligations and some historically targeted obligations have separate reporting boundaries. The Guide does not certify reportability from a withholding-exemption label alone.
+
+Separate 1042-S forms by recipient, income type **and different tax rate**; a US financial institution or US branch of an FFI maintaining financial accounts within the US must also separate the same income type by each account. Do not pool ordinary direct recipients under intermediary rules. Reconcile the payments, liability, withheld tax and deposits on the applicable annual 1042 return. A valid W-8ECI does not automatically remove 1042-S reporting.
+
+Electronic 1042-S filing is required for a filer required to file 10 or more information returns, a partnership with more than 100 partners, or a financial institution regardless of return count. Form 1042 has its own electronic-filing rule for financial institutions, 10-or-more information-return filers and partnerships with more than 100 partners. Required 2026 Forms 1042-S filed in 2027 use IRIS. Do not also paper-file the same e-filed forms. If paper is permitted, 1042-S goes with 1042-T.
+
+A timely 7004 extends 1042 filing, not payment or furnishing recipient statements. 1042-S filing and recipient-statement extensions are separate; an extension of one is not an extension of the others.
+
+Retain withholding certificates while their contents may be material to tax administration. Separately, retain filed 1042-S data, or the ability to reconstruct it, for at least 3 years after the reporting due date. This is not permission to discard still-material certificates after 3 years.
+
+For an error on an already-filed 1042-S, correct it as soon as possible using the same unique form ID and required amendment sequence; furnish matching recipient corrections. Before IRS filing, correct the original rather than mark it amended. Correct 1042 as well if its reported information changes. Required electronic filers also e-file amendments; permitted paper amendments use 1042-T. No multi-year liability computation, penalty relief or refund entitlement is promised by this routine correction method.
 
 ## Worked cases
 
-**Case 1, a decision: does a foreign consultant's fee need withholding?** A US company pays a consultant resident abroad a USD 40,000 fee for a project. The consultant gives a valid Form W-8BEN and claims no treaty benefit. She worked 30 of the 120 project days in the US. If all work had been done abroad, nothing is withheld. Here 30 of 120 days, a quarter, were in the US: USD 10,000 is US-source and USD 3,000 must be withheld at 30%, with a Form 1042-S for USD 10,000. Recommend either withholding USD 3,000 or getting a valid treaty claim on Form 8233 before payment.
+**Case 1, a foreign consultant's fee.** A US company pays a consultant resident abroad a **USD 40000** project fee. She supplies a valid W-8BEN, claims no treaty benefit, and worked **30 of 120 project days in the US**. The ordinary time calculation gives **USD 10000 US-source** and **USD 3000 at 30%**. That is a conditional calculation for the documented ordinary nonresident independent-personal-service branch, with no independently effective withholding agreement/final-payment/treaty override. This Guide does not establish worker classification or such an override. The entirely-abroad comparison gives zero chapter 3 withholding only within the ordinary documented foreign-source-service facts, not an undocumented-payee default.
+
+The complete original block is unchanged. Its amounts are usable only within those stated legal conditions; its zero comparison does not certify a service exemption or new client facts.
 
 ```oa-check
 name: Foreign consultant, fee split by days worked in the US (2026)
@@ -126,7 +140,9 @@ expected:
   withholding_if_all_abroad: 0
 ```
 
-**Case 2, dividends and portfolio interest to one foreign individual.** On 5 March 2026 a US company pays a foreign shareholder with a valid Form W-8BEN (no treaty rate claimed) USD 20,000 of dividends and USD 8,000 of interest on registered bonds that qualifies as portfolio interest. Withholding: 30% of USD 20,000 = USD 6,000; the interest is exempt. The USD 6,000 is undeposited at the end of the quarter-monthly period ending 7 March and is at least USD 2,000, so it must be deposited within 3 business days. Two Forms 1042-S: dividends USD 20,000 with USD 6,000 withheld, and interest USD 8,000 with an exemption code.
+**Case 2, dividends and stipulated qualifying portfolio interest.** On **5 March 2026**, a US company pays a foreign shareholder with a valid W-8BEN and no treaty-rate claim **USD 20000 dividends** and **USD 8000 interest on registered bonds that qualifies as portfolio interest**. Keep that qualifying-interest input: the conditional chapter 3 arithmetic is **USD 6000 on dividends** and **zero on that qualifying interest**. The USD 6000 is undeposited at the end of the period ending **7 March**, so the stated threshold requires a deposit within 3 business days. No bond-qualification determination is made from the word “registered.”
+
+**The original two 1042-S reporting outcome is conditional, not an established filing instruction:** the interest form is required only if the actual reporting rules, including short-term/registered-obligation exceptions, make it reportable. Bond maturity/issue-date facts are not supplied. The entire original numeric block below is unchanged; it computes withholding/threshold arithmetic and does not establish the reporting count, qualification, form codes or a client's completed filing.
 
 ```oa-check
 name: Dividends and portfolio interest to a foreign individual (2026)
@@ -147,35 +163,46 @@ expected:
 
 ## When to refuse or refer
 
-| Code | Situation | Action |
-| --- | --- | --- |
-| R-NRW-CH4 | Payment to a foreign financial institution or a foreign entity with an unclear chapter 4 status | Refer: chapter 4 (FATCA) rules |
-| R-NRW-INTERMED | Payee is an intermediary, qualified intermediary or flow-through (Form W-8IMY) | Refer |
-| R-NRW-GROSSUP | Payer agreed to bear the tax | Refer: grossed-up computation |
-| R-NRW-1446 | Partnership with foreign partners and effectively connected income | Refer: section 1446 and Forms 8804 and 8805 |
-| R-NRW-PAST | Several years of unwithheld payments | Refer: correction and penalty relief |
+These are specific no-output boundaries, not claims that ordinary gaps become rare referrals.
+
+| Original code / issue | Boundary |
+| --- | --- |
+| R-NRW-CH4 | No FATCA status/IGA/NFFE execution rate or exemption supplied; no chapter 3 result until applicable system treatment is established |
+| R-NRW-INTERMED | No QI/nonQI/flow-through pooling or allocation outcome supplied |
+| R-NRW-GROSSUP | No net-to-gross or contract-tax-bearing outcome supplied |
+| R-NRW-1446 | No partnership ECTI/interest-transfer computation supplied |
+| R-NRW-PAST | No multi-year liability/relief result; the ordinary current-form correction method above does not settle historical laws or relief |
+| Undocumented payee | No presumed foreign 30% or backup/zero amount supplied; incorporated legal analysis is still required |
+| Foreign-parent loan | A parent label alone is not a complete ownership/attribution or portfolio-eligibility determination |
+| Treaty country/rate unsupported | No treaty reduction applied; a statutory amount is calculated only after the actual source/population is established |
+| Foreign service location incomplete | No wholly-abroad result or day allocation invented |
+| Foreign dividend through broker | Tax is collected once, but actual withholding responsibility must be established; no automatic issuer/broker allocation supplied |
 
 ## Filing and payment
 
-For 2026 payments: deposits by EFTPS through the year under the rules above; Forms 1042-S to the IRS and to each payee, and Form 1042, by **15 March 2027** (the next business day if it falls on a weekend or holiday). 2026 Forms 1042-S are e-filed through IRIS, which replaces the FIRE system for forms due in 2027. Form 1042 itself must be e-filed where the instructions require it. Keep every W-8 and W-9 for as long as it may be relevant to the tax.
+Use the full deposit/carryover rules and separate filing/furnishing duties above. Use the actual tax-year return and applicable electronic system. The 2025 Form 1042 instructions supply the general deposit rules referenced by 2026 Pub 515. They do not establish the particular box schema or filing endpoint of another tax-year return.
 
 ## Completion checklist
 
-- A valid, unexpired W-8 or W-9 on file for every payee before payment.
-- Source of each payment decided, with days worked in and outside the US for services.
-- 30% or a documented treaty rate applied to the gross amount; exemptions recorded.
-- Deposits made on time under the USD 2,000 and USD 200 rules.
-- Forms 1042-S (one per payee per income type) and Form 1042 filed and furnished by 15 March 2027, reconciled to deposits.
+- Actual payee/status/beneficial owner and reliable current documentation established; no classification supplied by a label.
+- Actual source/taxable gross and relevant exemption/rate conditions established; unknown-law branches produce no outcome under this Guide.
+- Scholarship/ECI/personal-service restrictions applied; no automatic zero from W-8ECI/8233.
+- Liability/deposits reconciled with all carry/December/year-end and electronic cutoff conditions.
+- 1042-S reportability and recipient/type/rate/account separations checked before deciding form count.
+- Actual e-file/paper, filing/furnishing/extension, certificate/data-retention and correction rules followed.
 
 ## Sources
 
-| Source | URL | Read on |
-| --- | --- | --- |
-| IRS Pub. 515 (2026). Read for the 30% rate, the W-8 forms, presumption rules, portfolio and bank deposit interest exemptions, source rules, chapter 4 withholding, and IRIS for 2026 Forms 1042-S due 15 March 2027. | https://www.irs.gov/pub/irs-pdf/p515.pdf | 2026-11-13 |
-| Instructions for Form 1042 (2025). Read for deposit rules (USD 2,000 within 3 business days after a quarter-monthly period; USD 200 within 15 days after month end), the 15 March due date and Form 7004. | https://www.irs.gov/pub/irs-pdf/i1042.pdf | 2026-11-13 |
-| Instructions for Form 1042-S (2026). Read for filing and furnishing by 15 March, e-filing for 10 or more returns, Form 1042-T for paper filing. | https://www.irs.gov/pub/irs-pdf/i1042s.pdf | 2026-11-13 |
-| Instructions for Form W-8BEN. Read for "Expiration of Form W-8BEN": valid to the last day of the third succeeding calendar year. | https://www.irs.gov/pub/irs-pdf/iw8ben.pdf | 2026-11-13 |
-| 26 U.S.C. 1441 (govinfo, 2024 edition). Read for (a) withholding of 30%. | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap3-subchapA-sec1441.htm | 2026-11-13 |
-| 26 U.S.C. 1471 (govinfo, 2024 edition). Read for (a) the 30% chapter 4 withholding. | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap4-sec1471.htm | 2026-11-13 |
+The 13 November 2026 records are prior research records, not proof that every operative paragraph was then read. These entries identify the selected new readings and actual editions used for this revision. No whole-instrument modern-amendment-absence conclusion is claimed.
 
-Not yet confirmed: the 2026 Instructions for Form 1042 were not yet published when read; the deposit rules are from the 2025 instructions. Treaty rates are deliberately not stated.
+| Source / actual scope | URL | Read on / actual edition |
+| --- | --- | --- |
+| Pub 515: selected clauses on chapter 3 payer/document/source/ECI/portfolio/scholarship/other-system/deposit/reporting conditions | https://www.irs.gov/pub/irs-pdf/p515.pdf | 2026-12-03; for use in 2026, dated 10 March 2026 |
+| W-8BEN: selected clauses on purpose/use/validity/change/TIN/treaty/signature/retention conditions | https://www.irs.gov/pub/irs-pdf/iw8ben.pdf | 2026-12-03; October 2021 revision |
+| 1042: selected clauses on general filing/deposit/carry/year-end/electronic/reconciliation conditions, as 2026 Pub 515 references | https://www.irs.gov/pub/irs-pdf/i1042.pdf | 2026-12-03; actual 2025 edition |
+| 1042-S: selected clauses on 2026 reportable/nonreportable populations, filing/furnishing/e-file/rate/account/correction conditions | https://www.irs.gov/pub/irs-pdf/i1042s.pdf | 2026-12-03; actual 2026 instructions, dated 10 November 2025 |
+| 1441(a)–(g): full operative clauses, including individual/foreign-partnership population, rates and exceptions | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap3-subchapA-sec1441.htm | 2026-12-03 ; 2024 Code edition |
+| 1442(a)–(c): full operative clauses on foreign-corporation population, incorporated exceptions and special populations | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap3-subchapA-sec1442.htm | 2026-12-03 ; 2024 Code edition |
+| 1471(a)–(f): operative clauses used only for bounded chapter 4 system context, not a complete FATCA execution method | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap4-sec1471.htm | 2026-12-03 ; 2024 Code edition |
+
+Not yet confirmed: complete undocumented-payee presumption implementation, service-8233 effective procedure, net-to-gross calculation, particular deposit-interest reporting-country list and complete securities qualification are not supplied. Their operative outcomes are withdrawn; this does not assert their legal absence or convert their unread conditions into client facts.

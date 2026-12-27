@@ -10,10 +10,10 @@ description: >
   Trigger phrases include ICMS, ISS, IPI, nota fiscal, NFS-e, interstate sale, service
   withholding and Brazilian indirect tax. Load brazil-vat for federal PIS/Cofins and
   the CBS/IBS transition, and br-simples-nacional for the unified small-business computation.
-version: 3.2
+version: 3.3
 jurisdiction: BR
 tax_year: 2026
-last_updated: 2026-11-26
+last_updated: 2026-12-08
 category: international
 type: situation-rules
 domain: tax
@@ -23,7 +23,7 @@ depends_on:
   - income-tax-workflow-base
 ---
 
-# Brazil ICMS, ISS and IPI v3.2
+# Brazil ICMS, ISS and IPI v3.3
 
 > **General reference only.** This version has not received accountant approval or review for a specific taxpayer. Obtain professional review of the facts and applicable provisions before filing or paying.
 
@@ -52,7 +52,7 @@ Amounts are in BRL. These are national boundaries and an expressly identified S�
 | IPI | Product-specific TIPI rate and notes; zero-rated and NT are different. Establish taxpayer/equivalent-industrial status and taxable event before applying the product rate | [RIPI arts. 2, 8–10, 24, 35, 189](https://www2.camara.leg.br/legin/fed/decret/2010/decreto-7212-15-junho-2010-606731-normaatualizada-pe.html); [current RFB TIPI](https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/legislacao/documentos-e-arquivos/tipi.pdf) |
 | Other state/municipal internal rates | Not a uniform national percentage. Resolve state, municipality, product/service item and transaction date before computing | [LC 87 arts.2,13](https://www2.camara.leg.br/legin/fed/leicom/1996/leicomplementar-87-13-setembro-1996-370965-normaatualizada-pl.html); [LC 116 arts.1,7–8-A](https://www2.camara.leg.br/legin/fed/leicom/2003/leicomplementar-116-31-julho-2003-492028-normaatualizada-pl.html) |
 
-For a route starting outside SP, establish that origin state's rule and the applicable Senate resolution; the SP rows do not certify another origin's rate. The previous lists for RJ, MG, BA, PR, RS and SC and the “IT services usually” municipal percentages are not a substitute for those sources. For an unconfirmed local or product rate: Check this point with one of our partner accountants.
+For a route starting outside SP, establish that origin state's rule and the applicable Senate resolution; the SP rows do not certify another origin's rate. The previous lists for RJ, MG, BA, PR, RS and SC and the “IT services usually” municipal percentages are not a substitute for those sources. **Municipal ISS coverage:** this Guide does not hold a verified service-specific municipal rate for São Paulo, Rio de Janeiro or Belo Horizonte. For any requested municipality/item/period without a verified local rate here, say plainly: **“The ISS rate for [municipality], [service item] and [period] is not held in this Guide; check its official municipal tax code or NFS-e guidance.”** Name the actual municipality in that answer. Do not substitute the national minimum/maximum, a worked example or a generic referral for the missing rate. Add a municipal rate only after reading the applicable official municipal provision, quoting its operative sentence and recording the item, effective period, URL and read date. For an unconfirmed state/product rate, or unresolved local application after that disclosure: Check this point with one of our partner accountants.
 
 ## The base
 
@@ -74,7 +74,7 @@ ISS is ordinarily due at the provider's establishment, or domicile if there is n
 
 ### Compute ordinary output and credits separately
 
-**ISS.** Start from the service price under art.7 and its actual permitted exclusions. Obtain the municipal rate for the exact list item and period, and any fixed professional assessment or special regime. There is no ordinary input-credit subtraction resembling ICMS. Decide retention separately: municipal law may expressly assign responsibility, and art.6§2 identifies national responsible-party cases. A large corporate customer is not itself a retention rule. Record gross service value, assessed ISS, withholding, the actual liable party and net settlement; do not pay the same liability twice where the applicable law excludes the provider’s responsibility. A withheld amount alone does not prove remittance or that the provider has no supplementary liability. [LC 116 arts.6–8-A](https://www2.camara.leg.br/legin/fed/leicom/2003/leicomplementar-116-31-julho-2003-492028-normaatualizada-pl.html).
+**ISS.** If this Guide does not hold the requested municipal item/rate for the period, begin with the explicit missing-rate statement above and leave the local tax amount uncalculated. Continue supported reconciliation work. Once the rate is established, start from the service price under art.7 and its actual permitted exclusions. Obtain the municipal rate for the exact list item and period, and any fixed professional assessment or special regime. There is no ordinary input-credit subtraction resembling ICMS. Decide retention separately: municipal law may expressly assign responsibility, and art.6§2 identifies national responsible-party cases. A large corporate customer is not itself a retention rule. Record gross service value, assessed ISS, withholding, the actual liable party and net settlement; do not pay the same liability twice where the applicable law excludes the provider’s responsibility. A withheld amount alone does not prove remittance or that the provider has no supplementary liability. [LC 116 arts.6–8-A](https://www2.camara.leg.br/legin/fed/leicom/2003/leicomplementar-116-31-julho-2003-492028-normaatualizada-pl.html).
 
 **ICMS.** Use the actual statutory base in art.13, including its own tax and the specified freight, insurance, interest and related amounts. Exclude IPI under art.13§2 only for an operation between taxpayers involving a product for industrialisation or commercialisation that is a taxable event for both taxes. The normal invoice value is tax-inclusive: multiply a verified inclusive base by the applicable rate. Only an expressly tax-exclusive contractual input calls for a justified gross-up; do not apply rate/(1−rate) to a value already including ICMS. Import, mixed-supply and DIFAL bases have different provisions. [LC 87 art.13](https://www2.camara.leg.br/legin/fed/leicom/1996/leicomplementar-87-13-setembro-1996-370965-normaatualizada-pl.html).
 
@@ -226,7 +226,7 @@ expected:
   cash_before_other_deductions: 19000
 ```
 
-For either ISS case, if the local rate or retention rule is missing: Check this point with one of our partner accountants.
+For either ISS case, if the municipal rate is missing, state which municipality/item/period rate is not held and where its official municipal code or NFS-e guidance must be checked. The assumed5% remains a case input, not an answer for that municipality. For an unresolved retention rule: Check this point with one of our partner accountants.
 
 ### Archived Simples case and sublimit scenario
 
@@ -258,6 +258,8 @@ The older edge case of BRL 4,000,000 annual revenue also remains: it exceeds the
 - Which supported credit balances, business uses, valid fiscal documents, reversals, withholding and actual payments must be reconciled?
 
 If a required local rate, credit right, ST agreement or import basis is missing, state the conditional national treatment and pause only that computation. Continue reconciliations and supported ordinary calculations. For complex IPI credit chains, ZFM/incentives, guerra fiscal disputes, fixed professional ISS assessments or contested local positions: Check this point with one of our partner accountants. Retain the actual issue and documents; ordinary supported calculations can continue.
+
+**Mistakes to avoid, 2026-12-08:** a national ISS range or an illustrative5% rate does not answer a municipal-rate question. Say explicitly when the requested municipality/item/period rate is not held; never fill it from memory.
 
 ## Sources
 

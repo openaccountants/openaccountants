@@ -1,19 +1,21 @@
 ---
 name: us-ca-freelance-intake
 description: Intake for a full-year California resident freelancer, sole proprietor or single-member LLC owner before the 2026 federal and California returns are prepared. Decides whether the client is in scope, which documents to collect, and which skill each answer routes to. California items covered here are the ABC test for anyone the client paid, the EDD DE 542 independent contractor report ($600, 20 calendar days, $24 and $490 penalties), the CDTFA seller's permit trigger, local permits through CalGold, the same-classification rule for an LLC, health coverage by month, and the California estimated tax test. Federal figures are routed by slug, not restated. Trigger on "help me do my taxes", "I'm a freelancer in California", "self-employed California", "I have an LLC in California", "contractor taxes California", "prepare my 2026 return". Load first, then us-ca-return-assembly.
-version: "1.1"
+version: "1.2"
 jurisdiction: US-CA
 tax_year: 2026
-last_updated: 2026-11-14
+last_updated: 2026-12-03
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
-tier: 2
+tier: 1
+reviewed_by: "Raz Gasparyan"
+reviewed_on: 2026-12-03
 domain: income-tax
 type: situation-rules
 ---
 
 # California freelancer intake: scoping a sole proprietor or single-member LLC before the federal and California returns, tax year 2026
 
-> **Source-cited draft.** Built from the FTB limited liability company page, the 2025 Schedule CA (540) instructions, the 2026 Form 540-ES instructions, the 2025 FTB 3853 instructions, the EDD independent contractor reporting page, the Labor and Workforce Development Agency ABC test page, the CDTFA permits and licenses page and 26 CFR 1.401(k)-1 (eCFR), read on 2026-11-13. No accountant has reviewed it. All outputs must be reviewed by a qualified tax professional before filing.
+> **Source-cited, accountant-approved.** Built from the FTB limited liability company page, the 2025 Schedule CA (540) instructions, the 2026 Form 540-ES instructions, the 2025 FTB 3853 instructions, the EDD independent contractor reporting page, the Labor and Workforce Development Agency ABC test page, the CDTFA permits and licenses page and 26 CFR 1.401(k)-1 (eCFR), read on 2026-11-13. Reviewed and approved by Raz Gasparyan on 2026-12-03. All outputs must be reviewed by a qualified tax professional before filing.
 
 **Answer first.** Intake does not compute the return. It answers three questions: is the client in scope (full-year California resident; sole proprietor or single-member LLC disregarded for federal tax; tax year 2026, or 2025 on extension), which documents are needed, and where each answer goes. The California points to settle at intake are: anyone the client paid is an employee unless all three parts of the ABC test hold; a contractor who is an individual, sole proprietor or single-member LLC paid or contracted $600 or more must be reported to the EDD on form DE 542 within 20 calendar days; selling or leasing taxable goods needs a CDTFA seller's permit; an LLC owes the $800 annual tax and files Form 568 (`ca-llc-fee-and-tax`); and California does not follow the One Big Beautiful Bill Act.
 

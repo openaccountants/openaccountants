@@ -1,10 +1,10 @@
 ---
 name: france-einvoice
 description: Use this skill whenever asked about French e-invoicing, facturation électronique, Chorus Pro, Factur-X, Plateforme Agréée (PA), Plateforme de Dématérialisation Partenaire (PDP), Portail Public de Facturation (PPF), e-reporting France, B2B e-invoicing mandate France 2026, lifecycle statuses, or any question about issuing, receiving, validating, or archiving electronic invoices in France. Also trigger when preparing invoices for submission via a certified platform, configuring PA/PDP connectivity, handling e-reporting obligations for B2C or cross-border transactions, or advising on Factur-X profile selection. This skill covers accepted formats (Factur-X, UBL 2.1, CII), the PPF/PA architecture, mandatory fields, validation rules, archiving, penalties, and interaction with French VAT returns. ALWAYS read this skill before touching any French e-invoicing work.
-version: 2.0
+version: 2.1
 jurisdiction: FR
 tax_year: 2026
-last_updated: 2026-11-14
+last_updated: 2026-11-30
 drafted_by: OpenAccountants
 approved_by: pending
 depends_on:
@@ -18,7 +18,7 @@ type: filing-howto
 
 # French e-invoicing (facturation électronique) and e-reporting
 
-France's business-to-business e-invoicing reform is in force. The tax administration's hub page, modified on 1 September 2026, calls it "effective depuis le 1er septembre 2026". Its dates page, modified on 16 January 2026, sets the second stage at 1 September 2027. Neither page marks either date provisional, conditional or awaiting a further law. No allowed official page describes the timetables published before these, so treat any earlier date as superseded by the two dates in this Guide. Figures are for tax year 2026. The administrative size footnotes come from fiche 3, now updated October 2026, with the operative nested classification and 1 January 2025 reference date supplied below. The e-reporting table is dated August 2026; the retention page was checked on 1 July 2024. The currently published rollout is 1 September 2026/2027; LFR 2022 article 26 III also contains a delegated later-date power capped at 1 December of the respective year, which is not itself a postponement.
+France's business-to-business e-invoicing reform is in force. The tax administration's hub page, modified on 1 September 2026, calls it "effective depuis le 1er septembre 2026". Its dates page, modified on 16 January 2026, sets the second stage at 1 September 2027. Apply the operative statutory phase, entity classification and VAT-group conditions below; the hub's published effective date is not a substitute for those conditions. Figures are for tax year 2026. The administrative size footnotes come from fiche 3, now updated October 2026, with the operative nested classification and 1 January 2025 reference date supplied below. The e-reporting table is dated August 2026; the retention page was checked on 1 July 2024. The currently published rollout is 1 September 2026/2027; LFR 2022 article 26 III also contains a delegated later-date power capped at 1 December of the respective year, which is not itself a postponement.
 
 ## Scope
 
@@ -33,14 +33,14 @@ In scope: a business established in France and liable to VAT that must receive e
 - Which VAT regime, and is the VAT under EUR 4,000 a year? The regime sets the e-reporting rhythm.
 - Has the client opted to pay VAT on the debits? If not, services generate payment e-reporting and the invoice must not carry the debits mention.
 - Established in France, or only VAT-registered here? A business without an establishment can still owe e-reporting.
-- Which platform has the client chosen? Without one in the annuaire the client cannot receive through the mandated electronic circuit. The actual FAQ exceptionally permits e-mail/post without changing the debt or payment; this does not remove the duty to choose an approved receiving platform. Use the fallback and ordinary invoice-validity/processing/deduction conditions above.
+- Which platform has the client chosen? Without one in the annuaire the client cannot receive through the mandated electronic circuit. The actual FAQ exceptionally permits e-mail/post without changing the debt or payment; this does not remove the duty to choose an approved receiving platform. Use the fallback and ordinary invoice-validity/processing/deduction conditions below.
 
 ## The method, step by step
 
-1. Fix the two dates. Classify each legal person under the operative nested size test and 1 January 2025 reference date above, including the VAT-group exclusion from the deferred phase, then apply [À partir de quand suis-je concerné](https://www.impots.gouv.fr/professionnel/questions/partir-de-quand-suis-je-concerne-par-la-reforme-de-la-facturation): everyone receives since 1 September 2026; a grande entreprise or ETI issues since then, a PME or micro-enterprise qualifying for the statutory deferral from 1 September 2027.
+1. Fix the two dates. Classify each legal person under the operative nested size test and 1 January 2025 reference date below, including the VAT-group exclusion from the deferred phase, then apply [À partir de quand suis-je concerné](https://www.impots.gouv.fr/professionnel/questions/partir-de-quand-suis-je-concerne-par-la-reforme-de-la-facturation): everyone receives since 1 September 2026; a grande entreprise or ETI issues since then, a PME or micro-enterprise qualifying for the statutory deferral from 1 September 2027.
 2. Choose a platform and check it is registered, on the [list of plateformes agréées](https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees). An operator awaiting registration is not approved. The platform declares the choice through the annuaire.
 3. Map the operations, using [J'approfondis mes connaissances sur la réforme](https://www.impots.gouv.fr/japprofondis-mes-connaissances-sur-la-reforme). Sales to French businesses are e-invoicing under CGI art. 289 bis; sales to individuals and foreign businesses are transaction e-reporting; services taxed on receipt without the debits option are payment e-reporting.
-4. Add the four new mentions, check the standing ones against [Mentions obligatoires sur une facture](https://entreprendre.service-public.fr/vosdroits/F31808), and set the e-reporting calendar from the frequency table above.
+4. Add the four new mentions, check the standing ones against [Mentions obligatoires sur une facture](https://entreprendre.service-public.fr/vosdroits/F31808), and set the e-reporting calendar from the frequency table below.
 5. Keep the public-sector route on Chorus Pro, per [Tout savoir sur la facturation](https://entreprendre.service-public.fr/vosdroits/F23208), and agree the archive against [the retention page](https://entreprendre.service-public.fr/vosdroits/F10029). The platform's copy does not discharge the client's duty.
 
 ## Section 1: Quick Reference
@@ -108,7 +108,7 @@ Transaction e-reporting covers sales to persons who are not taxable (private ind
 | 1 September 2026 | All businesses receive. Large enterprises and ETI also issue, and transmit data |
 | 1 September 2027 | Issuing and data transmission extend to PME and micro-enterprises |
 
-Both dates are stated flatly on the administration's own pages, with no condition and no reservation attached. If a date changes again it will change there first, so read [À partir de quand suis-je concerné](https://www.impots.gouv.fr/professionnel/questions/partir-de-quand-suis-je-concerne-par-la-reforme-de-la-facturation) before quoting either.
+The administrative dates table summarises the two phases; the statutory category, reference-year and VAT-group conditions above still control. Before applying either phase, read [À partir de quand suis-je concerné](https://www.impots.gouv.fr/professionnel/questions/partir-de-quand-suis-je-concerne-par-la-reforme-de-la-facturation) when determining the client's date.
 
 ### Accepted Formats
 
@@ -126,11 +126,11 @@ The specifications page names the standards: formats and lifecycle statuses (XP 
 | What | Value | Note |
 | --- | --- | --- |
 | Source | all figures below | https://www.impots.gouv.fr/specifications-externes-b2b |
-| Current PPF formats versus older vendor references | The current v3.2 official dossier explicitly gives UBL 2.1 and CII D22B for PPF support | Dossier edition 3.2 is dated 30/04/2026; the older dossier 2.1 dated 29/07/2022 is an edition number, not a UBL version. CII D16B remains an older technical reference, not the current PPF language selected in that dossier. Agree the applicable invoice/profile release with the platform; a PPF regulatory-data schema is not by itself a full B2B invoice validation certificate https://www.anc.gouv.fr/files/anc/files/1_Normes_fran%C3%A7aises/recueil/2026/Recueil-PCG-Janvier-2026.pdf |
+| Current PPF formats versus older vendor references | The current v3.2 official dossier explicitly gives UBL 2.1 and CII D22B for PPF support | Dossier edition 3.2 is dated 30/04/2026; the older dossier 2.1 dated 29/07/2022 is an edition number, not a UBL version. CII D16B remains an older technical reference, not the current PPF language selected in that dossier. Agree the applicable invoice/profile release with the platform; a PPF regulatory-data schema is not by itself a full B2B invoice validation certificate https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professionnel/EV/2_gestion/290_facturation_electronique/specification_externes_b2b/specifications-externes-v3.2.zip |
 
 ### Factur-X Profiles
 
-The following ladder is a technical taxonomy from the standard maintainer FNFE-MPE, not a statute or an assertion that every profile is sufficient for a 2026 French invoice. Its current page identifies MINIMUM, BASIC WL, BASIC, EN16931 and EXTENDED; its 4 August 2026 release note describes the current Factur-X 1.09.2/ZUGFeRD 2.5.2 package and French EXTENDED-CTC-FR reference. The introductory profile list still calls EXTENDED under development while the dated release says its artefacts exist: use the actual applicable release and platform/AFNOR requirements, not that stale introductory sentence. Source: https://fnfe-mpe.org/factur-x/ and https://fnfe-mpe.org/factur-x/factur-x-et-zugferd/ .
+The following ladder is a technical taxonomy from the standard maintainer FNFE-MPE, not a statute or an assertion that every profile is sufficient for a 2026 French invoice. The retained maintainer page identifies MINIMUM, BASIC WL, BASIC, EN16931 and EXTENDED; its 4 August 2026 release note describes Factur-X 1.09.2/ZUGFeRD 2.5.2 and French EXTENDED-CTC-FR reference. The retained introductory profile list calls EXTENDED under development while the dated release says its artefacts exist: use the actual applicable release and platform/AFNOR requirements, not that stale introductory sentence. Source: https://fnfe-mpe.org/factur-x/ and https://fnfe-mpe.org/factur-x/factur-x-et-zugferd/ .
 
 | Profile | Use case |
 | --- | --- |
@@ -142,6 +142,8 @@ The following ladder is a technical taxonomy from the standard maintainer FNFE-M
 
 The official requirement is simpler: a structured invoice with the mandatory mentions, through an approved platform.
 
+The older Factur-X 1.0.06 reference and a universal “at least Basic” recommendation are not current configuration rules. The retained release evidence is dated above; minimum French compliance depends on the applicable profile and mandatory data. Check this point with one of our partner accountants.
+
 ### Key Technical Parameters
 
 Technical scope matters. The FNFE-MPE package describes PDF/A-3 and the current official PPF dossier specifies UTF-8 for files generated by the PPF and XML it receives. The legacy embedded filename and national-CIUS label below have not been checked against the applicable current AFNOR/Factur-X artefacts and are retained as explicit boundaries, not production configuration instructions.
@@ -149,11 +151,11 @@ Technical scope matters. The FNFE-MPE package describes PDF/A-3 and the current 
 | Parameter | Setting |
 | --- | --- |
 | Hybrid container | PDF/A-3 with an embedded structured file |
-| Embedded file name, not yet confirmed | Legacy reference `factur-x.xml`; verify the exact current release before configuring it |
+| Embedded file name, not yet confirmed | Legacy reference `factur-x.xml`; verify the exact current release before configuring it. This setting is non-usable until confirmed. Check this point with one of our partner accountants. |
 | UBL namespace, retained original technical field | `urn:oasis:names:specification:ubl:schema:xsd:Invoice-2`, as the targetNamespace of the official v3.2 bundle’s F1 FULL UBL invoice XSD; a namespace alone does not validate an invoice |
 | CII namespace, retained original technical field | `urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100`, as the targetNamespace of its F1 FULL CII D22B XSD; the namespace does not establish a profile/version by itself |
 | Encoding | UTF-8 for files generated by the PPF and XML files received by it, as stated in the current official dossier |
-| French profile, not yet confirmed as a general CIUS label | Legacy description: a national CIUS of EN16931. Current maintainer material instead names EXTENDED-CTC-FR within EXTENDED; do not equate these labels without the applicable artefact |
+| French profile, not yet confirmed as a general CIUS label | Legacy description: a national CIUS of EN16931. Current maintainer material instead names EXTENDED-CTC-FR within EXTENDED; do not equate these labels without the applicable artefact. This configuration outcome is non-usable until confirmed. Check this point with one of our partner accountants. |
 | Lifecycle statuses | Defined by XP Z12-012 |
 
 ### Core Invoice Fields (EN 16931 Business Terms)
@@ -189,7 +191,7 @@ The reform adds four mandatory mentions so the invoice can be routed automatical
 | New mention 3 | That the supplier has opted to pay VAT on the debits, where that applies |
 | New mention 4 | The delivery address of the goods, only where it differs from the billing address |
 | Everything else | The mentions required by the Code de commerce and the Code général des impôts are unchanged |
-| Data carried | An electronic invoice carries 34 items of data in structured form |
+| Data carried | The FAQ describes 34 structured data items; this summary is not a complete invoice schema or permission to omit other applicable mentions |
 | Routing | A directory (annuaire) provided by the administration routes the invoice to the recipient's platform |
 
 | Mention | When it applies | Note |
@@ -245,7 +247,7 @@ The current official DGFiP bundle includes the Chorus Pro dossier. Its B2G secti
 | Web portal | Manual deposit by a user signed in to the Chorus Pro portal |
 | Interface | A programmatic interface for systems that submit automatically |
 | Structured exchange | Bulk deposit of structured files for high-volume senders |
-| Peppol | An access point connected to Chorus Pro. The administration's own FAQ says Peppol is optional in France, not the official channel |
+| Peppol | The legacy Peppol-to-Chorus access-point route is not certified here. The FAQ establishes that Peppol is optional in France, not an official universal channel. Check this point with one of our partner accountants. |
 
 ### Invoice Lifecycle Statuses
 
@@ -262,7 +264,7 @@ The startup guide draws one distinction that matters more than the list: a rejec
 | Payment transmitted, retained original payment-status topic | The buyer reports payment, or supplier reports reimbursement; optional status211. This is distinct from the supplier’s collection status212 used under the payment-data conditions |
 | Collected | Used for payment e-reporting: the receipt completes the invoice as a status |
 
-If the parties keep an invoice the buyer refused, they must justify it: lifecycle data, pre-filled VAT figures and the return filed have to reconcile. There is an actual source difference: the April v3.2 general dossier says refused/rejected statuses require an internal accounting credit note without a new regulatory-data flow, while the later July startup guide distinguishes an accepted refusal from a contested refusal and says not to create a new invoice or credit solely because a refusal status was set. Do not treat the earlier blanket instruction as a universal override of that later fact-dependent workflow; the exact operational reconciliation beyond the supplied startup cases remains unconfirmed.
+If the parties keep an invoice the buyer refused, they must justify it: lifecycle data, pre-filled VAT figures and the return filed have to reconcile. There is an actual source difference: the April v3.2 general dossier says refused/rejected statuses require an internal accounting credit note without a new regulatory-data flow, while the later July startup guide distinguishes an accepted refusal from a contested refusal and says not to create a new invoice or credit solely because a refusal status was set. Do not treat the earlier blanket instruction as a universal override of that later fact-dependent workflow; the exact operational reconciliation beyond the supplied startup cases remains unconfirmed and non-usable as a prescribed workflow. Check this point with one of our partner accountants.
 
 ### Pre-Submission Validation
 
@@ -292,10 +294,10 @@ The invoice carries the ordinary French VAT rate; the reform changes none.
 
 | Rate | Application | Note |
 | --- | --- | --- |
-| Source | all figures below | https://bofip.impots.gouv.fr/bofip/1013-PGP.html |
-| 20% | Standard rate (taux normal), wherever no other rate is provided | "la seconde du taux de 20 %" https://bofip.impots.gouv.fr/bofip/1013-PGP.html |
-| 10% | Intermediate rate: television subscriptions, qualifying work on residential premises completed more than two years ago, excluding the actual specified equipment, new-building/>10%extension, cleaning/green-space and fossil-boiler operations under CGI279-0bis; check `france-vat-return`, restaurant meals | "soumet au taux de 10 % de la TVA les abonnements" https://bofip.impots.gouv.fr/bofip/1013-PGP.html |
-| 5.5% | Reduced rate: most food, books, qualifying CGI278-0bisA energy-renovation work on residential premises completed at least two years ago, meeting the delegated nature/performance and certification conditions; new-building/>10%extension and fossil-boiler supply/installation are excluded; check `france-vat-return` | "relevant du taux réduit de 5,5 % de la TVA" https://bofip.impots.gouv.fr/bofip/1013-PGP.html |
+| Source | Statutory rates and conditions | https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000026950057/2021-05-01 ; https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053562872 ; https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053562844/2026-07-12 |
+| 20% | Standard rate (taux normal), wherever no other rate is provided | "Le taux normal de la taxe sur la valeur ajoutée est fixé à 20 %." https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000026950057/2021-05-01 |
+| 10% | Intermediate rate: television subscriptions, qualifying work on residential premises completed more than two years ago, excluding the actual specified equipment, new-building/>10%extension, cleaning/green-space and fossil-boiler operations under CGI279-0bis; check `france-vat-return`, restaurant meals | "La taxe sur la valeur ajoutée est perçue au taux réduit de 10 %" https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053562872 |
+| 5.5% | Reduced rate: most food, books, qualifying CGI278-0bisA energy-renovation work on residential premises completed at least two years ago, meeting the delegated nature/performance and certification conditions; new-building/>10%extension and fossil-boiler supply/installation are excluded; check `france-vat-return` | "Les livres, y compris leur location" https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053562844/2026-07-12 ; https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006069577/LEGISCTA000006191654/?anchor=LEGIARTI000053545600 |
 
 | Rate | Application | Note |
 | --- | --- | --- |
@@ -314,7 +316,7 @@ Each VAT rate needs its own tax subtotal, and the invoice must distinguish taxab
 
 ### Discount and Charge Handling
 
-A document-level discount or charge changes the taxable base; a line-level discount changes the line's net amount. Each must state its VAT category, or the subtotals will not reconcile. Where there is no early-payment discount the business portal expects "Escompte pour paiement anticipé : néant".
+Keep document-level allowances/charges and line-price discounts separate. The identified G1.55 control checks the stated gross-price-minus-discount identity; the applicable profile must determine the allowance/charge tax-category mapping and resulting category totals. That full mapping is not certified here and is non-usable as an implementation instruction. Check this point with one of our partner accountants. Where there is no early-payment discount the business portal expects "Escompte pour paiement anticipé : néant".
 
 ## Section 8: Archiving Requirements
 
@@ -326,20 +328,24 @@ The approved platform keeps the invoice, but the legal duty stays with the busin
 | Tax documents | Records open to the administration's rights of communication, enquiry and audit: 6 years; the official retention page states 10 years for concealed activity |
 | When the tax period runs from | The last operation recorded, or the date the document was drawn up |
 | Commercial correspondence | 5 years, paper or electronic |
-| Through what | The business portal says the electronic invoice is issued, transmitted, received and kept through an approved platform, or a compatible solution connected to one. No allowed official page says what the business itself must keep of the structured file and the readable image, so settle that with the platform |
+| Through what | The business portal says the electronic invoice is issued, transmitted, received and kept through an approved platform, or a compatible solution connected to one. The exact client/platform allocation and structured/readable-file retention configuration is not certified here; the legal retention periods remain applicable. Check this point with one of our partner accountants. |
 
 ## Section 9: Penalties for Non-Compliance
 
-The fines are set by CGI art. 1737 (issuing, and IV bis for the receiving-platform notice) and CGI art. 1788 D (e-reporting of transaction and payment data). Their amounts could not be read on an official page today (Legifrance refuses scripted reads and no official guide page read today prints them), so they are listed under Not yet confirmed in Sources and must be checked on Legifrance before any figure is given to a client. What the pages read today do confirm: the receiving-platform failure starts with a three-month formal notice, the startup period is handled with an educational approach, and a first infringement that is repaired has its own relief.
+Under CGI 1788 D in the statutory version selected at 22 September 2026, failures under article 290 and article 290 A each carry EUR 500 per transmission, with a separate EUR15,000 calendar-year cap for each obligation; the corresponding platform-transmission branches each carry EUR 750 per transmission capped at EUR 100,000 per calendar year. Its first-infringement relief requires no earlier infringement in the current calendar year and the three preceding years, plus spontaneous repair or repair within 30 days after the first administration request. Apply the actual obligation, liable party and repair history, rather than treating all failures as one cap. Source: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053546693/2026-09-22 .
+
+The available CGI 1737 excerpt does not establish the operative issuing/receiving/platform amounts for a particular 2026 infringement; those specific amounts remain non-usable. Check this point with one of our partner accountants. The startup guidance's educational approach does not repeal statutory liability or move the obligation dates.
 
 | Failure | Consequence as the official guide states it |
 | --- | --- |
 | Not issuing electronically when required | A fine per invoice, within the limits set by CGI art. 1737 |
-| No platform chosen for receiving | A formal notice to comply within three months first; the fine applies only if the failure persists. CGI art. 1737 IV bis, CGI art. 289 bis |
-| Not transmitting the required data | Sanctioned under the transmission provisions; the guide names no amount |
+| No platform chosen for receiving | The startup guide confirms a formal-notice mechanism before sanction under CGI 1737 IV bis. The particular operative notice intervals and monetary schedule are held below; do not import the future-date excerpt as a verified 2026 schedule |
+| Not transmitting the required data | CGI 1788 D: EUR 500 per transmission, capped at EUR15,000 per calendar year separately for transaction-data and payment-data obligations, subject to the actual first-infringement/repair gate above |
 | Startup period | The administration's FAQ answers "Y aura-t-il des sanctions en 2026 ?" with "Non", while stating that a sanctions regime does exist and that its approach will be educational and proportionate. The guide pratique says sanctions will not apply to a business in difficulty that is on a serious compliance path, and never immediately, automatically and blindly |
 | The limit of that indulgence | It is neither a postponement nor a suspension of the obligation, and it does not cover ignoring the duty for long, taking no step, refusing to enter the system, deliberately keeping parallel routes without regularising, or using startup difficulty as a pretext to block payments |
 | Third-party failure | No sanction for a third party's failure where the business took the steps that were its own |
+
+The separate historical fraud/non-invoicing claims, 50% of an invoice, EUR 375,000, and EUR 375,000/EUR 750,000 first/repeat amounts, are not a usable sanctions schedule. They concern different legal breaches from transmission or receiving failures, and the operative clauses and case conditions must be established before calculation. The old platform EUR 15-per-invoice/EUR 45,000 claim is likewise not certified by the available issuing-data excerpt. Refer fraud, non-invoicing and those monetary assertions to `fr-tax-audit`. Check this point with one of our partner accountants.
 
 ### VAT Return Integration
 
@@ -347,23 +353,25 @@ Pre-filling the VAT return is an announced objective, not a rule in force: the a
 
 ### Income Tax Integration
 
-The allowed official pages name VAT pre-filling only, not income tax or professional income returns, so the legacy claim that e-invoicing feeds a micro-entrepreneur's revenue declaration is dropped.
+These sources establish an eventual VAT pre-filling objective, not an automatic feed into micro-entrepreneur revenue declarations or BIC/BNC returns 2031/2035. That income-tax integration outcome remains non-usable. Check this point with one of our partner accountants.
 
 ### Chorus Pro and Public Accounting
 
-Invoicing a public body stays on its own track through Chorus Pro. The allowed pages do not describe how Chorus Pro connects to internal public accounting systems, so nothing is asserted here.
+Invoicing a public body stays on its own track through Chorus Pro. The internal links to Hélios/local-government accounting and Chorus/central-government accounting, including their cash-flow/status effects, are not certified by these selected clauses. Those integration outcomes remain non-usable. Check this point with one of our partner accountants.
 
 ### Cross-Border Considerations
 
 An invoice to a business established abroad is outside e-invoicing and may still be paper or PDF. It is inside transaction e-reporting, as are exports and intra-EU acquisitions and supplies, with the foreign party’s SIREN replaced, where applicable, by an intra-EU VAT number or a foreign identification number.
 
+The historical assertion that import-VAT reverse charge has applied to all importers since 1 January 2022, and its proposed automatic e-reporting data link, is not established by these selected sources. This is not a usable import-VAT instruction; refer the actual import case to `france-vat-return`. Check this point with one of our partner accountants.
+
 ## Worked cases
 
-The case recomputes in CI. Rates come from the VAT rates table above (BOFiP BOI-TVA-LIQ-30, https://bofip.impots.gouv.fr/bofip/1013-PGP.html).
+The following block checks the stated arithmetic; it is not a platform acceptance receipt. Rates come from the statutory VAT rates and operative conditions in the table above.
 
 ### Case 1: a two-rate invoice sent through a plateforme agréée
 
-A French restaurant supplier invoices a business customer for EUR 1,000 of catering equipment hire at the standard 20% rate and EUR 400 of food products at the reduced 5.5% rate. The structured invoice must carry one VAT breakdown line per rate, and the totals the platform checks are the sum of the lines.
+A French restaurant supplier invoices a business customer for EUR 1,000 of catering equipment hire at the standard 20% rate and EUR 400 of food products at the reduced 5.5% rate. Keep that original rate as an independently established eligibility assumption: restaurant status alone does not establish 5.5%, and actual catering/immediate-consumption, alcoholic or specifically excluded products require their own classification before this illustration is used. The structured invoice must carry one VAT breakdown line per rate, and the totals the platform checks are the sum of the lines.
 
 ```oa-check
 name: Two-rate invoice totals for a structured e-invoice
@@ -386,7 +394,7 @@ expected:
   total_including_vat: 1622
 ```
 
-A file that shows a single VAT line of EUR 222 without the two rate lines is rejected by the platform's format checks, even though the total is right.
+A single aggregate VAT amount of EUR 222 does not supply the two rate-category breakdowns assumed by this example. Reconcile the category bases and amounts under the applicable invoice/profile rules before submission. This illustration does not certify that a particular platform will accept or reject an actual file.
 
 ## When to refuse or refer
 
@@ -399,29 +407,26 @@ A file that shows a single VAT line of EUR 222 without the two rate lines is rej
 
 ## Sources
 
+The unchanged rules reuse the exact selected source quotations actually read on 2026-10-29 and 2026-10-31 in the earlier France ledger, with the original body/indexed/XSD representation limits. The earlier review is evidence for its own version, not approval of this update.
 
-| Source and what was read | Official URL | Read on |
-|---|---|---|
-| RECUEIL DES NORMES COMPTABLES FRANÇAISES: read for Current PPF formats versus older vendor references | https://www.anc.gouv.fr/files/anc/files/1_Normes_fran%C3%A7aises/recueil/2026/Recueil-PCG-Janvier-2026.pdf | 2026-11-14 |
-| Hub: la facturation électronique: read for the procedure and conditions this skill cites from it | https://www.impots.gouv.fr/professionnel/je-passe-la-facturation-electronique | 2026-11-14 |
-| Je découvre: read for the procedure and conditions this skill cites from it | https://www.impots.gouv.fr/professionnel/je-decouvre-la-facturation-electronique | 2026-11-14 |
-| J'approfondis: read for EUR 261 and the conditions next to them | https://www.impots.gouv.fr/japprofondis-mes-connaissances-sur-la-reforme | 2026-11-14 |
-| À partir de quand suis-je concerné: read for EUR 2,008 and the conditions next to them | https://www.impots.gouv.fr/professionnel/questions/partir-de-quand-suis-je-concerne-par-la-reforme-de-la-facturation | 2026-11-14 |
-| Liste des plateformes agréées: read for the procedure and conditions this skill cites from it | https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees | 2026-11-14 |
-| Spécifications externes: read for the procedure and conditions this skill cites from it | https://www.impots.gouv.fr/specifications-externes-b2b | 2026-11-14 |
-| Fiche 3: dates and sizes: read for EUR 5,000, EUR 250 and the conditions next to them | https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professionnel/EV/2_gestion/290_facturation_electronique/fiche-3_tpe_a-partir-de-quand-mon-entreprise-doit-etre-prete.pdf | 2026-11-14 |
-| E-reporting frequencies: read for EUR 4,000 and the conditions next to them | https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professionnel/EV/2_gestion/290_facturation_electronique/japprof_frequences-et-delais-de-transmission.pdf | 2026-11-14 |
-| Foire aux questions: read for EUR 150 and the conditions next to them | https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professionnel/EV/2_gestion/290_facturation_electronique/faq_tout_savoir_facturation-electronique.pdf | 2026-11-14 |
-| Guide pratique: read for the procedure and conditions this skill cites from it | https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professionnel/EV/2_gestion/290_facturation_electronique/guide_pratique_facturation_electronique.pdf | 2026-11-14 |
-| Tout savoir sur la facturation: read for EUR 1,000, EUR 5,000, EUR 250, EUR 150 and the conditions next to them | https://entreprendre.service-public.fr/vosdroits/F23208 | 2026-11-14 |
-| Mentions obligatoires: read for EUR 1,000, EUR 150 and the conditions next to them | https://entreprendre.service-public.fr/vosdroits/F31808 | 2026-11-14 |
-| Délais de conservation: read for EUR 1,000 and the conditions next to them | https://entreprendre.service-public.fr/vosdroits/F10029 | 2026-11-14 |
-| VAT rates: read for 20%; 10%; 5.5% | https://bofip.impots.gouv.fr/bofip/1013-PGP.html | 2026-11-14 |
-| Taux particulier: read for 2.1% | https://bofip.impots.gouv.fr/bofip/1449-PGP.html | 2026-11-14 |
+- [Reform hub](https://www.impots.gouv.fr/professionnel/je-passe-la-facturation-electronique): effective September 2026 statement, read 2026-10-29 and applicability checked 2026-11-30.
+- [External specifications and AFNOR scope](https://www.impots.gouv.fr/specifications-externes-b2b): read 2026-10-29; applicability checked 2026-11-30. The page still lists v3.2 dated 30 April 2026 as applicable and distinguishes PPF/Chorus regulatory exchanges from the AFNOR B2B common core. No new bundle or standard was downloaded.
+- [DGFiP v3.2 bundle](https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professionnel/EV/2_gestion/290_facturation_electronique/specification_externes_b2b/specifications-externes-v3.2.zip): retained selected general dossier, Chorus, Annex1/7 and XSD reads of 2026-10-29. A PPF regulatory schema is not a full B2B acceptance certificate. The unrelated accounting-standards link previously attached to UBL/CII has been corrected.
+- [Statutory size classification](https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000019970722), [phases/reference date/VAT-group exclusions](https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000053546715), [CGI289bis](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053576899): retained selected readings of 2026-10-29.
+- [DGFiP scope and formats](https://www.impots.gouv.fr/professionnel/je-decouvre-la-facturation-electronique), [transaction/payment details](https://www.impots.gouv.fr/japprofondis-mes-connaissances-sur-la-reforme), [phase dates](https://www.impots.gouv.fr/professionnel/questions/partir-de-quand-suis-je-concerne-par-la-reforme-de-la-facturation), [platform list/registration scope](https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees): retained 2026-10-29 selected reads; no named-platform endorsement or fresh registration test.
+- [Frequency table](https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professionnel/EV/2_gestion/290_facturation_electronique/japprof_frequences-et-delais-de-transmission.pdf), [startup guide](https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professionnel/EV/2_gestion/290_facturation_electronique/guide_pratique_facturation_electronique.pdf), [FAQ](https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professionnel/EV/2_gestion/290_facturation_electronique/faq_tout_savoir_facturation-electronique.pdf): retained 2026-10-29 / 2026-10-31 selected clauses, including fallback, refusal, duplicates and startup limits.
+- [Factur-X maintainer taxonomy](https://fnfe-mpe.org/factur-x/), [dated release](https://fnfe-mpe.org/factur-x/factur-x-et-zugferd/): retained 2026-10-29 technical readings; the 4 August 2026 release describes 1.09.2/2.5.2. Confirm the actual release for implementation; no new package or licensed standard inspection is claimed.
+- [Mandatory invoice mentions](https://entreprendre.service-public.fr/vosdroits/F31808), [general/public invoicing](https://entreprendre.service-public.fr/vosdroits/F23208), [retention](https://entreprendre.service-public.fr/vosdroits/F10029), [statutory VAT rates](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000026950057/2021-05-01), [special rate](https://bofip.impots.gouv.fr/bofip/1449-PGP.html): retained 2026-10-29 / 2026-10-31 clauses and applicable statutory VAT conditions.
+- [CGI 1788 D selected version](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053546693/2026-09-22): actual retained body read 2026-10-29 for reporting/platform amounts, separate obligations and first-infringement repair conditions.
 
-Selected-source read 29 October 2026: the current official DGFiP v3.2 bundle was acquired intact; only the recorded general/Chorus/annex clauses were read. Its regulatory-data schema is not a certificate for a complete B2B invoice. FNFE-MPE is cited as the technical standard maintainer, not as tax legislation. The current statutory size/date and penalty bodies were read in the exact official selected representations recorded in the figure ledger; the older strict fiche and startup doctrine are preserved with their limits. Selected receiving-fallback, qualifying reduced-rate and BT-10 title/description scopes were reread31October 2026 from the retained exact sources; the Peppol semantic label does not impose its separate validation rules on France.
-
-Not yet confirmed: the fine amounts, which the earlier version gave as EUR 50 per non-compliant issued invoice capped at EUR 15,000 a year (CGI art. 1737 III), EUR 500 then EUR 1,000 per further three-month notice for having no receiving platform (art. 1737 IV bis), EUR 500 per missed e-reporting transmission capped at EUR 15,000 per obligation and year (art. 1788 D), and EUR 750 / EUR 100,000 for platform failures: none could be read on an official page today (Legifrance refuses scripted reads); the embedded Factur-X file name and the French CIUS label, as the earlier version already flagged.
+Not yet confirmed: these specific outcomes remain non-usable:
+- The operative-date applicability of the retained CGI 1737 excerpt, whose source URL selects 2999-01-01. Its historical EUR 50 per issued invoice/EUR 15,000 annual cap and receiving EUR 500 then EUR 1,000 per further unsuccessful three-month notice are not certified for a particular 2026 infringement here. The excerpt's first-repair relief lists III/IV but not IVbis; do not transplant it to receiving failures. Check this point with one of our partner accountants.
+- Exact current embedded Factur-X filename and French CIUS/profile configuration. The legacy `factur-x.xml` and generic CIUS labels are not production instructions. Check this point with one of our partner accountants.
+- Peppol-to-Chorus access-point configuration, as distinct from the supported portal/API/EDI routes. Check this point with one of our partner accountants.
+- Refusal/rejection reconciliation outside the actual supplied startup cases. Check this point with one of our partner accountants.
+- Exact platform/client archive-file allocation and implementation against the applicable AFNOR/profile artefacts. Check this point with one of our partner accountants.
+- A quantified date for the frequency table's unspecified February exception or another unprovided calendar edge case. Check this point with one of our partner accountants.
+- Actual food VAT eligibility or actual platform acceptance for the numerical example until the relevant facts/profile are established. Check this point with one of our partner accountants.
 
 ## Disclaimer
 

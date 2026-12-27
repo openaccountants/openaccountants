@@ -41,16 +41,17 @@ financial statements, transfer pricing, tax optimization) plus
 29. `financial-statements-workflow-base.md`
 30. `transfer-pricing-workflow-base.md`
 31. `crypto-tax-workflow-base.md`
-32. `bc-eht.md`
-33. `bc-individual-return.md`
-34. `bc-pst.md`
-35. `bc-speculation-vacancy-tax.md`
-36. `ca-freelance-intake.md`
-37. `ca-return-assembly.md`
-38. `global-router.md`
-39. `workflow-base.md`
-40. `income-tax-workflow-base.md`
-41. `social-contributions-workflow-base.md`
+32. `bc-corporate-tax.md`
+33. `bc-eht.md`
+34. `bc-individual-return.md`
+35. `bc-pst.md`
+36. `bc-speculation-vacancy-tax.md`
+37. `ca-freelance-intake.md`
+38. `ca-return-assembly.md`
+39. `global-router.md`
+40. `workflow-base.md`
+41. `income-tax-workflow-base.md`
+42. `social-contributions-workflow-base.md`
 
 ## How to use
 

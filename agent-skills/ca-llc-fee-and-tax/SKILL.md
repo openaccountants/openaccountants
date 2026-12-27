@@ -8,6 +8,7 @@ metadata:
   jurisdiction: "US-CA"
   tax_year: "2026"
   last_updated: "2026-11-27"
+  reviewed_by: "Raz Gasparyan"
 ---
 
 # California LLC annual tax and LLC fee: Form 3522, Form 3536 and Form 568 (tax year 2026)

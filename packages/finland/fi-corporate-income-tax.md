@@ -12,10 +12,11 @@ description: >
   recomputable examples. Corporate residence, permanent establishments, outbound
   withholding, foreign credits and exit taxation are addressed in the linked
   corporate cross-border skill.
-version: 1.7
+version: 1.8
 jurisdiction: FI
 tax_year: 2026
-last_updated: 2026-11-14
+tax_year_notes: Accounting periods ending during 2026; separate returns retain their own filing deadlines.
+last_updated: 2026-12-02
 category: international
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
@@ -23,7 +24,7 @@ domain: corporate-tax
 type: computation
 ---
 
-# Finland corporate income tax v1.7
+# Finland corporate income tax v1.8
 **Tax year:** 2026. Ordinary company computations; independent source-review evidence is in the [pack README](README.md). Tier 2 is not a licensed accountant's attestation.
 
 ## Who this applies to
@@ -56,7 +57,7 @@ The special new-machinery 50% depreciation regime covered 2020–2025, not an or
 
 Start with the accounts **before income tax**. Reconcile revenue, services, rents, interest, gains and other money/money's-worth receipts under sections 4–5. Apply section 19's recognition of receipts/receivables and section 22's expense-incurrence rule, with the statutory exceptions for long-term projects, insignificant items and capital expenditure. Classify each asset as financial, inventory, fixed, investment or other property before applying its gain/loss rule. Equity contributions are not operating revenue. [Business Income Tax Act, sections 4–6, 9–12a, 19, 22][business-law].
 
-Deduct costs incurred to acquire/preserve taxable business income under section 7: evidenced business wages and employer contributions, rent, ordinary advertising, supplies and other business costs. Recoverable VAT is not part of deductible acquisition cost. Separate capital improvements from repairs, private consumption from business costs and marketing from representation. Add back income taxes, fines, penalty charges, bribes and non-deductible support/losses on nontrade receivables from companies held at least 10% under section 16(7). Ordinary trade-receivable losses have their own treatment. From 1 January 2026 the section 16(12)–(15) restriction covers specified labour-market-organisation membership fees, indirect memberships and unidentified replacement service fees; do not carry the repealed section 8(1)(9) deduction forward. [Business Income Tax Act, sections 7–8, 16–18][business-law]; [Form 6B, non-deductible costs][form6b].
+Deduct costs incurred to acquire/preserve taxable business income under section 7: evidenced business wages and employer contributions, rent, ordinary advertising, supplies and other business costs. Recoverable VAT is not part of deductible acquisition cost; establish the separate VAT deduction and its restrictions before using a net cost. [Vero input VAT][input-vat]. Separate capital improvements from repairs, private consumption from business costs and marketing from representation. Add back income taxes, fines, penalty charges, bribes and non-deductible support/losses on nontrade receivables from companies held at least 10% under section 16(7). Ordinary trade-receivable losses have their own treatment. From 1 January 2026 the section 16(12)–(15) restriction covers specified labour-market-organisation membership fees, indirect memberships and unidentified replacement service fees; do not carry the repealed section 8(1)(9) deduction forward. [Business Income Tax Act, sections 7–8, 16–18][business-law]; [Form 6B, non-deductible costs][form6b].
 
 Inventory cost is recognised on sale/consumption/loss. At year end compare cost with the statutory replacement/realisation measures and substantiate any lower value; a generic book provision is insufficient. Keep tax depreciation apart from book depreciation. For the movable pool: opening residual + qualifying additions brought into use + capital improvements − sale proceeds/compensation = pool before depreciation. An excess of disposal proceeds over the pool is taxable; do not depreciate a negative balance. Separate land (not depreciable) from buildings. Separately transferable intangible rights, both limited-life and indefinite-life rights, use section 37's equal annual write-off over ten years or a demonstrated shorter useful life; other qualifying long-term costs use section 24's useful period, capped at ten years. Section 54 requires the corresponding accounting deductions and limits tax depreciation to cumulative book deductions. [Business Income Tax Act, sections 24, 28, 30, 33–37, 54][business-law].
 
@@ -88,7 +89,7 @@ Deduct eligible confirmed losses from the adjusted same-source result, combine t
 
 ## Deadlines and filing
 
-File Form 6B electronically within four months after the end of the calendar month in which the period ends. A 15 March 2026 end gives an ordinary 31 July deadline, moved under applicable nonbusiness-day rules. Review inactive companies' assets/liabilities and other tax-relevant events and any authority filing request. An extension must be granted; a request alone does not replace the date. Attach the relevant depreciation, dividend/disposal, financing, group and loss schedules; retain filing receipts and accounts. [Vero corporate return][return]; [Form 6B instructions][form6b].
+File Form 6B electronically within four months after the end of the calendar month in which the period ends. Paper filing is permitted where circumstances make electronic filing difficult, such as a technical problem with the service. A 15 March 2026 end gives an ordinary 31 July deadline, moved under applicable nonbusiness-day rules. Review inactive companies' assets/liabilities and other tax-relevant events and any authority filing request. An extension must be granted; a request alone does not replace the date. Attach the relevant depreciation, dividend/disposal, financing, group and loss schedules; retain filing receipts and accounts. [Vero corporate return][return]; [Form 6B instructions][form6b].
 
 Prepayments follow the authority decision, ordinarily due on the 23rd of the instalment month, with the business-day rule. Update forecasts in MyTax when profits change; continue paying the existing decision until changed. Corporate additional prepayment during the first month after tax-year end can avoid reduced interest if requested/paid on time; thereafter 2026 relief interest is 4.5%, subject to actual decision periods. Back-tax/refund dates are those in the assessment, not the Form 6B deadline. See [prepayments](fi-prepayments.md). [Vero instalments][instalments]; [corporate calendar][calendar]; [interest guidance][interest-guide].
 
@@ -162,7 +163,11 @@ expected:
 
 ## Sources
 
-| Primary source | Provisions / purpose | Read on |
+The table retains the recorded 26 October 2026 pack-research dates. Selected operative clauses were checked again on 2 December 2026: Income Tax Act sections 9, 30, 117, 119, 122 and 124; Business Income Tax Act sections 1–8a, 9–12a, 14, 16–19, 22, 24, 28, 30, 33–37, 42a and 54; Group Contribution Act sections 1–7; Broadcasting Tax Act sections 1–3; and Assessment Procedure Act sections 3, 8, 31 and 32–33. Future-effective wording is separate from the 2026 rules. This is a scoped read, not a claim that every provision of each Act was re-read.
+
+The linked Vero return, Form 6B, depreciation, detailed broadcasting-tax section 3.3, instalment, payment, additional-prepayment, input-VAT and interest paragraphs used above were read on 2 December 2026. Other entries retain their historical scope and date.
+
+| Primary source | Provisions / purpose | Recorded read date |
 |---|---|---|
 | [Income Tax Act 1535/1992][income-law] | Sections 9, 30, 119, 122, 124; residence, losses and 20% rate | 2026-10-26 |
 | [Business Income Tax Act 360/1968][business-law] | Sections 1–8a, 12a, 16–19, 22, 24–25, 28, 30, 33–37, 42a, 54; ordinary base and adjustments | 2026-10-26 |
@@ -174,8 +179,9 @@ expected:
 | [Vero broadcasting/media fee][yle]; [detailed broadcasting guidance][yle-detail] | Mainland/Åland and expense timing | 2026-10-26 |
 | [Vero instalments][instalments]; [calendar][calendar]; [interest][interest-guide] | Payments and 2026 interest | 2026-10-26 |
 
-Not yet confirmed: proposals only, not 2026 law and not to be applied: an announced 18% corporate rate from 2027 and a 25-year loss carry-forward period (not found enacted in Finlex at the 27 Oct 2026 pack review). Also not covered: separately scoped specialist incentives, reorganisations, financial-sector/fund treatment, final foreign subsidiary losses, CFC/hybrid and minimum-tax computations. Fresh independent whole-pack review is pending. No named professional sign-off is claimed.
+Not yet confirmed: the 27 October 2026 pack review recorded an announced 18% corporate rate from 2027 and a proposed 25-year loss carry-forward period without finding enacted provisions at that time. This is historical evidence only: it establishes neither their current enactment status nor a usable 2027 calculation. Both future-year topics are outside this 2026 computation. Also not covered: separately scoped specialist incentives, reorganisations, financial-sector/fund treatment, final foreign subsidiary losses, CFC/hybrid and minimum-tax computations. The completed prior pack review is reused for unchanged content. No named professional sign-off is claimed.
 
+[input-vat]: https://www.vero.fi/en/businesses-and-corporations/taxes-and-charges/vat/deducting-vat-on-purchases/
 [income-law]: https://www.finlex.fi/fi/lainsaadanto/1992/1535
 [business-law]: https://www.finlex.fi/fi/lainsaadanto/1968/360
 [group-law]: https://www.finlex.fi/fi/lainsaadanto/1986/825

@@ -7,7 +7,7 @@ metadata:
   openaccountants_url: "https://www.openaccountants.com/skills/ab-corporate-tax"
   jurisdiction: "CA"
   tax_year: "2026"
-  last_updated: "2026-11-14"
+  last_updated: "2026-11-30"
 ---
 
 # AB Corporate Tax
@@ -16,9 +16,11 @@ metadata:
 
 > **Scope:** Alberta provincial corporate income tax (Alberta Corporate Tax Act, RSA 2000, c A-15) for tax year 2026. The IEG method here covers current SR&ED costs; eligibility of restored federal capital expenditures is held below pending reconciliation of the operative Alberta text. ALWAYS load this skill alongside the federal T2 skill :  Alberta is a non-agreeing province for corporate tax and runs its own AT1 system in parallel with the federal T2.
 
+An applicable federal T2 companion must be available before producing a final federal or combined result. If it is unavailable, keep that output NON-USABLE and continue only the clearly separable Alberta working paper supported here. Check this point with one of our partner accountants.
+
 ## Ask the client first
 
-1. **Permanent establishment (PE)** in Alberta :  confirmed via federal Schedule 5 allocation
+1. **Permanent establishment (PE)** in Alberta :  establish the facts and coordinate federal Schedule 5 / Alberta Schedule 2; a completed schedule alone does not prove PE status
 2. **Alberta taxable income allocation** :  % of taxable income earned in Alberta (Schedule 5, federal T2)
 3. **Active business income (ABI)**, aggregate investment income and adjusted aggregate investment income (AAII), with their different purposes
 4. **CCPC status** for the entire tax year
@@ -38,12 +40,12 @@ Ask also for prior-year associated-group taxable capital and adjusted aggregate 
 
 | Income type | Federal | Alberta | **Combined** | Official source |
 | --- | --- | --- | --- | --- |
-| **General active business income** | 15% | **8%** | **23%** | https://kings-printer.alberta.ca/documents/Acts/A15.pdf ; https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/corporations/corporation-tax-rates.html |
-| **SBD income** (first $500,000 active business income, CCPC) | 9% | **2%** | **11%** | https://kings-printer.alberta.ca/documents/Acts/A15.pdf ; https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/corporations/corporation-tax-rates.html |
-| **Investment income (CCPC, non-active)** | 38 2/3% before dividend refund, foreign-tax and other adjustments | 8% | 46 2/3% before refunds/credits | https://kings-printer.alberta.ca/documents/Acts/A15.pdf ; https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-123.3.html ; https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-129.html |
-| **Ordinary M&P income** (no separate AB rate; special qualifying zero-emission technology rates require the federal method) | 15% | 8% | 23% | https://kings-printer.alberta.ca/documents/Acts/A15.pdf ; https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/corporations/corporation-tax-rates.html |
+| **General active business income** | 15% | **8%** | **23%** | https://www.alberta.ca/about-tax-levy-rates-prescribed-interest-rates ; https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/corporations/corporation-tax-rates.html |
+| **SBD-eligible income** (ordinary $500,000 full-year limit before allocation/reductions; whole-year CCPC) | 9% | **2%** | **11%** | https://www.alberta.ca/about-tax-levy-rates-prescribed-interest-rates ; https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/corporations/corporation-tax-rates.html |
+| **Investment income (CCPC, non-active)** | 38 2/3% before dividend refund, foreign-tax and other adjustments | 8% | 46 2/3% before refunds/credits | https://www.alberta.ca/about-tax-levy-rates-prescribed-interest-rates ; https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-123.3.html ; https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-129.html |
+| **Ordinary M&P income** (no separate AB rate; special qualifying zero-emission technology rates require the federal method) | 15% | 8% | 23% | https://www.alberta.ca/about-tax-levy-rates-prescribed-interest-rates ; https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/corporations/corporation-tax-rates.html |
 
-Alberta has the **lowest general provincial corporate income tax rate in Canada** following the Job Creation Tax Cut (Bill 3, 2019), which reduced the general rate from 12% to 8% in stages from 12% to 11% on July 1, 2019, 10% on January 1, 2020 and 8% on July 1, 2020; the final reduction was accelerated.
+The current TRA rate table gives Alberta general tax of 8%, a 6% small-business deduction and an effective 2% small-business rate. The historical AT1 daily calculation records 12%, 11%, 10% and 8% for their specified periods; [TRA rate table](https://www.alberta.ca/about-tax-levy-rates-prescribed-interest-rates), [AT1 rate calculation](https://cfr.forms.gov.ab.ca/Form/TRA11722).
 
 **Comparable provinces (2026 general rate):**
 - Alberta: 8%
@@ -55,29 +57,29 @@ Alberta has the **lowest general provincial corporate income tax rate in Canada*
 
 ### 3. General rate :  8% (Job Creation Tax Cut)
 
-- **General corporate income tax rate**: 8% throughout an ordinary 2026 year; historical rate-change straddlers use the section 21 daily formula  _(s.21 of the Alberta Corporate Tax Act)_
+- **General corporate income tax rate**: 8% throughout an ordinary 2026 year; historical rate-change straddlers use AT1’s actual daily rate calculation. [TRA rates](https://www.alberta.ca/about-tax-levy-rates-prescribed-interest-rates), [AT1](https://cfr.forms.gov.ab.ca/Form/TRA11722).
 
-### Rate history (Job Creation Tax Cut, Bill 3, 2019)
+### Rate history (Job Creation Tax Cut)
 
-**Rate history (Job Creation Tax Cut, Bill 3, 2019)**
+**Rate history (Job Creation Tax Cut)**
 
 | Effective date | General rate | Official source |
 | --- | --- | --- |
-| Before July 1, 2019 | 12% | https://kings-printer.alberta.ca/documents/Acts/A15.pdf |
-| July 1, 2019 | 11% | https://kings-printer.alberta.ca/documents/Acts/A15.pdf |
-| January 1, 2020 | 10% | https://kings-printer.alberta.ca/documents/Acts/A15.pdf |
-| July 1, 2020 | **8%** (accelerated from the originally planned 2022) | https://kings-printer.alberta.ca/documents/Acts/A15.pdf |
-| 2026 | **8%** (current) | https://kings-printer.alberta.ca/documents/Acts/A15.pdf |
+| July 1, 2015 through June 30, 2019 (immediately before July 1, 2019) | 12% | https://cfr.forms.gov.ab.ca/Form/TRA11722 |
+| July 1, 2019 | 11% | https://cfr.forms.gov.ab.ca/Form/TRA11722 |
+| January 1, 2020 | 10% | https://cfr.forms.gov.ab.ca/Form/TRA11722 |
+| July 1, 2020 | **8%** (AT1 rate for days after June 30, 2020) | https://cfr.forms.gov.ab.ca/Form/TRA11722 ; https://www.alberta.ca/about-tax-levy-rates-prescribed-interest-rates |
+| 2026 | **8%** (current) | https://cfr.forms.gov.ab.ca/Form/TRA11722 ; https://www.alberta.ca/about-tax-levy-rates-prescribed-interest-rates |
 
 - **Combined federal + Alberta general rate** :  23% (15% federal + 8% AB)
 
 ### Straddling tax years
 
-- **Proration for straddling fiscal years** :  A corporation with a fiscal year straddling a rate change date must prorate. For 2026, the rate has been stable at 8% since July 1, 2020, so no proration applies to any FYE in 2026.
+- **Proration for straddling fiscal years** :  A corporation with a fiscal year straddling a rate change date must prorate. For 2026, the rate has been stable at 8% since July 1, 2020, so an ordinary 2026 year uses that stable general rate. Apply the actual daily fields for a genuine historic straddler.
 
 ### 4. Small Business Deduction (SBD) :  2% Alberta rate
 
-- **SBD availability** :  Alberta provides a small business deduction under s.22 of the Alberta Corporate Tax Act on the first $500,000 of active business income of a Canadian-controlled private corporation (CCPC).  _(s.22 of the Alberta Corporate Tax Act)_
+- **SBD availability** :  Alberta provides the small-business deduction calculated on Schedule 1 / AT2 on eligible active business income of a corporation that was a CCPC throughout the year, subject to the adjusted taxable-income and business-limit ceilings. The ordinary unassociated full-year limit is $500,000 before reductions; it is not an unconditional first-$500,000 entitlement.  [AT2](https://cfr.forms.gov.ab.ca/Form/TRA11723)
 
 ### Effective rates
 
@@ -87,16 +89,16 @@ Alberta has the **lowest general provincial corporate income tax rate in Canada*
 
 ### Business limit grind
 
-- **Taxable capital employed in Canada (TCEC) grind** :  Alberta mirrors the federal grind :  the $500,000 business limit is reduced where TCEC of the associated group exceeds $10M, fully phased out at $50M (consistent with the federal expansion applicable to years beginning on or after April 7, 2022 from the prior $10M-$15M phase-out band).
-- **Passive investment income grind** :  ACTA 22(4) incorporates ITA 125(5.1): using group AAII for years ending in the preceding calendar year, the full $500,000 limit falls by $5 per $1 above $50,000 and reaches nil at $150,000. Scale the reduction where the otherwise available business limit is smaller; do not subtract the full-limit reduction from an already allocated partial limit.  _(ITA s.125(5.1))_
-- **Associated corporations sharing** :  Associated corporations must share the $500,000 business limit via AB Schedule 3 (mirrors federal T2 Schedule 23 allocation).
+- **Taxable capital employed in Canada (TCEC) grind** :  Use AT2 Area B’s capital reduction :  the $500,000 business limit is reduced where TCEC of the associated group exceeds $10M, fully phased out at $50M (consistent with the federal expansion applicable to years beginning on or after April 7, 2022 from the prior $10M-$15M phase-out band).
+- **Passive investment income grind** :  AT2 Area B follows the capital/passive business-limit calculations, coordinated with ITA 125(5.1): using group AAII for years ending in the preceding calendar year, the full $500,000 limit falls by $5 per $1 above $50,000 and reaches nil at $150,000. Scale the reduction where the otherwise available business limit is smaller; do not subtract the full-limit reduction from an already allocated partial limit.  _(ITA s.125(5.1))_
+- **Associated corporations sharing** :  Associated corporations share the threshold through **Alberta Schedule 1 / AT2 Area A**, using the same percentage as federal Schedule 23. Schedule 3 is other deductions/credits. AT2 allocates a $200,000 base multiplied by 250% for the current $500,000 threshold, then applies its short-year and reduction calculations.
 
-The section 125(5.1) reduction is the **greater of**, not the sum of, the capital and passive-income reductions. For a tax year shorter than 51 weeks, section 125(5)(b) prorates the business limit by days / 365. Confirm association, the relevant preceding-year capital and each group member's prior-calendar-year AAII before filing. [ACTA 22(4)](https://kings-printer.alberta.ca/documents/Acts/A15.pdf), [ITA 125(5)-(5.1)](https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-125.html).
+AT2 Area B and federal section 125(5.1) use the **greater of**, not the sum of, the capital and passive-income reductions. AT2 takes the least of adjusted active-business income, adjusted taxable income and the adjusted threshold, then the applicable Alberta allocation factor. Different Alberta discretionary deductions mean the final eligible base need not equal a federal claim. For a tax year shorter than 51 weeks, section 125(5)(b) prorates the business limit by days / 365. Confirm association and the correct capital period: ordinarily preceding-year capital if unassociated in both years, current-year capital if newly unassociated after being associated, or the group’s last years ending in the preceding calendar year if currently associated. Establish group prior-calendar-year AAII, short-year ratio and assignments; do not substitute current interest receipts for AAII. [Official AT2](https://cfr.forms.gov.ab.ca/Form/TRA11723). [ITA 125(5)-(5.1)](https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-125.html).
 
 ### Specified Investment Business (SIB) and Personal Services Business (PSB)
 
-- **SIB income** :  SIB income does not qualify for the SBD; taxed at 8% Alberta general rate (plus federal refundable rates on investment income).
-- **PSB income** :  PSB income is excluded from the SBD by ITA s.125(7); Alberta follows. PSB also faces the federal 5% additional tax under ITA s.123.5 :  Alberta does not apply an additional provincial PSB surtax.  _(ITA s.125(7); ITA s.123.5)_
+- Properly classified **SIB/PSB income** is outside the federal active-business definition under ITA 125(7); a bank label alone does not prove that classification. Ordinary Alberta taxable income without SBD uses the general rate, subject to actual credits and allocation.
+- A PSB has a separate federal **5%** additional tax under ITA 123.5. The actual PSB/SIB classification and any specialised provincial result are NON-USABLE here; the former blanket no-provincial-surtax assurance is not certified. Check this point with one of our partner accountants. [ITA 125](https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-125.html), [123.5](https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-123.5.html).
 
 ### 5. AT1 return :  Alberta's standalone corporate tax return
 
@@ -105,8 +107,6 @@ Alberta is one of the two provinces without a current CRA corporation tax collec
 - **Federal T2** with the Canada Revenue Agency (CRA), AND
 - **AT1 :  Alberta Corporate Income Tax Return** with **Alberta Tax and Revenue Administration (TRA)**
 
-> Note: Alberta participates in the federal-provincial Tax Collection Agreement (TCA) for **individuals** (CRA administers the AB personal income tax under the same T1), but **not for corporations**. The AT1 system is administered directly by TRA at Alberta Treasury Board and Finance.
-
 ### AT1 return and current schedules
 
 Reconcile Alberta taxable income separately; discretionary CCA or other deductions can differ from federal. The live TRA form list supplies these titles, rather than federal schedule numbers reused as Alberta numbers. Do not file a non-existent schedule because its number looks familiar.
@@ -114,7 +114,7 @@ Reconcile Alberta taxable income separately; discretionary CCA or other deductio
 | Form | Purpose and condition | Official source |
 | --- | --- | --- |
 | AT1 | Identification, tax year, Alberta taxable income, deductions, credits and balance; use the current form and software fields | https://www.alberta.ca/corporate-income-tax |
-| Schedule 1 / AT2 | Alberta small business deduction; associated business-limit evidence must agree with the federal agreement, ACTA 22(3) | https://www.alberta.ca/corporate-income-tax |
+| Schedule 1 / AT2 | Alberta small business deduction; associated business-limit evidence must use the same percentage as the federal agreement, per AT2 Area A | https://www.alberta.ca/corporate-income-tax |
 | Schedule 2 / AT271 | Alberta income allocation factor, coordinated with federal Schedule 5 | https://www.alberta.ca/corporate-income-tax |
 | Schedule 3 / AT3 | Other tax deductions and credits; not the associated-group SBD allocation form | https://www.alberta.ca/corporate-income-tax |
 | Schedule 4 / AT201 | Foreign investment income tax credit on foreign non-business sources; not a separate business-income credit | https://www.alberta.ca/corporate-income-tax |
@@ -144,43 +144,47 @@ The old Schedule 9/LPP and Schedule 14/CEC assertions are not current form direc
 
 | Item | Deadline | Official source |
 | --- | --- | --- |
-| **AT1 return filing** | **6 months after FYE** (same as federal T2) | https://kings-printer.alberta.ca/documents/Acts/A15.pdf |
-| **AT1 tax payment** | Generally end of 2nd month after FYE; qualifying CCPC exemptions below allow end of 3rd month | https://kings-printer.alberta.ca/documents/Acts/A15.pdf |
+| **AT1 return filing** | **6 months after FYE**, received by TRA | https://www.alberta.ca/corporate-income-tax |
+| **AT1 tax payment** | Generally end of 2nd month after FYE; qualifying CCPC exemptions below allow end of 3rd month | https://www.alberta.ca/corporate-income-tax |
 | **Instalments** | Generally monthly, last day of each tax-year month; Alberta exemptions below are not the federal quarterly regime | https://www.alberta.ca/corporate-income-tax |
-| **Notice of objection** | 90 days from Notice of (Re)assessment | https://kings-printer.alberta.ca/documents/Acts/A15.pdf |
-| **Record retention** | Generally 6 years from the last relevant tax year; prescribed-period records, late returns and objections/appeals have the ACTA 61 exceptions | https://kings-printer.alberta.ca/documents/Acts/A15.pdf |
+| **Notice of objection** | 90 days from Notice of (Re)assessment | https://www.alberta.ca/corporate-income-tax |
+| **Record retention** | HOLD: the original 6-year / ACTA 61 period-and-exceptions query is NON-USABLE pending exact operative support; retain the records and confirm the actual destruction date | Referred: source not read; no usable statutory period certified |
 
 ### Alberta instalment exemptions and notices
 
-Under ACTA section 38, ordinary instalments are monthly using one of the current-year estimate, first instalment base, or mixed second/first instalment-base methods. A full-year CCPC is exempt from instalments and has a third-month balance date if it claimed Alberta SBD and current taxable income is no more than $500,000, or claimed it in the preceding year with preceding taxable income no more than $500,000, or current tax / first instalment base is no more than $2,000. A non-CCPC meeting the $2,000 test is exempt from instalments but pays at the end of month two. A new corporation other than an amalgamation is exempt in its first year but normally still pays at the end of month two. Weekend/holiday dates move to the next business day. These are **Alberta** rules; do not import federal quarterly instalment eligibility. [ACTA 38](https://kings-printer.alberta.ca/documents/Acts/A15.pdf), [TRA payment requirements](https://www.alberta.ca/corporate-income-tax).
+TRA’s ordinary rule is monthly instalments, with the supported exemptions below. The original current-year estimate / first instalment-base / mixed second-and-first-base choices need their actual ACTA 38 / CT-2 computation before a payment schedule can be certified; that specific method calculation is NON-USABLE here until established. Check this point with one of our partner accountants. A full-year CCPC is exempt from instalments and has a third-month balance date if it claimed Alberta SBD and current taxable income is no more than $500,000, or claimed it in the preceding year with preceding taxable income no more than $500,000, or its current Alberta tax OR first instalment base is no more than $2,000. A non-CCPC meeting the $2,000 test is exempt from instalments but pays at the end of month two. A new corporation other than an amalgamation is exempt in its first year but normally still pays at the end of month two. Weekend/holiday dates move to the next business day. These are **Alberta** rules; do not import federal quarterly instalment eligibility. [TRA payment requirements](https://www.alberta.ca/corporate-income-tax), [TRA payment requirements](https://www.alberta.ca/corporate-income-tax).
 
 TRA online mail became the default on April 1, 2026 for new incorporations, existing TRACS accounts and corporations with third-party account access. Monitor the authorised TRACS account rather than waiting for paper. A mailing address is not changed by entering a different address on AT1. The announced verified-identity changes start January 30, 2027, so they are not a current November 2026 login requirement. Keep return confirmations, payment references and assessments separately. [TRA notices](https://www.alberta.ca/corporate-income-tax).
 
 ### Late filing penalties and corrections
 
-ACTA 37(1) sets a 5% component plus 1% for each complete month, up to 12 months. Its two statutory bases are not identical where refundable credits apply: the initial component includes the listed credit offsets while the monthly component follows paragraph (b). Do not mechanically use tax-before-credits for both. The old claim of an automatic repeat-offender 10% plus 2% for 20 months was not supported by section 37 and is not a usable Alberta rule. Late-payment/instalment interest is prescribed separately and compounds daily; fetch the applicable quarter rather than assuming the CRA rate plus a margin. A corporation's net-file failure penalty is $1,000 (37.3), and a preparer's is $100 per failure (37.4). [ACTA 37-38](https://kings-printer.alberta.ca/documents/Acts/A15.pdf), [TRA](https://www.alberta.ca/corporate-income-tax).
+The original late-return enquiry is 5% plus 1% per complete month, maximum 12 months, under ACTA 37(1). This proof does not establish the exact two statutory tax/credit bases, so a calculated penalty from those parameters is **NON-USABLE** here. The older automatic-repeat claim of 10% plus 2% for 20 months is also not established. Confirm the actual Alberta provision and assessment before calculating either result. Check this point with one of our partner accountants.
 
-Federal assessment changes affecting an Alberta balance and errors discovered within the normal reassessment period require the information/amended AT1 under **ACTA 36.2**, generally within 90 days of the later of the event and the original filing due date. File a separate objection for each year/assessment within 90 days of the notice date; apply for an extension if late, with the outer one-year-plus-90-day limit. R-AB-CIT-8 still refers disputes to a practitioner. [ACTA 36.2](https://kings-printer.alberta.ca/documents/Acts/A15.pdf), [TRA objections](https://www.alberta.ca/corporate-income-tax).
+The independently readable TRA page states corporation net-file failure penalties of **$1,000**, and preparer failure penalties of **$100**, under their separate mandates. Late or deficient Alberta payments attract daily compound interest; establish the actual applicable quarter rather than using a CRA rate plus a guessed margin. No quarter-specific rate is supplied here. [TRA filing/payment rules](https://www.alberta.ca/corporate-income-tax).
+
+The original ACTA 36.2 amendment enquiry concerned 90 days after the later of a federal change/error event and the original filing due date; that exact statutory trigger/deadline remains **NON-USABLE** until operative support is available. Preserve the event and discovery dates and seek prompt advice rather than relying on that unverified timetable. Check this point with one of our partner accountants.
+
+A separate, supported TRA objection rule requires submission within **90 days of the notice date**, extension request if late, and no filing after **one year plus 90 days**. File separately for each tax year/assessment. R-AB-CIT-8 continues to refer the actual dispute. [TRA objections](https://www.alberta.ca/corporate-income-tax).
 
 ### 7. Alberta Investor Tax Credit (AITC): historical certificates only
 
-This is not an open 2026 investment incentive. For corporate claims, **ACTA 25.01** defines the balance from valid certificates for purchases in the current and four preceding taxation years, less previous deductions. The deduction is limited to available tax after sections 22/23; certificates must not be cancelled and may be requested by TRA. The rule carries into qualifying amalgamations and wind-ups. Do not assume a 2019 certificate remains usable in an ordinary 2026 year, or that a personal $60,000 annual cap is a corporate cap. Reconcile the original investment, certificate date, prior claims and actual tax-year lengths. [ACTA 25.01](https://kings-printer.alberta.ca/documents/Acts/A15.pdf).
+This method does not establish a new 2026 programme approval. For an existing corporate certificate, **Schedule 3 / AT3** requires the issued certificate and credit continuity. Its AITC table has the current and **four preceding taxation-year** columns, with opening/transferred credit, credit received, amount applied and expiry. The applied amount cannot exceed AT1 basic tax less the small-business deduction and foreign investment credit. Reconcile the original investment, certificate, year of origin, expiry and prior deductions; do not assume a 2019 certificate is still usable in an ordinary 2026 year. Eligible amalgamation/wind-up transfer references remain in the form. [AT3, pages 1–2](https://cfr.forms.gov.ab.ca/Form/TRA11725).
 
-Historical programme rates, recipient caps and sunset dates are not used to calculate a current corporate claim; confirmation gaps are recorded under Sources.
+Actual certificate validity, the precise ACTA 25.01 purchase/date conditions, cancelled certificates, new-programme availability and the old personal 60,000 cap versus a corporate claim are specific **NON-USABLE** outcomes until established. Check this point with one of our partner accountants. Historical programme rate/cap/sunset enquiries are retained under Sources, not certified current inputs.
 
-### 8. Capital Investment Tax Credit (CITC): historical certificates only
+### 8. Capital Investment Tax Credit (CITC): existing certificates only
 
-Do not offer a new 2026 CITC investment approval. For a valid existing corporate certificate, **ACTA 25.02** includes the acquisition year's amount and ten preceding taxation years, less prior deductions. The deduction is non-refundable, limited to available tax after sections 22/23, and certificates are applied in issue order. Revoked, renounced or cancelled certificates do not count. Keep the TRA certificate/approval letter and acquisition evidence; check amalgamation or wind-up continuity where relevant. [ACTA 25.02](https://kings-printer.alberta.ca/documents/Acts/A15.pdf).
+Do not treat this Guide as authority for a new 2026 investment approval. **AT3** has current and **ten preceding taxation-year** CITC continuity columns. It requires the issued certificate, deducts prior amounts applied and expiry, and limits the current claim to available tax. The form also requires AITC, including carry-forwards, to be fully used before CITC. This is a tax-limited deduction, not an IEG-style refundable payment. [AT3, pages 1–2](https://cfr.forms.gov.ab.ca/Form/TRA11725).
 
-For a historical certificate the original programme and approval terms must support the amount. Unconfirmed programme rates, project limits and sunset dates are recorded under Sources.
+Actual ACTA 25.02 acquisition-year/issue-order, revoked/renounced/cancelled-certificate, amalgamation/wind-up and historical programme eligibility results require their operative terms. They are **NON-USABLE** here where unestablished. Check this point with one of our partner accountants. Keep the original certificate, approval letter, acquisition date and continuity; no assumed balance or invented corporate cap.
 
 ### 9. Innovation Employment Grant (IEG) :  refundable R&D credit
 
-The IEG is Alberta's refundable R&D tax credit, introduced effective January 1, 2021 to partially replace the wound-down Alberta SR&ED tax credit (which was eliminated effective January 1, 2020).
+IEG supports eligible Alberta R&D carried out after December 31, 2020. The historical prior Alberta SR&ED programme / January 1, 2020 termination enquiry is not a current claim basis; establish the actual old-year programme and form for such a claim. Check this point with one of our partner accountants.
 
-### Rate structure (ss.26.95-26.98 Alberta Corporate Tax Act)
+### Rate structure (June 2026 IEG guide)
 
-**Rate structure (ss.26.95-26.98 Alberta Corporate Tax Act)**  _(ss.26.95-26.98 Alberta Corporate Tax Act)_
+**Rate structure (June 2026 IEG guide)**  _(ss.26.95-26.98 Alberta Corporate Tax Act)_
 
 | Tier | Rate | Base | Official source |
 | --- | --- | --- | --- |
@@ -189,7 +193,7 @@ The IEG is Alberta's refundable R&D tax credit, introduced effective January 1, 
 
 ### Eligibility
 
-- **IEG eligibility criteria** :  - Corporation with **PE in Alberta** at any time in the tax year - Eligible expenditures = the Alberta-adjusted portion of **federal current SR&ED expenditures at T661 line 557** for years ending after December 15, 2024; use the June 2026 guide, location evidence and two-step reconciliation below - **Refundable**: Excess credit over Alberta tax payable refunded to the corporation (no carry-forward needed)  _(ITA s.37; Regulation 2900)_
+- **IEG eligibility criteria** :  - Corporation with **PE in Alberta** at any time in the tax year - Eligible expenditures = the Alberta-adjusted portion of **federal current SR&ED expenditures at T661 line 557** for years ending after December 15, 2024; use the June 2026 guide, location evidence and two-step reconciliation below - **Refundable**: Excess credit over Alberta tax payable refunded to the corporation (no carry-forward needed)  [June 2026 IEG guide](https://www.alberta.ca/system/files/custom_downloaded_images/tra-guide-claiming-the-innovation-employment-grant.pdf)
 
 ### Expenditure cap
 
@@ -205,7 +209,7 @@ The IEG is Alberta's refundable R&D tax credit, introduced effective January 1, 
 
 ### 10. Investment income and federal coordination
 
-Alberta applies its 8% general rate to ordinary investment taxable income; there is no separate Alberta RDTOH account. Federal CCPC investment tax is not the 15% active-business rate: ordinary investment income can face 38 2/3% federal Part I before foreign credits and other adjustments, including 10 2/3 percentage points of additional refundable tax under ITA 123.3. **10 2/3% is not the total refundable component**; the federal refundable portion calculation under ITA 129(4) can reach 30 2/3% of aggregate investment income subject to its limits. Together with Alberta 8%, the simple pre-refund combined illustration is 46 2/3%, not a final effective tax rate. Canadian dividends, foreign investment income/credits and dividend refunds require the federal T2 method; do not apply that illustration to every investment receipt. The old Saskatchewan surtax comparison is not an Alberta rule and has not been verified here. [ACTA 21](https://kings-printer.alberta.ca/documents/Acts/A15.pdf), [ITA 123.3](https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-123.3.html), [ITA 129](https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-129.html).
+Alberta applies its 8% general rate to ordinary investment taxable income before applicable deductions/credits. Compute federal RDTOH under the federal method; do not put a federal account balance into AT1 without identifying an applicable Alberta credit. Federal CCPC investment tax is not the 15% active-business rate: ordinary investment income can face 38 2/3% federal Part I before foreign credits and other adjustments, including 10 2/3 percentage points of additional refundable tax under ITA 123.3. **10 2/3% is not the total refundable component**; the limited Part I addition to non-eligible RDTOH under ITA 129(4) can reach 30 2/3% of aggregate investment income, subject to the foreign-credit, taxable-income and actual-tax limits. Together with Alberta 8%, the simple pre-refund combined illustration is 46 2/3%, not a final effective tax rate. Canadian dividends, foreign investment income/credits and dividend refunds require the federal T2 method; do not apply that illustration to every investment receipt. The old Saskatchewan surtax comparison is not an Alberta rule and has not been verified here. [TRA rates](https://www.alberta.ca/about-tax-levy-rates-prescribed-interest-rates), [ITA 123.3](https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-123.3.html), [ITA 129](https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-129.html).
 
 ## Worked cases
 
@@ -226,12 +230,12 @@ Alberta applies its 8% general rate to ordinary investment taxable income; there
 
 ### Step 1: Federal T2 and taxable-income reconciliation
 
-The original facts reported $400,000 net income, $300,000 ABI and $20,000 interest, leaving $80,000 unclassified. Net income is not automatically taxable income. For this Alberta example, assume the reconciliation establishes **Alberta taxable income of $400,000**, no other credits and **Alberta SBD base of $300,000**. Obtain the remaining income classification before computing federal tax. The old $42,000 federal estimate taxed all $100,000 at 15% even though $20,000 was interest; it is not a valid final federal result. The $27,000 calculation on $300,000 at the ordinary 9% federal small-business rate remains a conditional component only. [CRA rates](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/corporations/corporation-tax-rates.html).
+The original facts reported $400,000 net income, $300,000 ABI and $20,000 interest, leaving $80,000 unclassified. Net income is not automatically taxable income. For this conditional Alberta example, assume the reconciliation establishes **Alberta taxable income of $400,000**, no other credits and **Alberta Schedule 1 eligible SBD base of $300,000** after the actual limit/AAII/capital/allocation tests. The supplied $3,200,000 must be confirmed as the relevant capital-period amount; current $20,000 interest is not a substitute for prior-year group AAII. The stipulated $250,000 must be eligible under the current-cost/proxy/assistance reconciliation before use as the IEG base. Obtain the remaining income classification before computing federal tax. The old $42,000 federal estimate taxed all $100,000 at 15% even though $20,000 was interest; it is not a valid final federal result. The $27,000 calculation on $300,000 at the ordinary 9% federal small-business rate remains a conditional component only. [CRA rates](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/corporations/corporation-tax-rates.html).
 
 ### Step 2 :  Alberta AT1 tax payable, not Schedule 21
 
 - **Alberta taxable income**: $400,000 (100% Alberta allocation)
-- **SBD-rate portion** (matches federal SBD claim): $300,000 × **2%** = **$6,000**
+- **SBD-rate portion** (stipulated Alberta Schedule 1 base): $300,000 × **2%** = **$6,000**
 - **General-rate portion**: $100,000 × **8%** = **$8,000**
 - **Alberta tax before credits**: **$14,000**
 
@@ -250,7 +254,7 @@ The original facts reported $400,000 net income, $300,000 ABI and $20,000 intere
 - Alberta tax before credits: $14,000
 - Less: IEG (refundable): ($28,400)
 - **Alberta net refund: $14,400**
-- (The IEG creates a refundable position because credits exceed tax payable; TRA issues the refund.)
+- (This is a conditional refundable excess. TRA may first apply it against other Alberta amounts owing; payment follows verification, not an unconditional cash promise.)
 
 ### Step 5: Federal coordination, not a false combined effective rate
 
@@ -259,7 +263,7 @@ The Alberta result is $14,000 tax less $28,400 IEG, a $14,400 refundable excess 
 ### Step 6 :  Deliverables for the client
 
 1. AT1 return + Schedules 1 and 29, plus any actual CCA, loss, allocation and reconciliation schedules required
-2. Federal T2 with consistent Schedule 1, 7, 23, 31, 49 entries
+2. Federal T2 with only applicable schedules: retain the original Schedule 1, 7, 23, 31 and 49 cross-references for checking, not as an instruction that all must be filed
 3. T661 federal SR&ED claim (Alberta-located expenditures flagged for IEG cross-reference)
 4. Alberta refundable excess $14,400 on these assumptions; payment follows CRA expense verification and TRA Alberta-location confirmation, with no guaranteed 6-9 month time
 5. Instalment recalculation for the following year using the actual assessment and Alberta exemption tests
@@ -285,9 +289,13 @@ expected:
   refundable_excess: 14400
 ```
 
+### Preserved historical Calgary case: December 31, 2025
+
+The pre-November rewrite used the same Cascade Code Inc. case with **FYE December 31, 2025** and recalculation of **2026 instalments**. Preserve that original year and all the same inputs: revenue 2,000,000; net income 400,000; ABI 300,000; interest 20,000; capital 3,200,000; eligible current Alberta R&D 250,000; prior-two-year average 180,000; no associates and 100% Alberta allocation. Under the same expressly stipulated valid Alberta taxable income/SBD base/current-cost eligibility and relevant capital-period assumptions, the corrected provincial arithmetic is 14,000 before IEG, 28,400 grant and 14,400 refundable excess before other balances/verification. The older 20% **additional** calculation, 34,000 grant, 20,000 refund, 42,000 federal estimate and 56,000 / 14% combined estimate are not usable results. No final federal total is supplied for either case year until the unclassified 80,000 and assistance/RDTOH are resolved. The June 2026 guide expressly uses current expenditure for years ending after December 15, 2024, which covers this original 2025 year.
+
 ### Case 2: IEG taxable-capital boundary and independent instalment decision
 
-My unassociated Alberta corporation has $200,000 eligible current Alberta SR&ED spending, a two-year base of $250,000 and preceding-year taxable capital of $30 million. There is no incremental credit because spending is below the base. The ordinary $16,000 grant is reduced by the capital factor ($50 million - $30 million) / $40 million to **$8,000**. At $50 million of taxable capital it is nil. Independently, a full-year CCPC with a $1,900 first instalment base qualifies for Alberta's no-instalment/third-month-payment rule; a non-CCPC with the same base still has the second-month balance date. The IEG phase-out is not the SBD phase-out or federal quarterly-payment test. [IEG guide](https://www.alberta.ca/system/files/custom_downloaded_images/tra-guide-claiming-the-innovation-employment-grant.pdf), [ACTA 38](https://kings-printer.alberta.ca/documents/Acts/A15.pdf).
+My unassociated Alberta corporation has $200,000 eligible current Alberta SR&ED spending, a two-year base of $250,000 and preceding-year taxable capital of $30 million. Provided the available expenditure cap is at least $200,000 and no recapture or other adjustment applies, there is no incremental credit because spending is below the base. The ordinary $16,000 grant is reduced by the capital factor ($50 million - $30 million) / $40 million to **$8,000**. At $50 million of taxable capital it is nil. Independently, a full-year CCPC with a $1,900 first instalment base qualifies for Alberta's no-instalment/third-month-payment rule; a non-CCPC with the same base still has the second-month balance date. The IEG phase-out is not the SBD phase-out or federal quarterly-payment test. [IEG guide](https://www.alberta.ca/system/files/custom_downloaded_images/tra-guide-claiming-the-innovation-employment-grant.pdf), [TRA payment requirements](https://www.alberta.ca/corporate-income-tax).
 
 ```oa-check
 name: IEG below historic spending, taxable-capital phase-out
@@ -319,19 +327,33 @@ Calculate provisional AT29 **line 130**, include it in the federal provincial-as
 
 ## When to refuse or refer
 
+The specific unresolved outcomes below, the ACTA 37/36.2/61 penalty-amendment-retention details and actual historic certificate validity are NON-USABLE until the operative conditions are established. Check this point with one of our partner accountants. Do not replace the supported ordinary tax/SBD/IEG methods with a blanket referral.
+
 - **R-AB-CIT-1** :  Multi-provincial PE allocation with disputed Schedule 5 attribution
 - **R-AB-CIT-2** :  Non-resident corporation carrying on business in Alberta (Part XIV branch tax interaction)
 - **R-AB-CIT-3** :  Insurance corporations, banks, and financial institutions (special AT1 schedules)
 - **R-AB-CIT-4** :  Crown corporations, exempt entities under s.35 of the Act
 - **R-AB-CIT-5** :  Mutual fund corporations, mortgage investment corporations
 - **R-AB-CIT-6** :  Reorganizations involving Alberta-allocated assets (s.85, s.86, s.87 with cross-border consequences)
-- **R-AB-CIT-7** :  Voluntary disclosure under the Alberta TRA VDP :  credentialed practitioner only
+- **R-AB-CIT-7** :  Voluntary disclosure under Alberta TRA VDP: outside this ordinary preparation method; establish the actual programme and obtain qualified advice, without an invented universal credentials-only legal rule
 - **R-AB-CIT-8** :  AT1 objections, notices of appeal, Alberta Court of King's Bench tax matters
 
 
-### 12. Conservative defaults
+### 12. Missing facts and the original conservative-default controls
 
-- **Conservative default rules** :  When information is missing, the skill applies these conservative defaults (always flag for reviewer confirmation): 1. **Allocation %**: If federal Schedule 5 not yet finalized, assume **100% Alberta** only when the corporation has confirmed sole-PE Alberta status; otherwise **refuse** and request allocation. 2. **CCPC status**: Confirm CCPC status throughout the year :  do **not** assume; non-CCPC status disqualifies SBD entirely. 3. **Associated group sharing**: Default the SBD allocation to **$0 for the subject corporation** until associated group T2-Sch 23 allocation is confirmed in writing. 4. **TCEC grind**: If group capital is near $10M, withhold the final SBD/grant result until the preceding-year Schedule 33 and group computation are available; do not report an invented full grind as the tax due. 5. **IEG prior-2-year average**: If unavailable, show **8% before capital reduction and recapture only as a provisional ceiling for that component**, not a final grant; obtain the two historic years and associated allocation before filing. 6. **IEG eligibility**: Apply **only to expenditures with documented Alberta location** (work performed at AB PE, AB-resident employees); refuse to extend to ambiguous remote-work expenditures without payroll address evidence. 7. **AITC / CITC carry-forwards**: Assume **none** unless prior AT1 credit continuity / TRA certificate and approval letter confirms balance. 8. **Instalment base**: Default to **prior-year method** unless current-year estimate is substantially lower and documented. 9. **Filing penalty exposure**: Flag any late filing :  even by 1 day :  for immediate reviewer escalation.
+Unknowns are not defaults to a tax treatment. Retain all original nine control topics:
+
+1. **PE/allocation:** use 100% Alberta only for established sole-Alberta PE facts; otherwise hold the affected allocation, not an invented percentage.
+2. **CCPC:** establish whole-year status, do not assume it.
+3. **Associated sharing:** keep the subject allocation unresolved until the AT2/federal Schedule 23 agreement is established; do not call an unknown amount $0.
+4. **Capital:** obtain the correct capital-period/group evidence; no invented full grind when close to $10M.
+5. **IEG history:** obtain both historical years and group allocation. An 8% component ceiling before the capital factor/recapture is a labelled conditional component, not a final grant.
+6. **Alberta R&D location:** establish where work was actually performed. An Alberta employee residence/payroll address alone does not prove execution in Alberta; remote-work eligibility remains held until resolved.
+7. **AITC/CITC:** obtain valid certificates, original-year/expiry/transfer and prior-claim continuity. Missing evidence is unresolved, not an assumed zero balance.
+8. **Instalments:** select a permitted method using actual evidence; do not invent a prior-year base or automatically choose an unsupported estimate.
+9. **Late filing:** flag even one day for review, but do not invent the actual statutory penalty from an unresolved tax/credit basis.
+
+Every specific unestablished outcome is NON-USABLE until resolved. Check this point with one of our partner accountants.
 
 #
 ## Completion checklist
@@ -344,19 +366,28 @@ Calculate provisional AT29 **line 130**, include it in the federal provincial-as
 
 ## Sources
 
-| Official source | Read date | What was read and used |
-|---|---|---|
-| https://kings-printer.alberta.ca/documents/Acts/A15.pdf | 2026-11-14 | Read for: March 26, 2026 consolidation; sections 21-22 (rate/history/SBD and federal incorporation), 25.01-25.02 (historic certificates), 26.95-26.98 (IEG), 36.2-38 (amendments, penalties and payments), 39 interest and 61 records |
-| https://www.alberta.ca/corporate-income-tax | 2026-11-14 | Read for: Who files, current form/schedule titles, CAN, certified net file and exceptions, instalment exemptions, balance dates, TRACS notices, objections and IEG payment conditions |
-| https://www.alberta.ca/innovation-employment-grant | 2026-11-14 | Read for: Grant eligibility, base/incremental rates, capital phase-out and federal/provincial verification |
-| https://www.alberta.ca/system/files/custom_downloaded_images/tra-guide-claiming-the-innovation-employment-grant.pdf | 2026-11-14 | Read for: June 30, 2026 guide: current-versus-qualified T661 expenditure, AT4970 and AT29 lines, two-step assistance reconciliation, group cap, base averaging, short years and capital grind |
-| https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/corporations/corporation-tax-rates.html | 2026-11-14 | Read for: Ordinary federal general/small-business rates and provincial comparison table; special zero-emission and bank rates are outside this ordinary illustration |
-| https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-125.html | 2026-11-14 | Read for: ITA 125(2)-(5.1), group allocation, shortened years and capital/passive-income limit reductions incorporated by ACTA 22(4) |
-| https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-123.3.html | 2026-11-14 | Read for: Additional federal refundable tax on CCPC aggregate investment income |
-| https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-129.html | 2026-11-14 | Read for: Subsection 4 refundable portion definition and limits, distinct from the additional tax rate |
+The earlier Guide records selected source reads on 2026-11-14. They informed the reuse/history comparison; missing exact quotations were completed only for retained claims and conditions on 2026-11-30. This table dates actual evidence used now, not a repeated independent full-source pass.
 
-Not yet confirmed: the quarter-specific Alberta interest rate, the old Quebec 11.5% comparison rate, individual historic AITC/CITC programme termination and investment caps (old 30%/$60,000/$5 million/March 30, 2020 AITC and 10%/$1 million/$5 million/2020 CITC statements), and historic Schedule 9/14 form versions. The former claimed Alberta repeat-offender 10%/2%/20-month penalty and Saskatchewan investment surtax comparison are unsupported by the sources read and must not be used. The historical credit topics are retained above using current certificate/carry rules. The 2026 IEG guide updates federal expenditure references beyond the March 2026 Act consolidation; if a claim relies on a later enacted Alberta amendment, obtain that operative text before extending the grant to restored federal capital costs. The final federal tax on the worked company's unclassified $80,000 income and assistance/RDTOH adjustments is not determined here.
+| Official source and scope | URL | Read on |
+|---|---|---|
+| Read for: Alberta current general/SBD/M&P table | https://www.alberta.ca/about-tax-levy-rates-prescribed-interest-rates | 2026-11-30 corporate-rate row only; no quarterly interest value certified |
+| Read for: TRA scope, allocation differences, CAN, filing/netfile/exemptions, payments, notices, objection and form titles | https://www.alberta.ca/corporate-income-tax | 2026-11-30 selected retained rules/form list |
+| Read for: AT1 current return and daily historical-rate fields | https://cfr.forms.gov.ab.ca/Form/TRA11722 | 2026-11-30 official PDF read in RAM; revision2025-07 |
+| Read for: AT2 eligibility/minimum bases/group agreement/short years/capital and passive reductions | https://cfr.forms.gov.ab.ca/Form/TRA11723 | 2026-11-30 official PDF read in RAM; revision2023-04 |
+| Read for: AT3 existing certificate credit/expiry/4-year and10-year continuity/available-tax limits | https://cfr.forms.gov.ab.ca/Form/TRA11725 | 2026-11-30 official PDF read in RAM; revision2024-04; no new programme approval certified |
+| Read for: IEG rates/current expenditures/AB location/project and proxy/cap/group/base/capital/assistance/recapture/refund | https://www.alberta.ca/system/files/custom_downloaded_images/tra-guide-claiming-the-innovation-employment-grant.pdf | 2026-11-30 retained clauses/pages1,4–11 of June30,2026guide |
+| Read for: IEG verification/payment scope | https://www.alberta.ca/innovation-employment-grant | 2026-11-30 overview/eligibility/howtoapply |
+| Read for: Ordinary federal15%/9% and comparison-province higher rates | https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/corporations/corporation-tax-rates.html | 2026-11-30; no Quebec comparison supplied |
+| Read for: Federal SBD/associated agreement/short year/reductions/active-business exclusion | https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-125.html | 2026-11-30 selected1–5.1/7definitions |
+| Read for: Additional refundable investment tax | https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-123.3.html | 2026-11-30 complete operative clause |
+| Read for: Full-rate-income exclusions and general-rate reduction | https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-123.4.html | 2026-11-30 selected1/2 |
+| Read for: Federal PSB additional tax | https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-123.5.html | 2026-11-30 complete operative sentence |
+| Read for: Federal aggregate investment income and limited PartI/NERDTOH addition | https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-129.html | 2026-11-30 selected4 definitions/conditions |
+
+Not yet confirmed: the quarter-specific interest rate; final federal/combined liability on the unclassified 80,000 and assistance/RDTOH; actual PSB/SIB, allocation, group, short-year, certificate and special-entity outcomes; ACTA 37 exact late-penalty tax/credit bases, 36.2 amendment trigger/deadline, 38 instalment-method calculation, and 61 record-retention period/exceptions. These specific outputs are NON-USABLE until operative support is established. Check this point with one of our partner accountants. Retain records until the applicable destruction date is established.
+
+Historical enquiries retained, not usable current rules: AITC 30%, 60,000 annual personal cap, 5 million business cap, 2017–2019 availability, March 30, 2020 termination / Bill 20, 2019 and 2019-vintage → 2023 expiry / 2025 review; CITC 10%, 1 million minimum, 5 million project cap, 2020 closure / 2025 review; Quebec 11.5% and Saskatchewan 2% supplement comparisons; purported automatic repeat 10% / 2% / 20-month penalty; former Schedule 9/LPP and Schedule 14/CEC form years; the old planned-2022 accelerated-rate commentary and prior SR&ED January 1, 2020 termination. Historical ACTA 26.6 versus current 26.95–26.98 references and ITA 37 / Regulation 2900 do not establish an unproved capital-cost extension. These require the actual period’s authority and approval terms. Check this point with one of our partner accountants. Current certificate continuity and corrected actual form destinations remain above.
 
 ## Today's figures and who stands behind this skill
 
-This file is an AI skill (tax rules your AI follows) from OpenAccountants, copied on 2026-11-14. Rates, thresholds and deadlines change. For the current version of this skill, its official sources and the named accountant (if any) who stands behind it, call `get_skill` with slug `ab-corporate-tax` on the OpenAccountants connector (https://www.openaccountants.com/connect), or read https://www.openaccountants.com/skills/ab-corporate-tax. If neither is available, confirm every figure against the official source pages cited above before relying on it.
+This file is an AI skill (tax rules your AI follows) from OpenAccountants, copied on 2026-11-30. Rates, thresholds and deadlines change. For the current version of this skill, its official sources and the named accountant (if any) who stands behind it, call `get_skill` with slug `ab-corporate-tax` on the OpenAccountants connector (https://www.openaccountants.com/connect), or read https://www.openaccountants.com/skills/ab-corporate-tax. If neither is available, confirm every figure against the official source pages cited above before relying on it.

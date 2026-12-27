@@ -389,15 +389,29 @@ def check_sources_read_dates(path, text, fm):
     return []
 
 
+def _journal_row(header, cells):
+    """A debit/credit posting has monetary amounts, not a rate or threshold."""
+    labels = {re.sub(r"[*_`]", "", col).strip().lower() for col in header}
+    return (
+        bool(labels & {"debit", "debit account", "debit amount"})
+        and bool(labels & {"credit", "credit account", "credit amount"})
+        and not any(re.search(r"rate|threshold|percent|%", col) for col in labels)
+        and not any(
+            re.search(r"%|\bpercent(?:age)?\b|\bper\s+cent\b", value, re.IGNORECASE)
+            for col, value in zip(header, cells) if AMOUNT_COLUMN_RE.search(col)
+        )
+    )
+
+
 def _rates_rows(text):
-    """``(where, rows)``: the rates table, or failing that every amount table."""
+    """``(where, rows)``: the rates table, else amount tables excluding journals."""
     section = _section(text, lambda t: t.lower() == "rates, bands and thresholds")
     rows = _table_rows(section) if section else []
     if rows:
         return "rates table", rows
     return "amount table", [
         (h, c) for h, c in _table_rows(_body(text))
-        if any(AMOUNT_COLUMN_RE.search(col) for col in h)
+        if any(AMOUNT_COLUMN_RE.search(col) for col in h) and not _journal_row(h, c)
     ]
 
 

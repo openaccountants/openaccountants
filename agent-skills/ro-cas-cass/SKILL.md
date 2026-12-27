@@ -1,117 +1,122 @@
 ---
 name: ro-cas-cass
-description: "Use this skill for the Romanian pension contribution (CAS) and health contribution (CASS) owed by the self-employed for tax year 2026: PFA, II, IF members and liberal professions, on net income in the real system or on an income norm. Covers CAS at 25% on a base the taxpayer chooses, at least 12 or 24 minimum wages, once income reaches 12 minimum wages; CASS at 10% of actual net income with a floor of 6 and a cap of 72 minimum wages; the RON 4,050 minimum wage behind every 2026 threshold; exemptions; opt-ins; the income tax deduction; the Declarația unică filed and paid by 25 May 2027; and penalties. Trigger phrases: CAS PFA 2026, CASS PFA 2026, contribuții sociale PFA, plafon 72 salarii minime. Out of scope: ro-income-tax (the 10% tax), ro-payroll-social (employee and employer contributions), ro-employee-income-tax (CASS on rent and investments), ro-cross-border."
+description: "Romanian 2026 self-employed CAS and CASS: mandatory contribution bases, thresholds, exemptions, statutory CAS option, deductions and annual declaration/payment. Elective CASS, live filing and individual foreign coverage are not determined."
 license: "AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)"
 metadata:
   source: openaccountants
   openaccountants_url: "https://www.openaccountants.com/skills/ro-cas-cass"
   jurisdiction: "RO"
   tax_year: "2026"
-  last_updated: "2026-11-14"
+  last_updated: "2026-12-03"
 ---
 
 # Romania: CAS and CASS for the self-employed (PFA, II, IF, liberal professions), 2026
 
-This skill computes the two social contributions a self-employed individual owes on 2026 income from independent activities: CAS (contribuția de asigurări sociale, the pension contribution) and CASS (contribuția de asigurări sociale de sănătate, the health contribution). Both are set and paid through the Declarația unică. The income tax on the same income is in ro-income-tax.
+This Guide computes mandatory CAS (pension) and CASS (health) contributions on 2026 independent-activity income, and the statutory CAS option below its threshold. Establish Romanian insurance and the applicable income category first. A PFA/II/IF label or occupation alone does not establish those conditions. Employee contributions, payer-withheld sports/IP regimes and elective CASS execution are separate.
 
-The law is Legea 227/2015 (Codul fiscal, "the Fiscal Code"), Title V, and Legea 207/2015 (Codul de procedură fiscală, "the Procedure Code"). Articles were read on 23 October 2026 in ANAF's consolidated texts, both shown as last updated by Legea 170/2026. ANAF notes these consolidations are not an official republication.
+The law is Legea 227/2015 (Fiscal Code), Title V, and Legea 207/2015 (Procedure Code). The selected ANAF consolidations are computer-updated texts, not an official republication. Source scope and recorded dates appear below. The separate ro-income-tax assessment remains held on the current partial-year norm-adjustment method; this Guide accepts an independently established applicable net income or norm and does not calculate that adjustment.
 
-**The two rules in one line each.** CAS is 25% of a base you choose, never less than 12 or 24 minimum wages, and only once net income reaches 12 minimum wages. CASS is 10% of your actual net income, never more than 72 minimum wages and, in most cases, never less than 6.
+**The two rules.** For a covered, non-exempt person, CAS is 25% of a chosen base, with a 12- or 24-minimum-wage floor once aggregate eligible income reaches 12 wages. Ordinary independent-activity CASS is 10% of the relevant annual base, capped at 72 wages; positive income below six wages can require a top-up, subject to the exceptions below. Loss or zero income is treated separately.
 
 ## Who this applies to
 
-- **In scope.** Individuals with income from independent activities (Fiscal Code art. 137(1)(b), art. 155(1)(b)): a PFA, an II, an IF member, and liberal professionals, whether net income is set in the real system or by an income norm. Contributions are due on income from Romania and from abroad, subject to EU coordination rules and social security agreements (art. 137(1), art. 155(1)).
-- **CAS exemptions** (art. 150):
-  - people insured in their own professional pension system who are not required to join the public pension system;
-  - pensioners.
-  An employee is not exempt from CAS on PFA income. The salary exemption in art. 150(2) covers only intellectual property income.
-- **CASS exemptions do not cover PFA income.** The art. 154(1) categories are insured without paying, but none of them removes CASS on income from independent activities. Pupils and students up to age 26 (letter a) and young people from the child protection system (letter b) pay CASS on that income under the text of their own letter. People with disabilities (letter e, exempt only on their disability payments), cancer patients in national programmes (letter f), pregnant women and new mothers (letter g) and the other categories from (d) to (ș) pay CASS on any income outside their exemption (art. 154(2)). For a PFA, being in category a, b, e or f in 2025 only removes the 6-wage floor top-up for 2026 (art. 174(8)(a)).
-- **Out of scope.** Employee and employer contributions on salaries (ro-payroll-social). CASS on rent, investments and other non-business income, which uses fixed bases of 6, 12 or 24 minimum wages (art. 170(2)-(3)): see ro-employee-income-tax. Intellectual property and sports contracts where the payer withholds contributions (art. 151(5)-(11), art. 174(4)-(5)). Agricultural income.
+- **In scope.** Individuals with independent-activity income under arts. 67, 137(1)(b) and 155(1)(b), including a PFA, II, IF member or liberal professional where the statutory conditions apply. Art. 7(3)'s independence test requires at least four of its seven criteria. Establish the contribution population under arts. 136 and 153, and any applicable EU/social-security-agreement position, before using the computation.
+- **CAS exemptions (art. 150).** A person actually insured in a professional system and not legally required to join the public pension system, or a pensioner, does not owe CAS on the specified independent/IP income. This Guide does not decide which professional system qualifies. Salary alone does not exempt PFA income: art. 150(2)'s salary exception concerns intellectual property.
+- **CASS categories (art. 154).** Do not treat a student, disability, cancer, pregnancy or other exemption label as an automatic PFA exemption. Letters (a) and (b) expressly charge independent income under its own rules. Letter (e) concerns benefits under Legea 448/2006; letter (f) requires the specified qualifying cancer programme and statutory conditions. Art. 154(2) charges income outside the applicable exemption. Qualifying prior-year categories can instead remove only the floor top-up, as set out below.
+- **Other regimes.** Salaries/employer contributions: ro-payroll-social. Rent, investment and other art. 155(1)(c)–(h) income uses a separate CASS computation under art. 170(2)–(5); this Guide supplies no art. 174^1 withholding/return procedure. IP/sports payer withholding and agricultural computations are not calculated here. Their independently established amounts may still affect the statutory aggregation tests.
 
 ## Rates, bands and thresholds
 
-All thresholds for 2026 use the minimum wage in force on 1 January 2026, RON 4,050, for the whole year. The July 2026 rise to RON 4,325 does not change them (art. 135^1(3)).
+Art. 135^1(3) uses the minimum wage in force on **1 January of the income year** for the annual tests/bases under arts. 148, 151, 170 and 174. For 2026 that is RON 4,050. The July rise to RON 4,325 does not change these annual figures.
 
 | Item | Rate or amount | Year | Source URL |
 |---|---|---|---|
-| CAS rate | 25% | 2026 | Fiscal Code art. 138(a), https://static.anaf.ro/static/10/Anaf/legislatie/Cod_fiscal_norme_2023.htm |
-| CASS rate | 10% | 2026 | art. 156, https://static.anaf.ro/static/10/Anaf/legislatie/Cod_fiscal_norme_2023.htm |
-| Minimum wage that sets the 2026 thresholds and bases (in force 1 January 2026) | RON 4,050 a month | 2026 | art. 135^1(3), same page; HG 1506/2024 art. 1, https://static.anaf.ro/static/10/Anaf/legislatie/HG_1506_2024.pdf; ANAF DGRFP Brașov 2026 summary, p. 38, https://static.anaf.ro/static/10/Brasov/Brasov/modificari_fiscale_2026.pdf |
-| Minimum wage from 1 July 2026 (not used for these contributions) | RON 4,325 a month | 2026 | HG 146/2026 art. 1, https://static.anaf.ro/static/10/Anaf/legislatie/HG_146_2026.pdf |
-| CAS threshold: 12 minimum wages | RON 48,600 | 2026 | art. 148(1), Fiscal Code page, https://static.anaf.ro/static/10/Anaf/legislatie/Cod_fiscal_norme_2023.htm |
-| CAS minimum base, net income from 12 up to 24 minimum wages | 12 wages, RON 48,600; minimum CAS RON 12,150 (computed: multiples of the RON 4,050 minimum wage in force on 1 January 2026) | 2026 | art. 148(2)(a), https://static.anaf.ro/static/10/Anaf/legislatie/Cod_fiscal_norme_2023.htm |
-| CAS minimum base, net income of 24 minimum wages or more | 24 wages, RON 97,200; minimum CAS RON 24,300 (computed: multiples of the RON 4,050 minimum wage in force on 1 January 2026) | 2026 | art. 148(2)(b), https://static.anaf.ro/static/10/Anaf/legislatie/Cod_fiscal_norme_2023.htm |
-| CAS opt-in below 12 minimum wages | base at least RON 48,600; CAS at least RON 12,150 (computed: multiples of the RON 4,050 minimum wage in force on 1 January 2026) | 2026 | art. 148(4), https://static.anaf.ro/static/10/Anaf/legislatie/Cod_fiscal_norme_2023.htm |
-| CASS base | actual net income or norm, all independent sources added | 2026 | art. 170(1), https://static.anaf.ro/static/10/Anaf/legislatie/Cod_fiscal_norme_2023.htm |
-| CASS cap: 72 minimum wages | base RON 291,600; CASS at most RON 29,160 (computed: multiples of the RON 4,050 minimum wage in force on 1 January 2026) | 2026 | art. 170(1); ANAF Brașov summary, p. 38 (cap raised from 60 to 72 wages by Legea 239/2025 and Legea 141/2025), https://static.anaf.ro/static/10/Anaf/legislatie/Cod_fiscal_norme_2023.htm |
-| CASS floor: 6 minimum wages | base RON 24,300; CASS at least RON 2,430 (computed: multiples of the RON 4,050 minimum wage in force on 1 January 2026) | 2026 | art. 174(6), https://static.anaf.ro/static/10/Anaf/legislatie/Cod_fiscal_norme_2023.htm |
-| CASS opt-in (no income, a loss or zero net income in the previous year, or starting during the year) | 10% of 6 wages, RON 2,430; 25% when the option is filed, 75% by 25 May of the next year (computed: multiples of the RON 4,050 minimum wage in force on 1 January 2026) | 2026 | art. 180(1)-(2), art. 182, https://static.anaf.ro/static/10/Anaf/legislatie/Cod_fiscal_norme_2023.htm |
-| Early-payment discount | up to 10%, only if the annual budget law sets it | 2026 | art. 151(14), art. 174(17), https://static.anaf.ro/static/10/Anaf/legislatie/Cod_fiscal_norme_2023.htm |
+| CAS | 25% of the chosen statutory base | 2026 | Art. 138(a), https://static.anaf.ro/static/10/Anaf/legislatie/Cod_fiscal_norme_2023.htm |
+| CASS | 10% of the applicable base | 2026 | Art. 156, https://static.anaf.ro/static/10/Anaf/legislatie/Cod_fiscal_norme_2023.htm |
+| January minimum wage | RON 4,050/month | 2026 annual contribution tests | Art. 135^1(3), Fiscal Code; HG 1506/2024 art. 1, https://static.anaf.ro/static/10/Anaf/legislatie/HG_1506_2024.pdf |
+| July minimum wage, not the annual base here | RON 4,325/month from 1 July | 2026 | HG 146/2026 art. 1, https://static.anaf.ro/static/10/Anaf/legislatie/HG_146_2026.pdf |
+| CAS threshold | 12 wages = RON 48,600, including equality | 2026 | Art. 148(1), https://static.anaf.ro/static/10/Anaf/legislatie/Cod_fiscal_norme_2023.htm |
+| CAS: income from 12 to below 24 wages | Chosen base at least RON 48,600; minimum CAS RON 12,150 (computed from 12 × 4,050 × 25%) | 2026 | Art. 148(2)(a), https://static.anaf.ro/static/10/Anaf/legislatie/Cod_fiscal_norme_2023.htm |
+| CAS: income at least 24 wages | Chosen base at least RON 97,200; minimum CAS RON 24,300 (computed from 24 × 4,050 × 25%) | 2026 | Art. 148(2)(b), https://static.anaf.ro/static/10/Anaf/legislatie/Cod_fiscal_norme_2023.htm |
+| CAS option below 12 wages | For persons within art. 148(4), chosen base at least RON 48,600; minimum CAS RON 12,150 (computed) | 2026 | Art. 148(4), https://static.anaf.ro/static/10/Anaf/legislatie/Cod_fiscal_norme_2023.htm |
+| Independent-activity CASS base | Relevant net/gross income or norm/adjusted norm, summed across sources; no art. 118 loss deduction | 2026 | Art. 170(1), https://static.anaf.ro/static/10/Anaf/legislatie/Cod_fiscal_norme_2023.htm |
+| CASS cap | Base RON 291,600; CASS RON 29,160 (computed: 72 × 4,050 × 10%) | 2026 | Art. 170(1), https://static.anaf.ro/static/10/Anaf/legislatie/Cod_fiscal_norme_2023.htm |
+| Positive-income CASS floor/top-up, unless waived | Base RON 24,300; CASS RON 2,430 (computed: 6 × 4,050 × 10%) | 2026 | Art. 174(6)–(8), https://static.anaf.ro/static/10/Anaf/legislatie/Cod_fiscal_norme_2023.htm |
+| Discount framework only | Statute permits up to 10%; an actual grant requires the annual budget law and implementing conditions | No usable 2027 discount determined | Arts. 151(14)–(15), 174(17)–(18), https://static.anaf.ro/static/10/Anaf/legislatie/Cod_fiscal_norme_2023.htm |
+
+**Elective CASS is not calculated here.** No eligibility decision, elective base, instalment, election filing date or payment instruction under arts. 180/182 is supplied. Do not execute an election from this Guide. Obtain the applicable election rules and any actual decision before treating an earlier election/payment as an annual credit or floor waiver.
 
 ## The taxable base
 
-**CAS (art. 148, 151).**
+**CAS (arts. 148, 150, 151).**
 
-1. **Test the threshold.** Add up, for 2026 (art. 148(3)):
-   - net income or norms from independent activities (art. 68, 68^3, 69);
-   - gross income from sports contracts (art. 68^1);
-   - net intellectual property income (art. 72, 72^1, 73).
-   Salary and pension do not count.
-2. **Below RON 48,600:** CAS is not due. The person may opt in, on a base of at least RON 48,600 (art. 148(4)).
-3. **From RON 48,600 up to RON 97,200:** the base is a figure the taxpayer chooses, at least RON 48,600 (art. 148(2)(a)).
-4. **RON 97,200 or more:** the base is at least RON 97,200 (art. 148(2)(b)).
-5. **Compute.** CAS = 25% × the chosen base (art. 151(1)). The law sets a floor, not a cap, on the chosen base. A higher base buys more pension rights.
-6. **No pro rata.** A person who starts, suspends or stops during the year applies the same full-year thresholds to the income actually earned (art. 151(2)).
-7. **Becoming exempt mid-year.** A person who becomes a pensioner during the year uses a lower floor: one minimum wage for each month up to the event. If their income for those months is below that floor, no CAS is due (art. 151(3)).
-8. **No refunds.** CAS paid early is not refunded if income ends below the threshold; it counts towards the pension instead (art. 151(4)).
+1. **Aggregate eligible annual income.** Art. 148(3) counts the independently established net income/norms under arts. 68, 68^3 and 69, sports-contract gross income under art. 68^1 and net IP income under arts. 72, 72^1 and 73. Salary and pension are not items in that aggregation. Apply the specific exemptions and withholding regime before combining amounts.
+2. **Below RON 48,600:** mandatory CAS is not due under art. 148. Eligible persons under art. 148(4) may elect annually in the Declarația unică by the art. 122(3) deadline, at a chosen base no lower than 12 wages. This is the CAS option, not elective CASS.
+3. **RON 48,600 to below RON 97,200:** chosen base at least RON 48,600.
+4. **RON 97,200 or more:** chosen base at least RON 97,200.
+5. **Compute:** 25% × chosen base. These are minimum bases; the cited provision does not impose an upper chosen-base cap. This computation does not determine a pension entitlement or quantify extra pension rights.
+6. **Starting, suspending or stopping:** art. 151(2) applies the ordinary annual rules; those events alone do not prorate the CAS thresholds.
+7. **Becoming exempt during the year:** art. 151(3) separately covers becoming a person exempt under art. 150, not only retirement. The chosen base cannot be below one minimum wage multiplied by the number of months from the start of the event year until the month of entering that exempt category. Compare the art. 148(3) income attributable to those activity months with that recalculated minimum; if it is below the minimum, no CAS is due for that year. Verify the event/status and relevant-month income, rather than automatically prorating every starter's base.
+8. **Early payments:** art. 151(4) does not refund the specified CAS paid early where income falls below 12 wages, where the person elected, or where the person falls within art. 150; it is valued for statutory pension-right determination. This is not a decision on every refund or insurance record.
 
-**CASS (art. 170, 174).**
+**CASS (arts. 170, 174).**
 
-1. **Base.** Add up net income from all real-system sources, plus norms (adjusted where allowed), from independent activities (art. 170(1)). Losses carried forward under art. 118 do not reduce it.
-2. **Cap.** The base cannot exceed 72 minimum wages, RON 291,600, so CASS is at most RON 29,160 (art. 170(1)).
-3. **Loss or zero.** If the result is a loss or zero, no CASS is due. The person may opt in under art. 180 (art. 174(2)).
-4. **Floor.** If the base is below 6 minimum wages (RON 24,300), the person pays CASS on RON 24,300, so RON 2,430 (art. 174(6)). There is no floor top-up when, in 2026, the person also had (art. 174(7)):
-   - salary of at least 6 minimum wages;
-   - other income (rent, investments and similar) on which CASS is due on at least 6 minimum wages;
-   - pension income.
-   The top-up is also not due for people who were in certain exempt categories in the previous year, or who opted in under art. 180 (art. 174(8)).
-5. **Compute.** CASS = 10% × the base (art. 174(1)). For someone who opted in earlier in the year, the RON 2,430 already due counts towards the annual figure (art. 174(9)).
-6. **Separate from other CASS.** CASS on rent, investments and other income is a separate computation on fixed bases (art. 170(2)-(3), art. 174^1).
+1. **Establish the annual base.** Aggregate the relevant independent net/gross income or norm/adjusted norm under art. 170(1); carried-forward art. 118 losses do not reduce it. A norm must already be lawfully established for the activity, place and period. No month-based or day-based norm-adjustment formula is supplied here.
+2. **Cap:** 72 wages, RON 291,600; ordinary CASS is at most RON 29,160.
+3. **Loss or zero:** art. 174(2) imposes no mandatory art. 170(1) CASS on the ordinary non-sports independent income in this situation. The separate voluntary regime is not determined here.
+4. **Positive base below six wages:** art. 174(6) requires a top-up to the six-wage contribution unless a waiver applies. There is no top-up if, in the same income year, the person has:
+   - salary/assimilated salary at least six minimum wages;
+   - art. 155(1)(c)–(h) income for which CASS is owed at least at the six-wage level; or
+   - pension income as defined in art. 99.
 
-**Deduction from the income tax base.** CAS and CASS due for the year are deducted from real-system net income before the 10% income tax (art. 118(2)(b)). The CASS top-up to the 6-wage floor is not deductible. Where the contribution base also covers norms or intellectual property income, only the real-system share is deductible (art. 118(2^2)-(2^3)). Norm taxpayers get no deduction. Details are in ro-income-tax.
+   Art. 174(8)(a) also applies this top-up waiver to a person who, in the **previous year**, met the full conditions of art. 154(1)(a), (b), (e) or (f). Verify the complete category: for example, the age/student conditions, qualifying child-protection status, the specified disability-benefit category or qualifying cancer-programme conditions. A general label is insufficient. None of these floor waivers by itself removes CASS on the positive PFA income.
+5. **Compute:** 10% × the relevant base, after applying the cap and any required top-up. An earlier CASS election, payer withholding or repayment needs its own reconciliation; no automatic election credit or election-based waiver is granted here.
+6. **Other income stays separate.** Art. 170(2)–(5) uses its own aggregation and six-/12-/24-wage bases for art. 155(1)(c)–(h) income. Do not apply the independent-income 72-wage calculation to it.
+
+**Deduction from the income tax base (art. 118).** For real-system independent income, deductible CAS is allocated by the share of real-system annual net income in the art. 148(3) total; deductible CASS uses the corresponding share in the art. 170(1) total. The art. 174(6) top-up is excluded, and the deduction cannot exceed recalculated annual net income. Do not subtract these contributions from the norm used for the norm-income tax calculation under art. 69^2. The separate PIT assessment is not a source-closed filing method.
 
 ## Deadlines and filing
 
-- **Declare and pay by 25 May 2027.** CAS and CASS for 2026 are worked out on actual 2026 income in the Declarația unică. It is filed by 25 May 2027, and both contributions are paid by the same date (art. 122(3), art. 151(1), art. 174(3), (15)). There is no estimate and no advance instalment. Payments may be made at any time before the due date (art. 151(13), art. 174(16)).
-- **Opt-ins.** The CAS option for income below 12 minimum wages is exercised in the same Declarația unică, by 25 May 2027 (art. 148(4)). The CASS option under art. 180 is filed at any time during the year it covers (art. 180(3)). It is paid 25% on filing and 75% by 25 May of the following year (art. 182).
-- **Where.** The Declarația unică is filed online through ANAF's SPV (Spațiul Privat Virtual): https://www.anaf.ro/anaf/internet/ANAF/servicii_online/declaratia_unica. It is itself the assessment (art. 151(12), art. 174(14)). ANAF passes the CAS data to the National House of Public Pensions to record pension rights (art. 151(16)).
+- **Ordinary 2026 annual liability:** file the Declarația unică and pay CAS/CASS by the statutory **25 May 2027** deadline (arts. 122(3), 151(1), 174(3), (15)). This statement does not decide the separate election/withholding regimes or assert that all regimes have no estimates or advances.
+- **CAS option:** art. 148(4)'s below-threshold option is exercised annually in that return by the same statutory deadline.
+- **Early payment:** arts. 151(13) and 174(16) permit ordinary contributions to be paid before the payment deadline.
+- **Filing execution:** the return is a tax-claim instrument under arts. 151(12) and 174(14). This Guide does not supply a live SPV link, current form/schema, box mapping or submission procedure; art. 122(8) leaves the approved form and manner to a separate order. Do not treat this reference computation as a completed filing.
+- **Pension records:** art. 151(16) requires ANAF's statutory transmission of declaration information to the public pension authority under a separate protocol; this does not certify the person's actual insurance record.
+- **Discount:** only the statutory framework above is established. No 2027 grant, absence of a grant, payment date or saving is determined here.
 
 ## Penalties and interest
 
-| Item | Figure | Source |
+| Item | Figure and conditions | Source |
 |---|---|---|
-| Late-payment interest | 0.02% a day, from the day after the due date | Procedure Code art. 174(1), (5), https://static.anaf.ro/static/10/Anaf/cod_procedura/Cod_Procedura_Fiscala_2023.htm |
-| Late-payment penalty | 0.01% a day, on top of interest | art. 176(1)-(3), same page |
-| Annual rules for interest on contributions; interest from 1 January 2027 if the return is filed late | as for annual income tax | art. 175(1)(d), (4) |
-| Non-declaration penalty (contributions undeclared or declared wrongly, then assessed by ANAF) | 0.08% a day, instead of the 0.01% penalty; cut by 75% if paid by the due date in the assessment; not charged under RON 50 | art. 181(1)-(2), (6); art. 176(4) |
-| Fine for an individual's late Declarația unică | RON 50 to 500 | art. 336(3) |
+| Ordinary late-payment interest | 0.02% per day, from the day after the applicable due date through settlement, inclusive; corrections, enforcement/insolvency and annual rules can change the relevant computation | Procedure Code arts. 174–175, https://static.anaf.ro/static/10/Anaf/cod_procedura/Cod_Procedura_Fiscala_2023.htm |
+| Late-payment penalty | 0.01% per day through settlement, in addition to interest; arts. 174/175 apply correspondingly. Not charged on principal subject to art. 181 non-declaration penalty | Art. 176, same source |
+| Annual-contribution interest | Art. 175(1)–(3) applies through (4). The late annual-return branch in (1)(d), and specified tax-control differences in (3), can start on 1 January following the assessment year; this is not a universal start date for every contribution or late filing | Art. 175, same source |
+| Non-declaration penalty | 0.08% per day on undeclared/incorrectly declared principal established by assessment, next day after the relevant due date through settlement; interest remains payable. Art. 181(12) personal-status/documentary-verification assessments have their own following-1-January start; customs regularisation has its separate (13) scope | Art. 181(1), (4), (12)–(13), same source |
+| Individual's late Declarația unică | RON 50–500; where tax inspection assesses principal because the return was not filed, art. 181(9) applies only the non-declaration penalty, without the non-filing contravention | Arts. 336(3), 181(9), same source |
+
+Art. 181's non-declaration penalty is reduced by 75% if the assessed principal is paid or offset by the legally applicable assessment-payment deadline, or on **completion** of a lawful instalment plan. An agreed plan alone does not earn the reduction. No penalty is assessed below RON 50. Under (7), the penalty does not apply where the assessed principal results from applying the provisions according to the central tax authority’s interpretation in norms, instructions, circulars or opinions communicated to the taxpayer. Under (8), a tax-inspection report must state and justify application or non-application; without the report’s mention of application, the authority loses the right to impose it in later administrative/accessory acts. The penalty is capped at principal except for the judicially established tax-evasion case, which carries a 100% increase. These are statutory conditions, not a finding that a taxpayer qualifies.
 
 ## Cross-border points
 
-- **Which state insures the person.** Romanian CAS and CASS apply subject to EU Regulation 883/2004 coordination and Romania's social security agreements (Fiscal Code art. 135^2, art. 137(1), art. 155(1)). A self-employed person covered by another EU state, shown by an A1 certificate, does not pay Romanian contributions on that activity. See eu-social-security-coordination.
-- **Foreign-source income.** A person insured in Romania counts foreign independent income in the CAS threshold and the CASS base, under the rules for its category (art. 135^2).
-- **Who must contribute to CASS.** CASS payers include Romanian citizens living in Romania, foreigners with a right of residence or domicile in Romania, and EU frontier workers working in Romania. Digital nomads present 183 days or less in any 12 months are excluded (art. 153(1)(a)-(d)).
-- Tax residence, withholding and treaties: ro-cross-border.
+Arts. 135^2, 136, 137 and 155 apply the category rules to relevant foreign income subject to EU coordination and applicable social-security agreements. Foreign source alone does not establish exemption.
+
+Art. 153 includes Romanian citizens domiciled/resident in Romania; its foreign-national/stateless-person limb requires the specified residence status. The EU/EEA/Swiss limb includes its over-three-month right-of-stay and other-state-insurance conditions; the frontier-worker limb requires work in Romania, residence elsewhere and the specified usual daily/weekly return. Art. 153(2)'s exception requires qualifying sickness/maternity insurance effective in Romania and proof under the prescribed procedure.
+
+**No coverage decision is supplied here.** An A1 label, another country's insurance or a digital-nomad label does not produce an exemption from this Guide. The governing coordination/definition/proof procedures and actual coverage must be established separately before using a Romanian liability or exemption. The former automatic A1 and digital-nomad-duration outcomes are withdrawn. Tax residence, withholding and treaties remain topics for ro-cross-border; no treaty/foreign-coverage result is inferred from that route.
 
 ## Worked examples
+
+These are conditional computations using the original supplied 2026 facts. The cases and blocks do not establish independence, insurance, exemption or another income category's net amount.
 
 **Example 1. High-earning consultant, above the CASS cap.**
 
 Ioana is a PFA consultant in the real system. Her 2026 net income is RON 350,000. She has no salary or other income. She chooses the lowest CAS base.
 
-- CAS: 350,000 is above 24 minimum wages (97,200). The base is at least RON 97,200. CAS = 25% × 97,200 = RON 24,300.
-- CASS: the base is her net income, capped at 72 minimum wages (72 × 4,050 = 291,600). Base RON 291,600. CASS = RON 29,160.
-- Total contributions due by 25 May 2027: RON 53,460. Both reduce her income tax base (art. 118(2)(b)).
+**If** that net income is properly established and Ioana is subject to Romanian ordinary independent-activity CAS/CASS, with no art. 150 CAS exemption or other coverage exception, **then**:
+
+- CAS: RON 350,000 exceeds 24 wages (97,200). Minimum chosen base RON 97,200; 25% gives RON 24,300.
+- CASS: 72 × 4,050 caps the base at RON 291,600; 10% gives RON 29,160.
+- Total RON 53,460, payable by the ordinary statutory 25 May 2027 deadline. The contributions enter the real-system deduction only under art. 118's allocation/cap conditions above; no new income-tax result is supplied.
 
 ```oa-check
 name: PFA net RON 350,000, CAS at 24 wages, CASS capped, 2026
@@ -136,9 +141,13 @@ expected:
 
 Mihai is employed full time on a gross salary of RON 90,000 for 2026. He also runs a PFA in the real system with net income of RON 15,000.
 
-- CAS on the PFA: only independent and intellectual property income count towards the threshold. RON 15,000 is below RON 48,600, so CAS is not due. His salary does not change that.
-- CASS on the PFA: 10% × 15,000 = RON 1,500. The base is below 6 minimum wages (24,300). But his salary is at least 6 minimum wages, so no top-up is due (art. 174(7)(a)).
-- If Mihai had no salary, CASS would be 10% × 24,300 = RON 2,430. The RON 930 top-up above RON 1,500 would not be deductible from his income tax base.
+**If** the ordinary Romanian contribution rules apply, the supplied salary qualifies under art. 174(7)(a), there is no other art. 148(3) income bringing his aggregate to the CAS threshold and he has not elected CAS, **then**:
+
+- PFA CAS is not due: RON 15,000 is below RON 48,600. Salary itself is neither a CAS threshold item nor a PFA CAS exemption.
+- PFA CASS is 10% × 15,000 = RON 1,500. Qualifying salary of RON 90,000 exceeds six wages (24,300), so the floor top-up is waived.
+- **Counterfactual only:** without that salary **and without any other art. 174(7)–(8) floor waiver**, CASS would be RON 2,430; the RON 930 top-up would not be deductible. Salary absence alone is not enough to establish that counterfactual.
+
+The original block records those conditional branches; it is not an election, coverage or actual-liability decision.
 
 ```oa-check
 name: Employee plus PFA net RON 15,000, CASS floor waived, 2026
@@ -162,26 +171,26 @@ expected:
 
 ## Ask the client first
 
-1. What was your 2026 net income from each independent activity (real system), or your norm and the months worked?
-2. Do you also have a salary, a pension, rent or investment income? A salary or pension removes the CASS floor top-up. A pension removes CAS.
-3. Are you insured in your own professional pension system instead of the public one, or in another EU state (A1 certificate)?
-4. In 2025, were you a pupil or student under 26, from the child protection system, a person with a disability under Legea 448/2006, or a cancer patient in a national programme? That removes the CASS floor top-up for 2026 (art. 174(8)); it does not remove CASS on your PFA income.
-5. Do you want a CAS base above the minimum, or to opt in to CAS below 12 minimum wages, for pension rights?
-6. Did you opt in to CASS earlier in 2026, or pay any CAS or CASS before the deadline?
+1. Obtain the independently established 2026 net income from each real-system activity, or the applicable norm and supported adjustment. Keep actual start/stop dates and months worked as records; do not turn months into an unproved norm-proration formula.
+2. Obtain all relevant IP/sports income, salary, pension and other-income CASS amounts. Verify the salary threshold or other floor-waiver conditions, rather than assuming any salary receipt suffices.
+3. Establish Romanian insurance and any actual professional-system/pensioner exemption. Obtain foreign-coverage evidence where relevant; this Guide does not issue an A1, system-eligibility or digital-nomad determination.
+4. Verify whether the person met the full art. 154(1)(a), (b), (e) or (f) conditions in 2025. Only the statutory top-up consequence is addressed here.
+5. Record the chosen CAS base and any annual art. 148(4) CAS option.
+6. Obtain actual CASS election/withholding/early-payment records for separate reconciliation. No elective CASS eligibility, instalment or credit is calculated here.
 
 ## Sources
 
-| Source | URL | Read on |
-|---|---|---|
-| Legea 227/2015, Codul fiscal, ANAF consolidated text (last update Legea 170/2026): art. 118, 122, 135^1, 135^2, 137, 138, 148, 150, 151, 153, 154, 155, 156, 170, 174, 174^1, 180, 182 | https://static.anaf.ro/static/10/Anaf/legislatie/Cod_fiscal_norme_2023.htm | 2026-11-14, read for art. 135^1, 138, 148, 151, 156, 170, 174, 180 and 182: rates, thresholds, cap, floor and opt-in |
-| Legea 207/2015, Codul de procedură fiscală, ANAF consolidated text (last update Legea 170/2026): art. 174, 175, 176, 181, 336 | https://static.anaf.ro/static/10/Anaf/cod_procedura/Cod_Procedura_Fiscala_2023.htm | 2026-11-14, read for art. 174, 175, 176, 181 and 336: interest, penalties and fines |
-| HG 1506/2024, minimum wage RON 4,050 from 1 January 2025 | https://static.anaf.ro/static/10/Anaf/legislatie/HG_1506_2024.pdf | 2026-11-14, read for art. 1: minimum wage RON 4,050 a month |
-| HG 146/2026, minimum wage RON 4,325 from 1 July 2026 | https://static.anaf.ro/static/10/Anaf/legislatie/HG_146_2026.pdf | 2026-11-14, read for art. 1: minimum wage RON 4,325 a month from 1 July 2026 |
-| ANAF DGRFP Brașov, summary of 2026 tax changes (21 July 2026), p. 38: CASS cap 72 wages, RON 291,600; RON 4,050 used for 2026; CASS option paid 25% and 75% | https://static.anaf.ro/static/10/Brasov/Brasov/modificari_fiscale_2026.pdf | 2026-11-14, read for p. 38: CASS cap of 72 wages, RON 291,600 |
-| ANAF, Declarația unică online filing (SPV) | https://www.anaf.ro/anaf/internet/ANAF/servicii_online/declaratia_unica | 2026-11-14, read for the online filing route for the Declarația unică |
+The body historically recorded selected reads on 23 October 2026; the Sources dates were reset to 14 November in a citation/metadata change. Neither date certifies a whole-instrument read. The following **completed selected provisions** were read on 3 December 2026; the consolidations' printed update and non-republication qualifications are retained. This is not an independent certification of every amender or the full current-law chain.
 
-Not yet confirmed: whether the 2026 state budget law grants an early-payment discount on 2026 CAS and CASS paid in 2027 (art. 151(14), art. 174(17)). The amending texts of Legea 239/2025 and Legea 141/2025 were not read; the 72-wage cap is taken from the consolidated Fiscal Code and the ANAF summary. Which professional pension systems count for the art. 150(1) exemption was not checked.
+| Source and actual scope | URL | Completed selected read |
+|---|---|---|
+| ANAF Fiscal Code, printed update Legea 204/2026, computer-updated/not official republication: arts. 7(3), 67, 69/69^2, 118, 122, 135^1–136, 137–138, 148/150/151, 153–156, 170/174 | https://static.anaf.ro/static/10/Anaf/legislatie/Cod_fiscal_norme_2023.htm | 2026-12-03, selected clauses completed before the later source transport failure; no whole-Code reading claimed |
+| ANAF Procedure Code, printed update Legea 170/2026, same republication qualification: arts. 174–176/181 and individual-fine art. 336(3) | https://static.anaf.ro/static/10/Anaf/cod_procedura/Cod_Procedura_Fiscala_2023.htm | 2026-12-03 |
+| HG 1506/2024, full arts. 1–2: January wage and commencement/repeal provisions | https://static.anaf.ro/static/10/Anaf/legislatie/HG_1506_2024.pdf | 2026-12-03, native text and operative-page visual check |
+| HG 146/2026, full arts. 1–2: July wage and commencement/repeal provisions | https://static.anaf.ro/static/10/Anaf/legislatie/HG_146_2026.pdf | 2026-12-03, native text and operative-page visual check |
+
+**Not yet confirmed:** elective CASS execution, live filing forms/channel, actual 2027 discount, specific professional-system qualification and individual foreign coverage are not supplied. The independent Legea 239/2025/141/2025 amending bodies were not read; the 72-wage computation rests on the quoted consolidated provision, without an invented amender-chain finding. County/activity eligibility and partial-year norm adjustment require an independently established input; the separate PIT method remains held.
 
 ## Today's figures and who stands behind this skill
 
-This file is an AI skill (tax rules your AI follows) from OpenAccountants, copied on 2026-11-14. Rates, thresholds and deadlines change. For the current version of this skill, its official sources and the named accountant (if any) who stands behind it, call `get_skill` with slug `ro-cas-cass` on the OpenAccountants connector (https://www.openaccountants.com/connect), or read https://www.openaccountants.com/skills/ro-cas-cass. If neither is available, confirm every figure against the official source pages cited above before relying on it.
+This file is an AI skill (tax rules your AI follows) from OpenAccountants, copied on 2026-12-03. Rates, thresholds and deadlines change. For the current version of this skill, its official sources and the named accountant (if any) who stands behind it, call `get_skill` with slug `ro-cas-cass` on the OpenAccountants connector (https://www.openaccountants.com/connect), or read https://www.openaccountants.com/skills/ro-cas-cass. If neither is available, confirm every figure against the official source pages cited above before relying on it.

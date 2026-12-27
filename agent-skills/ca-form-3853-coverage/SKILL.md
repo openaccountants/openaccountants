@@ -7,12 +7,13 @@ metadata:
   openaccountants_url: "https://www.openaccountants.com/skills/ca-form-3853-coverage"
   jurisdiction: "US-CA"
   tax_year: "2026"
-  last_updated: "2026-11-13"
+  last_updated: "2026-12-03"
+  reviewed_by: "Raz Gasparyan"
 ---
 
 # California health coverage mandate and form FTB 3853
 
-> **Source-cited draft.** Built from the 2025 Instructions for form FTB 3853 (revised 03-26), the 2025 Form 540 and R&TC 61015, read on 2026-11-13. No accountant has reviewed it. All outputs must be reviewed by a qualified tax professional before filing.
+> **Source-cited, accountant-approved.** Built from the 2025 Instructions for form FTB 3853 (revised 03-26), the 2025 Form 540 and R&TC 61015, read on 2026-11-13. Reviewed and approved by Raz Gasparyan on 2026-12-03. All outputs must be reviewed by a qualified tax professional before filing.
 
 **Answer first.** Every California resident, and each spouse and dependent, must have minimum essential coverage (MEC) for each month or an exemption for that month. A month with neither carries a penalty, paid with the return on Form 540 line 92. The annual penalty for a household uncovered all year is the **larger** of a flat amount ($950 per adult and $475 per child under 18, capped at $2,850) or **2.5%** of household income above the filing threshold, but never more than the state average bronze premium ($377 per person per month, $4,524 a year for one person). Those are the **2025** amounts; the FTB had not published the 2026 instructions on 2026-11-13, and the 2026 amounts are indexed. Coverage on any one day of a month counts for the whole month.
 
@@ -192,4 +193,4 @@ Not yet confirmed: every 2026 amount (flat amount, cap, bronze premium, affordab
 
 ## Today's figures and who stands behind this skill
 
-This file is an AI skill (tax rules your AI follows) from OpenAccountants, copied on 2026-11-13. Rates, thresholds and deadlines change. For the current version of this skill, its official sources and the named accountant (if any) who stands behind it, call `get_skill` with slug `ca-form-3853-coverage` on the OpenAccountants connector (https://www.openaccountants.com/connect), or read https://www.openaccountants.com/skills/ca-form-3853-coverage. If neither is available, confirm every figure against the official source pages cited above before relying on it.
+This file is an AI skill (tax rules your AI follows) from OpenAccountants, copied on 2026-12-03. Rates, thresholds and deadlines change. For the current version of this skill, its official sources and the named accountant (if any) who stands behind it, call `get_skill` with slug `ca-form-3853-coverage` on the OpenAccountants connector (https://www.openaccountants.com/connect), or read https://www.openaccountants.com/skills/ca-form-3853-coverage. If neither is available, confirm every figure against the official source pages cited above before relying on it.

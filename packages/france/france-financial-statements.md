@@ -1,10 +1,10 @@
 ---
 name: france-financial-statements
 description: Use this skill when preparing, reviewing, or advising on annual financial statements (comptes annuels) for a French company. Trigger on phrases like "comptes annuels", "dépôt des comptes", "greffe", "Plan Comptable Général", "PCG", "bilan", "compte de résultat", "annexe", "commissaire aux comptes", "audit France", "petite entreprise", "micro-entreprise comptable", "liasse fiscale", or any question about preparing and filing statutory accounts under French commercial law. Covers PCG framework, size thresholds, required statements, formats, notes, filing deadlines, and audit requirements.
-version: 2.0
+version: 2.1
 jurisdiction: FR
 tax_year: 2026
-last_updated: 2026-11-14
+last_updated: 2026-11-30
 depends_on:
   - financial-statements-workflow-base
 category: financial-statements
@@ -18,7 +18,7 @@ type: filing-howto
 
 This skill prepares, reviews and advises on the annual accounts of a French commercial company under the Plan Comptable Général (PCG): the size category, the documents to draw up, the formats, the year-end adjustments, approval by the partners, filing at the greffe, the confidentiality options and the statutory auditor (commissaire aux comptes, CAC). Figures are for tax year 2026. The accounts of financial years closed in 2025, which are approved, filed and declared in 2026, and the accounts of financial years running during 2026 use the same size and auditor thresholds, because those thresholds apply to financial years opened on or after 1 January 2024; the corporation tax return dates in Section 11 are those printed for financial years closed on 31 December 2025, and the CVAE rate in Section 5 is the one for 2026. The rules stated are those in force on 19 October 2026, read on official pages between 19 September and 19 October 2026; each page's own date stamp is given in its table, and some pages were last checked by their publisher in 2024 or 2025.
 
-The selected clarifications to the size-change, disclosure, reserve, confidentiality, presentation and filing rules were checked on 29 October 2026 against the cited code and ANC text. Earlier page-version and review dates above are preserved.
+The selected clarifications to the size-change, disclosure, reserve, confidentiality, presentation and filing rules are supported by the cited code and ANC passages read on 30 and 31 October 2026. Earlier page-version and review dates above are preserved.
 
 ## Scope
 
@@ -98,21 +98,21 @@ A company belongs to a category when it meets at least 2 of the 3 criteria of th
 | Item | Value | Note (verbatim, page checked by its publisher on 07 septembre 2026) |
 | --- | --- | --- |
 | Source | all figures below | https://entreprendre.service-public.gouv.fr/vosdroits/F37169 |
-| Micro-enterprise, balance sheet total, at most | EUR 450,000 | "Bilan total inférieur ou égal à 450 000 €" https://entreprendre.service-public.gouv.fr/vosdroits/F31214 |
-| Micro-enterprise, net turnover, at most | EUR 900,000 | "Montant net du chiffre d'affaires inférieur ou égal à 900 000 €" https://entreprendre.service-public.gouv.fr/vosdroits/F31214 |
+| Micro-enterprise, balance sheet total, at most | EUR 450,000 | "Bilan total inférieur ou égal à 450 000 €" https://entreprendre.service-public.gouv.fr/vosdroits/F37169 |
+| Micro-enterprise, net turnover, at most | EUR 900,000 | "Montant net du chiffre d'affaires inférieur ou égal à 900 000 €" https://entreprendre.service-public.gouv.fr/vosdroits/F37169 |
 | Micro-enterprise, average headcount, at most | 10 employees | "Nombre moyen de salariés employés au cours de l'année inférieur ou égal à 10" https://entreprendre.service-public.gouv.fr/actualites/A17100 |
-| Small enterprise, balance sheet total, at most | EUR 7,500,000 | "Bilan total inférieur ou égal à 7 500 000 €" https://entreprendre.service-public.gouv.fr/vosdroits/F31214 |
-| Small enterprise, net turnover excluding VAT, at most | EUR 15,000,000 | "Montant net HT du chiffre d'affaires inférieur ou égal à 15 000 000 €" https://entreprendre.service-public.gouv.fr/vosdroits/F31214 |
+| Small enterprise, balance sheet total, at most | EUR 7,500,000 | "Bilan total inférieur ou égal à 7 500 000 €" https://entreprendre.service-public.gouv.fr/vosdroits/F37169 |
+| Small enterprise, net turnover excluding VAT, at most | EUR 15,000,000 | "Montant net HT du chiffre d'affaires inférieur ou égal à 15 000 000 €" https://entreprendre.service-public.gouv.fr/vosdroits/F37169 |
 | Small enterprise, average headcount, at most | 50 employees | "Nombre moyen de salariés employés au cours de l'année inférieur ou égal à 50" https://entreprendre.service-public.gouv.fr/actualites/A17100 |
-| Medium enterprise, balance sheet total, at most | EUR 25,000,000 | "Bilan total inférieur ou égal à 25 000 000 €" https://entreprendre.service-public.gouv.fr/vosdroits/F31214 |
-| Medium enterprise, net turnover excluding VAT, at most | EUR 50,000,000 | "Montant net HT du chiffre d'affaires inférieur ou égal à 50 000 000 €" https://entreprendre.service-public.gouv.fr/vosdroits/F31214 |
+| Medium enterprise, balance sheet total, at most | EUR 25,000,000 | "Bilan total inférieur ou égal à 25 000 000 €" https://entreprendre.service-public.gouv.fr/vosdroits/F37169 |
+| Medium enterprise, net turnover excluding VAT, at most | EUR 50,000,000 | "Montant net HT du chiffre d'affaires inférieur ou égal à 50 000 000 €" https://entreprendre.service-public.gouv.fr/vosdroits/F37169 |
 | Medium enterprise, average headcount, at most | 250 employees | "Nombre moyen de salariés employés au cours de l'année inférieur ou égal à 250" https://entreprendre.service-public.gouv.fr/vosdroits/F31214 |
 | How many criteria | 2 of 3 | "si elle remplit 2 des 3 critères suivants" https://entreprendre.service-public.gouv.fr/actualites/A17100 |
 | Ordinary prior-year simplified VAT turnover reference, selling, catering and accommodation | EUR 945,000 | Current BOI-BAREME-000036 20260701, L. 162-4 reference; apply the separate overrun and activity conditions in `france-vat-return` https://bofip.impots.gouv.fr/bofip/9368-PGP.html/identifiant=BOI-BAREME-000036-20260701 |
 | Ordinary prior-year simplified VAT turnover reference, other activities | EUR 286,000 | Current BOI-BAREME-000036 20260701, L. 162-4 reference; apply the separate overrun and activity conditions in `france-vat-return` https://bofip.impots.gouv.fr/bofip/9368-PGP.html/identifiant=BOI-BAREME-000036-20260701 |
-| Previous-year VAT threshold for compulsory monthly filing under CGI art. 287-3 bis | Monthly filing is triggered above EUR 15,000; exactly EUR 15,000 does not cross this gate | "taxe exigible au titre de l'année précédente est supérieur à 15 000 €" https://entreprendre.service-public.gouv.fr/vosdroits/F23566 |
+| Previous-year VAT threshold for compulsory monthly filing under CGI art. 287-3 bis | Monthly filing is triggered above EUR 15,000; exactly EUR 15,000 does not cross this gate | "taxe exigible au titre de l'année précédente est supérieur à 15 000 €" https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006069577/LEGISCTA000006191928/2026-10-29 |
 | Keeping the books and vouchers, from the close of the year | at least 10 years | "au moins 10 ans à partir de la clôture de l'exercice comptable" https://entreprendre.service-public.gouv.fr/vosdroits/F37169 |
-| Fine for not keeping them | EUR 10,000 | "s'expose à une amende de 10 000 €" https://entreprendre.service-public.gouv.fr/vosdroits/F37169 |
+| CGI art. 1734 communication-rights/nonretention fine | EUR 10,000 | Applies to the statutory refusal/nonretention/destruction of documents within the administration's communication-rights scope; not every recordkeeping defect automatically incurs this fine. https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048651374 |
 
 Accounting relief and VAT reporting use separate legal tests. Apply L. 123-25 to the company's actual simplified income-tax status and the specific controlled-company restriction for closing-date receivable/debt recording. For VAT, CGI art. 287-3 bis uses previous-year VAT above EUR 15,000 as the compulsory monthly-filing trigger; the accounting overview's strict-below wording does not settle the equality case. Separately apply the turnover continuation/overrun rules, options and activity exclusions, including intra-EU acquisitions/imports/suspensive-regime exits under art. 287-3 ter, using `france-vat-return`. The two VAT turnover references above do not establish complete eligibility by themselves. Primary/current sources: the ANC compendium, CGI art. 287 (https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006069577/LEGISCTA000006191928/2026-10-29) and the 2026 indexed turnover table (https://bofip.impots.gouv.fr/bofip/9368-PGP.html/identifiant=BOI-BAREME-000036-20260701).
 
@@ -438,7 +438,27 @@ expected:
   reserve_after: 5000
 ```
 
-The approving meeting may transfer more, but the compulsory part is EUR 2,000. Book it to 1061 (réserve légale) out of 120 (résultat de l'exercice) when the appropriation is voted.
+The approving meeting may transfer more, but the compulsory part is EUR 2,000. The original example proposed a transfer to 1061 (réserve légale) out of 120 (résultat de l'exercice) when the appropriation is voted. That account-code mapping is not confirmed by the source passages retained here and is not usable as a posting instruction. Check this point with one of our partner accountants.
+
+### Case 2: the existing CVAE maximum-rate comparison
+
+This check uses the rates already stated in Section 5. It compares the 2025 ordinary maximum plus the separate 2025-only complement with the 2026 ordinary maximum, before rounding or other levies. It does not calculate any company's liability or replace the lower-turnover band formulas. Source: https://bofip.impots.gouv.fr/bofip/839-PGP.html.
+
+```oa-check
+name: CVAE ordinary maximum and the 2025-only complement
+inputs:
+  ordinary_2025_percent: 0.19
+  complement_2025_rate: 0.474
+  ordinary_2026_percent: 0.28
+steps:
+  complement_percent: ordinary_2025_percent * complement_2025_rate
+  combined_2025_percent: ordinary_2025_percent + complement_percent
+  difference_percent_points: combined_2025_percent - ordinary_2026_percent
+expected:
+  complement_percent: 0.09006
+  combined_2025_percent: 0.28006
+  difference_percent_points: 0.00006
+```
 
 ## When to refuse or refer
 
@@ -455,22 +475,27 @@ The approving meeting may transfer more, but the compulsory part is EUR 2,000. B
 
 | Source and what was read | Official URL | Read on |
 |---|---|---|
-| BAREME - TVA - Seuils de chiffres d’affaires relatifs au régime simplifié de déclaration: read for Ordinary prior-year simplified VAT turnover reference, selling, catering and acc; Ordinary prior-year simplified VAT turnover reference, other activities | https://bofip.impots.gouv.fr/bofip/9368-PGP.html/identifiant=BOI-BAREME-000036-20260701 | 2026-11-14 |
-| Déclarer et payer la TVA: read for Previous-year VAT threshold for compulsory monthly filing under CGI art. 287-3 b | https://entreprendre.service-public.gouv.fr/vosdroits/F23566 | 2026-11-14 |
-| Accounting obligations of a commercial company, size categories, simplified regime, record keeping: read for Fine for not keeping them; Keeping the books and vouchers, from the close of the year | https://entreprendre.service-public.gouv.fr/vosdroits/F37169 | 2026-11-14 |
-| Filing the annual accounts, approval deadlines, confidentiality, penalties: read for Micro-enterprise, balance sheet total, at most; Micro-enterprise, net turnover, at most; Small enterprise, balance sheet total, at most; Small enterprise, net turnover excluding VAT, at most; Medium enterprise, balance sheet total, at most; Medium enterprise, net turnover excluding VAT, at most; and 7 more rows | https://entreprendre.service-public.gouv.fr/vosdroits/F31214 | 2026-11-14 |
-| Statutory auditor: read for Independent company, and parent of a small group: employees; Company controlled by the parent of a small group: turnover excluding VAT; Company controlled by the parent of a small group: employees; Société civile with an economic activity: turnover excluding VAT; Société civile with an economic activity: employees; Partners' request to a judge below the thresholds (SARL, SA, SAS, SCA); and 7 more rows | https://entreprendre.service-public.gouv.fr/vosdroits/F31440 | 2026-11-14 |
-| Equity, reserves and the legal reserve: read for The transfer stops being compulsory when the reserve reaches this share of the s; Transfer to the legal reserve, out of each year's profit after prior losses, at | https://entreprendre.service-public.gouv.fr/vosdroits/F24024 | 2026-11-14 |
-| New size thresholds from 2024 (news item of 5 March 2024): read for Micro-enterprise, average headcount, at most; Small enterprise, average headcount, at most; How many criteria | https://entreprendre.service-public.gouv.fr/actualites/A17100 | 2026-11-14 |
-| Management report exemption for micro-enterprises (news item of 14 May 2025): read for EUR 900,000, EUR 450,000 and the conditions next to them | https://entreprendre.service-public.gouv.fr/actualites/A18259 | 2026-11-14 |
-| Corporation tax return and deadlines: read for 10%, EUR 10,000,000, EUR 286,000, EUR 945,000, EUR 15,000 and the conditions next to them | https://entreprendre.service-public.gouv.fr/vosdroits/F23575 | 2026-11-14 |
-| Employee profit-sharing: read for 5% and the conditions next to them | https://www.service-public.gouv.fr/particuliers/vosdroits/F2141 | 2026-11-14 |
-| CVAE rates and thresholds (BOFiP): read for Turnover at which a business comes within the CVAE at all; Maximum rate for 2026 (highest turnover band) | https://bofip.impots.gouv.fr/bofip/839-PGP.html | 2026-11-14 |
-| PCG and French accounting standards, consolidated compendium of 1 January 2026 (ANC): read for 10%, 5%, EUR 10,000,000, EUR 15,000,000, EUR 25,000,000 and the conditions next to them | https://www.anc.gouv.fr/files/anc/files/1_Normes_fran%C3%A7aises/recueil/2026/Recueil-PCG-Janvier-2026.pdf | 2026-11-14 |
+| BAREME - TVA - Seuils de chiffres d’affaires relatifs au régime simplifié de déclaration | https://bofip.impots.gouv.fr/bofip/9368-PGP.html/identifiant=BOI-BAREME-000036-20260701 | 2026-10-30 |
+| Accounting obligations of a commercial company, size categories, simplified regime, record keeping | https://entreprendre.service-public.gouv.fr/vosdroits/F37169 | 2026-10-30 |
+| Filing the annual accounts, approval deadlines, confidentiality, penalties | https://entreprendre.service-public.gouv.fr/vosdroits/F31214 | 2026-10-30 |
+| Statutory auditor | https://entreprendre.service-public.gouv.fr/vosdroits/F31440 | 2026-10-30 |
+| Equity, reserves and the legal reserve | https://entreprendre.service-public.gouv.fr/vosdroits/F24024 | 2026-10-30 |
+| New size thresholds from 2024 (news item of 5 March 2024) | https://entreprendre.service-public.gouv.fr/actualites/A17100 | 2026-10-30 |
+| Corporation tax return and deadlines | https://entreprendre.service-public.gouv.fr/vosdroits/F23575 | 2026-10-31 |
+| Employee profit-sharing | https://www.service-public.gouv.fr/particuliers/vosdroits/F2141 | 2026-10-30 |
+| CVAE rates and thresholds (BOFiP) | https://bofip.impots.gouv.fr/bofip/839-PGP.html | 2026-10-30 |
+| PCG and French accounting standards, consolidated compendium of 1 January 2026 (ANC) | https://www.anc.gouv.fr/files/anc/files/1_Normes_fran%C3%A7aises/recueil/2026/Recueil-PCG-Janvier-2026.pdf | 2026-10-30 |
+| CGI art. 1734: scope of the communication-rights/nonretention sanction | https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048651374 | 2026-10-29 |
+| CGI art. 287: strict previous-year VAT monthly threshold and separate taxable-purchase gates | https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006069577/LEGISCTA000006191928/2026-10-29 | 2026-10-30 |
 
 - Selected repair reads, 31 October 2026: Code de commerce L232-23 deposit and L232-25 simplified publication are distinct; the published F23575 electronic extension also follows the ordinary non-December three-month baseline. Literal quotations/conditions and source representation are recorded in the figure ledger; the existing simplified-publication notice and 20 May 2026 example remain unchanged.
 
-Not yet confirmed: the headcount wording quoted in the size table comes from the earlier reading of the Code de commerce; the Service Public news page read today (A17100) gives the same 10 and 50 employee limits and the 2-of-3 rule in its own words. The Legifrance Code de commerce section cited above was not reopened today. The guichet unique filing screens were not opened today.
+## Navigation and unconfirmed methods
+
+- Déclarer et payer la TVA: retained navigation; no accepted direct body read recorded here. https://entreprendre.service-public.gouv.fr/vosdroits/F23566
+- Management report exemption for micro-enterprises (news item of 14 May 2025): retained navigation; no accepted direct body read recorded here. https://entreprendre.service-public.gouv.fr/actualites/A18259
+
+Not yet confirmed: the original example's 1061/120 account-code mapping; an individual-account deferred-tax recognition method; the guichet unique filing screens; and the specialist outcomes routed above. These unconfirmed methods are not usable for a posting, recognition decision or filing under this Guide. Check this point with one of our partner accountants.
 
 ## Disclaimer
 

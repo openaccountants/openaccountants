@@ -1,28 +1,24 @@
 ---
 name: us-ira-and-roth-conversions-8606
-description: "Work out a person's 2026 traditional and Roth IRA position. Covers the 2026 contribution limit of USD 7,500 plus the USD 1,100 age-50 catch-up, the traditional IRA deduction phase-outs for active plan participants and their spouses from IRS Notice 2025-67, the Roth IRA income phase-outs, Roth conversions, the section 408(d)(2) pro-rata rule that treats all traditional, SEP and SIMPLE IRAs as one, the backdoor Roth, and the 2026 Form 8606 line by line, with a convert-now-or-not decision. Trigger on \"Roth conversion\", \"backdoor Roth\", \"pro-rata rule\", \"Form 8606\", \"nondeductible IRA\", \"can I deduct my IRA\", \"Roth income limit\", \"IRA basis\". Federal only."
+description: "Work out 2026 traditional and Roth IRA contributions, deduction and direct-Roth income limits, conversions, documented basis and the aggregate pro-rata calculation. Includes the published 2026 Form 8606 Parts I and II, backdoor Roth conditions and two conditional conversion examples. Trigger on Roth conversion, backdoor Roth, pro-rata rule, Form 8606, nondeductible IRA, IRA deduction, Roth income limit or IRA basis. Federal individual guidance; inherited, excess-contribution and exceptional distribution computations require a partner accountant."
 license: "AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)"
 metadata:
   source: openaccountants
   openaccountants_url: "https://www.openaccountants.com/skills/us-ira-and-roth-conversions-8606"
   jurisdiction: "US"
   tax_year: "2026"
-  last_updated: "2026-11-13"
+  last_updated: "2026-11-30"
 ---
 
 # Traditional and Roth IRAs, conversions and Form 8606, tax year 2026
 
-> **Source-cited draft.** Built from IRS Notice 2025-67, the 2026 Form 8606, the 2025 Instructions for Form 8606, IRS Pub. 590-A, and 26 U.S.C. 219, 408 and 408A on govinfo.gov, read on 2026-11-13. No accountant has reviewed it. All outputs must be reviewed by a qualified tax professional before filing.
+Use this for an individual's ordinary calendar-year US federal IRA position. Establish compensation, filing status, plan coverage, documented basis and every relevant account before calculating. A conversion is distinct from a new annual contribution; a later Roth withdrawal has separate tax tests.
 
-**Answer first.** For 2026 a person can put up to **USD 7,500** into traditional and Roth IRAs combined, plus **USD 1,100** if 50 or over by year end, but not more than their taxable compensation. The traditional IRA deduction phases out for an active workplace-plan participant between USD 81,000 and USD 91,000 of modified AGI (single, head of household) or USD 129,000 and USD 149,000 (joint). Direct Roth contributions phase out from USD 153,000 to USD 168,000 (single, head of household) and USD 242,000 to USD 252,000 (joint). Anyone can convert a traditional IRA to a Roth IRA at any income; the conversion is taxed except for the share of basis, and that share is worked out over **all** the person's traditional, SEP and SIMPLE IRAs at 31 December, not just the account converted. A 2018 or later conversion cannot be undone.
+## Scope
 
-## Scope and who this is for
+This covers personal traditional/Roth IRA contributions, traditional IRA deductions, conversions of eligible traditional IRAs (including traditional SEP and traditional SIMPLE IRAs), the backdoor Roth and the published 2026 Form 8606 Parts I and II. Roth SEP/SIMPLE balances are Roth balances, not traditional balances. Each spouse required to file Form 8606 files separately. [2026 Form 8606](https://www.irs.gov/pub/irs-pdf/f8606.pdf)
 
-In scope: one individual's 2026 IRA contributions (deductible or not), Roth IRA contribution eligibility, conversions of traditional, SEP and SIMPLE IRAs to Roth IRAs, the backdoor Roth, and the 2026 Form 8606 Parts I and II. Each spouse files their own Form 8606.
-
-Out of scope, and where it goes:
-
-| Topic | Skill |
+| Topic | Companion Guide |
 | --- | --- |
 | 401(k), 403(b), SIMPLE and catch-up limits, Roth catch-up for high earners | `us-secure-2-and-retirement-updates` |
 | Required minimum distributions, inherited IRAs, qualified charitable distributions | `us-secure-2-and-retirement-updates` |
@@ -34,119 +30,104 @@ Out of scope, and where it goes:
 
 ## Ask the client first
 
-1. **Age at 31 December 2026**, and filing status.
-2. **Taxable compensation for 2026** (wages, net self-employment earnings), and the spouse's if one spouse has little or none (spousal IRA).
-3. **Was the client, or the spouse, an active participant** in a workplace plan in 2026 (Form W-2 box 13 "Retirement plan" ticked, or a SEP or SIMPLE)?
-4. **Modified AGI estimate for 2026**, including any planned conversion.
-5. **Every traditional, SEP and SIMPLE IRA** the client owns, with expected 31 December 2026 values. Inherited IRAs and 401(k) balances are not counted.
-6. **Prior Form 8606** (line 14 basis from the latest year filed). If none was ever filed for nondeductible contributions, the basis may be undocumented.
-7. **Planned 2026 conversions and distributions**, and whether the employer plan accepts roll-ins (which can take pre-tax IRA money out of the pro-rata count).
-8. For a conversion decision: the expected marginal rate now and in retirement, where the tax will be paid from, and when the money will be needed.
+Before using the method, establish:
+
+- Age at 31 December 2026, filing status, and whether spouses lived together at any time during 2026.
+- IRA-eligible compensation for each spouse; self-employed compensation requires the retirement-plan and deductible self-employment-tax adjustments. Joint spousal IRA capacity also accounts for the other spouse's contributions.
+- Active workplace-plan participation for each spouse; inspect W-2 box 13 and plan records rather than assuming an unchecked or unavailable record settles coverage.
+- Traditional-IRA and Roth-IRA modified AGI separately, including the treatment of the proposed conversion.
+- Every owned traditional, traditional SEP and traditional SIMPLE IRA, outstanding rollovers, distributions and expected 31 December values. Keep spouse and beneficiary accounts distinct; identify any surviving-spouse ownership election.
+- Prior Forms 8606 and supporting contribution/rollover/distribution records; any current contributions made in 2027 for 2026; SIMPLE participation start date; and any required minimum distribution.
+- Conversion/distribution dates, any proposed eligible employer-plan roll-in, tax-funding method and intended withdrawal date.
+
+**Missing data:** stop the affected calculation. Missing basis is not established zero basis; reconstruct it with records and correct omitted forms. A current account balance may be used only as a labelled planning estimate, with final results held until year-end data are known. Do not choose a future tax rate for the client. Check this point with one of our partner accountants.
+
+## Rates, bands and thresholds
+
+The following are personal IRA limits, not employer SEP/SIMPLE contribution limits. Compensation and the shared traditional/Roth cap remain applicable. [Notice 2025-67](https://www.irs.gov/pub/irs-drop/n-25-67.pdf), [section 219](https://uscode.house.gov/us/usc/t26/s219/) and [section 408A(c)](https://uscode.house.gov/us/usc/t26/s408A/).
+
+| Item | 2026 amount / condition | Official authority |
+|---|---|---|
+| Traditional and Roth personal contribution cap combined | USD 7,500; additional USD 1,100 if age 50 before year-end, giving USD 8,600 (computed: 7,500 + 1,100); subject to eligible compensation | [Notice 2025-67](https://www.irs.gov/pub/irs-drop/n-25-67.pdf); [219(b), (c)](https://uscode.house.gov/us/usc/t26/s219/) |
+| Traditional deduction: contributor covered, single / head of household | MAGI phase-out USD 81,000–91,000 | [Notice 2025-67](https://www.irs.gov/pub/irs-drop/n-25-67.pdf) |
+| Traditional deduction: contributor covered, joint / qualifying surviving spouse | MAGI phase-out USD 129,000–149,000 | [Notice 2025-67](https://www.irs.gov/pub/irs-drop/n-25-67.pdf) |
+| Traditional deduction: contributor not covered, spouse covered, joint | MAGI phase-out USD 242,000–252,000 | [Notice 2025-67](https://www.irs.gov/pub/irs-drop/n-25-67.pdf) |
+| Traditional deduction: married filing separately, lived together during year, either spouse covered | MAGI phase-out USD 0–10,000; lived apart all year uses the single-status rules for this test | [219(g)(4), (7)](https://uscode.house.gov/us/usc/t26/s219/); [Pub. 590-A](https://www.irs.gov/publications/p590a) |
+| Direct Roth: joint / qualifying surviving spouse | MAGI phase-out USD 242,000–252,000 | [Notice 2025-67](https://www.irs.gov/pub/irs-drop/n-25-67.pdf) |
+| Direct Roth: single / head of household / married filing separately and apart all year | MAGI phase-out USD 153,000–168,000 | [Notice 2025-67](https://www.irs.gov/pub/irs-drop/n-25-67.pdf); [408A(c)(3)](https://uscode.house.gov/us/usc/t26/s408A/) |
+| Direct Roth: married filing separately and lived together during year | MAGI phase-out USD 0–10,000 | [Notice 2025-67](https://www.irs.gov/pub/irs-drop/n-25-67.pdf); [408A(c)(3)](https://uscode.house.gov/us/usc/t26/s408A/) |
+| Failure to file required nondeductible-contribution Form 8606 | USD 50 per failure, unless reasonable cause shown | [6693(b)(2)](https://uscode.house.gov/us/usc/t26/s6693/) |
+| Overstated designated nondeductible contribution | USD 100 per overstatement, unless reasonable cause shown | [6693(b)(1)](https://uscode.house.gov/us/usc/t26/s6693/) |
+| Early-distribution additional tax | Generally 10% of taxable early distributions; conversion recapture has separate five-year rules and statutory exceptions | [72(t)](https://uscode.house.gov/us/usc/t26/s72/); [408A(d)(3)(F)](https://uscode.house.gov/us/usc/t26/s408A/) |
 
 ## The method, step by step
 
-### Rates, bands and thresholds
+### 1. Contributions and traditional deduction
 
-| Item, 2026 | Amount | Source |
-| --- | --- | --- |
-| IRA contribution limit, traditional and Roth combined | USD 7,500 | [IRS Notice 2025-67](https://www.irs.gov/pub/irs-drop/n-25-67.pdf) |
-| IRA catch-up, age 50 before year end | USD 1,100 | [IRS Notice 2025-67](https://www.irs.gov/pub/irs-drop/n-25-67.pdf) |
-| Deduction phase-out, active participant, single or head of household | USD 81,000 to USD 91,000 | [IRS Notice 2025-67](https://www.irs.gov/pub/irs-drop/n-25-67.pdf) |
-| Deduction phase-out, active participant, married filing jointly | USD 129,000 to USD 149,000 | [IRS Notice 2025-67](https://www.irs.gov/pub/irs-drop/n-25-67.pdf) |
-| Deduction phase-out, not an active participant but the spouse is (joint) | USD 242,000 to USD 252,000 | [IRS Notice 2025-67](https://www.irs.gov/pub/irs-drop/n-25-67.pdf) |
-| Deduction phase-out, married filing separately, active participant (not indexed) | USD 0 to USD 10,000 | [IRS Notice 2025-67](https://www.irs.gov/pub/irs-drop/n-25-67.pdf) |
-| Roth IRA, AGI limitation amount, married filing jointly (start of phase-out) | USD 242,000 | [IRS Notice 2025-67](https://www.irs.gov/pub/irs-drop/n-25-67.pdf) |
-| Roth IRA phase-out range, married filing jointly | USD 242,000 to USD 252,000 | [IRS Notice 2025-67](https://www.irs.gov/pub/irs-drop/n-25-67.pdf) |
-| Roth IRA, AGI limitation amount, single and head of household (start of phase-out) | USD 153,000 | [IRS Notice 2025-67](https://www.irs.gov/pub/irs-drop/n-25-67.pdf) |
-| Roth IRA phase-out range, single and head of household | USD 153,000 to USD 168,000 | [IRS Notice 2025-67](https://www.irs.gov/pub/irs-drop/n-25-67.pdf) |
-| Roth IRA phase-out range, married filing separately (not indexed) | USD 0 to USD 10,000 | [IRS Notice 2025-67](https://www.irs.gov/pub/irs-drop/n-25-67.pdf) |
-| Phase-out rounding: reduction rounded down to the next USD 10; no limit below USD 200 unless fully phased out | USD 10 / USD 200 | [26 U.S.C. 219(g)(2)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partVII-sec219.htm) |
-| Penalty for not filing a required Form 8606 for a nondeductible contribution | USD 50 | [Instructions for Form 8606 (2025)](https://www.irs.gov/pub/irs-pdf/i8606.pdf) |
-| Penalty for overstating nondeductible contributions | USD 100 | [Instructions for Form 8606 (2025)](https://www.irs.gov/pub/irs-pdf/i8606.pdf) |
-| Additional tax on early distributions (under 59½), including converted amounts withdrawn within 5 years | 10% | [26 U.S.C. 72(t)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partII-sec72.htm) |
+The personal cap is constrained by IRA-eligible compensation; a joint spousal IRA uses combined eligible compensation after accounting for the other spouse's traditional and Roth contributions. Self-employment compensation is adjusted for the deductible part of self-employment tax and deductible owner retirement-plan contributions. Special deemed-compensation cases require separate verification. There is no maximum age for making traditional IRA contributions. Ordinary 2026 contributions may be made through **15 April 2027**, excluding filing extensions. [219(b), (c), (f)](https://uscode.house.gov/us/usc/t26/s219/); [Pub. 590-A](https://www.irs.gov/publications/p590a).
 
-### Step 1: how much can go in
+If neither spouse is an active participant, no income phase-out restricts the traditional deduction, but contribution and compensation limits still apply. Otherwise use the applicable traditional range above. At or below its lower boundary the income test causes no reduction; at or above its upper boundary it permits no deduction. Within the range, reduce the indexed dollar limit (including any catch-up) by `limit × (MAGI − lower boundary) / range width`; round that **reduction down** to the next USD 10. The phased dollar limit is not reduced below USD 200 until complete phase-out. The deduction still cannot exceed actual eligible contributions and the compensation limit. The width is USD 20,000 for a covered joint/qualifying-surviving-spouse contributor and USD 10,000 for the other listed ranges. [219(g)(2), (7)](https://uscode.house.gov/us/usc/t26/s219/).
 
-The combined limit is the smaller of USD 7,500 (plus USD 1,100 at 50 or over) and taxable compensation ([26 U.S.C. 219(b)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partVII-sec219.htm)). On a joint return a spouse with little compensation can use the couple's combined compensation (219(c)). There is no age limit on traditional IRA contributions. Contributions for 2026 can be made until **15 April 2027**, with no extension.
+Traditional IRA MAGI is determined after taxable Social Security and passive-loss rules, without the IRA deduction and the specified student-loan, savings-bond, adoption and foreign-income exclusions/deductions. Use the applicable MAGI worksheet rather than ordinary AGI. A permitted contribution that is not deducted becomes basis and must be designated on Form 8606; it is not automatically an excess contribution. [219(g)(3)](https://uscode.house.gov/us/usc/t26/s219/); [408(o)](https://uscode.house.gov/us/usc/t26/s408/).
 
-### Step 2: is the traditional contribution deductible?
+### 2. Direct Roth contribution
 
-- Neither spouse an active participant: fully deductible at any income.
-- Otherwise use the phase-out range for the person's situation from the table. Reduction = limit x (modified AGI minus start of range) / width of range (USD 10,000; USD 20,000 for the joint active-participant range), rounded down to the next USD 10 under 219(g)(2)(C), with a USD 200 minimum allowed until the range ends. Modified AGI for this test is AGI after taxable Social Security and passive losses, without the IRA deduction itself and without the student loan, savings bond, adoption and foreign earned income exclusions ([219(g)(3)(A)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partVII-sec219.htm)).
-- Any part not deducted is a **nondeductible contribution**: it becomes basis and must go on Form 8606 line 1.
+Roth contributions are not deductible. First establish the compensation/spousal base limit. Apply the Roth MAGI phase-out to that limit, using USD 15,000 width for single-status taxpayers and USD 10,000 for joint/qualifying-surviving-spouse or cohabiting separate-return taxpayers; the section 219 rounding and minimum rules apply. The actual Roth allowance is also limited by the shared cap remaining after other personal IRA contributions. Thus an existing traditional contribution can reduce the Roth allowance even when the Roth income test permits more. Roth MAGI excludes taxable conversion income; use its own worksheet. A conversion does not itself use the ordinary annual contribution cap. [408A(c)(1)–(3), (5)](https://uscode.house.gov/us/usc/t26/s408A/).
 
-### Step 3: can the person contribute to a Roth IRA directly?
+### 3. Conversion and the aggregate basis calculation
 
-Apply the same reduction formula to the Roth limit over the Roth range (USD 15,000 wide single; USD 10,000 wide joint) ([26 U.S.C. 408A(c)(3)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapD-partI-subpartA-sec408A.htm)). Modified AGI here excludes the income from a Roth conversion. Above the range: no direct Roth contribution; use the backdoor (step 5).
+An eligible conversion is included in gross income except for the return of documented basis; section 72(t) does not tax the amount validly converted merely because it is converted. An amount retained or withheld rather than converted requires separate treatment. There is no conversion income ceiling, but eligibility restrictions remain: a required minimum distribution cannot be rolled over, a non-spouse inherited IRA cannot be converted, and a traditional SIMPLE-to-non-SIMPLE Roth IRA conversion generally requires completion of the two-year period beginning with first participation in the employer's SIMPLE arrangement. Destination-SIMPLE and statutory plan-conversion exceptions require separate analysis. [408(d)(3)](https://uscode.house.gov/us/usc/t26/s408/); [408A(d)(3), (e)](https://uscode.house.gov/us/usc/t26/s408A/); [Pub. 590-A rollover chart](https://www.irs.gov/publications/p590a).
 
-### Step 4: a conversion and the pro-rata rule
+For basis allocation, aggregate the person's owned traditional, traditional SEP and traditional SIMPLE IRAs; annual distributions and year-end values both matter. A spouse's IRAs are separate. Beneficiary basis is kept separately unless a surviving spouse validly treats the account as their own. Qualified-plan balances are not traditional IRA balances. [408(d)(2)](https://uscode.house.gov/us/usc/t26/s408/); [Pub. 590-B](https://www.irs.gov/publications/p590b).
 
-1. A conversion is a distribution from the traditional, SEP or SIMPLE IRA that goes into a Roth IRA. It is included in gross income except for the basis share, and the 10% early-distribution tax does **not** apply at conversion ([408A(d)(3)(A)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapD-partI-subpartA-sec408A.htm)).
-2. **Pro-rata rule:** for working out the basis share, all of a person's traditional, SEP and SIMPLE IRAs are one contract, all distributions in the year are one distribution, and values are taken at the close of the calendar year ([26 U.S.C. 408(d)(2)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapD-partI-subpartA-sec408.htm)). Roth IRAs are counted separately ([408A(d)(4)(A)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapD-partI-subpartA-sec408A.htm)). A spouse's IRAs and inherited IRAs are not aggregated with the person's own.
-3. On the 2026 Form 8606 ([form](https://www.irs.gov/pub/irs-pdf/f8606.pdf)):
-   - line 1 nondeductible contributions for 2026; line 2 prior basis (the last Form 8606 line 14); line 3 = 1 + 2;
-   - line 4 contributions for 2026 made 1 January to 15 April 2027; line 5 = 3 minus 4;
-   - line 6 value of all traditional, SEP and SIMPLE IRAs at 31 December 2026 (plus outstanding rollovers);
-   - line 7 other 2026 distributions (not rollovers, QCDs or conversions); line 8 the amount converted;
-   - line 9 = 6 + 7 + 8; line 10 = 5 / 9 (at least 3 decimals, capped at 1.000);
-   - line 11 = 8 x 10, the nontaxable part of the conversion; line 12 = 7 x 10;
-   - line 14 = 3 minus 13, basis carried to 2027;
-   - Part II: line 16 = 8, line 17 = 11, **line 18 = 16 minus 17, the taxable conversion**, which goes to Form 1040 line 4b.
-4. **No undo.** A conversion made in a tax year beginning after 31 December 2017 cannot be recharacterized back to a traditional IRA ([408A(d)(6)(B)(iii)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapD-partI-subpartA-sec408A.htm); [Instructions for Form 8606](https://www.irs.gov/pub/irs-pdf/i8606.pdf)). An annual contribution can still be recharacterized by the extended due date.
-5. **Five-year rule for conversions.** If the person is under 59½ and withdraws a converted amount within the 5-taxable-year period starting with the year of the conversion, the 10% additional tax applies to the part that was taxable on conversion ([408A(d)(3)(F)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapD-partI-subpartA-sec408A.htm)). Each conversion has its own clock. Separately, earnings come out tax-free only in a qualified distribution: after 59½ (or death or disability) and after the 5-year period from the first Roth contribution ([408A(d)(2)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapD-partI-subpartA-sec408A.htm)).
+Use the **published 2026 Form 8606**, not an assumed future line layout:
 
-### Step 5: the backdoor Roth
+1. Lines 1–3: current nondeductible contributions, prior basis, then their sum. Line 4 removes contributions made in January–15 April 2027 for 2026 from the current distribution allocation; line 5 is line 3 minus line 4.
+2. Line 6: all relevant 31 December 2026 traditional IRA values plus outstanding rollovers, with the form's specified repayment adjustments. Line 7 excludes rollovers, QCDs, the one-time HSA transfer, conversions, specified returned contributions and recharacterizations, but includes the form's specified repayments treated as rollovers. Line 8 is the net conversion.
+3. Line 9 adds lines 6, 7 and 8. Line 10 divides line 5 by line 9, rounds to at least three decimal places and caps the ratio at 1.000. Lines 11 and 12 allocate that ratio to conversion and other distributions; line 13 adds them; line 14 subtracts line 13 from line 3 for carried basis.
+4. In Part II, use lines 8 and 11 for lines 16 and 17 **if Part I was completed**; otherwise follow the separate line-16/17 entries. Line 18 is line 16 minus line 17 and, if positive, is included on 2026 Form 1040 line 4b.
 
-A person over the Roth income range makes a nondeductible traditional IRA contribution (Form 8606 line 1) and then converts it. If they hold no other pre-tax traditional, SEP or SIMPLE IRA money at **31 December** of the conversion year, line 10 is 1.000 and only the earnings between contribution and conversion are taxable. Pre-tax IRA money anywhere makes most of the conversion taxable (worked case 1). The fix is to roll the pre-tax IRA money into an employer plan that accepts it **before 31 December**, since 401(k) balances are not on line 6. Rolling into the plan after the conversion but before year end still works, because line 6 is measured at year end.
+Authority: [2026 Form 8606](https://www.irs.gov/pub/irs-pdf/f8606.pdf). Disaster and other special repayments, QCD/HSA transfers, inherited-account and Roth-plan rollovers require their own treatment; do not use the simplified examples below for them. Check this point with one of our partner accountants.
 
-### Step 6: convert now or not
+### 4. Backdoor Roth and a plan roll-in
 
-The comparison that decides, with the same growth either way:
+A permitted nondeductible contribution followed by an eligible conversion is subject to the same aggregate calculation. No year-end pre-tax balance alone does not establish a tax-free result: current earnings, other distributions, prior basis, outstanding rollovers and contributions excluded by line 4 can change it. Pre-tax balances can make **part**, not necessarily most, of the conversion taxable.
 
-- Paying the tax out of the converted money, conversion wins only if the marginal rate later is **higher** than the marginal rate now. If the rates are equal, the outcomes are equal.
-- Paying the tax from money outside the IRA makes the conversion better, because it moves more money into the tax-free account.
-- Count the side effects at today's rate: the conversion raises AGI for 2026, which can make more Social Security taxable (`us-social-security-benefits-taxation`), cut the senior deduction (`us-new-deductions-tips-overtime-senior-car-loan`), and affect premium tax credits and Medicare premiums two years later.
-- Converting reduces future required minimum distributions, since Roth IRAs have none during the owner's life (`us-secure-2-and-retirement-updates`).
-- Do not convert money needed within five years if under 59½ (step 4.5).
+A valid roll-in of pre-tax IRA funds to an eligible employer plan that accepts them can remove those funds from the year-end IRA balance. Only the otherwise-taxable amount is eligible for that IRA-to-plan rollover; section 408(d)(3)(H) allocates the rolled amount to pre-tax funds first. It may occur after the conversion if completed by 31 December and all rollover conditions are satisfied; after-year-end completion does not remove the year-end amount and an outstanding rollover must still be considered. Confirm plan acceptance and completion; do not send IRA basis into the plan. [408(d)(3)(A), (H)](https://uscode.house.gov/us/usc/t26/s408/); [2026 Form 8606, line 6](https://www.irs.gov/pub/irs-pdf/f8606.pdf).
 
-## Boundary and exception table
+### 5. Recharacterization and later withdrawals
+
+A Roth conversion made in 2018 or later cannot be recharacterized. A regular annual contribution can qualify for recharacterization by the return due date including extensions, using the required trustee transfer of the contribution and attributable net income. [408A(d)(6)](https://uscode.house.gov/us/usc/t26/s408A/); [Pub. 590-A](https://www.irs.gov/publications/p590a).
+
+The conversion recapture clock is separate for each conversion and begins with its tax year. A nonqualified withdrawal within that five-taxable-year period may attract 10% additional tax on the portion taxable when converted, subject to section 72(t) exceptions. Apply Roth ordering first: regular contributions, conversions/rollovers oldest first (taxable portion before nontaxable portion for each), then earnings. Do not tax every under-59½ withdrawal as though it immediately came from a recent conversion. [408A(d)(3)(F), (4)](https://uscode.house.gov/us/usc/t26/s408A/); [Pub. 590-B](https://www.irs.gov/publications/p590b).
+
+A qualified Roth distribution requires the first-Roth-contribution five-taxable-year period **and** age 59½, death, statutory disability, or the qualifying first-home rules (USD 10,000 lifetime limit). Return of excess contributions/earnings is not a qualified distribution. Owner Roth IRAs have no lifetime RMD requirement. A conversion decision must distinguish these tests; anticipated early access requires a partner accountant to determine ordering, recapture and exceptions. [408A(c)(4), (d)(2), (5)](https://uscode.house.gov/us/usc/t26/s408A/); [Pub. 590-B](https://www.irs.gov/publications/p590b).
+
+### 6. Convert now or not
+
+With tax paid from the IRA, identical growth, qualified tax-free Roth withdrawals, no additional distribution tax, and constant marginal rates, compare `amount × (1 − rate now) × growth` with `amount × growth × (1 − rate later)`. Under **those assumptions** later higher tax rates favor conversion; equal rates give equal results. Outside tax funding needs a whole-wealth comparison including the outside funds' opportunity cost; it does not automatically make a conversion better.
+
+The effect on Social Security, the senior deduction, premium tax credits, Medicare premiums and future RMDs is not computed here. Use the companion Guides and the client's actual facts before recommending a conversion. Check this point with one of our partner accountants.
+
+## Exceptions, corrections and filing
 
 | Situation | Treatment |
-| --- | --- |
-| Contribution above the limit or compensation | 6% excise each year it stays (Form 5329) unless withdrawn with earnings by the due date; refer the computation (R-IRA-EXCESS) |
-| Roth contribution made, income turns out too high | Recharacterize to a traditional IRA by the extended due date, or withdraw with earnings |
-| Pre-tax IRA balance at 31 December | Counted on line 6; makes the backdoor mostly taxable |
-| Inherited traditional IRA | Not aggregated with the owner's own IRAs; cannot be converted by a non-spouse beneficiary |
-| SEP or SIMPLE IRA | Counted on line 6 for the pro-rata rule; a SIMPLE IRA cannot be converted in its first 2 years of participation |
-| Missing earlier Forms 8606 | Basis must be rebuilt from records; file the missing forms; without proof the basis is zero |
-| Distribution and conversion in the same year | Both share the same line 10 ratio |
-| Qualified charitable distribution | Comes from pre-tax money first; not on line 7 |
-| Roth 401(k) rolled to a Roth IRA | Not a conversion; no Form 8606 Part II |
+|---|---|
+| Excess personal contributions | Section 4973 generally imposes an annual 6% tax on statutory excess, capped by 6% of year-end account value. Timely corrective distributions and other adjustments affect excess. The Form 5329/correction computation is a non-usable hold. Check this point with one of our partner accountants. [4973(a), (b), (f)](https://uscode.house.gov/us/usc/t26/s4973/) |
+| Roth contribution when income is too high | Establish whether timely recharacterization or a corrective distribution with attributable earnings is available; do not simply leave it in the Roth or assume conversion reversibility. [408A(d)(6)](https://uscode.house.gov/us/usc/t26/s408A/); [Pub. 590-A](https://www.irs.gov/publications/p590a) |
+| Missing earlier Forms 8606 or after-tax plan money | Reconstruct documented basis and correct omitted forms; do not equate absent paperwork with proof that basis is zero. [Pub. 590-A, nondeductible contributions](https://www.irs.gov/publications/p590a). Check this point with one of our partner accountants. |
+| Inherited IRA, first-two-year SIMPLE transfer, after-tax employer-plan/mega-backdoor conversion, nonresident or foreign pension | Non-usable specialist hold; the ordinary examples do not decide these cases. Check this point with one of our partner accountants. |
+| QCD, HSA transfer, special repayment or Roth 401(k) rollover | Preserve its separate reporting/eligibility rules; Part II here concerns traditional-IRA-to-Roth conversions, not a universal rollover worksheet. Check this point with one of our partner accountants. |
 
-### Defaults when a fact is missing
+For an ordinary calendar-year 2026 return without special relief, filing/payment is due **15 April 2027**. A valid ordinary filing extension gives **15 October 2027** to file, not to pay, and does not extend the IRA contribution deadline. Attach Form 8606 where required; separate-spouse and standalone-form rules apply. [219(f)(3)](https://uscode.house.gov/us/usc/t26/s219/); [IRS extension guidance](https://www.irs.gov/filing/get-an-extension-to-file-your-tax-return); [2026 Form 8606](https://www.irs.gov/pub/irs-pdf/f8606.pdf).
 
-| Missing fact | Default, and flag it |
-| --- | --- |
-| Active participant status | Read W-2 box 13; if no W-2, ask |
-| Prior basis | Zero until a prior Form 8606 is produced |
-| 31 December IRA values | Estimate with today's balance and flag; rework when year-end statements arrive |
-| Future tax rate (for the decision) | Show the answer at the current rate and one bracket higher; do not pick for the client |
-
-### Red flags to raise with the client
-
-| Flag | Why it matters |
-| --- | --- |
-| Backdoor Roth with any SEP, SIMPLE or rollover IRA balance | Pro-rata rule makes most of it taxable |
-| Nondeductible contributions with no Form 8606 ever filed | Basis lost, double tax on withdrawal, USD 50 penalty per missed form |
-| Conversion near a Social Security or senior deduction threshold | Extra tax beyond the bracket rate |
-| Converting while under 59½ and planning to withdraw soon | 10% additional tax on early withdrawal of converted amounts |
-| A request to "undo" a conversion | Not possible for 2018 and later conversions |
+Reconcile the custodian's Forms 1099-R and 5498 to actual contributions, conversions, withholding and year-end values. Establish the actual withholding election and net amount transferred into the Roth. Plan additional withholding/estimated payments using `us-quarterly-estimated-tax`; any retained distribution may have its own additional tax. [Pub. 590-A, conversions](https://www.irs.gov/publications/p590a); [Pub. 590-B, withholding](https://www.irs.gov/publications/p590b).
 
 ## Worked cases
 
-**Case 1, a backdoor Roth caught by the pro-rata rule.** A single filer over the Roth range has no prior basis. In 2026 she contributes USD 7,500 nondeductible to a traditional IRA and converts USD 7,500 in the same year. She also has an old rollover IRA, worth USD 67,500 at 31 December 2026.
+**Case 1, a backdoor Roth caught by the pro-rata rule.** a single filer above the Roth range, no prior basis, USD 7,500 nondeductible contribution and USD 7,500 conversion during 2026; an old rollover IRA worth USD 67,500 at 31 December 2026. The illustration assumes no other distributions, earnings, outstanding rollovers or special adjustments, and an eligible conversion.
 
-Form 8606: line 1 USD 7,500, line 3 USD 7,500, line 5 USD 7,500. Line 6 USD 67,500, line 7 zero, line 8 USD 7,500, line 9 USD 75,000. Line 10 = 7,500 / 75,000 = 0.100. Line 11, the nontaxable part = USD 750. Line 18, taxable conversion = **USD 6,750**. Line 14, basis carried to 2027 = USD 6,750. Had she rolled the USD 67,500 into her 401(k) before 31 December, line 10 would be 1.000 and nothing would be taxable.
+Lines 1, 3 and 5 are USD 7,500. Line 6 is USD 67,500; line 7 zero; line 8 USD 7,500; line 9 USD 75,000. Line 10 is 0.100; line 11 is USD 750; taxable line 18 is **USD 6,750**; line 14 carries **USD 6,750** basis forward. If a valid pre-tax-only rollover of the USD 67,500 into an accepting eligible 401(k) plan were completed by 31 December, with the other assumptions unchanged and no outstanding rollover, the ratio would instead be 1.000 and the conversion would have no taxable amount. [2026 Form 8606](https://www.irs.gov/pub/irs-pdf/f8606.pdf); [408(d)(3)(H)](https://uscode.house.gov/us/usc/t26/s408/).
 
 ```oa-check
 name: Backdoor Roth with a pre-tax IRA, Form 8606 (2026)
@@ -170,9 +151,9 @@ expected:
   line_14: 6750.00
 ```
 
-**Case 2, a decision: convert USD 50,000 now or not?** A couple's marginal rate now is 22%. They expect 24% when they withdraw. Assume the money doubles before it is used (any growth works, as long as it is the same either way). The tax is paid out of the converted amount.
+**Case 2, convert USD 50,000 now or not?** The couple asks about USD 50,000, at 22% now versus 24% later, with the money doubling and tax funded from the IRA. These facts contain a funding ambiguity: the calculation below is valid only if USD 50,000 is the gross IRA withdrawal, with USD 11,000 funding tax and USD 39,000 actually converted. It does not model a full USD 50,000 Roth deposit. Keep the requested USD 50,000 and funding facts; hold the recommendation until that ambiguity is resolved.
 
-Convert: USD 50,000 less 22% tax = USD 39,000 in the Roth, doubling to **USD 78,000** tax-free. Do not convert: USD 50,000 doubles to USD 100,000, less 24% on withdrawal = **USD 76,000**. Converting is USD 2,000 better. At equal rates the two are the same; if the later rate were lower than 22%, not converting would win. Before acting, rerun the 2026 Social Security and senior deduction figures on the higher AGI, since those can push the effective rate now above 22%.
+On the qualified-withdrawal/no-additional-tax assumptions in step 6, USD 39,000 doubles to **USD 78,000**. Keeping USD 50,000 traditional produces USD 100,000 before 24% withdrawal tax, or **USD 76,000**, so the conditional difference is **USD 2,000**. Equal marginal rates give equal results; a later rate below 22% favors keeping the money traditional on the same assumptions. Ages, distribution-tax exceptions, holding periods and other income effects were not supplied: this is a conditional projection, not a usable filing or conversion recommendation until those facts are established. Check this point with one of our partner accountants.
 
 ```oa-check
 name: Convert now or not, same growth (2026)
@@ -193,44 +174,22 @@ expected:
 
 ## When to refuse or refer
 
-| Code | Situation | Action |
-| --- | --- | --- |
-| R-IRA-EXCESS | Excess contribution left in past the due date | Refer: Form 5329 6% excise computation |
-| R-IRA-BASIS | Basis from years with no Form 8606, or from rollovers of after-tax 401(k) money | Refer: basis reconstruction |
-| R-IRA-INHERIT | Inherited IRA questions | `us-secure-2-and-retirement-updates` |
-| R-IRA-MEGA | After-tax 401(k) contributions converted in-plan or rolled to a Roth IRA (mega backdoor) | Refer: plan rules and Form 1099-R coding decide |
-| R-IRA-NRA | Nonresident or a foreign pension | Refer |
-
-## Filing and payment
-
-Attach Form 8606 (one per spouse) to the 2026 Form 1040, due **15 April 2027**; an extension to 15 October 2027 extends filing, not payment, and does not extend the deadline for 2026 contributions. The taxable conversion goes on Form 1040 line 4b with the gross amount on line 4a. Tax on a conversion is not withheld unless the client asks; plan estimated payments in the quarter of the conversion (`us-quarterly-estimated-tax`). The custodian reports the conversion on Form 1099-R and the year-end value on Form 5498.
-
-## Completion checklist
-
-- Contribution within USD 7,500 (USD 8,600 at 50 or over) and within compensation.
-- Active participant status for both spouses checked from W-2 box 13.
-- Deductible and nondeductible parts split; nondeductible part on Form 8606 line 1.
-- Line 2 taken from the latest Form 8606 line 14.
-- Line 6 includes every traditional, SEP and SIMPLE IRA at 31 December 2026, and no inherited or 401(k) balance.
-- Line 18 on Form 1040 line 4b.
-- Effect of a conversion on taxable Social Security and the senior deduction checked.
-- Five-year clock recorded for each conversion.
+Confirm the cap/compensation, both spouses' coverage and cohabitation status, separate MAGI tests, supported basis, complete year-end account and distribution data, SIMPLE timing and rollover eligibility, Form 8606 entries, tax-funding method and withdrawal clocks. Keep special-case results held until resolved; do not release a recommendation from either arithmetic example alone.
 
 ## Sources
 
-| Source | URL | Read on |
-| --- | --- | --- |
-| IRS Notice 2025-67. Read for the 2026 IRA limit (USD 7,500), catch-up (USD 1,100), deduction phase-outs (USD 81,000 to 91,000; USD 129,000 to 149,000; USD 242,000 to 252,000; USD 0 to 10,000) and Roth phase-outs (USD 153,000 to 168,000; USD 242,000 to 252,000; USD 0 to 10,000). | https://www.irs.gov/pub/irs-drop/n-25-67.pdf | 2026-11-13 |
-| Form 8606 (2026). Read for Parts I to III, lines 1 to 25c. | https://www.irs.gov/pub/irs-pdf/f8606.pdf | 2026-11-13 |
-| Instructions for Form 8606 (2025). Read for the USD 50 and USD 100 penalties and for no recharacterization of conversions after 2017. | https://www.irs.gov/pub/irs-pdf/i8606.pdf | 2026-11-13 |
-| IRS Pub. 590-A. Read for contribution, deduction and conversion rules and the recharacterization limit. | https://www.irs.gov/pub/irs-pdf/p590a.pdf | 2026-11-13 |
-| 26 U.S.C. 219 (govinfo). Read for (b) the limit and compensation, (c) the spousal IRA, (g)(2) the reduction formula, rounding and USD 200 floor, (g)(3) modified AGI. | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partVII-sec219.htm | 2026-11-13 |
-| 26 U.S.C. 408 (govinfo). Read for (d)(2): all IRAs treated as one contract, values at year end. | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapD-partI-subpartA-sec408.htm | 2026-11-13 |
-| 26 U.S.C. 408A (govinfo). Read for (c)(3) Roth phase-out, (d)(2) qualified distributions, (d)(3) conversions and the 5-year rule, (d)(4) aggregation and ordering, (d)(6)(B)(iii) no recharacterization of conversions. | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapD-partI-subpartA-sec408A.htm | 2026-11-13 |
-| 26 U.S.C. 72 (govinfo). Read for (t), the 10% additional tax. | https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partII-sec72.htm | 2026-11-13 |
+| Source and read scope | URL | Read on |
+|---|---|---|
+| Notice 2025-67, read for 2026 indexed contribution/catch-up and status-specific income limits | https://www.irs.gov/pub/irs-drop/n-25-67.pdf | 2026-11-30 |
+| Sections 219, 408 and 408A, read for compensation, phase-out rounding, aggregation, eligible conversions/roll-ins, recharacterization and withdrawal tests | https://uscode.house.gov/us/usc/t26/s219/; https://uscode.house.gov/us/usc/t26/s408/; https://uscode.house.gov/us/usc/t26/s408A/ | 2026-11-30 |
+| Published 2026 Form 8606, read for Parts I/II, actual lines 1–18, exclusions, special repayment adjustments and positive line-18 reporting | https://www.irs.gov/pub/irs-pdf/f8606.pdf | 2026-11-30 |
+| Instructions download, read for its observed 2025 label and unchanged contribution/conversion definitions; not presented as 2026 instructions | https://www.irs.gov/pub/irs-pdf/i8606.pdf | 2026-11-30 |
+| Publications 590-A and 590-B, read for basis evidence, inherited-account separation, SIMPLE rollover chart, Roth qualification/ordering and withholding; matching completed proof reused | https://www.irs.gov/publications/p590a; https://www.irs.gov/publications/p590b | 2026-11-30 |
+| Sections 72(t), 6693(b) and 4973, read for conversion recapture/early-tax exceptions, reasonable-cause penalties and excess-contribution/value-cap rules | https://uscode.house.gov/us/usc/t26/s72/; https://uscode.house.gov/us/usc/t26/s6693/; https://uscode.house.gov/us/usc/t26/s4973/ | 2026-11-30 |
+| IRS extension guidance, read for October filing extension and April payment obligation; IRA contribution deadline remains separate | https://www.irs.gov/filing/get-an-extension-to-file-your-tax-return | 2026-11-30 |
 
-Not yet confirmed: the 2026 Instructions for Form 8606 were not yet published when read, so the penalty amounts are from the 2025 instructions (they are statutory under section 6693(b) and do not change yearly); the 6% excess-contribution excise and the SIMPLE IRA 2-year rule are stated from Pub. 590-A without a line quote and are routed to referral rather than computed here.
+Not yet confirmed for usable outputs: special repayment adjustments, the specialist computations above and Case 2 without its missing facts. These remain explicit non-usable holds. Check this point with one of our partner accountants. The observed instructions download is labelled 2025; no final 2026 instructions beyond the published form are assumed.
 
 ## Today's figures and who stands behind this skill
 
-This file is an AI skill (tax rules your AI follows) from OpenAccountants, copied on 2026-11-13. Rates, thresholds and deadlines change. For the current version of this skill, its official sources and the named accountant (if any) who stands behind it, call `get_skill` with slug `us-ira-and-roth-conversions-8606` on the OpenAccountants connector (https://www.openaccountants.com/connect), or read https://www.openaccountants.com/skills/us-ira-and-roth-conversions-8606. If neither is available, confirm every figure against the official source pages cited above before relying on it.
+This file is an AI skill (tax rules your AI follows) from OpenAccountants, copied on 2026-11-30. Rates, thresholds and deadlines change. For the current version of this skill, its official sources and the named accountant (if any) who stands behind it, call `get_skill` with slug `us-ira-and-roth-conversions-8606` on the OpenAccountants connector (https://www.openaccountants.com/connect), or read https://www.openaccountants.com/skills/us-ira-and-roth-conversions-8606. If neither is available, confirm every figure against the official source pages cited above before relying on it.

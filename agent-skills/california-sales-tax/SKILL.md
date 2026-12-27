@@ -8,6 +8,7 @@ metadata:
   jurisdiction: "US-CA"
   tax_year: "2026"
   last_updated: "2026-11-27"
+  reviewed_by: "Raz Gasparyan"
 ---
 
 # California sales and use tax: 2026 rates, permits, nexus and filing

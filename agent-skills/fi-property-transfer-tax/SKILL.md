@@ -7,10 +7,10 @@ metadata:
   openaccountants_url: "https://www.openaccountants.com/skills/fi-property-transfer-tax"
   jurisdiction: "FI"
   tax_year: "2026"
-  last_updated: "2026-11-14"
+  last_updated: "2026-12-02"
 ---
 
-# Finland property transfer tax v0.7
+# Finland property transfer tax v0.8
 
 ## Who this applies to
 
@@ -26,7 +26,7 @@ Use for an ordinary buyer of Finnish land, a qualifying leasehold/building or ho
 | Securities ordinary payment | Within 2 months of contract; agent/new-construction exceptions below | Act §21 [text](https://www.finlex.fi/fi/lainsaadanto/1996/931) |
 | Later contingent consideration | Separate 2 months after both obligation and amount confirmed after ordinary deadline | Act §§7(2),21(5), Act 1143/2025 transition [text](https://www.finlex.fi/fi/lainsaadanto/1996/931) |
 | Late title application | 20% of tax for each started 6-month delay, maximum 100% | Act §8 [text](https://www.finlex.fi/fi/lainsaadanto/1996/931) |
-| Voluntary late filing within 60 days | EUR 50 individual/estate; EUR 100 other taxpayer, per return, subject to statutory exceptions | Act §36b [text](https://www.finlex.fi/fi/lainsaadanto/1996/931) |
+| Late return or voluntary correction within 60 days | EUR 50 individual/estate; EUR 100 other taxpayer, per return, subject to statutory exceptions | Act §36b [text](https://www.finlex.fi/fi/lainsaadanto/1996/931) |
 | Tax increase | Ordinary 10% of added tax; statutory minimum EUR 75 individual/estate, EUR 150 other | Act §36a [text](https://www.finlex.fi/fi/lainsaadanto/1996/931) |
 
 ## The base
@@ -35,15 +35,15 @@ Use for an ordinary buyer of Finnish land, a qualifying leasehold/building or ho
 
 Establish cash consideration plus the fair value of other consideration under §6, allocating supported amounts between the acquired property and any separately transferred assets. If no allocation is established, §6 can tax the whole consideration. A debt assumed as consideration is not excluded merely because cash goes to a lender. For an exchange, analyse each party's acquisition and its consideration, rather than taxing only a cash balancing amount. Record the acquired fraction and ensure the price already reflects it; do not multiply by the ownership fraction twice. [Act §§4–6][law].
 
-Separate movable items only with evidence of what was sold and its defensible value. A plot and a building owned by different persons require separate titles and bases. A right to lease land is within §5 when its statutory registration/transfer conditions are met. For a pure gratuitous gift or inheritance, preserve the instrument and liability evidence; an accompanying paid acquisition remains separately analysable. [Act §§4–6][law].
+Separate movable items only with evidence of what was sold and its defensible value. For a plot and building owned by different persons, identify each owner, conveyance and consideration separately; registration requirements can differ. Section 5 covers a fixed-term lease or other right over another person's land or water where it can be transferred without consulting the owner and the land has, or the contract permits, buildings or equipment owned by the right-holder; registration is required under Land Code 14:2. [Land Code 11:1,14:2][land-code]. For a pure gratuitous gift or inheritance, preserve the instrument and liability evidence; an accompanying paid acquisition remains separately analysable. [Act §§4–6][law].
 
 ### Housing and property-company shares
 
 Start with cash plus the value of other consideration, including a contractual performance to a third party benefiting the seller within §20(1). Add debt allocated to the shares where §20(3)–(5) requires it: unpaid housing-company debt can be taxable even if the purchaser leaves the company to repay it through later charges. Reconcile the debt-free base to the deed, manager's certificate, loan ledger and ownership-transfer facts. Do not add a loan a second time where the stated debt-free consideration already includes it. [Act §20][law].
 
-For newly built property-company shares, establish completion/approval for use, ownership transfer and construction-period debt under §20(5). Do not select an advertised cash price while excluding an allocated construction loan. The buyer's own bank financing does not independently add to the base when it merely finances consideration already included. [Act §20][law].
+For property-company shares transferred during or before construction, §20(5) uses the allocated share of all company debts when the building is completed and approved for use, or at earlier ownership transfer, including the allocated debt already paid to the company or seller. Establish those dates and the debt allocation. Do not select an advertised cash price while excluding an allocated construction loan. The buyer's own bank financing does not independently add to the base when it merely finances consideration already included. [Act §20][law].
 
-Multiply the correctly established base by 3% or 1.5%. A consideration stated in a foreign currency is converted to euros at the European Central Bank rate published for the payment date, and no tax is payable if the amount is under EUR 10. [Act §27][law]. For several buyers prepare each buyer's allocation and own return/payment; the total of their bases and tax must reconcile to the acquisition. [Act §§6,20,30][law].
+Multiply the correctly established base by 3% or 1.5%. A consideration stated in a foreign currency is converted to euros at the European Central Bank rate published for the payment date, and no tax is payable if the amount is under EUR 10 per buyer; the return is still required. [Act §27][law]. For several buyers prepare each buyer's allocation and own return/payment; the total of their bases and tax must reconcile to the acquisition. [Act §§6,20,30][law].
 
 ### Exemption screen
 
@@ -51,7 +51,7 @@ First-home relief is abolished for contracts from 1 January 2024. Do not give a 
 
 ## Deadlines and filing
 
-File a transfer-tax return by the tax-payment deadline under §30, including an exempt business-transfer return where required. Corporate entities file electronically. Use the buyer's transfer-tax reference and retain the return receipt, payment and certificate. Filing does not itself pay the tax. [Act §§7,21,30][law]; [Vero filing instructions][filing].
+File a transfer-tax return by the tax-payment deadline under §30, including an exempt business-transfer return where required. Corporate entities file electronically; the Tax Administration may accept paper for a special reason. Use the buyer's transfer-tax reference and retain the return receipt, payment and certificate. Filing does not itself pay the tax. [Act §§7,21,30][law]; [Vero filing instructions][filing].
 
 | Transaction | Ordinary deadline / filer |
 |---|---|
@@ -59,19 +59,19 @@ File a transfer-tax return by the tax-payment deadline under §30, including an 
 | Building with no title/leasehold registration | Buyer files and pays within 6 months of contract. |
 | Existing housing shares, private sale | Buyer files and pays within 2 months of signing. |
 | Existing housing shares with real-estate agent | Pay at signing; agent supplies the return under its reporting duty. Confirm the certificate. |
-| New construction within §21(2) | Buyer files and pays within 2 months after ownership transfer; agent involvement does not remove the buyer's duty. |
+| New construction within §21(2) | Buyer files and pays within 2 months after ownership transfer; if the shares are resold before ownership passes, the earlier acquisition's tax is due within 2 months of that resale. Agent involvement does not remove the buyer's duty. |
 
-[Act §§7,21,30–31][law]; [Vero deadline table][deadlines]. For digital deeds signed on different dates, use the final required signature as the contract date. Apply next-business-day rules for a statutory holiday/weekend; calendar the registration application separately. [Vero filing instructions][filing]; [deadline table][deadlines].
+[Act §§7,21,30–31][law]; [Vero deadline table][deadlines]. For digital deeds signed on different dates, use the final required signature as the contract date. For calculated time limits, apply the statutory next-business-day rule where the last day is a public holiday, Independence Day, May Day, Christmas Eve, Midsummer Eve or Saturday; keep payment-at-signing and registration-application timing separate. [Statutory Deadlines Act §§1,3,5][time-law]. [Vero filing instructions][filing]; [deadline table][deadlines].
 
-For a **contract signed from 1 January 2026** with a true contingent earnout, report the clause on the original return and pay the known original tax by its ordinary deadline. If both obligation and amount become known by that deadline, include them by that original deadline. If confirmed later, correct the return with the amount and confirmation date and pay the additional tax within two months. This does not extend a fixed purchase-price instalment's deadline. Preserve the clause and evidence of confirmation, not just the bank-payment date. [Act §§7(2),21(5), Act 1143/2025][law]; [Vero earnout instructions][earnout].
+For a **contract signed from 1 January 2026** with a true contingent earnout, report the clause on the original return and pay the known original tax by its ordinary deadline. If both obligation and amount become known by that deadline, include them by that original deadline. If confirmed later, correct the return with the amount and confirmation date and pay the additional tax within two months. This does not extend a fixed purchase-price instalment's deadline or the deadline for a guaranteed minimum additional price. Preserve the clause and evidence of confirmation, not just the bank-payment date. [Act §§7(2),21(5), Act 1143/2025][law]; [Vero earnout instructions][earnout].
 
-A wrong return is corrected by a full replacement including unchanged information. A correctly filed tax that was underpaid requires the missing payment, not a fabricated new acquisition. If both declared and paid tax were too high, apply for a refund instead of expecting a replacement return alone to refund paid tax. Ordinary refund claims are within three years after the end of the year of the transfer; §40 has a separate ten-year maximum for the specified invalidation/unwinding grounds. Keep the signed deed and ground for relief. [Act §40][law]; [Vero correction procedure][corrections].
+A wrong return is corrected by a full replacement including unchanged information. A correctly filed tax that was underpaid requires the missing payment, not a fabricated new acquisition. If both declared and paid tax were too high, apply for a refund instead of expecting a replacement return alone to refund paid tax. Refund claims under §40 normally expire three years from the start of the year following the statutory tax year, or ten years for its specified invalidation/unwinding grounds. Under §32a the tax year is generally the ownership-transfer year; contingent additional consideration uses the year its payment obligation arises, while §21(2) new-construction acquisitions use the year the tax is due. Keep the signed deed and ground for relief. [Act §40][law]; [Vero correction procedure][corrections].
 
 ## Penalties and interest
 
-Voluntary filing/correction within 60 days uses the late fee rather than the tax increase where §36b conditions hold. Outside that route, §36a imposes 10% of added tax ordinarily; repeated or manifest disregard 15–50%, estimated assessment 25%, unclear/unreasonable circumstances 5%, qualifying voluntary post-60-day correction 2%, with statutory minimums and waiver conditions. Do not select the smallest percentage without establishing its conditions. A late earnout return has its own sanction exposure. [Act §§36–36b][law]; [Vero earnout instructions][earnout].
+A late return or voluntary correction of another reporting omission within 60 days uses the late fee rather than the tax increase where §36b conditions hold. Outside that route, §36a imposes 10% of added tax ordinarily; repeated or manifest disregard 15–50%, estimated assessment 25%, the §36a(4) interpretative/unclear-matter framework or other specially unreasonable circumstances 5%, qualifying voluntary post-60-day correction 2%, with statutory minimums and waiver conditions. Do not select the smallest percentage without establishing its conditions. A late earnout return has its own sanction exposure. Section 36 excludes omitted taxpayer-favourable information outside the aggravated route and requires nonimposition for a minor omission, valid reason or the specified unreasonable circumstances. A late fee also has outside-control, minor-omission, valid-reason or other special-reason exceptions. Responsibility follows the actual reporting omission, not merely involvement in the purchase. [Act §§36–36b][law]; [Vero earnout instructions][earnout].
 
-Late title registration can add the separate §8 surcharge even if the transfer tax was already paid. If the property was transferred more than once before title is applied for, the applicant also pays the tax, with surcharges, on earlier transfers made in the three years before the application. [Act §§8–9][law]. Overdue tax also bears interest, **9.5% for days in 2026**, from the day after the payment deadline through payment. Do not use that rate for 2027 without confirming the annual rate. [Act §§8,28][law]; [Vero late-payment guidance][late].
+Late title registration can add the separate §8 surcharge even if the transfer tax was already paid. If the property was transferred more than once before title is applied for, the applicant also pays the tax, with surcharges, on earlier transfers made in the three years before the application, except when the property was bought at a compulsory auction. [Act §§8–9][law]. Overdue tax also bears interest, **9.5% for days in 2026**, from the day after the payment deadline through payment. Do not use that rate for 2027 without confirming the annual rate. [Act §§8,28][law]; [Late-interest Act §5b][interest-law]; [Vero late-payment guidance][late].
 
 ## Cross-border points
 
@@ -134,7 +134,9 @@ expected:
 
 ## Sources
 
-| Official source | Scope | Read date |
+The table retains the original recorded October read dates. The following selected operative scopes were read on 2 December 2026: Transfer Tax Act §§1–11,15–18,20–25,27–31a,32a,36–36b,40,43 and the 1185/2023 and 1143/2025 commencement provisions; Statutory Deadlines Act §§1–3,5; Late-interest Act §§5a–5b; Land Code 11:1 and 14:2; and Self-assessed Tax Procedure Act §6 as the sanction provision's explicit dependency. This is not a whole-instrument read. The linked Vero filing, deadline, earnout, correction, corporate-stock, real-estate-buyer and foreign-buyer instructions and the applicable late-payment paragraphs were checked for their stated scope. Future-effective provisions are not applied to 2026.
+
+| Official source | Scope | Recorded read date |
 |---|---|---|
 | [Transfer Tax Act 931/1996][law] | §§4–9,15–23,27,30–31,36–36b,40; current 2026 wording and 1143/2025 transition | 2026-10-26 |
 | [Vero overview][overview] | Rates and first-home transition | 2026-10-26 |
@@ -143,9 +145,13 @@ expected:
 | [Vero correction procedure][corrections] | Replacement versus payment/refund | 2026-10-26 |
 | [Vero corporate-stock guidance][stock] | Nonresident transaction classification | 2026-10-23 |
 | [Vero late-payment guidance][late] | Interest and sanctions | 2026-10-26 |
+| [Vero real-estate buyer](https://www.vero.fi/en/individuals/property/transfer-tax/buying_real_propert/); [foreign buyer](https://www.vero.fi/en/individuals/property/transfer-tax/instructions-for-filing-and-paying-transfer-tax/buyers-from-outside-finland/); [securities procedure](https://vero.fi/syventavat-vero-ohjeet/ohje-hakusivu/79871/varainsiirtovero-arvopapereiden-luovutuksessa8/) | Selected ownership/allocation, registration and reporting conditions; late-interest day count follows the statute cited above | 2026-12-02 |
 
 Not yet confirmed: none for the ordinary acquisition computation above. Reorganisations, special fund/public-body exemptions and pre-2024 first-home claims require their own transaction-specific analysis.
 
+[land-code]: https://www.finlex.fi/fi/lainsaadanto/1995/540
+[interest-law]: https://www.finlex.fi/fi/lainsaadanto/1995/1556
+[time-law]: https://www.finlex.fi/fi/lainsaadanto/1930/150
 [law]: https://www.finlex.fi/fi/lainsaadanto/1996/931
 [overview]: https://www.vero.fi/en/individuals/property/transfer-tax/
 [filing]: https://www.vero.fi/en/individuals/property/transfer-tax/instructions-for-filing-and-paying-transfer-tax/
@@ -159,4 +165,4 @@ Not yet confirmed: none for the ordinary acquisition computation above. Reorgani
 
 ## Today's figures and who stands behind this skill
 
-This file is an AI skill (tax rules your AI follows) from OpenAccountants, copied on 2026-11-14. Rates, thresholds and deadlines change. For the current version of this skill, its official sources and the named accountant (if any) who stands behind it, call `get_skill` with slug `fi-property-transfer-tax` on the OpenAccountants connector (https://www.openaccountants.com/connect), or read https://www.openaccountants.com/skills/fi-property-transfer-tax. If neither is available, confirm every figure against the official source pages cited above before relying on it.
+This file is an AI skill (tax rules your AI follows) from OpenAccountants, copied on 2026-12-02. Rates, thresholds and deadlines change. For the current version of this skill, its official sources and the named accountant (if any) who stands behind it, call `get_skill` with slug `fi-property-transfer-tax` on the OpenAccountants connector (https://www.openaccountants.com/connect), or read https://www.openaccountants.com/skills/fi-property-transfer-tax. If neither is available, confirm every figure against the official source pages cited above before relying on it.

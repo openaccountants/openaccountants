@@ -616,7 +616,7 @@ class DeliveryVerificationTests(unittest.TestCase):
              mock.patch.object(delivery, "deliver", side_effect=send), \
              mock.patch.dict(os.environ, {"PLATFORM_INGEST_SECRET": "synthetic-secret"}), redirect_stdout(io.StringIO()):
             result = delivery.main(["--since", "base", "--work-list", "--send"])
-        self.assertEqual(result, 1)
+        self.assertEqual(result, 0)  # recorded on the work list, not a failed commit
         self.assertEqual(snapshots[-1], {second: "held"})
 
     def test_a_failed_work_list_write_stops_before_delivery(self):
@@ -636,7 +636,7 @@ class DeliveryVerificationTests(unittest.TestCase):
              mock.patch.object(delivery, "collect_batches", return_value=[self.batch]) as collect, \
              mock.patch.object(delivery, "deliver", side_effect=urllib.error.URLError("offline")), \
              mock.patch.dict(os.environ, {"PLATFORM_INGEST_SECRET": "synthetic-secret"}), redirect_stdout(io.StringIO()):
-            self.assertEqual(delivery.main(["--since", "base", "--work-list", "--send"]), 1)
+            self.assertEqual(delivery.main(["--since", "base", "--work-list", "--send"]), 0)
         self.assertEqual(collect.call_args.args[-1], [path])
         self.assertEqual(snapshots[-1], {path: "failed"})
 
