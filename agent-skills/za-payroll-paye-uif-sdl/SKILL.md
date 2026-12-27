@@ -7,7 +7,7 @@ metadata:
   openaccountants_url: "https://www.openaccountants.com/skills/za-payroll-paye-uif-sdl"
   jurisdiction: "ZA"
   tax_year: "2026"
-  last_updated: "2026-12-01"
+  last_updated: "2026-12-17"
 ---
 
 # South African payroll: PAYE, UIF and SDL for the 2027 tax year
@@ -67,11 +67,11 @@ Not covered here, refer to a specialist: the Employment Tax Incentive; retiremen
 | Medical scheme fees tax credit, first dependant | R376 a month | 2027 | [G21](https://www.sars.gov.za/wp-content/uploads/Ops/Guides/PAYE-GEN-01-G21-Guide-for-Employers-iro-Employees-Tax-for-2027-External-Guide.pdf) |
 | Medical scheme fees tax credit, each additional dependant | R254 a month | 2027 | [G21](https://www.sars.gov.za/wp-content/uploads/Ops/Guides/PAYE-GEN-01-G21-Guide-for-Employers-iro-Employees-Tax-for-2027-External-Guide.pdf) |
 | Retirement fund deduction limit | Lowest of the 3 s11F(2) limits below, including the enacted R350 000 ceiling. Hold calculations that depend on the proposed R430 000 ceiling | 2027 | [SARS s11F guidance](https://www.sars.gov.za/faq/faq-what-are-s11f-annual-allowable-deductions/) and [B34–2026, clause 7](https://www.parliament.gov.za/bill/2335584) |
-| UIF, employee | 1% of remuneration | current | [UIC Act s6(1)(a)(i)](https://sars.mylexisnexis.co.za/) |
-| UIF, employer | 1% of remuneration for each employee | current | [UIC Act s6(1)(a)(ii)](https://sars.mylexisnexis.co.za/) |
+| UIF, employee | 1% of remuneration | current | [SARS UIF page](https://www.sars.gov.za/types-of-tax/unemployment-insurance-fund/) |
+| UIF, employer | 1% of remuneration for each employee | current | [SARS UIF page](https://www.sars.gov.za/types-of-tax/unemployment-insurance-fund/) |
 | UIF remuneration ceiling | R17 712 a month (R212 544 a year), from 1 June 2021 | current | [UIC Act s6(2) (set by GN 475, GG 44641 of 28 May 2021, per the consolidation's note); amount from SARS UIF page and G21](https://www.sars.gov.za/types-of-tax/unemployment-insurance-fund/) |
 | UIF maximum employee deduction | R177.12 a month | current | [SARS UIF page](https://www.sars.gov.za/types-of-tax/unemployment-insurance-fund/) |
-| SDL | 1% of the leviable amount (monthly remuneration as determined for PAYE) | current | [SDL Act s3(1)(a)(ii), (3)](https://sars.mylexisnexis.co.za/) |
+| SDL | 1% of the leviable amount (monthly remuneration as determined for PAYE) | current | [SARS SDL page](https://www.sars.gov.za/types-of-tax/skills-development-levy/) and [G21](https://www.sars.gov.za/wp-content/uploads/Ops/Guides/PAYE-GEN-01-G21-Guide-for-Employers-iro-Employees-Tax-for-2027-External-Guide.pdf) |
 | SDL exemption | expected remuneration over the next 12 months not above R500 000 | current | [SDL Act s4(b)](https://sars.mylexisnexis.co.za/) |
 | Company car fringe benefit | 3.5% a month of determined value (3.25% if a maintenance plan was included in the price) | 2027 | [G21](https://www.sars.gov.za/wp-content/uploads/Ops/Guides/PAYE-GEN-01-G21-Guide-for-Employers-iro-Employees-Tax-for-2027-External-Guide.pdf) |
 | Travel allowance subject to PAYE | 80% of the allowance (20% if the employer is satisfied business use is at least 80%) | 2027 | [G21](https://www.sars.gov.za/wp-content/uploads/Ops/Guides/PAYE-GEN-01-G21-Guide-for-Employers-iro-Employees-Tax-for-2027-External-Guide.pdf) |
@@ -259,6 +259,7 @@ expected:
 | Taxation Laws Amendment Act 17 of 2023, s13, for the enacted short-year retirement cap from 1 March 2024. | https://www.sars.gov.za/wp-content/uploads/Legal/AmendActs/Legal-LPrim-AA-2023-03-Taxation-Laws-Amendment-Act-17-of-2023-GG-49894-Notice-4226-22-December-2023.pdf | 2026-12-01 |
 | Tax Administration Laws Amendment Act 18 of 2023, s13, for the PAYE withholding and payment provisions. | https://www.sars.gov.za/wp-content/uploads/Legal/AmendActs/Legal-LPrim-AA-2023-02-Tax-Administration-Laws-Amendment-Act-18-of-2023-GG-49947-Notice-4227-22-December-2023.pdf | 2026-12-01 |
 | Parliament, B34–2026, and clause 7 of the proposed retirement deduction change | https://www.parliament.gov.za/bill/2335584 and https://www.sars.gov.za/legal-lprep-bills-2026-03-rates-and-monetary-amounts-and-amendment-of-revenue-laws-bill-b34-2026-21-october-2026/ | 2026-11-30 |
+| SARS, Guide on the Determination of Medical Tax Credits (Issue 18), sections 3.6.1 and 4, for the payroll additional medical tax credit for employees aged 65 or older (33.3% of qualifying scheme fees above 3 times the ordinary medical credit, excluding out-of-pocket expenses). | https://www.sars.gov.za/wp-content/uploads/Ops/Guides/Legal-Pub-Guide-IT07-Guide-on-the-Determination-of-Medical-Tax-Credits.pdf | 2026-12-17 |
 
 Not yet confirmed:
 - The text of GN 475 (GG 44641 of 28 May 2021) setting the UIF ceiling under UIC Act s6(2). The consolidation names the notice, but its subordinate legislation is behind a login. The R17 712 figure is SARS's own (UIF page and guide G21).
@@ -273,4 +274,4 @@ Not yet confirmed:
 
 ## Today's figures and who stands behind this skill
 
-This file is an AI skill (tax rules your AI follows) from OpenAccountants, copied on 2026-12-01. Rates, thresholds and deadlines change. For the current version of this skill, its official sources and the named accountant (if any) who stands behind it, call `get_skill` with slug `za-payroll-paye-uif-sdl` on the OpenAccountants connector (https://www.openaccountants.com/connect), or read https://www.openaccountants.com/skills/za-payroll-paye-uif-sdl. If neither is available, confirm every figure against the official source pages cited above before relying on it.
+This file is an AI skill (tax rules your AI follows) from OpenAccountants, copied on 2026-12-17. Rates, thresholds and deadlines change. For the current version of this skill, its official sources and the named accountant (if any) who stands behind it, call `get_skill` with slug `za-payroll-paye-uif-sdl` on the OpenAccountants connector (https://www.openaccountants.com/connect), or read https://www.openaccountants.com/skills/za-payroll-paye-uif-sdl. If neither is available, confirm every figure against the official source pages cited above before relying on it.
