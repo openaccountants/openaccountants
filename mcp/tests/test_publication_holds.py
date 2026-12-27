@@ -92,5 +92,149 @@ class PublicationHoldTests(unittest.TestCase):
             server.get_skill("child")
 
 
+def metadata_document(fields="", name="child"):
+    return f"---\nname: {name}\njurisdiction: XX\n{fields}---\n\n# Fictional\n\nFictional body.\n"
+
+
+class PublicationMetadataTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+        self.patch = patch.object(server, "PACKAGES_DIR", self.root)
+        self.patch.start()
+        server._index.cache_clear()
+        self.addCleanup(self.temp.cleanup)
+        self.addCleanup(self.patch.stop)
+        self.addCleanup(server._index.cache_clear)
+
+    def write(self, fields="", name="child", folder="xx"):
+        path = self.root / folder / f"{name}.md"
+        path.parent.mkdir(exist_ok=True)
+        path.write_text(metadata_document(fields, name), encoding="utf-8")
+        return path
+
+    def assert_ambiguous(self):
+        for read in (server.list_skills, lambda: server.get_skill("child"),
+                     lambda: server.get_skill_sections("child"), lambda: server.search_skills("Fictional")):
+            with self.assertRaisesRegex(server.ToolInputError, "(?i)publication metadata"):
+                read()
+
+    def test_duplicate_source_hold_in_both_orders_is_rejected(self):
+        for fields in ("status: needs_sources\nstatus: active\n", "status: active\nstatus: needs_sources\n"):
+            with self.subTest(fields=fields):
+                server._index.cache_clear()
+                self.write(fields)
+                self.assert_ambiguous()
+
+    def test_duplicate_dependencies_in_both_orders_are_rejected(self):
+        self.write("status: needs_sources\n", "parent")
+        for fields in ("depends_on: [parent]\ndepends_on: []\n", "depends_on: []\ndepends_on: [parent]\n"):
+            with self.subTest(fields=fields):
+                server._index.cache_clear()
+                self.write(fields)
+                self.assert_ambiguous()
+
+    def test_duplicate_identity_cannot_reassign_a_hold(self):
+        self.write("name: other\nstatus: needs_sources\n")
+        self.assert_ambiguous()
+
+    def test_quoted_merged_and_aliased_duplicate_keys_are_rejected(self):
+        for fields in (
+            '"status": needs_sources\nstatus: active\n',
+            "defaults: &base\n  status: needs_sources\n<<: *base\nstatus: active\n",
+            "status: active\ndefaults: &base\n  status: needs_sources\n<<: *base\n",
+            "key: &key status\n*key: needs_sources\nstatus: active\n",
+            "defaults: &base\n  depends_on: [parent]\n<<: *base\ndepends_on: []\n",
+        ):
+            with self.subTest(fields=fields):
+                server._index.cache_clear()
+                self.write(fields)
+                self.assert_ambiguous()
+
+    def test_publication_critical_types_are_not_coerced_or_discarded(self):
+        for fields in ("status: null\n", "status: []\n", "status: false\n", "status: ''\n",
+                       "depends_on: parent\n", "depends_on: null\n", "depends_on: {}\n",
+                       "depends_on: [false]\n", "depends_on: ['']\n", "depends_on: [[parent]]\n"):
+            with self.subTest(fields=fields):
+                server._index.cache_clear()
+                self.write(fields)
+                self.assert_ambiguous()
+        self.write()
+        self.write(name="false")
+        server._index.cache_clear()
+        with self.assertRaisesRegex(server.ToolInputError, "(?i)publication metadata name"):
+            server.list_skills()
+
+    def test_unrelated_bad_description_still_salvages_usable_metadata(self):
+        self.write("description: Fictional: legacy description\nstatus: draft\ndepends_on: []\n")
+        self.assertEqual(server.list_skills()["total"], 1)
+        self.assertIn("Fictional body.", server.get_skill("child")["markdown"])
+
+    def test_unrelated_fallback_preserves_explicit_and_dependency_holds(self):
+        self.write("description: Fictional: legacy description\nstatus: NEEDS_SOURCES\n", "parent")
+        self.write("description: Fictional: legacy description\ndepends_on: [parent]\n")
+        self.assertEqual(server.list_skills()["total"], 0)
+        with self.assertRaisesRegex(server.ToolInputError, "required companion"):
+            server.get_skill("child")
+        with self.assertRaisesRegex(server.ToolInputError, "held from publication"):
+            server.get_skill("parent")
+
+    def test_fallback_cannot_discard_malformed_or_duplicate_critical_fields(self):
+        for fields in (
+            "description: Fictional: legacy description\nstatus: [needs_sources\n",
+            "description: Fictional: legacy description\ndepends_on: [parent\n",
+            "description: Fictional: legacy description\nstatus: needs_sources\nstatus: active\n",
+            'description: Fictional: legacy description\n"status": needs_sources\n',
+            "description: Fictional: legacy description\ndefaults: &base\n  status: needs_sources\n<<: *base\n",
+            "description: Fictional: legacy description\n  status: needs_sources\n",
+            'description: Fictional: legacy description\n  "depends_on": [parent]\n',
+            "description: Fictional: legacy description\n  <<: {status: needs_sources}\n",
+            "key: &key status\ndescription: Fictional: legacy description\n  *key: needs_sources\n",
+        ):
+            with self.subTest(fields=fields):
+                server._index.cache_clear()
+                self.write(fields)
+                self.assert_ambiguous()
+
+    def test_warm_catalogue_cannot_fall_back_to_old_usable_metadata(self):
+        self.write()
+        self.assertEqual(server.list_skills()["total"], 1)
+        self.write("status: needs_sources\nstatus: active\n")
+        self.assert_ambiguous()
+
+    def test_warm_known_alias_cannot_erase_an_ambiguous_hold(self):
+        self.write(folder="aa")
+        self.write(folder="zz")
+        self.assertEqual(server.list_skills()["total"], 1)
+        self.write("status: needs_sources\nstatus: active\n", folder="zz")
+        self.assert_ambiguous()
+
+    def test_warm_parent_ambiguity_blocks_dependent_reads_and_inventory(self):
+        self.write(name="parent")
+        self.write("depends_on: [parent]\n")
+        self.assertEqual(server.list_skills()["total"], 2)
+        self.write("status: needs_sources\nstatus: active\n", "parent")
+        self.assert_ambiguous()
+
+    def test_valid_drafts_non_tax_and_noncritical_legacy_metadata_remain_usable(self):
+        self.write("status: draft\ntier: 2\ndescription: first\ndescription: second\n"
+                   "domain: financial-reporting\nstandard: IFRS\n"
+                   "extra: {status: unrelated, name: nested, depends_on: not-publication-metadata}\n")
+        self.assertEqual(server.list_skills()["total"], 1)
+        self.assertIn("Fictional body.", server.get_skill("child")["markdown"])
+        meta, body = server._parse_frontmatter(metadata_document("description: |\n  status: literal body text\n"))
+        self.assertEqual(meta["description"], "status: literal body text")
+        self.assertEqual(body, "# Fictional\n\nFictional body.\n")
+        self.write("description: |\n  status: literal text, not a hold\nlegacy: Fictional: legacy value\n")
+        self.assertIn("Fictional body.", server.get_skill("child")["markdown"])
+
+    def test_nonoverlapping_merge_and_alias_values_preserve_valid_holds(self):
+        self.write("defaults: &base\n  status: needs_sources\n<<: *base\n", "parent")
+        self.write("prerequisites: &deps [parent]\ndepends_on: *deps\n")
+        self.assertEqual(server.list_skills()["total"], 0)
+        with self.assertRaisesRegex(server.ToolInputError, "required companion"):
+            server.get_skill("child")
+
+
 if __name__ == "__main__":
     unittest.main()
