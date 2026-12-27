@@ -4,8 +4,8 @@ description: >
   Brazil corporate income tax for calendar year 2026 for ordinary resident companies
   and advisers calculating IRPJ and CSLL. Covers lucro real, eligibility for lucro
   presumido, ordinary rates and the IRPJ surcharge, the 2026 increase in presumptive
-  percentages under LC 224/2025, activity allocation, deductions, separate loss
-  pools, quarterly payments, annual estimates, ECF and DCTFWeb/MIT. Includes the
+  percentages under LC 224/2025 and the larger 2027 increase under LC 239/2026,
+  activity allocation, deductions, separate loss pools, quarterly payments, annual estimates, ECF and DCTFWeb/MIT. Includes the
   dividend changes under Lei 15.270/2025 and two recomputing cases, including a
   lucro real versus presumido decision. Trigger on IRPJ, CSLL, lucro presumido,
   lucro real, Brazil company tax, ECF and corporate tax Brazil. Financial-sector
@@ -18,16 +18,16 @@ category: international
 domain: corporate-tax
 type: situation-rules
 tax_year: 2026
-version: 0.2
+version: 0.4
 tier: 2
-last_updated: 2026-11-15
+last_updated: 2026-12-26
 ---
 
-# Brazil corporate income tax: IRPJ and CSLL in 2026 v0.2
+# Brazil corporate income tax: IRPJ and CSLL in 2026 v0.4
 
 > **General reference only.** This skill is general tax/accounting reference material for AI-assisted workflows. It has not been reviewed for any specific person's facts, documents, elections, deadlines, residency, filing status, or local procedures. Do not rely on it to file, pay, amend, or take a tax position without review by a qualified professional in the relevant jurisdiction.
 
-**Quick reference.** Ordinary IRPJ is 15% plus 10% on the base above BRL 20,000 multiplied by the months in the assessment period. Ordinary CSLL is 9% on its separately reconciled base. Lucro presumido percentages are not tax rates. From 2026 their increase applies to the excess revenue slice, with IRPJ beginning in the first quarter and CSLL in the second. Sources and conditions are in the table below.
+**Quick reference.** Ordinary IRPJ is 15% plus 10% on the base above BRL 20,000 multiplied by the months in the assessment period. Ordinary CSLL is 9% on its separately reconciled base. Lucro presumido percentages are not tax rates. From 2026 their increase applies to the excess revenue slice, with IRPJ beginning in the first quarter and CSLL in the second. In 2027 that increase goes from 10% to 20%: for IRPJ from 1 January and for CSLL from 1 March. Sources and conditions are in the table below.
 
 **Required inputs.** Establish the company's activities, prior-year total revenue, actual adjusted profits and separate loss balances, existing regime election, domestic/foreign receipts and quarter before computing. Currency: Brazilian reais (BRL); authority: Receita Federal do Brasil (RFB); year here means income earned in calendar 2026, rather than a return filed during 2026 for 2025.
 
@@ -43,7 +43,7 @@ Read [br-simples-nacional](br-simples-nacional.md) for the separate simplified r
 
 Each quotation is the short original wording of the cited provision. The computations below derive period amounts from these figures.
 
-| Item and conditions | Rate or amount, 2026 | Official source and exact words |
+| Item and conditions | Rate or amount, 2026 unless the row says 2027 | Official source and exact words |
 |---|---|---|
 | Ordinary IRPJ on real, presumed or arbitrated taxable profit | 15% | [Lei 9.249 art. 3](https://www.planalto.gov.br/ccivil_03/leis/l9249.htm#art3): "A alíquota do imposto de renda das pessoas jurídicas é de quinze por cento" |
 | IRPJ surcharge on the portion above the assessment-period allowance, with no deduction against the surcharge | 10%; allowance BRL 20,000 × months, hence BRL 60,000 for a full quarter (derived: 20,000 × 3) | [Lei 9.249 art. 3 §§1,4](https://www.planalto.gov.br/ccivil_03/leis/l9249.htm#art3): "multiplicação de R$ 20.000,00"; "à alíquota de dez por cento" |
@@ -55,8 +55,10 @@ Each quotation is the short original wording of the cited provision. The computa
 | General services, business intermediation and property/rights administration or letting IRPJ presumption | 32%; qualifying hospital/diagnostic services have an exception requiring business form and Anvisa compliance | [Lei 9.249 art. 15 §1 III](https://www.planalto.gov.br/ccivil_03/leis/l9249.htm#art15): "trinta e dois por cento"; "atenda às normas da Agência Nacional de Vigilância Sanitária" |
 | Companies exclusively providing eligible general services; excludes hospital, transport and legally regulated professional-service companies | 16% IRPJ presumption if annual gross revenue is at most BRL 120,000; not a reduction in the CSLL percentage | [Lei 9.250 art. 40 and sole paragraph](https://www2.camara.leg.br/legin/fed/lei/1995/lei-9250-26-dezembro-1995-362566-normaatualizada-pl.html): "receita bruta anual seja de até R$ 120.000,00"; "percentual de 16%" |
 | Ordinary CSLL presumption | 12%; activities under art. 15 §1 III use 32% instead | [Lei 9.249 art. 20 I,III](https://www.planalto.gov.br/ccivil_03/leis/l9249.htm#art20): "32% (trinta e dois por cento)"; "12% (doze por cento) para as demais receitas brutas" |
-| 2026 presumption increase, only on excess relevant gross revenue; allocation and timing below | Increase percentage by 10% of itself, not 10 percentage points; annual reference BRL 5,000,000 | [LC 224 art. 4 §4 VII, §5](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp224.htm#art4): "acréscimo de 10%"; "que exceda o valor de R$ 5.000.000,00" |
+| 2026 presumption increase, only on excess relevant gross revenue; allocation and timing below | Increase percentage by 10% of itself, not 10 percentage points; annual reference BRL 5,000,000 | [LC 224 art. 4 §4 VII, §5](https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-224-26-dezembro-2025-798608-normaatualizada-pl.pdf): "acréscimo de 10%"; "que exceda o valor de R$ 5.000.000,00" |
 | Quarterly excess-revenue test and 2026 CSLL transition | BRL 1,250,000 per quarter; IRPJ from Q1, CSLL from Q2; CSLL 2026 annual reference BRL 3,750,000 | [RFB V5 Q11-14](https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/perguntas-e-respostas/beneficios-fiscais/perguntas-e-respostas-reducao-dos-incentivos-e-beneficios-tributarios-v5-final.pdf/@@download/file): "1.250.000,00 por trimestre"; "a partir do segundo trimestre de 2026 para a CSLL" |
+| 2027 presumption increase, only on excess relevant gross revenue; timing and the first quarter of 2027 below | Increase percentage by 20% of itself, not 20 percentage points; IRPJ from 1 January 2027, CSLL from the first day of the fourth month after publication, which we count as 1 March 2027 | [LC 239 art. 4, new wording of LC 224 art. 4 §4 VII, and art. 15](https://www2.camara.leg.br/legin/fed/leicom/2026/leicomplementar-239-24-novembro-2026-800224-publicacaooriginal-182117-pl.html): "acréscimo de 20% (vinte por cento) nos percentuais de presunção"; "a partir de 1º de janeiro de 2027, em relação aos demais tributos"; "a partir do primeiro dia do quarto mês subsequente ao de sua publicação" |
+| Annual revenue reference in 2027 | Still BRL 5,000,000, applied in proportion to each assessment period; LC 239 does not change it | [LC 224 art. 4 §5](https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-224-26-dezembro-2025-798608-normaatualizada-pl.pdf): "que exceda o valor de R$ 5.000.000,00"; "o limite proporcionalmente a cada período de apuração no ano" |
 | Ordinary brought-forward fiscal loss and negative CSLL base offset, separate pools with documentary support | Maximum 30% of the respective positive adjusted period base | [Lei 9.065 arts. 15-16](https://www.planalto.gov.br/ccivil_03/leis/l9065.htm#art15): "trinta por cento do referido lucro líquido ajustado" |
 | Quarterly tax instalments, if elected | Up to 3; each at least BRL 1,000; tax below BRL 2,000 paid once | [Lei 9.430 art. 5 §§1-3](https://www.planalto.gov.br/ccivil_03/leis/l9430.htm#art5): "até três quotas mensais"; "inferior a R$ 1.000,00"; "inferior a R$ 2.000,00" |
 | Late federal tax payment | 0.33% per day, maximum 20%, plus statutory interest (0.33% and 20% in words on the page) | [Lei 9.430 art. 61](https://www.planalto.gov.br/ccivil_03/leis/l9430.htm#art61): "trinta e três centésimos por cento, por dia de atraso"; "limitado a vinte por cento" |
@@ -72,12 +74,12 @@ Use this overview when the question is "which tax regime" (regimes tributários)
 | Simples Nacional, microempresa | Gross revenue in each calendar year at most BRL 360,000; activity, ownership and other exclusions in LC 123 still apply; owner skill br-simples-nacional | [LC 123 art. 3 I](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm): "receita bruta igual ou inferior a" |
 | Simples Nacional, empresa de pequeno porte | Gross revenue above BRL 360,000 and at most BRL 4,800,000 in each calendar year; the separate export ceiling, state/municipal sublimit, annex rates and factor R are in br-simples-nacional | [LC 123 art. 3 II](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm): "(quatro milhões e oitocentos mil reais)" |
 | Lucro presumido, revenue gate | Prior-year total gross revenue at most BRL 78,000,000, or BRL 6,500,000 times active months if fewer than 12; the mandatory lucro real categories in art. 14 switch it off | [Lei 9.718 art. 13](https://www.planalto.gov.br/ccivil_03/leis/l9718.htm): "(setenta e oito milhões de reais)"; "(seis milhões e quinhentos mil reais)" |
-| Lucro presumido, IRPJ presumption | 8% of gross revenue for trading and industry; 1.6% fuel resale (1.6% in words on the page); 16% non-cargo transport; 32% general services. Above the 2026 quarterly excess-revenue threshold in the rates table, the excess slice uses 1.1 times the percentage | [Lei 9.249 art. 15](https://www.planalto.gov.br/ccivil_03/leis/l9249.htm): "percentual de 8%"; "um inteiro e seis décimos por cento"; "dezesseis por cento"; "trinta e dois por cento" |
-| Lucro presumido, CSLL presumption | 12% of gross revenue; 32% for the art. 15 §1 III service activities; the 2026 increase applies to CSLL from the second quarter | [Lei 9.249 art. 20 I, III](https://www.planalto.gov.br/ccivil_03/leis/l9249.htm): "32% (trinta e dois por cento)"; "12% (doze por cento) para as demais receitas brutas" |
+| Lucro presumido, IRPJ presumption | 8% of gross revenue for trading and industry; 1.6% fuel resale (1.6% in words on the page); 16% non-cargo transport; 32% general services. Above the 2026 quarterly excess-revenue threshold in the rates table, the excess slice uses 1.1 times the percentage in 2026, and 1.2 times for IRPJ from 1 January 2027 | [Lei 9.249 art. 15](https://www.planalto.gov.br/ccivil_03/leis/l9249.htm): "percentual de 8%"; "um inteiro e seis décimos por cento"; "dezesseis por cento"; "trinta e dois por cento" |
+| Lucro presumido, CSLL presumption | 12% of gross revenue; 32% for the art. 15 §1 III service activities; the 2026 increase applies to CSLL from the second quarter, and the larger 2027 increase from 1 March 2027 | [Lei 9.249 art. 20 I, III](https://www.planalto.gov.br/ccivil_03/leis/l9249.htm): "32% (trinta e dois por cento)"; "12% (doze por cento) para as demais receitas brutas" |
 | Lucro presumido and lucro real, income tax rates | IRPJ 15%, plus 10% on the base above BRL 20,000 times the months of the period; ordinary CSLL 9% on its own base. Lucro real applies these to adjusted book profit, lucro presumido to the presumed base | [Lei 9.249 art. 3](https://www.planalto.gov.br/ccivil_03/leis/l9249.htm): "quinze por cento"; "dez por cento"; [Lei 7.689 art. 3 III](https://www.planalto.gov.br/ccivil_03/leis/l7689.htm): "9% (nove por cento)" |
 | PIS/Cofins with lucro presumido: cumulative | PIS 0.65% and Cofins 3% on revenue, no input credits; companies taxed on lucro presumido or arbitrado stay outside the non-cumulative system. Special products and entities have other rates; owner skill brazil-vat | [Lei 9.715 art. 8 I](https://www.planalto.gov.br/ccivil_03/leis/l9715.htm): "zero vírgula sessenta e cinco por cento sobre o faturamento" (0.65% in words on the page); [Lei 9.718 art. 8](https://www.planalto.gov.br/ccivil_03/leis/l9718.htm): "três por cento" (3% in words on the page); [Lei 10.637 art. 8 II](https://www.planalto.gov.br/ccivil_03/leis/2002/l10637.htm): "com base no lucro presumido ou arbitrado" |
 | PIS/Cofins with lucro real: non-cumulative | PIS 1.65% and Cofins 7.6% (9.25% combined, derived as the sum) with the statutory input credits; art. 8 of Lei 10.637 and art. 10 of Lei 10.833 keep some revenues and entities in the cumulative system even under lucro real; owner skill brazil-vat | [Lei 10.637 art. 2](https://www.planalto.gov.br/ccivil_03/leis/2002/l10637.htm): "a alíquota de 1,65%"; [Lei 10.833 art. 2](https://www.planalto.gov.br/ccivil_03/leis/2003/l10.833.htm): "a alíquota de 7,6%" |
-| 2026 test year of the consumption-tax reform, CBS and IBS | CBS 0.9% and IBS (state) 0.1% in 2026. The amount paid is offset against PIS/Cofins, then against any other federal tax or refunded within 60 days on request; taxpayers who meet the ancillary obligations may be dispensed from payment. LC 214/2025 arts. 343 to 348 carry the detail; owner skill brazil-vat | [Constitution ADCT art. 125, EC 132](https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm): "alíquota estadual de 0,1%"; "alíquota de 0,9%"; "ressarcido em até 60 (sessenta) dias" |
+| 2026 test year of the consumption-tax reform, CBS and IBS | CBS 0.9% and IBS (state) 0.1% in 2026. The amount paid is offset against PIS/Cofins, then against any other federal tax or refunded within 60 days on request; taxpayers who meet the ancillary obligations may be dispensed from payment. These test rates do not apply to the operations of Simples Nacional businesses ([LC 214/2025 art. 348 III(c)](https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html)). LC 214/2025 arts. 343 to 348 carry the detail; owner skill brazil-vat | [Constitution ADCT art. 125, EC 132](https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm): "alíquota estadual de 0,1%"; "alíquota de 0,9%"; "ressarcido em até 60 (sessenta) dias" |
 | 2026 payment dispensation in practice | A taxpayer that issues its electronic fiscal documents (NF-e, NFC-e, NFS-e and the others listed) with CBS and IBS shown under the technical notes in force is dispensed from paying them in 2026; so is one with no defined ancillary obligation | [RFB and CGIBS joint communiqué, item 6](https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2025/dezembro/comunicado-conjunto): "estará dispensado de recolhimento do IBS e da CBS" |
 
 How the regimes differ in practice:
@@ -85,7 +87,7 @@ How the regimes differ in practice:
 1. **Simples Nacional** collects IRPJ, IPI, CSLL, Cofins, PIS/Pasep, CPP (except for the art. 18 §5-C services) and, within the sublimit, ICMS and ISS through one monthly document ([LC 123 art. 13 I-VIII](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm): "mediante documento único de arrecadação"). The charge is the annex rate on revenue, so it tends to suit businesses inside the ceiling whose margins are high relative to that rate; the annex, factor R and the separate 2027 choice of regular IBS/CBS collection are in [br-simples-nacional](br-simples-nacional.md).
 2. **Lucro presumido** taxes a fixed share of revenue, so it tends to cost less when the real margin is above the presumption and input credits would be small. Work the figures; the presumption is not a tax rate. It brings cumulative PIS/Cofins at 3.65% combined with no credits.
 3. **Lucro real** taxes actual adjusted profit, so it tends to cost less when margins are thin or there are losses, and it is mandatory above the BRL 78,000,000 gate and for the art. 14 categories. It brings non-cumulative PIS/Cofins at 9.25% with input credits.
-4. **From 2027** the CBS transition replaces the legacy federal contributions on the conditions in ADCT arts. 126 and 127, and the CBS reference rate was not yet fixed at the read date. Do not choose a 2026 regime on assumed 2027 rates; the transition and the separate 2027 Simples choice of regular IBS/CBS collection are in [brazil-vat](brazil-vat.md) and [br-simples-nacional](br-simples-nacional.md).
+4. **From 2027** the CBS transition replaces the legacy federal contributions on the conditions in [ADCT arts. 126 and 127](https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html). CBS is charged only from **1 March 2027**, and PIS/Cofins continue under the current rules through **28 February 2027**, as [Receita Federal and CGIBS announced on 24 December 2026](https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs). It follows a settlement that the reporting justice at the Supreme Court (STF) [approved on 21 December](https://www.gov.br/agu/pt-br/comunicacao/noticias/ministro-toffoli-homologa-acordo-e-adia-inicio-da-reforma-tributaria-1) with immediate nationwide effect. The full court still has to confirm it, so check its status before relying on these dates. Receita Federal gives an ordinary 2027 CBS rate of [10.4%, from a 10.5% reference rate](https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/arquivo/cartilha-cbs-perguntas-e-respostas/#page=4). The lucro presumido increase on excess revenue is also larger in 2027; see the section on it below. Do not choose a 2026 regime on assumed 2027 rates; the transition and the separate 2027 Simples choice of regular IBS/CBS collection are in [brazil-vat](brazil-vat.md) and [br-simples-nacional](br-simples-nacional.md).
 
 Compare the regimes over the whole expected year: income tax under each regime, PIS/Cofins with and without credits, payroll (Simples CPP against the employer contribution in [brazil-payroll](brazil-payroll.md)) and ICMS/ISS from [br-indirect-tax](br-indirect-tax.md). The lucro presumido option covers the whole calendar year and is made with the payment of the first or only quota for the first period of the year ([Lei 9.430 art. 26 caput, §1](https://www.planalto.gov.br/ccivil_03/leis/l9430.htm): "em cada ano-calendário"; "pagamento da primeira ou única quota"). Simples entry follows its own route and dates in br-simples-nacional.
 
@@ -97,7 +99,7 @@ Reconcile accounting versus tax depreciation, exempt/excluded receipts, foreign 
 
 Calculate `IRPJ = base × 15% + max(0, base - 20,000 × months) × 10%`; calculate ordinary CSLL separately at 9%. This formula assumes no incentive, special base or special entity. A quarterly loss does not automatically cancel another quarter's final liability. The annual lucro real option instead has monthly estimates and an annual reconciliation ([Lei 9.430 arts. 1-3](https://www.planalto.gov.br/ccivil_03/leis/l9430.htm#art1)).
 
-### Lucro presumido and the 2026 increase
+### Lucro presumido and the 2026 and 2027 increases
 
 1. Check eligibility under Lei 9.718 arts. 13-14 and the annual election. Apply the right percentage to each activity's relevant gross revenue, net of statutory returns, cancelled sales and unconditional discounts. Under [Lei 9.430 art. 25](https://www.planalto.gov.br/ccivil_03/leis/l9430.htm#art25), capital gains, financial returns and other fully taxable receipts enter in full, rather than at the sales presumption percentage. Maintain the separate CSLL calculation under Lei 9.249 art. 20.
 2. For 2026 IRPJ, split the quarter's relevant gross revenue at BRL 1,250,000. Apply the normal percentage below it and 1.10 times that percentage above it: trading 8% becomes 8.8%, services 32% becomes 35.2%. This is not a change in the 15% IRPJ tax rate.
@@ -106,6 +108,15 @@ Calculate `IRPJ = base × 15% + max(0, base - 20,000 × months) × 10%`; calcula
 5. Calculate IRPJ and its surcharge on the resulting base; calculate CSLL on its own resulting base. Actual operating costs and accounting losses do not substitute for the statutory presumption. Compare regimes over the full expected year before making the election.
 
 Authority for steps 2-4: [LC 224 art. 4 §§4-5 and art. 14](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp224.htm#art4), and RFB V5 Q11, 11.1, 12-14, pp. 10-12, linked in the table.
+
+**From 2027.** [LC 239/2026 art. 4](https://www2.camara.leg.br/legin/fed/leicom/2026/leicomplementar-239-24-novembro-2026-800224-publicacaooriginal-182117-pl.html) raises the increase from 10% to 20%. Steps 1, 4 and 5 stay the same. What changes:
+
+- **IRPJ, from the first quarter of 2027.** Above BRL 1,250,000 of relevant revenue in the quarter, use 1.20 times the percentage: trading 8% becomes 9.6%, fuel resale 1.6% becomes 1.92%, non-cargo transport 16% becomes 19.2% and general services 32% becomes 38.4%.
+- **CSLL, from 1 March 2027.** On the excess slice, 12% becomes 14.4% and 32% becomes 38.4%. Until then the 2026 increase stays in force, so 12% becomes 13.2% and 32% becomes 35.2%. From the second quarter of 2027 the larger increase covers the whole quarter.
+- **CSLL for the first quarter of 2027 is not settled.** The quarter closes on 31 March and the change starts on 1 March. No official text read here says whether to use 1.10 times, 1.20 times or a split by month. Do not go back to the normal percentage on the excess slice, because the 2026 increase already applies. Work out both results and keep them on file. Check this point with one of our partner accountants.
+- **Revenue reference.** The annual BRL 5,000,000 and its quarterly share of BRL 1,250,000 apply to both taxes in 2027. The BRL 3,750,000 CSLL figure was for 2026 only.
+
+The two dates come from [LC 239 art. 15](https://www2.camara.leg.br/legin/fed/leicom/2026/leicomplementar-239-24-novembro-2026-800224-publicacaooriginal-182117-pl.html). CSLL falls under Constitution art. 195 §6, so it waits until the first day of the fourth month after publication. The law was published on 24 November 2026, so we count that as 1 March 2027. Income tax is outside that rule ([Constitution art. 150 §1](https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.pdf)) and changes on 1 January 2027. Art. 7 of LC 239 says it does not affect benefits already granted; no official text read here applies that to lucro presumido, so do not use it to keep the 10% increase. Receita's V5 questions and answers date from July 2026 and do not cover LC 239.
 
 **Small-service exception.** Only companies exclusively providing eligible general services qualify, as [IN RFB 1.700/2017 art. 215 §10](https://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=81268) specifies: "exclusivamente prestadoras de serviços em geral". Before using the general 32% IRPJ percentage, test the 16% exception in the rates table. It excludes hospital, transport and legally regulated professional-service companies; it is not an across-the-board small-company rate. Under [RIR/2018 art. 592 §§3-6](https://www2.camara.leg.br/legin/fed/decret/2018/decreto-9580-22-novembro-2018-787360-normaatualizada-pe.html), if accumulated annual gross revenue later exceeds BRL 120,000, recompute the deferred IRPJ difference for each elapsed quarter and pay that difference by the last business day of the month following the quarter in which the limit was exceeded. The regulation says "a diferença deverá ser paga até o último dia útil do mês subsequente ao do trimestre em que ocorreu o excesso". Keep the annual revenue monitor with the quarterly workpaper. This exception does not reduce ordinary service CSLL presumption to 16%.
 
@@ -195,6 +206,36 @@ expected:
   difference: 12700
 ```
 
+**The same quarter in 2027.** Take the same sales and profit in the second quarter of 2027, when the larger increase covers both taxes in full. The presumed IRPJ base is BRL 1,250,000 × 8% plus BRL 250,000 × 9.6% = BRL 124,000, so IRPJ is BRL 25,000. The CSLL base is BRL 1,250,000 × 12% plus BRL 250,000 × 14.4% = BRL 186,000, so CSLL is BRL 16,740. The total is BRL 41,740, which is BRL 13,740 above lucro real. In the first quarter of 2027 IRPJ is the same BRL 25,000. CSLL is BRL 16,470 at 1.10 times or BRL 16,740 at 1.20 times, and which one applies is the open point above.
+
+```oa-check
+name: Q2 2027 trading regime comparison and the Q1 2027 CSLL range
+inputs:
+  revenue: 1500000
+  allowance: 1250000
+  real_profit: 100000
+steps:
+  excess: max(0, revenue - allowance)
+  presumed_base: min(revenue, allowance) * 0.08 + excess * 0.08 * 1.20
+  presumed_irpj: presumed_base * 0.15 + max(0, presumed_base - 60000) * 0.10
+  csll_base: min(revenue, allowance) * 0.12 + excess * 0.12 * 1.20
+  presumed_csll: csll_base * 0.09
+  presumed_total: presumed_irpj + presumed_csll
+  real_irpj: real_profit * 0.15 + max(0, real_profit - 60000) * 0.10
+  real_total: real_irpj + real_profit * 0.09
+  difference: presumed_total - real_total
+  csll_q1_at_110: (min(revenue, allowance) * 0.12 + excess * 0.12 * 1.10) * 0.09
+expected:
+  presumed_base: 124000
+  presumed_irpj: 25000
+  csll_base: 186000
+  presumed_csll: 16740
+  presumed_total: 41740
+  real_total: 28000
+  difference: 13740
+  csll_q1_at_110: 16470
+```
+
 ## Ask the client first
 
 1. What activities and legal form does the CNPJ conduct, and is it in Simples or a special financial/other regime?
@@ -235,5 +276,13 @@ Read dates below record reading the listed provisions and neighbouring exception
 | Read for the regime overview, Lei 10.833/2003 arts. 2 and 10 II; non-cumulative Cofins 7.6% and the lucro presumido exclusion | https://www.planalto.gov.br/ccivil_03/leis/2003/l10.833.htm | 2026-11-15 |
 | Read for the 2026 test rates, EC 132/2023 inserting ADCT art. 125 caput and §§1-4; CBS 0.9%, IBS 0.1%, offset, refund and dispensation | https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm | 2026-11-15 |
 | Read for the 2026 dispensation, RFB and CGIBS joint communiqué (published 2 December 2025, updated 28 October 2026), items 1, 2 and 6 | https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2025/dezembro/comunicado-conjunto | 2026-11-15 |
+| Constitution, official Câmara consolidation: ADCT arts. 126 and 127; CBS start, end of PIS/Cofins and the CBS reduction | https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html | 2026-12-24 |
+| Receita Federal and CGIBS joint announcement: start of CBS charging and PIS/Cofins until then | https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs | 2026-12-24 |
+| AGU notice: settlement approved by the reporting justice, full-court confirmation pending | https://www.gov.br/agu/pt-br/comunicacao/noticias/ministro-toffoli-homologa-acordo-e-adia-inicio-da-reforma-tributaria-1 | 2026-12-24 |
+| Receita Federal CBS booklet, section 3: 2027 reference and ordinary rates | https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/arquivo/cartilha-cbs-perguntas-e-respostas/#page=4 | 2026-12-24 |
+| LC 214/2025 official Câmara consolidation: art. 348 III(c); Simples Nacional operations outside the 2026 test rates | https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html | 2026-12-24 |
+| LC 224/2025 official Câmara consolidation: art. 4 §4 VII and §5 and art. 14, re-read for the 2026 increase, the revenue reference and the start dates | https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-224-26-dezembro-2025-798608-normaatualizada-pl.pdf | 2026-12-26 |
+| LC 239/2026, original publication: arts. 4, 7 and 15; 20% increase in presumption percentages and its start dates | https://www2.camara.leg.br/legin/fed/leicom/2026/leicomplementar-239-24-novembro-2026-800224-publicacaooriginal-182117-pl.html | 2026-12-26 |
+| Constitution, official Câmara consolidation: art. 150 III c and §1 and art. 195 §6; which taxes wait for the 90-day rule | https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.pdf | 2026-12-26 |
 
-Not yet confirmed: whether and how the 2026 CBS 0.9% and IBS 0.1% test rates apply to Simples Nacional optants (LC 214/2025 arts. 343 to 348 were not re-read for this overview; follow br-simples-nacional and brazil-vat); the 2027 CBS reference rate; calendar-2026 ECF layout record/field numbers; current regime-specific ECF/DCTFWeb return-penalty amounts and reductions; case-specific court orders affecting pre-2026 dividend approval dates; detailed operational foreign-beneficiary credit procedure. These figures/procedures are omitted, not inferred. The specialist regimes listed out of scope require separate source work.
+Not yet confirmed: the CSLL presumption percentage on excess revenue for the first quarter of 2027; what LC 239 art. 7 means for benefits already granted; Receita guidance on LC 239 (a search of its site on 26 December 2026 found none); the text of LC 242/2026, a December law that the Senate says takes culture, audiovisual and sport incentives out of the LC 224 cut (not read); the text of Senate Resolution 61/2026, which fixes the 2027 CBS reference rate (Receita Federal's figures are used); full STF confirmation of the settlement behind the 1 March 2027 start; calendar-2026 ECF layout record/field numbers; current regime-specific ECF/DCTFWeb return-penalty amounts and reductions; case-specific court orders affecting pre-2026 dividend approval dates; detailed operational foreign-beneficiary credit procedure. These figures/procedures are omitted, not inferred. The specialist regimes listed out of scope require separate source work.
