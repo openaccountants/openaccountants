@@ -135,7 +135,20 @@ Neither the calendar passing nor the current index establishes actual deployment
 
 NT 2026.005 v1.01 moved production of the new Simples fields from 16 November to 14 December 2026. It still labels automated taxation event 412140 as future implementation; do not infer actual event availability from the elapsed date. Current authoriser/environment validation remains within the source-held integration conditions. `tpRegimeIBSCBS`, `cAtivSN` and regular-regime versus `gTribSN` choices depend on its actual CRT/election/pending-option cases. Published schema support does not start the Simples tax itself in 2026. [NT 2026.005 v1.01 pp 3–8](https://dfe-portal.svrs.rs.gov.br/NFE/DownloadArquivoEstatico/?sistema=NFE&tipoArquivo=3&nomeArquivo=NT_2026.005_v1.01_RTC_SimplesNacional.pdf).
 
-For models 55 and 65, a separate note, NT 2026.013-RTC, covers the selective tax (IS) fields and validation rules. Read it before you use the IS part of NT 2025.002. Its dates and checks are not given here; see Not yet confirmed under Sources. The law itself gives 2 February 2027 ([Law 15,588, chapter IV, article 40 III](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15588.htm)), but [Receita Federal and CGIBS](https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs) say collection and the duty to show the tax start on **1 March 2027**. Check for a revised note before switching the fields on.
+For models 55 and 65, a separate note, NT 2026.013-RTC, covers the selective tax (IS) fields and validation rules. It replaces all earlier versions of NT 2025.002 on this tax. Its schedule ([NT 2026.013 v1.00, page 3](https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=BEIigWk+JUg%3D)) is:
+
+| Step | Test | Production |
+|---|---|---|
+| New fields | 25 January 2027 | 2 February 2027 |
+| Validation rules | 25 January 2027 | 15 March 2027 |
+
+The law itself gives 2 February 2027 ([Law 15,588, chapter IV, article 40 III](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15588.htm)), but [Receita Federal and CGIBS](https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs) say collection and the duty to show the tax start on **1 March 2027**. The dates fit together this way:
+
+- **From 2 February.** The note schedules the fields for production. This does not bring the tax forward: until 28 February, show and pay IPI only.
+- **From 1 March.** The tax is collected and must be shown.
+- **From 15 March.** The note schedules the validation rules for production. The duty to show the tax does not wait for them. The note does not say how documents are checked from 1 to 14 March.
+
+The PDF’s file date is 18 December 2026, before that announcement, so check for a revised note before switching the fields on.
 
 ### NF-e XML, keys and certificates
 
@@ -167,7 +180,28 @@ This map preserves the input topics; **it is not a declaration that every field 
 
 Retain full precision in the calculation ledger, then use each field's permitted decimals and each active validation's rounding/tolerance. The old universal 2/4/10 decimal and one-cent-per-tax-group assertion is not an executable specification. Use the current rule's reductions, deferment, returns, monophase and classification exceptions before comparing totals. [NT 2025.002 v1.62 UB/W rules](https://dfe-portal.svrs.rs.gov.br/NFE/DownloadArquivoEstatico/?sistema=NFE&tipoArquivo=3&nomeArquivo=NT_2025.002_v1.62_RTC_NF-e_IBS_CBS_IS_261223_1900.pdf).
 
-Where an item includes `imposto/IS`, include one three-digit `CSTIS` and one six-digit `cClassTribIS`. Each code must exist in its official table (rejections 1014 and 1015). Treat these NT 2025.002 checks as provisional. NT 2026.013 is the later note on this tax, and its rejection codes can differ. [NT 2025.002 v1.62, UB02, UB03, UB02-10 and UB03-10](https://dfe-portal.svrs.rs.gov.br/NFE/DownloadArquivoEstatico/?sistema=NFE&tipoArquivo=3&nomeArquivo=NT_2025.002_v1.62_RTC_NF-e_IBS_CBS_IS_261223_1900.pdf). NT 2026.013 has further checks on whether the two codes match and are valid on the date. Check them in that note before issue.
+Where an item includes `imposto/IS`, include one three-digit `CSTIS` and one six-digit `cClassTribIS`. The table’s `ind_gIS` indicator says whether the inner `gIS` group is required or not allowed. The checks below come from [NT 2026.013 v1.00, UB01 to UB04 and pages 7 to 11](https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=BEIigWk+JUg%3D). The note uses codes 1011, 1012, 1016 and 1017 for two rules each, so record the rule number with the code.
+
+| Check | Rule and rejection | Marked “future” in the note |
+|---|---|---|
+| Group not allowed: the NCM is not in the NCMIS table, or is not valid there on the issue date | UB01-25, 1011 | No |
+| Group required: the NCM is in the NCMIS table and valid on the issue date | UB01-30, 1013 | Yes |
+| Group not allowed for this `cClassTribIS` | UB01-10, 1011 | Yes |
+| Group required for this `cClassTribIS` | UB01-20, 1012 | Yes |
+| `CSTIS` exists in its table | UB02-10, 1014 | Yes |
+| `cClassTribIS` exists in its table | UB03-10, 1015 | Yes |
+| `CSTIS` equals the first three digits of `cClassTribIS` | UB02-20, 1016 | No |
+| `CSTIS` is valid on the issue date | UB02-15, 1012 | No |
+| `cClassTribIS` is valid on the issue date | UB03-20, 1017 | No |
+| Percentage rate is not zero where the `CSTIS` requires one | UB06-10, 1016 | Yes |
+| Specific rate is given where the `CSTIS` requires one, for the listed tobacco and drinks NCMs | UB07-10, 1017 | Yes |
+| Totals group `ISTot` present with no item showing the tax | W31-10, 1073 | No |
+| Totals group `ISTot` missing when an item shows the tax | W31-20, 1117 | No |
+
+Rules marked future (“Implementação Futura”) have no start date of their own in the note, so do not assume they start on 15 March. The rules on the base, units, amount and sum of totals (UB05-10, UB08-10, UB11-10 and W33-10) are also marked future. A missing rejection does not make a wrong code or a missing group correct.
+
+- **Exceptions to the three date checks (UB01-25, UB02-15, UB03-20).** They do not apply to returns, complements and the listed credit and debit notes when the invoice they refer to was issued in a month when the code was valid.
+- **Exceptions to UB01-30.** It does not apply to an MEI (CRT 4), a rural producer, an importer’s own entry invoice, or the credit and debit note types that have no selective tax group. Returns, complements and the listed notes are also outside it when they refer to an invoice issued before February 2027.
 
 ### National NFS-e is a separate implementation
 
@@ -365,13 +399,13 @@ The date beside each source is the day the stated portion was read.
 | Joint DF-e technical note 2025.001 v1.00, sections 4–5, access key | https://dfe-portal.svrs.rs.gov.br/DFE/DownloadArquivoEstatico/?sistema=DFE&tipoArquivo=3&nomeArquivo=DFe%20NTCJ%202025.001_CNPJ%20Alfa_v1.00.pdf | 2026-12-24 |
 | NT009 release schedule, modified 24 December 2026 | https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/atualizacoes-e-implantacoes/cronograma-das-releases-da-nota-tecnica-009 | 2026-12-26 |
 | NT 009 v1.01, introduction and annex list | https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/nota-tecnica-009-se-cgnfs-e-v-1-01.pdf/@@display-file/file | 2026-12-26 |
-| NT 2025.002 v1.62, UB02, UB03, UB02-10 and UB03-10, selective tax codes | https://dfe-portal.svrs.rs.gov.br/NFE/DownloadArquivoEstatico/?sistema=NFE&tipoArquivo=3&nomeArquivo=NT_2025.002_v1.62_RTC_NF-e_IBS_CBS_IS_261223_1900.pdf | 2026-12-26 |
+| NT 2026.013-RTC v1.00, schedule, selective tax fields and validation rules | https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=BEIigWk+JUg%3D | 2026-12-27 |
 | LC 214 official Câmara consolidation: arts. 164 and 165, farmer income limit, when a farmer becomes a taxpayer | https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.pdf | 2026-12-26 |
 | Decree 12,955 official Câmara consolidation: arts. 115, 239, 243 and 244, farmer limit, registration dates, 2024 income and document duty | https://www2.camara.leg.br/legin/fed/decret/2026/decreto-12955-29-abril-2026-799019-normaatualizada-pe.pdf | 2026-12-26 |
 | LC 224/2025 official Câmara consolidation: art. 4, cut in PIS/Cofins zero rates | https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-224-26-dezembro-2025-798608-normaatualizada-pl.pdf | 2026-12-26 |
 | Receita Federal questions and answers on LC 224, V5 of 30 July 2026: questions 6 and 34.1 | https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/perguntas-e-respostas/beneficios-fiscais/perguntas-e-respostas-reducao-dos-incentivos-e-beneficios-tributarios-v5-final.pdf/@@download/file | 2026-12-26 |
 
-Not yet confirmed: how a farmer without a CNPJ issues a fiscal document, whether another joint act waives it, and the IBS start date for farmers’ documents; the test and production dates and the code match and validity checks in NT 2026.013-RTC, because the [national NF-e portal](https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=BEIigWk+JUg%3D) does not open reliably and no other official copy was found; the current status of NFS-e Annex VIII, because the RTC page modified on 18 December 2026 shows no text on it; full CGSN 194 and 195 MEI invoice rules and applicable periods, Joint Act 12 model-specific cancellation dates and conditions, full court confirmation of the settlement that moved collection to 1 March 2027, and the adjusted acts and technical notes promised in the announcement; the text of Joint Act 7 (its dates come from the RFB chronology); the 2027 freight credit coefficient; complete executable current XSD types/cardinalities/decimal constraints for every field/model, current certificate duration/storage/algorithm changes, actual deployment of the published technical schedules, state-specific NFC-e identification and extraordinary cancellation rules, all state invoice penalties and the old SP/MG/RJ/PR percentages, the old national 1%/minimum R$ 500 fine, blanket IPI 0–365% range, uniform five-year retention starting 1 January, complete special-sector/monophase/classification-table computations, blanket tax-credit availability, and provider coverage/capability promises. These are partial components, not reasons to refuse all ordinary invoice preparation.
+Not yet confirmed: how a farmer without a CNPJ issues a fiscal document, whether another joint act waives it, and the IBS start date for farmers’ documents; when the NT 2026.013-RTC rules marked future start, how documents are checked from 1 to 14 March 2027, and whether that note will be revised; the current status of NFS-e Annex VIII, because the RTC page modified on 18 December 2026 shows no text on it; full CGSN 194 and 195 MEI invoice rules and applicable periods, Joint Act 12 model-specific cancellation dates and conditions, full court confirmation of the settlement that moved collection to 1 March 2027, and the adjusted acts and technical notes promised in the announcement; the text of Joint Act 7 (its dates come from the RFB chronology); the 2027 freight credit coefficient; complete executable current XSD types/cardinalities/decimal constraints for every field/model, current certificate duration/storage/algorithm changes, actual deployment of the published technical schedules, state-specific NFC-e identification and extraordinary cancellation rules, all state invoice penalties and the old SP/MG/RJ/PR percentages, the old national 1%/minimum R$ 500 fine, blanket IPI 0–365% range, uniform five-year retention starting 1 January, complete special-sector/monophase/classification-table computations, blanket tax-credit availability, and provider coverage/capability promises. These are partial components, not reasons to refuse all ordinary invoice preparation.
 
 For the specific state/offence/certificate/provider or future implementation questions above, no usable individual outcome is supplied. Complete executable schemas remain unverified. Check this point with one of our partner accountants.
 
