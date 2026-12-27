@@ -180,25 +180,22 @@ This map preserves the input topics; **it is not a declaration that every field 
 
 Retain full precision in the calculation ledger, then use each field's permitted decimals and each active validation's rounding/tolerance. The old universal 2/4/10 decimal and one-cent-per-tax-group assertion is not an executable specification. Use the current rule's reductions, deferment, returns, monophase and classification exceptions before comparing totals. [NT 2025.002 v1.62 UB/W rules](https://dfe-portal.svrs.rs.gov.br/NFE/DownloadArquivoEstatico/?sistema=NFE&tipoArquivo=3&nomeArquivo=NT_2025.002_v1.62_RTC_NF-e_IBS_CBS_IS_261223_1900.pdf).
 
-Where an item includes `imposto/IS`, include one three-digit `CSTIS` and one six-digit `cClassTribIS`. The table’s `ind_gIS` indicator says whether the inner `gIS` group is required or not allowed. The checks below come from [NT 2026.013 v1.00, UB01 to UB04 and pages 7 to 11](https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=BEIigWk+JUg%3D). The note uses codes 1011, 1012, 1016 and 1017 for two rules each, so record the rule number with the code.
+Where an item includes `imposto/IS`, include one three-digit `CSTIS` and one six-digit `cClassTribIS`. The table’s `ind_gIS` indicator says whether the inner `gIS` group is required or not allowed. The checks below come from [NT 2026.013 v1.00, UB01 to UB04 and pages 7 to 11](https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=BEIigWk+JUg%3D).
 
-| Check | Rule and rejection | Marked “future” in the note |
+| Check | Rule and rejection | Models |
 |---|---|---|
-| Group not allowed: the NCM is not in the NCMIS table, or is not valid there on the issue date | UB01-25, 1011 | No |
-| Group required: the NCM is in the NCMIS table and valid on the issue date | UB01-30, 1013 | Yes |
-| Group not allowed for this `cClassTribIS` | UB01-10, 1011 | Yes |
-| Group required for this `cClassTribIS` | UB01-20, 1012 | Yes |
-| `CSTIS` exists in its table | UB02-10, 1014 | Yes |
-| `cClassTribIS` exists in its table | UB03-10, 1015 | Yes |
-| `CSTIS` equals the first three digits of `cClassTribIS` | UB02-20, 1016 | No |
-| `CSTIS` is valid on the issue date | UB02-15, 1012 | No |
-| `cClassTribIS` is valid on the issue date | UB03-20, 1017 | No |
-| Percentage rate is not zero where the `CSTIS` requires one | UB06-10, 1016 | Yes |
-| Specific rate is given where the `CSTIS` requires one, for the listed tobacco and drinks NCMs | UB07-10, 1017 | Yes |
-| Totals group `ISTot` present with no item showing the tax | W31-10, 1073 | No |
-| Totals group `ISTot` missing when an item shows the tax | W31-20, 1117 | No |
+| Group not allowed: the NCM is not in the NCMIS table, or is not valid there on the issue date | UB01-25, 1011 | 55, 65 |
+| Group required: the NCM is in the NCMIS table and valid on the issue date | UB01-30, 1013 | 55 only |
+| `CSTIS` exists in its table | UB02-10, 1014 | 55, 65 |
+| `CSTIS` is valid on the issue date | UB02-15, 1012 | 55, 65 |
+| `CSTIS` equals the first three digits of `cClassTribIS` | UB02-20, 1016 | 55, 65 |
+| `cClassTribIS` exists in its table | UB03-10, 1015 | 55, 65 |
+| `cClassTribIS` is valid on the issue date | UB03-20, 1017 | 55, 65 |
+| Totals group `ISTot` present with no item showing the tax | W31-10, 1073 | 55, 65 |
+| Totals group `ISTot` missing when an item shows the tax | W31-20, 1117 | 55, 65 |
+| `ISTot/vIS` equals the sum of the items’ `gIS/vIS` | W33-10, 1075 | 55, 65 |
 
-Rules marked future (“Implementação Futura”) have no start date of their own in the note, so do not assume they start on 15 March. The rules on the base, units, amount and sum of totals (UB05-10, UB08-10, UB11-10 and W33-10) are also marked future. A missing rejection does not make a wrong code or a missing group correct.
+All of these follow the schedule above: production from 15 March 2027. The note strikes out the “Implementação Futura” (future) marks that NT 2025.002 carried. It also strikes out rules UB01-10, UB01-20, UB05-10, UB06-10, UB07-10, UB08-10 and UB11-10, so do not use them. The note has no legend, so this reading of the struck-out text is ours. The strike-through shows only on the PDF page, not in copied text. A missing rejection does not make a wrong code, rate or amount correct.
 
 - **Exceptions to the three date checks (UB01-25, UB02-15, UB03-20).** They do not apply to returns, complements and the listed credit and debit notes when the invoice they refer to was issued in a month when the code was valid.
 - **Exceptions to UB01-30.** It does not apply to an MEI (CRT 4), a rural producer, an importer’s own entry invoice, or the credit and debit note types that have no selective tax group. Returns, complements and the listed notes are also outside it when they refer to an invoice issued before February 2027.
@@ -405,7 +402,7 @@ The date beside each source is the day the stated portion was read.
 | LC 224/2025 official Câmara consolidation: art. 4, cut in PIS/Cofins zero rates | https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-224-26-dezembro-2025-798608-normaatualizada-pl.pdf | 2026-12-26 |
 | Receita Federal questions and answers on LC 224, V5 of 30 July 2026: questions 6 and 34.1 | https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/perguntas-e-respostas/beneficios-fiscais/perguntas-e-respostas-reducao-dos-incentivos-e-beneficios-tributarios-v5-final.pdf/@@download/file | 2026-12-26 |
 
-Not yet confirmed: how a farmer without a CNPJ issues a fiscal document, whether another joint act waives it, and the IBS start date for farmers’ documents; when the NT 2026.013-RTC rules marked future start, how documents are checked from 1 to 14 March 2027, and whether that note will be revised; the current status of NFS-e Annex VIII, because the RTC page modified on 18 December 2026 shows no text on it; full CGSN 194 and 195 MEI invoice rules and applicable periods, Joint Act 12 model-specific cancellation dates and conditions, full court confirmation of the settlement that moved collection to 1 March 2027, and the adjusted acts and technical notes promised in the announcement; the text of Joint Act 7 (its dates come from the RFB chronology); the 2027 freight credit coefficient; complete executable current XSD types/cardinalities/decimal constraints for every field/model, current certificate duration/storage/algorithm changes, actual deployment of the published technical schedules, state-specific NFC-e identification and extraordinary cancellation rules, all state invoice penalties and the old SP/MG/RJ/PR percentages, the old national 1%/minimum R$ 500 fine, blanket IPI 0–365% range, uniform five-year retention starting 1 January, complete special-sector/monophase/classification-table computations, blanket tax-credit availability, and provider coverage/capability promises. These are partial components, not reasons to refuse all ordinary invoice preparation.
+Not yet confirmed: how a farmer without a CNPJ issues a fiscal document, whether another joint act waives it, and the IBS start date for farmers’ documents; how documents are checked under NT 2026.013-RTC from 1 to 14 March 2027, and whether that note will be revised; the current status of NFS-e Annex VIII, because the RTC page modified on 18 December 2026 shows no text on it; full CGSN 194 and 195 MEI invoice rules and applicable periods, Joint Act 12 model-specific cancellation dates and conditions, full court confirmation of the settlement that moved collection to 1 March 2027, and the adjusted acts and technical notes promised in the announcement; the text of Joint Act 7 (its dates come from the RFB chronology); the 2027 freight credit coefficient; complete executable current XSD types/cardinalities/decimal constraints for every field/model, current certificate duration/storage/algorithm changes, actual deployment of the published technical schedules, state-specific NFC-e identification and extraordinary cancellation rules, all state invoice penalties and the old SP/MG/RJ/PR percentages, the old national 1%/minimum R$ 500 fine, blanket IPI 0–365% range, uniform five-year retention starting 1 January, complete special-sector/monophase/classification-table computations, blanket tax-credit availability, and provider coverage/capability promises. These are partial components, not reasons to refuse all ordinary invoice preparation.
 
 For the specific state/offence/certificate/provider or future implementation questions above, no usable individual outcome is supplied. Complete executable schemas remain unverified. Check this point with one of our partner accountants.
 
