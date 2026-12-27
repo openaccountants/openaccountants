@@ -44,7 +44,9 @@ def api(path, method="GET", body=None):
         with urllib.request.urlopen(req, timeout=30) as r:
             return json.loads(r.read() or b"null"), r.headers
     except urllib.error.HTTPError as e:
-        if e.code == 404:
+        # A new Guide can be absent on the base. Missing API listings and
+        # failed status writes must surface as errors in the reporting job.
+        if e.code == 404 and method == "GET" and "/contents/" in path:
             return None, None
         raise
 
@@ -53,7 +55,7 @@ def paged(path):
     out, url = [], f"{path}{'&' if '?' in path else '?'}per_page=100"
     while url:
         data, headers = api(url)
-        out += data or []
+        out += data
         nxt = re.search(r'<([^>]+)>;\s*rel="next"', (headers or {}).get("Link", "") or "")
         url = nxt.group(1) if nxt else None
     return out
@@ -110,11 +112,12 @@ def main():
     if a.pr:
         pr, _ = api(f"repos/{REPO}/pulls/{a.pr}")
         prs = [pr] if pr and pr["state"] == "open" else []
-    elif a.sha:
-        found, _ = api(f"repos/{REPO}/commits/{a.sha}/pulls")
-        prs = [p for p in (found or []) if p["state"] == "open" and p["head"]["sha"] == a.sha]
     else:
+        # The commit-to-PR endpoint can omit fork contributions. Match the
+        # current head in the open PR list, including pages after the first.
         prs = paged(f"repos/{REPO}/pulls?state=open")
+        if a.sha is not None:
+            prs = [p for p in prs if p["head"]["sha"] == a.sha]
     failures = 0
     for pr in prs:
         try:
