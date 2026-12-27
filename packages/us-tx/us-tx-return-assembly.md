@@ -1,10 +1,10 @@
 ---
 name: us-tx-return-assembly
-description: Final assembly of the 2026 federal return and Texas compliance package for a Texas-resident sole proprietor or single-member LLC disregarded for federal tax. Runs the federal skills in order, then the Texas franchise tax (Public Information Report, or a report above the $2,650,000 no tax due threshold), Texas sales tax where taxable items are sold, and Texas Workforce Commission unemployment tax where there are employees. Reconciles Schedule C with Texas total revenue (Schedule C line 3 is Item 1 for an LLC), checks the Texas filings are current, and produces the reviewer brief and the client's dated action list. Texas has no individual income tax and no state estimated tax. Trigger after us-tx-freelance-intake, or on "assemble my Texas return package", "Texas freelancer return", "Texas LLC filing package".
-version: "2.0"
+description: Assemble the 2026 federal return and Texas filing package for a sole proprietor or federally disregarded single-member LLC. Reconcile Schedule C, the 2027 franchise report and Public Information Report, state sales and workforce accounts, estimates and reviewer actions.
+version: "2.1"
 jurisdiction: US-TX
 tax_year: 2026
-last_updated: 2026-11-13
+last_updated: 2026-12-22
 category: orchestrator
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
@@ -14,15 +14,15 @@ type: router
 
 # Texas freelancer return assembly, tax year 2026
 
-> **Source-cited draft.** The Texas figures are from the Texas Comptroller's franchise tax page and 2026 instructions (Form 05-915), Tax Code Chapter 171 and Article 8 of the Texas Constitution; the one federal figure stated here is from Public Law 119-21 (via the federal figures library). All read on 2026-11-13. No accountant has reviewed it. All outputs must be reviewed by a qualified tax professional before filing.
+> **Source-cited draft.** Have a qualified tax professional review the package before filing.
 
-**Answer first.** For a full-year Texas resident there is no state income tax return and no state estimated tax. The package is: the 2026 Form 1040 with Schedules C, SE, 1 and 2 (due 15 April 2027); for an LLC, the Texas Public Information Report (Form 05-102) due 17 May 2027 (15 May is a Saturday), plus a franchise tax report only if annualized revenue is over **$2,650,000**; Texas sales tax returns if a permit is held; and TWC quarterly reports if there are employees. A sole proprietor with no LLC files nothing for franchise tax.
+**File and pay the ordinary 2026 federal return by April 15, 2027.** Texas imposes no individual net income tax. A sole proprietor operating directly has no Texas franchise filing. A taxable Texas single-member LLC still needs a [Public Information Report (PIR)](https://comptroller.texas.gov/taxes/franchise/pir-oir-filing-req.php) by May 17, 2027. Above the $2,650,000 annualized revenue threshold it also files a franchise tax report, even if the tax calculation produces no payment. Review sales tax and employer accounts separately.
 
 ## Scope
 
-In scope: one Texas-resident individual, full year 2026, sole proprietor or single-member LLC disregarded for federal tax, after `us-tx-freelance-intake` has confirmed scope. Out of scope: anything refused there, and the cases in "When to refuse or refer" below.
+This Guide covers a full-year Texas resident with a calendar-year Schedule C trade operated directly or through an ordinary Texas single-member LLC disregarded for federal income tax after `us-tx-freelance-intake`. Confirm a single individual owner, no corporate election and no combined reporting or special exemption. Refer spouse co-ownership, passive or exempt status, veteran relief, financial institutions, tiered partnerships, farming and initial or final period exceptions. Do not apply a Schedule C route to an activity requiring Schedule E or F.
 
-How to run it: use the facts intake captured and ask again only where something is missing or contradicts itself. Produce the full package without asking how deep to go, without pausing between skills, and without re-checking scope intake already settled. A failed self-check is flagged for the reviewer, not a reason to stop.
+Reuse intake facts where consistent. Prepare independent parts of the package while resolving missing work. Flag unresolved amounts and keep affected returns out of filing until reviewed.
 
 ## Ask the client first
 
@@ -40,12 +40,12 @@ Intake has asked these; confirm only if missing:
 
 | Item | Figure | Source |
 | --- | --- | --- |
-| Texas individual income tax | None (prohibited) | [Texas Constitution, Article 8, Section 24-a](https://statutes.capitol.texas.gov/Docs/CN/htm/CN.8.htm) |
+| Texas individual net income tax | None | [Texas Constitution, article VIII §24-a, PDF p. 170](https://www.sos.texas.gov/sites/default/files/form-library/documents/TxConst.pdf) |
 | Franchise tax no tax due threshold, 2026 and 2027 reports | USD 2,650,000 annualized total revenue | [Texas Comptroller, franchise tax](https://comptroller.texas.gov/taxes/franchise/) |
-| Texas estimated tax | None required | [Form 05-915 (2026), Estimated Tax](https://comptroller.texas.gov/forms/05-915.pdf) |
-| Federal SALT deduction cap, taxable years beginning in 2026 (half if married filing separately; reduced above a MAGI threshold) | USD 40,400 | [Public Law 119-21, section 70120](https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm) |
+| Texas franchise reporting | Check annual report and payment separately from federal estimates. Refer unusual periods. | [Annual report](https://comptroller.texas.gov/taxes/franchise/) and [payment rules](https://comptroller.texas.gov/taxes/franchise/filing-extensions.php) |
+| Federal personal SALT limit for 2026 before income phase-down | $40,400, or half that amount if married filing separately | [26 USC §164(b)(6)–(7)](https://uscode.house.gov/us/usc/t26/s164/) |
 
-Every other figure has its home in the skill that runs it.
+Use the correct tax year for each working paper. The 2027 franchise report normally uses the 2026 federal accounting period for a continuing calendar-year business.
 
 ### Execution order
 
@@ -54,42 +54,56 @@ Every other figure has its home in the skill that runs it.
 3. `us-self-employed-retirement`, then `us-self-employed-health-insurance`.
 4. `us-qbi-deduction`.
 5. `us-federal-income-tax-return-1040` (or `us-federal-return-assembly`): the Form 1040.
-6. `us-quarterly-estimated-tax`: 2026 underpayment check and 2027 vouchers.
-7. `us-1099-nec-issuance`: 1099-NECs to contractors paid in 2026.
+6. `us-quarterly-estimated-tax` for the 2026 underpayment check and 2027 installment schedule. Confirm each period separately.
+7. `us-1099-nec-issuance` to screen 2026 payments for contractor reporting and backup withholding. Prepare only required forms.
 8. `tx-franchise-tax`: for an LLC only.
-9. The Texas sales tax skill named in this folder's README: if a permit is open or taxable items are sold.
-10. `tx-payroll`, with `us-form-941-940-payroll`: if there were employees.
-11. This skill: reconcile and assemble.
+9. `texas-sales-tax` if a permit is open or sales need a taxability review.
+10. For staff, check `us-form-941-940-payroll` and the Texas workforce account separately. Do not rely on unconfirmed `tx-payroll` calculations or deadlines.
+11. Reconcile the package and identify any outstanding filing restrictions.
 
 ### Federal consistency checks
 
-Schedule C line 31 to Schedule 1 line 3; Schedule SE tax to Schedule 2 line 4; the deductible half to Schedule 1 line 15; retirement to Schedule 1 line 16; self-employed health insurance to Schedule 1 line 17; QBI to Form 1040 line 13; estimated payments to the payments section, matched to IRS records. Line numbers follow the federal skills; if a 2026 form moved a line, the federal skill governs.
+- For ordinary positive [Schedule C](https://www.irs.gov/pub/irs-pdf/f1040sc.pdf) line 31 profit, match [Schedule 1](https://www.irs.gov/pub/irs-pdf/f1040s1.pdf) line 3 and [Schedule SE](https://www.irs.gov/pub/irs-pdf/f1040sse.pdf) line 2. Check statutory employees separately. For a loss review line 32, at-risk and other loss limits first. Box 32b requires Form 6198.
+- Carry Schedule SE line 12 to [Schedule 2](https://www.irs.gov/pub/irs-pdf/f1040s2.pdf) line 4 where applicable. Match the deductible half on Schedule SE line 13 to Schedule 1 line 15, eligible self-employed plan contributions to line 16 and self-employed health insurance to line 17.
+- On the [2026 Form 1040](https://www.irs.gov/pub/irs-pdf/f1040.pdf), reconcile Schedule 1 lines 10 and 26 with lines 8 and 10. Check Schedule 2 line 21 against line 23. If applicable, match Schedule 3 lines 8 and 15 with lines 20 and 31.
+- Check **line 13b** for qualified business income from Form 8995 or 8995-A. Line 13a takes Schedule 1-A line 44. Reconcile 2026 estimates and overpayment applied from 2025 to line 26 against IRS records. Keep any application toward 2027 on line 36 separate. Review an estimated tax penalty on line 38.
 
 ### Texas franchise tax checks (LLC only)
 
-1. Total revenue for Texas = Schedule C **line 3** (gross receipts less returns and allowances) as Item 1, plus LLC income outside it (Schedule C line 6 to the extent not included, and the LLC's share of Schedule D, Form 4797 and Schedule E items) less the 171.1011 exclusions (Form 05-915, Items 1 to 9). Explain every difference from Schedule C line 1.
-2. Annualize if the LLC existed for less than the full period, then compare with USD 2,650,000.
-3. At or below: prepare Form 05-102 (entity name, taxpayer number, principal office, officers, managers or members, registered agent matching the Secretary of State record). Above: run `tx-franchise-tax` and attach its E-Z or Long Form working.
-4. Confirm the entity's status is active and that no earlier PIR is missing; a missing one is a red flag (forfeiture and personal liability).
-5. Any franchise tax paid is a business expense on Schedule C, not a personal state tax.
+1. Identify the period and LLC income. For a regular continuing business, [start the day after the previous report period ends](https://comptroller.texas.gov/help/franchise/ez-compute.php?category=help). For the 2027 report, end on the last federal accounting period end date in 2026. For a [first report](https://comptroller.texas.gov/taxes/franchise/faq/reports-payments.php), verify when the LLC became subject to tax. Refer short, initial or unusual periods before filing.
+2. **Reconcile both revenue tests.** Under [adopted rule 3.587(c) and (d)(5)](https://www.sos.texas.gov/sites/default/files/register/issue-399648a4-2026-02-20/html/February202026/Adopted%20Rules/34.PUBLIC%20FINANCE.html), effective March 1, 2026, build the sole-proprietor LLC working from Schedule C line 3, gross receipts less returns and allowances. Add line 6 only to the extent still excluded. Trace equivalent federal amounts if a line changed. Check LLC-related Form 4797 line 17, Schedule D line 16, Schedule E lines 3 and 4 and its ordinary pass-through amounts. Flag any Schedule F or lower-tier amount for review. Apply only authorized exclusions to amounts included, documenting each condition under rule 3.587(d)(5)(B), (c)(4) and (e). Explain all differences from gross receipts.
+3. Rule 3.587(c)(10) also directs a federally disregarded entity to compute revenue as if it filed separately as a corporation. Check that calculation before using the specific Schedule C reconciliation. Refer differences, parent or group questions and any uncertain exclusion. Do not transfer a prior year’s Texas item numbers to a new form without checking.
+4. For a period other than twelve months, divide total revenue by its days and multiply by 365 for the [threshold and E-Z eligibility tests](https://comptroller.texas.gov/taxes/franchise/faq/reports-payments.php). Use whole-business revenue before Texas apportionment. Keep actual period revenue for the computation.
+5. At or below $2,650,000 annualized for a 2026 or 2027 report, the ordinary LLC has no tax due and files the PIR without a No Tax Due Report. Above that limit, retain the PIR and prepare the computation report. A tax amount strictly below $1,000 means no payment for the ordinary case but does not remove that report. [Thresholds](https://comptroller.texas.gov/taxes/franchise/) · [Reporting tests](https://comptroller.texas.gov/taxes/franchise/faq/reports-payments.php)
+6. Review [E-Z versus Long Form](https://comptroller.texas.gov/taxes/franchise/filing-requirements.php). E-Z requires at most $20 million annualized and precludes margin deductions, franchise tax credits and carryover of that report year’s temporary business loss credit. Use Long Form if filing above the threshold and ineligible for E-Z or declining it. Check separate credit requirements before using a PIR-only result.
+7. Prepare [Form 05-102](https://comptroller.texas.gov/taxes/franchise/pir-oir-filing-req.php). Verify the entity name, taxpayer number and registered agent. Check the [PIR instructions](https://comptroller.texas.gov/help/franchise/public-info-report.php) for the US records address and daily operations address. For a domestic LLC, list all managers and officers and, if member-managed, all members. Check applicable director details and ownership of 10% or more in either direction involving a corporation, LLC, LP, professional association or financial institution. Obtain an authorized signature. Check account status and earlier reports. A missing completed, signed PIR risks forfeiture and potential personal liability for certain debts.
+8. Before signing the [declaration](https://comptroller.texas.gov/help/franchise/public-info-report.php), confirm the information is accurate as of filing and that a copy has been mailed to each named officer, director, member, general partner or manager unless currently employed by the filer or a related corporation, LLC, LP, professional association or financial institution.
+9. Check the treatment of any franchise tax paid under [§164(a)](https://uscode.house.gov/us/usc/t26/s164/) before using Schedule C line 23. Confirm payer, business connection and timing. Do not post every Texas payment as a deductible expense or duplicate it on Schedule A.
 
 ### Texas sales tax and payroll checks
 
-Sales tax collected per the books matches the returns, the returns match the Comptroller payments, no period is unfiled while the permit is open, and filing frequency matches the Comptroller's assignment (all under the sales tax skill). TWC: four quarterly reports filed, taxable wages capped at USD 9,000 per employee, rate from the 2026 notice (`tx-payroll`).
+- Reconcile tax collected to sales tax returns and Comptroller payments. Use the actual filing frequency, including any authorized annual filing. For an open permit check each required period even with zero sales. Review closure if activity has ceased. [Texas sales and use tax filing rule](https://texas-sos.appianportalsgov.com/rules-and-meetings?interface=VIEW_TAC_SUMMARY&recordId=197579)
+- For a [liable contributing employer](https://tcss.legis.texas.gov/resources/LA/htm/LA.204.htm), reconcile quarterly Texas wage reports with 2026 contributions. Use the assigned rate and confirm taxable wages, limited to the [first $9,000 of each employee’s calendar-year earnings](https://efte.twc.texas.gov/estimate_cbs_and_tax_rates.html). Check for [reimbursing status](https://tcss.legis.texas.gov/resources/LA/htm/LA.205.htm) before applying that calculation. Refer coverage, payment frequency, filing mechanics, exact dates and adjustments to a Texas payroll specialist.
+- From December 21, 2026, check [TWC rule §815.107](https://www.sos.texas.gov/sites/default/files/register/issue-92f35613-undated/html/December182026/Adopted%20Rules/40.SOCIAL%20SERVICES%20AND%20ASSISTANCE.html) for additional workforce data requested in quarterly reports from taxed employers. Provide the requested information. TWC says missing enhanced fields alone will not cause rejection, but omissions may affect compliance review.
+- An LLC with employees uses its own name and EIN for federal employment tax returns even when disregarded for income tax. [Schedule C instructions](https://www.irs.gov/instructions/i1040sc)
 
 ### Federal itemized deduction note
 
-There is no Texas income tax to deduct. A client who itemizes may deduct state and local general sales taxes instead (actual receipts or the IRS optional tables), together with property taxes, within the SALT cap of USD 40,400 for 2026 (USD 20,200 married filing separately), which is reduced for MAGI above the threshold in `us-federal-income-tax-return-1040`. Compare with the standard deduction there.
+Compare the permitted standard deduction and itemizing at Form 1040 line 12e. Under [26 USC §164](https://uscode.house.gov/us/usc/t26/s164/), a personal itemizer can elect general sales tax in place of state and local income tax. Check qualifying actual expenses against receipts or use the applicable IRS tables with only permitted additions. Include eligible state and local real property taxes and annual value-based personal property taxes. Separate value-increasing assessments except any allowable maintenance or interest portion. Do not include an expense twice.
+
+For **2026**, begin at $40,400. Subtract 30% of positive modified AGI above $505,000, using a $252,500 threshold if married filing separately. Floor the result at $10,000, then halve the result for a separate married return. That gives a separate-return maximum of $20,200 and floor of $5,000. Add back amounts excluded under §§911, 931 and 933 to AGI for this test.
+
+For **2027 planning only**, the statutory 101% adjustments give $40,804 and a $510,050 threshold before the separate-return adjustments. Keep the same reduction order and floor. Do not substitute these figures on a 2026 return filed in 2027.
 
 ### Package
 
 1. Executive summary: filing status, income, federal tax, Texas franchise tax status, sales tax and payroll status, refund or balance due.
-2. Form 1040 working with Schedules C, SE, 1, 2 and 3, Form 8995 or 8995-A, Form 2210 if needed.
+2. Form 1040 working with applicable Schedules C, SE, 1, 1-A, 2 and 3. Check Forms 8995 or 8995-A and any Form 2210 requirement before inclusion.
 3. 2027 estimated tax schedule (`us-quarterly-estimated-tax`).
-4. Texas franchise tax sheet: total revenue build, annualization, threshold result, PIR data or the report working.
+4. LLC franchise sheet with the revenue reconciliation, annualization, threshold result, PIR and any computation report.
 5. Texas sales tax summary and TWC summary, if they apply.
-6. 1099-NEC batch.
-7. Reviewer brief: positions with citations, the Schedule C to Texas revenue reconciliation, flags, and planning notes (revenue against USD 2,650,000; S corporation election in `us-s-corp-election-decision`, which also changes the franchise tax compensation figure).
+6. Contractor documentation and any required 1099-NEC batch.
+7. Reviewer brief with cited positions, Schedule C to Texas reconciliation, flags and planning notes. Monitor the threshold and refer any S corporation election and possible franchise compensation effects through `us-s-corp-election-decision`.
 8. Client action list with dates.
 
 Files: `[client]_2026_master.xlsx`, `reviewer_brief.md`, `client_action_list.md`.
@@ -99,15 +113,15 @@ Files: `[client]_2026_master.xlsx`, `reviewer_brief.md`, `client_action_list.md`
 | Situation | Treatment |
 | --- | --- |
 | Sole proprietor, no LLC | Skip `tx-franchise-tax` entirely |
-| LLC at or below USD 2,650,000 annualized | PIR only, by 17 May 2027 |
-| LLC above USD 2,650,000 annualized | `tx-franchise-tax`; refer the computation to a reviewer if cost of goods sold or apportionment is in question |
-| Sales tax permit open, no taxable sales | Zero returns still due; note closing the permit |
-| Employees | TWC quarterly reports; federal payroll |
-| Earlier PIR missing | Flag first: file it before anything else |
+| Ordinary taxable LLC at or below $2,650,000 annualized | PIR only by May 17, 2027, after checking exceptions |
+| Ordinary taxable LLC above $2,650,000 annualized | PIR and applicable computation report. Refer cost of goods sold, compensation or apportionment uncertainty |
+| Sales permit open, no sales or use tax to report | File zero returns for required periods. Consider permit closure |
+| Employees | Reconcile applicable federal and TWC obligations. Refer Texas filing dates and status |
+| Earlier PIR missing | Flag immediately, check status and resolve the delinquency without delaying unrelated deadlines |
 
 ## Worked cases
 
-**Case 1, reconciling Schedule C with Texas total revenue.** A Texas single-member LLC reports 2026 Schedule C line 1 gross receipts of USD 410,000, line 2 returns of USD 10,000 (so line 3 is USD 400,000) and line 6 other income of USD 2,500. Texas total revenue = USD 400,000 + USD 2,500 = USD 402,500, with no exclusions. It is USD 2,247,500 under the USD 2,650,000 threshold, so the 2027 filing is Form 05-102 only, by 17 May 2027, and no franchise tax is owed.
+**Case 1, reconciling Schedule C with Texas total revenue.** A Texas single-member LLC reports 2026 Schedule C line 1 gross receipts of $410,000, line 2 returns of $10,000 and line 6 other income of $2,500. Assume a continuing business, full calendar year, no duplication, no other LLC income, no exclusions or special filings and an independently matching corporate-basis check. [Rule 3.587(d)(5)](https://www.sos.texas.gov/sites/default/files/register/issue-399648a4-2026-02-20/html/February202026/Adopted%20Rules/34.PUBLIC%20FINANCE.html) uses line 3 of $400,000 plus $2,500, or $402,500. That is $2,247,500 below $2,650,000. For the 2027 report this ordinary LLC owes no franchise tax and files only the [PIR](https://comptroller.texas.gov/taxes/franchise/pir-oir-filing-req.php) by May 17, 2027.
 
 ```oa-check
 name: Schedule C to Texas total revenue, PIR-only result (2027 report)
@@ -130,7 +144,7 @@ expected:
 
 | Code | Situation | Action |
 | --- | --- | --- |
-| R-TX-AS-UPSTREAM | An upstream skill did not run | Name it and run it; do not assemble around a gap |
+| R-TX-AS-UPSTREAM | A required upstream review is missing or held | Identify the gap. Complete verified work and keep the affected output pending |
 | R-TX-AS-MARGIN | LLC above USD 2,650,000 with cost of goods sold, compensation or apportionment questions | Refer the franchise tax working to a reviewer |
 | R-TX-AS-APPORT | Customers outside Texas in volume and services performed in several states | Refer: apportionment and other states' taxes |
 | R-TX-AS-SALESAUDIT | Sales tax audit or dispute with the Comptroller | Refer |
@@ -141,30 +155,63 @@ expected:
 
 | When | Action |
 | --- | --- |
-| By 15 April 2027 | File Form 1040; pay any balance (IRS Direct Pay or EFTPS); first 2027 estimate per `us-quarterly-estimated-tax` |
-| By 17 May 2027 | LLC only: Form 05-102 on Comptroller Webfile (and the franchise tax report and payment if above the threshold). An extension to 15 November is available under `tx-franchise-tax` |
-| Quarterly, if a sales tax permit is open | Sales tax returns per the assigned frequency (sales tax skill) |
-| 30 April, 31 July, 31 October, 31 January | TWC reports and payments if there are employees (`tx-payroll`) |
-| Ongoing | W-9 before paying contractors; keep receipts; watch revenue against USD 2,650,000; keep the registered agent current |
+| January 15, 2027 | Check the ordinary fourth 2026 federal estimate. Filing the 2026 return and paying the entire balance by February 1, 2027 may remove that installment requirement. Check earlier periods separately. [2026 Form 1040-ES](https://www.irs.gov/pub/irs-pdf/f1040es.pdf) |
+| April 15, 2027 | File the ordinary calendar-year 2026 federal return and pay any balance. A filing extension does not move the ordinary payment deadline. Check the first 2027 estimate separately if required. [IRS due date](https://www.irs.gov/payments/pay-taxes-on-time) · [§6654(c)](https://uscode.house.gov/us/usc/119-134/t26/s6654/) |
+| May 17, 2027 | File the LLC PIR using Webfile, plus any required computation report and [payment](https://comptroller.texas.gov/taxes/franchise/filing-extensions.php). [May 15 falls on Saturday](https://comptroller.texas.gov/taxes/franchise/) so the next business day applies. Check extension terms below. |
+| Sales tax periods | Follow the Comptroller’s actual assignment for each permit. Do not assume quarterly filing |
+| Employer periods | Reconcile all applicable TWC quarters. Hold actual dates and payment instructions pending authoritative review |
+| Ongoing | Request W-9 documentation from US contractors before payment as an intake safeguard. Retain receipts, monitor revenue and verify the registered agent |
+
+**Federal payment channel.** For an eligible recently filed original return, use [IRS Direct Pay](https://www.irs.gov/payments/types-of-payments-available-to-individuals-through-direct-pay) with the balance-due option and correct tax year. Use the separate estimated-tax option for 1040-ES. Do not use Direct Pay for a separately assessed share as the second filer on a spouse’s return. The [IRS dated EFTPS notice](https://www.irs.gov/payments/eftps-the-electronic-federal-tax-payment-system) ended new individual payments on November 12, 2026. Check previously scheduled payments before paying again. The notice permits cancellation up to two business days before the payment date.
+
+**Texas extensions.** Under the [Comptroller’s extension rules](https://comptroller.texas.gov/taxes/franchise/filing-extensions.php), verify a timely request or online extension payment by the original deadline, including for a PIR extension. Do not send a duplicate paper request after paying online. Underpayment can trigger penalties and interest.
+
+- For ordinary [non-EFT filers](https://comptroller.texas.gov/taxes/franchise/filing-extensions.php), use Webfile or Form 05-164 and pay at least 90% of current tax or, if eligible, 100% of prior reported tax. The prior report must have been filed by May 14 of the extension year. The [prior-year option](https://comptroller.texas.gov/taxes/franchise/faq/extensions.php) is unavailable for a first annual report or a previous combined-group member now filing separately. A valid extension runs to November 15, 2027.
+- [EFT is required](https://comptroller.texas.gov/taxes/franchise/filing-extensions.php) if prior state fiscal year franchise payments were $10,000 or more. At $500,000 or more, use TEXNET. Apply the general 90% current or eligible 100% prior payment test by the original deadline. Before relying on prior tax, have a Texas specialist confirm the §171.202 May 14 test for EFT and any special calculation when the previous report was an initial report.
+- The [first EFT extension](https://comptroller.texas.gov/taxes/franchise/filing-extensions.php) ordinarily runs to August 15. Confirm the adjusted date and electronic cutoff before scheduling. To reach November 15, request a second extension by the first extended deadline and pay the remaining balance. Even if fully paid, submit the second request.
 
 ## Completion checklist
 
-- Every upstream skill ran, or its absence is flagged.
+- Each required review completed or the affected filing marked pending.
 - Federal flow-through lines agree.
 - Texas total revenue reconciled to Schedule C line 3 and other LLC income; annualized if needed; compared with USD 2,650,000.
-- PIR or report prepared for an LLC; none for a sole proprietor.
+- PIR and any required computation report prepared for the LLC. No franchise filing for a direct sole proprietor.
 - All past PIRs, sales tax returns and TWC reports confirmed filed.
-- No state estimated tax or state income tax payment on the action list.
+- No Texas individual income tax or estimate. Confirm the franchise payment calendar separately and refer any request for franchise estimates.
 - SALT note made only if the client itemizes.
-- Action list dated, with 17 May 2027 for the PIR.
+- Dated action list includes May 17, 2027 for an ordinary taxable LLC, subject to a confirmed extension.
 
 ## Sources
 
 | Source | URL | Read on |
 | --- | --- | --- |
-| Texas Constitution Article 8. Read for Section 24-a. | https://statutes.capitol.texas.gov/Docs/CN/htm/CN.8.htm | 2026-11-13 |
-| Texas Comptroller, Franchise Tax page. Read for the $2,650,000 threshold and the 15 May due date with the next-business-day rule. | https://comptroller.texas.gov/taxes/franchise/ | 2026-11-13 |
-| Form 05-915, 2026 Franchise Tax Report Information and Instructions. Read for Items 1 to 9 for a single member LLC filing as a sole proprietorship (Schedule C line 3, line 6, Schedule D, Form 4797, Schedule E), annualized total revenue and no estimated tax. | https://comptroller.texas.gov/forms/05-915.pdf | 2026-11-13 |
-| Public Law 119-21 (One Big Beautiful Bill Act), section 70120, via library/us/federal/figures.json (us.obbba.salt.cap-2026). Read for "in the case of any taxable year beginning in calendar year 2026, $40,400". | https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm | 2026-11-13 |
+| Comptroller franchise tax. Read for annual date rule and 2026–27 thresholds. | https://comptroller.texas.gov/taxes/franchise/ | 2026-12-19 |
+| Texas SOS Constitution. Read for article VIII §24-a on individual net income. | https://www.sos.texas.gov/sites/default/files/form-library/documents/TxConst.pdf | 2026-12-19 |
+| Comptroller PIR. Read for filing, exceptions, Webfile and forfeiture. | https://comptroller.texas.gov/taxes/franchise/pir-oir-filing-req.php | 2026-12-19 |
+| 2026 Schedule C. Read for lines 1–6, 23 and 31–32. | https://www.irs.gov/pub/irs-pdf/f1040sc.pdf | 2026-12-19 |
+| 2026 Schedule 1. Read for lines 3 and 15–17. | https://www.irs.gov/pub/irs-pdf/f1040s1.pdf | 2026-12-19 |
+| 2026 Schedule 2. Read for self-employment tax. | https://www.irs.gov/pub/irs-pdf/f1040s2.pdf | 2026-12-19 |
+| 2026 Form 1040. Read for income, deduction, tax and payment transfers. | https://www.irs.gov/pub/irs-pdf/f1040.pdf | 2026-12-19 |
+| 2026 Schedule SE. Read for lines 2 and 12–13. | https://www.irs.gov/pub/irs-pdf/f1040sse.pdf | 2026-12-19 |
+| 2026 Schedule C instructions. Read for single-member LLC and employment-tax identity. | https://www.irs.gov/instructions/i1040sc | 2026-12-19 |
+| Comptroller extension rules. Read for annual, payment and EFT conditions. | https://comptroller.texas.gov/taxes/franchise/filing-extensions.php | 2026-12-22 |
+| IRS. Read for 2026 return and payment deadline. | https://www.irs.gov/payments/pay-taxes-on-time | 2026-12-19 |
+| IRS Direct Pay. Read for balance due and estimate options. | https://www.irs.gov/payments/types-of-payments-available-to-individuals-through-direct-pay | 2026-12-19 |
+| IRS EFTPS. Read for November 12 individual payment change. | https://www.irs.gov/payments/eftps-the-electronic-federal-tax-payment-system | 2026-12-19 |
+| Comptroller E-Z instructions. Read for annual period dates. | https://comptroller.texas.gov/help/franchise/ez-compute.php?category=help | 2026-12-22 |
+| Comptroller PIR instructions. Read for entity and ownership details, declaration and mailing. | https://comptroller.texas.gov/help/franchise/public-info-report.php | 2026-12-22 |
+| Comptroller extension FAQ. Read for exclusions from the prior-year option. | https://comptroller.texas.gov/taxes/franchise/faq/extensions.php | 2026-12-22 |
+| 26 USC §164. Read for categories, election, phase-down and 2027 adjustments. | https://uscode.house.gov/us/usc/t26/s164/ | 2026-12-19 |
+| TWC rate guidance. Read for 2026 taxable wages and official rate notices. | https://efte.twc.texas.gov/estimate_cbs_and_tax_rates.html | 2026-12-22 |
+| Texas Labor Code §204.002. Read for contribution liability. | https://tcss.legis.texas.gov/resources/LA/htm/LA.204.htm | 2026-12-22 |
+| Texas Labor Code §§205.011–013. Read for the reimbursement alternative. | https://tcss.legis.texas.gov/resources/LA/htm/LA.205.htm | 2026-12-22 |
+| TWC adopted rule, TRD-202605189. Read for quarterly data requests, compliance and effective date. | https://www.sos.texas.gov/sites/default/files/register/issue-92f35613-undated/html/December182026/Adopted%20Rules/40.SOCIAL%20SERVICES%20AND%20ASSISTANCE.html | 2026-12-22 |
+| Texas sales tax filing rule. Read for reporting frequency and returns with no tax. | https://texas-sos.appianportalsgov.com/rules-and-meetings?interface=VIEW_TAC_SUMMARY&recordId=197579 | 2026-11-27 |
+| 2026 Form 1040-ES. Read for fourth installment and early return exception. | https://www.irs.gov/pub/irs-pdf/f1040es.pdf | 2026-11-26 |
+| 26 USC §6654(c). Read for ordinary first estimated payment date. | https://uscode.house.gov/us/usc/119-134/t26/s6654/ | 2026-12-19 |
+| Comptroller FAQ. Read for sole proprietorship versus single-member LLC. | https://comptroller.texas.gov/taxes/franchise/faq/taxable-entities.php | 2026-12-19 |
+| Comptroller reports FAQ. Read for short periods, annualization and payment thresholds. | https://comptroller.texas.gov/taxes/franchise/faq/reports-payments.php | 2026-12-19 |
+| Comptroller filing requirements. Read for E-Z and Long Form conditions. | https://comptroller.texas.gov/taxes/franchise/filing-requirements.php | 2026-12-19 |
+| Texas Register. Read for adopted 34 TAC §3.587(c) and (d), equivalent federal lines and LLC income. | https://www.sos.texas.gov/sites/default/files/register/issue-399648a4-2026-02-20/html/February202026/Adopted%20Rules/34.PUBLIC%20FINANCE.html | 2026-12-19 |
 
-Not yet confirmed: the 2027 franchise tax forms are not yet published; 2026 federal form line numbers are as given in the federal skills this one routes to.
+Not yet confirmed for use are 2027 franchise form layouts and item numbers, any unresolved revenue classification, special filing and extension mechanics, business-expense treatment of a particular franchise payment, Texas employer liability and due dates, and the amounts or eligibility of upstream deductions, information returns and penalties. Keep affected filings pending specialist review. Only the listed federal form transfers have been checked here.
