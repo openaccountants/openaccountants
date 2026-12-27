@@ -2,13 +2,14 @@
 # success = no skill text changed, or both oa/ledger-empty and oa/changed-lines are green.
 # pending = skill text changed and the claims marks are not both green yet.
 # Ruleset E requires oa/claims-gate, so a skill PR cannot merge without claims.
-# Safe under pull_request_target: it checks out the default branch only and reads PRs
-# through the API; no code from the PR is ever run.
+# The validation request supplies only a head SHA. Use default-branch code and the
+# PR API, never a PR checkout, artifact or cache in this status-writing job.
 name: claims-gate
 
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_run:
+    workflows: ["Validate Guides"]
+    types: [requested]
   status:
   schedule:
     - cron: "*/30 * * * *"
@@ -20,13 +21,16 @@ permissions:
   statuses: write
 
 concurrency:
-  group: claims-gate-${{ github.event.pull_request.head.sha || github.event.sha || github.run_id }}
+  group: claims-gate-${{ github.event.workflow_run.head_sha || github.event.sha || github.run_id }}
   cancel-in-progress: false
 
 jobs:
   gate:
     runs-on: ubuntu-latest
-    if: github.event_name != 'status' || startsWith(github.event.context, 'oa/ledger-empty') || startsWith(github.event.context, 'oa/changed-lines')
+    if: >-
+      (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request') ||
+      (github.event_name == 'status' && (github.event.context == 'oa/ledger-empty' || github.event.context == 'oa/changed-lines')) ||
+      github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -37,11 +41,10 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           PROOF_STATUS_CREATOR: ${{ vars.PROOF_STATUS_CREATOR }}
           EVENT: ${{ github.event_name }}
-          PR: ${{ github.event.pull_request.number }}
-          SHA: ${{ github.event.sha }}
+          SHA: ${{ github.event.workflow_run.head_sha || github.event.sha }}
         run: |
           case "$EVENT" in
-            pull_request_target) python3 .github/claims-gate.py --pr "$PR" ;;
-            status)              python3 .github/claims-gate.py --sha "$SHA" ;;
-            *)                   python3 .github/claims-gate.py --all-open ;;
+            workflow_run|status) python3 .github/claims-gate.py --sha "${SHA:?missing head SHA}" ;;
+            schedule|workflow_dispatch) python3 .github/claims-gate.py --all-open ;;
+            *) exit 1 ;;
           esac
