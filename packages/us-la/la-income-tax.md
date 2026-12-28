@@ -4,7 +4,7 @@ description: "Louisiana 2026 resident wage and sole-proprietor income tax: feder
 version: "0.3"
 jurisdiction: US-LA
 tax_year: 2026
-last_updated: 2026-11-14
+last_updated: 2026-12-19
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
 domain: income-tax
@@ -16,11 +16,11 @@ type: computation
 
 > **Built from the law. Not yet approved.** Written by Codex; this version has not been reviewed by an accountant. General reference only. Under Circular 230 section 10.37, apply the cited authorities to the actual facts and obtain qualified professional review before filing or acting.
 
-**Answer first:** Louisiana taxes resident wages and business income at 3% of state taxable income. The final 2026 standard deduction is $12,838 for single/MFS and $25,676 for MFJ/HOH/qualifying surviving spouse. These final return deductions differ from the payroll withholding amounts. [R.S.47:32](https://www.legis.la.gov/legis/Law.aspx?d=101946); [RIB26-019](https://dam.ldr.la.gov/lawspolicies/RIB%2026-019.pdf).
+**Answer first:** Louisiana taxes resident wages and business income at 3% of state taxable income. The final 2026 standard deduction is $12,838 for single/MFS and $25,676 for MFJ/HOH/qualifying surviving spouse. Check actual withholding independently. [R.S.47:32](https://www.legis.la.gov/legis/Law.aspx?d=101946); [RIB26-019](https://dam.ldr.la.gov/lawspolicies/RIB%2026-019.pdf).
 
 ## Scope
 
-Full-year Louisiana residents with wages, sole-proprietor or disregarded single-member LLC income, rents, gains, interest or retirement income. Use IT-540; nonresident and part-year choice/IT-540B, complex K-1 adjustments and incentive-credit work require separate review. Corporate and payroll owners are `la-corporate-tax` and `la-payroll`. Federal inputs belong to `us-schedule-c-and-se-computation`, `us-self-employed-health-insurance`, `us-self-employed-retirement`, `us-schedule-c-and-se-computation` and `us-qbi-deduction`; load those rather than restating federal amounts.
+Full-year Louisiana residents with wages, sole-proprietor or disregarded single-member LLC income, rents, gains, interest or retirement income. Use IT-540; nonresident and part-year choice/IT-540B, complex K-1 adjustments and incentive-credit work require separate review. Corporate and payroll owners are `la-corporate-tax` and `la-payroll`. Federal inputs belong to `us-schedule-c-and-se-computation`, `us-self-employed-health-insurance`, `us-self-employed-retirement` and `us-qbi-deduction`; load those rather than restating federal amounts.
 
 ## Ask the client first
 
@@ -32,11 +32,11 @@ Full-year Louisiana residents with wages, sole-proprietor or disregarded single-
 
 ## The method, step by step
 
-1. **Select the period and taxpayer.** Use the same filing status as federal. Start from federal AGI rather than federal taxable income. The completed federal Schedule C and above-the-line insurance/retirement deductions are already reflected there; do not deduct them twice. QBI is below AGI and does not itself reduce this starting point. [R.S.47:293(1),(9)](https://www.legis.la.gov/legis/Law.aspx?d=101760); [R.S.47:294](https://legis.la.gov/Legis/Law.aspx?d=101761).
-2. **Reconcile additions and subtractions.** Add other-state bond interest when required: the statutory rule distinguishes obligations acquired on/after January 1, 1980. Subtract only exempt income included in federal AGI. Federal income tax paid is **not deductible**: the former provisions were repealed in 2022. Check specific Louisiana conformity and separate depreciation adjustments before accepting federal amounts unchanged. [R.S.47:293(9)](https://www.legis.la.gov/legis/Law.aspx?d=101760). Ordinary wages, Schedule C profit, rents, gains, interest and dividends remain in the base unless an identified exclusion applies; there is no separate lower capital-gain rate.
-3. **Apply the exemptions with evidence.** Social Security and qualifying federal/railroad retirement are exempt under [R.S.47:44.2](https://legis.la.gov/legis/Law.aspx?d=102134). The opened 2025-2026 filing cycle booklet identifies U.S. obligation interest and separately exempt state-system pensions; retain the issuer/plan evidence and confirm the final 2026 adjustment code rather than subtracting all pensions. For otherwise taxable annual pension/annuity income of each recipient age 65+, the 2026 exemption is capped at $12,324. Do not exempt the same income twice. [R.S.47:44.1](https://www.legis.la.gov/legis/Law.aspx?d=102133); [RIB26-019](https://dam.ldr.la.gov/lawspolicies/RIB%2026-019.pdf); [2025 instructions, Schedule E](https://dam.ldr.la.gov/taxforms/IT540i%20WEB%282025%29D11.pdf).
-4. **Subtract the final deduction and allowable excess medical expenses.** Use the current amounts below. Prior additional age/blind/dependent exemptions were repealed. General federal itemized deductions do not replace the state deduction; R.S.47:293 allows the qualifying excess of federally deductible itemized medical expenses over the applicable federal standard deduction, subject to federal limits. The old skill's general itemize-versus-standard comparison was too broad. [R.S.47:293(3),(9)(a)(xi)](https://www.legis.la.gov/legis/Law.aspx?d=101760); [RIB25-012](https://dam.ldr.la.gov/lawspolicies/RIB-25-012-Louisiana-Individual-Income-Tax-Reform-1.pdf).
-5. **Compute and reconcile.** Taxable income = max(0, AGI + additions - exempt income - state standard deduction - qualifying excess medical deduction). Gross tax = taxable income x 0.03. Apply separately substantiated credits in their statutory order, then withholding and estimates. Other-state credit eligibility/limits are in [R.S.47:33](https://legis.la.gov/legis/Law.aspx?d=102000); collect the other return and tax proof before computing. Never treat payroll withholding as the final liability.
+1. **Choose the return.** A resident required to file federally reports all income on [IT-540](https://revenue.louisiana.gov/individuals/general-resources/individual-income-tax/), including other-state income. File to claim a refund or credit of excess withholding or estimates even without a federal filing requirement. Temporary absence does not automatically change domicile. Use the same filing status as the federal return under [R.S. 47:294](https://legis.la.gov/Legis/Law.aspx?d=101761).
+2. **Reconcile income.** Start with federal adjusted gross income. Reconcile wages, Schedule C, rents, gains, interest and dividends. Check federal insurance, retirement, home-office and QBI work separately to avoid duplicating deductions. Do not insert a deduction for federal income tax paid. Check the [other-state bond rule](https://www.legis.la.gov/legis/Law.aspx?d=101760) by title date. Include covered interest after January 1, 1980 and exclude it before that date. Resolve title passing on that exact date separately because paragraphs (9)(a) and (c) differ.
+3. **Identify exemptions.** Remove amounts included in the starting figure only when supported. The [2025 Schedule E](https://dam.ldr.la.gov/taxforms/IT540WEB-BC-2025-F.pdf) lists US government interest and dividends, qualifying state and federal pensions, taxable Social Security and other retirement benefits. Verify the return-year exclusion, including for railroad retirement, before using an adjustment. For each recipient age 65 or older apply the [indexed pension and annuity exemption](https://www.legis.la.gov/legis/Law.aspx?d=102133) to otherwise taxable qualifying income only. Test disability separately.
+4. **Deduct the indexed amount and eligible medical excess.** Prior additional exemptions for dependents, blindness and older taxpayers were repealed. If the taxpayer itemized federally, apply [R.S. 47:293(3)](https://www.legis.la.gov/legis/Law.aspx?d=101760) to the amount by which the medical deduction actually used under federal limits exceeds the applicable federal standard deduction. Do not subtract general itemized expenses.
+5. **Calculate and reconcile.** Floor adjusted income less exemptions, the state deduction and qualifying medical excess at zero. Apply 3% and reconcile substantiated credits by priority, then payments. For an [other-state credit](https://revenue.louisiana.gov/individuals/general-resources/individual-income-tax/) check Schedule C, inclusion of the same income and net liability paid to the other state. Obtain its return and payment proof. Refer the detailed limits.
 
 ### Rates, bands and thresholds
 
@@ -52,18 +52,18 @@ Full-year Louisiana residents with wages, sole-proprietor or disregarded single-
 
 | Fact | Treatment or stopping point |
 | --- | --- |
-| Military wages | The resident active-duty exclusion concerns at least 120 consecutive full-time days and compensation earned outside Louisiana, capped at $50,000 (in words on the page); do not exempt all military wages. [R.S.47:293(9)(e)](https://www.legis.la.gov/legis/Law.aspx?d=101760). |
-| State bonus depreciation | RIB25-012 describes Louisiana full-expensing elections and later federal-depreciation addbacks. Reconcile state asset basis and no duplicate deduction; fixed-date definitions and final 2026 federal conformity require specialist review. [RIB25-012 pp.2-3](https://dam.ldr.la.gov/lawspolicies/RIB-25-012-Louisiana-Individual-Income-Tax-Reform-1.pdf). |
-| Federal home office, insurance and retirement contributions | Bring the completed federal result through AGI and test Louisiana modifications; federal computation remains with the named owner skills. |
+| Military wages | For tax years starting in 2023 or later, the service member and military spouse may each choose the residence or domicile of either spouse or the service member’s permanent duty station. Check the [Louisiana election for military pay](https://revenue.louisiana.gov/individuals/general-resources/individual-income-tax/) first and review other Louisiana income separately. For a resident on continuous full-time U.S. armed forces active duty lasting or expected to last at least 120 consecutive days, exclude qualifying armed forces compensation included for services outside Louisiana. [R.S. 47:293(9)(e)](https://www.legis.la.gov/legis/Law.aspx?d=101760) caps this at $50,000 for years starting in 2022 or later. The general page’s $30,000 applies to years starting in 2003–2021. |
+| State bonus depreciation | RIB25-012 describes Louisiana full-expensing elections and the ban on duplicate federal deductions. Reconcile state asset basis and no duplicate deduction; fixed-date definitions and final 2026 federal conformity require specialist review. [RIB25-012 pp.2-3](https://dam.ldr.la.gov/lawspolicies/RIB-25-012-Louisiana-Individual-Income-Tax-Reform-1.pdf). |
+| Federal home office, insurance and retirement contributions | Bring the completed federal result through AGI and test Louisiana modifications; federal computation remains with the federal Guides. |
 | K-1, PTE election, purchased or industry credits | Reconcile entity-level exclusions/owner schedules; do not simply deduct the state tax as federal income tax. Refer the election, historic rehabilitation, motion-picture and enterprise-zone credit computations. |
-| Nonresident or part-year | Stop this resident computation; the opened 2025-2026 booklet uses IT-540B for nonresidents and allows part-year resident/nonresident-return comparison. Final 2026 form choice/lines must be confirmed. [2025 instructions p.2](https://dam.ldr.la.gov/taxforms/IT540i%20WEB%282025%29D11.pdf). |
+| Nonresident or part-year | Review [IT-540B](https://revenue.louisiana.gov/individuals/general-resources/individual-income-tax/) including the all-source denominator. Confirm any part-year return choice independently. |
 | Prior tax year | The 2025-2026 filing cycle has $12,500/$25,000 standard deductions and $12,000 retirement exemption; do not use those amounts on a 2026 estimate or final return. [RIB26-019 comparison table](https://dam.ldr.la.gov/lawspolicies/RIB%2026-019.pdf). |
 
 ## Worked cases
 
 ### Wage earner: final deduction and withholding are different inputs
 
-A single full-year resident has $60,000 federal AGI consisting only of wages, no adjustments or credits, and $1,500 Louisiana withholding. 2026 taxable income is $47,162; gross tax is $1,414.86 before whole-dollar return rounding, leaving $85.14 overpayment in this illustration. The deduction is the final indexed $12,838, not the payroll-table deduction.
+A single full-year resident has $60,000 federal AGI consisting only of wages, no adjustments or credits, and $1,500 Louisiana withholding. 2026 taxable income is $47,162; gross tax is $1,414.86 before whole-dollar return rounding, leaving $85.14 overpayment in this illustration. The deduction is the final indexed $12,838, not an estimate from the withholding tables.
 
 ```oa-check
 name: LA resident wage tax 2026
@@ -82,7 +82,7 @@ expected:
 
 ### Retirement exemption belongs to the eligible recipient
 
-A single resident age 67 has $50,000 federal AGI, including $10,000 federally taxable Social Security and $20,000 otherwise taxable qualifying pension income. No separately exempt pension, other adjustment or credit applies. Exclude $10,000 and $12,324, then subtract $12,838; taxable income is $14,838 and tax $445.14 before return rounding. A younger recipient cannot use the age-65 exemption merely because a spouse qualifies.
+A single resident age 67 has $50,000 federal AGI, including $10,000 federally taxable Social Security and $20,000 otherwise taxable qualifying pension income. Assume the Social Security exclusion is independently established for this recipient. No separately exempt pension, other adjustment or credit applies. Exclude $10,000 and $12,324, then subtract $12,838; taxable income is $14,838 and tax $445.14 before return rounding. A younger recipient cannot use the age-65 exemption merely because a spouse qualifies.
 
 ```oa-check
 name: LA age 65 retirement limit 2026
@@ -106,13 +106,17 @@ Refer disputed domicile, IT-540B sourcing, K-1/PTE adjustments, entity credits, 
 
 ## Filing and payment
 
-The recurring due-date rule is the fifteenth day of the fifth month, moved to the next business day when necessary. May 15, 2027 is Saturday; the ordinary weekend adjustment gives May 17, 2027 for a calendar 2026 return, subject to any subsequently announced relief. The opened **2025-2026 filing cycle** instructions allow an automatic six-month filing extension without extending payment. Use LaTAP, retain acknowledgment and apply final 2026 instructions before filing. [IT-540 instructions pp.1-4](https://dam.ldr.la.gov/taxforms/IT540i%20WEB%282025%29D11.pdf).
+The [ordinary annual deadline](https://revenue.louisiana.gov/individuals/general-resources/individual-income-tax/) for a calendar-year return and payment is May 15 of the following year. Fiscal filers file and pay by the 15th day of the fifth month after year-end. May 15, 2027 falls on Saturday. Plan to file and pay before that weekend pending confirmation of the adjusted deadline. For periods beginning on or after January 1, 2022 an automatic six-month filing extension needs no application. Payment remains due on the original deadline. Late payment can attract interest and penalties from the original deadline.
 
-For 2026 estimates use IT-540ES or LaTAP; regular installments are April 15, June 15, September 15, 2026 and January 15, 2027. Recompute on changed facts. Special farm/fishing and final-return payment alternatives have separate conditions in IT-540ESi; do not use them to erase earlier underpayments. Its preliminary deduction worksheet does not supersede September's final RIB26-019 amounts. [2026 estimate instructions](https://dam.ldr.la.gov/taxforms/IT540ESi-2026.pdf).
+For [2026 estimates](https://dam.ldr.la.gov/taxforms/IT540ESi-2026.pdf) mail IT-540ES with a check or money order postmarked by the due date, or pay electronically via LaTAP without a voucher. A married couple generally declares jointly unless filing separately on different tax years. After a joint declaration, separate filers can assign payments to either spouse or divide them. Pay in full with the first declaration or in equal parts. For a calendar year, if first liable by April 15, June 15, September 15, 2026 or January 15, 2027 respectively, use four, three, two or one remaining payments on those dates. Fiscal filers use the 15th day of months four, six and nine and of the month after year-end. A weekend or legal holiday moves an estimated payment to the next business day. When estimates change, revise at the next due date. Subtract applied overpayments and estimates already paid once and divide the balance among the remaining installments.
 
-### 2025-2026 filing cycle form map retained for migration
+For calendar 2026, with at least two-thirds of gross income from farming or fishing, one full payment by January 15, 2027 suffices. Filing and paying in full by March 1, 2027 instead removes the estimate requirement for that group. Separately, filing and paying in full by January 31, 2027 meets the January 15 declaration or amendment exception. January 31 falls on Sunday. File and pay beforehand unless an adjusted exception date is confirmed. Earlier missed payments can still attract penalties.
 
-The opened 2025 IT-540 booklet maps line 7 to AGI or Schedule E adjusted AGI, line 8 to the state deduction, 9A-9D to the excess medical calculation, 10 to taxable income and 11 to 3% tax. Line 12 is nonrefundable priority-1 credit; withholding/estimates and refundable priorities reconcile through later lines. The old blanket descriptions of lines 9, 12-19, 20-25 and line 30 were unreliable. **Final 2026 line numbers are not confirmed.** [IT-540 instructions pp.2-4](https://dam.ldr.la.gov/taxforms/IT540i%20WEB%282025%29D11.pdf).
+Use the [September 28 bulletin](https://dam.ldr.la.gov/lawspolicies/RIB%2026-019.pdf) for final 2026 indexing. The worksheet’s preliminary $12,875 and $25,750 differ from the final figures by $37 and $74 respectively. The worksheet labels lines 2, 6 and 7 as 2025. Adjust exemptions and credits for 2026. Line 9 includes withholding and the credit carried from 2025, rounded to the nearest dollar. For installments use line 11’s schedule. The general voucher instruction cites the full line 10 amount, so resolve any conflict before paying. For tax year 2027 obtain new indexed amounts for both the [deduction](https://legis.la.gov/Legis/Law.aspx?d=101761) and [retirement exemption](https://www.legis.la.gov/legis/Law.aspx?d=102133).
+
+### 2025 return filed in 2026
+
+On the [2025 IT-540](https://dam.ldr.la.gov/taxforms/IT540WEB-BC-2025-F.pdf) enter federal AGI or Schedule E adjusted AGI on line 7 (enter zero for negative federal AGI), state deduction on 8, eligible medical calculation on 9A–9D, taxable income on 10 and tax rounded to whole dollars on 11. Line 12 takes priority 1 credits. Lines 27–30 cover withholding, prior credit, estimates and extension payments. Confirm the final 2026 lines before filing.
 
 ## Completion checklist
 
@@ -120,17 +124,16 @@ Confirm resident status and federal owners, reconcile AGI and each adjustment, a
 
 ## Sources
 
-| Source and reading scope | URL | Read on |
+| Source and scope | URL | Read on |
 | --- | --- | --- |
-| R.S.47:32; read for complete individual rate, repeal and corporate cross-reference. | https://www.legis.la.gov/legis/Law.aspx?d=101946 | 2026-11-13 |
-| R.S.47:293; read for definitions and complete resident net-income modifications, repeal neighbours, military and nonresident boundaries. | https://www.legis.la.gov/legis/Law.aspx?d=101760 | 2026-11-13 |
-| R.S.47:294; read for all status groups and annual indexing. | https://legis.la.gov/Legis/Law.aspx?d=101761 | 2026-11-13 |
-| RIB26-019; read for entire final 2026 index table, comparison year and footnote. | https://dam.ldr.la.gov/lawspolicies/RIB%2026-019.pdf | 2026-11-13 |
-| R.S.47:44.1; read for retirement age/base/indexing and separate disability neighbour. | https://www.legis.la.gov/legis/Law.aspx?d=102133 | 2026-11-13 |
-| R.S.47:44.2; read for entire exemption provision. | https://legis.la.gov/legis/Law.aspx?d=102134 | 2026-11-13 |
-| R.S.47:33; read for other-state-credit conditions and limits. | https://legis.la.gov/legis/Law.aspx?d=102000 | 2026-11-13 |
-| RIB25-012; read for all nine pages, reform, repeal, state bonus election and withholding distinction. | https://dam.ldr.la.gov/lawspolicies/RIB-25-012-Louisiana-Individual-Income-Tax-Reform-1.pdf | 2026-11-13 |
-| 2025 IT-540 instructions; read for resident filing, p.2-4 return map, Schedule E exemptions and other-state-credit instructions; 2025-2026 filing cycle. | https://dam.ldr.la.gov/taxforms/IT540i%20WEB%282025%29D11.pdf | 2026-11-13 |
-| IT-540ESi2026; read for complete instructions, thresholds, special cases and worksheet. | https://dam.ldr.la.gov/taxforms/IT540ESi-2026.pdf | 2026-11-13 |
+| Read for R.S. 47:32 individual rate | https://www.legis.la.gov/legis/Law.aspx?d=101946 | 2026-12-19 |
+| Read for R.S. 47:293 resident income, bond boundary, medical excess and active duty | https://www.legis.la.gov/legis/Law.aspx?d=101760 | 2026-12-19 |
+| Read for R.S. 47:294 filing status and prior standard deductions | https://legis.la.gov/Legis/Law.aspx?d=101761 | 2026-12-19 |
+| Read for RIB 26-019 final indexed 2026 amounts and 2025 comparison | https://dam.ldr.la.gov/lawspolicies/RIB%2026-019.pdf | 2026-12-19 |
+| Read for R.S. 47:44.1 retirement exemption and annual indexing | https://www.legis.la.gov/legis/Law.aspx?d=102133 | 2026-12-19 |
+| Read for RIB 25-012 reform, expensing and withholding | https://dam.ldr.la.gov/lawspolicies/RIB-25-012-Louisiana-Individual-Income-Tax-Reform-1.pdf | 2026-12-19 |
+| Read for 2026 IT-540ES instructions and preliminary worksheet | https://dam.ldr.la.gov/taxforms/IT540ESi-2026.pdf | 2026-12-19 |
+| Read for 2025 IT-540 lines and Schedule E | https://dam.ldr.la.gov/taxforms/IT540WEB-BC-2025-F.pdf | 2026-12-19 |
+| Read for LDR resident filing, other-state credit, extension and payment | https://revenue.louisiana.gov/individuals/general-resources/individual-income-tax/ | 2026-12-19 |
 
-Not yet confirmed: final 2026 IT-540/IT-540B line numbers and adjustment codes, final 2026 conformity to later federal changes, credit-specific eligibility and depreciation election computations. The 2025-2026 filing cycle procedures are retained as dated evidence, not extrapolated forms. Legacy 2024 graduated rates, prior $4,500/$9,000 deductions and the former additional $1,000 exemptions are historical topics only and not supplied as current rules. Exact 2026 extended filing date and disaster relief were not confirmed.
+Not yet confirmed: final 2026 forms, adjustment codes and rounding, railroad and Social Security eligibility for a particular recipient, adjusted annual filing date, depreciation recapture, conformity and specific credit limits. Keep these out of filing calculations until verified.
