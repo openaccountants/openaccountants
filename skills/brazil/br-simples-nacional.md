@@ -11,10 +11,10 @@ description: >
   treatment from enacted future MEI changes and the separate 2027 regular IBS/CBS
   election. Load br-indirect-tax for ordinary local tax calculations and brazil-vat for
   federal consumption taxes and the reform transition.
-version: 3.4
+version: 3.5
 jurisdiction: BR
 tax_year: 2026
-last_updated: 2026-12-24
+last_updated: 2026-12-26
 source_checked: 2026-12-08
 category: international
 type: situation-rules
@@ -25,7 +25,7 @@ depends_on:
   - income-tax-workflow-base
 ---
 
-# Brazil Simples Nacional and MEI v3.4
+# Brazil Simples Nacional and MEI v3.5
 
 > **General reference only.** This Guide is general tax/accounting reference material for AI-assisted workflows. It has not been reviewed for any specific person's facts, documents, elections, deadlines, residency, filing status, or local procedures. Do not rely on it to file, pay, amend, or take a tax position without review by a qualified professional in the relevant jurisdiction.
 
@@ -134,6 +134,8 @@ AnnexIV employer CPP remains outside DAS; other ordinary annexes include CPP sub
 3. In2026, the irrevocable annual cash option changes the monthly base to receipts; earned revenue still governs limits and rates. Keep receivable records and compulsory inclusions on closing, returning to accrual, exclusion or local impediment; outstanding installments must otherwise enter by the last month of the following calendar year. **The December2026 transition overrides continued deferral:** include all outstanding amounts for supplies made through31December2026, including installments not yet due. Later receipt is not taxed again; subsequent return/cancellation/unwinding adjusts the original PA. From1January2027 accrual is mandatory; no November2026 cash election is required for2027. [CGSN140 arts.19–20](https://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=92278); [CGSN196 art.1, art.144-C; art.8](https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/154694); [CGSN190 art.1, art.16](https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/152832); [PGDAS§5](https://www8.receita.fazenda.gov.br/SimplesNacional/Arquivos/manual/MANUAL_PGDAS-D_2018_V4.pdf).
 4. **Effective rate=(RBT12×nominal−deduction)/RBT12.** Apply it to each segregated monthly base with the actual tax allocations. In2026 ISS is capped at5%, excess allocated proportionately to the same-band federal taxes. Sixth-band local-tax percentages can instead use the fifth-band formula before local impediment takes effect. The total annex rate is not an ISS rate or an input credit. [CGSN140 arts.21–24](https://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=92278); [LC123 art.23](https://www2.camara.leg.br/legin/fed/leicom/2006/leicomplementar-123-14-dezembro-2006-548099-normaatualizada-pl.html).
 5. Separate activity, domestic/export, ISS location/retention, ST/monophase, immunity and supported relief. Removing one component does not remove revenue from the other components; a substituted trader differs from the substituting seller. Fixed local taxation requires its own law. Imports, specified ICMS, retained/imported ISS, AnnexIV CPP and other art.13§1 items remain outside DAS. Retain a tax-by-tax reconciliation and separate payment proof. [LC123 arts.13§1,18§4](https://www2.camara.leg.br/legin/fed/leicom/2006/leicomplementar-123-14-dezembro-2006-548099-normaatualizada-pl.html); [PGDAS§§6.5–6.8](https://www8.receita.fazenda.gov.br/SimplesNacional/Arquivos/manual/MANUAL_PGDAS-D_2018_V4.pdf). For disputed local relief, suspension, disaster extension or special substitution: Check this point with one of our partner accountants.
+
+**Culture and audiovisual project funds from 1 January 2027.** [LC 242/2026 arts. 2 and 8](https://www2.camara.leg.br/legin/fed/leicom/2026/leicomplementar-242-18-dezembro-2026-800535-publicacaooriginal-182602-pl.html) takes these funds out of gross revenue for LC 123 arts. 3, 18 and 18-A. That means the size limits, the Simples revenue used for the DAS, and the MEI limit. It covers culture grants under Lei 14.903 art. 4 I, Pronac projects (non-refundable Fundo Nacional da Cultura money, or donations and sponsorship under Lei 8.313 arts. 18 and 26) and Ancine-approved audiovisual projects from the sources listed in art. 2. Investment income on the funds is also out if it stays in the project account and is used only for the project. Pay to the recipient for its own work, including to its directors and partners, is still taxed as usual. The law does not say how funds received in 2026 count in the 12-month revenue used in 2027. Check this point with one of our partner accountants.
 
 ### Construction, rental and ISS withheld by the customer
 
@@ -330,5 +332,6 @@ Read dates below distinguish completed22November evidence reused for unchanged20
 | Receita Federal and CGIBS joint announcement: start of IBS/CBS charging, PIS/Cofins and IPI until then, and Simples answers | https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs |2026-12-24|
 | AGU notice: settlement approved by the reporting justice, full-court confirmation pending | https://www.gov.br/agu/pt-br/comunicacao/noticias/ministro-toffoli-homologa-acordo-e-adia-inicio-da-reforma-tributaria-1 |2026-12-24|
 | Joint Act 27, art. 1: electronic-document start date for Simples businesses outside the regular regime | https://www.cgibs.gov.br/upload/arquivos/202612/23212123-ato-conjunto-rfb-cgibs-27pdf-261223-212048.pdf |2026-12-24|
+| LC 242/2026, original publication: arts. 2 and 8; culture and audiovisual project funds outside gross revenue from 1 January 2027 | https://www2.camara.leg.br/legin/fed/leicom/2026/leicomplementar-242-18-dezembro-2026-800535-publicacaooriginal-182602-pl.html |2026-12-26|
 
-Not yet confirmed: full STF confirmation of the settlement, treatment of the IBS/CBS share in the January and February 2027 DAS, actual taxpayer eligibility/occupation, disputed sector/local exceptions or relief, disaster extensions, later MAT screens, full electronic-document exceptions, individual MEI debt relief, budget satisfaction for expanded MEI ceilings, SIMEI buyer-credit exceptions and DEFIS penalty treatment across the transition. For each such unresolved application: Check this point with one of our partner accountants. No unverified amount or individual result is authorised by the examples.
+Not yet confirmed: how project funds received in 2026 count in the 12-month revenue used in 2027 under LC 242; full STF confirmation of the settlement, treatment of the IBS/CBS share in the January and February 2027 DAS, actual taxpayer eligibility/occupation, disputed sector/local exceptions or relief, disaster extensions, later MAT screens, full electronic-document exceptions, individual MEI debt relief, budget satisfaction for expanded MEI ceilings, SIMEI buyer-credit exceptions and DEFIS penalty treatment across the transition. For each such unresolved application: Check this point with one of our partner accountants. No unverified amount or individual result is authorised by the examples.
