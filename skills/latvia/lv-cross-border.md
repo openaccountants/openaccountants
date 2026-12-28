@@ -192,7 +192,7 @@ If the annual tax due exceeds EUR 640, the taxpayer may instead pay three equal 
 
 **Treaty relief on pensions paid by VSAA.** Check treaty entitlement separately from the pension minimum. For residents of another EU state, confirm residence under Regulations 883/2004 and 987/2009 through the competent institution’s E 202, E 203 or E 204 form or electronic P 2000, P 2100 or P 2200 document. For residents of countries with a bilateral social security agreement with Latvia, check the residence confirmation procedure in that agreement. [Regulation 178, paragraphs 16¹–16²](https://likumi.lv/ta/id/14132-kartiba-kada-piemerojami-starptautiskajos-ligumos-par-nodoklu-dubultas-uzliksanas-un-nodoklu-nemaksasanas-noversanu)
 
-**Latvian residents claiming treaty exemption in Latvia.** Give VID written details of the income, the treaty provision and evidence that the exemption applies. Within 30 days of receipt VID must confirm in writing or give written reasons for refusal. For foreign pensions check the specific treaty, including any public service provision, and the [annual filing rules](latvia-income-tax.md). [Regulation 178, paragraph 17](https://likumi.lv/ta/id/14132-kartiba-kada-piemerojami-starptautiskajos-ligumos-par-nodoklu-dubultas-uzliksanas-un-nodoklu-nemaksasanas-noversanu) and [VID, foreign pensions, pp. 7–9](https://www.vid.gov.lv/lv/media/1921/download?attachment=)
+**Latvian residents claiming treaty exemption in Latvia.** Give VID written details of the income, the treaty provision and evidence that the exemption applies. Within 30 days of receipt VID must confirm in writing or give written reasons for refusal. For foreign pensions check the specific treaty, including any public service provision, and the [annual filing rules](latvia-income-tax.md). [Regulation 178, paragraph 17](https://likumi.lv/ta/id/14132-kartiba-kada-piemerojami-starptautiskajos-ligumos-par-nodoklu-dubultas-uzliksanas-un-nodoklu-nemaksasanas-noversanu) and [VID, foreign pensions, pp. 6–9](https://www.vid.gov.lv/lv/media/1921/download?attachment=)
 
 ## Penalties and interest
 
@@ -310,7 +310,7 @@ expected:
 | Source | URL | Read on |
 |---|---|---|
 | Regulation 178, paragraphs 16¹–17³, pension residence and treaty claims | https://likumi.lv/ta/id/14132-kartiba-kada-piemerojami-starptautiskajos-ligumos-par-nodoklu-dubultas-uzliksanas-un-nodoklu-nemaksasanas-noversanu | 2026-12-22 |
-| VID, foreign pensions, pp. 7–9, updated 13 January 2026 | https://www.vid.gov.lv/lv/media/1921/download?attachment= | 2026-12-22 |
+| VID, foreign pensions, pp. 6–9, updated 13 January 2026 | https://www.vid.gov.lv/lv/media/1921/download?attachment= | 2026-12-22 |
 | Cabinet 615 amending 662, paragraphs 39.18–39.24 and 68 | https://www.vestnesis.lv/op/2025/205.15 | 2026-12-21 |
 | PIT §§15¹, 16¹(1) and Cabinet 662 paragraphs 39.18–39.24 | https://likumi.lv/ta/id/56880-par-iedzivotaju-ienakuma-nodokli • https://likumi.lv/ta/id/302688-noteikumi-par-iedzivotaju-ienakuma-nodokla-deklaracijam-un-to-aizpildisanas-kartibu | 2026-12-21 |
 | VID, general surcharge guidance pp. 2–3 and foreign-income adjustments | https://www.vid.gov.lv/lv/media/27931/download • https://www.vid.gov.lv/lv/media/34181/download | 2026-12-21 |
