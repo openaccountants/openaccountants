@@ -1,10 +1,10 @@
 ---
 name: malta-vat-return
 description: "Malta VAT return preparation and review for Article 10, Article 11 declarations and distinct Article 12 goods-acquisition and reverse-charge service obligations. Check registration, place of supply, taxability, rates, deduction, actual filing dates and records. Specialist schemes and unsupported portal details remain outside the filing-ready scope."
-version: 2.4
+version: 2.5
 jurisdiction: MT
 tax_year: 2026
-last_updated: 2026-11-26
+last_updated: 2026-12-09
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 1
 reviewed_by: Michael Cutajar
@@ -88,6 +88,18 @@ For pre-2025 activity-based thresholds and their quarter-end, commencement and p
 For export-transport conditions and private-use exclusions, and the provider, recognition and service exclusions for insurance, medical care, education and public postal services under the Fifth Schedule: Check this point with one of our partner accountants.
 
 Where accommodation is priced with goods or services outside the statutory definition of accommodation, 80% of the price is treated as accommodation and 20% as those other supplies (art. 2, Eighth Schedule item 1). Breakfast or board falling within that definition is not automatically an extra requiring this split. The goods lists at 5% are by CN code, so check the code, not the product name.
+
+### Aircraft supplied for qualifying airline use
+
+The [VAT Act, Fifth Schedule Part One, aircraft-supply paragraph (1)](https://legislation.mt/getpdf/6ac352947b5e681a8405fbf4) exempts with credit: “The supply of aircraft destined to be used by airline operators for reward chiefly for international transport of passengers and/or goods.” The aircraft description or the existence of an international flight alone does not establish those conditions.
+
+For an ordinary direct supply to the qualifying airline operator:
+
+1. Identify the actual aircraft supply and intended airline operator from the contract, invoice and supporting use evidence. Establish that the intended operation is for reward and meets the statutory chiefly-international passenger and/or goods transport condition. Record the evidence supporting that classification; the buyer's foreign address alone is insufficient.
+2. Once those conditions are established, classify that aircraft supply as exempt **with credit**. Keep it separate from exempt-without-credit sales. Apply the ordinary input-tax evidence, use and deduction restrictions below; this output exemption does not itself establish full recovery of every input.
+3. If the operator, intended use or chiefly-international classification is unresolved, hold the exemption conclusion. No numerical percentage definition of “chiefly” is established here; do not import another country's test or invent one from flight counts.
+
+This is a sufficient direct-to-operator profile, not a ruling that every intermediary transaction is excluded. Leasing chains, charter arrangements, supplies through another buyer, equipment, fuel, repairs, imports and changes of use need their own operative conditions and remain outside this method. The separate input-VAT aircraft exceptions below do not establish this output-supply exemption.
 
 ## Input VAT: recovery and blocked items ([Act, arts 22-24 and Tenth Schedule](https://legislation.mt/getpdf/6ac352947b5e681a8405fbf4))
 
@@ -296,6 +308,7 @@ expected:
 | Source and scope actually read or reused | Official URL | Read on |
 |---|---|---|
 | VAT Act: completed selected-provision reads supporting the claim ledger reused; current consolidation header checked for applicability. Article 20(2) including fixed-establishment proviso, art. 30(2), Fifth Schedule Part One item 3(1) and art. 38(1) read for this closure. | https://legislation.mt/getpdf/6ac352947b5e681a8405fbf4 | 2026-11-23; targeted closure 2026-11-26 |
+| VAT Act, Fifth Schedule Part One, aircraft-supply paragraph (1): completed native clause in RW-MTV3-067 reused for the bounded direct-airline supply method; no new source read or percentage definition | https://legislation.mt/getpdf/6ac352947b5e681a8405fbf4 | 2026-11-23 |
 | Capital goods regulations, regs 2-7; completed read reused and operative reg. 3 checked for the checker finding | https://legislation.mt/getpdf/60225988bc8272018c0f72fb | 2026-11-23; targeted closure 2026-11-26 |
 | Recapitulative statement regulations: periods, option, threshold and reporting conditions | https://legislation.mt/eli/sl/406.14/eng/pdf | 2026-11-23 (completed read reused) |
 | Interest regulation: current rate and pre-September-2022 balances | https://legislation.mt/eli/sl/406.19/eng/pdf | 2026-11-23 (completed read reused) |
