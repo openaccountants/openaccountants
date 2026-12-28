@@ -1,10 +1,10 @@
 ---
 name: malta-formation
-description: "Use this skill whenever asked about forming, incorporating or registering a company in Malta in 2026. Covers the entity types (sole trader, partnership en nom collectif, private limited company, single member company, public limited company), the Companies Act rules on name, memorandum, minimum share capital (EUR 1,164.69 private, EUR 46,587.47 public) and paid-up share (20% and 25%), directors and the company secretary, registration through BAROS at the Malta Business Registry with the S.L. 386.03 fees (EUR 100 electronic up to EUR 1,500 authorised capital), beneficial owner declarations, tax, VAT and employer registration, the annual return and accounts deadlines, the 2026 penalties, and foreign founders. Trigger on set up a company Malta, incorporate Malta, Malta Ltd, MBR registration, BAROS, memorandum and articles Malta, beneficial owner Malta."
-version: "2.1"
+description: "Use this skill whenever asked about forming, incorporating or registering a company in Malta in 2026. Covers the entity types (sole trader, partnership en nom collectif, private limited company, single member company, public limited company), the Companies Act rules on name, memorandum, minimum share capital (EUR 1,164.69 private, EUR 46,587.47 public) and paid-up share (20% and 25%), directors and the company secretary, registration through BAROS at the Malta Business Registry with the S.L. 386.03 fees (EUR 100 electronic up to EUR 1,500 authorised capital), beneficial owner declarations, tax, VAT and employer registration, the annual return and accounts deadlines, the 2026 penalties, foreign founders, and ordinary transparent-partnership allocation versus company elections. Trigger on set up a company Malta, incorporate Malta, Malta Ltd, MBR registration, BAROS, memorandum and articles Malta, beneficial owner Malta, Malta transparent partnership."
+version: "2.2"
 jurisdiction: MT
 tax_year: 2026
-last_updated: 2026-11-26
+last_updated: 2026-12-08
 depends_on:
   - company-formation-workflow-base
 category: formation
@@ -53,10 +53,20 @@ Built from the law: not yet approved by an accountant. Formation services for th
 | Members | 1 | 2 or more | At least 2; 1 for a single member company (an exempt company whose objects specify its main activity and whose business consists principally of it, art. 212); at most 50 | At least 2 |
 | Directors | n/a | n/a | At least 1 | At least 2 (art. 137) |
 | Secretary | Not a company office in this workflow | Not decided by this company workflow | Yes | Yes (art. 138) |
-| Tax | Use malta-income-tax | Check this point with one of our partner accountants for partnership elections and treatment | Use mt-corporate-tax for rates, refunds and elections | Same |
+| Tax | Use malta-income-tax | Apply the ordinary transparent-partnership screen below; unresolved elections or partner-specific tax stay held | Use mt-corporate-tax for rates, refunds and elections | Same |
 | Audit | Outside this workflow | Check this point with one of our partner accountants | Apply malta-financial-statements | Apply malta-financial-statements |
 
 A private company's memorandum/articles must restrict share transfers, limit members to fifty and prohibit invitations to the public to subscribe for shares or debentures (art. 209). The comparison does not decide a sole trader's or partnership's separate tax, registration or professional obligations.
+
+### Ordinary tax-transparent partnerships
+
+Legal personality and income-tax status are separate questions. For a Malta partnership en nom collectif or en commandite, obtain its deed, formation date, capital structure, actual profit entitlements and complete election/status history. Under the Income Tax Act's company definition, those partnerships can elect company treatment. An en commandite with capital divided into shares constituted **before 1 January 2015** is deemed to have elected; do not infer transparency merely because no election document was supplied. Special funds, EEIGs, foreign entities and disputed classifications require their own applicable tests. [Cap. 123, article 2(1), company definition](https://legislation.mt/eli/cap/123/eng/pdf).
+
+For an independently established partnership carried on jointly by at least two persons which is **not a company** for those tax purposes, article 27(1) allocates each partner the share of partnership income to which that partner was entitled in the year preceding the year of assessment. Ascertain partnership income under the Income Tax Acts and include the partner's entitled share in that partner's income return. Use the actual entitlement, not an assumed equal split or the amount of cash withdrawn. The partner's applicable tax treatment still depends on their own status, income and relevant rules; this is no universal partnership or refund rate. [Cap. 372, article 27(1)](https://legislation.mt/eli/cap/372/eng/pdf).
+
+When the Commissioner requires a partnership income return, the precedent partner must report the tax-computed partnership income, the other partners' names/addresses and their respective entitled shares. Among Malta-resident partners, that is the first-named partner in the agreement, or the precedent acting partner if the partner named with precedence is not acting. If none is resident, article 27(2) places the return with the firm's resident attorney, agent, manager or factor. Do not confuse each partner's own return with this separate response to the Commissioner's requirement. An actual notice, disputed joint income or article 27(3) assessment needs its own review; no notice deadline or filing receipt is invented here. [Article 27(2)–(5)](https://legislation.mt/eli/cap/372/eng/pdf).
+
+**Company election and continuity.** Article 27(6) requires an eligible partnership's election in writing, on the Commissioner's form and conditions, no later than **60 days after setting up**. While company treatment applies, the article 27 allocation regime does not. If no election is made, the article 27 regime applies; either status continues until the Commissioner, at sole discretion for reasonable cause following a written request on the prescribed form/conditions, authorises a change. It is not a free annual choice or an automatic late-election cure. The actual eligibility, deemed-election history, Commissioner's form/conditions, effective status and any change decision must be established before filing an election or changing treatment. [Article 27(6)](https://legislation.mt/eli/cap/372/eng/pdf).
 
 ### Rates, bands and thresholds
 
@@ -156,6 +166,10 @@ expected:
 - [ ] Certificate received; tax, VAT and employer registrations started.
 - [ ] Annual calendar set: annual return, BO confirmation, accounts, tax return.
 
+## Mistakes to avoid
+
+- 8 December 2026: a partnership’s separate legal personality does not decide its income-tax status; use actual entitled income shares and check existing or deemed company elections before treating it as transparent.
+
 ## Sources
 
 | Source | URL | Read on |
@@ -166,5 +180,7 @@ expected:
 | Read for Cap. 529 arts. 2–3 company-services definitions and regulation; individual applicability referred | https://legislation.mt/eli/cap/529/eng/pdf | 2026-11-26 |
 | Read for MTCA general automatic tax-number issue and practitioner/MTCA02 signed-authorisation process | https://mtca.gov.mt/business-tax/corporate/Income_Tax | 2026-11-26 |
 | Read for MFSA/MBR overview p. 65: BAROS and broad incorporation document categories, not current portal fields | https://www.mfsa.mt/wp-content/uploads/2024/11/MFSA-Regulatory-Brochure-Financial-Services-in-Malta.pdf | 2026-11-26 |
+| Ordinary partnership entitled-income allocation, requested partnership return, company election and continuing status. | https://legislation.mt/eli/cap/372/eng/pdf | 2026-12-08 |
+| Company definition, elected Companies Act partnerships and pre-2015 shares-partnership deemed election; specialist categories held. | https://legislation.mt/eli/cap/123/eng/pdf | 2026-12-08 |
 
 Not yet confirmed: none in the usable guidance. Referred topics above supply no operative conclusion.
