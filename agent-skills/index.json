@@ -1630,7 +1630,7 @@
    "trust_label": null,
    "authored_by": null,
    "reviewed_by": null,
-   "tax_year": 2025
+   "tax_year": 2026
   },
   {
    "name": "au-tax-residency-2",
@@ -1693,7 +1693,7 @@
    "trust_label": null,
    "authored_by": null,
    "reviewed_by": null,
-   "tax_year": 2025
+   "tax_year": 2026
   },
   {
    "name": "australia-financial-statements-2",
@@ -1711,7 +1711,7 @@
    "trust_label": null,
    "authored_by": null,
    "reviewed_by": null,
-   "tax_year": 2025
+   "tax_year": 2026
   },
   {
    "name": "australia-formation-2",
@@ -11809,7 +11809,7 @@
    "trust_label": null,
    "authored_by": null,
    "reviewed_by": null,
-   "tax_year": 2025
+   "tax_year": 2026
   },
   {
    "name": "leaving-canada-departure-tax",
@@ -16633,7 +16633,7 @@
    "trust_label": null,
    "authored_by": null,
    "reviewed_by": null,
-   "tax_year": 2025
+   "tax_year": 2026
   },
   {
    "name": "ph-sss-philhealth",
@@ -16669,7 +16669,7 @@
    "trust_label": null,
    "authored_by": null,
    "reviewed_by": null,
-   "tax_year": 2025
+   "tax_year": 2026
   },
   {
    "name": "pillar-two-globe-minimum-tax",
@@ -22375,7 +22375,7 @@
    "trust_label": null,
    "authored_by": null,
    "reviewed_by": "Ryan Duguid",
-   "tax_year": null
+   "tax_year": 2026
   },
   {
    "name": "xero-uk-vat-close",
