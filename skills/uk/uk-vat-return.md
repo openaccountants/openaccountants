@@ -1,10 +1,10 @@
 ---
 name: uk-vat-return
 description: "File a Great Britain VAT return: registration and rates, the nine boxes, input-tax restrictions, bad debt relief, capital goods, Flat Rate/cash/annual accounting, reverse charges, digital filing, deadlines, payment, penalties and interest. Includes worked comparisons and effective dates through 26 November 2026. Excludes Northern Ireland goods, groups, margin/retail schemes and property options."
-version: 2.6
+version: 2.8
 jurisdiction: GB
 tax_year: 2026
-last_updated: 2026-11-26
+last_updated: 2026-12-11
 category: international
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
@@ -66,7 +66,7 @@ Exempt supplies carry no VAT and give no right to reclaim VAT on related costs. 
 
 **Business gifts:** aggregate gifts to the same person over any 12 months including the gift date. The exemption is for total cost not exceeding GBP 50 excluding VAT. Samples and qualifying charitable donations have separate exceptions; a deemed supply requires the input-tax entitlement specified in paragraph 5(5). Check this point with one of our partner accountants for those exceptions ([VATA Schedule 4 paragraph 5](https://www.legislation.gov.uk/ukpga/1994/23/schedule/4/paragraph/5)).
 
-**Input VAT (box 4).** VAT on purchases used for taxable business supplies, backed by a proper VAT invoice (or import VAT certificate). Also: reverse charge VAT, postponed import VAT, bad debt relief. Do not reclaim wholly private costs, blocked business entertainment or VAT not separately charged on margin-scheme purchases. Apply the entertainment exceptions below. A partly exempt business recovers only under the partial exemption rules ([VAT Notice 700/12, 3.5](https://www.gov.uk/guidance/how-to-fill-in-and-submit-your-vat-return-vat-notice-70012)).
+**Input VAT (box 4).** Claim only legally allowable input tax on purchases used for taxable business supplies, including eligible reverse charge VAT, postponed import VAT and bad debt relief. Match the evidence to the claim: for an ordinary supply from another taxable person, hold the VAT invoice/document required by regulation 13; for a section 8 reverse-charge supply, hold the relative invoice from the supplier; for imported goods, hold a document authenticated or issued by the proper officer identifying the claimant as importer, consignee or owner and the VAT charged. Other evidence is an alternative only where the Commissioners so direct. Claim in the permitted period under regulation 29(1), including its document-holding condition, subject to paragraphs 1A/1B and any applicable Commissioner allowance/direction. Evidence alone does not establish entitlement, and reverse-charge output does not establish matching input recovery ([VAT Regulations 1995, regulation 29](https://www.legislation.gov.uk/uksi/1995/2518/regulation/29); [VATA section 25](https://www.legislation.gov.uk/ukpga/1994/23/section/25)). Do not reclaim wholly private costs, blocked business entertainment or VAT not separately charged on margin-scheme purchases. Apply the entertainment exceptions below. A partly exempt business recovers only under the partial exemption rules ([VAT Notice 700/12, 3.5](https://www.gov.uk/guidance/how-to-fill-in-and-submit-your-vat-return-vat-notice-70012)).
 
 **Blocked and restricted input tax.**
 
@@ -130,7 +130,7 @@ HMRC’s 5% disregard is a concession where the reverse-charge element is 5% or 
 
 ### How to file and pay a VAT return, step by step
 
-**What you need first:** your 9-digit VAT registration number, access to your VAT online account, software compatible with Making Tax Digital, digital records for the period, VAT invoices for every reclaim, and the period dates and due date.
+**What you need first:** your 9-digit VAT registration number, access to your VAT online account, software compatible with Making Tax Digital, digital records for the period, the applicable claim evidence distinguished under Input VAT above, and the period dates and due date.
 
 1. **Find the due date.** Sign in to the VAT online account, which shows when returns are due and when payment must clear ([GOV.UK: when to do a VAT Return](https://www.gov.uk/vat-returns), read 2026-11-22).
 2. **Fill in boxes 1 to 9 in the software.** Use the box rules under "The taxable base". Enter 0.00 in any box that does not apply; every box is completed, and a return is due even with nothing to pay or reclaim ([VAT Notice 700/12, 3.1 and 7.2](https://www.gov.uk/guidance/how-to-fill-in-and-submit-your-vat-return-vat-notice-70012), read 2026-11-22).
@@ -180,7 +180,7 @@ For long-outstanding debts and the special early assessment permitted by [SI 202
 
 ## Worked examples
 
-**Example 1: a standard quarterly return.** A design studio in Leeds files quarterly. For the quarter to 30 September 2026 it has standard-rated sales of GBP 60,000 net, zero-rated sales (exported printed books) of GBP 5,000, standard-rated UK purchases of GBP 20,000 net with VAT invoices, and a GBP 1,000 software subscription from a US supplier with no VAT. The US service is reverse charged: GBP 200 goes in box 1 and box 4, and GBP 1,000 in box 6 and box 7. Box 1 is GBP 12,000 plus GBP 200. Box 4 is GBP 4,000 plus GBP 200. Box 5 is GBP 8,000 to pay by 7 November 2026.
+**Example 1: a standard quarterly return.** A design studio in Leeds files quarterly. For the quarter to 30 September 2026 it has standard-rated sales of GBP 60,000 net, zero-rated sales (exported printed books) of GBP 5,000, standard-rated UK purchases of GBP 20,000 net with VAT invoices, and a GBP 1,000 software subscription from a US supplier with no VAT. The US service is reverse charged: GBP 200 goes in box 1 and box 4, and GBP 1,000 in box 6 and box 7. Box 1 is GBP 12,000 plus GBP 200. Box 4 is GBP 4,000 plus GBP 200. Box 5 is GBP 8,000 to pay by 7 November 2026. The unchanged Box 4 figures are a conditional illustration: the input tax must be legally allowable in full in that period, with the required evidence held, including the US supplier's relative invoice for the section 8 claim. Those conditions are to be checked, not additional client facts established by this example. A no-VAT subscription or payment record alone does not prove them. If evidence or entitlement is missing, hold the affected input claim or use its legally permitted claim period; do not force Box 4 to match reverse-charge output merely to reproduce the illustration.
 
 ```oa-check
 name: Quarterly return to 30 Sep 2026 with an overseas software reverse charge
@@ -273,7 +273,7 @@ expected:
 1. Are you VAT registered? From what date, on which return periods, and under which schemes (Flat Rate, cash, annual)? If not: your taxable turnover month by month for the last 12 months, and any single 30 days ahead that could go over GBP 90,000.
 2. What do you sell, to whom (UK or abroad, business or consumer), and at which rates? Any exempt income (rents, insurance, financial services)? If yes, partial exemption applies.
 3. Do you buy services from suppliers outside the UK, or construction services within CIS?
-4. Do you hold VAT invoices for everything you reclaim? Any cars, fuel, entertaining, mobile phones or mixed-use costs? Any customer debts unpaid 6 months after they fell due? Any land or building spend of GBP 600,000 or more (or GBP 250,000 or more begun before 29 July 2026)?
+4. Do you hold the applicable ordinary VAT invoice, section 8 supplier invoice, import document or Commissioner-directed alternative for each proposed input claim, in the permitted claim period? Any cars, fuel, entertaining, mobile phones or mixed-use costs? Any customer debts unpaid 6 months after they fell due? Any land or building spend of GBP 600,000 or more (or GBP 250,000 or more begun before 29 July 2026)?
 5. Which MTD software do you use, and are all links digital?
 6. Any late returns, penalty points, unpaid VAT, Time to Pay arrangement or errors in earlier returns?
 
@@ -345,5 +345,8 @@ Read dates below identify the inspector’s relevant-passage reads, including re
 | VATA 1994 · section · 55A | https://www.legislation.gov.uk/ukpga/1994/23/section/55A | 2026-11-26 |
 | VAT Regulations 1995 · regulation · 32B | https://www.legislation.gov.uk/uksi/1995/2518/regulation/32B | 2026-11-26 |
 | SI 2024 · 1153 · made | https://www.legislation.gov.uk/uksi/2024/1153/made | 2026-11-26 |
+| VAT Regulations 1995 · regulation · 29 (ordinary, section 8 and import evidence; directed alternatives and claim-period conditions) | https://www.legislation.gov.uk/uksi/1995/2518/regulation/29 | 2026-12-07 |
 
 Not yet confirmed: No unresolved claim is retained in usable guidance; the rare cases above are explicitly referred to a partner accountant.
+
+**Mistakes to avoid — 7 December 2026:** a reverse-charge output entry does not prove an equal input credit. Check the claim's statutory evidence gateway, allowance and permitted period; a payment export alone does not establish them.
