@@ -1,20 +1,20 @@
 ---
 name: fl-payroll
-description: "Florida payroll for an employer in 2026. Florida has no state income tax to withhold, so the state payroll job is reemployment tax (Florida's name for state unemployment insurance) administered by the Florida Department of Revenue. Covers who is a liable employer (USD 1,500 of wages in a quarter or one worker in 20 weeks), the USD 7,000 taxable wage base, the 2.7% initial rate for the first 10 quarters, the 0.1% minimum and 5.4% maximum rates for 2026, the quarterly Form RT-6 with its due dates, electronic filing for 10 or more employees, penalties and the first-three-quarters installment option. Trigger on \"Florida payroll\", \"Florida reemployment tax\", \"Florida SUTA\", \"RT-6\", \"Florida unemployment tax\", \"Florida withholding\". Federal payroll taxes are in us-form-941-940-payroll."
+description: "Florida payroll for 2026. Reemployment tax liability, annual wage base, rate notice, quarterly RT-6 reports, electronic payments, penalties and installments."
 license: "AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)"
 metadata:
   source: openaccountants
   openaccountants_url: "https://www.openaccountants.com/skills/fl-payroll"
   jurisdiction: "US-FL"
   tax_year: "2026"
-  last_updated: "2026-11-13"
+  last_updated: "2026-12-19"
 ---
 
 # Florida payroll and reemployment tax, tax year 2026
 
-> **Source-cited draft.** Built from the Florida Department of Revenue reemployment tax pages (overview, rate information, report and payment information) and Florida Statutes 443.1215 and 443.1217, read on 2026-11-13. No accountant has reviewed it. All outputs must be reviewed by a qualified tax professional before filing.
+> **Source-cited draft.** Based on Florida Department of Revenue guidance and the wage statute. No accountant has reviewed it. All outputs must be reviewed by a qualified tax professional before filing.
 
-**Answer first.** Florida has no state income tax on individuals, so a Florida employer withholds no state income tax. The state payroll tax is **reemployment tax**, paid by the employer only, on the first **USD 7,000** of each employee's wages in 2026. A new employer pays **2.7%** for its first 10 quarters; after that the rate is experience-rated between **0.1%** (USD 7 per employee) and **5.4%** (USD 378 per employee) for 2026. Wages and tax are reported each quarter on **Form RT-6**, due by 30 April, 31 July, 31 October and 31 January.
+[Florida has no personal income tax](https://floridarevenue.com/faq/Pages/FAQDetails.aspx?FAQID=1466), so a Florida employer withholds no Florida personal income tax. This Guide covers **reemployment tax**, paid by the employer only, on the first **USD 7,000** of each employee's wages in 2026. An ordinary new employer uses **2.7%** until it has reported for 10 quarters. Ordinary experience rates range between **0.1%** (USD 7 per employee) and **5.4%** (USD 378 per employee) for 2026. Wages and tax are reported each quarter on **Form RT-6**. See the adjusted dates below.
 
 ## Scope and who this is for
 
@@ -22,13 +22,13 @@ In scope: a private employer with workers in Florida in 2026, its liability for 
 
 Out of scope, and where it goes:
 
-| Topic | Skill |
+| Topic | Guide |
 | --- | --- |
 | Federal income tax withholding, FICA, Form 941 and FUTA Form 940 (including the FUTA credit for state tax paid) | `us-form-941-940-payroll` |
 | Whether a worker is an employee or a contractor for federal purposes, and 1099-NEC | `us-1099-nec-issuance` |
 | Florida corporate income tax | `fl-corporate-income-tax` |
 | Florida sales and use tax | `fl-sales-use-tax` |
-| A Florida resident working for an employer in a state with an income tax | that state's payroll or income tax skill |
+| A Florida resident working for an employer in a state with an income tax | that state's payroll or income tax Guide |
 
 ## Ask the client first
 
@@ -36,7 +36,7 @@ Out of scope, and where it goes:
 2. **Is it already registered** for Florida reemployment tax, and what rate is on its latest Reemployment Tax Rate Notice (Form RT-20)?
 3. **Did it buy a business** or substantially all of another employer's assets? A successor can take over the predecessor's rate and liability.
 4. **Each employee's wages paid so far in 2026**, including any paid by a predecessor, so the USD 7,000 base is not counted twice.
-5. **How many employees did it have in any quarter from 1 July 2025 to 30 June 2026?** Ten or more means electronic filing and payment.
+5. **How many employees did it have in any quarter of the applicable preceding July–June state fiscal year?** Ten or more means electronic filing and payment.
 6. **Is it an employee leasing company, a PEO client or an LLC** whose members are paid? These have their own rules (see the refusal table).
 
 ## The method, step by step
@@ -45,13 +45,13 @@ Out of scope, and where it goes:
 
 | Item | Amount, 2026 | Source |
 | --- | --- | --- |
-| State income tax to withhold | None (no personal income tax) | [Florida Constitution, Article VII, section 5](https://www.flsenate.gov/Laws/Constitution) |
-| Taxable wage base per employee per calendar year | USD 7,000 | [DOR, Florida Reemployment Tax](https://floridarevenue.com/taxes/taxesfees/Pages/reemployment.aspx); [F.S. 443.1217(2)(a)2](http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0443/Sections/0443.1217.html) |
-| Initial rate for a new employer (first 10 quarters) | 2.7% (0.0270) | [DOR, Reemployment Tax Rate Information](https://floridarevenue.com/taxes/taxesfees/Pages/rt_rate.aspx) |
+| Florida individual income tax withholding | None | [DOR FAQ](https://floridarevenue.com/faq/Pages/FAQDetails.aspx?FAQID=1466) |
+| Taxable wage base per employee per calendar year | USD 7,000 | [DOR, Florida Reemployment Tax](https://floridarevenue.com/taxes/taxesfees/Pages/reemployment.aspx); [F.S. 443.1217(2)(a)2](https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0443/Sections/0443.1217.html) |
+| Initial rate for a new employer (first 10 quarters) | 2.7% (0.0270) | [DOR rate information](https://floridarevenue.com/taxes/taxesfees/Pages/rt_rate.aspx) |
 | Minimum rate, wages paid in 2026 | 0.1% (0.0010), USD 7 per employee | [DOR, Reemployment Tax Rate Information](https://floridarevenue.com/taxes/taxesfees/Pages/rt_rate.aspx) |
-| Maximum rate, wages paid in 2026 | 5.4% (0.0540), USD 378 per employee | [DOR, Reemployment Tax Rate Information](https://floridarevenue.com/taxes/taxesfees/Pages/rt_rate.aspx) |
-| Liability test: wages in a calendar quarter of the current or preceding year | at least USD 1,500 | [F.S. 443.1215(1)(a)1](http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0443/Sections/0443.1215.html) |
-| Liability test: weeks with at least one worker, current or preceding year | 20 different calendar weeks | [F.S. 443.1215(1)(a)2](http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0443/Sections/0443.1215.html) |
+| Ordinary maximum outside Short Time Compensation, wages paid in 2026 | 5.4% (0.0540), USD 378 per employee | [DOR, Reemployment Tax Rate Information](https://floridarevenue.com/taxes/taxesfees/Pages/rt_rate.aspx) |
+| Liability test: wages in a calendar quarter of the current or preceding year | at least USD 1,500 | [DOR Employer Guide](https://floridarevenue.com/Forms_library/current/guides/rt800002.pdf) |
+| Liability test: weeks with at least one worker, current or preceding year | 20 different calendar weeks | [DOR Employer Guide](https://floridarevenue.com/Forms_library/current/guides/rt800002.pdf) |
 | Electronic filing and payment required | 10 or more employees in any quarter of the preceding state fiscal year (1 July to 30 June) | [DOR, Report and Payment Information](https://floridarevenue.com/taxes/taxesfees/Pages/rt_return_pay.aspx) |
 | Late filing penalty | USD 25 for each 30 days or fraction late | [DOR, Report and Payment Information](https://floridarevenue.com/taxes/taxesfees/Pages/rt_return_pay.aspx) |
 | Erroneous or incomplete report penalty | greater of USD 50 or 10% of tax due, at most USD 300 per report | [DOR, Report and Payment Information](https://floridarevenue.com/taxes/taxesfees/Pages/rt_return_pay.aspx) |
@@ -61,50 +61,50 @@ Out of scope, and where it goes:
 
 ### Is the business a liable employer?
 
-1. Under F.S. 443.1215(1)(a), an employing unit is liable if, in the current or preceding calendar year, it paid at least USD 1,500 of wages in a calendar quarter, **or** employed at least one individual for any part of a day in each of 20 different calendar weeks (not necessarily consecutive). Either test is enough.
-2. A business that acquires another employer's trade or substantially all its assets is liable from the acquisition (F.S. 443.1215(1)(e) and (f)). Agricultural labor and domestic service have their own thresholds in the same section: refer.
-3. A liable employer registers with the Department, which "registers employers, collects the tax and wage reports due, assigns tax rates, and audits employers" ([DOR overview](https://floridarevenue.com/taxes/taxesfees/Pages/reemployment.aspx)).
+1. Under the [Employer Guide](https://floridarevenue.com/Forms_library/current/guides/rt800002.pdf), check the current and preceding calendar years separately. One quarter with wages of at least USD 1,500 suffices. So does employment for part of a day in any 20 different weeks of one year. Different employees can count. Also check federal unemployment tax liability and previous Florida liability even if both payroll tests fail.
+2. Check purchases of all or part of a liable business and whether combined payroll or employment meets the tests. Refer agricultural, domestic, government and nonprofit cases separately.
+3. [Register with the Department](https://floridarevenue.com/taxes/taxesfees/Pages/reemployment.aspx) by the end of the month after the quarter when liability starts.
 
 ### Taxable wages
 
-4. Wages are "all remuneration for employment", including commissions, bonuses, back pay awards, the cash value of non-cash pay, and tips reported to the employer in writing (F.S. 443.1217(1)).
-5. Excluded from wages (F.S. 443.1217(2), as listed by the Department): accident and health benefits, workers' compensation payments, life insurance, sick pay more than six months after the last month worked, FICA, meals and lodging on the premises for the employer's convenience, qualified retirement plan contributions (401, 403(a), 403(b), SEP, 3121(v)(3) plans), cafeteria plans under section 125 and educational assistance under section 127.
-6. Taxable wages per employee = the smaller of wages paid in 2026 and USD 7,000, less what was already taxed earlier in the year (by this employer or a predecessor). Wages above the base are reported as excess wages.
-7. The Department may treat a distribution as wages where a corporate officer works for the corporation, reports zero wages and takes a significant distribution.
+4. Include remuneration for covered employment, including commissions, bonuses, back pay, the cash value of noncash pay and tips reported in writing. Check exemptions for commission-only insurance agents, real estate agents and barbers.
+5. Apply [section 443.1217](https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0443/Sections/0443.1217.html) to the specific payment. Check employer plan conditions for accident, health and life benefits. For sickness or accident disability payments to the employee or a dependent under subsection (2)(b)1, only payments under a workers’ compensation law qualify. Separately, subsection (2)(c) covers sickness or accident disability payments and related medical or hospital costs paid more than six calendar months after the last calendar month worked. The employee FICA exclusion here concerns section 3101 tax paid by the employer without deducting it from pay. Meals or lodging must be on the employer’s premises for its convenience. Lodging must also be a condition of employment. Check eligibility before excluding payments under qualified retirement plans (including 401(a), 403(a), 403(b), SEP and 3121(v)(3)), section 125 cafeteria plans or section 127 educational assistance. The section 403(b) exclusion does not cover annuity purchases under a salary reduction agreement.
+6. For ordinary Florida-only wages, subtract same-year wages already applied by this employer or its predecessor from USD 7,000, stopping at zero. Take the smaller of the remaining limit and current wages for each worker. Report the rest as excess. Check the federal exceptions in section 443.1217(2)(a)2 and refer interstate wage histories separately.
+7. The Department may reclassify significant distributions to a working corporate officer who reports zero wages.
 
 ### Rate
 
-8. A new employer uses 2.7% until it has reported for 10 quarters. After that the Department computes the rate from benefit charges over taxable payroll, plus the variable adjustment factor, the fund size factor and the final adjustment factor. The result for 2026 is between 0.1% and 5.4%. Use the rate on the employer's Form RT-20 notice; do not compute it.
+8. A new employer uses 2.7% until it has reported for 10 quarters. After that the Department uses the individual benefit ratio (benefit charges divided by taxable payroll), the variable adjustment factor (including the fund size factor) and the final adjustment factor. Check the Short Time Compensation exception to the ordinary maximum. Use the rate on the employer's Form RT-20 notice. Do not compute it.
 9. A rate can be protested in writing within 20 days of the "Mailed On or Before" date on Form RT-20.
 10. Tax for the quarter = taxable wages for the quarter times the rate.
 
 ### The quarterly report (Form RT-6)
 
 11. Report every quarter, even with no wages or no tax: total wages to covered workers, excess wages, taxable wages, tax due, and for each employee the name, Social Security number and total wages. An ITIN (starts with 9) is not a valid SSN for this report.
-12. File and pay through the Department's Reemployment Tax eFile and Pay site, by import or XML upload, or on a paper RT-6 if electronic filing is not required.
+12. File and pay through the Department's Reemployment Tax eFile and Pay site, by file upload, or on a paper RT-6 if electronic filing is not required.
 
 ## Boundary and exception table
 
 | Situation | Treatment |
 | --- | --- |
-| Wages under USD 1,500 in every quarter and fewer than 20 weeks with a worker | Not liable under 443.1215(1)(a); check again each quarter |
+| Wages under USD 1,500 in every quarter and fewer than 20 weeks with a worker | Neither ordinary payroll test met for that year. Check the other year and all other triggers |
 | Employee paid over USD 7,000 by a predecessor earlier in the year | Predecessor wages count toward the USD 7,000 (443.1217(2)(a)2) |
 | Employee also worked for an unrelated Florida employer this year | Each employer has its own USD 7,000 base for that employee |
-| New employer in its first 10 quarters | 2.7%, whatever its claims experience |
+| New employer without a successor exception | 2.7% until 10 quarters reported |
 | Successor that chooses to adopt the predecessor's rate | Rate from the predecessor's record; it also takes on any outstanding tax liabilities |
 | Employer delinquent more than one year, or failing to provide records on audit | May be assigned 5.4% |
 | Two related employers wanting to combine payrolls | Not allowed ("payrolling"); each reports its own unless an approved common paymaster or employee leasing company |
-| Second business unit with 10 or more employees | File Form BLS-3020 (Multiple Worksite Report) with the Department of Commerce |
+| Multiple Florida locations | The [Employer Guide, p. 11](https://floridarevenue.com/Forms_library/current/guides/rt800002.pdf) requires quarterly BLS-3020 reporting for multiple locations, mailed separately from the quarterly return. For an employer operating two business units, [DOR](https://floridarevenue.com/taxes/taxesfees/Pages/rt_return_pay.aspx) says the employer should submit the Multiple Worksite Report to the Department of Commerce if the secondary units have at least 10 employees in total. Confirm any exception before omitting a report. |
 | Last day of the month falls on a weekend or legal holiday | The filing period runs to the end of the next working day |
 
 ### Defaults when a fact is missing
 
 | Missing fact | Default, and flag it |
 | --- | --- |
-| Rate notice not available, employer under 10 quarters old | 2.7%; ask for the RT-20 |
+| Rate notice not available, employer under 10 quarters old | Confirm ordinary new-employer status first and obtain the RT-20 |
 | Rate notice not available, older employer | Do not guess a rate; ask for the RT-20 or the eFile account |
-| Prior wages paid this year to a new hire by a predecessor | Zero; ask if there was an acquisition |
-| Number of employees in the last fiscal year | Assume electronic filing is required if near 10; ask |
+| Prior wages paid this year to a new hire by a predecessor | Obtain acquisition and wage records before calculating |
+| Number of employees in the last fiscal year | Obtain quarterly counts before choosing a filing method |
 
 ### Red flags to raise with the client
 
@@ -142,7 +142,7 @@ expected:
 
 The RT-6 for the quarter shows total wages USD 54,000, excess wages USD 35,000, taxable wages USD 19,000 and tax USD 513.00, due by 30 April 2026. Employee B's remaining USD 2,000 of base is taxed in a later quarter as more wages are paid.
 
-**Case 2, a decision: is a small business liable, and should it pay by installments?** A shop paid one part-time worker USD 1,200 in its best quarter of 2025 and had the worker on 22 different calendar weeks. The wages test fails but the weeks test passes, so it is liable. Its first-quarter 2026 tax is USD 513.00 (as in case 1). Paying by installments, the first quarter's tax is divided into four equal payments, with the USD 5 fee paid once with the first.
+**Case 2, a decision: is a small business liable, and should it pay by installments?** A shop paid one part-time worker USD 1,200 in its best quarter of 2025 and had the worker on 22 different calendar weeks. The wages test fails but the weeks test passes, so it is liable. Assume it expands to the case 1 payroll in the first quarter of 2026 with tax of USD 513.00. Paying by installments, the first quarter's tax is divided into four equal payments, with the USD 5 fee paid once with the first. Each share is USD 128.25 and the initial payment totals USD 133.25.
 
 ```oa-check
 name: Florida liability test and first-quarter installment (2026)
@@ -167,14 +167,14 @@ expected:
   cost_of_installments: 5
 ```
 
-The installment option costs USD 5 for the year and spreads the first quarter's tax over four payments. It is open only if the RT-6 and the minimum installment are on time; there is no installment option for the fourth quarter.
+The installment option costs USD 5 for the year and spreads the first quarter's tax over four payments. At the first election each year, submit the RT-6, the minimum installment and the USD 5 fee on time. For later elections that year, submit the RT-6 and the minimum installment on time. The fourth quarter must be paid in full.
 
 ## When to refuse or refer
 
 | Code | Situation | Action |
 | --- | --- | --- |
 | R-FL-PR-ELC | Employee leasing company, PEO or common paymaster arrangement | Refer: the Department has separate rules for these |
-| R-FL-PR-AGDOM | Agricultural labor or domestic service employers | Refer: separate thresholds in F.S. 443.1215 |
+| R-FL-PR-AGDOM | Agricultural labor or domestic service employers | Refer: apply the separate Department tests |
 | R-FL-PR-RATE | Client asks to compute its experience rate | Refuse: use the RT-20 notice; protests go to the Department within 20 days |
 | R-FL-PR-NONPROFIT | Nonprofit or government employer choosing reimbursement instead of tax | Refer |
 | R-FL-PR-BENEFITS | Benefit claims, benefit charges or fraud reports | Refer to the Florida Department of Commerce |
@@ -182,21 +182,27 @@ The installment option costs USD 5 for the year and spreads the first quarter's 
 
 ## Filing and payment
 
-| Quarter | Form RT-6 and payment due by |
+| Quarter | Ordinary last timely day before electronic cutoff rules |
 | --- | --- |
 | 1st (January to March 2026) | 30 April 2026 |
 | 2nd (April to June 2026) | 31 July 2026 |
-| 3rd (July to September 2026) | 31 October 2026 |
-| 4th (October to December 2026) | 31 January 2027 |
+| 3rd (July to September 2026) | 2 November 2026 (31 October is Saturday) |
+| 4th (October to December 2026) | 1 February 2027 (31 January is Sunday) |
 
-The report is due on the 1st day of the month after the quarter ends and is late if not postmarked by the last day of that month. An electronic payment must be initiated, with a confirmation number, by 5:00 p.m. ET on the business day before the due date. Installments: first quarter in four equal payments, second in three, third in two. Source: [DOR, Report and Payment Information](https://floridarevenue.com/taxes/taxesfees/Pages/rt_return_pay.aspx). The federal Form 940 and its credit for state reemployment tax paid are in `us-form-941-940-payroll`.
+Confirm the applicable DR-659 electronic payment calendar and any legal holiday before scheduling. The report is due on the 1st day of the month after the quarter ends and is late if not postmarked by the last day of that month. Initiate electronic payment and obtain a confirmation number by 5:00 p.m. ET on the business day before the applicable payment deadline.
+
+Divide first-quarter tax into four equal installments, second-quarter tax into three and third-quarter tax into two if elected. The final installment for each elected quarter is due 31 December 2026. See [DOR, Report and Payment Information](https://floridarevenue.com/taxes/taxesfees/Pages/rt_return_pay.aspx).
+
+Correct electronically when electronic filing is required. A valid business reason may support a filing waiver. There is no electronic payment waiver. Correct a deficient report within 30 days after the penalty notice for the waiver available once in twelve months. Use the applicable floating rate for late payment, updated on 1 January and 1 July.
+
+The federal Form 940 and its credit for state reemployment tax paid are in `us-form-941-940-payroll`.
 
 ## Completion checklist
 
-- Liability tested on both 443.1215(1)(a) tests for the current and preceding year.
+- Liability tested on both payroll tests and other triggers for the current and preceding year.
 - Registered with the Department; rate taken from the RT-20 (or 2.7% for a new employer).
 - USD 7,000 base applied per employee, counting predecessor wages.
-- Excluded payments (section 125, retirement plan contributions, and the others in step 5) left out of wages.
+- Exclusions checked against the actual plan and payment.
 - Every SSN checked; RT-6 filed for every quarter, including quarters with no wages.
 - Electronic filing used if 10 or more employees in any quarter of the last state fiscal year.
 
@@ -204,15 +210,15 @@ The report is due on the 1st day of the month after the quarter ends and is late
 
 | Source | URL | Read on |
 | --- | --- | --- |
-| Florida Department of Revenue, Florida Reemployment Tax. Read for "Only the first $7,000 of wages paid to each employee by their employer in a calendar year is taxable" and the Department's role. | https://floridarevenue.com/taxes/taxesfees/Pages/reemployment.aspx | 2026-11-13 |
-| Florida Department of Revenue, Reemployment Tax Rate Information. Read for the 2.7% initial rate for 10 quarters, the 2026 minimum 0.1% ($7) and maximum 5.4% ($378), the rate factors and the 20-day protest. | https://floridarevenue.com/taxes/taxesfees/Pages/rt_rate.aspx | 2026-11-13 |
-| Florida Department of Revenue, Reemployment Tax Report and Payment Information. Read for Form RT-6 contents and due dates, electronic filing for 10 or more employees, penalties, wage exclusions and the installment option. | https://floridarevenue.com/taxes/taxesfees/Pages/rt_return_pay.aspx | 2026-11-13 |
-| Florida Statutes 443.1215, Employers. Read for (1)(a) the $1,500 per quarter and 20-week tests and (1)(e) and (f) successors. | http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0443/Sections/0443.1215.html | 2026-11-13 |
-| Florida Statutes 443.1217, Wages. Read for (1) the definition of wages and (2)(a)2 the $7,000 base from 1 January 2015. | http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0443/Sections/0443.1217.html | 2026-11-13 |
-| Florida Constitution, Article VII, section 5. Read for no tax on the income of natural persons who are residents. | https://www.flsenate.gov/Laws/Constitution | 2026-11-13 |
+| Florida Department of Revenue, Florida Reemployment Tax. Read for "Only the first $7,000 of wages paid to each employee by their employer in a calendar year is taxable" and the Department's role. | https://floridarevenue.com/taxes/taxesfees/Pages/reemployment.aspx | 2026-12-19 |
+| Florida Department of Revenue, Reemployment Tax Rate Information. Read for the 2.7% initial rate for 10 quarters, the 2026 minimum 0.1% ($7) and maximum 5.4% ($378), the rate factors and the 20-day protest. | https://floridarevenue.com/taxes/taxesfees/Pages/rt_rate.aspx | 2026-12-19 |
+| Florida Department of Revenue, Reemployment Tax Report and Payment Information. Read for Form RT-6 contents and due dates, electronic filing for 10 or more employees, penalties, wage exclusions and the installment option. | https://floridarevenue.com/taxes/taxesfees/Pages/rt_return_pay.aspx | 2026-12-19 |
+| Employer Guide to Reemployment Tax, employer liability, employee deductions, commissions and calculation. | https://floridarevenue.com/Forms_library/current/guides/rt800002.pdf | 2026-12-19 |
+| Florida Statutes 443.1217, Wages. Read for the definition, the $7,000 base from 1 January 2015 and the conditions for excluded payments under (2)(b)–(g). | https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0443/Sections/0443.1217.html | 2026-12-19 |
+| DOR FAQ on individual income tax. | https://floridarevenue.com/faq/Pages/FAQDetails.aspx?FAQID=1466 | 2026-12-19 |
 
-Not yet confirmed: none of the figures above; the 2026 interest rate on late payments is published by the Department in Tax Information Publications and is not stated here.
+Not yet confirmed: the applicable late-payment interest rate and account-specific notices.
 
 ## Today's figures and who stands behind this skill
 
-This file is an AI skill (tax rules your AI follows) from OpenAccountants, copied on 2026-11-13. Rates, thresholds and deadlines change. For the current version of this skill, its official sources and the named accountant (if any) who stands behind it, call `get_skill` with slug `fl-payroll` on the OpenAccountants connector (https://www.openaccountants.com/connect), or read https://www.openaccountants.com/skills/fl-payroll. If neither is available, confirm every figure against the official source pages cited above before relying on it.
+This file is an AI skill (tax rules your AI follows) from OpenAccountants, copied on 2026-12-19. Rates, thresholds and deadlines change. For the current version of this skill, its official sources and the named accountant (if any) who stands behind it, call `get_skill` with slug `fl-payroll` on the OpenAccountants connector (https://www.openaccountants.com/connect), or read https://www.openaccountants.com/skills/fl-payroll. If neither is available, confirm every figure against the official source pages cited above before relying on it.
