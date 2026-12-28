@@ -1,65 +1,86 @@
 ---
 name: md-corporate-tax
-description: "Maryland Form500 corporation income tax, 8.25%, separate-company base, receipts apportionment, 2026 Form500D estimates and PTE routing."
+description: "Maryland Form 500 corporation income tax, 8.25%, separate-company base, receipts apportionment, 2026 Form 500D estimates and PTE routing."
 license: "AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)"
 metadata:
   source: openaccountants
   openaccountants_url: "https://www.openaccountants.com/skills/md-corporate-tax"
   jurisdiction: "US-MD"
   tax_year: "2026"
-  last_updated: "2026-11-13"
+  last_updated: "2026-12-19"
 ---
 
 # Maryland corporation income tax, 2026
 
-> **General reference only.** Source-cited draft, not approved by an accountant. For US Treasury Circular 230 §10.37 purposes this is general reference material; a qualified professional must check the facts, current law and forms before filing or taking a position.
+> General reference under Circular 230 §10.37. Obtain professional review of the transaction, return year and current forms before filing.
 
 ## Who this applies to
 
-Maryland Form500 corporation income tax. A Maryland-incorporated corporation generally files even when inactive or reporting a loss; an out-of-state corporation files when its Maryland activity/income creates liability, subject to applicable federal protection. Federal `us-form-1120-c-corp` owns the federal computation. This is a **2025-2026 filing cycle** annual-form workflow with the published **2026 Form500D** estimate rules. Final 2026 annual instructions and post-2025 federal conformity have not been assumed.
+Use [Form 500](https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/forms/2025/500.pdf) for the 2025 annual return filed in 2026 and [Form 500D](https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/forms/2026/500d.pdf) for estimates for periods beginning in 2026. Keep these periods separate. Use the same accounting period as the federal return. For the federal computation see `us-form-1120-c-corp`.
 
-Partnerships, S corporations and LLCs treated as partnerships ordinarily use Form510 or elective Form511, with member returns, rather than Form500. An S corporation with federal entity-level income tax may also need Form500. A disregarded single-member LLC follows its owner. Insurance, fiduciaries, investment conduits, captive REITs and qualified subsidiaries require their stated exceptions. [Form500 instructions](https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/2025/corporate-booklet.pdf).
+Under the [2025 corporation booklet, instruction 1](https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/2025/corporate-booklet.pdf), a Maryland corporation generally files even if inactive or without taxable income. Another corporation subject to Maryland tax files for Maryland-source income or loss. Test applicable exemptions and federal protection first. A multistate corporation operating here but outside Maryland income tax may file a zero-factor return for the record. A letter cannot replace a required return.
+
+Partnerships and S corporations file Form 510 or use the Form 511 election route. Each member must also file an income tax return. Treat LLCs and business trusts as partnerships unless taxed as corporations federally, subject to the disregarded entity rule below. An S corporation subject to federal corporate income tax also files Form 500. Follow federal treatment for a disregarded single-member LLC. Include a qualified subchapter S subsidiary with its parent. Refer insurance, fiduciary, investment conduit and captive REIT cases before applying the ordinary computation.
 
 ## Rates, bands and thresholds
 
 | Item | Rate / amount | Official source |
 | --- | --- | --- |
-| Corporation income tax | 8.25% of Maryland taxable income | [Tax-General10-105(b)](https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&section=10-105); [2026 Form500D](https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/forms/2026/500d.pdf) |
-| Estimate requirement | Expected annual tax **more than USD1,000** | [2026 Form500D](https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/forms/2026/500d.pdf) |
-| Required estimated amount | At least 90% of current-year tax OR 110% of prior-year tax | [2026 Form500D](https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/forms/2026/500d.pdf) |
-| Ordinary estimate installments | At least 25% each; 15th day of months4,6,9,12 | [2026 Form500D](https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/forms/2026/500d.pdf) |
-| Electronic payment boundary | Payment USD10,000 or more | [2026 Form500D](https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/forms/2026/500d.pdf) |
-| Filing extension | Seven months using Form500E conditions; original payment date remains | [Form500 instructions](https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/2025/corporate-booklet.pdf) |
+| Corporation income tax | 8.25% of Maryland taxable income | [Tax-General §10-105(b)](https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&section=10-105); [2026 Form 500D](https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/forms/2026/500d.pdf) |
+| Estimate requirement | Expected annual tax **more than USD 1,000** | [2026 Form 500D](https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/forms/2026/500d.pdf) |
+| Required estimated amount | At least 90% of current-year tax OR 110% of prior-year tax | [2026 Form 500D](https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/forms/2026/500d.pdf) |
+| Ordinary estimate installments | At least 25% each; 15th day of months 4, 6, 9 and 12 | [2026 Form 500D](https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/forms/2026/500d.pdf) |
+| Electronic payment boundary | Payment USD 10,000 or more | [2026 Form 500D](https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/forms/2026/500d.pdf) |
+| Filing extension | Seven months using Form 500E conditions; original payment date remains | [Form 500 instructions](https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/2025/corporate-booklet.pdf) |
 
 ## The base
 
-Prepare a separate-company federal-to-Maryland bridge. Affiliated federal consolidated filers submit separate Maryland returns for each member, with the required separate federal computation and reconciliation; federal consolidation adjustments are not automatically permitted. Start with the federal return income required by Form500 lines1a-1c, then apply Maryland adjustments, NOL and net addition modifications in the form's order. Attach Form500DM and related-party expense explanations where applicable. Federal NOL, interest and depreciation figures belong in their federal skills; state decoupling needs a separate record. [Form500 and instructions](https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/forms/2025/500.pdf); [instructions](https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/2025/corporate-booklet.pdf).
+Use [Form 500 and its instructions](https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/2025/corporate-booklet.pdf). Compute each member separately even for a consolidated federal group. Exclude consolidation adjustments. Attach the actual federal return through Schedule M2. Each group member attaches the consolidated copy and columnar income, expense and balance-sheet reconciliations to group totals. Compute special deductions and losses separately.
 
-The 2025 booklet expressly decouples from specified 2025 federal domestic research expensing, business-interest and production-property depreciation provisions. Do not silently carry that tax-year statement into a final 2026 conclusion. Track each addition, subtraction, vintage of NOL/net addition modification and carryover, including use or recapture on a carryback. Retain member-level records even when the federal group reports a loss. Final 2026 conformity/carryover instructions remain an open item. [2025 booklet](https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/2025/corporate-booklet.pdf).
+1. For a standard 2025 Form 1120 filer, take federal line 28 to Form 500 line 1a, including any add-back for line 19 charitable contributions above the federal limit. Put federal line 29b on 1b and subtract for 1c. Attach separate deduction detail for consolidated filers.
+2. Add 2c and subtract 3e to get line 4. For disallowed related-party deductions on 2a list transaction type, recipient name and FEIN, and amount. For 2025 use Form 500DM for applicable decoupling additions on 2b, including domestic research expensing (DA), business interest (DB) and qualified production property depreciation (DC). Check 3d for subtractions. Do not copy these year-specific adjustments into a later return without confirming conformity.
+3. Enter available adjusted federal loss carryforward, including applicable foreign dividend subtraction carryforward, as a positive amount on line 5. Preserve a nonpositive line 4 on line 6. Otherwise subtract line 5 down to zero. Track each loss year's excess additions over subtractions and check recapture on 7c when the loss is used, including on carryback. Check Maryland decoupling separately. If electing to forgo a carryback, include a copy of the federal election with the Maryland loss-year return.
+4. Subtract 8c from 7g on line 9, retaining the sign. Add to line 6 for modified income on line 10.
 
-For ordinary multistate unitary corporations the general method is a **single receipts factor** for years beginning after December31, 2021. Maryland-delivered tangible sales go in the numerator; service receipts follow customers-within-the-state rules. Intangible receipts may require property/payroll factors. Unistate businesses cannot simply apportion because an owner lives elsewhere. Rental/leasing, financial institutions, transportation and worldwide-headquartered companies have special methods. For example, rental/leasing generally uses equally weighted receipts/property; financial institutions use specially defined single receipts; trucking/rail/shipping/airlines have their own formulas. Alternative allocation or separate accounting can require Comptroller approval. Calculate required factors even for a multistate loss return. [ScheduleA instructions, pp.13-14](https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/2025/corporate-booklet.pdf).
+### Schedule A
 
-Apply the factor and remaining form adjustments, then multiply positive Maryland taxable income by 8.25%. Claim only supported, current certified credits on the applicable 500CR/502S schedules; distinguish refundable from nonrefundable amounts and do not revive expired credits. Maintain tax, credits, estimates, extension payments and prior overpayment separately. Maryland Digital Advertising Gross Revenues Tax, SDAT annual reports/personal property and entity formation fees are separate obligations, not included in this income-tax number.
+A business operating only in one state, or protected under P.L. 86-272 in all other states, cannot apportion if taxable in Maryland. A multistate unitary corporation must calculate its factor even on a loss return. For years beginning after 31 December 2021 the ordinary [Schedule A method](https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/2025/corporate-booklet.pdf) uses Maryland receipts divided by receipts everywhere to six decimal places. Reconcile both sides to federal categories, including sales net of returns and allowances, dividends, interest, rents, royalties, capital gains and other income. Include the corporation's partnership and joint venture shares of the required factors.
+
+- Include goods taken into possession in Maryland regardless of buyer residence or shipping terms, and goods in transit destined here. Use Maryland customers for services under COMAR 03.04.03.08D. Verify actual customer location before calculating.
+- Develop property and payroll factors for income from sales of intangibles or for a special or alternative formula. The receipts instructions use the average of these factors to source dividends, interest, royalties and gains on intangibles. The booklet also says neither factor is required when the corporation has no income from such sales and uses no other formula. If dividends, interest or royalties arise in that situation, confirm their numerator treatment before calculating the factor. Include rents, leases, licences and gains on real or tangible property located here. Limit tangible rental receipts to the Maryland period. Exclude ordinary net gains and losses on depreciable asset sales.
+- Rental and leasing companies weight receipts and property equally, excluding intangible receipts. Financial institutions use specially defined receipts. Trucking and rail use mileage, shipping uses port and waterway days, and airlines weight property, payroll and sales equally. Confirm the relevant special method, including for worldwide headquarters. Obtain approval for a requested alternative formula. Nonunitary separate accounting requires advance approval.
+
+Where the multistate factor is below one, multiply line 10 by line 11 for line 12. Otherwise use line 10 directly. Carry the applicable result to line 13. Apply 8.25% to positive Maryland taxable income on line 14. Separate nonrefundable and refundable credits on 15c and 15d. Check required certificates and expiration, including the 502S historic credit route through 500CR. Reconcile estimates, prior overpayment applied, extension payments and other credits on 15i against line 14 before adding any charges. Handle digital advertising tax, SDAT reports, personal property and formation fees separately.
 
 ## Deadlines and filing
 
-Form500 is ordinarily due on the 15th day of the fourth month after year-end; apply actual weekend/holiday or official relief. A calendar-year **2025 return in the 2025-2026 filing cycle is due April15, 2026**. Form500E can extend filing seven months under its conditions; pay full expected tax by the original due date. File the state return, required federal schedules, ScheduleA, modifications, credits and signature through an approved state channel, and retain transmission/payment proof. Do not treat a federal consolidated filing as a Maryland consolidated return. [Instructions](https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/2025/corporate-booklet.pdf).
+Under the [annual instructions](https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/2025/corporate-booklet.pdf), file by the 15th day of the fourth month after closing, allowing a later original federal deadline where applicable. The ordinary calendar 2025 date is 15 April 2026. For calendar 2026 use 15 April 2027 as a planning date under that rule and verify the return-year instructions before filing. Check weekends, holidays and relief notices for any date changes. Submit a proper Form 500E with the full balance by the original deadline for seven extra months to file. Payment remains due on the original date.
 
-The 2026 calendar-year estimate dates are April15, June15, September15 and December15, 2026. Corporate annualization is **not permitted**. On revising the estimate reconcile previous payments and adjust remaining installments. Short-period required payments depend on the number of installment dates; a period shorter than four months has no Form500D estimate requirement. Electronic filers/EFT payers retain Form500D rather than mail a duplicate voucher. [2026 Form500D](https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/forms/2026/500d.pdf).
+Obtain the authorized corporate officer's signature. Outside preparers must print their name and sign. A fiduciary filing the return must print their name, sign and attach proof of authority. Use approved electronic filing for 500CR business credits or 502S historic credits. Verify any requested waiver separately. Retain acknowledgments.
 
-For an amended return use the current amended Form500 instructions and limitation period; the booklet requires an amendment within90days of a final federal determination increasing Maryland taxable income. Refund limitation rules differ for an original timely filing, later payment and NOL carryback; inspect the actual dates rather than default to one period. [Instructions](https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/2025/corporate-booklet.pdf).
+### 2026 estimates
+
+Use [Form 500D](https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/forms/2026/500d.pdf) separately for each corporation. Keep Form 510 and 511 payments and payroll withholding separate. Estimate tax at 8.25% less credits. Worksheet line 3 divides estimated net tax by four. Above USD 1,000, meet either annual target in the table. Pay at least one quarter of the target by each installment date. For a calendar year these are 15 April, 15 June, 15 September and 15 December 2026. Corporations cannot annualize. A prior Form 500 overpayment may be applied in whole or part.
+
+A short period under four months requires neither 500D nor estimates. Otherwise divide the required short-year amount by the installment dates in that period. For a revised ordinary estimate, correct accumulated underpayment or overpayment in the next installment and pay at least 25% of the revised annual estimate for each remaining installment. At USD 10,000 or more per payment use registered EFT or approved electronic filing. Keep the voucher without mailing a duplicate for either method.
+
+### Amendments and refunds
+
+Explain changes on Form 500 and attach schedules. After final IRS adjustments increasing Maryland taxable income, amend within 90 days. For a decrease, use one year after the final adjustment report or final court decision on appeal.
+
+Generally claim a refund by the later of three years from filing or two years from payment. Treat an early original return as filed on its due date. Within the three-year window limit recovery to payments in the preceding three years plus filing extensions. After three years from filing but still within two years of payment, limit recovery to payments in the two years immediately before the claim. A federal NOL carryback claim has three years from the extended loss-year due date. Check administrative board and appeal exceptions separately.
 
 ## Penalties and interest
 
-Late payment and estimated-tax underpayment can produce interest/penalty despite an extension. Form500UP calculates corporate estimate underpayment, and the Comptroller can assess it when no schedule is supplied. The 2025 booklet gives 0.9011% per month or part for late 2025 tax paid before January1, 2027; it does not establish the rate for a 2026 return paid in 2027. Obtain the applicable later rate/notice and actual due dates. [2025 booklet, p.11](https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/2025/corporate-booklet.pdf).
+Use Form 500UP to calculate estimated underpayment interest or penalties. Without it the Division computes and notifies the corporation. Late filing or payment can attract penalties. On 2025 tax paid after the original deadline but before 1 January 2027, the [2025 instructions](https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/2025/corporate-booklet.pdf) charge 0.9011% per month or part. Obtain the applicable rate for payments from 1 January 2027 before calculating interest.
 
 ## Cross-border points
 
-Document nexus and the actual protected/unprotected activities before invoking federal solicitation protection. It is not a protection for every service or digital business. Map receipts to Maryland under the correct customer/product rule and identify special-industry formulas, nonunitary activity, related parties and federal consolidated members. Nonresident PTE withholding/election and members' credits need Forms510/511 and individual/corporate owner analysis; they are not discharged by filing an ordinary corporation return.
+Document protected and unprotected activities in every state before invoking P.L. 86-272. Do not assume service or digital activities qualify. Resolve nonresident pass-through withholding, member credits and elections separately. For nonresident tax paid on the corporation's behalf, attach Maryland Schedule K-1 (510/511) for line 15f. Check this point with one of our partner accountants if nexus, special sourcing or credit entitlement is unresolved.
 
 ## Two worked examples that recompute
 
-**Ordinary multistate corporation.** After separately supported Maryland modifications and NOL treatment, modified income is USD1,000,000. Maryland receipts are USD400,000 out of USD2,000,000 everywhere; assume the ordinary single-receipts method, no special adjustments and no credits. The factor is .200000, taxable income USD200,000 and tax USD16,500. Four equal installments based on 90% of that current-year tax would be USD3,712.50 each.
+**Ordinary multistate corporation.** After separately supported Maryland modifications and NOL treatment, modified income is USD 1,000,000. Maryland receipts are USD400,000 out of USD2,000,000 everywhere; assume the ordinary single-receipts method, no special adjustments and no credits. The factor is .200000, taxable income USD200,000 and tax USD16,500. The full worksheet quarter is USD 4,125. Four equal minimum installments based on 90% of that current-year tax would be USD3,712.50 each before rounding. If paying in whole dollars, ensure the payment meets that minimum.
 
 ```oa-check
 name: Maryland single receipts corporation
@@ -113,13 +134,13 @@ expected:
 
 | Source | URL | Read on |
 | --- | --- | --- |
-| Tax-General10-105. Read for corporation rate. | https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&section=10-105 | 2026-11-13 |
-| 2025 Form500 booklet. Read for 2025-2026 annual filing cycle, classifications, nexus, separate returns, modifications/NOL, ScheduleA, dates, amendments, credits and interest. | https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/2025/corporate-booklet.pdf | 2026-11-13 |
-| 2025 Form500. Read for line ordering and required schedules. | https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/forms/2025/500.pdf | 2026-11-13 |
-| 2026 Form500D. Read for 2026 rate, threshold, safe harbors, installments, short periods, prohibited annualization and payment methods. | https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/forms/2026/500d.pdf | 2026-11-13 |
+| Tax-General10-105. Read for corporation rate. | https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&section=10-105 | 2026-12-19 |
+| 2025 Form 500 booklet. Read for 2025-2026 annual filing cycle, classifications, nexus, separate returns, modifications/NOL, ScheduleA, dates, amendments, credits and interest. | https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/2025/corporate-booklet.pdf | 2026-12-19 |
+| 2025 Form 500. Read for line ordering and required schedules. | https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/forms/2025/500.pdf | 2026-12-19 |
+| 2026 Form 500D. Read for 2026 rate, threshold, safe harbors, installments, short periods, prohibited annualization and payment methods. | https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/forms/2026/500d.pdf | 2026-12-19 |
 
-Not yet confirmed: final 2026 Form500/500DM/500CR instructions, later federal conformity and indexed/certified credits, 2027 late-interest rate; full Form510/511 elective/nonresident PTE computations and owner credits; specialized apportionment, captive REIT and digital-advertising computations.
+Not yet confirmed for use here are final 2026 Form 500/500DM/500CR instructions, later federal conformity and indexed/certified credits, 2027 late-interest rate; full Form510/511 elective/nonresident PTE computations and owner credits; sourcing dividends, interest or royalties without sales of intangibles or another formula, specialized apportionment, captive REIT and digital-advertising computations.
 
 ## Today's figures and who stands behind this skill
 
-This file is an AI skill (tax rules your AI follows) from OpenAccountants, copied on 2026-11-13. Rates, thresholds and deadlines change. For the current version of this skill, its official sources and the named accountant (if any) who stands behind it, call `get_skill` with slug `md-corporate-tax` on the OpenAccountants connector (https://www.openaccountants.com/connect), or read https://www.openaccountants.com/skills/md-corporate-tax. If neither is available, confirm every figure against the official source pages cited above before relying on it.
+This file is an AI skill (tax rules your AI follows) from OpenAccountants, copied on 2026-12-19. Rates, thresholds and deadlines change. For the current version of this skill, its official sources and the named accountant (if any) who stands behind it, call `get_skill` with slug `md-corporate-tax` on the OpenAccountants connector (https://www.openaccountants.com/connect), or read https://www.openaccountants.com/skills/md-corporate-tax. If neither is available, confirm every figure against the official source pages cited above before relying on it.
