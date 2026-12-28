@@ -1,10 +1,10 @@
 ---
 name: us-capital-gains
 description: "US resident individual federal capital gains for 2026, with separately dated 2025 return figures. Holding periods, 0/15/20 percent rates, NIIT, loss carryovers, wash sales, home-sale exclusions, installment sales and reporting. Includes sell-now-or-wait cases. Federal only; specialist cases are referred."
-version: "2.2"
+version: "2.3"
 jurisdiction: US
 tax_year: 2026
-last_updated: 2026-11-26
+last_updated: 2026-12-08
 category: international
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
@@ -112,6 +112,20 @@ A sale primarily because of work, health or unforeseen circumstances may qualify
 An installment sale has at least one payment after the sale year. The method generally applies unless elected out by the sale-year return due date including extensions. It does not apply to losses, inventory or stock/securities traded on an established market; depreciation recapture is ordinary income in the sale year. Other exclusions and related-party sales require review before applying the method. Report using Form 6252 for the sale year and each year of the obligation; interest is generally ordinary income, with AFR-based unstated-interest/OID rules if stated interest is inadequate ([Topic 705](https://www.irs.gov/taxtopics/tc705)).
 
 For eligibility beyond this overview, related-buyer resales, marketable securities, interest on deferred tax and its thresholds/exceptions, and actual installment computations: Check this point with one of our partner accountants.
+
+### Securities trader status, section 475 and section 1256
+
+For an individual trading their own account, classify the activity and each instrument before choosing the tax method. Trader status requires **all three**: seeking profit from daily price movements rather than dividends, interest or capital appreciation; substantial activity; and continuity/regularity. Evaluate holding periods, frequency/value of trades, livelihood purpose and time devoted. A “day trader” label or one trade-count threshold proves nothing. Keep investment securities distinct and identify them as investment on acquisition day; those positions do not receive the trader rules. [IRS Topic 429](https://www.irs.gov/taxtopics/tc429).
+
+Trader status alone does not elect ordinary-loss treatment. Without a valid section 475(f) election, securities sales remain on the capital route, including loss limits and wash sales. With a timely valid election, covered trading-security gains/losses generally follow the ordinary Form 4797 route; investment positions remain separate. For covered trading securities still held at year-end, recognise fair-market-value gain/loss on the last business day; exclude separately identified investment positions. [Pub. 550, trader reporting](https://www.irs.gov/publications/p550). Trading business expenses use Schedule C; purchase/sale commissions enter gain/loss rather than a separate expense. Securities trading gains/losses are not self-employment income. [Topic 429](https://www.irs.gov/taxtopics/tc429).
+
+**Election preparation.** IRS requires the statement by the unextended due date of the **prior year's** return, attached to that return or its extension request, naming section 475(f), first effective year and the business. A new taxpayer not required to file the prior-year return has a books/records route within 2 months and 15 days after the effective year's first day, with a copy on that year's return. Election and accounting-method compliance are separate: changing a different method to mark-to-market requires Form 3115 under the applicable procedure. Hold an actual election if eligibility, deadline/receipt, statement, prior method or applicable procedure is unproved. Late-election relief, revocation/re-election and their five-year restrictions are not supplied by this preparation screen. [Topic 429](https://www.irs.gov/taxtopics/tc429).
+
+**Section 1256 is a separate contract regime.** For an independently established regulated futures contract, first verify daily margin marking **and** trading on/under a qualified board or exchange. Do not apply the label to every futures product, share or stock option. For the ordinary nonhedging, nonstraddle individual profile with no overriding election or special foreign-currency/dealer/partnership rule, include recognised closed-position results and mark open year-end contracts to fair market value on the last business day. The ordinary capital result is **60% long-term and 40% short-term regardless of holding period**; this is character allocation, not two tax rates. Report through Form 6781 and the capital-gain return route. [Pub. 550, section 1256 contracts](https://www.irs.gov/publications/p550).
+
+Use the previous year-end marked value when computing a later disposal result, so the same appreciation is not taxed twice. For example, with an independently established eligible contract, basis USD 8,000 and year-end value USD 10,000 produce USD 2,000 gain, split USD 1,200 long-term/USD 800 short-term. A later sale for USD 9,500 produces USD 500 loss against the marked value, split USD 300 long-term/USD 200 short-term. Eligibility and absence of special overrides are stipulations, not conclusions from those figures. [Pub. 550](https://www.irs.gov/publications/p550).
+
+The publication used is the final **2025 edition**, read for this structural method; it does not certify final 2026 form fields. Hedging, mixed straddles, commodity section 475 elections, section 988, dealer contracts, loss carryback and disputed instrument/market classifications remain non-usable until their governing conditions are established. Do not move all contracts to ordinary income merely because some securities are under section 475, or award trader status or an election from the calculation alone.
 
 ## Worked cases
 
@@ -284,11 +298,15 @@ Each row is a hold on the named specialist conclusion, not an entitlement suppli
 | QSBS, acquisition dates and holding periods including post-4 July 2025 stock | Check this point with one of our partner accountants. `us-section-1202-qsbs` |
 | Section 1031 real-estate exchanges: business/investment use, US/foreign property, identification, boot, related parties, reverse/build-to-suit structures, missed deadlines and Form 8824 | Check this point with one of our partner accountants. `us-section-1031-like-kind-exchange` |
 | Business-property recapture, section 1231 and partnership/carried interests | Check this point with one of our partner accountants. Pub. 544 / Form 4797 |
-| Mark-to-market traders, corporations, straddles, short sales, options and section 1256 | Check this point with one of our partner accountants. |
+| Trader/election or section 1256 cases outside the bounded ordinary method above; corporations, straddles, short sales and other option classifications | Check this point with one of our partner accountants. |
 | Digital-asset events/reporting, NFT collectible status and digital-asset wash sales | Check this point with one of our partner accountants. `us-crypto-tax` / `us-nft-tax` |
 | Estate/trust gains and NIIT | Check this point with one of our partner accountants. `us-form-1041-trust-and-estate-income` |
 | State tax and combined state/federal figures | Check this point with one of our partner accountants. |
 | Full Form 1040, ordinary deductions/rates and estimated-tax safe harbors | Check this point with one of our partner accountants. `us-federal-income-tax-return-1040` / `us-quarterly-estimated-tax` |
+
+## Mistakes to avoid
+
+- 8 December 2026: trader status, a section 475 election and section 1256 contract classification are separate decisions; the 60/40 split is capital character, not a universal trader rate or election.
 
 ## Sources
 
@@ -300,5 +318,8 @@ Official operative passages read 26 November 2026; unchanged 2025/2026 rate and 
 - [26 U.S.C. 1212(b): individual carryovers](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapP-partII-sec1212.htm). Read 2026-11-26 for the sections and rules named in this entry.
 - [Form 8960 instructions: NII and thresholds](https://www.irs.gov/instructions/i8960); [NIIT page](https://www.irs.gov/individuals/net-investment-income-tax); [NIIT Q&A](https://www.irs.gov/newsroom/questions-and-answers-on-the-net-investment-income-tax). Read 2026-11-26 for the sections and rules named in this entry.
 - [2025 Schedule D instructions: reporting and worksheet selection](https://www.irs.gov/instructions/i1040sd); [2025 Form 8949 instructions: digital-asset boxes](https://www.irs.gov/instructions/i8949); [Topic 705: installment overview](https://www.irs.gov/taxtopics/tc705); [Extension guidance](https://www.irs.gov/filing/get-an-extension-to-file-your-tax-return). Read 2026-11-26 for the sections and rules named in this entry.
+
+- [IRS Topic 429: trader status, securities reporting and election preparation](https://www.irs.gov/taxtopics/tc429). Read 2026-12-08 for the bounded ordinary conditions above.
+- [Publication 550 (2025), section 1256 contracts, marking and reporting](https://www.irs.gov/publications/p550). Read 2026-12-08 for the named structural method, not final 2026 form lines.
 
 Not yet confirmed: final 2026 form fields and specialist outcomes are held for the stated referral; no draft line number or unconfirmed eligibility outcome is usable for filing.
