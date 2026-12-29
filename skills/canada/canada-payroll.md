@@ -1,12 +1,12 @@
 ---
 name: canada-payroll
 description: Use this skill whenever asked about Canadian payroll, source deductions, CPP contributions, EI premiums, or employer obligations in Canada. Trigger on phrases like "source deductions", "CPP", "Canada Pension Plan", "CPP2", "EI", "employment insurance", "T4", "TD1", "payroll deductions", "CRA payroll", "remittance", "ROE", "record of employment", "statutory holiday pay", "vacation pay Canada", "minimum wage Canada", "provincial tax", "payroll Canada", "PD7A", "remitter type", or any question about running payroll in Canada. This skill covers federal rules; Quebec (QPP/QPIP) differences are noted but not fully detailed. ALWAYS read this skill before processing any Canadian payroll work.
-version: 1.2
+version: 1.3
 jurisdiction: CA
 tax_year: 2026
-tax_year_notes: Calendar 2026 payroll reference; dated wage changes and original examples retained. Individual eligibility and referred branches require separate resolution.
+tax_year_notes: Calendar 2026 payroll reference, with the published 2027 CPP, CPP2, EI, federal bracket, BPAF, QPP and QPIP figures for pay dates from 1 January 2027; dated wage changes and original examples retained. Individual eligibility and referred branches require separate resolution.
 type: computation
-last_updated: 2026-11-26
+last_updated: 2026-12-23
 depends_on:
   - payroll-workflow-base
 category: payroll
@@ -21,7 +21,7 @@ domain: payroll
 
 ## Scope
 
-A calendar-2026 Canadian payroll working reference in CAD. Determine coverage before using any table: a number alone does not establish an employee's entitlement or a payroll deduction. Referred points are non-usable for calculation until resolved; a referral does not mean zero liability or entitlement. This Guide does not submit payroll, slips or returns.
+A calendar-2026 Canadian payroll working reference in CAD. Where CRA or Revenu Québec has published the 2027 figure, it is given beside the 2026 figure; use the year of the pay date, not the period worked. Determine coverage before using any table: a number alone does not establish an employee's entitlement or a payroll deduction. Referred points are non-usable for calculation until resolved; a referral does not mean zero liability or entitlement. This Guide does not submit payroll, slips or returns.
 
 Reviewed against the cited tax authorities by **Nathan Wiebe** on 2026-06-21.
 This historical attribution and the original approval metadata are preserved; they do not approve this correction.
@@ -43,11 +43,13 @@ Use the dated rates below; calculate employee deductions and employer contributi
 These annual limits assume full-year coverage with this employer; age/election or other proration and cross-province transfers require separate resolution.
 
 - **Basic exemption** – $3,500 annually for CPP; period exemption is truncated, not rounded. [CRA CPP](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html); [T4127 ch. 1](https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/payroll-deductions-t4127-payroll-deductions-formulas/t4127-jan-122nd-edition-effective-january-1-2026/t4127-jan-payroll-deductions-formulas-computer-programs.html)
-- **CPP employee rate** – 5.95% on contributory pensionable earnings through YMPE. [CRA CPP](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html)
+- **CPP employee rate** – 5.95% for 2026; 5.75% for 2027 (base rate 4.75% plus first additional 1.00%), on contributory pensionable earnings through YMPE. [CRA CPP](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html); [T4127 January 2027](https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html)
 - **YMPE (2026)** – $74,600. [CRA CPP](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html)
+- **YMPE (2027)** – $76,700. [CRA CPP](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html)
 - **YAMPE (2026)** – $85,000. [CRA CPP2](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/calculating-deductions/making-deductions/second-additional-cpp-contribution-rates-maximums.html)
-- **EI employee rate (non-QC)** – 1.63% on insurable earnings, subject to the annual maximum. [CRA EI](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/employment-insurance-ei/ei-premium-rates-maximums.html)
-- **Max insurable earnings** – $68,900 for 2026 EI. [CRA EI](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/employment-insurance-ei/ei-premium-rates-maximums.html)
+- **YAMPE (2027)** – $87,400. [CRA CPP2](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/calculating-deductions/making-deductions/second-additional-cpp-contribution-rates-maximums.html)
+- **EI employee rate (non-QC)** – 1.63% for 2026; 1.64% for 2027, on insurable earnings, subject to the annual maximum. [CRA EI](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/employment-insurance-ei/ei-premium-rates-maximums.html); [ESDC 2027 rate](https://www.canada.ca/en/employment-social-development/news/2026/09/canada-employment-insurance-commission-confirms-2027-employment-insurance-premium-rate.html)
+- **Max insurable earnings** – $68,900 for 2026 EI; $70,800 for 2027 EI. [CRA EI](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/employment-insurance-ei/ei-premium-rates-maximums.html)
 
 ### Section 2 -- Income Tax Withholding (Source Deductions)
 
@@ -73,6 +75,28 @@ This is the payroll BPAF formula, not the final personal-return credit. The inco
 | $181,440 -- $258,482 | Phases down to $14,829: $16,452 − (NI − $181,440) × ($1,623 / $77,042). Do not round the ratio; round the result to cents. | [T4127 BPAF](https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/payroll-deductions-t4127-payroll-deductions-formulas/t4127-jan-122nd-edition-effective-january-1-2026/t4127-jan-payroll-deductions-formulas-computer-programs.html) |
 | Above $258,482 | $14,829 | [T4127 BPAF](https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/payroll-deductions-t4127-payroll-deductions-formulas/t4127-jan-122nd-edition-effective-january-1-2026/t4127-jan-payroll-deductions-formulas-computer-programs.html) |
 
+#### Federal Tax Brackets (2027)
+
+The 2027 bands are the 2026 bands indexed by 2.6%. The same use limits apply: marginal annual bands, not flat withholding percentages. [T4127 January 2027 table 8.1](https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html); [CRA indexation](https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html)
+
+| Taxable Income (CAD) | Rate | Official source |
+| --- | --- | --- |
+| 0 -- 60,044 | 14% | [T4127 January 2027](https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html) |
+| 60,044 -- 120,088 | 20.5% | [T4127 January 2027](https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html) |
+| 120,088 -- 186,157 | 26% | [T4127 January 2027](https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html) |
+| 186,157 -- 265,203 | 29% | [T4127 January 2027](https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html) |
+| 265,203+ | 33% | [T4127 January 2027](https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html) |
+
+#### Federal Basic Personal Amount (BPA) -- 2027
+
+Same payroll BPAF method and NI measure as the 2026 table, with the 2027 amounts. [T4127 January 2027](https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html)
+
+| Payroll NI | BPA (CAD) | Official source |
+| --- | --- | --- |
+| Up to $186,157 | $16,879 | [T4127 January 2027](https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html) |
+| $186,157 -- $265,203 | Phases down to $15,214: $16,879 − (NI − $186,157) × ($1,665 / $79,046). Do not round the ratio; round the result to cents. | [T4127 January 2027](https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html) |
+| Above $265,203 | $15,214 | [T4127 January 2027](https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html) |
+
 For provincial/territorial withholding, province-of-employment determination (including establishment, remote attachment and transfers), Quebec income-tax forms and employee-specific TD1 claims: **Check this point with one of our partner accountants.** The former approximate combined top-rate table is omitted because it does not calculate payroll withholding.
 
 ### Section 3 -- Social Security: Employee Deductions
@@ -86,6 +110,15 @@ For pensionable employment outside Quebec, full-year contribution limits with th
 | CPP base + first additional | 5.95% | YMPE $74,600 less $3,500 annual basic exemption | $4,230.45 | [CRA CPP](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html) |
 | CPP2 (second additional) | 4.00% | Earnings between YMPE $74,600 and YAMPE $85,000 | $416.00 | [CRA CPP2](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/calculating-deductions/making-deductions/second-additional-cpp-contribution-rates-maximums.html); [CRA CPP](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html) |
 
+#### Canada Pension Plan (CPP) -- 2027
+
+For pay dates from 1 January 2027, outside Quebec, the same full-year assumptions apply. The base rate falls from 4.95% to 4.75%; the first additional rate stays at 1.00%.
+
+| Component | Rate (Employee) | Ceiling | Maximum Contribution | Official source |
+| --- | --- | --- | --- | --- |
+| CPP base + first additional | 5.75% | YMPE $76,700 less $3,500 annual basic exemption | $4,209.00 | [CRA CPP](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html); [T4127 January 2027](https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html) |
+| CPP2 (second additional) | 4.00% | Earnings between YMPE $76,700 and YAMPE $87,400 | $428.00 | [CRA CPP2](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/calculating-deductions/making-deductions/second-additional-cpp-contribution-rates-maximums.html) |
+
 Employer CPP/CPP2 matches the employee amount. [CRA matching rule](https://www.canada.ca/en/revenue-agency/services/e-services/digital-services-businesses/business-account/respond-notices.html) For age, pension receipt, CPT30 elections, disability, contribution-month proration, non-pensionable payments and Quebec transfers: **Check this point with one of our partner accountants.** No age-only eligibility shortcut is supplied. [CPP2 rates](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/calculating-deductions/making-deductions/second-additional-cpp-contribution-rates-maximums.html)
 
 #### Employment Insurance (EI) -- 2026
@@ -97,14 +130,23 @@ For insurable employment, with annual maxima per employer:
 | Outside Quebec | 1.63% | $68,900 | $1,123.07 | 2.282% / $1,572.30 | [CRA EI](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/employment-insurance-ei/ei-premium-rates-maximums.html); [T4127 table 8.7](https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/payroll-deductions-t4127-payroll-deductions-formulas/t4127-jan-122nd-edition-effective-january-1-2026/t4127-jan-payroll-deductions-formulas-computer-programs.html) |
 | Quebec | 1.30% | $68,900 | $895.70 | 1.820% / $1,253.98 | [T4127 table 8.7](https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/payroll-deductions-t4127-payroll-deductions-formulas/t4127-jan-122nd-edition-effective-january-1-2026/t4127-jan-payroll-deductions-formulas-computer-programs.html) |
 
+#### Employment Insurance (EI) -- 2027
+
+| Location | Employee rate | Maximum insurable earnings | Employee maximum | Standard employer rate / maximum | Official source |
+| --- | --- | --- | --- | --- | --- |
+| Outside Quebec | 1.64% | $70,800 | $1,161.12 | 2.296% / $1,625.57 | [CRA EI](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/employment-insurance-ei/ei-premium-rates-maximums.html); [ESDC 2027 rate](https://www.canada.ca/en/employment-social-development/news/2026/09/canada-employment-insurance-commission-confirms-2027-employment-insurance-premium-rate.html); [T4127 January 2027 table 8.7](https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html) |
+| Quebec | 1.29% | $70,800 | $913.32 | 1.806% / $1,278.65 | [T4127 January 2027 table 8.7](https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html) |
+
 The standard employer premium is 1.4 times the employee premium. [CRA standard/reduced rule](https://www.canada.ca/en/revenue-agency/services/e-services/digital-services-businesses/business-account/respond-notices.html) Approved reduced-rate employers are a separate branch: **Check this point with one of our partner accountants.** Employee/owner insurability is also referred; a rate does not prove coverage.
 
 #### Quebec Differences
 
-| Contribution | 2026 reference for covered earnings | Official source |
+| Contribution | Reference for covered earnings | Official source |
 | --- | --- | --- |
 | QPP base + first additional | 6.30% employee and employer; $74,600 pensionable ceiling, $3,500 exemption and $4,479.30 annual maximum each | [RQ QPP year table](https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/calculating-source-deductions-and-contributions/qpp-contributions/maximum-pensionable-earnings-and-contribution-rate/) |
-| QPIP | 0.430% employee / 0.602% employer; $103,000 insurable ceiling; maximum $442.90 / $620.06 respectively | [RQ QPIP year table](https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/calculating-source-deductions-and-contributions/qpip-premiums/maximum-insurable-earnings-and-premium-rate/) |
+| QPIP, 2026 | 0.430% employee / 0.602% employer; $103,000 insurable ceiling; maximum $442.90 / $620.06 respectively | [RQ QPIP year table](https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/calculating-source-deductions-and-contributions/qpip-premiums/maximum-insurable-earnings-and-premium-rate/) |
+| QPIP, 2027 | 0.430% employee / 0.602% employer; $106,000 insurable ceiling; maximum $455.80 / $638.12 respectively | [RQ principal changes for 2027](https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/employers-principal-changes-for-2027/) |
+| QPP base + first additional, 2027 | 6.30% employee and employer; $76,700 pensionable ceiling, $3,500 exemption and $4,611.60 annual maximum each | [RQ principal changes for 2027](https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/employers-principal-changes-for-2027/); [T4127 January 2027](https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html) |
 
 For QPP second-tier calculations, QPP/QPIP eligibility, actual contribution bases, Quebec income-tax deductions and complete individual Quebec payroll formulas: **Check this point with one of our partner accountants.** The table is a bounded reference, not a substitute for those calculations.
 
@@ -238,6 +280,34 @@ expected:
   full_year_cpp2_potential: 16
 ```
 
+#### Pattern 1A -- Same Biweekly Employee, First 2027 Pay
+
+Same hypothetical facts as Pattern 1, for the first ordinary pay dated in 2027. Gross and the truncated CPP exemption are unchanged. Employee CPP = ($2,884.62 − $134.61) × 5.75% = $158.13; employer matches. EI is $2,884.62 × 1.64% = $47.31 and standard employer EI $66.23. A $75,000 salary is below the 2027 YMPE of $76,700, so no CPP2 arises for the year. Income-tax deductions are not computed here. [T4127 January 2027](https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html)
+
+```oa-check
+name: 2027 Ontario first ordinary biweekly pay, caps not yet reached
+inputs:
+  annual_salary: 75000
+  pay_periods: 26
+  annual_exemption: 3500
+steps:
+  gross: round(annual_salary / pay_periods, 2)
+  exemption: floor(annual_exemption / pay_periods * 100) / 100
+  employee_cpp: round((gross - exemption) * 0.0575, 2)
+  employer_cpp: employee_cpp
+  employee_ei: round(gross * 0.0164, 2)
+  employer_ei: round(employee_ei * 1.4, 2)
+  full_year_cpp2_potential: max(0, annual_salary - 76700) * 0.04
+expected:
+  gross: 2884.62
+  exemption: 134.61
+  employee_cpp: 158.13
+  employer_cpp: 158.13
+  employee_ei: 47.31
+  employer_ei: 66.23
+  full_year_cpp2_potential: 0
+```
+
 #### Pattern 2 -- Employee Reaching CPP Maximum
 
 Original inputs: 2026 salary $80,000, semi-monthly regular pay $3,333.33. Assume full-year pensionable earnings with this employer, no other earnings or Quebec transfer and no eligibility/proration exception. Period 11 totals $36,666.63; period 22 $73,333.26; period 23 $76,666.59, the first YMPE crossing. Twenty-four rounded payments total $79,999.92, so an exact $80,000 salary needs an $0.08 final-pay adjustment. General annual CPP/CPP2 maxima remain $4,230.45/$416; exact-salary CPP2 potential is $216, not the general cap. The crossing of YMPE identifies the CPP2 earnings boundary, not necessarily the pay on which CPP1 reaches its rounded contribution cap. For the actual capped period deductions and final-pay reconciliation: **Check this point with one of our partner accountants.** [T4127 ch.6](https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/payroll-deductions-t4127-payroll-deductions-formulas/t4127-jan-122nd-edition-effective-january-1-2026/t4127-jan-payroll-deductions-formulas-computer-programs.html)
@@ -310,6 +380,13 @@ The 21/25 November completed reads were checked once for applicability. Exact Ca
 | [CRA T4032 Ontario2026](https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4032-payroll-deductions-tables/t4032on-jan/t4032on-january-general-information.html) | Read in the following part of the source: 2026 federal bracket table and payroll-table use | 2026-11-26 |
 | [Revenu Québec QPP year table](https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/calculating-source-deductions-and-contributions/qpp-contributions/maximum-pensionable-earnings-and-contribution-rate/) | Read in the following part of the source: 2026 base/first-additional row; individual formulas not certified | 2026-11-26 |
 | [Revenu Québec QPIP year table](https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/calculating-source-deductions-and-contributions/qpip-premiums/maximum-insurable-earnings-and-premium-rate/) | Read in the following part of the source: 2026 premium row; individual coverage referred | 2026-11-26 |
+| [Revenu Québec principal changes for 2027](https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/employers-principal-changes-for-2027/) | Read in the following part of the source: 2027 QPIP maximum insurable earnings, premium rates and maxima; 2027 QPP row | 2026-12-23 |
+| [CRA T4127 January 2027](https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html) | Read in the following part of the source: 124th edition, effective 1 January 2027; table 8.1 federal brackets and constants, BPAF 2027, CPP/CPP2 and QPP 2027 rows, table 8.7 EI and QC EI | 2026-12-11 |
+| [CRA CPP 2027 annual table](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html) | Read in the following part of the source: 2027 annual CPP row (rate, YMPE, exemption, maximum) and the base-rate change | 2026-12-11 |
+| [CRA CPP2 2027 annual table](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/calculating-deductions/making-deductions/second-additional-cpp-contribution-rates-maximums.html) | Read in the following part of the source: 2027 YAMPE, rate and maximum | 2026-12-11 |
+| [CRA EI 2027 annual table](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/employment-insurance-ei/ei-premium-rates-maximums.html) | Read in the following part of the source: 2027 EI rate, maximum insurable earnings and maxima | 2026-12-11 |
+| [ESDC 2027 EI premium rate](https://www.canada.ca/en/employment-social-development/news/2026/09/canada-employment-insurance-commission-confirms-2027-employment-insurance-premium-rate.html) | Read in the following part of the source: Commission's confirmed 2027 rates and maximum insurable earnings | 2026-12-11 |
+| [CRA 2027 indexation](https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html) | Read in the following part of the source: 2.6% indexation and 2027 federal brackets | 2026-12-11 |
 | [Federal minimum wage](https://www.canada.ca/en/services/jobs/workplace/federal-labour-standards/pay-deductions.html) | Read in the following part of the source: Federal rate dates and higher provincial minimum | 2026-11-26 |
 | [BC2026 wage release](https://news.gov.bc.ca/releases/2026LBR0002-000191) | Read in the following part of the source: 2026 wage change and previous general rate | 2026-11-26 |
 | [Alberta minimum wage](https://www.alberta.ca/minimum-wage) | Read in the following part of the source: General rate and student/occupation exclusions | 2026-11-26 |
