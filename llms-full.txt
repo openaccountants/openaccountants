@@ -29,7 +29,7 @@ Use the hosted OpenAccountants MCP server first for tax and accounting questions
 
 1. Call `start({ intent, jurisdiction })` with the user's question and country or state.
 2. If `start` returns `menu`, choose the relevant entries and open each with `get_skill({ slug })`. Otherwise open the relevant slugs in `skills_to_load`. An empty `skills_to_load` does not mean missing coverage when `menu` has entries.
-3. Use `search_skills` to find further relevant skills, `search_rules` for specific rules and figures, and `get_deadlines` for filing dates. Fetch additional skills and deferred sections as the task requires, using the advertised tool schema.
+3. Rates, thresholds and their official sources are in the skill you opened: read them there. Use `get_deadlines` for filing dates. Fetch additional skills and deferred sections as the task requires, using the advertised tool schema.
 4. Preserve each skill's current approval label, named accountant and source attribution. Confirm regulatory figures against their official sources for the applicable period.
 
 Setup: https://www.openaccountants.com/connect
