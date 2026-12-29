@@ -5,7 +5,7 @@ description: >
 version: 0.3
 jurisdiction: YT
 tax_year: 2026
-last_updated: 2026-11-17
+last_updated: 2026-12-20
 category: international
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
@@ -38,6 +38,8 @@ This is a source-cited draft. It does not determine a service's place of supply,
 
 3. **Build the goods file before calculating.** Obtain the classification, origin, dispatch location, customs status, value evidence, shipping costs, use, claimed exemption and effective regional decision. These are research inputs, not a tariff or valuation formula. The competent Mayotte authority sets octroi rates by product nomenclature; no single rate can be taken from the fact that VAT is not applicable. [Law 2004-639, art. 27, operative 2026 version in the retained consolidated section](https://www.legifrance.gouv.fr/codes/section_lc/JORFTEXT000000253374/LEGISCTA000006099294/).
 
+   For an import subject to both charges, use the customs value as the base for each. Check the customs declaration for the assessment. Both charges normally become chargeable when the goods enter Mayotte. If the goods enter under a customs or fiscal suspension arrangement, they become chargeable on release for consumption. Confirm the arrangement and release date from the import records before choosing a period. [French Customs on import value and when the charges arise](https://www.douane.gouv.fr/fiche/fiscalite-douaniere-dans-les-departements-doutre-mer).
+
 4. **Apply the original mainland-France shipment case.** Goods ordered from mainland France for delivery into Mayotte still require destination customs and octroi analysis. The absence of Mayotte VAT does not establish zero landed-tax cost. This case assumes no product, exemption, value or tariff. [Customs](https://www.douane.gouv.fr/fiche/vos-echanges-commerciaux-avec-mayotte).
 
    A supplementary cost-reconciliation illustration shows why the charges must remain separate. Assume goods cost EUR 1,000, freight EUR 100, and independently established import documents show EUR 80 external octroi and EUR 25 regional octroi, with no other costs in this illustration. The total is EUR 1,205. **The two supplied tax amounts are hypothetical document inputs, not rates, statutory calculations or confirmation that those amounts apply to any shipment.** No customs value or octroi base is computed. The illustration cannot authorise a declaration.
@@ -63,6 +65,8 @@ expected:
 
    Article 46 maps the specified CGI references to the corresponding replacement provisions in existing legislation, administrative acts, invoices and contracts at the applicable commencement dates. Its paragraph II also covers administrative acts, invoices and contracts capable of producing effects through **30 June 2028**. This conditional reference transition does not establish the correct future CIBS citation or complete invoice wording for a particular transaction. The October BOFiP announcement explains the postponement and administrative-doctrine continuity. [Current art. 46 I to III](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053100905); [BOFiP, 7 October 2026](https://bofip.impots.gouv.fr/bofip/15140-PGP.html/ACTU-2026-00126).
 
+   For the general change on **1 January 2027**, [DGFiP guidance on overseas VAT](https://www.impots.gouv.fr/professionnel/questions/quels-sont-les-differents-taux-de-tva-applicables-dans-les-dom) pairs CGI article 294(1) with CIBS article L. 211-7 for the temporary non-application of VAT in Mayotte. Use this cross-reference to check the territorial rule. It does not settle what the supplier must print on an invoice.
+
 ## When to refuse or refer
 
 Hold any tariff calculation or exemption conclusion until the exact product, effective decision, valuation rules and operative conditions are supported. Do not turn the local producer turnover regime into a blanket small-business import exemption. Do not use VAT non-application to decide service treatment, electronic reporting or every invoice obligation. An uncertain destination or customs status stops the routing result.
@@ -82,5 +86,7 @@ For a completed shipment assessment, hand off the goods file and the unresolved 
 | Ordinance 2026-671 art. 17: complete amendments to arts. 46 and 49 | https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000054497326 | 2026-11-17 |
 | Ordinance 2025-1247 art. 46: I to III, including the conditional reference transition | https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053100905 | 2026-11-17 |
 | BOFiP announcement: postponement, reference transition and administrative-doctrine continuity | https://bofip.impots.gouv.fr/bofip/15140-PGP.html/ACTU-2026-00126 | 2026-11-17 |
+| French Customs, import base, declaration and chargeable date, including goods placed under suspension at entry | https://www.douane.gouv.fr/fiche/fiscalite-douaniere-dans-les-departements-doutre-mer | 2026-12-20 |
+| DGFiP, concluding note on Mayotte and the corresponding territorial articles | https://www.impots.gouv.fr/professionnel/questions/quels-sont-les-differents-taux-de-tva-applicables-dans-les-dom | 2026-12-20 |
 
-Not yet confirmed: current product tariffs and exemption eligibility, detailed customs valuation, current electronic customs screens/fields, service transactions, electronic invoicing/reporting, the precise future CIBS invoice citation and transaction-specific invoice duties. These remain non-usable holds. This bounded read is not a full amendment-chain or territorial tax-pack review; independent source review of this bounded scope is complete; professional approval is pending.
+Not yet confirmed: current product tariffs and exemption eligibility, detailed customs valuation, current electronic customs screens/fields, service transactions, electronic invoicing/reporting, the precise future CIBS invoice citation and transaction-specific invoice duties. These remain non-usable holds. This bounded read is not a full amendment-chain or territorial tax-pack review; the original bounded review covered the November text. Professional approval is pending.
