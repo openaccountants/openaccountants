@@ -4,7 +4,7 @@ description: "Prepare a German 2026 advance VAT return under standard taxation: 
 version: 2.8
 jurisdiction: DE
 tax_year: 2026
-last_updated: 2026-11-26
+last_updated: 2026-12-04
 category: international
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
@@ -19,6 +19,22 @@ type: filing-howto
 ## Scope
 
 Use this ordinary-return method only after standard taxation and the actual transaction facts are established. It is not a filing method for every business. Keep the original transaction period: the worked cases below remain in 2026 and use the stated 2025 comparatives.
+
+## Small-business exemption and sales to EU consumers
+
+### Kleinunternehmerregelung (§ 19 UStG), from 2025
+
+For an entrepreneur established in Germany, or in the territories named in § 1(3), a supply within § 1(1) no. 1 is exempt when Gesamtumsatz did not exceed EUR 25,000 (€25,000) in the previous calendar year and does not exceed EUR 100,000 (€100,000) in the current calendar year ([§ 19(1) UStG](https://www.gesetze-im-internet.de/ustg_1980/__19.html)). A figure equal to either ceiling is still inside it. If the previous year exceeded EUR 25,000, the exemption is unavailable from 1 January of the current year.
+
+If the previous year did not exceed EUR 25,000, supplies in the current year stay exempt while the EUR 100,000 ceiling is not passed. The supply that takes Gesamtumsatz over EUR 100,000 (€100,000) is taxable in full under the ordinary rules, and so are later supplies in that year. Earlier exempt supplies in that year stay exempt ([UStAE 19.1(2), BMF 18 March 2025](https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Umsatzsteuer/Umsatzsteuer-Anwendungserlass/2025-03-18-sonderregelung-kleinunternehmer.pdf?__blob=publicationFile&v=1)). A business that starts during the year uses EUR 25,000 for that first year, and the supply that crosses it is taxable in full (UStAE 19.1(3)).
+
+Waiver, new vehicles, the EU small-business procedure and the turnover exclusions in § 19(2) are in [de-vat-annual-and-special-schemes](de-vat-annual-and-special-schemes.md).
+
+### EU cross-border B2C distance sales (OSS)
+
+A supplier established in only one Member State keeps the place of an intra-Community distance sale, together with the cross-border B2C telecommunications, broadcasting and electronic services counted with it, in that Member State while the combined consideration did not exceed EUR 10,000 (€10,000) in the previous calendar year and does not exceed EUR 10,000 in the current calendar year ([§ 3c(4) UStG](https://www.gesetze-im-internet.de/ustg_1980/__3c.html)). The supplier can waive that home-state treatment. The waiver binds for at least two calendar years.
+
+Once the current-year total exceeds EUR 10,000, the place of an intra-Community distance sale is the Member State where transport to the customer ends ([§ 3c(1) UStG](https://www.gesetze-im-internet.de/ustg_1980/__3c.html)). Destination-country VAT is then due. A business established in Germany usually declares and pays that VAT through the Union one-stop shop ([§ 18j UStG](https://www.gesetze-im-internet.de/ustg_1980/__18j.html)). Platforms, the non-Union scheme and import IOSS are in [de-vat-annual-and-special-schemes](de-vat-annual-and-special-schemes.md).
 
 ## Ask the client first
 
@@ -205,7 +221,7 @@ expected:
 
 The following topics remain in scope as handoffs. No tax outcome is supplied for them here.
 
-- **Small businesses:** § 19 domestic and EU-wide scheme, turnover definition, start-up/crossing transaction, waiver/binding period, new vehicles and reverse-charge/acquisition filing duties. Check this point with one of our partner accountants.
+- **Small businesses, beyond the § 19 ceilings above:** EU-wide scheme, turnover exclusions, waiver and binding period, new vehicles, and reverse-charge or acquisition filing duties. Check this point with one of our partner accountants.
 - **Other reduced-rate classifications:** Annex 2 food, books/e-publications, water/prepackaging, flowers/plants; dental technicians, cultural admissions, hotels/camping with breakfast/parking/internet packages and passenger transport. Check this point with one of our partner accountants.
 - **Solar:** operator/recipient, building and registered capacity conditions, components/storage, installation, acquisition/import and deduction. Check this point with one of our partner accountants.
 - **Special regimes:** farming/forestry, VAT groups/Organschaft, travel agents, margin schemes, cash accounting and partial exemption. Check this point with one of our partner accountants.
@@ -216,7 +232,7 @@ The following topics remain in scope as handoffs. No tax outcome is supplied for
 - **Goods:** intra-EU exemption and actual VAT ID used, customer/acquisition conditions, ZM accuracy/correction, transport proof, independent evidence classes, arrival confirmation, presumption/rebuttal/fallback and customer-misinformation protection; exports, EU acquisitions, import VAT and new vehicles. Check this point with one of our partner accountants.
 - **Domestic reverse charge:** construction/cleaning customer status, collateral, property transactions, gas/electricity/reseller gates, allowances/certificates, scrap/gold, phones/tablets/consoles/chips, Annex 4 metals, value tests and later price reductions, telecommunications and margin-scheme exclusions. Check this point with one of our partner accountants.
 - **ZM alternatives:** goods/triangular reporting, monthly versus quarterly thresholds and crossing month, annual release/turnover tests and exclusions. Check this point with one of our partner accountants.
-- **EU consumers and OSS:** distance sales and telecom/broadcast/e-services, establishment/combined threshold, waiver and reporting exclusions from the ordinary return. Check this point with one of our partner accountants.
+- **EU consumers and OSS, beyond the EUR 10,000 rule above:** goods classification, multiple establishments, excluded goods, platforms, and reporting lines that leave the ordinary return. Check this point with one of our partner accountants.
 - **Foreign businesses:** registration, competent tax office by country, reverse-charge/OSS exceptions and special input-tax refunds. Check this point with one of our partner accountants.
 - **Annual return:** USt 2 A, reconciliation, ordinary/adviser/early-request deadlines, shorter periods and balance-payment dates. Check this point with one of our partner accountants.
 - **Other sanctions:** discretionary advance-return/special-prepayment late filing, annual-return surcharge/formula/cap/exceptions, annual-assessment interest and fines. Check this point with one of our partner accountants.
@@ -232,6 +248,6 @@ Companions: [annual return and special schemes](de-vat-annual-and-special-scheme
 
 ## Sources
 
-Read on 26 November 2026: the cited operative sections of UStG §§ 12, 13b, 15, 18, 3a, 18a and 18b; UStDV §§ 46–48; AO §§ 108, 224 and 240; BMF restaurant letter of 22 December 2025; and the 2026 USt 1 A, USt 1 E and USt 5 E forms/instructions of 29 December 2025. Principal source texts: [UStG § 18](https://www.gesetze-im-internet.de/ustg_1980/__18.html), [UStG § 12](https://www.gesetze-im-internet.de/ustg_1980/__12.html), [2026 BMF forms and instructions](https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Umsatzsteuer/2025-12-29-vordruckmuster-USt-voranmeldung-2026.pdf?__blob=publicationFile&v=2). Further links are beside the rules above. Existing official captures were reused only for these same German rules and 2026 forms; specialist referrals make no retained tax determination.
+Read on 26 November 2026: the cited operative sections of UStG §§ 12, 13b, 15, 18, 3a, 18a and 18b; UStDV §§ 46–48; AO §§ 108, 224 and 240; BMF restaurant letter of 22 December 2025; and the 2026 USt 1 A, USt 1 E and USt 5 E forms/instructions of 29 December 2025. Read on 4 December 2026: [§ 19 UStG](https://www.gesetze-im-internet.de/ustg_1980/__19.html), [§ 3c UStG](https://www.gesetze-im-internet.de/ustg_1980/__3c.html), [§ 18j UStG](https://www.gesetze-im-internet.de/ustg_1980/__18j.html), and the [BMF letter of 18 March 2025 on UStAE 19.1](https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Umsatzsteuer/Umsatzsteuer-Anwendungserlass/2025-03-18-sonderregelung-kleinunternehmer.pdf?__blob=publicationFile&v=1). Principal source texts: [UStG § 18](https://www.gesetze-im-internet.de/ustg_1980/__18.html), [UStG § 12](https://www.gesetze-im-internet.de/ustg_1980/__12.html), [2026 BMF forms and instructions](https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Umsatzsteuer/2025-12-29-vordruckmuster-USt-voranmeldung-2026.pdf?__blob=publicationFile&v=2). Further links are beside the rules above. Existing official captures were reused only for these same German rules and 2026 forms; specialist referrals make no retained tax determination.
 
 Not yet confirmed: fractional-euro base entry and the missing-fact/specialist applications identified above. They are expressly referred and supply no usable tax outcome here.

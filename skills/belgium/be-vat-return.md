@@ -4,7 +4,7 @@ description: "Prepare the Belgian periodic VAT return for 2026: monthly/quarterl
 version: 2.7
 jurisdiction: BE
 tax_year: 2026
-last_updated: 2026-11-27
+last_updated: 2026-12-04
 depends_on:
   - vat-workflow-base
   - eu-vat-directive
@@ -94,8 +94,8 @@ This Guide prepares ordinary Belgian periodic returns from invoices and records.
 
 ## Deadlines and filing
 
-- **Monthly return** by the 20th of the following month; **quarterly return** by the 25th of the month after the quarter (KB nr. 1 art. 17 §§ 1-2). The VAT is paid by the same date (art. 53 § 1, 3°; FOD Financiën, btw-kalender). Quarterly filers pay no quarterly advances any more (FOD Financiën, btw-kalender).
-- **2026 calendar (FOD Financiën).** Quarterly: Q4 2025 by 26 January 2026, Q1 by 27 April, Q2 by 25 July, Q3 by 25 October, Q4 2026 by 25 January 2027. Monthly: the 20th, except May (22 June 2026), August (21 September 2026) and November (21 December 2026); December 2026 by 20 January 2027.
+- **Monthly return** by the 20th of the following month; **quarterly return** by the 25th of the month after the quarter (KB nr. 1 art. 17 §§ 1-2). The VAT is paid by the same date (art. 53 § 1, 3°; [FOD Financiën, btw-kalender](https://financien.belgium.be/nl/ondernemingen/btw/btw-kalender)). When the monthly 20th falls on a weekend or a public holiday, filing and payment move to the next working day. Quarterly filers pay no quarterly advances any more (FOD Financiën, btw-kalender).
+- **2026 calendar (FOD Financiën).** Quarterly: Q4 2025 by 26 January 2026, Q1 by 27 April, Q2 by 25 July, Q3 by 25 October, Q4 2026 by 25 January 2027. Monthly: the 20th, except May (22 June 2026), August (21 September 2026) and November (21 December 2026); December 2026 by 20 January 2027. For the November 2026 monthly period, 20 December 2026 is a Sunday, so the return and the payment are due on the next working day, Monday 21 December 2026.
 - **No summer extension from 2026.** A return after the legal date is late. As a 2026 transition, no late-filing fine is charged if the June or Q2 2026 return is filed by 10 August 2026, or the July 2026 return by 10 September 2026. Late filing still extends the limitation period by a year, delays the credit to the provision account, and blocks refund requests through the return for the next 6 months (FOD Financiën, periodic return page).
 - **Switching.** A quarterly filer that fails the test moves to monthly at the end of that quarter and notifies it by the 10th of the next month (KB nr. 1 art. 17 § 3).
 - **Corrections.** A material error found before the deadline: file a new return for the same period, which replaces the first. After the deadline: correct in the next return. This material-error procedure excludes errors requiring a corrective document (art. 17 § 4).
