@@ -1,24 +1,22 @@
 ---
 name: gr-company-formation
-description: "Company formation and entity choice in Greece for 2026. Covers the private company (ΙΚΕ, Law 4072/2012), the limited liability company (ΕΠΕ, Law 3190/1955) and the société anonyme (ΑΕ, Law 4548/2018); capital (an ΙΚΕ's capital is set freely and may be zero; EUR 1 minimum for an ΕΠΕ, EUR 25,000 for an ΑΕ), full payment of ΙΚΕ capital and the one-month certificate; formation through the One-Stop Shop (ΥΜΣ) or the online e-ΥΜΣ and GEMI registration under Law 4919/2022; the 2025 fee schedule (EUR 60, or EUR 18 online, plus the EUR 10 GEMI fee and a 0.1% Competition Commission fee for an ΑΕ); founder conditions (an active Greek tax number); the same-day or next-day check; GEMI fines; and the first tax and payroll steps. Trigger phrases: set up a company in Greece, ΙΚΕ, ΑΕ, ΕΠΕ, ΓΕΜΗ, Υπηρεσία Μιας Στάσης, e-ΥΜΣ, minimum capital Greece. Out of scope: company tax (gr-corporate-income-tax), partnerships on single-entry books (gr-partnerships-single-entry), VAT (greece-vat-return), payroll (gr-payroll), e-invoicing (greece-einvoice)."
-version: 0.3
+description: "Choose an IKE, EPE or AE in Greece, screen the 2026 activity codes, select the formation route, calculate fee components and check GEMI obligations."
+version: 0.4
 jurisdiction: GR
 category: international
 tax_year: 2026
-last_updated: 2026-11-16
+last_updated: 2026-12-19
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 tier: 2
 domain: formation
 type: filing-howto
 ---
 
-# Greece company formation and entity choice v0.3
+# Greece company formation and entity choice v0.4
 
 ## Scope
 
-Form an IKE, EPE or AE in Greece, with the legal form, founders, capital/contribution choices, lawful formation route, fees and post-formation handoff made explicit. This is a formation workflow for 2026, not a tax computation or a claim that a special activity licence has been obtained. The source consolidations and unresolved later-law questions are stated below.
-
-Before choosing a route, apply Decision 38164/2025 art. 2: ordinary YMS/e-YMS covers original formations within its scope. It excludes companies formed by merger, division (including partial division or branch spin-off) or conversion; formations requiring administrative permission, including insurance/reinsurance undertakings, credit/financial institutions, credit/mutual-insurance cooperatives, sports AE (PAE/KAE) and entities licensed by the Capital Market Commission; and companies with a main or secondary activity under the pre-authorisation KADs 56.10.11.06, 56.30.10.09, 56.30.10.10, 56.30.10.11, 56.30.10.12, 90.04.10.09 or 93.21.10.01. These activities require the art. 80 Law 3463/2006 establishment pre-approval specified in the decision. Use the applicable transformation or administrative-authorisation formation procedure for an excluded case; ordinary YMS acceptance is not sufficient. [Decision 38164/2025 arts. 2-3](https://gge.mindev.gov.gr/wp-content/uploads/2025/05/ΝΕΑ-ΥΜΣ.pdf).
+Use this Guide for an original Greek private company (ΙΚΕ), limited liability company (ΕΠΕ) or société anonyme (ΑΕ). Start with the eligibility screen even for an online application. The two 2026 changes below affect different steps. Check for any later amendment before using the procedure in 2027.
 
 ## Ask the client first
 
@@ -30,60 +28,70 @@ Before choosing a route, apply Decision 38164/2025 art. 2: ordinary YMS/e-YMS co
 
 ## The method, step by step
 
+### Screen the activity and the formation
+
+Decision 38164/2025 art. 2 excludes mergers, divisions (including partial divisions and branch spin-offs), conversions and formations needing administrative permission. These include insurance and reinsurance undertakings, credit and financial institutions, credit and mutual-insurance cooperatives, sports AE (PAE and KAE) and entities licensed by the Capital Market Commission. Refer them for their own transformation or authorisation procedure.
+
+Check **both primary and secondary activities**. The decision excludes the following activities requiring establishment pre-approval under Law 3463/2006 art. 80. It uses the old codes. AADE A.1003/2026 introduced KAD 2025 on 1 March 2026. Match the activity description as well as the code.
+
+| Activity | Decision code through February 2026 | AADE equivalent from March 2026 |
+|---|---|---|
+| Entertainment tavern meals | 56.10.11.06 | 56110106 |
+| Cabaret or nightclub | 56.30.10.09 | 56300009 |
+| Café with musical entertainment (καφωδείο) | 56.30.10.10 | 56300010 |
+| Music venue (μπουάτ) | 56.30.10.11 | 56300011 |
+| Discotheque | 56.30.10.12 | 56300012 |
+| Concert hall | 90.04.10.09 | 90310102 |
+| Water park | 93.21.10.01 | 93210001 |
+
+Use this mapping to flag a case for review. It does not amend the decision. AADE also pairs 93211002 with 93210002 for amusement parks. Confirm that activity separately with the licensing authority before filing.
 
 ### Entity choice and capital
 
-- **Common entity types overview.** The most common Greek business vehicles are the private company (ΙΚΕ), the limited liability company (ΕΠΕ) and the société anonyme (ΑΕ). The Ministry of Development calls the ΙΚΕ the most widespread company form in Greece and the one most founders choose. Each gains legal personality when it is registered in GEMI, the General Commercial Registry (Γ.Ε.ΜΗ.).  _(Ministry of Development, basic features of companies, https://gge.mindev.gov.gr/tomeas-emporiou/vasika-xaraktiristika-etaireion/)_
-- **Private company (ΙΚΕ, Ιδιωτική Κεφαλαιουχική Εταιρεία).** A commercial company with legal personality. Subject to the personal liability accepted for guarantee contributions under art. 79, only the company is liable for its debts, with its own assets (Law 4072/2012 art. 43(1), (2)). One person can form it, or it can become single-member (art. 43(4)). The name must contain "Ιδιωτική Κεφαλαιουχική Εταιρεία" or "Ι.Κ.Ε.", or "Private Company" / "P.C." in international dealings; a single-member company adds "Μονοπρόσωπη" / "Single Member" (art. 44(2), (3)). It does not need its real seat in Greece (art. 45(3)).  _(Law 4072/2012 arts. 43-120, ministry text updated to 28.4.2023, https://gge.mindev.gov.gr/tomeas-emporiou/δίκαιο-της-ιδιωτικής-κεφαλαιουχικής/)_
-- **ΙΚΕ share capital.** The law sets no minimum. The partners set the capital freely and it may be zero (Law 4072/2012 art. 43(3), as replaced by Law 4155/2013 art. 11(1)). Law 4155/2013 art. 11(2) repealed art. 77(5), the rule that at least one share had to stand for a capital contribution. Partners take shares for capital contributions in cash or in kind (art. 77), non-capital contributions such as work or services (art. 78), or guarantee contributions, meaning personal liability to creditors up to an amount set in the articles (art. 79). Every share, of any kind, has the same nominal value of at least EUR 1 (art. 75(3)). The Ministry of Development's company page states a minimum of EUR 1 of capital, and its consolidated text of Law 4072/2012 still prints the repealed art. 77(5); the law in the Government Gazette allows zero capital.  _(Law 4155/2013 art. 11, ΦΕΚ Α' 120/29.5.2013; Law 4072/2012; Ministry of Development, [ΙΚΕ basic features](https://gge.mindev.gov.gr/tomeas-emporiou/vasika-xaraktiristika-etaireion/%ce%b9%ce%b4%ce%b9%cf%89%cf%84%ce%b9%ce%ba%ce%b7-%ce%ba%ce%b5%cf%86%ce%b1%ce%bb%ce%b1%ce%b9%ce%bf%cf%85%cf%87%ce%b9%ce%ba%ce%b7-%ce%b5%cf%84%ce%b1%ce%b9%cf%81%ce%b5%ce%b9%ce%b1-%ce%b9%ce%ba%ce%b5/))_
-- **ΙΚΕ capital paid in full.** The capital must be paid in full at formation or at a capital increase. Within one month the manager certifies full payment by a deed registered in GEMI. Any unpaid part is cancelled by reducing capital (Law 4072/2012 art. 77(4)). A contribution in kind needs no valuation if the articles value it at no more than EUR 5,000 (art. 77(2)).  _(Law 4072/2012)_
-- **ΙΚΕ website.** Within one month of formation the company must have a website showing the partners' names and addresses, each partner's type of contribution, the manager, the capital and the GEMI number (Law 4072/2012 art. 47(1), (2)).  _(Law 4072/2012)_
-- **Limited liability company (ΕΠΕ, Εταιρεία Περιορισμένης Ευθύνης).** Formed with minimum capital of EUR 1, set freely by the partners, in cash or in kind. Partners have limited liability. Governed by Law 3190/1955. The EUR 4,500 figure in the earlier version of this skill no longer applies.  _(Ministry of Development, [ΕΠΕ basic features](https://gge.mindev.gov.gr/tomeas-emporiou/vasika-xaraktiristika-etaireion/%ce%b5%cf%84%ce%b1%ce%b9%cf%81%ce%b5%ce%b9%ce%b5%cf%83-%cf%80%ce%b5%cf%81%ce%b9%ce%bf%cf%81%ce%b9%cf%83%ce%bc%ce%b5%ce%bd%ce%b7%cf%83-%ce%b5%cf%85%ce%b8%cf%85%ce%bd%ce%b7%cf%83-%ce%b5%cf%80%ce%b5/), https://gge.mindev.gov.gr/tomeas-emporiou/vasika-xaraktiristika-etaireion/)_
-- **Société anonyme (ΑΕ, Ανώνυμη Εταιρεία).** A commercial company for larger ventures, governed by Law 4548/2018. Shareholders have limited liability. It can issue ordinary and preference shares, bonds and other securities.  _(Ministry of Development, [ΑΕ basic features](https://gge.mindev.gov.gr/tomeas-emporiou/vasika-xaraktiristika-etaireion/%ce%b1%ce%bd%cf%89%ce%bd%cf%85%ce%bc%ce%b5%cf%83-%ce%b5%cf%84%ce%b1%ce%b9%cf%81%ce%b5%ce%b9%ce%b5%cf%83-%ce%b1%ce%b5-%ce%b2%ce%b1%cf%83%ce%b9%ce%ba%ce%b1-%cf%87%ce%b1%cf%81%ce%b1%ce%ba/), https://gge.mindev.gov.gr/tomeas-emporiou/vasika-xaraktiristika-etaireion/)_
-- **ΑΕ minimum share capital.** EUR 25,000.  _(Ministry of Development, [ΑΕ basic features](https://gge.mindev.gov.gr/tomeas-emporiou/vasika-xaraktiristika-etaireion/%ce%b1%ce%bd%cf%89%ce%bd%cf%85%ce%bc%ce%b5%cf%83-%ce%b5%cf%84%ce%b1%ce%b9%cf%81%ce%b5%ce%b9%ce%b5%cf%83-%ce%b1%ce%b5-%ce%b2%ce%b1%cf%83%ce%b9%ce%ba%ce%b1-%cf%87%ce%b1%cf%81%ce%b1%ce%ba/))_
-- **Audit.** An ΙΚΕ or ΕΠΕ publishes annual financial statements each year and elects statutory auditors only if it is a medium or large entity. It may choose a voluntary audit.  _(Ministry of Development, ΙΚΕ and [ΕΠΕ basic features](https://gge.mindev.gov.gr/tomeas-emporiou/vasika-xaraktiristika-etaireion/%ce%b5%cf%84%ce%b1%ce%b9%cf%81%ce%b5%ce%b9%ce%b5%cf%83-%cf%80%ce%b5%cf%81%ce%b9%ce%bf%cf%81%ce%b9%cf%83%ce%bc%ce%b5%ce%bd%ce%b7%cf%83-%ce%b5%cf%85%ce%b8%cf%85%ce%bd%ce%b7%cf%83-%ce%b5%cf%80%ce%b5/))_
+The Ministry describes the IKE as the most widespread form. All three forms acquire legal personality on registration in the General Commercial Registry (GEMI). Law 4919/2022 art. 16 also requires general and limited partnerships (ΟΕ and ΕΕ) to register.
 
+**IKE.** One or more individuals or legal persons may form this commercial company. The company answers for its debts with its assets, subject to a partner's direct liability to creditors for a guarantee contribution up to the amount in the articles. Distinguish cash and eligible assets from non-capital commitments such as work or services specified in the articles. Refer guarantee terms and valuation before signature.
+
+- Include “Ιδιωτική Κεφαλαιουχική Εταιρεία” or “Ι.Κ.Ε.” in the name, with “Μονοπρόσωπη” for one member. For international use choose “Private Company” or “P.C.” with “Single Member” where applicable. Publish the sole member's name via GEMI. Identify the municipality of the registered seat in the articles. The real seat can be outside Greece. Assess tax residence separately under [gr-cross-border](gr-cross-border.md).
+- Partners can set capital at zero under Law 4155/2013 art. 11, which also repealed Law 4072/2012 art. 77(5). Disregard that paragraph in the Ministry compilation and the IKE profile's EUR 1 capital floor. Each unit still has the same nominal value of at least EUR 1. Confirm portal acceptance before attempting a zero-capital filing.
+- In-kind capital must be capable of monetary valuation. Article 77 dispenses with appraisal where the contribution value in the articles or increase decision is at most EUR 5,000. Refer any question about eligible assets, valuation rules or transfer formalities.
+- Pay capital in full at formation or increase. Within one month of that event the manager must certify payment by an act registered in GEMI. Reduce capital for a shortfall and cancel the corresponding units.
+- Within one month of formation establish a website and register it with GEMI. The manager must show each partner's full name, address and contribution category, the manager, company name, capital, total guarantee contributions, GEMI number, seat, exact address and any liquidation status. Include the company particulars and website on company forms.
+
+**EPE.** The Ministry profile under Law 3190/1955 describes limited liability, capital set by members in cash or kind and a minimum of EUR 1. Do not use the historical EUR 4,500 figure or apply the IKE zero-capital provision here.
+
+**AE.** Shareholders have limited liability. Allow at least one ordinary share when planning preference shares. Other funding instruments include bonds. The minimum capital is EUR 25,000, fully paid at formation. For an ordinary cash formation, the original Law 4548/2018 arts. 15–16 and 20 provide this checklist. Confirm the current text before relying on payment mechanics.
+
+1. Deposit cash in the company's special account with a credit institution legally operating in Greece or the EEA.
+2. Arrange certification of timely payment or non-payment within the first two months from incorporation. At formation an auditor, audit firm or the board may certify. Attach the bank statement to the report or minutes and check publication.
+3. Refer partial payment above the minimum, non-cash subscriptions, exceptions and later increases separately.
 
 ### Incorporation route, documents, timeline and cost
 
+1. **Select the service.** Decision 38164/2025 art. 3 requires a certified notary One-Stop Shop (YMS) when special provisions require a deed for the activity or transfer of a contribution. Otherwise the IKE must use the [electronic service](https://eyms.businessportal.gr) (e-YMS). For an eligible ordinary AE or EPE consider e-YMS or a chamber YMS irrespective of location. Check special registry competence under art. 3(3)–(4) first.
+2. **Check the founders.** Individuals need legal capacity, an active Greek tax number (AFM) with use neither suspended nor deactivated and TAXISnet credentials or an eIDAS identity. For a third-country national living, intending or required to live in Greece check an appropriate residence permit, card or qualifying proof of an initial or renewal application. Refer protection and other special statuses. Legal persons need active status, commercial registration where they are commercial companies, no bankruptcy or collective creditor proceedings, active AFM and electronic credentials. For a foreign legal person joining as partner or management member without an AFM, arrange issuance through YMS and TAXIS under Law 4919/2022 art. 9(2).
+3. **Prepare the instrument.** Assemble the signed application, articles, identity and representation evidence, registered address, activities, contributions and permits. Use the current template for online filing. Additional clauses must preserve the template terms and comply with mandatory law. Check and reserve the name and distinctive title, collect signatures, pay the applicable fees and retain the receipts.
+4. **Track the checks.** Under art. 9 the YMS checks the file, articles, name and payment on receipt or by the next working day. This is a review deadline. Correct deficiencies within five working days from receipt of the invitation. Failure to respond or remaining non-compliance leads to rejection.
+5. **Collect the results.** Retrieve the digitally signed formation notice and articles, GEMI number and registration code, European identifier (EUID), tax registration and AFM. Complete the TAXIS key procedure and verify chamber registration where applicable and e-EFKA employer registration and number where required. A bank-account request through YMS still needs bank acceptance.
 
+Decision 38164/2025 art. 5 sets the following components for the ordinary cases shown.
 
-For original formations within that scope, companies are formed through a One-Stop Shop (Υπηρεσία Μιας Στάσης, ΥΜΣ) at a chamber of commerce or a certified notary, or fully online through the e-ΥΜΣ at https://eyms.businessportal.gr (Law 4919/2022 arts. 8, 9 and 12).
+| Component | AE, EPE, IKE | OE, EE |
+|---|---|---|
+| Chamber formation base, only where that route is available | EUR 60 | EUR 50 |
+| Online formation component, 30% of base | EUR 18 | EUR 15 |
+| Chamber GEMI registration | EUR 10 | EUR 10 |
+| Name and title check and reservation by the office | EUR 10 | EUR 10 |
+| Each founder beyond ten at a chamber | EUR 3 | EUR 3 |
+| Competition Commission charge, all applicable routes | AE only, 1‰ of share capital | None |
 
-- **Registration body.** GEMI (Γενικό Εμπορικό Μητρώο). Registration is compulsory for the ΑΕ, ΕΠΕ, ΙΚΕ and the general and limited partnerships, among others (Law 4919/2022 art. 16(1)). An ΙΚΕ is formed by its registration in GEMI (Law 4072/2012 art. 52(1)).  _(Law 4919/2022, ministry codification after Law 5164/2024, https://gge.mindev.gov.gr/wp-content/uploads/2024/12/ΚΩΔΙΚΟΠΟΙΗΣΗ-ΝΟΜΟΥ-4919.22-μετά-την-τροπ.-με-Ν.-5164.24-1-2.pdf)_
-- **Founder tax number (ΑΦΜ) and other founder conditions.** Every individual founder must have, at the time of formation: legal capacity; an active Greek tax number (Α.Φ.Μ.) whose use is not suspended; TAXISnet codes or an eIDAS electronic identity; and, for a non-EU national who lives or will live in Greece, a residence permit or proof of a pending application (Joint Ministerial Decision 38164/2025 art. 6(1)). A foreign legal person that joins as partner or board member and has no Greek ΑΦΜ gets one from the ΥΜΣ through TAXIS (Law 4919/2022 art. 9(2)).  _(ΚΥΑ 38164/2025, ΦΕΚ Β' 2639/29.5.2025, https://gge.mindev.gov.gr/wp-content/uploads/2025/05/ΝΕΑ-ΥΜΣ.pdf)_
-- **Formation document.** An ΙΚΕ is formed by a document containing its articles. It must be notarial only if a special law requires it, if assets whose transfer needs a notarial deed are contributed, or if the founders choose it (Law 4072/2012 art. 49(2)). Outside those cases an ΙΚΕ is formed only online (Law 4072/2012 art. 51(α); ΚΥΑ 38164/2025 art. 3(6)). Where a special law requires the notarial form, for the activity or for the transfer of a contributed asset, formation goes through a certified notary acting as ΥΜΣ, whatever the company form (ΚΥΑ 38164/2025 art. 3(5)). Template articles are on the GEMI website, and the ministry publishes templates for the ΑΕ, ΕΠΕ, ΙΚΕ, ΟΕ and ΕΕ; a template cannot be used where a notarial deed is required (Law 4919/2022 art. 13(1), (3), (4)).  _(Law 4072/2012; Law 4919/2022; ΚΥΑ 38164/2025; Ministry of Development, legal framework of the ΥΜΣ, https://gge.mindev.gov.gr/tomeas-emporiou/thesmiko-plaisio-genikes-plirofories/)_
-- **What the ΥΜΣ does in one step.** After its checks the ΥΜΣ system issues the EUID and GEMI number, gives the company a tax number (ΑΦΜ) and enters it in the tax register, provides the TAXIS registration/key procedure under art. 10(3), registers the company with e-EFKA as an employer where needed, registers it with the competent chamber and issues the digitally signed formation certificate. The company then exists and operates lawfully (Law 4919/2022 art. 9(6), (7)). It may then ask a bank of its choice to open an account through the ΥΜΣ system (art. 9(8)).  _(Law 4919/2022)_
-- **Incorporation timeline.** The ΥΜΣ checks the application, the articles, the name and the fee payment on the working day it receives them, or at the latest the next working day (Law 4919/2022 art. 9(4)). If something is missing, the founders have five working days to correct it; otherwise the application is rejected (art. 9(5)). Time to obtain founder tax numbers and residence permits comes on top.  _(Law 4919/2022)_
-- **Incorporation cost.** Set by ΚΥΑ 38164/2025 art. 5 and its Annex I. Lawyer and notary fees are not included (Law 4919/2022 art. 14(2)(α); ΚΥΑ art. 5(4)). The fee is not refunded if formation fails for reasons on the founders' side (Law 4919/2022 art. 14(3)).
-
-| Item | ΑΕ, ΕΠΕ, ΙΚΕ | ΟΕ, ΕΕ (partnerships) | Source |
-|---|---|---|---|
-| Formation fee, ΥΜΣ at a chamber | EUR 60 | EUR 50 | ΚΥΑ 38164/2025 art. 5(2)(α)  [decision](https://gge.mindev.gov.gr/wp-content/uploads/2025/05/ΝΕΑ-ΥΜΣ.pdf) |
-| Formation fee, online e-ΥΜΣ (30% of the chamber fee) | EUR 18 | EUR 15 | ΚΥΑ 38164/2025 art. 5(5)  [decision](https://gge.mindev.gov.gr/wp-content/uploads/2025/05/ΝΕΑ-ΥΜΣ.pdf) |
-| GEMI registration fee | EUR 10 | EUR 10 | ΚΥΑ 38164/2025 art. 5(2)(β)  [decision](https://gge.mindev.gov.gr/wp-content/uploads/2025/05/ΝΕΑ-ΥΜΣ.pdf) |
-| Name and distinctive-title check, where the GEMI office does it | EUR 10 | EUR 10 | ΚΥΑ 38164/2025 art. 5(2)(γ)  [decision](https://gge.mindev.gov.gr/wp-content/uploads/2025/05/ΝΕΑ-ΥΜΣ.pdf) |
-| Each founder above ten (not charged online) | EUR 3 | EUR 3 | ΚΥΑ 38164/2025 art. 5(2)(δ), (5)  [decision](https://gge.mindev.gov.gr/wp-content/uploads/2025/05/ΝΕΑ-ΥΜΣ.pdf) |
-| Competition Commission fee | 1‰ of share capital, ΑΕ only | none | ΚΥΑ 38164/2025 art. 5(6); Annex I  [decision](https://gge.mindev.gov.gr/wp-content/uploads/2025/05/ΝΕΑ-ΥΜΣ.pdf) |
-
-  _(ΚΥΑ 38164/2025; Ministry of Development, Annex I, cost of formation through a chamber ΥΜΣ, https://gge.mindev.gov.gr/wp-content/uploads/2025/06/ΠΑΡΑΡΤΗΜΑ-I-ΚΟΣΤΟΣ-ΣΥΣΤΑΣΗΣ-ΜΕΣΩ-ΥΜΣ.docx)_
-
-So an ΑΕ with EUR 25,000 capital, formed at a chamber ΥΜΣ that also checks the name, pays EUR 60 + 10 + 10 = EUR 80, plus EUR 25 (25,000 x 0.1%) to the Competition Commission: EUR 105 in all. An ΙΚΕ, which is formed online, pays the EUR 18 online formation fee in place of the EUR 60.
-
-
-### Execute the selected route
-
-1. First apply the art. 2 exclusions above. For an eligible ordinary formation, start from the public e-YMS service, https://eyms.businessportal.gr, or the competent certified notary/One-Stop Shop. Choose the legal form and confirm the current template or required notarial instrument. No live submission is part of this skill.
-2. Assemble the legally signed application, articles, founder/manager identification, contribution details, registered address evidence, authorisations and applicable residence documents. Follow the form's actual fields; do not invent current screen labels. Law 4919/2022 art. 9(1) and decision arts. 6-9 govern the documents and checks.
-3. Complete the name check/reservation, signatures and route-specific fee payment. Preserve the application and receipts. Respond to any deficiency notice within the actual statutory cure period above.
-4. After acceptance, retrieve the digitally signed formation notice and articles, GEMI number/EUID, company tax identity, TAXIS activation instructions and employer number where required. Verify these records rather than assuming every interoperability step succeeded. Formation and post-formation tax activation are distinct checks.
-5. Calendar IKE capital certification and company-website publication, then hand the records to the relevant tax, invoicing and payroll owners below. Requesting a bank account after formation is not proof that a bank has opened it.
+The online route excludes the extra founder charge. The name fee also applies if the competent GEMI office must check an online or notarial reservation. Get an itemised quotation for the final online total, including any registration charge. Budget separately for notary and lawyer fees. Under Law 4919/2022 art. 14 the unified fee is retained if formation fails for reasons attributable to founders and refunded for causes attributable to the YMS.
 
 ## Worked cases
 
 ### Chamber formation fee calculation
 
-For an AE with EUR 25,000 capital, formed at a chamber One-Stop Shop that also checks the name, the statutory components are EUR 60 formation, EUR 10 registration, EUR 10 name check and EUR 25 Competition Commission charge, totaling EUR 105. Capital itself is not a fee, and notary/lawyer charges are additional where applicable. For an IKE online, the decision states EUR 18 formation instead of EUR 60; do not assume that this settles every other fee. These are route comparisons, not a recommendation to choose a legal form purely on its fee. [Decision art. 5](https://gge.mindev.gov.gr/wp-content/uploads/2025/05/ΝΕΑ-ΥΜΣ.pdf).
+Assume a qualifying chamber AE, at most ten founders, EUR 25,000 capital and an office name check. The competition fee is EUR 25,000 × 0.001 = EUR 25. Total statutory charges are EUR 60 + 10 + 10 + 25 = EUR 105 before professional fees. For comparison, the online IKE formation component is EUR 60 × 30% = EUR 18.
 
 ```oa-check
 name: Greek AE chamber fees, capital EUR 25,000 and name check
@@ -105,36 +113,48 @@ expected:
 
 ## When to refuse or refer
 
-Use the certified notary route where required. Refer unresolved property valuations, guarantee liability, regulated activities, immigration eligibility and founder identity defects before submission. Do not promise the older practical formation times or an all-in online fee without the current official quotation. An IKE's ability to have its real seat elsewhere does not decide tax residence; use gr-cross-border.
+Stop before filing for unresolved exclusions, identity or immigration issues, including the AFM procedure for a non-resident third-country individual. Law 4072/2012 art. 49 permits a voluntary notarial instrument. Confirm the route with YMS before assuming that choice overrides the electronic IKE requirement. Do not promise completion within the old estimates of one to four weeks or two to three months.
 
 ## Filing and payment
 
+### Annual accounts and GEMI penalties
 
-Greek companies keep statutory accounting records, publish annual financial statements in GEMI, file the corporate income tax return, and meet VAT and payroll obligations.
+Plan annual publication of the financial statements in GEMI. The Ministry profiles describe compulsory election of statutory auditors for medium and large entities and voluntary audit otherwise. Verify size, any special mandate, the applicable accounting framework (including Law 4308/2014) and the entity's approval and publication dates separately.
 
-- **Annual financial statements.** Prepared under the Greek Accounting Standards (Law 4308/2014) and published in GEMI. Failing to file financial statements in GEMI carries a fine of EUR 1,000 to EUR 100,000, set by seriousness, company form and size category (Law 4919/2022 art. 50(1)(ζ)). The fine is halved if it is paid and the breach put right within 30 days of notice; payment also waives the right to challenge that assessment (art. 50(4)). It doubles for a repeat breach within three years and triples for further repeats (art. 50(2)).  _(Law 4919/2022 art. 50, as replaced by Law 5164/2024 art. 55)_
-- **Other GEMI fines.** Not registering in GEMI: EUR 1,000 to EUR 10,000 (Law 4919/2022 art. 50(1)(β)). Late application for a GEMI entry: EUR 100 to EUR 500 (art. 50(1)(δ)). Missing company details on documents and letters: EUR 100 to EUR 500 (art. 50(1)(γ)).  _(Law 4919/2022)_
-- **Annual corporate income tax return.** Prepare form N in myAADE with the accounts and tax adjustments, using [gr-corporate-income-tax](gr-corporate-income-tax.md) for the actual rate, filing window, instalments and annual trade fee. Those former headline figures have one home there.
-- **VAT compliance.** Check registration and the EL-prefixed VAT identity for intra-EU work. Use [greece-vat-return](greece-vat-return.md) for VAT registration, the small-business exemption and the applicable monthly/quarterly rules, rather than inferring a period from incorporation alone.
-- **myDATA e-books.** Revenue, expense and classification data go electronically to AADE's myDATA platform. See greece-einvoice.  _(greece-einvoice)_
-- **Payroll filings.** Check employer registration and hiring through ERGANI II, monthly APD and contribution payments, and payroll income-tax withholding. Use [gr-payroll](gr-payroll.md) and [gr-employee-contributions](gr-employee-contributions.md) for the actual filing and payment calendars.
+Decision 104666/2025 extended specified penalty-free corrections through 31 January 2026. Enforcement under the amended decision began on 2 February 2026. Do not assume another grace period in 2027.
 
+- Law 4919/2022 art. 50 sets ranges of EUR 1,000–10,000 for failure to register, EUR 100–500 for missing prescribed particulars on company documents or letters, EUR 100–500 for a late registration application and EUR 1,000–100,000 for omitted accounts. Check the implementing schedule before calculating a penalty.
+- Decision 46982/2025 art. 10 covers failure to submit required accounts and accompanying reports on time. For a capital company kept by a **chamber** GEMI office, the base amounts are EUR 10,000 (large), EUR 5,000 (medium), EUR 2,500 (small) and EUR 1,000 (very small). Use a separate table for the General Secretariat registry. This provision excludes opening and closing liquidation balance sheets and interim accounts.
+- For the same violation within three years from notification of the penalty decision the amount doubles, then triples for further recurrence in that window. Request correction of an error before GEMI finds it to qualify for the art. 13(5) exception.
+- Monitor the registry inbox and registered email. After an unanswered preliminary request, allow 15 days from receipt of the electronic violation notice to make documented electronic submissions. If electronic service of the penalty act fails, check service at the seat or establishment.
+- Before accepting a reduction, consider appeal rights. Paying and simultaneously registering, amending or deleting the relevant entry within 30 days of notification of the penalty decision halves the fine and waives challenge. If GEMI finds the correction deficient, respond to its request within 15 days. A missed deadline or still defective submission can lead to AADE collection.
+
+### Other handoffs to check before trading
+
+- Confirm licences and beneficial-owner obligations separately. For form N in myAADE, tax adjustments, deadlines, instalments and any trade fee consult [gr-corporate-income-tax](gr-corporate-income-tax.md).
+- Check VAT registration, the EL-prefixed intra-EU identity, exemptions and filing frequency under [greece-vat-return](greece-vat-return.md). Check myDATA revenue, expenses and classification in [greece-einvoice](greece-einvoice.md).
+- Verify hiring through ERGANI II, monthly APD applicability, contributions and withholding with [gr-payroll](gr-payroll.md) and [gr-employee-contributions](gr-employee-contributions.md).
 
 ## Completion checklist
 
-Keep the signed formation instruments, registry notice/EUID, tax/employer registrations, payment receipts, actual outstanding deficiency notices, capital-payment certification and a named owner for each ongoing filing. Tax rates, trade fees and return dates previously repeated here are now handed to their existing owners, not dropped from the workflow.
+Retain signed instruments, the registry notice and identifiers, fee and capital evidence, tax and employer confirmations and the actual filing outcome. Assign responsibility for the website, capital certificate, annual accounts and tax calendar. Resolve the outstanding checks before relying on any route or date outside the cited scope.
 
 ## Sources
 
-| Source and actual scope read | URL | Read on |
+| Source and scope read | URL | Read on |
 |---|---|---|
-|Law 4072/2012, arts. 43-120 (ΙΚΕ), Ministry of Development text updated to 28.4.2023: arts. 43, 44, 45, 47, 49, 51, 52, 75, 77, 78, 79; Read for arts. 43-52, 75 and 77-79, including zero capital, guarantee liability, website, notarial exception and capital certification; ministry text remains a 2023 consolidation, not claimed fully current | https://gge.mindev.gov.gr/tomeas-emporiou/δίκαιο-της-ιδιωτικής-κεφαλαιουχικής/ | 2026-11-16 |
-|Law 4919/2022 (One-Stop Shops and GEMI), ministry codification after Law 5164/2024: arts. 8, 9, 12, 13, 14, 16, 50; Read for arts. 8-16 and 50, formation/identity steps, response/cure periods, registration and statutory fine ranges; consolidation through 5164/2024 | https://gge.mindev.gov.gr/wp-content/uploads/2024/12/ΚΩΔΙΚΟΠΟΙΗΣΗ-ΝΟΜΟΥ-4919.22-μετά-την-τροπ.-με-Ν.-5164.24-1-2.pdf | 2026-11-16 |
-|Joint Ministerial Decision 38164/2025, ΦΕΚ Β' 2639/29.5.2025 (formation through ΥΜΣ and e-ΥΜΣ): arts. 3, 5, 6; Read for arts. 2-8 and selected completion provisions, permitted routes, fees and founder/document conditions | https://gge.mindev.gov.gr/wp-content/uploads/2025/05/ΝΕΑ-ΥΜΣ.pdf | 2026-11-16 |
-|Ministry of Development, legal framework of the ΥΜΣ (template articles); Read for template articles and linked formation decisions only | https://gge.mindev.gov.gr/tomeas-emporiou/thesmiko-plaisio-genikes-plirofories/ | 2026-11-16 |
-| Original Greek Government Gazette, Law 4155/2013 art. 11, official WIPO-hosted copy: read for zero capital and repeal of art. 77(5), which the ministry compilation still prints | https://wipolex-res.wipo.int/edocs/lexdocs/laws/el/gr/gr315el.pdf | 2026-11-16 |
-| Ministry EPE detail: read for limited liability, minimum capital and annual accounts/audit scope | https://gge.mindev.gov.gr/tomeas-emporiou/vasika-xaraktiristika-etaireion/%ce%b5%cf%84%ce%b1%ce%b9%cf%81%ce%b5%ce%b9%ce%b5%cf%83-%cf%80%ce%b5%cf%81%ce%b9%ce%bf%cf%81%ce%b9%cf%83%ce%bc%ce%b5%ce%bd%ce%b7%cf%83-%ce%b5%cf%85%ce%b8%cf%85%ce%bd%ce%b7%cf%83-%ce%b5%cf%80%ce%b5/ | 2026-11-16 |
-| Ministry AE detail: read for legal personality, minimum capital, share/securities choices and annual accounts/audit scope | https://gge.mindev.gov.gr/tomeas-emporiou/vasika-xaraktiristika-etaireion/%ce%b1%ce%bd%cf%89%ce%bd%cf%85%ce%bc%ce%b5%cf%83-%ce%b5%cf%84%ce%b1%ce%b9%cf%81%ce%b5%ce%b9%ce%b5%cf%83-%ce%b1%ce%b5-%ce%b2%ce%b1%cf%83%ce%b9%ce%ba%ce%b1-%cf%87%ce%b1%cf%81%ce%b1%ce%ba/ | 2026-11-16 |
-| Ministry IKE detail: read for popularity and annual accounts/audit scope; its minimum-capital assertion conflicts with the ministry law text, so art. 43(3) controls | https://gge.mindev.gov.gr/tomeas-emporiou/vasika-xaraktiristika-etaireion/%ce%b9%ce%b4%ce%b9%cf%89%cf%84%ce%b9%ce%ba%ce%b7-%ce%ba%ce%b5%cf%86%ce%b1%ce%bb%ce%b1%ce%b9%ce%bf%cf%85%cf%87%ce%b9%ce%ba%ce%b7-%ce%b5%cf%84%ce%b1%ce%b9%cf%81%ce%b5%ce%b9%ce%b1-%ce%b9%ce%ba%ce%b5/ | 2026-11-16 |
+| Ministry text of Law 4072/2012, arts. 43–45, 47, 49–52 and 75–79 (2023 text, see amendment below) | https://gge.mindev.gov.gr/tomeas-emporiou/%CE%B4%CE%AF%CE%BA%CE%B1%CE%B9%CE%BF-%CF%84%CE%B7%CF%82-%CE%B9%CE%B4%CE%B9%CF%89%CF%84%CE%B9%CE%BA%CE%AE%CF%82-%CE%BA%CE%B5%CF%86%CE%B1%CE%BB%CE%B1%CE%B9%CE%BF%CF%85%CF%87%CE%B9%CE%BA%CE%AE%CF%82/ | 2026-12-19 |
+| Law 4919/2022, arts. 8–16 and 50 (Ministry codification through 5164/2024) | https://gge.mindev.gov.gr/wp-content/uploads/2024/12/%CE%9A%CE%A9%CE%94%CE%99%CE%9A%CE%9F%CE%A0%CE%9F%CE%99%CE%97%CE%A3%CE%97-%CE%9D%CE%9F%CE%9C%CE%9F%CE%A5-4919.22-%CE%BC%CE%B5%CF%84%CE%AC-%CF%84%CE%B7%CE%BD-%CF%84%CF%81%CE%BF%CF%80.-%CE%BC%CE%B5-%CE%9D.-5164.24-1-2.pdf | 2026-12-19 |
+| Decision 38164/2025, arts. 2–6, Gazette B 2639 | https://gge.mindev.gov.gr/wp-content/uploads/2025/05/%CE%9D%CE%95%CE%91-%CE%A5%CE%9C%CE%A3.pdf | 2026-12-19 |
+| Ministry one-stop framework, Law 4919/2022 arts. 8–14 | https://gge.mindev.gov.gr/tomeas-emporiou/thesmiko-plaisio-genikes-plirofories/ | 2026-12-19 |
+| Law 4155/2013 art. 11, Gazette A 120 | https://api.et.gr/apiFEK/1/2013/120/pdf | 2026-12-19 |
+| Ministry EPE profile, capital, liability and audit | https://gge.mindev.gov.gr/tomeas-emporiou/vasika-xaraktiristika-etaireion/%ce%b5%cf%84%ce%b1%ce%b9%cf%81%ce%b5%ce%b9%ce%b5%cf%83-%cf%80%ce%b5%cf%81%ce%b9%ce%bf%cf%81%ce%b9%cf%83%ce%bc%ce%b5%ce%bd%ce%b7%cf%83-%ce%b5%cf%85%ce%b8%cf%85%ce%bd%ce%b7%cf%83-%ce%b5%cf%80%ce%b5/ | 2026-12-19 |
+| Ministry AE profile, securities, capital and audit | https://gge.mindev.gov.gr/tomeas-emporiou/vasika-xaraktiristika-etaireion/%ce%b1%ce%bd%cf%89%ce%bd%cf%85%ce%bc%ce%b5%cf%83-%ce%b5%cf%84%ce%b1%ce%b9%cf%81%ce%b5%ce%b9%ce%b5%cf%83-%ce%b1%ce%b5-%ce%b2%ce%b1%cf%83%ce%b9%ce%ba%ce%b1-%cf%87%ce%b1%cf%81%ce%b1%ce%ba/ | 2026-12-19 |
+| Ministry IKE profile, prevalence and audit only | https://gge.mindev.gov.gr/tomeas-emporiou/vasika-xaraktiristika-etaireion/%ce%b9%ce%b4%ce%b9%cf%89%cf%84%ce%b9%ce%ba%ce%b7-%ce%ba%ce%b5%cf%86%ce%b1%ce%bb%ce%b1%ce%b9%ce%bf%cf%85%cf%87%ce%b9%ce%ba%ce%b7-%ce%b5%cf%84%ce%b1%ce%b9%cf%81%ce%b5%ce%b9%ce%b1-%ce%b9%ce%ba%ce%b5/ | 2026-12-19 |
+| Decision 46982/2025, arts. 10 and 12–15, Gazette B 3542 | https://api.et.gr/apiFEK/2/2025/3542/pdf | 2026-12-19 |
+| Decision 104666/2025 amending art. 20, Gazette B 7204 | https://api.et.gr/apiFEK/2/2025/7204/pdf | 2026-12-19 |
+| Law 4548/2018, arts. 15–16 and 20, original Gazette A 104 | https://api.et.gr/apiFEK/1/2018/104/pdf | 2026-12-19 |
+| AADE A.1003/2026, arts. 1–2, activity code change | https://www.aade.gr/sites/default/files/2026-02/A_1003_2026_ada.pdf | 2026-12-19 |
+| AADE registry procedures, May 2026, PDF p. 27, code pairs only | https://www.aade.gr/sites/default/files/2026-06/odigos_diadikas_Mitrwou-may2026.pdf | 2026-12-19 |
 
-Not yet confirmed: the full current AE capital-payment rules under Law 4548/2018 and later amendments; the online route's final total including any separate GEMI/name charges; amendments to IKE law after the ministry's 2023 text and to the GEMI law after its 2024 codification, including current fine-implementation decisions; the exact process for a non-resident non-EU individual to obtain an AFM; the older unsupported practical timelines of 1 to 4 weeks or 2 to 3 months; the current company-specific annual-account approval/publication dates and size thresholds; actual notary/lawyer charges. The old EUR 4,500 EPE capital figure is obsolete; the ministry currently states EUR 1. Formation does not itself discharge activity-licence, beneficial-owner or sector-specific requirements.
+Not yet confirmed for reliance are any later amendments beyond the cited texts, a separate 2027 change, sector permissions, the voluntary notarial route for an IKE, zero-capital portal handling, actual online totals and professional fees, non-resident AFM procedure, current AE payment exceptions, size classifications and company-specific accounts dates. Verify each relevant issue before filing.
