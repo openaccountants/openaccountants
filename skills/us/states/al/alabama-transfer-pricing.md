@@ -14,7 +14,7 @@ domain: transfer-pricing
 type: situation-rules
 tax_year: 2026
 tier: 2
-last_updated: 2026-11-13
+last_updated: 2026-12-21
 version: 0.4
 verified_by: pending
 review_status: pending_review
@@ -26,48 +26,65 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 
 # Alabama transfer pricing and related-party arrangements
 
-> **Source-cited draft.** Built from the ALDOR Corporate Income Tax page and Due Dates page, read 2026-11-13. The Alabama statutes on related-party expense addbacks and consolidated returns were not read, so their mechanics are on the Not yet confirmed line. No accountant has reviewed it.
+> **Source-cited draft.** For a corporate group, identify the Alabama filer, separate the components of each charge and trace them to the recipient before modelling a saving. The 2025 instructions below are historical filing references. Confirm the final 2026 forms before filing.
 
 ## Who this applies to
 
-- Alabama corporate taxpayers that pay or receive intercompany charges (management fees, royalties, interest, purchases) with affiliates, especially affiliates outside Alabama.
-- Affiliated groups weighing the Alabama consolidated return, which is filed on Form 20C-C (ALDOR Due Dates page).
+- Alabama corporate taxpayers paying or receiving management fees, royalties, interest or purchase prices involving affiliates, including out-of-state affiliates.
+- Groups deciding whether to elect consolidated filing. An Alabama consolidated return still starts with separate Alabama computations.
 
 ## Rates, bands and thresholds
 
 | Item | Rule or amount | Tax year | Source |
 |---|---|---|---|
-| Corporate rate | 6.5% of annual net income, with a deduction for federal income tax paid or accrued | 2026 | [ALDOR Corporate Income Tax page](https://revenue.alabama.gov/taxes-fees/corporate-income-tax/) |
-| Apportionment | Single sales factor, tax years beginning on or after January 1, 2021 | 2026 | [ALDOR Corporate Income Tax page](https://revenue.alabama.gov/taxes-fees/corporate-income-tax/) |
-| Consolidated return | Form 20C-C, due on the Form 20C dates (May 15 for calendar years) | 2026 | [ALDOR Due Dates page](https://www.revenue.alabama.gov/individual-corporate/due-dates/) |
+| Corporate rate | 6.5% of annual net income. Deduct only eligible federal income tax attributable to Alabama. | 2026 | [ALDOR Corporate Income Tax](https://www.revenue.alabama.gov/tax-types/corporate-income-tax/), [Rule 810-3-35-.01](https://www.revenue.alabama.gov/wp-content/uploads/2021/12/810-3-35-.01.pdf) |
+| Apportionment | Single sales factor for tax years beginning on or after January 1, 2021. Confirm the sales numerator for each filer. | 2026 | [ALDOR Corporate Income Tax](https://www.revenue.alabama.gov/tax-types/corporate-income-tax/) |
+| Consolidated return | Form 20C-C. For a regular calendar-year Form 1120 group, the normal May 15 filing date moves to the following business day when it falls on a weekend or state holiday. | 2026 return filed in 2027 | [Due dates](https://www.revenue.alabama.gov/individual-corporate/due-dates/), [ALDOR corporate FAQ, due date](https://www.revenue.alabama.gov/faqs/does-alabama-provide-for-a-federal-income-tax-deduction/) |
 
 ## The taxable base
 
-- Federal taxable income is the starting point, so federal transfer-pricing results (including IRS section 482 adjustments) carry into Alabama net income.
-- Alabama then allows a deduction for federal income tax paid or accrued (ALDOR Corporate Income Tax page). A federal adjustment that raises federal tax therefore raises the Alabama deduction too, so the Alabama increase is the adjustment less the extra federal tax.
-- An intercompany charge paid by an Alabama-apportioning company to an affiliate with no Alabama sales lowers the payer's base; the Alabama tax effect is the charge times the payer's sales factor times 6.5%. This is the exposure Alabama's related-party addback rules and the consolidated election address; their mechanics are on the Not yet confirmed line.
+Start with federal taxable income and reconcile Alabama adjustments. The [2025 Form 20C instructions, page 3, line 1 and page 4, Schedule A](https://www.revenue.alabama.gov/wp-content/uploads/2026/01/25f20cinstr.pdf) illustrate that sequence. For an IRS section 482 adjustment, trace the actual federal change into that computation. Recompute the Alabama deduction separately.
+
+**Federal income tax.** [Rule 810-3-35-.01(1)–(3)](https://www.revenue.alabama.gov/wp-content/uploads/2021/12/810-3-35-.01.pdf) and [ALDOR’s deduction FAQ](https://www.revenue.alabama.gov/faqs/does-alabama-provide-for-a-federal-income-tax-deduction/) require the net liability after credits. A cash-basis taxpayer deducts eligible tax in the year paid. For an accrual taxpayer use the year imposed for uncontested tax that is subsequently paid. Contested tax must also be accrued and subsequently paid. Deduct it when the liability becomes fixed and certain, no later than the date of actual payment.
+
+For a separate federal filer on the accrual basis operating across states, apply the ratio of Alabama allocated and apportioned income to total income computed under Alabama law. An Alabama loss yields no deduction. For an accrual-basis member of a federal consolidated group, allocate ordinary consolidated tax among members with positive separate federal taxable income in proportion to those positive incomes, then determine the Alabama share. No federal tax is apportioned when consolidated tax liability is zero or the group has a net operating loss. Check the separate minimum-tax and credit rules and any exceptional ratio before relying on a calculation. The deduction need not change dollar for dollar with the federal assessment.
+
+**Related-party addback.** Under [Rule 810-3-35-.02(1) and (3)(c)–(d)](https://www.revenue.alabama.gov/wp-content/uploads/2021/12/810-3-35-.02.pdf), add back otherwise deductible related-member interest and intangible costs, direct or indirect, unless an exception applies. Related members include corporations on the same federal consolidated return. Check disregarded entities and partnerships separately, including whether a majority of their income enters the taxpayer’s federal return. Trace royalties or financing costs embedded in purchases or services. A management-fee label alone does not establish a deduction or an addback.
+
+Test the following routes under [paragraphs (2) and (3)](https://www.revenue.alabama.gov/wp-content/uploads/2021/12/810-3-35-.02.pdf). For the first three, substantiate the exception to the Department’s satisfaction in the prescribed written attachment to the return. The [2025 Schedule AB instructions](https://www.revenue.alabama.gov/wp-content/uploads/2026/01/25f20cschabinstr.pdf) require separate recipient reporting.
+
+- **Taxed income.** Check the same-year net income tax in Alabama, another US state or a foreign treaty country where the recipient is treaty-resident. Count only the amount included after allocation and apportionment. Exclude amounts offset or eliminated on a combined or consolidated return that includes the payer.
+- **Purpose and activities.** Show both that avoiding Alabama tax was not a principal purpose and that the recipient was not primarily engaged in the specified intangible activities or related financing. Count the acquisition, use, licensing, maintenance, management, ownership, sale, exchange or other disposition of intangible property. If receipts from these activities or from financing related entities strictly exceed receipts from every other readily identifiable category, the exception fails. This can happen even below half of total receipts. For an indirect payment, test each recipient separately. If either the direct or indirect related member meets this test, the exception fails.
+- **Unreasonableness.** Establish that the resulting liability bears no fair relation to Alabama presence, or trace corresponding payments through to unrelated parties. If corresponding third-party payments are less than total related receipts, first prorate by the fraction paid through. In paragraph (3)(h), example 1, $200 paid out of $400 received leaves $50 of the taxpayer’s $100 payment eligible before further limits. Disallow excess over the third-party rate. Use weighted rates for multiple lending or licensing arrangements. For interest, also exclude expense on debt above the federal group’s unrelated third-party debt-to-assets percentage. Combine applicable limits. Do not treat the whole related charge as eligible without that work.
+- **Agreed alternative.** Obtain a written agreement with the Commissioner. Paragraph (3)(i) calls for a written request describing the facts and proposed terms at least ten weeks before filing. If that timing cannot be met, pay in full and request a refund in the application.
 
 ## Deadlines and filing
 
-- The consolidated return follows the corporate return calendar: May 15 for calendar-year groups, with the federal Form 7004 attached when extended (ALDOR Due Dates page; see `al-corporate-income-tax`).
+**Consolidated election.** [ALDOR’s consolidated filing rules](https://www.revenue.alabama.gov/individual-corporate/corporate-income-consolidated-filing/) require an affiliated group under IRC §1504 filing a consolidated federal return for the same year. Only Alabama nexus companies enter the state return. Compute each member’s Alabama taxable income separately and then combine those amounts. File Form 20C-CRE by the first election year’s return deadline including extensions. The election binds for 120 consecutive months. The consolidated filing fee is capped at $25,000 and due by the extended return deadline. [E-file the 20C-C and each 20C pro forma separately](https://www.revenue.alabama.gov/individual-corporate/tips-for-successfully-filing-an-alabama-20cc-and-20c-proforma/), include the full federal return with schedules and attachments, and check for a submission ID for each transmission.
+
+**Calendar 2026, ordinary Form 1120 group.** Pay by April 15, 2027. The extra filing month under Act 2022-53 does not extend payment. May 15, 2027 falls on Saturday, so the unextended Alabama filing date is Monday, May 17, 2027 under the [business-day rule](https://www.revenue.alabama.gov/faqs/does-alabama-provide-for-a-federal-income-tax-deduction/) and [2027 state holiday schedule](https://personnel.alabama.gov/state-holidays/). File one month after the applicable federal deadline including extensions. If federally extended, submit Form 7004 with Form 20C or 20C-C. For other periods and federal forms check the [due-date table](https://www.revenue.alabama.gov/individual-corporate/due-dates/) and `al-corporate-income-tax`.
+
+**IRS audit changes.** Under [Rule 810-3-40-.01(4)](https://www.revenue.alabama.gov/wp-content/uploads/2021/12/810-3-40-.01.pdf) and [ALDOR’s audit instructions](https://www.revenue.alabama.gov/faqs/what-are-the-reporting-requirements-as-the-result-of-an-irs-audit/), file an amended Form 20C for each affected tax period, showing additional tax or refund. Include the complete revenue agent’s report including applicable Forms 4549-A, 4549-B and 870, the original 20C and the federal 1120 as originally filed and/or amended. Consolidated groups also supply company-level IRS adjustments, Form 851, each company’s income statement spread and the consolidated federal 1120 as originally filed and/or amended.
+
+Request an audit refund within one year of final IRS determination. ALDOR describes a separate one-year period after notification for its additional assessment. Neither period establishes the taxpayer’s general reporting deadline here.
 
 ## Penalties and interest
 
-- No Alabama transfer-pricing documentation penalty was found on the pages read; exposure would run through the ordinary underpayment penalty and interest (percentages on the Not yet confirmed line).
-- Common failure modes: (1) charging an out-of-state affiliate a management fee or royalty with no support, then finding it added back; (2) forgetting that a federal section 482 adjustment also changes the Alabama federal-tax deduction; (3) applying a pre-2021 three-factor fraction to the payer.
+[Rule 810-3-40-.01(5)](https://www.revenue.alabama.gov/wp-content/uploads/2021/12/810-3-40-.01.pdf) specifies a 5% negligence penalty for failure to comply substantially with paragraph (4). The [2025 Form 20C instructions, line 21c](https://www.revenue.alabama.gov/wp-content/uploads/2026/01/25f20cinstr.pdf) describe late filing after extensions at the greater of 10% of tax due or $50, and late payment from the original due date at 1% per month or fraction, up to 25%. Check interest and estimate exposure separately. Do not use the historical schedule as a verified 2026 penalty calculation.
+
+Common errors include treating an invoice as sufficient support, overlooking the deduction recomputation and applying the old three-factor method.
 
 ## Cross-border points
 
-- Interstate only: Alabama's related-party surface is the single-sales-factor base of each company, the consolidated return and the addback rules (see `alabama-cross-border`).
-- No Alabama counterpart to OECD-style transfer-pricing documentation was found on the pages read.
+Check the recipient’s actual tax treatment and the payer’s Alabama sales independently. A recipient outside Alabama can still be a related member. For foreign income, test the treaty and residence conditions above before claiming the taxed-income exception. See `alabama-cross-border`.
 
 ## Worked examples
 
-Client facts in these examples are hypothetical. Only the 6.5% rate, the federal-tax deduction and the single sales factor from the table above are used. The examples ignore the federal-tax deduction where they say so, to isolate one effect.
+Both examples use hypothetical inputs. They isolate one effect each.
 
 **Example 1: management fee paid to an out-of-state affiliate**
 
-OpCo has $900,000 of income before an intercompany fee, Alabama sales of $900,000 and total sales of $2,000,000. It pays a $200,000 management fee to MgmtCo, which has no Alabama sales. Ignoring the federal-tax deduction:
+OpCo has $900,000 of income before an intercompany fee, Alabama sales of $900,000 and total sales of $2,000,000. It pays a $200,000 management fee to MgmtCo, which has no Alabama sales. Assume a fully deductible service fee with no embedded addback, unchanged sourcing and wholly apportionable income. Ignore the federal-tax deduction. The $5,850 reduction is for OpCo alone. A full addback would eliminate that reduction.
 
 ```oa-check
 name: AL tax effect of an intercompany fee
@@ -91,7 +108,7 @@ expected:
 
 **Example 2: federal transfer-pricing adjustment flowing into Alabama**
 
-The IRS adjusts an all-Alabama corporation's income up by $100,000, which raises its federal income tax by $21,000. Alabama allows the extra federal tax as a deduction:
+The IRS adjusts an all-Alabama corporation’s income up by $100,000, raising its federal income tax by $21,000. Assume a separate accrual-basis filer with an uncontested increase subsequently paid, fully attributable to Alabama and deductible in that period. Assume the full adjustment reaches Alabama before that deduction, with no other changes. The increase in Alabama taxable income is $79,000 and the extra state tax is $5,135.
 
 ```oa-check
 name: AL effect of a federal TP adjustment
@@ -110,19 +127,29 @@ expected:
 
 ## Ask the client first
 
-- Which intercompany charges cross into or out of the Alabama filer, and is each supported by a benefit study or agreement?
-- Does the group file an Alabama consolidated return (Form 20C-C), or should it?
-- Any open federal section 482 adjustments that will change both Alabama income and the federal-tax deduction?
-- Does every member's sales-factor numerator use market (delivery) sourcing?
+- Which charges cross into or out of each Alabama filer? Obtain agreements, benefit studies, invoices and recipient records.
+- Does the group file Form 20C-C, and when did any binding election start?
+- Did a section 482 adjustment change both taxable income and deductible federal tax?
+- What sales enter each Alabama numerator? Check delivery and market sourcing for the particular receipts.
 
 ## Sources
 
 | # | Source | URL | Read on |
 |---|---|---|---|
-| 1 | ALDOR Corporate Income Tax page, read for single sales factor from tax years beginning 2021, 6.5% rate, federal-tax deduction | https://revenue.alabama.gov/taxes-fees/corporate-income-tax/ | 2026-11-13 |
-| 2 | ALDOR Due Dates page, read for Form 20C and 20C-C due dates, Form 7004 | https://www.revenue.alabama.gov/individual-corporate/due-dates/ | 2026-11-13 |
+| 1 | ALDOR corporate income tax, read for rate and single sales factor commencement | https://www.revenue.alabama.gov/tax-types/corporate-income-tax/ | 2026-12-21 |
+| 2 | ALDOR due dates, read for C corporation calendar deadlines, payment and Form 7004 | https://www.revenue.alabama.gov/individual-corporate/due-dates/ | 2026-12-21 |
+| 3 | ALDOR federal deduction and corporate due-date FAQs, read for net liability, allocation, original due date and weekend rollover | https://www.revenue.alabama.gov/faqs/does-alabama-provide-for-a-federal-income-tax-deduction/ | 2026-12-21 |
+| 4 | ALDOR consolidated filing, read for eligible group, nexus, computation, binding period and fee | https://www.revenue.alabama.gov/individual-corporate/corporate-income-consolidated-filing/ | 2026-12-21 |
+| 5 | ALDOR electronic filing tips, read for separate submissions and federal attachments | https://www.revenue.alabama.gov/individual-corporate/tips-for-successfully-filing-an-alabama-20cc-and-20c-proforma/ | 2026-12-21 |
+| 6 | Rule 810-3-35-.02, addbacks, read for paragraphs (1)–(3), embedded payments, exceptions and examples | https://www.revenue.alabama.gov/wp-content/uploads/2021/12/810-3-35-.02.pdf | 2026-12-21 |
+| 7 | Schedule AB instructions, 2025, read for general instruction 1 on separate recipients | https://www.revenue.alabama.gov/wp-content/uploads/2026/01/25f20cschabinstr.pdf | 2026-12-21 |
+| 8 | Form 20C instructions, 2025, read for pages 3–4, federal starting point, Schedule A and historical penalties | https://www.revenue.alabama.gov/wp-content/uploads/2026/01/25f20cinstr.pdf | 2026-12-21 |
+| 9 | ALDOR audit reporting FAQ, read for RAR package, group attachments, refund and assessment periods | https://www.revenue.alabama.gov/faqs/what-are-the-reporting-requirements-as-the-result-of-an-irs-audit/ | 2026-12-21 |
+| 10 | Rule 810-3-35-.01, federal tax, read for paragraphs (1)–(3), timing, loss and allocation rules | https://www.revenue.alabama.gov/wp-content/uploads/2021/12/810-3-35-.01.pdf | 2026-12-21 |
+| 11 | Rule 810-3-40-.01, reporting, read for paragraphs (4) and (5), amended returns and negligence | https://www.revenue.alabama.gov/wp-content/uploads/2021/12/810-3-40-.01.pdf | 2026-12-21 |
+| 12 | State Personnel Department holiday calendar, read for 2027 state closures around the April and May deadlines | https://personnel.alabama.gov/state-holidays/ | 2026-12-21 |
 
-Not yet confirmed: Alabama's related-party addback of intercompany interest and intangible expenses and its exceptions (an earlier draft said "none found", which is not established); the consolidated-return eligibility and election rules and whether an election binds later years; whether Alabama requires combined unitary reporting in any case (an earlier draft cited §40-18-50 and ownership thresholds of more than 50% and 80% without a source); the water's-edge treatment of foreign affiliates; the statutory window for reporting federal audit changes; the corporate penalty percentages.
+Not yet confirmed for use here: any compulsory unitary combination, separate ownership tests or water’s-edge treatment of foreign affiliates, transaction-specific sourcing, a general deadline for reporting federal changes, a separate transfer-pricing documentation regime or penalty, current interest amounts and final 2026 form fields and late-filing or late-payment computations. Check this point with one of our partner accountants.
 
 <!-- openaccountants-cta-block -->
 
