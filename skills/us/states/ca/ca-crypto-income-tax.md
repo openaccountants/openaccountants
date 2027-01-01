@@ -8,18 +8,19 @@ description: >
   is no lower California rate for capital gains, so crypto gains are taxed at
   the ordinary rates of 1% to 12.3% plus the 1% Behavioral Health Services Tax
   on taxable income over $1,000,000, California basis and Schedule D (540), and
-  the largest difference, the personal theft loss deduction that California
-  allows for scam losses with no profit motive (romance and kidnapping scams),
-  which federal law disallows. Moving out of
+  the possible personal theft-loss difference for scams with no profit motive
+  (romance and kidnapping scams). Actual loss qualification, deduction amounts
+  and current-year form mappings remain held where not established; a scam
+  label or missing adjustment instruction does not prove a deduction. Moving out of
   California and nonresident sourcing are pointers to
   ca-residency-leaving-california. Trigger on "California crypto tax",
   "bitcoin California", "crypto Form 540", "crypto scam California deduction",
   "pig butchering California", "romance scam theft loss California",
   "Schedule CA crypto", or "crypto gain over $1 million California".
-version: 1.0
+version: 1.1
 jurisdiction: US-CA
 tax_year: 2026
-last_updated: 2026-12-04
+last_updated: 2026-12-11
 category: crypto
 reviewed_by: "Raz Gasparyan"
 reviewed_on: 2026-12-04
@@ -41,41 +42,21 @@ type: situation-rules
 > [Circular 230 §10.37](https://www.ecfr.gov/current/title-31/subtitle-A/part-10/subpart-B/section-10.37),
 > written advice must consider the taxpayer's actual facts.
 
+**Current-use boundary, December 11, 2026.** The source/read/reviewer record above is historical and preserved, not a new attestation. This Guide supplies the bounded California resident-return reconciliation below. A completed federal result and the actual California legal treatment must be established separately; silence in a dated instruction does not establish conformity. Actual 2026 fields, loss classification, deduction amounts and unproved limitations remain NON-USABLE where held below. Do not file a draft or substitute a 2025 map for an unverified 2026 field.
+
 ## Scope
 
 This skill is for a California resident individual filing Form 540 who buys,
 sells, swaps, spends, stakes, mines or receives crypto and other digital
 assets, or who lost crypto or cash to a scam. It does not restate the federal
-rules: work out the federal result first with us-crypto-tax (and us-nft-tax
-for NFTs), then apply this skill.
+rules: take independently established federal results from the owning us-crypto-tax method (and us-nft-tax for NFTs), then apply this Guide. Full-year California residence alone does not establish federal citizenship/residency, dual-status treatment or eligibility for an ordinary Form 1040 package; establish that regime independently or hold the dependent return selection.
 
 What the FTB pages read for this skill support:
 
-- **The California return starts from federal AGI.** Form 540, line 13 is
-  federal AGI from Form 1040, line 11b, and Schedule CA (540) lists the
-  California adjustments. The 2025 Schedule CA (540) instructions do not name
-  digital assets or crypto among the adjustments, so the federal crypto figures
-  carry over unless another listed difference applies (California basis, a
-  personal theft loss, a residency change, the California capital loss
-  carryover on Schedule D (540) line 6, and the miscellaneous itemized
-  deductions California still allows on Schedule CA (540) lines 19 to 22, for
-  example investment-related fees and tax preparation fees).
-- **No lower rate for gains.** FTB: "California does not have a lower rate for
-  capital gains. All capital gains are taxed as ordinary income." A long-term
-  crypto gain taxed at the federal long-term capital gain rates (us-crypto-tax)
-  is taxed in California at the ordinary rates, up to 12.3%, plus 1% on taxable income over $1,000,000.
-- **Personal theft losses.** For 2026, federal law allows a personal casualty
-  or theft loss only to the extent of personal casualty gains or where it is
-  attributable to a federally declared disaster or a State declared disaster
-  (IRC 165(h)(5), made permanent and extended by Public Law 119-21, section
-  70109; see us-crypto-tax). The 2025 Schedule CA (540) instructions say
-  California "does not conform" and "allows personal casualty and theft loss
-  and disaster loss deductions." This is the main California difference for
-  victims of crypto scams with no profit motive.
-
-None of the FTB pages read for this skill gives a rule for crypto, virtual
-currency or digital assets; the 2025 Schedule CA (540) form only carries line
-8v for digital assets received as ordinary income. See Not yet confirmed.
+- **The California return starts from federal AGI, followed by the required reconciliation.** The admitted 2025 map places federal Form1040/1040-SR line11b on Form540 line13. ScheduleCA records California differences, including separately established basis, loss, income and deduction treatment. The absence of a digital-asset adjustment heading does not prove that every federal crypto item has the same California treatment. Actual2026 fields remain unverified here.
+- **No lower rate for gains.** FTB’s retained historical sentence is: "California does not have a lower rate for capital gains. All capital gains are taxed as ordinary income." Apply that ordinary capital-gain rule only after the actual California taxable gain and character are established; use the proper year/status schedule and the separate BHS test below. A crypto label alone does not establish gain, basis, character or year.
+- **Personal theft losses require a separate California determination.** The admitted California instructions say "California allows personal casualty and theft loss and disaster loss deductions." That supports the existence of a California difference, not every scam’s eligibility or amount. The original federal IRC165(h)(5)/PublicLaw119-21 section70109 discussion and IRSCCA202511015 classifications remain historical source topics. They do not prove California adoption of the CCA, an actual2026 federal outcome, the applicable California AGI/limits, or a current Form4684/ScheduleCA transfer. The ordinary loss outcomes expressly held below are NON-USABLE until those governing conditions are established.
+The original December4 research found no crypto-specific FTB rule in its selected pages and identified a 2025 ScheduleCA line8v label for digital assets received as ordinary income. Those are bounded historical observations, not proof that no governing rule exists, that all federal amounts carry unchanged, or that the label is a current2026 filing field. See Not yet confirmed.
 
 Out of scope, refer: part-year residents and nonresidents beyond the pointers
 below (ca-residency-leaving-california); crypto held in an LLC, partnership or
@@ -87,7 +68,7 @@ crypto sales tax; and amended returns.
 
 - Was the client a California resident for all of 2026? Any move in or out,
   or long absences abroad? If so, which dates, and when was each crypto sale?
-- What is the federal result from us-crypto-tax: short- and long-term gains
+- What independently established federal taxpayer/return regime applies, and what is the verified federal result from us-crypto-tax: short- and long-term gains
   and losses on Form 8949 and Schedule D, and ordinary income from staking,
   mining, airdrops and rewards?
 - Was any crypto inherited, received as a gift, or acquired while the client
@@ -106,91 +87,65 @@ crypto sales tax; and amended returns.
   custodial fees or tax preparation fees that California may still allow as
   itemized deductions?
 
+## The base
+
+Reconcile the actual federal computation and the actual California computation for the same taxpayer, year and transactions. Keep gross proceeds, cost/adjusted basis, recognized gains/losses, ordinary receipts, income adjustments and itemized deductions distinct. A statement’s gross transaction total, wallet label, federal form or transfer to a scammer does not itself establish a California taxable amount or deductible loss. Retain a traceable reconciliation; no unexplained balancing adjustment or duplicate deduction.
+
+Use the actual filing status, California tax base and supported year-specific tax method. If an upstream legal classification or amount is unresolved, hold that dependent result and continue independent supported work. The original examples retain their inputs and output history; neither grants an actual taxpayer deduction, loss classification, residence result or current-year form transfer.
+
 ## The method, step by step
 
-1. **Finish the federal computation** with us-crypto-tax: every disposal on
-   Form 8949 and income items at fair market value on receipt. us-crypto-tax
-   refers profit-motive theft claims, so classify each scam loss under step 5
-   and have the federal result confirmed.
-2. **Carry federal AGI** to Form 540, line 13.
-3. **Check for a California adjustment.** Use Schedule CA (540). The 2025
-   form carries line 8v, "Digital assets received as ordinary income not
-   reported elsewhere", but the instructions give no adjustment for it or any
-   other digital asset item. Check lines 19 to 22 for miscellaneous itemized
-   deductions California still allows. Prepare Schedule D (540) only
-   if the California treatment of a capital gain or loss differs, for example
-   where the California basis differs (enter the California basis) or where a
-   California capital loss carryover on line 6 differs from the federal one.
-4. **Apply the ordinary rates.** There is no California capital gains rate.
-   Use the 2026 rate schedules in ca-income-tax. If taxable income on Form 540,
-   line 19 is more than $1,000,000, add the 1% Behavioral Health Services Tax on
-   the excess (line 62). Large gains also drive estimated tax: see
-   ca-estimated-tax-540es.
-5. **Scam and theft losses.** Follow IRS Chief Counsel Advice 202511015 to
-   classify each loss. The loss must be theft under applicable state law, with
-   no reasonable prospect of recovery at year end, and is taken in the year of
-   discovery. Where the client authorized the transfer with a profit motive (an
-   investment scam, including a romance contact who steers the client into a
-   fake investment, CCA footnote 16; or a compromised-account scam where the
-   client moved funds to safeguard and reinvest them, Taxpayer 1), or where
-   investment holdings were taken without the client's authorization (phishing
-   or a hacked account, Taxpayer 3 and footnote 15), the CCA treats it as a
-   theft loss in a transaction entered into for profit under IRC 165(c)(2),
-   reported on Form 4684, Section B. The 2025 Schedule CA (540) instructions
-   name no adjustment for such a loss, so the federal amount carries to Form
-   540 (see Not yet confirmed). Where there
-   was no profit motive (a romance or kidnapping scam), the loss is a personal
-   casualty loss under IRC 165(c)(3): federally disallowed, but allowed in
-   California. Complete a second federal Form 4684 with California amounts
-   (the smaller of basis and the decrease in value, less $100 per casualty,
-   less 10% of AGI) and enter the difference on Schedule CA (540), line 15.
-   The deduction only helps a client who itemizes for California, and
-   itemized deductions are reduced above the limitation level in
-   ca-income-tax.
-6. **Moves and nonresidents.** If the client moved in or out, use
-   ca-residency-leaving-california. No page read for this skill says whether
-   crypto is intangible property for sourcing; refer any large gain near a
-   move.
-7. **Entities and businesses.** Crypto held in an LLC or other entity, or a
-   mining or staking business, goes to the entity skills; refer.
+1. **Establish the federal inputs and regime.** Obtain the completed, independently supported federal result from the owning federal method: applicable Form8949/ScheduleD disposals and ordinary-income amounts, their basis, character and recognition year, plus any established theft-loss treatment. Do not recreate federal crypto/NFT rules or infer a disposition, fair-market-value receipt, deduction or reporting duty from a transaction label. If the upstream method refers the loss or classification, its dependent California result is held; unrelated verified work may continue.
+2. **Reconcile federal AGI and California differences.** In the admitted2025 map, federal Form1040/1040-SR line11b starts at Form540 line13. Reconcile income differences separately from adjustments-to-income differences. The admitted instructions say subtract line26 from line10 in ScheduleCA columnsB/C; line27B normally goes to Form540 line14, but a negativeB goes as positive to line16; line27C normally goes to line16, but a negativeC goes as positive to line14. Do not force every columnB entry to reduce AGI or omit negative-total routing. These are dated2025 transfer rules, not a certified2026 box map. Establish the final applicable-year mapping before filing or transferring amounts.
+3. **Determine each California adjustment.** California’s admitted general IRC conformity date is January1,2025 for taxable years beginning on or after January1,2025, subject to specific overrides; there is no blanket application of later federal legislation. An actual crypto item requires its applicable California treatment, not merely the absence of its name in an instruction. The historical2025 line8v digital-asset label and miscellaneous-itemized lines19–22 are reference locations only. Where an independently established California gain/basis or capital-loss carryover differs from federal, reconcile the difference and use the applicable ScheduleD540. The original2025 guidance calls for California basis and a separately calculated resident-history carryover; do not assume crypto’s legal basis adjustments or a nonresident carryover from that summary. Hold unproved classification, amount and2026 worksheet/field outcomes.
+4. **Compute the supported ordinary California tax.** Once actual California taxable income and status are established, use the actual2026 tax method in ca-income-tax: the admitted rate schedule is used above100,000 taxable income;100,000 or less uses the tax table, not a schedule fallback. No lower California capital-gain rate applies. The separate statutory BHS tax is1% only on taxable income exceeding1,000,000; the threshold is not doubled for joint filers and statutory credits do not reduce it. The original line19/line62 labels are2025 map references, not2026 field certification. Do not call all income over1million subject to a combined13.3% marginal rate; the applicable ordinary band and BHS test are separate. Large gains may affect estimates; use the owning estimate method without inventing a payment obligation or amount.
+5. **Classify and hold unresolved scam/theft outcomes.** Record the actual conduct, applicable state-law theft classification, amount/basis, discovery, recovery prospects and any partial recovery; a scam description or year-end balance alone is insufficient. The original federal research describes IRSCCA202511015’s investment/profit-motive route under IRC165(c)(2), Form4684 SectionB: authorized fake-investment transfers (including the romance-to-investment example/footnote16), compromised-account reinvestment (Taxpayer1), and investment holdings taken without authorization (Taxpayer3/footnote15). It distinguishes personal romance/kidnapping transfers under IRC165(c)(3) and refers Ponzi-type SectionC safe-harbor issues. The CCA is nonprecedential advice, not a California ruling or an automatic result for any similarly named scam. Its complete operative federal applicability is not independently re-established by this backfill. Do not award the actual federal classification or California carry-through from this summary.
 
+   The admitted California personal-casualty/theft deduction statement does not settle the exact California profit-motive route, current personal-loss qualification, allowable amount, applicable AGI, itemized limitation/exclusions, timing, recovery treatment or transfer fields. Those ordinary governing-law outcomes remain NON-USABLE if not independently established. The original second-Form4684 historical calculation used the smaller of basis/value decrease,100 per casualty and10% AGI, with a2025 ScheduleCA line15 difference; retain it as conditional arithmetic, not an actual2026 deduction instruction. Do not bypass these holds by claiming that the federal or California adjustment instructions are silent.
+6. **Apply the itemization and expense gates independently.** For eligible deductions, compare the properly established California itemized deduction against the applicable standard deduction, observing spouse/RDP separate-return same-method conditions and the dependent-specific rule. The admitted ordinary2026 standards are5,900 single/MFS and11,800 joint/surviving-spouse/HOH, with actual eligibility first; a dependent or special situation must use its applicable worksheet. California can allow itemization independently of federal treatment, but this does not establish a held theft loss. Miscellaneous fees must qualify, use the applicable2% floor and belong in itemized deductions, not an AGI subtraction or a second trade expense. Actual loss-specific limitation/exclusion treatment and the complete2026 high-income worksheet remain held; do not apply a blanket standard or blanket reduction to every loss.
+7. **Moves and nonresidents.** Use ca-residency-leaving-california for actual residence and sourcing. The original Pub1031 employment-contract safe-harbor200,000 intangible-income issue and Pub1100 intangible-installment sourcing remain topics, but this Guide does not establish crypto’s legal intangible classification or those special gateways. Hold the dependent result, including a large gain near a move, rather than infer it from wallet location or an asset label.
+8. **Entities and businesses.** An LLC/entity label does not determine tax classification or award an annual tax/fee. Establish the actual owner, entity election/classification, activity and return regime independently. Crypto held in a partnership, corporation, trust or LLC, or a mining/staking business with equipment and depreciation differences, remains routed to its owning method. The original2025 ScheduleCA line3/FTB3885A reference is not a2026 business adjustment or current form award.
 ## Rates, bands and thresholds
 
 | Rule | Value | Source |
 | --- | --- | --- |
 | Capital gains rate | California does not have a lower rate for capital gains; all capital gains are taxed as ordinary income | [FTB capital gains and losses](https://www.ftb.ca.gov/file/personal/income-types/capital-gains-and-losses.html) |
 | Ordinary rates (2026) | 1% to 12.3%; brackets in ca-income-tax | [2026 California tax rate schedules](https://www.ftb.ca.gov/forms/2026/2026-540-tax-rate-schedules.pdf) |
-| Behavioral Health Services Tax | 1% of taxable income (Form 540, line 19) over $1,000,000, in whole dollars, on line 62 | [2025 Form 540 instructions](https://www.ftb.ca.gov/forms/2025/2025-540-instructions.html) |
-| Starting point | Form 540, line 13 is federal AGI from Form 1040 or 1040-SR, line 11b | [2025 Form 540 instructions](https://www.ftb.ca.gov/forms/2025/2025-540-instructions.html) |
+| Behavioral Health Services Tax | Statutory1% of taxable income in excess of1,000,000, no joint threshold doubling or statutory-credit reduction; historical2025 line19/62 references only | [R&TC17043](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17043.) and [2025 Form540 instructions](https://www.ftb.ca.gov/forms/2025/2025-540-instructions.html) |
+| Starting point | Admitted2025 map: Form540 line13 starts with federal1040/1040-SR line11b; California reconciliation/negative-total routing follows step2; actual2026 fields held | [2025 Form540 instructions](https://www.ftb.ca.gov/forms/2025/2025-540-instructions.html) and [2025 ScheduleCA instructions](https://www.ftb.ca.gov/forms/2025/2025-540-ca-instructions.html) |
 | Federal conformity | For taxable years beginning on or after January 1, 2025, California conforms to the IRC as of January 1, 2025, with continuing differences; in general California does not conform to the One Big Beautiful Bill Act | [2025 Schedule CA (540) instructions](https://www.ftb.ca.gov/forms/2025/2025-540-ca-instructions.html) |
-| California basis | Enter the cost or adjusted basis for California purposes; file Schedule D (540) if federal and California treatment of capital gains differ | [2025 Schedule D (540) instructions](https://www.ftb.ca.gov/forms/2025/2025-540-d-instructions.html) and [FTB capital gains and losses](https://www.ftb.ca.gov/file/personal/income-types/capital-gains-and-losses.html) |
-| Personal casualty and theft losses | Federal law allows them only to the extent of personal casualty gains or for a federally declared disaster and, for taxable years beginning after December 31, 2025, a State declared disaster; California does not conform and allows them; complete another Form 4684 with California amounts and enter the difference on Schedule CA (540), line 15 | [Public Law 119-21, section 70109](https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm), [2025 Schedule CA (540) instructions](https://www.ftb.ca.gov/forms/2025/2025-540-ca-instructions.html) and [FTB Pub. 1001 (2025)](https://www.ftb.ca.gov/forms/2025/2025-1001-publication.pdf) |
-| Miscellaneous itemized deductions | Federal deduction for items subject to the 2% floor is suspended; California does not conform; Schedule CA (540) lines 19 to 22, including tax preparation fees (line 20) and amounts paid to produce or collect taxable income and manage or protect property held for earning income (line 21) | [2025 Schedule CA (540) instructions](https://www.ftb.ca.gov/forms/2025/2025-540-ca-instructions.html) |
-| California capital loss carryover | Schedule D (540) line 6; if a nonresident year generated part of it, recalculate as if a California resident for all prior years | [2025 Schedule D (540) instructions](https://www.ftb.ca.gov/forms/2025/2025-540-d-instructions.html) |
-| Digital asset ordinary income line | Schedule CA (540) line 8v, "Digital assets received as ordinary income not reported elsewhere" | [2025 Form 540 booklet](https://www.ftb.ca.gov/forms/2025/2025-540-booklet.pdf) |
-| Form 4684 personal loss limits | Loss is the smaller of basis (line 2) and the decrease in fair market value (line 7); less $100 per casualty (line 11); less 10% of AGI (line 17) | [2025 IRS Form 4684](https://www.irs.gov/pub/irs-pdf/f4684.pdf) and [2025 Form 4684 instructions](https://www.irs.gov/pub/irs-pdf/i4684.pdf) |
-| Profit motive test for scam losses | Funds sent with a profit motive, or investment holdings taken without authorization: theft loss under IRC 165(c)(2), reported on Form 4684, Section B, limited to basis; no profit motive (romance, kidnapping scams): personal casualty loss under IRC 165(c)(3) | [IRS CCA 202511015](https://www.irs.gov/pub/irs-wd/202511015.pdf) |
-| Conditions for a scam theft loss | Criminal conduct classified as theft under applicable state law; no reasonable prospect of recovering the stolen funds | [2025 Form 4684 instructions](https://www.irs.gov/pub/irs-pdf/i4684.pdf) |
+| California basis | Historical2025 instructions require California cost/adjusted basis and ScheduleD540 when treatment differs. Establish actual legal basis differences and current mapping; no automatic federal-basis or crypto-specific award | [2025 ScheduleD540 instructions](https://www.ftb.ca.gov/forms/2025/2025-540-d-instructions.html) and [FTB capital gains and losses](https://www.ftb.ca.gov/file/personal/income-types/capital-gains-and-losses.html) |
+| Personal casualty and theft losses | California instructions state that California allows these deductions; exact current-year/scam eligibility, profit-route conformity, amount/AGI/limits/timing and transfer remain NON-USABLE where unproved. Original federal165(h)(5)/PublicLaw119-21 section70109 and2025 line15 references are historical topics, not a current deduction award | [2025 ScheduleCA instructions](https://www.ftb.ca.gov/forms/2025/2025-540-ca-instructions.html), [FTB Pub1001](https://www.ftb.ca.gov/forms/2025/2025-1001-publication.pdf) and [original PublicLaw119-21 citation](https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm) |
+| Miscellaneous itemized deductions | Eligible California miscellaneous deductions use the applicable2% floor; tax-preparation fees and actual qualifying income/property-management costs need their own category/amount tests. Historical2025 lines19–22/20/21 are not current fields; no deduction from a fee label, no AGI subtraction or duplicate trade expense | [R&TC17076](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17076.) and [2025 ScheduleCA instructions](https://www.ftb.ca.gov/forms/2025/2025-540-ca-instructions.html) |
+| California capital loss carryover | Historical2025 ScheduleD540 line6/reference to resident-history recalculation; actual amount, nonresident-history applicability and current worksheet/field remain held unless independently established | [2025 ScheduleD540 instructions](https://www.ftb.ca.gov/forms/2025/2025-540-d-instructions.html) |
+| Digital asset ordinary income line | Historical2025 ScheduleCA line8v label only: "Digital assets received as ordinary income not reported elsewhere". It does not prove a2026 field or unchanged California treatment | [2025 Form540 booklet](https://www.ftb.ca.gov/forms/2025/2025-540-booklet.pdf) |
+| Form4684 personal loss limits | Historical2025 arithmetic used smaller basis/value decrease,100 per casualty and10% AGI; current California qualification, AGI/limitation exclusions and amount/transfer are held. These figures do not award an actual loss | [2025 IRS Form4684](https://www.irs.gov/pub/irs-pdf/f4684.pdf) and [2025 instructions](https://www.irs.gov/pub/irs-pdf/i4684.pdf) |
+| Profit motive test for scam losses | Original CCA summary distinguishes165(c)(2)/SectionB and165(c)(3), including taxpayer/footnote examples; nonprecedential federal advice does not establish California adoption or a label-based deduction. Actual federal and California results remain independently required/held | [IRS CCA202511015](https://www.irs.gov/pub/irs-wd/202511015.pdf) |
+| Conditions for a scam theft loss | Actual conduct, legal theft classification, discovery and recovery conditions require the applicable complete method; the historical state-law/no-reasonable-recovery summary is not a complete current-year deduction gateway | [2025 Form4684 instructions](https://www.irs.gov/pub/irs-pdf/i4684.pdf) |
+
+| Ordinary2026 standard deduction | 5,900 single/MFS;11,800 joint/surviving-spouse/HOH; eligibility/dependent/spouse conditions first, no blanket application | [FTB2026 indexing table](https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html), admitted November27 native proof, not re-requested |
 
 ## Boundary and exception table
 
 | Situation | What happens |
 | --- | --- |
-| Long-term crypto gain | Same gain as federal, but taxed at California ordinary rates; no California rate break |
+| Long-term crypto gain | Once the actual California taxable gain/character/year are established, ordinary California rates apply. Do not infer the same amount/basis as federal from the asset label |
 | Taxable income pushed over $1,000,000 by a crypto sale | 1% Behavioral Health Services Tax on the excess (Case 1) |
-| Staking, mining, airdrop or reward income on the federal return | Flows into federal AGI and so onto Form 540. Schedule CA (540) line 8v ("Digital assets received as ordinary income not reported elsewhere") has no line instruction giving an adjustment. A mining or staking business with equipment: depreciation differences go on Schedule CA line 3 through form FTB 3885A; refer |
-| Investment scam: client bought fake crypto or sent funds to a fake platform to earn returns | IRC 165(c)(2) theft loss federally, Form 4684, Section B; the Schedule CA (540) instructions name no adjustment (Case 2) |
-| Romance or kidnapping scam where the client paid the scammer for a personal reason (a relative's bills, a ransom), in crypto or cash | Personal casualty loss under IRC 165(c)(3): federally disallowed; California deduction on a second Form 4684 and Schedule CA (540), line 15 (Case 2). If the romance contact steered the client into a fake investment, the CCA (footnote 16) treats it like the investment scam: use that row |
-| Hacked wallet, exchange failure, rug pull, lost keys | Refer; the CCA treats a hacked account like a phishing scam, but recovery prospects, timing and classification need a professional |
-| Client moved in or out of California in 2026 | ca-residency-leaving-california; the $200,000 intangible income bar on the employment-contract safe harbor (FTB Pub. 1031) and intangible installment sourcing (FTB Pub. 1100) apply only if crypto is intangible property, which is not confirmed; no page read for this skill says whether it is, so refer large gains |
-| Crypto held in an LLC or partnership | Entity skills; the LLC annual tax and fee are in ca-llc-fee-and-tax |
-| Crypto inherited or received as a gift | Use the California basis rules in Schedule D (540); refer if federal and California basis may differ |
+| Staking, mining, airdrop or reward income on the federal return | Begin with independently established federal inputs, then determine California differences. No automatic carry-through from instruction silence; business equipment/depreciation scope is routed to its owner. Historical2025 line8v/line3/FTB3885A are not current transfer awards |
+| Investment scam: client bought fake crypto or sent funds to a fake platform to earn returns | Original CCA165(c)(2)/SectionB research is historical; complete actual federal eligibility and California conformity/amount/transfer remain held where unproved. Case2 financial output history is conditional arithmetic, not an actual deduction |
+| Romance or kidnapping scam where the client paid the scammer for a personal reason (a relative’s bills, a ransom), in crypto or cash | Original165(c)(3)/personal-theft research and CCAfootnote16 investment distinction remain; no label-based federal denial or California allowance. Establish legal category/current-year limits first; otherwise the actual loss deduction is NON-USABLE (Case2) |
+| Hacked wallet, exchange failure, rug pull, lost keys | Original CCA research compared hacked-account/phishing examples; complete actual federal/California classification, recovery, timing and amount remain NON-USABLE where unproved. No label-based deduction |
+| Client moved in or out of California in2026 | Use ca-residency-leaving-california. Original Pub1031 references the employment-contract200,000 intangible-income issue and Pub1100 intangible-installment sourcing; actual crypto classification and the complete special gateways remain NON-USABLE here, not automatic outcomes from a wallet/residence label |
+| Crypto held in an LLC or partnership | Establish actual entity/owner/tax classification and route to the owning method. No automatic LLC tax/fee or partnership allocation from the label |
+| Crypto inherited or received as a gift | Record the actual acquisition/history and independently determine California basis. The historical ScheduleD540 pointer supplies no universal gift/inheritance value or current adjustment award |
 
 ## Worked cases
 
-The facts below are fabricated to show the mechanics.
+The facts below are fabricated to show the mechanics. Both original financial input sets and complete check blocks/output history are preserved. They do not establish an actual taxpayer’s eligibility, loss classification, federal regime, California conformity or current form transfer. In particular, Case2’s deduction labels are NON-USABLE actual2026 legal outcomes until the held governing conditions are independently established.
 
 ### Case 1: a large crypto gain in one year or split across two (2026)
+
+**Conditional case scope.** The example stipulates an independently established California taxable capital gain recognized in the stated years, unchanged other taxable income and the applicable BHS statutory rule. It does not establish sale timing, basis, federal regime or an actual two-year planning decision. No2027 regular-tax table or actual filing outcome is certified.
 
 A California resident, single, has $150,000 of California taxable income
 before any crypto sale. They plan to sell bitcoin with a $1,100,000 long-term
@@ -203,9 +158,7 @@ regular tax at rates up to 12.3%. Worked the other way, they sell half in
 December 2026 and half in January 2027, with the same other income in each
 year: taxable income is $700,000 in each year and there is no Behavioral
 Health Services Tax. The figure that decides is the $250,000 of taxable income
-above $1,000,000 in the one-year sale, which costs $2,500. The regular tax also
-changes with the split (fewer dollars at the top rates), and the price risk of
-waiting is the client's; compute the regular tax with ca-income-tax.
+above $1,000,000 in the one-year sale, which costs $2,500. The original comparison does not compute regular tax for both years or establish a net planning saving. Use actual applicable-year rates and facts for that separate computation; the price risk of waiting remains the client’s. Do not substitute the2026 table for an unverified2027 regular-tax method.
 
 ```oa-check
 name: CA crypto 2026, Case 1 Behavioral Health Services Tax, one year against two
@@ -230,30 +183,19 @@ expected:
 
 ### Case 2: a scam loss with and without a profit motive (2026)
 
+**NON-USABLE deduction outcome; arithmetic history only.** The original illustration supplies the loss amounts/basis/value/AGI and assumes loss eligibility and stated floor treatment. This backfill does not establish complete federal/California qualification, CCA adoption, correct California AGI/limitation exclusions, discovery/recovery timing or2026 fields. Neither profit_federal/profit_california45,000 nor personal_california29,900 may be transferred as an actual deduction from this case. Continue independently established gain work; hold the dependent loss/deduction/return result.
+
 A California resident, single, sold ether with a $30,000 basis for $45,000 in
 2026, recognizing a $15,000 gain, and then wired the $45,000 of cash to a
 scammer. Federal AGI and California AGI are both $150,000, including the
-gain, below the itemized deduction limitation level in ca-income-tax. The theft was
+gain; the original facts stipulate a position below the itemized deduction limitation level rather than establish the actual2026 limitation method. The theft was
 discovered in 2026 with no prospect of recovery.
 
-Worked one way, the scammer ran a fake crypto investment platform and the
-client sent the money to invest: under CCA 202511015 this is a theft loss in a
-transaction entered into for profit (IRC 165(c)(2)), reported on Form 4684,
-Section B. The $45,000 is deductible federally as an itemized deduction,
-without the $100 and 10% reductions that apply to personal losses in Section
-A; the Schedule CA (540) instructions name no adjustment, so the federal
-amount carries to Form 540. Worked the other way, the scammer posed
-as a romantic partner and the client sent the money to pay a relative's
-"medical bills": no profit motive, so it is a personal casualty loss (IRC
-165(c)(3)). Federally it is disallowed for 2026 (no personal casualty gain
-and no federal or State declared disaster; IRC 165(h)(5) as amended by Public
-Law 119-21, section 70109). In California the second Form 4684
-gives $45,000 less $100 less $15,000 (10% of AGI), $29,900, entered on
-Schedule CA (540), line 15. The figure that decides is the profit motive: it
-moves the federal deduction from $45,000 to nothing, and the California
-deduction from $45,000 to $29,900. The $15,000 gain on the ether is taxed
-either way.
+Under the ORIGINAL illustration’s unverified profit-motive/California-conformity premise, the fake investment route labels the45,000 cash loss as IRC165(c)(2), Form4684 SectionB, federally itemized without the100/10% SectionA reductions, with45,000 California deduction and no ScheduleCA adjustment. These are preserved financial OUTPUT HISTORY, not a conclusion that California adopts the nonprecedential CCA or that an absent instruction proves zero adjustment.
 
+Under the ORIGINAL illustration’s personal-transfer premise, the romantic partner’s relative’s "medical bills" route labels the loss IRC165(c)(3), with no federal deduction for2026/no personal-casualty gain/no federal or State declared disaster under its historical IRC165(h)(5)/PublicLaw119-21 section70109 analysis. That actual federal legal outcome is not independently certified here. The historical California calculation gives45,000 less100 less15,000 (10% of the stipulated150,000 AGI), or29,900, with a2025 ScheduleCA line15 reference. This calculation does not establish the proper California AGI, eligibility, limitation/exclusions, current form or actual deductible amount.
+
+Thus the original outputs compare45,000 against nothing federally and45,000 against29,900 in California only under those legal premises; they do not prove those premises. The15,000 ether gain remains a separately established input in either route, not automatically erased or reclassified by the loss. No actual loss claim or payment instruction follows from the historical check block.
 ```oa-check
 name: CA crypto 2026, Case 2 scam loss with and without a profit motive
 inputs:
@@ -285,7 +227,7 @@ expected:
 
 ## When to refuse or refer
 
-Refer to a qualified California tax professional when:
+Refer to a qualified California tax professional when the following unresolved point affects the job. A referral below is a NON-USABLE hold on that dependent legal/classification/amount/field result, not a claim that only client facts are missing; independent supported work can continue:
 
 - the client moved into or out of California, or was abroad for a long
   period, in a year with crypto sales or large crypto income;
@@ -328,23 +270,16 @@ filing position.
 | https://www.irs.gov/pub/irs-wd/202511015.pdf | Read for the profit-motive test for scam losses under IRC 165(c)(2) and (c)(3), the compromised-account scam (Taxpayer 1), the crypto investment scam (Taxpayer 2), the phishing scam (Taxpayer 3), the romance scam (Taxpayer 4), hacked accounts treated like phishing scams (footnote 15), a romance contact who steers the victim into an investment (footnote 16), the basis limit, footnote 12 (profit-motive theft losses on Form 4684, Section B) and the Rev. Proc. 2009-20 Ponzi safe harbor | 2026-12-04 |
 | https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm | Read for section 70109: IRC 165(h)(5) made permanent and extended to State declared disasters, for taxable years beginning after December 31, 2025 | 2026-12-04 |
 
-Not yet confirmed: an FTB statement that California follows the federal
-treatment of crypto as property (secondary sources report a 2018 FTB
-instruction on virtual currency; it was not found on the FTB site and is not
-relied on; this skill relies only on the return starting from federal AGI and
-on the Schedule CA (540) instructions giving no adjustment for line 8v or
-other digital asset items); whether California follows the federal IRC
-165(c)(2) classification of a profit-motive scam loss with no adjustment;
-whether FTB treats crypto as intangible property
-for sourcing a nonresident's gain or for the $200,000 intangible income bar;
-whether FTB follows CCA 202511015, which is IRS legal advice that may not be
-cited as precedent, in classifying scam losses; which AGI the 10% floor uses
-on the California Form 4684 when federal and California AGI differ; whether
-line 15 losses keep their exclusion in the California itemized deductions
-worksheet (line 2 refers to federal Schedule A line 15); whether
-the 2026 Schedule CA (540) instructions keep the personal casualty and theft
-loss difference (the 2026 instructions are not yet published); and the 2026
-itemized deduction limitation levels and standard deduction (see
-ca-income-tax).
+| https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17043. | Admitted November27 complete BHS statutory clauses:1% excess over1million/no credits or joint threshold doubling. Reuse only; no new request | 2026-11-27 |
+| https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html | Admitted November27 indexing table: ordinary2026 standards5,900/11,800; actual eligibility and held worksheets distinguished. No retry of later stop | 2026-11-27 |
+| https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17076. | Admitted November27 miscellaneous2%floor/California nonconformity native clauses; no new request or fee-label deduction | 2026-11-27 |
+
+Not yet confirmed: complete California crypto-property/conformity and basis/carryover gateways for the actual transactions; California adoption/applicability of the federal profit-motive theft classification/CCA202511015; complete ordinary personal/scam-loss eligibility, timing, recoveries and partial-recovery treatment; the California AGI for the historical10% floor where federal/California AGI differ; loss-specific itemized-limitation/exclusion treatment; actual2026 final Form540/ScheduleCA/ScheduleD/Form4684 fields and applicable complete high-income/dependent worksheets; special entity, intangible-sourcing, employment-contract safe-harbor and Ponzi/lending/platform/foreign/amendment outcomes. These remain NON-USABLE legal/method holds: no dependent deduction, adjustment, basis, sourcing, tax or filing outcome may be invented from an instruction’s silence or a transaction label. Check the affected point with one of our partner accountants.
+
+The original claim that2026 instructions were "not yet published" is not retained as a current factual finding: this backfill has not established those current materials. Some2026 amounts are already published/admitted, including the ordinary standard deductions above. That does not clear a complete2026 loss/limitation/form method. No2025 box map or historical2025 calculation automatically becomes2026 authority.
+
+Secondary reports of a2018 FTB virtual-currency instruction remain unrelied-on history, not recovered authority. The original13Source rows/read dates below are preserved historical records, not evidence that every body/qualification is newly read or independently approved. Complete admitted November27 CA540 native clauses support only the mapped ordinary California methods. Stopped/protected bodies are not retried through aliases, containing documents, formats or consumers; no new Source acquisition or copy occurred in this backfill.
+
+**Preparation control, December11.** Require a traceable transaction-to-federal-to-California reconciliation with the actual year/status, legal treatment, eligible deduction method, fields and hold dispositions. Do not declare the return ready while any unresolved dependent result remains. Preserve all original topics and case history; no actual client calculation, election, loss claim or filing is made here.
 
 > Contributed by Raz Gasparyan.
